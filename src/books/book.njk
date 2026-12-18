@@ -88,7 +88,7 @@ eleventyComputed:
     <h2 id="help-h">Help with this {{ "volume" if b.type == "journal-volume" else "book" }}</h2>
     <ul>
       {% if b.request.issue %}<li><a href="https://github.com/{{ catalog.site.repo }}/issues/{{ b.request.issue }}">Follow or vote on the request</a></li>{% endif %}
-      {% if b.status in ["scan-ready", "in-progress", "in-review"] %}<li>Run the worker to take an open job for it from the <a href="{{ '/queue.json' | url }}">queue</a>.</li>{% endif %}
+      {% if b.status in ["scan-ready", "in-progress", "in-review"] %}<li>Run the worker to take an open job for it from the <a href="{{ '/queue/' | url }}">work queue</a>.</li>{% endif %}
       {% if b.editions.length %}<li>Proofread {{ "an article" if b.type == "journal-volume" else "a chapter" }} against the scan, or <a href="{{ b.editions[0].repo }}">report an error</a>.</li>{% endif %}
       <li><a href="https://github.com/{{ catalog.site.repo }}/edit/main/books/{{ b.id }}.yml">Improve this record</a></li>
     </ul>

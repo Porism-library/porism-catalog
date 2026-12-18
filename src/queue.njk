@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Work queue
+permalink: /queue/
+---
+<h1>Work queue</h1>
+<p>The jobs volunteers' workers can take next, highest priority first. Each job has an issue; a worker claims it by commenting <code>/claim</code> there and holds it for 48 hours unless renewed. Workers read the same list as <a href="{{ '/queue.json' | url }}">queue.json</a>.</p>
+<p>{{ catalog.queue.length }} jobs: {{ catalog.queueOpen }} open, {{ catalog.queue.length - catalog.queueOpen }} claimed or submitted.</p>
+{% if catalog.queue.length %}
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Job</th><th scope="col">Volume</th><th scope="col">Scan</th><th scope="col">Status</th><th scope="col">Issue</th></tr></thead>
+  <tbody>
+  {% for j in catalog.queue %}
+    <tr>
+      <td>{{ { survey: "Survey the volume", entry: "Convert", review: "AI review", figures: "Redraw figures", fix: "Fix an error" }[j.kind] }}{% if j.entry_title %}: <span lang="{{ j.language }}">{{ j.entry_title }}</span>{% endif %}{% if j.page_range %} <span class="muted">(pp. {{ j.page_range }})</span>{% endif %}</td>
+      <td><a href="{{ ('/books/' + j.book_id + '/') | url }}"><cite lang="{{ j.language }}">{{ j.title }}</cite></a></td>
+      <td><a href="{{ j.scan.url }}">{{ catalog.sources[j.scan.provider].name }}</a>{% if j.scan.fetch == "manual" %} <span class="muted">(manual download)</span>{% endif %}</td>
+      <td>{% if not j.claim %}<span class="badge status-wanted">Open</span>{% elif j.claim.status == "submitted" %}<span class="badge status-in-review">Submitted</span> by {{ j.claim.by }}{% if j.claim.pr %}, <a href="{{ j.claim.pr }}">pull request</a>{% endif %}{% else %}<span class="badge status-in-progress">Claimed</span> by {{ j.claim.by }} <span class="muted">until {{ j.claim.lease_expires | replace("T", " ") | truncate(16, true, "") }} UTC</span>{% endif %}</td>
+      <td>{% if j.issue %}<a href="https://github.com/{{ catalog.site.repo }}/issues/{{ j.issue }}">#{{ j.issue }}</a>{% else %}<span class="muted">Opens on next sync</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">No open jobs right now.</p>
+{% endif %}
+<p class="muted">Updated {{ catalog.generated | replace("T", " ") | truncate(16, true, "") }} UTC. Lapsed claims reopen within the hour.</p>

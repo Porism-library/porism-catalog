@@ -18,12 +18,14 @@ export default function () {
     .map(({ data }) => enrich(data, raw))
     .sort((a, b) => sortKey(a.title).localeCompare(sortKey(b.title)));
   const count = (s) => books.filter((b) => b.status === s).length;
+  const queue = buildQueue(books).map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }));
   return {
     site: raw.site,
     sources: raw.sources,
     books,
     records: raw.records.map(({ data }) => data),
-    queue: buildQueue(books).map((j) => ({ ...j, ...(claims[j.job_id] || {}) })),
+    queue,
+    queueOpen: queue.filter((j) => !j.claim).length,
     wanted: books
       .filter((b) => ["wanted", "scan-ready"].includes(b.status))
       .sort((a, b) => b.priority - a.priority || a.title.localeCompare(b.title)),
