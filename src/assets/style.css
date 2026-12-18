@@ -16,16 +16,9 @@
   --quiet-bg: #ebe8e1;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --pagefind-ui-scale: 0.9;
-  --pagefind-ui-primary: var(--accent);
-  --pagefind-ui-text: var(--ink);
-  --pagefind-ui-background: var(--paper);
-  --pagefind-ui-border: var(--rule);
-  --pagefind-ui-tag: var(--panel);
-  --pagefind-ui-font: var(--sans);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+/* Dark colors: used when the reader picks Dark, or picks Auto and the system is dark. */
+:root[data-theme="dark"] {
     --ink: #e7e3da;
     --muted: #a8b0b8;
     --paper: #16191c;
@@ -40,6 +33,25 @@
     --info: #9cccf0;
     --info-bg: #1b2d3b;
     --quiet-bg: #2b3036;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+      --ink: #e7e3da;
+      --muted: #a8b0b8;
+      --paper: #16191c;
+      --panel: #22272c;
+      --rule: #3a4148;
+      --accent: #8cc4ee;
+      --accent-ink: #0d1a24;
+      --good: #9fdcb2;
+      --good-bg: #1d3325;
+      --warn: #f1cf86;
+      --warn-bg: #3a2f17;
+      --info: #9cccf0;
+      --info-bg: #1b2d3b;
+      --quiet-bg: #2b3036;
+    color-scheme: dark;
   }
 }
 
@@ -140,3 +152,27 @@ thead th { border-bottom: 2px solid var(--rule); font-weight: 600; }
   .facts { grid-template-columns: 1fr; }
   .facts dd { margin-bottom: 0.5rem; }
 }
+
+/* Pagefind's own stylesheet sets these on :root after ours loads, so set them on the widget itself. */
+.search-box, .pagefind-ui {
+  --pagefind-ui-scale: 0.9;
+  --pagefind-ui-primary: var(--accent);
+  --pagefind-ui-text: var(--ink);
+  --pagefind-ui-background: var(--paper);
+  --pagefind-ui-border: var(--rule);
+  --pagefind-ui-tag: var(--panel);
+  --pagefind-ui-font: var(--sans);
+}
+.pagefind-ui__result-excerpt, .pagefind-ui__result-title, .pagefind-ui__message,
+.pagefind-ui__filter-name, .pagefind-ui__filter-label, .pagefind-ui__search-input { color: var(--ink); }
+.pagefind-ui__result-link { color: var(--accent); }
+.pagefind-ui mark { background: var(--warn-bg); color: var(--ink); outline: 1px solid var(--warn); border-radius: 2px; }
+.pagefind-ui__search-input, .pagefind-ui__search-clear, .pagefind-ui__filter-panel { background: var(--paper); }
+.pagefind-ui__search-clear { color: var(--ink); }
+.pagefind-ui__search-input::placeholder { color: var(--muted); opacity: 1; }
+
+.theme-toggle {
+  font: inherit; font-size: 0.9rem; color: var(--ink); background: transparent;
+  border: 1px solid var(--rule); border-radius: 6px; padding: 0.2rem 0.6rem; cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--ink); }

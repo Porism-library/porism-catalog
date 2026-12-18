@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Apply the saved theme before the page paints, so it never flashes. */
+    try { const t = localStorage.getItem("porism-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <title>{% if title %}{{ title }} · {% endif %}{{ catalog.site.name }}</title>
   <meta name="description" content="{{ description or catalog.site.description }}">
   <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
@@ -21,6 +25,7 @@
           <li><a href="{{ '/wanted/' | url }}"{% if page.url == '/wanted/' %} aria-current="page"{% endif %}>Wanted</a></li>
           <li><a href="{{ '/contribute/' | url }}"{% if page.url == '/contribute/' %} aria-current="page"{% endif %}>Contribute</a></li>
           <li><a href="{{ '/about/' | url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+          <li><button type="button" class="theme-toggle" id="theme-toggle" aria-live="polite">Theme: Auto</button></li>
         </ul>
       </nav>
     </div>
@@ -34,6 +39,24 @@
       <p><a href="https://github.com/{{ catalog.site.repo }}">Source on GitHub</a> · <a href="{{ '/queue/' | url }}">Work queue</a> · <a href="{{ '/feed.xml' | url }}">Feed</a> · <a href="{{ '/about/' | url }}#takedown">Rights and takedown</a></p>
     </div>
   </footer>
+  <script>
+    /* Theme toggle: Auto (follow the system), Light, Dark. */
+    (() => {
+      const btn = document.getElementById("theme-toggle");
+      const order = ["auto", "light", "dark"];
+      const label = { auto: "Auto", light: "Light", dark: "Dark" };
+      let current = document.documentElement.dataset.theme || "auto";
+      const show = () => { btn.textContent = `Theme: ${label[current]}`; btn.title = "Switch between automatic, light and dark colors"; };
+      show();
+      btn.addEventListener("click", () => {
+        current = order[(order.indexOf(current) + 1) % order.length];
+        if (current === "auto") delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = current;
+        try { current === "auto" ? localStorage.removeItem("porism-theme") : localStorage.setItem("porism-theme", current); } catch (e) {}
+        show();
+      });
+    })();
+  </script>
   {% if pagefind %}
   <script src="{{ '/pagefind/pagefind-ui.js' | url }}"></script>
   <script>
