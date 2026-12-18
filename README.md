@@ -1,6 +1,6 @@
 # Porism catalog
 
-The catalog of [Porism](https://github.com/znorwood2/porism-catalog): reviewed PreTeXt editions of public-domain
+The catalog of [Porism](https://github.com/porism-library/porism-catalog): reviewed PreTeXt editions of public-domain
 and openly licensed mathematics, and the queue of volumes waiting to be converted. The site is static, built by
 GitHub Actions and served by GitHub Pages. It links to editions hosted elsewhere and hosts no scans.
 
