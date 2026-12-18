@@ -1,0 +1,21 @@
+name: Claims
+on:
+  issue_comment:
+    types: [created, edited]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: claims-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  claim:
+    if: contains(github.event.issue.labels.*.name, 'job') && github.event.comment.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/claim-bot.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

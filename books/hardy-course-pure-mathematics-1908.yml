@@ -1,0 +1,16 @@
+id: hardy-course-pure-mathematics-1908
+type: book
+title: "A Course of Pure Mathematics"
+edition: First edition
+authors: [G. H. Hardy]
+published: {year: 1908, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["26"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: First edition, 1908.
+scans: []
+status: wanted
+contents: []
+editions: []

@@ -1,0 +1,39 @@
+// A small GitHub REST client for the catalog's Actions. Uses GITHUB_TOKEN and GITHUB_REPOSITORY.
+const API = process.env.GITHUB_API_URL || "https://api.github.com";
+
+export function repoFromEnv() {
+  const [owner, repo] = (process.env.GITHUB_REPOSITORY || "").split("/");
+  if (!owner || !repo) throw new Error("GITHUB_REPOSITORY is not set");
+  return { owner, repo };
+}
+
+export async function gh(method, path, body) {
+  const res = await fetch(`${API}${path}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "porism-catalog-bot",
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!res.ok) throw new Error(`${method} ${path}: ${res.status} ${await res.text()}`);
+  return res.status === 204 ? null : res.json();
+}
+
+// Pages explicitly with per_page=100&page=N until a short page comes back.
+export async function ghAll(path) {
+  const out = [];
+  for (let page = 1; ; page++) {
+    const sep = path.includes("?") ? "&" : "?";
+    const batch = await gh("GET", `${path}${sep}per_page=100&page=${page}`);
+    out.push(...batch);
+    if (batch.length < 100) return out;
+  }
+}
+
+export async function issueComments({ owner, repo }, number) {
+  const all = await ghAll(`/repos/${owner}/${repo}/issues/${number}/comments`);
+  return all.map((c) => ({ id: c.id, user: c.user.login, isBot: c.user.type === "Bot", body: c.body, created_at: c.created_at }));
+}

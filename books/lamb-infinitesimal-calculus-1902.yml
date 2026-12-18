@@ -1,0 +1,31 @@
+id: lamb-infinitesimal-calculus-1902
+type: book
+title: "An Elementary Course of Infinitesimal Calculus"
+authors: [Horace Lamb]
+published: {year: 1902, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["26"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: The scan's catalog record dates it 1902; check the title page for the edition.
+scans:
+  - provider: internet-archive
+    provider_id: cu31924031219375
+    note: Cornell University Library copy.
+survey: {done: false}
+status: in-progress
+contents:
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: Continuity
+    pages: "5-8"
+    status: in-progress
+    note: Art. 4, Perimeter of a Circle, drafted with two figures redrawn in PreFigure.
+editions:
+  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/lamb-infinitesimal-calculus
+    made_with: pdf-to-pretext
+    covers: [ch1]
+    review: {tier: draft}
+    figures: {count: 2, redrawn: 2}

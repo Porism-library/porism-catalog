@@ -1,0 +1,21 @@
+{
+  "name": "porism-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Catalog of reviewed PreTeXt editions of public-domain and openly licensed mathematics",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/validate.mjs && eleventy && pagefind --site _site",
+    "serve": "npm run build && cd _site && python3 -m http.server 8080"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "js-yaml": "^5.6.0",
+    "pagefind": "^1.6.0"
+  }
+}

@@ -1,0 +1,94 @@
+// Checks every record against the schema and the catalog's own rules.
+// Runs on every pull request and before every build. Exit code 1 on any error.
+import fs from "node:fs";
+import path from "node:path";
+import Ajv from "ajv";
+import addFormats from "ajv-formats";
+import { ROOT, loadRaw, tierAtLeast } from "./lib.mjs";
+
+const schema = JSON.parse(fs.readFileSync(path.join(ROOT, "schema/book.schema.json"), "utf8"));
+const ajv = new Ajv({ allErrors: true });
+addFormats(ajv);
+const check = ajv.compile(schema);
+
+const raw = loadRaw();
+const errors = [];
+const warnings = [];
+const err = (file, msg) => errors.push(`${file}: ${msg}`);
+const warn = (file, msg) => warnings.push(`${file}: ${msg}`);
+const ids = new Set();
+
+for (const { file, data: r } of raw.records) {
+  if (!check(r)) {
+    for (const e of check.errors) err(file, `${e.instancePath || "(record)"} ${e.message}`);
+    continue;
+  }
+  const slug = path.basename(file, ".yml");
+  if (r.id !== slug) err(file, `id "${r.id}" must match the file name "${slug}"`);
+  if (ids.has(r.id)) err(file, `duplicate id "${r.id}"`);
+  ids.add(r.id);
+
+  if (r.type === "book" && !r.authors?.length) err(file, "a book needs authors");
+  if (r.type === "journal-volume" && !r.periodical) err(file, "a journal volume needs periodical");
+  if (r.type === "journal-volume") {
+    for (const e of r.contents || []) {
+      if (e.kind === "article" && !e.authors?.length) err(file, `article "${e.id}" needs authors`);
+    }
+  }
+
+  for (const s of r.scans || []) {
+    if (!raw.sources[s.provider]) err(file, `scan provider "${s.provider}" is not in sources.yml`);
+  }
+  if (["scan-ready", "in-progress", "in-review", "listed"].includes(r.status) && !(r.scans || []).length) {
+    err(file, `status "${r.status}" needs at least one scan`);
+  }
+
+  const entryIds = new Set();
+  for (const e of r.contents || []) {
+    if (entryIds.has(e.id)) err(file, `duplicate entry id "${e.id}"`);
+    entryIds.add(e.id);
+  }
+  for (const ed of r.editions || []) {
+    for (const c of ed.covers) if (!entryIds.has(c)) err(file, `edition ${ed.repo} covers unknown entry "${c}"`);
+    if (tierAtLeast(ed.review.tier, "ai-reviewed") && !ed.review.release) {
+      err(file, `edition ${ed.repo} has tier ${ed.review.tier} but names no release`);
+    }
+    if (ed.review.tier === "ai-reviewed" && !ed.review.ai_reviewer) {
+      err(file, `edition ${ed.repo} is ai-reviewed but does not name the ai_reviewer`);
+    }
+    if (ed.figures && ed.figures.redrawn > ed.figures.count) err(file, "figures.redrawn is larger than figures.count");
+  }
+
+  // Listing rules: an entry is listed only once an edition covering it passed the AI review.
+  for (const e of r.contents || []) {
+    if (e.status !== "listed") continue;
+    const ok = (r.editions || []).some(
+      (ed) => ed.covers.includes(e.id) && tierAtLeast(ed.review.tier, "ai-reviewed"),
+    );
+    if (!ok) err(file, `entry "${e.id}" is listed but no edition covering it is ai-reviewed or better`);
+    if (e.rights?.basis === "excluded") err(file, `entry "${e.id}" is listed but its rights are excluded`);
+  }
+  if (r.status === "listed") {
+    if (!(r.contents || []).some((e) => e.status === "listed")) err(file, "a listed volume needs at least one listed entry");
+    if (!r.identifiers?.wikidata) err(file, "a listed volume needs a Wikidata id");
+    if (!r.rights.checked_by?.length) err(file, "a listed volume needs rights.checked_by");
+    if ((r.scans || []).every((s) => s.provider !== "internet-archive" && raw.sources[s.provider]?.fetch !== "auto")) {
+      warn(file, "no publicly fetchable scan; reviewers may not be able to see the pages");
+    }
+  }
+  if (!r.rights.checked_by?.length && r.status !== "wanted") warn(file, "rights not yet confirmed by a rights checker");
+  if (r.rights.basis === "us-published-before-1931" && r.published.year >= 1931) {
+    err(file, `published ${r.published.year}, so the basis us-published-before-1931 cannot apply`);
+  }
+}
+
+for (const id of raw.curated) if (!ids.has(id)) errors.push(`curated.yml: unknown record "${id}"`);
+for (const [key, s] of Object.entries(raw.sources)) {
+  if (!["auto", "manual"].includes(s.fetch)) errors.push(`sources.yml: ${key} needs fetch: auto or manual`);
+  if (!s.item_url?.includes("{id}")) errors.push(`sources.yml: ${key} item_url needs {id}`);
+}
+
+for (const w of warnings) console.warn(`warning  ${w}`);
+for (const e of errors) console.error(`error    ${e}`);
+console.log(`${raw.records.length} records, ${errors.length} errors, ${warnings.length} warnings`);
+process.exit(errors.length ? 1 : 0);

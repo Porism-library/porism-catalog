@@ -1,0 +1,15 @@
+id: dedekind-stetigkeit-1872
+type: book
+title: "Stetigkeit und irrationale Zahlen"
+authors: [Richard Dedekind]
+published: {year: 1872, place: Braunschweig, publisher: Vieweg}
+language: de
+subjects: ["26", "01"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: Published 1872.
+scans: []
+status: wanted
+contents: []
+editions: []

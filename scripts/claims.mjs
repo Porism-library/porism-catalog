@@ -1,0 +1,103 @@
+// Job claims, worked out from an issue's comment history.
+//
+// Workers claim jobs by commenting on the job's issue:
+//   /claim              take the job (first valid claim wins)
+//   /renew              extend your lease
+//   /release [note]     give the job back, with an optional progress note
+//   /submit <PR link>   hand in the work; the job moves to in-review
+//
+// The state is never stored anywhere else: replaying the comments in the order GitHub
+// recorded them always gives the same answer, so two workers that claim at once are
+// settled by comment order, not by which Action run finishes first.
+
+export const LEASE_HOURS = 48;
+const HOUR = 3600 * 1000;
+
+const COMMAND = /^\s*\/(claim|renew|release|submit)\b(.*)$/im;
+
+export function parseCommand(body) {
+  const m = COMMAND.exec(body || "");
+  if (!m) return null;
+  return { verb: m[1].toLowerCase(), arg: m[2].trim() };
+}
+
+// comments: [{ user: "login", body: "...", created_at: ISO string }] in any order.
+// now: a Date. Returns the claim state at `now` and a log of what each command did.
+export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS) {
+  const lease = leaseHours * HOUR;
+  const sorted = [...comments].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
+  let state = { status: "open", by: null, since: null, expires: null, pr: null, note: null };
+  const log = [];
+  const expired = (t) => state.status === "claimed" && t >= Date.parse(state.expires);
+
+  for (const c of sorted) {
+    const cmd = parseCommand(c.body);
+    if (!cmd) continue;
+    const t = Date.parse(c.created_at);
+    if (expired(t)) {
+      log.push({ at: state.expires, user: state.by, result: "lease lapsed" });
+      state = { status: "open", by: null, since: null, expires: null, pr: null, note: state.note };
+    }
+    const mine = state.by === c.user;
+    switch (cmd.verb) {
+      case "claim":
+        if (state.status === "open") {
+          state = { status: "claimed", by: c.user, since: c.created_at, expires: new Date(t + lease).toISOString(), pr: null, note: state.note };
+          log.push({ at: c.created_at, user: c.user, result: "claimed" });
+        } else {
+          log.push({ at: c.created_at, user: c.user, result: `refused: ${state.status} by ${state.by}` });
+        }
+        break;
+      case "renew":
+        if (state.status === "claimed" && mine) {
+          state.expires = new Date(t + lease).toISOString();
+          log.push({ at: c.created_at, user: c.user, result: "renewed" });
+        } else log.push({ at: c.created_at, user: c.user, result: "refused: not the holder" });
+        break;
+      case "release":
+        if (state.status === "claimed" && mine) {
+          state = { status: "open", by: null, since: null, expires: null, pr: null, note: cmd.arg || null };
+          log.push({ at: c.created_at, user: c.user, result: "released" });
+        } else log.push({ at: c.created_at, user: c.user, result: "refused: not the holder" });
+        break;
+      case "submit": {
+        const pr = /https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+/.exec(cmd.arg)?.[0];
+        if (state.status === "claimed" && mine && pr) {
+          state = { ...state, status: "submitted", expires: null, pr };
+          log.push({ at: c.created_at, user: c.user, result: "submitted" });
+        } else {
+          log.push({ at: c.created_at, user: c.user, result: pr ? "refused: not the holder" : "refused: no pull request link" });
+        }
+        break;
+      }
+    }
+  }
+  if (expired(now.getTime())) {
+    log.push({ at: state.expires, user: state.by, result: "lease lapsed" });
+    state = { status: "open", by: null, since: null, expires: null, pr: null, note: state.note };
+  }
+  return { state, log };
+}
+
+// The bot's status comment. Workers read the first line to learn who holds the job.
+export const STATUS_MARKER = "<!-- porism-claim-status -->";
+
+export function statusComment({ state, log }) {
+  const head = {
+    open: "**Open.** Comment `/claim` to take this job.",
+    claimed: `**Claimed by @${state.by}** until ${state.expires}. Renew with \`/renew\`; give it back with \`/release\`.`,
+    submitted: `**Submitted by @${state.by}**: ${state.pr}. Waiting for review.`,
+  }[state.status];
+  const rows = log.slice(-10).map((l) => `| ${l.at} | ${l.user ? "@" + l.user : ""} | ${l.result} |`);
+  return [
+    STATUS_MARKER,
+    head,
+    state.note ? `\nLast progress note: ${state.note}` : "",
+    "\n<details><summary>Recent claim activity</summary>\n",
+    "| Time (UTC) | Who | Result |",
+    "| --- | --- | --- |",
+    ...rows,
+    "\n</details>",
+    `\n<!-- porism-state ${JSON.stringify(state)} -->`,
+  ].join("\n");
+}

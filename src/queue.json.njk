@@ -1,0 +1,5 @@
+---
+permalink: /queue.json
+eleventyExcludeFromCollections: true
+---
+{{ { "schema_version": 1, "generated": catalog.generated, "about": "Open jobs for Porism workers. Claim a job with a /claim comment on its issue; see the contribute page.", "jobs": catalog.queue } | json | safe }}

@@ -1,0 +1,7 @@
+# Site settings. Change these when the project's name or home moves.
+name: Porism
+tagline: Classic mathematics, made accessible
+description: A catalog of reviewed PreTeXt editions of public-domain and openly licensed mathematics, and the queue of books waiting to be converted.
+url: https://znorwood2.github.io/porism-catalog
+repo: znorwood2/porism-catalog
+contact: ""   # takedown and rights contact address, to be set before launch

@@ -1,0 +1,70 @@
+name: Request a book or journal volume
+description: Ask for a public-domain or openly licensed math book, journal volume, or article to be converted to PreTeXt.
+title: "[request] "
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A maintainer checks the rights before any work starts. Give requests you care about a 👍 so they rise in the queue.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you requesting?
+      options:
+        - A book
+        - A journal volume
+        - One article in a journal volume
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: For an article, give the article's title and the journal below.
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+  - type: input
+    id: publication
+    attributes:
+      label: Publication details
+      description: Edition, year, place and publisher; or journal, volume and pages.
+      placeholder: "2nd edition, Cambridge University Press, 1915"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: English
+  - type: textarea
+    id: scan
+    attributes:
+      label: Open scan, if you know one
+      description: A link at the Internet Archive, HathiTrust, Google Books, GDZ, Gallica, or another library. If you have your own scan, upload it to the Internet Archive first and link it here.
+  - type: dropdown
+    id: rights
+    attributes:
+      label: Why is it free to convert?
+      options:
+        - Published before 1931
+        - It carries a CC0, CC BY, or CC BY-SA license
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters (optional)
+      description: Helps the maintainers set priorities.
+  - type: checkboxes
+    id: certify
+    attributes:
+      label: Certification
+      options:
+        - label: To the best of my knowledge the work is in the US public domain or openly licensed, and any scan I linked comes from a library or archive, not a publisher's restricted copy.
+          required: true

@@ -1,0 +1,31 @@
+id: dickson-linear-groups-1901
+type: book
+title: "Linear Groups"
+subtitle: "With an Exposition of the Galois Field Theory"
+authors: [Leonard Eugene Dickson]
+published: {year: 1901, place: Leipzig, publisher: Teubner}
+language: en
+subjects: ["20", "12"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: Published 1901 (title page).
+scans:
+  - provider: internet-archive
+    provider_id: lineargroupswith00dickrich
+    note: University of California Libraries copy, scanned from microfilm. The poorest scan of the test set.
+survey: {done: false}
+status: in-progress
+contents:
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: Definition and Properties of Finite Fields
+    pages: "3-4"
+    status: in-progress
+    note: Articles 1 to 4 drafted.
+editions:
+  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/dickson-linear-groups
+    made_with: pdf-to-pretext
+    covers: [ch1]
+    review: {tier: draft}

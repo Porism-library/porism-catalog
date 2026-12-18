@@ -1,0 +1,22 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ catalog.site.name }}: newly listed editions</title>
+  <subtitle>{{ catalog.site.description }}</subtitle>
+  <link href="{{ catalog.site.url }}/feed.xml" rel="self"/>
+  <link href="{{ catalog.site.url }}/"/>
+  <id>{{ catalog.site.url }}/</id>
+  <updated>{{ catalog.generated }}</updated>
+  {%- for b in catalog.books | byStatus("listed") %}
+  <entry>
+    <title>{{ b.title }}</title>
+    <link href="{{ catalog.site.url }}{{ b.url }}"/>
+    <id>{{ catalog.site.url }}{{ b.url }}</id>
+    <updated>{{ catalog.generated }}</updated>
+    <summary>{{ b.authors | authorList }}, {{ b.published.year }}. {{ b.listedEntries }} entries listed.</summary>
+  </entry>
+  {%- endfor %}
+</feed>

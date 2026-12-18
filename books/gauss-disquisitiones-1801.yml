@@ -1,0 +1,30 @@
+id: gauss-disquisitiones-1801
+type: book
+title: "Disquisitiones Arithmeticae"
+authors: [Carl Friedrich Gauss]
+published: {year: 1801, place: Leipzig, publisher: Fleischer}
+language: la
+subjects: ["11"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: Published 1801.
+scans:
+  - provider: internet-archive
+    provider_id: disquisitionesa00gaus
+    note: Smithsonian Libraries copy. Worn type and foxed paper; OCR got about 1 word in 5 wrong.
+survey: {done: false}
+status: in-progress
+contents:
+  - id: sectio1
+    kind: chapter
+    number: "Sectio Prima"
+    title: De numerorum congruentia in genere
+    pages: "1-4"
+    status: in-progress
+    note: Articles 1 to 5 drafted, every line read on the image.
+editions:
+  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/gauss-disquisitiones
+    made_with: pdf-to-pretext
+    covers: [sectio1]
+    review: {tier: draft}

@@ -1,0 +1,35 @@
+---
+layout: base.njk
+pagefind: true
+pagefindFilters: false
+---
+<section class="hero">
+  <h1>{{ catalog.site.name }}</h1>
+  <p class="lede">Classic mathematics in an accessible form. {{ catalog.site.name }} lists PreTeXt editions of public-domain and openly licensed books and journal volumes, each checked against its original scan, and keeps the queue of what volunteers are converting next.</p>
+  <ul class="stats" aria-label="Catalog at a glance">
+    <li><strong>{{ catalog.counts.listed }}</strong> listed</li>
+    <li><strong>{{ catalog.counts.working }}</strong> in progress</li>
+    <li><strong>{{ catalog.counts.wanted }}</strong> wanted</li>
+  </ul>
+  <div id="search" class="search-box"></div>
+</section>
+
+<section aria-labelledby="listed-h">
+  <h2 id="listed-h">Listed editions</h2>
+  {% set listed = catalog.books | byStatus("listed") %}
+  {% if listed.length %}
+  <ul class="book-list">{% for b in listed %}{% include "book-row.njk" %}{% endfor %}</ul>
+  {% else %}
+  <p class="empty">Nothing is listed yet. An edition is listed once an independent AI reviewer has checked every page against the scan. The volumes below are on their way.</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="working-h">
+  <h2 id="working-h">In progress</h2>
+  <ul class="book-list">{% for b in catalog.books | byStatus("scan-ready", "in-progress", "in-review") %}{% include "book-row.njk" %}{% endfor %}</ul>
+</section>
+
+<section aria-labelledby="help-h" class="callout">
+  <h2 id="help-h">Help build the library</h2>
+  <p><a href="https://github.com/{{ catalog.site.repo }}/issues/new?template=request.yml">Request a book or journal volume</a>, proofread a draft against its scan, or lend spare Claude or ChatGPT usage to the conversion worker. <a href="{{ '/contribute/' | url }}">How to contribute</a>.</p>
+</section>

@@ -1,0 +1,159 @@
+// Loads the catalog's YAML files and derives what the site and the worker queue need.
+// Used by scripts/validate.mjs and by the site build (src/_data/catalog.js).
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import * as yaml from "js-yaml";
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+const readYaml = (rel) => yaml.load(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+
+export const STATUS_ORDER = ["wanted", "scan-ready", "in-progress", "in-review", "listed", "withdrawn"];
+export const TIER_ORDER = ["draft", "ai-reviewed", "proofread", "verified"];
+export const STATUS_LABEL = {
+  "wanted": "Wanted",
+  "scan-ready": "Scan ready",
+  "in-progress": "In progress",
+  "in-review": "In review",
+  "listed": "Listed",
+  "withdrawn": "Withdrawn",
+};
+export const TIER_LABEL = {
+  "draft": "Draft",
+  "ai-reviewed": "AI-checked",
+  "proofread": "Proofread",
+  "verified": "Verified",
+};
+export const RIGHTS_LABEL = {
+  "us-published-before-1931": "Public domain in the US (published before 1931)",
+  "cc0": "CC0 (public domain dedication)",
+  "cc-by": "CC BY",
+  "cc-by-sa": "CC BY-SA",
+  "excluded": "Excluded",
+};
+export const LANGUAGE_LABEL = {
+  en: "English", de: "German", fr: "French", la: "Latin", it: "Italian",
+  es: "Spanish", ru: "Russian", nl: "Dutch", sv: "Swedish", pt: "Portuguese",
+};
+
+export const tierAtLeast = (tier, min) => TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf(min);
+
+export function loadRaw() {
+  const dir = path.join(ROOT, "books");
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".yml")).sort();
+  const records = files.map((f) => ({ file: `books/${f}`, data: readYaml(`books/${f}`) }));
+  return {
+    records,
+    sources: readYaml("sources.yml"),
+    curated: readYaml("curated.yml") || [],
+    msc: readYaml("msc.yml"),
+    site: readYaml("site.yml"),
+  };
+}
+
+// The best review tier that covers an entry, across all editions.
+function entryTier(record, entryId) {
+  let best = null;
+  for (const ed of record.editions || []) {
+    if (!(ed.covers || []).includes(entryId)) continue;
+    if (best === null || tierAtLeast(ed.review.tier, best)) best = ed.review.tier;
+  }
+  return best;
+}
+
+export function scanLink(sources, scan) {
+  const src = sources[scan.provider];
+  if (!src) return null;
+  return src.item_url.replace("{id}", scan.provider_id);
+}
+
+export function priorityOf(record, curated) {
+  const rank = curated.indexOf(record.id);
+  if (rank >= 0) return 1000 - rank;           // curated picks first
+  return record.request?.votes ?? 0;           // then votes
+}
+
+// Everything the site needs about one record, computed once.
+export function enrich(record, raw) {
+  const { sources, curated, msc } = raw;
+  const contents = (record.contents || []).map((e) => ({
+    ...e,
+    tier: entryTier(record, e.id),
+    statusLabel: STATUS_LABEL[e.status],
+  }));
+  const bestTier = (record.editions || []).reduce(
+    (best, ed) => (best === null || tierAtLeast(ed.review.tier, best) ? ed.review.tier : best),
+    null,
+  );
+  // A journal volume has no authors of its own; its articles do.
+  const authors = record.authors || [];
+  const articleAuthors = [...new Set(contents.flatMap((e) => e.authors || []))];
+  return {
+    ...record,
+    authors,
+    articleAuthors,
+    contents,
+    url: `/books/${record.id}/`,
+    statusLabel: STATUS_LABEL[record.status],
+    bestTier,
+    bestTierLabel: bestTier ? TIER_LABEL[bestTier] : null,
+    rightsLabel: RIGHTS_LABEL[record.rights.basis],
+    languageLabel: LANGUAGE_LABEL[record.language] || record.language,
+    decade: `${Math.floor(record.published.year / 10) * 10}s`,
+    subjectLabels: (record.subjects || []).map((c) => ({ code: c, name: msc[c.slice(0, 2)] || c })),
+    scans: (record.scans || []).map((s) => ({
+      ...s,
+      link: scanLink(sources, s),
+      providerName: sources[s.provider]?.name || s.provider,
+      fetch: sources[s.provider]?.fetch,
+    })),
+    editions: (record.editions || []).map((ed) => ({ ...ed, tierLabel: TIER_LABEL[ed.review.tier] })),
+    listedEntries: contents.filter((e) => e.status === "listed").length,
+    priority: priorityOf(record, curated),
+    curated: curated.includes(record.id),
+  };
+}
+
+// The open jobs a worker may claim. Claims come from issue comments and are added
+// by the queue Action; a build from the records alone has no claims.
+export function buildQueue(books) {
+  const jobs = [];
+  const active = ["scan-ready", "in-progress", "in-review"];
+  for (const b of books) {
+    if (!active.includes(b.status)) continue;
+    const scan = b.scans.find((s) => s.fetch === "auto") || b.scans[0];
+    if (!scan) continue;
+    const base = {
+      book_id: b.id,
+      book_type: b.type,
+      title: b.title,
+      language: b.language,
+      rights_basis: b.rights.basis,
+      priority: b.priority,
+      scan: {
+        provider: scan.provider,
+        provider_id: scan.provider_id,
+        url: scan.link,
+        fetch: scan.fetch,
+        sha256: scan.sha256 || null,
+      },
+      claim: null,
+    };
+    if (!b.survey?.done) {
+      jobs.push({ job_id: `${b.id}/survey`, kind: "survey", issue: b.survey?.issue ?? b.request?.issue ?? null, depends_on: [], ...base });
+      continue; // entry jobs wait for the survey
+    }
+    for (const e of b.contents) {
+      const entryBase = { ...base, entry_id: e.id, entry_type: e.kind, entry_title: e.title, page_range: e.pages || null, issue: e.issue ?? null };
+      if (e.status === "wanted") jobs.push({ job_id: `${b.id}/${e.id}`, kind: "entry", depends_on: [], ...entryBase });
+      if (e.status === "in-review") jobs.push({ job_id: `${b.id}/${e.id}/review`, kind: "review", depends_on: [], ...entryBase });
+    }
+    for (const ed of b.editions) {
+      if (ed.figures && ed.figures.redrawn < ed.figures.count) {
+        jobs.push({ job_id: `${b.id}/figures`, kind: "figures", issue: null, depends_on: [], repo: ed.repo, ...base });
+      }
+    }
+  }
+  return jobs.sort((a, b) => b.priority - a.priority || a.job_id.localeCompare(b.job_id));
+}

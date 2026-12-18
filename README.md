@@ -1,0 +1,73 @@
+# Porism catalog
+
+The catalog of [Porism](https://github.com/znorwood2/porism-catalog): reviewed PreTeXt editions of public-domain
+and openly licensed mathematics, and the queue of volumes waiting to be converted. The site is static, built by
+GitHub Actions and served by GitHub Pages. It links to editions hosted elsewhere and hosts no scans.
+
+**Status: prototype.** The 12 records are real volumes. Ten are the worked examples on the `ocr-for-scans` branch of
+[znorwood2/pdf-to-pretext](https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples), each a draft of
+a few pages; two are wanted books with no scan yet. Nothing is listed, because nothing has had its AI review.
+
+## How it is organized
+
+| Path | What it holds |
+| --- | --- |
+| `books/<id>.yml` | One record per volume: a book or one journal volume. Chapters or articles are entries in `contents`. |
+| `schema/book.schema.json` | The record format, with a description of every field. |
+| `sources.yml` | The scan providers workers may use, each `fetch: auto` or `fetch: manual`. |
+| `curated.yml` | The maintainers' most-wanted list, highest priority first. |
+| `msc.yml` | Names of the top-level MSC2020 subjects, for browsing. |
+| `site.yml` | Site name, URL, repository and contact address. |
+| `scripts/` | Validation, the work queue, and the claim bot. |
+| `src/` | Site templates (Eleventy, Nunjucks) and the stylesheet. |
+| `.github/` | Request form, CODEOWNERS, and the three workflows. |
+
+## Work locally
+
+```sh
+npm install
+npm test            # claim logic
+npm run validate    # every record against the schema and the catalog's rules
+npm run serve       # build into _site/ and serve it at http://localhost:8080
+```
+
+Search needs the built site served over HTTP (Pagefind loads its index with `fetch`), so open the served site,
+not the files.
+
+## What the site publishes
+
+- A page per volume, a browse table, the wanted list, and in-browser search with filters
+  ([Pagefind](https://pagefind.app)).
+- `queue.json`: the open jobs for workers, with each job's issue number and current claim.
+- `catalog.json` and `catalog.csv`: every record, CC0.
+- `feed.xml`: an Atom feed of newly listed volumes.
+
+## Requests, jobs and claims
+
+People request volumes with the issue form. A maintainer checks the rights and adds a record.
+
+`scripts/sync-jobs.mjs` runs on every push to `main` and hourly. It opens one issue (label `job`) for every job in the
+queue, closes issues whose job has left the queue, and records each job's claim for `queue.json`.
+
+Workers claim jobs by commenting on the job's issue: `/claim`, `/renew` (at least every 6 hours), `/release <note>`,
+`/submit <pull request link>`. `scripts/claim-bot.mjs` replays the whole comment history on every comment, so the
+first claim in comment order always wins, and keeps one status comment naming the holder. A lease lasts 48 hours.
+
+## Listing rules
+
+Enforced by `scripts/validate.mjs`:
+
+- An entry is listed only when an edition covering it is at least `ai-reviewed`, with the release it applies to and
+  the AI reviewer named.
+- A listed volume needs a Wikidata id and a rights checker's name.
+- `us-published-before-1931` cannot be used for a volume published in 1931 or later.
+
+## Decisions this prototype follows
+
+From the catalog plan, all marked decided except licenses: the record unit is the volume; version 1 accepts works
+published before 1931 plus CC0, CC BY and CC BY-SA; listing follows one adversarial AI review, with human proofreading
+and verification as later badges; editions live in a shared organization; YAML records plus issues are the source of
+truth; user-provided scans go to the Internet Archive first.
+
+Things to settle before launch: the takedown contact in `site.yml`, the organization that will hold editions, and the
+licenses (code here is MIT; catalog data is intended to be CC0).

@@ -1,0 +1,8 @@
+---
+permalink: /catalog.csv
+eleventyExcludeFromCollections: true
+---
+id,type,title,authors,year,place,publisher,language,subjects,rights_basis,status,best_tier,scan_provider,scan_id,url
+{% for b in catalog.books -%}
+{{ b.id | csvCell }},{{ b.type | csvCell }},{{ b.title | csvCell }},{{ b.authors | csvCell }},{{ b.published.year }},{{ b.published.place | csvCell }},{{ b.published.publisher | csvCell }},{{ b.language }},{{ b.subjects | csvCell }},{{ b.rights.basis }},{{ b.status }},{{ b.bestTier | csvCell }},{{ (b.scans[0].provider if b.scans.length else "") | csvCell }},{{ (b.scans[0].provider_id if b.scans.length else "") | csvCell }},{{ catalog.site.url }}{{ b.url }}
+{% endfor %}

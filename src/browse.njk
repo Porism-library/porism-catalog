@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: Browse
+permalink: /browse/
+---
+<h1>Browse the catalog</h1>
+<p>All {{ catalog.counts.total }} volumes, listed or not, in title order. <a href="{{ '/search/' | url }}">Search</a> to filter by subject, language, decade or status.</p>
+<div class="table-scroll">
+<table class="browse">
+  <thead><tr><th scope="col">Title</th><th scope="col">Authors</th><th scope="col">Year</th><th scope="col">Language</th><th scope="col">Subjects</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+  {% for b in catalog.books %}
+    <tr>
+      <td><a href="{{ b.url | url }}"><cite lang="{{ b.language }}">{{ b.title }}</cite></a>{% if b.type == "journal-volume" %} <span class="muted">(journal volume)</span>{% endif %}</td>
+      <td>{% if b.type == "journal-volume" %}<span class="muted">Articles by {{ b.articleAuthors | authorList }}</span>{% else %}{{ b.authors | authorList }}{% endif %}</td>
+      <td>{{ b.published.year }}</td>
+      <td>{{ b.languageLabel }}</td>
+      <td>{% for s in b.subjectLabels %}{{ s.name }}{% if not loop.last %}; {% endif %}{% endfor %}</td>
+      <td><span class="badge status-{{ b.status }}">{{ b.statusLabel }}</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>

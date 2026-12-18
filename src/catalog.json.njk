@@ -1,0 +1,5 @@
+---
+permalink: /catalog.json
+eleventyExcludeFromCollections: true
+---
+{{ { "license": "CC0-1.0", "generated": catalog.generated, "records": catalog.records } | json | safe }}

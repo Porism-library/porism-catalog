@@ -1,0 +1,31 @@
+id: whittaker-watson-modern-analysis-1915
+type: book
+title: "A Course of Modern Analysis"
+edition: Second edition
+authors: [E. T. Whittaker, G. N. Watson]
+published: {year: 1915, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["30", "33", "40"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: Second edition, 1915.
+scans:
+  - provider: internet-archive
+    provider_id: courseofmodernan00whituoft
+    note: University of Toronto copy.
+survey: {done: false}
+status: in-progress
+contents:
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: The Theory of Convergence
+    pages: "11-12"
+    status: in-progress
+    note: Sections 2·1 to 2·2 drafted.
+editions:
+  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/whittaker-watson-modern-analysis
+    made_with: pdf-to-pretext
+    covers: [ch2]
+    review: {tier: draft}

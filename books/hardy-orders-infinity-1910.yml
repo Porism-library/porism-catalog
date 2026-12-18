@@ -1,0 +1,32 @@
+id: hardy-orders-infinity-1910
+type: book
+title: "Orders of Infinity"
+subtitle: "The 'Infinitärcalcül' of Paul du Bois-Reymond"
+authors: [G. H. Hardy]
+series: Cambridge Tracts in Mathematics and Mathematical Physics 12
+published: {year: 1910, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["26"]
+identifiers: {gutenberg: "38079"}
+rights:
+  basis: us-published-before-1931
+  evidence: Published 1910 (title page).
+scans:
+  - provider: internet-archive
+    provider_id: cu31924001523426
+    note: Cornell University Library copy.
+survey: {done: false}
+status: in-progress
+contents:
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: Introduction
+    pages: "1-4"
+    status: in-progress
+    note: Articles 1 to 3 drafted as the first test of OCR on a scan. Gutenberg ebook 38079 has a LaTeX edition usable as a scoring key.
+editions:
+  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/hardy-orders-of-infinity
+    made_with: pdf-to-pretext
+    covers: [ch1]
+    review: {tier: draft}

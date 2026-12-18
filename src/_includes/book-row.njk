@@ -1,0 +1,5 @@
+<li class="book-row">
+  <a class="book-title" href="{{ b.url | url }}"><cite lang="{{ b.language }}">{{ b.title }}</cite></a>
+  <span class="book-meta">{% if b.type == "journal-volume" %}Journal volume, {{ b.contents.length }} article{{ "" if b.contents.length == 1 else "s" }} so far{% else %}{{ b.authors | authorList }}{% endif %}, {{ b.published.year }}</span>
+  <span class="badge status-{{ b.status }}">{{ b.statusLabel }}</span>{% if b.bestTier and b.bestTier != "draft" %} <span class="badge tier-{{ b.bestTier }}">{{ b.bestTierLabel }}</span>{% endif %}
+</li>

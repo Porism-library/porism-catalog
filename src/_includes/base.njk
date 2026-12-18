@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ catalog.site.name }}</title>
+  <meta name="description" content="{{ description or catalog.site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+  <link rel="alternate" type="application/atom+xml" title="Newly listed editions" href="{{ '/feed.xml' | url }}">
+  {% if pagefind %}<link rel="stylesheet" href="{{ '/pagefind/pagefind-ui.css' | url }}">{% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | url }}"><span class="brand-name">{{ catalog.site.name }}</span><span class="brand-tag">{{ catalog.site.tagline }}</span></a>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="{{ '/browse/' | url }}"{% if page.url == '/browse/' %} aria-current="page"{% endif %}>Browse</a></li>
+          <li><a href="{{ '/search/' | url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>Search</a></li>
+          <li><a href="{{ '/wanted/' | url }}"{% if page.url == '/wanted/' %} aria-current="page"{% endif %}>Wanted</a></li>
+          <li><a href="{{ '/contribute/' | url }}"{% if page.url == '/contribute/' %} aria-current="page"{% endif %}>Contribute</a></li>
+          <li><a href="{{ '/about/' | url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>{{ catalog.site.name }} lists editions hosted elsewhere and hosts no scans. Catalog data is <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: download it as <a href="{{ '/catalog.json' | url }}">JSON</a> or <a href="{{ '/catalog.csv' | url }}">CSV</a>.</p>
+      <p><a href="https://github.com/{{ catalog.site.repo }}">Source on GitHub</a> · <a href="{{ '/queue.json' | url }}">Work queue</a> · <a href="{{ '/feed.xml' | url }}">Feed</a> · <a href="{{ '/about/' | url }}#takedown">Rights and takedown</a></p>
+    </div>
+  </footer>
+  {% if pagefind %}
+  <script src="{{ '/pagefind/pagefind-ui.js' | url }}"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const ui = new PagefindUI({
+        element: "#search",
+        showSubResults: false,
+        showImages: false,
+        resetStyles: false,
+        {% if pagefindFilters == false %}showEmptyFilters: false, openFilters: [],{% else %}openFilters: ["Status", "Subject"],{% endif %}
+        translations: { placeholder: "Search titles, authors, subjects" }
+      });
+      const q = new URLSearchParams(location.search).get("q");
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+  {% endif %}
+</body>
+</html>

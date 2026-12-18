@@ -1,0 +1,42 @@
+# Scan providers the catalog accepts. Workers fetch only from these.
+# fetch: auto   = a worker may download through the provider's API.
+# fetch: manual = a volunteer downloads in a browser and gives the worker the file;
+#                 the worker checks it against the sha256 in the record.
+# Change this list by pull request; it needs a maintainer's review (CODEOWNERS).
+internet-archive:
+  name: Internet Archive
+  fetch: auto
+  item_url: "https://archive.org/details/{id}"
+  notes: Public API. Also where user-provided scans are uploaded before listing.
+hathitrust:
+  name: HathiTrust
+  fetch: manual
+  item_url: "https://babel.hathitrust.org/cgi/pt?id={id}"
+  notes: Its acceptable-use policy forbids automated downloads of page images. Use it for rights codes and finding copies.
+google-books:
+  name: Google Books
+  fetch: manual
+  item_url: "https://books.google.com/books?id={id}"
+gdz:
+  name: Göttingen Digitization Center (GDZ)
+  fetch: manual
+  item_url: "https://gdz.sub.uni-goettingen.de/id/{id}"
+  notes: IIIF; can become auto once its terms are checked.
+gallica:
+  name: Gallica (Bibliothèque nationale de France)
+  fetch: manual
+  item_url: "https://gallica.bnf.fr/ark:/12148/{id}"
+  notes: IIIF; can become auto once its terms are checked.
+cornell-math:
+  name: Cornell Historical Math Monographs
+  fetch: manual
+  item_url: "https://ecommons.cornell.edu/handle/{id}"
+michigan-hmc:
+  name: University of Michigan Historical Math Collection
+  fetch: manual
+  item_url: "https://quod.lib.umich.edu/u/umhistmath/{id}"
+gutenberg:
+  name: Project Gutenberg
+  fetch: auto
+  item_url: "https://www.gutenberg.org/ebooks/{id}"
+  notes: Proofread text, sometimes LaTeX. A transcription source, not a scan.

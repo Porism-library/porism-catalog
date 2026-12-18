@@ -1,0 +1,208 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://porism.example/schema/book.schema.json",
+  "title": "Porism catalog record",
+  "description": "One record per volume: a printed book or one journal volume. Its chapters or articles are entries in `contents`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "title", "published", "language", "rights", "status"],
+  "properties": {
+    "id": {
+      "description": "Readable slug, the same as the file name: author-short-title-year.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "type": { "enum": ["book", "journal-volume"] },
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
+    "edition": { "type": "string" },
+    "authors": {
+      "description": "Required for books. Journal volumes put authors on each article.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "series": { "type": "string" },
+    "periodical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "volume"],
+      "properties": {
+        "title": { "type": "string" },
+        "series": { "type": "string" },
+        "volume": { "type": "string" },
+        "issue": { "type": "string" },
+        "wikidata": { "$ref": "#/definitions/qid" }
+      }
+    },
+    "published": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year"],
+      "properties": {
+        "year": { "type": "integer", "minimum": 1400, "maximum": 2100 },
+        "place": { "type": "string" },
+        "publisher": { "type": "string" }
+      }
+    },
+    "language": {
+      "description": "ISO 639-1 code of the main language, such as en, de, fr, la.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}$"
+    },
+    "subjects": {
+      "description": "MSC2020 codes. Two digits for the top level, or a full code such as 26A12.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[0-9]{2}([A-Z-]([0-9]{2}|xx))?$" }
+    },
+    "identifiers": { "$ref": "#/definitions/identifiers" },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basis", "evidence"],
+      "properties": {
+        "basis": {
+          "description": "Why the volume may be converted and shared. Version 1 accepts pre-1931 US publication and three open licenses.",
+          "enum": ["us-published-before-1931", "cc0", "cc-by", "cc-by-sa"]
+        },
+        "evidence": { "type": "string", "minLength": 1 },
+        "checked_by": { "type": "array", "items": { "type": "string" } },
+        "checked_on": { "type": "string", "format": "date" }
+      }
+    },
+    "scans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider", "provider_id"],
+        "properties": {
+          "provider": { "description": "A key of sources.yml.", "type": "string" },
+          "provider_id": { "type": "string" },
+          "pages": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "quality": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "dpi": { "type": "integer" },
+              "gate": { "enum": ["pass", "fail", "not-run"] },
+              "report": { "type": "string", "format": "uri" }
+            }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issue": { "type": "integer", "minimum": 1 },
+        "requested_by": { "type": "string" },
+        "votes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "survey": {
+      "description": "Whether the whole-volume survey (manifest and list of entries) is done.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "done": { "type": "boolean" },
+        "issue": { "type": "integer" }
+      }
+    },
+    "status": { "$ref": "#/definitions/status" },
+    "contents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "title", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "kind": { "enum": ["chapter", "article", "part", "appendix", "front-matter"] },
+          "number": { "type": "string" },
+          "title": { "type": "string" },
+          "authors": { "type": "array", "items": { "type": "string" } },
+          "pages": { "type": "string" },
+          "identifiers": { "$ref": "#/definitions/identifiers" },
+          "rights": {
+            "description": "Overrides the volume's rights for this entry only.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["basis", "evidence"],
+            "properties": {
+              "basis": { "enum": ["us-published-before-1931", "cc0", "cc-by", "cc-by-sa", "excluded"] },
+              "evidence": { "type": "string" }
+            }
+          },
+          "status": { "$ref": "#/definitions/status" },
+          "issue": { "type": "integer" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "editions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["repo", "made_with", "covers", "review"],
+        "properties": {
+          "repo": { "type": "string", "format": "uri" },
+          "html": { "type": "string", "format": "uri" },
+          "pdf": { "type": "string", "format": "uri" },
+          "made_with": { "enum": ["worker", "pdf-to-pretext", "hand", "other"] },
+          "markup_license": { "type": "string" },
+          "covers": {
+            "description": "Ids of the entries in `contents` that this edition holds.",
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "review": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tier"],
+            "properties": {
+              "tier": { "enum": ["draft", "ai-reviewed", "proofread", "verified"] },
+              "release": { "description": "The git tag the review applies to.", "type": "string" },
+              "pages_checked_by_people": { "type": "string" },
+              "ai_reviewer": { "description": "Model and session or run that did the AI review.", "type": "string" },
+              "reviewers": { "type": "array", "items": { "type": "string" } },
+              "date": { "type": "string", "format": "date" }
+            }
+          },
+          "figures": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "count": { "type": "integer", "minimum": 0 },
+              "redrawn": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "qid": { "type": "string", "pattern": "^Q[0-9]+$" },
+    "status": {
+      "description": "wanted: rights checked, no usable scan yet. scan-ready: a scan passed the quality gate. in-progress: jobs open. in-review: waiting for the AI review. listed: shown in the catalog. withdrawn: taken down.",
+      "enum": ["wanted", "scan-ready", "in-progress", "in-review", "listed", "withdrawn"]
+    },
+    "identifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wikidata": { "$ref": "#/definitions/qid" },
+        "zbmath": { "type": "string" },
+        "jfm": { "type": "string" },
+        "doi": { "type": "string" },
+        "oclc": { "type": "string" },
+        "hathitrust": { "type": "string" },
+        "openlibrary": { "type": "string" },
+        "gutenberg": { "type": "string" }
+      }
+    }
+  }
+}

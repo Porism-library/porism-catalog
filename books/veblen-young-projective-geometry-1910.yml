@@ -1,0 +1,31 @@
+id: veblen-young-projective-geometry-1910
+type: book
+title: "Projective Geometry, Volume I"
+authors: [Oswald Veblen, John Wesley Young]
+published: {year: 1910, place: Boston, publisher: Ginn}
+language: en
+subjects: ["51"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: Published 1910.
+scans:
+  - provider: internet-archive
+    provider_id: projectivegeomet01vebluoft
+    note: University of Toronto copy, with a reader's pencil marks (not transcribed).
+survey: {done: false}
+status: in-progress
+contents:
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: Theorems of Alignment and the Principle of Duality
+    pages: "15-18"
+    status: in-progress
+    note: Articles 6 and 7 drafted with Figs. 3 to 5 redrawn in PreFigure.
+editions:
+  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/veblen-young-projective-geometry
+    made_with: pdf-to-pretext
+    covers: [ch1]
+    review: {tier: draft}
+    figures: {count: 3, redrawn: 3}

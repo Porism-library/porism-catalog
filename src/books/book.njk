@@ -1,0 +1,96 @@
+---
+layout: base.njk
+pagination:
+  data: catalog.books
+  size: 1
+  alias: b
+  addAllPagesToCollections: true
+permalink: "books/{{ b.id }}/"
+eleventyComputed:
+  title: "{{ b.title }}"
+  description: "{{ b.title }} ({{ b.published.year }}): status and PreTeXt editions in the Porism catalog."
+---
+<article class="book" data-pagefind-body>
+  <p class="crumbs" data-pagefind-ignore><a href="{{ '/browse/' | url }}">Browse</a> / {{ "Journal volume" if b.type == "journal-volume" else "Book" }}</p>
+  <h1><cite lang="{{ b.language }}" data-pagefind-meta="title">{{ b.title }}</cite></h1>
+  {% if b.subtitle %}<p class="subtitle" lang="{{ b.language }}">{{ b.subtitle }}</p>{% endif %}
+  <p class="byline">
+    {% if b.authors.length %}<span data-pagefind-filter="Author">{{ b.authors | authorList }}</span>.{% endif %}
+    {% if b.edition %}{{ b.edition }}.{% endif %}
+    {% if b.series %}{{ b.series }}.{% endif %}
+    {% if b.published.place %}{{ b.published.place }}{% if b.published.publisher %}: {{ b.published.publisher }}{% endif %}, {% endif %}{{ b.published.year }}.
+  </p>
+  <p class="badges" data-pagefind-ignore>
+    <span class="badge status-{{ b.status }}" data-pagefind-filter="Status">{{ b.statusLabel }}</span>
+    {% if b.bestTier %}<span class="badge tier-{{ b.bestTier }}">Best edition: {{ b.bestTierLabel }}</span>{% endif %}
+    {% if b.curated %}<span class="badge curated">Most wanted</span>{% endif %}
+  </p>
+  <span hidden data-pagefind-filter="Type:{{ 'Journal volume' if b.type == 'journal-volume' else 'Book' }}, Language:{{ b.languageLabel }}, Decade:{{ b.decade }}"></span>
+
+  <dl class="facts">
+    <dt>Language</dt><dd>{{ b.languageLabel }}</dd>
+    {% if b.subjectLabels.length %}<dt>Subjects</dt><dd>{% for s in b.subjectLabels %}<span data-pagefind-filter="Subject">{{ s.name }}</span> <span class="code">(MSC {{ s.code }})</span>{% if not loop.last %}; {% endif %}{% endfor %}</dd>{% endif %}
+    <dt>Rights</dt><dd>{{ b.rightsLabel }}. {{ b.rights.evidence }}{% if not b.rights.checked_by or not b.rights.checked_by.length %} <em>Not yet confirmed by a rights checker.</em>{% endif %}</dd>
+    {% if b.identifiers.wikidata %}<dt>Wikidata</dt><dd><a href="https://www.wikidata.org/wiki/{{ b.identifiers.wikidata }}">{{ b.identifiers.wikidata }}</a></dd>{% endif %}
+    {% if b.identifiers.gutenberg %}<dt>Project Gutenberg</dt><dd><a href="https://www.gutenberg.org/ebooks/{{ b.identifiers.gutenberg }}">ebook {{ b.identifiers.gutenberg }}</a></dd>{% endif %}
+  </dl>
+
+  <section aria-labelledby="scans-h">
+    <h2 id="scans-h">Source scans</h2>
+    {% if b.scans.length %}
+    <ul>
+      {% for s in b.scans %}<li><a href="{{ s.link }}">{{ s.providerName }}, item {{ s.provider_id }}</a>{% if s.note %}. {{ s.note }}{% endif %}</li>{% endfor %}
+    </ul>
+    {% else %}
+    <p>No scan yet. If you know of an open scan, <a href="https://github.com/{{ catalog.site.repo }}/issues/new?template=request.yml&amp;title={{ ('Scan for ' + b.title) | urlencode }}">tell us in an issue</a>.</p>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="contents-h">
+    <h2 id="contents-h">{{ "Articles" if b.type == "journal-volume" else "Contents" }}</h2>
+    {% if b.contents.length %}
+    <table>
+      <caption class="visually-hidden">Entries in this volume and their status</caption>
+      <thead><tr><th scope="col">{{ "Article" if b.type == "journal-volume" else "Chapter" }}</th><th scope="col">Pages</th><th scope="col">Status</th><th scope="col">Edition</th></tr></thead>
+      <tbody>
+      {% for e in b.contents %}
+        <tr>
+          <td>{% if e.number %}{{ e.number }}. {% endif %}<span lang="{{ b.language }}">{{ e.title }}</span>{% if e.authors %}<br><span data-pagefind-filter="Author">{{ e.authors | authorList }}</span>{% endif %}{% if e.note %}<br><span class="muted">{{ e.note }}</span>{% endif %}</td>
+          <td>{{ e.pages }}</td>
+          <td><span class="badge status-{{ e.status }}">{{ e.statusLabel }}</span></td>
+          <td>{% if e.tier %}<span class="badge tier-{{ e.tier }}">{{ catalog.tierLabel[e.tier] }}</span>{% else %}None{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if not b.survey.done %}<p class="muted">The volume has not been surveyed yet, so only entries already worked on are shown.</p>{% endif %}
+    {% else %}
+    <p>Nothing converted yet.</p>
+    {% endif %}
+  </section>
+
+  {% if b.editions.length %}
+  <section aria-labelledby="editions-h">
+    <h2 id="editions-h">PreTeXt editions</h2>
+    <ul class="editions">
+    {% for ed in b.editions %}
+      <li>
+        <span class="badge tier-{{ ed.review.tier }}">{{ ed.tierLabel }}</span>
+        {% if ed.html %}<a href="{{ ed.html }}">Read online</a> · {% endif %}<a href="{{ ed.repo }}">Source</a>{% if ed.pdf %} · <a href="{{ ed.pdf }}">PDF</a>{% endif %}
+        <span class="muted">Made with {{ ed.made_with }}{% if ed.review.release %}; review covers release {{ ed.review.release }}{% endif %}{% if ed.figures %}; {{ ed.figures.redrawn }} of {{ ed.figures.count }} figures redrawn{% endif %}.</span>
+      </li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="help-h" class="callout" data-pagefind-ignore>
+    <h2 id="help-h">Help with this {{ "volume" if b.type == "journal-volume" else "book" }}</h2>
+    <ul>
+      {% if b.request.issue %}<li><a href="https://github.com/{{ catalog.site.repo }}/issues/{{ b.request.issue }}">Follow or vote on the request</a></li>{% endif %}
+      {% if b.status in ["scan-ready", "in-progress", "in-review"] %}<li>Run the worker to take an open job for it from the <a href="{{ '/queue.json' | url }}">queue</a>.</li>{% endif %}
+      {% if b.editions.length %}<li>Proofread {{ "an article" if b.type == "journal-volume" else "a chapter" }} against the scan, or <a href="{{ b.editions[0].repo }}">report an error</a>.</li>{% endif %}
+      <li><a href="https://github.com/{{ catalog.site.repo }}/edit/main/books/{{ b.id }}.yml">Improve this record</a></li>
+    </ul>
+  </section>
+</article>
