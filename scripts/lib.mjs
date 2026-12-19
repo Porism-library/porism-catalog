@@ -25,8 +25,16 @@ export const TIER_LABEL = {
   "proofread": "Proofread",
   "verified": "Verified",
 };
+// US copyright on works published 1928 to 1977 runs 95 years, ending December 31.
+// So in year Y, works published before Y - 95 are in the US public domain: before 1931
+// in 2026, before 1932 in 2027. PORISM_YEAR overrides the current year, for tests.
+export function publicDomainCutoff(now = new Date()) {
+  const year = Number(process.env.PORISM_YEAR) || now.getUTCFullYear();
+  return year - 95;
+}
+
 export const RIGHTS_LABEL = {
-  "us-published-before-1931": "Public domain in the US (published before 1931)",
+  "us-public-domain-by-age": `Public domain in the US (published before ${publicDomainCutoff()})`,
   "cc0": "CC0 (public domain dedication)",
   "cc-by": "CC BY",
   "cc-by-sa": "CC BY-SA",

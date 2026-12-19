@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
-import { ROOT, loadRaw, tierAtLeast } from "./lib.mjs";
+import { ROOT, loadRaw, tierAtLeast, publicDomainCutoff } from "./lib.mjs";
 import { loadBacklog, validateBacklog } from "./backlog.mjs";
 
 const schema = JSON.parse(fs.readFileSync(path.join(ROOT, "schema/book.schema.json"), "utf8"));
@@ -78,8 +78,14 @@ for (const { file, data: r } of raw.records) {
     }
   }
   if (!r.rights.checked_by?.length && r.status !== "wanted") warn(file, "rights not yet confirmed by a rights checker");
-  if (r.rights.basis === "us-published-before-1931" && r.published.year >= 1931) {
-    err(file, `published ${r.published.year}, so the basis us-published-before-1931 cannot apply`);
+  const cutoff = publicDomainCutoff();
+  if (r.rights.basis === "us-public-domain-by-age" && r.published.year >= cutoff) {
+    err(file, `published ${r.published.year}; us-public-domain-by-age covers works published before ${cutoff}`);
+  }
+  for (const e of r.contents || []) {
+    if (e.rights?.basis === "us-public-domain-by-age" && r.published.year >= cutoff) {
+      err(file, `entry "${e.id}": us-public-domain-by-age covers works published before ${cutoff}`);
+    }
   }
 }
 

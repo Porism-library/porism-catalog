@@ -46,10 +46,10 @@ not the files.
 
 People request volumes with the issue form. A maintainer checks the rights and adds a record.
 
-New volumes also come from the backlog, `backlog.csv`: Internet Archive texts on mathematics dated before 1931,
+New volumes also come from the backlog, `backlog.csv`: Internet Archive texts on mathematics dated before the cutoff,
 most downloaded first, seeded by `node scripts/seed-backlog.mjs` (lending-library items are left out). The queue
 keeps up to three **scout** jobs of ten backlog items each. A worker checks each item (a free, downloadable scan;
-title page and imprint dated before 1931; not a later reprint, revised edition or translation), then opens one pull
+title page and imprint dated before the cutoff; not a later reprint, revised edition or translation), then opens one pull
 request that proposes a record for each item that qualifies and marks every item in the batch `proposed` or
 `rejected` with the reason. Merging that pull request is the approval: nothing enters the queue on its own.
 
@@ -67,7 +67,8 @@ Enforced by `scripts/validate.mjs`:
 - An entry is listed only when an edition covering it is at least `ai-reviewed`, with the release it applies to and
   the AI reviewer named.
 - A listed volume needs a Wikidata id and a rights checker's name.
-- `us-published-before-1931` cannot be used for a volume published in 1931 or later.
+- `us-public-domain-by-age` covers volumes published before the current year minus 95 (1931 in 2026, 1932 in
+  2027). The cutoff is computed when the validator runs, so it moves each January 1 with no edits.
 
 ## Roadmap
 
@@ -76,7 +77,7 @@ Future ideas, small and large, are collected in [ROADMAP.md](ROADMAP.md). Sugges
 ## Decisions this prototype follows
 
 From the catalog plan, all marked decided except licenses: the record unit is the volume; version 1 accepts works
-published before 1931 plus CC0, CC BY and CC BY-SA; listing follows one adversarial AI review, with human proofreading
+in the US public domain by age (before 1931 in 2026) plus CC0, CC BY and CC BY-SA; listing follows one adversarial AI review, with human proofreading
 and verification as later badges; editions live in a shared organization; YAML records plus issues are the source of
 truth; user-provided scans go to the Internet Archive first.
 

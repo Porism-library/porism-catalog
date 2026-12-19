@@ -1,7 +1,7 @@
 // The backlog: Internet Archive items that may be worth adding to the catalog, kept in
 // backlog.csv rather than as records.  Scout jobs work through it ten rows at a time:
 // a worker checks each item (a free, downloadable scan; title page and imprint dated
-// before 1931; not a later reprint or translation) and proposes a record by pull request.
+// before the public-domain cutoff; not a later reprint or translation) and proposes a record by pull request.
 // A person approves a proposal by merging it.  Nothing enters the queue on its own.
 import fs from "node:fs";
 import path from "node:path";

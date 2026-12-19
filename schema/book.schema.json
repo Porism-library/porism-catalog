@@ -61,8 +61,8 @@
       "required": ["basis", "evidence"],
       "properties": {
         "basis": {
-          "description": "Why the volume may be converted and shared. Version 1 accepts pre-1931 US publication and three open licenses.",
-          "enum": ["us-published-before-1931", "cc0", "cc-by", "cc-by-sa"]
+          "description": "Why the volume may be converted and shared. us-public-domain-by-age: published in the US public-domain window, which moves each January 1 (in 2026, before 1931; the validator computes it). Also three open licenses.",
+          "enum": ["us-public-domain-by-age", "cc0", "cc-by", "cc-by-sa"]
         },
         "evidence": { "type": "string", "minLength": 1 },
         "checked_by": { "type": "array", "items": { "type": "string" } },
@@ -136,7 +136,7 @@
             "additionalProperties": false,
             "required": ["basis", "evidence"],
             "properties": {
-              "basis": { "enum": ["us-published-before-1931", "cc0", "cc-by", "cc-by-sa", "excluded"] },
+              "basis": { "enum": ["us-public-domain-by-age", "cc0", "cc-by", "cc-by-sa", "excluded"] },
               "evidence": { "type": "string" }
             }
           },

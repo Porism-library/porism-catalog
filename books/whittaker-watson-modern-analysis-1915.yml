@@ -8,7 +8,7 @@ language: en
 subjects: ["30", "33", "40"]
 identifiers: {}
 rights:
-  basis: us-published-before-1931
+  basis: us-public-domain-by-age
   evidence: Second edition, 1915.
 scans:
   - provider: internet-archive

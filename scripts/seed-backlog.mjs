@@ -1,14 +1,14 @@
 // Adds Internet Archive items to backlog.csv from a search: freely downloadable texts on
-// mathematics dated before 1931, most downloaded first.  Rows already in the file keep
+// mathematics dated before the public-domain cutoff (lib.mjs), most downloaded first.  Rows already in the file keep
 // their status; new ones come in as `new`, or `duplicate` when the catalog has the scan.
 //   node scripts/seed-backlog.mjs [--max 3000]
 import fs from "node:fs";
-import { loadRaw } from "./lib.mjs";
+import { loadRaw, publicDomainCutoff } from "./lib.mjs";
 import { BACKLOG_FILE, knownScans, loadBacklog, toCsv } from "./backlog.mjs";
 
 const max = Number(process.argv[process.argv.indexOf("--max") + 1]) || 3000;
 // Lending-library items (controlled digital lending) are not free scans; leave them out.
-const QUERY = 'mediatype:texts AND subject:mathematics AND year:[1700 TO 1930] ' +
+const QUERY = `mediatype:texts AND subject:mathematics AND year:[1700 TO ${publicDomainCutoff() - 1}] ` +
   'AND NOT collection:(inlibrary OR printdisabled OR lendinglibrary OR internetarchivebooks)';
 const LANG = { english: "en", eng: "en", german: "de", ger: "de", deu: "de", french: "fr", fre: "fr", fra: "fr",
   latin: "la", lat: "la", italian: "it", ita: "it", spanish: "es", spa: "es" };

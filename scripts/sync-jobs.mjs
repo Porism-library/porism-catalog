@@ -3,7 +3,7 @@
 // Runs on every push to main and hourly (which is also when lapsed leases show as open).
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw, enrich, buildQueue } from "./lib.mjs";
+import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff } from "./lib.mjs";
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
 import { replay } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
@@ -32,7 +32,7 @@ function scoutBody(job) {
     ...job.items.map((id) => `- https://archive.org/details/${id}`),
     "",
     "A worker checks that each is a free, downloadable scan, and reads its title page and imprint: the work must be",
-    "dated before 1931, and not a later reprint, revised edition or translation. It proposes records by pull request;",
+    `dated before ${publicDomainCutoff()}, and not a later reprint, revised edition or translation. It proposes records by pull request;`,
     "merging that pull request is the approval. Nothing enters the queue on its own.",
     "",
     "Claim this job by commenting `/claim`. The bot replies with who holds it; wait for that reply before starting.",
