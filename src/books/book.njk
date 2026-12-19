@@ -27,6 +27,7 @@ eleventyComputed:
     <span class="badge status-{{ b.status }}" data-pagefind-filter="Status">{{ b.statusLabel }}</span>
     {% if b.bestTier %}<span class="badge tier-{{ b.bestTier }}">Best edition: {{ b.bestTierLabel }}</span>{% endif %}
     {% if b.curated %}<span class="badge curated">Most wanted</span>{% endif %}
+    {% if b.stillCited %}<span class="badge curated" title="{{ b.stillCited.why }}">Still cited{% if b.stillCited.citations.recent %}: {{ b.stillCited.citations.recent }} citations {{ b.stillCited.citations.years }}{% endif %}</span>{% endif %}
   </p>
   <span hidden data-pagefind-filter="Type:{{ 'Journal volume' if b.type == 'journal-volume' else 'Book' }}, Language:{{ b.languageLabel }}, Decade:{{ b.decade }}"></span>
 

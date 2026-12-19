@@ -4,7 +4,7 @@ title: Wanted
 permalink: /wanted/
 ---
 <h1>Wanted</h1>
-<p>Volumes people have asked for, in the order volunteers should take them: the maintainers' most-wanted list first, then by votes on the request. A volume moves into the work queue once it has a scan that passes the quality check.</p>
+<p>Volumes people have asked for, in the order volunteers should take them: the maintainers' most-wanted list first, then works still cited today, then by votes on the request. A volume moves into the work queue once it has a scan that passes the quality check.</p>
 {% if catalog.wanted.length %}
 <ol class="wanted">
 {% for b in catalog.wanted %}
@@ -12,6 +12,7 @@ permalink: /wanted/
     <a href="{{ b.url | url }}"><cite lang="{{ b.language }}">{{ b.title }}</cite></a>
     <span class="book-meta">{{ b.authors | authorList }}, {{ b.published.year }}</span>
     {% if b.curated %}<span class="badge curated">Most wanted</span>{% endif %}
+    {% if b.stillCited %}<span class="badge curated">Still cited</span>{% endif %}
     <span class="badge status-{{ b.status }}">{{ b.statusLabel }}</span>
     {% if not b.scans.length %}<span class="muted">Needs a scan.</span>{% endif %}
     {% if b.request.votes %}<span class="muted">{{ b.request.votes }} votes.</span>{% endif %}

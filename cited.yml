@@ -1,0 +1,503 @@
+# Works published before the public-domain cutoff that are still cited today, most cited first.
+# A record named here ranks after curated.yml and before votes (lib.mjs priorityOf). Backlog items named
+# under `scans` get scout batches of their own, ahead of the rest of the backlog (backlog.mjs).
+# Order: citations in 2016-2025 counted by OpenAlex, summed over every OpenAlex record of the work
+# (editions, reprints and translations included); `works` lists them. OpenAlex undercounts old books,
+# so a low count is a floor, not a verdict. Works under 20 recent citations were left out.
+# Articles are scouted as the journal volume that holds them, so `in` says where to look.
+
+- id: spearman-1904-association
+  title: "The proof and measurement of association between two things"
+  authors: ["C. Spearman"]
+  year: 1904
+  kind: article
+  in: "American Journal of Psychology 15 (1904), 72–101"
+  scans: [jstor-1412159, proofmeasurement00speauoft]
+  why: "Spearman's rank correlation; a standard citation in current statistics and psychology."
+  citations: {recent: 8582, years: 2016-2025, total: 15287, source: openalex, work: W2078483536, records: 5, checked: 2026-12-19}
+- id: spearman-1904-intelligence
+  title: "\"General intelligence,\" objectively determined and measured"
+  authors: ["C. Spearman"]
+  year: 1904
+  kind: article
+  in: "American Journal of Psychology 15 (1904), 201–292"
+  scans: [jstor-1412107]
+  why: "Origin of factor analysis and the g factor; still cited in psychometrics."
+  citations: {recent: 4157, years: 2016-2025, total: 8619, source: openalex, work: W2133487567, records: 2, checked: 2026-12-19}
+- id: fisher-genetical-theory-1930
+  title: "The Genetical Theory of Natural Selection"
+  authors: ["R. A. Fisher"]
+  year: 1930
+  kind: book
+  scans: [geneticaltheoryo00fishuoft]
+  why: "Fundamental theorem of natural selection; still cited in evolutionary biology."
+  citations: {recent: 3871, years: 2016-2025, total: 12434, source: openalex, work: W2004778468, records: 5, checked: 2026-12-19}
+- id: student-1908
+  title: "The probable error of a mean"
+  authors: ["Student [W. S. Gosset]"]
+  year: 1908
+  kind: article
+  in: "Biometrika 6 (1908), no. 1, 1–25"
+  scans: [sim_biometrika_1908-03_6_1]
+  why: "Origin of Student's t-test; cited throughout statistics and the sciences today."
+  citations: {recent: 3737, years: 2016-2025, total: 6352, source: openalex, work: W2074466695, records: 2, checked: 2026-12-19}
+- id: courant-friedrichs-lewy-1928
+  title: "Über die partiellen Differenzengleichungen der mathematischen Physik"
+  authors: ["R. Courant", "K. Friedrichs", "H. Lewy"]
+  year: 1928
+  kind: article
+  in: "Mathematische Annalen 100 (1928), 32–74"
+  scans: [sim_mathematische-annalen_1928_100]
+  why: "The CFL condition; cited in numerical analysis and computational physics."
+  citations: {recent: 2868, years: 2016-2025, total: 5916, source: openalex, work: W2046899724, records: 3, checked: 2026-12-19}
+- id: fisher-statistical-methods-1925
+  title: "Statistical Methods for Research Workers"
+  authors: ["R. A. Fisher"]
+  year: 1925
+  kind: book
+  scans: [statisticalmethoe2fish]
+  why: "Founding text of significance testing and analysis of variance; still cited in applied statistics. Scan is the 2nd edition, 1928."
+  citations: {recent: 1920, years: 2016-2025, total: 4941, source: openalex, work: W1533179050, records: 33, checked: 2026-12-19}
+- id: maxwell-treatise-1873
+  title: "A Treatise on Electricity and Magnetism"
+  authors: ["James Clerk Maxwell"]
+  year: 1873
+  kind: book
+  scans: [electricandmagne01maxwrich, electricandmag02maxwrich]
+  why: "Still cited in electromagnetism."
+  citations: {recent: 1633, years: 2016-2025, total: 2947, source: openalex, work: W2076978869, records: 12, checked: 2026-12-19}
+- id: bachelier-1900
+  title: "Théorie de la spéculation"
+  authors: ["Louis Bachelier"]
+  year: 1900
+  kind: book
+  scans: [bachelier-theorie-de-la-speculation]
+  why: "First model of Brownian motion in finance; cited in mathematical finance."
+  citations: {recent: 1613, years: 2016-2025, total: 3649, source: openalex, work: W2113687945, records: 1, checked: 2026-12-19}
+- id: haar-1910
+  title: "Zur Theorie der orthogonalen Funktionensysteme"
+  authors: ["Alfréd Haar"]
+  year: 1910
+  kind: article
+  in: "Mathematische Annalen 69 (1910), 331–371"
+  scans: [sim_mathematische-annalen_1910_69]
+  why: "The Haar system, the first wavelet; cited in signal processing and analysis."
+  citations: {recent: 1300, years: 2016-2025, total: 3021, source: openalex, work: W1986830331, records: 2, checked: 2026-12-19}
+- id: thompson-growth-form-1917
+  title: "On Growth and Form"
+  authors: ["D'Arcy Wentworth Thompson"]
+  year: 1917
+  kind: book
+  scans: [ongrowthform1917thom]
+  why: "Mathematical biology classic; cited in morphology, biomechanics and design."
+  citations: {recent: 1249, years: 2016-2025, total: 2948, source: openalex, work: W4242044878, records: 5, checked: 2026-12-19}
+- id: hilbert-problems-1902
+  title: "Mathematical problems (tr. Mary Winston Newson)"
+  authors: ["David Hilbert"]
+  year: 1902
+  kind: article
+  in: "Bulletin of the American Mathematical Society 8 (1902), 437–479"
+  scans: [sim_american-mathematical-society-bulletin_1902-07_8]
+  why: "Hilbert's 23 problems; the English version most papers cite."
+  citations: {recent: 1151, years: 2016-2025, total: 2234, source: openalex, work: W4237970627, records: 4, checked: 2026-12-19}
+- id: whittaker-watson-1915
+  title: "A Course of Modern Analysis (2nd ed.)"
+  authors: ["E. T. Whittaker", "G. N. Watson"]
+  year: 1915
+  kind: book
+  record: whittaker-watson-modern-analysis-1915
+  why: "Standard reference on special functions; already in the catalog."
+  citations: {recent: 828, years: 2016-2025, total: 2087, source: openalex, work: W2039343706, records: 11, checked: 2026-12-19}
+- id: gibbs-statmech-1902
+  title: "Elementary Principles in Statistical Mechanics"
+  authors: ["J. Willard Gibbs"]
+  year: 1902
+  kind: book
+  scans: [elementaryprinci00gibbrich]
+  why: "Founding text of statistical mechanics."
+  citations: {recent: 797, years: 2016-2025, total: 1450, source: openalex, work: W2497099222, records: 7, checked: 2026-12-19}
+- id: lotka-1920
+  title: "Analytical note on certain rhythmic relations in organic systems"
+  authors: ["Alfred J. Lotka"]
+  year: 1920
+  kind: article
+  in: "Proceedings of the National Academy of Sciences 6 (1920), 410–415"
+  scans: [jstor-84156]
+  why: "Predator–prey oscillations; cited in ecology."
+  citations: {recent: 729, years: 2016-2025, total: 1238, source: openalex, work: W1977738976, records: 1, checked: 2026-12-19}
+- id: ross-1916
+  title: "An application of the theory of probabilities to the study of a priori pathometry, Part I"
+  authors: ["Ronald Ross"]
+  year: 1916
+  kind: article
+  in: "Proceedings of the Royal Society A 92 (1916), 204–230"
+  scans: [philtrans03242915]
+  why: "Early mathematical epidemiology; cited in disease modelling."
+  citations: {recent: 684, years: 2016-2025, total: 1060, source: openalex, work: W1987660785, records: 4, checked: 2026-12-19}
+- id: hardy-1908
+  title: "Mendelian proportions in a mixed population"
+  authors: ["G. H. Hardy"]
+  year: 1908
+  kind: article
+  in: "Science 28 (1908), 49–50"
+  scans: [jstor-1636004]
+  why: "The Hardy–Weinberg law; cited in population genetics."
+  citations: {recent: 659, years: 2016-2025, total: 1762, source: openalex, work: W2009171533, records: 3, checked: 2026-12-19}
+- id: boole-laws-1854
+  title: "An Investigation of the Laws of Thought"
+  authors: ["George Boole"]
+  year: 1854
+  kind: book
+  scans: [investigationofl00boolrich]
+  why: "Boolean algebra; cited in logic and computer science."
+  citations: {recent: 617, years: 2016-2025, total: 1297, source: openalex, work: W1563590311, records: 3, checked: 2026-12-19}
+- id: weyl-1916
+  title: "Über die Gleichverteilung von Zahlen mod. Eins"
+  authors: ["Hermann Weyl"]
+  year: 1916
+  kind: article
+  in: "Mathematische Annalen 77 (1916), 313–352"
+  scans: [sim_mathematische-annalen_1916_77_3]
+  why: "Equidistribution theorem; cited in number theory and quasi-Monte Carlo methods."
+  citations: {recent: 600, years: 2016-2025, total: 1959, source: openalex, work: W2077055049, records: 1, checked: 2026-12-19}
+- id: hausdorff-mengenlehre-1914
+  title: "Grundzüge der Mengenlehre"
+  authors: ["Felix Hausdorff"]
+  year: 1914
+  kind: book
+  scans: [grundzgedermen00hausuoft]
+  why: "Founding text of general topology."
+  citations: {recent: 537, years: 2016-2025, total: 1341, source: openalex, work: W1604392671, records: 3, checked: 2026-12-19}
+- id: perron-1907
+  title: "Zur Theorie der Matrices"
+  authors: ["Oskar Perron"]
+  year: 1907
+  kind: article
+  in: "Mathematische Annalen 64 (1907), 248–263"
+  scans: [sim_mathematische-annalen_1907_64]
+  why: "Perron–Frobenius theorem; cited in linear algebra, Markov chains and network science."
+  citations: {recent: 536, years: 2016-2025, total: 1219, source: openalex, work: W2076977679, records: 1, checked: 2026-12-19}
+- id: pearl-reed-1920
+  title: "On the rate of growth of the population of the United States since 1790"
+  authors: ["Raymond Pearl", "Lowell J. Reed"]
+  year: 1920
+  kind: article
+  in: "Proceedings of the National Academy of Sciences 6 (1920), 275–288"
+  scans: [jstor-84343]
+  why: "The logistic growth curve rediscovered; cited in demography and ecology."
+  citations: {recent: 516, years: 2016-2025, total: 1276, source: openalex, work: W1986181890, records: 2, checked: 2026-12-19}
+- id: birkhoff-dynamical-1927
+  title: "Dynamical Systems"
+  authors: ["George D. Birkhoff"]
+  year: 1927
+  kind: book
+  scans: [dynamicalsystems00birk]
+  why: "Founding text of dynamical systems."
+  citations: {recent: 488, years: 2016-2025, total: 1611, source: openalex, work: W4242450404, records: 1, checked: 2026-12-19}
+- id: hausdorff-1918
+  title: "Dimension und äußeres Maß"
+  authors: ["Felix Hausdorff"]
+  year: 1918
+  kind: article
+  in: "Mathematische Annalen 79 (1918), 157–179"
+  scans: [sim_mathematische-annalen_1918_79_1-2]
+  why: "Hausdorff dimension and measure; cited in fractal geometry and analysis."
+  citations: {recent: 468, years: 2016-2025, total: 1330, source: openalex, work: W2057621739, records: 2, checked: 2026-12-19}
+- id: cantor-1895
+  title: "Beiträge zur Begründung der transfiniten Mengenlehre"
+  authors: ["Georg Cantor"]
+  year: 1895
+  kind: article
+  in: "Mathematische Annalen 46 (1895), 481–512; 49 (1897), 207–246"
+  scans: [sim_mathematische-annalen_1895_46, sim_mathematische-annalen_1897_49]
+  why: "Cantor's mature theory of transfinite numbers."
+  citations: {recent: 454, years: 2016-2025, total: 1221, source: openalex, work: W4241642048, records: 2, checked: 2026-12-19}
+- id: richardson-weather-1922
+  title: "Weather Prediction by Numerical Process"
+  authors: ["Lewis Fry Richardson"]
+  year: 1922
+  kind: book
+  scans: [weatherpredictio00richrich]
+  why: "Origin of numerical weather prediction; cited in meteorology and numerical analysis."
+  citations: {recent: 413, years: 2016-2025, total: 671, source: openalex, work: W4214843733, records: 4, checked: 2026-12-19}
+- id: fredholm-1903
+  title: "Sur une classe d'équations fonctionnelles"
+  authors: ["Ivar Fredholm"]
+  year: 1903
+  kind: article
+  in: "Acta Mathematica 27 (1903), 365–390"
+  scans: [actamathematica27upps]
+  why: "Fredholm theory of integral equations."
+  citations: {recent: 394, years: 2016-2025, total: 895, source: openalex, work: W2328226763, records: 1, checked: 2026-12-19}
+- id: fourier-chaleur-1822
+  title: "Théorie analytique de la chaleur"
+  authors: ["Joseph Fourier"]
+  year: 1822
+  kind: book
+  scans: [thorieanalytiq00four]
+  why: "Origin of Fourier series and the heat equation."
+  citations: {recent: 379, years: 2016-2025, total: 684, source: openalex, work: W1822629720, records: 8, checked: 2026-12-19}
+- id: kellogg-potential-1929
+  title: "Foundations of Potential Theory"
+  authors: ["O. D. Kellogg"]
+  year: 1929
+  kind: book
+  scans: [foundationsofpot033485mbp]
+  why: "Still a standard citation in potential theory."
+  citations: {recent: 341, years: 2016-2025, total: 1469, source: openalex, work: W4205109918, records: 5, checked: 2026-12-19}
+- id: bayes-1763
+  title: "An essay towards solving a problem in the doctrine of chances"
+  authors: ["Thomas Bayes", "Richard Price"]
+  year: 1763
+  kind: article
+  in: "Philosophical Transactions of the Royal Society 53 (1763), 370–418"
+  scans: [philtrans09948070]
+  why: "Bayes' theorem; cited constantly in statistics, machine learning and philosophy."
+  citations: {recent: 335, years: 2016-2025, total: 1178, source: openalex, work: W3083113686, records: 6, checked: 2026-12-19}
+- id: polya-1921
+  title: "Über eine Aufgabe der Wahrscheinlichkeitsrechnung betreffend die Irrfahrt im Straßennetz"
+  authors: ["George Pólya"]
+  year: 1921
+  kind: article
+  in: "Mathematische Annalen 84 (1921), 149–160"
+  scans: [sim_mathematische-annalen_1921_84]
+  why: "Pólya's recurrence theorem for random walks."
+  citations: {recent: 306, years: 2016-2025, total: 783, source: openalex, work: W1974824584, records: 1, checked: 2026-12-19}
+- id: zermelo-1908
+  title: "Untersuchungen über die Grundlagen der Mengenlehre I"
+  authors: ["Ernst Zermelo"]
+  year: 1908
+  kind: article
+  in: "Mathematische Annalen 65 (1908), 261–281"
+  scans: [sim_mathematische-annalen_1908_65]
+  why: "First axiomatization of set theory."
+  citations: {recent: 301, years: 2016-2025, total: 990, source: openalex, work: W1991697528, records: 1, checked: 2026-12-19}
+- id: courant-hilbert-1924
+  title: "Methoden der mathematischen Physik, Band I"
+  authors: ["R. Courant", "D. Hilbert"]
+  year: 1924
+  kind: book
+  scans: [methodendermathe0000rcou_w5v2]
+  why: "Standard reference for eigenvalue problems and variational methods."
+  citations: {recent: 244, years: 2016-2025, total: 1928, source: openalex, work: W1876523419, records: 9, checked: 2026-12-19}
+- id: polya-szego-1925
+  title: "Aufgaben und Lehrsätze aus der Analysis, Band I"
+  authors: ["G. Pólya", "G. Szegő"]
+  year: 1925
+  kind: book
+  scans: [aufgabenundlehrs0000gpol]
+  why: "Classic problem collection; still cited."
+  citations: {recent: 237, years: 2016-2025, total: 1152, source: openalex, work: W1643103357, records: 9, checked: 2026-12-19}
+- id: sheffer-1913
+  title: "A set of five independent postulates for Boolean algebras"
+  authors: ["H. M. Sheffer"]
+  year: 1913
+  kind: article
+  in: "Transactions of the American Mathematical Society 14 (1913), 481–488"
+  scans: [jstor-1988701]
+  why: "The Sheffer stroke; cited in logic and circuit design."
+  citations: {recent: 230, years: 2016-2025, total: 468, source: openalex, work: W1996257298, records: 1, checked: 2026-12-19}
+- id: macaulay-modular-1916
+  title: "The Algebraic Theory of Modular Systems"
+  authors: ["F. S. Macaulay"]
+  year: 1916
+  kind: book
+  scans: [algebraictheoryo00macauoft]
+  why: "Macaulay resultants and inverse systems; cited in computational algebra."
+  citations: {recent: 228, years: 2016-2025, total: 837, source: openalex, work: W1992373021, records: 3, checked: 2026-12-19}
+- id: love-elasticity-1906
+  title: "A Treatise on the Mathematical Theory of Elasticity (2nd ed.)"
+  authors: ["A. E. H. Love"]
+  year: 1906
+  kind: book
+  scans: [treatiseonmathem00loveuoft]
+  why: "Still a standard citation in solid mechanics."
+  citations: {recent: 221, years: 2016-2025, total: 927, source: openalex, work: W2061301711, records: 5, checked: 2026-12-19}
+- id: noether-1918
+  title: "Invariante Variationsprobleme"
+  authors: ["Emmy Noether"]
+  year: 1918
+  kind: article
+  in: "Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Math.-Phys. Klasse 1918, 235–257"
+  scans: [akademie-der-wissenschaften-zu-goettingen-nachrichten-2_1918]
+  why: "Noether's theorem; cited across mathematics and physics."
+  citations: {recent: 209, years: 2016-2025, total: 834, source: openalex, work: W7248499669, records: 2, checked: 2026-12-19}
+- id: keynes-probability-1921
+  title: "A Treatise on Probability"
+  authors: ["John Maynard Keynes"]
+  year: 1921
+  kind: book
+  scans: [atreatiseonproba00keynuoft]
+  why: "Cited in philosophy of probability and economics."
+  citations: {recent: 180, years: 2016-2025, total: 720, source: openalex, work: W2046942789, records: 8, checked: 2026-12-19}
+- id: minkowski-geometrie-1910
+  title: "Geometrie der Zahlen"
+  authors: ["Hermann Minkowski"]
+  year: 1910
+  kind: book
+  scans: [geometriederzahl00minkrich]
+  why: "Founding text of the geometry of numbers."
+  citations: {recent: 157, years: 2016-2025, total: 392, source: openalex, work: W1536948141, records: 4, checked: 2026-12-19}
+- id: birkhoff-1913
+  title: "Proof of Poincaré's geometric theorem"
+  authors: ["George D. Birkhoff"]
+  year: 1913
+  kind: article
+  in: "Transactions of the American Mathematical Society 14 (1913), 14–22"
+  scans: [jstor-1988766]
+  why: "Poincaré–Birkhoff fixed point theorem; cited in symplectic topology."
+  citations: {recent: 148, years: 2016-2025, total: 355, source: openalex, work: W2056529601, records: 1, checked: 2026-12-19}
+- id: lotka-physical-biology-1925
+  title: "Elements of Physical Biology"
+  authors: ["Alfred J. Lotka"]
+  year: 1925
+  kind: book
+  scans: [elementsofphysic017171mbp]
+  why: "Lotka–Volterra equations; still cited in ecology and population dynamics."
+  citations: {recent: 146, years: 2016-2025, total: 809, source: openalex, work: W1734689372, records: 3, checked: 2026-12-19}
+- id: lamb-hydrodynamics-1916
+  title: "Hydrodynamics (4th ed.)"
+  authors: ["Horace Lamb"]
+  year: 1916
+  kind: book
+  scans: [hydrodynamics02lambgoog]
+  why: "Still a standard citation in fluid mechanics."
+  citations: {recent: 139, years: 2016-2025, total: 299, source: openalex, work: W2477233955, records: 1, checked: 2026-12-19}
+- id: dickson-history-1919
+  title: "History of the Theory of Numbers"
+  authors: ["Leonard Eugene Dickson"]
+  year: 1919
+  kind: book
+  scans: [historyoftheoryo03dickuoft]
+  why: "Still the reference for the history of number-theoretic results."
+  citations: {recent: 96, years: 2016-2025, total: 524, source: openalex, work: W2027875058, records: 13, checked: 2026-12-19}
+- id: watson-bessel-1922
+  title: "A Treatise on the Theory of Bessel Functions"
+  authors: ["G. N. Watson"]
+  year: 1922
+  kind: book
+  scans: [treatiseontheory00watsuoft]
+  why: "The standard reference on Bessel functions; cited in physics and engineering today."
+  citations: {recent: 87, years: 2016-2025, total: 983, source: openalex, work: W2081338783, records: 5, checked: 2026-12-19}
+- id: hilbert-integralgleichungen-1912
+  title: "Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen"
+  authors: ["David Hilbert"]
+  year: 1912
+  kind: book
+  scans: [grundzgeeinera00hilbuoft]
+  why: "Origin of Hilbert space methods."
+  citations: {recent: 81, years: 2016-2025, total: 190, source: openalex, work: W2064976291, records: 9, checked: 2026-12-19}
+- id: hardy-riesz-1915
+  title: "The General Theory of Dirichlet's Series"
+  authors: ["G. H. Hardy", "Marcel Riesz"]
+  year: 1915
+  kind: book
+  scans: [cu31924060184441]
+  why: "Still the standard reference on Dirichlet series."
+  citations: {recent: 76, years: 2016-2025, total: 171, source: openalex, work: W1719428931, records: 2, checked: 2026-12-19}
+- id: cajori-notations-1928
+  title: "A History of Mathematical Notations"
+  authors: ["Florian Cajori"]
+  year: 1928
+  kind: book
+  scans: [historyofmathema027671mbp]
+  why: "Standard reference on notation."
+  citations: {recent: 64, years: 2016-2025, total: 265, source: openalex, work: W1514058369, records: 9, checked: 2026-12-19}
+- id: heath-euclid-1908
+  title: "The Thirteen Books of Euclid's Elements"
+  authors: ["Euclid", "T. L. Heath (tr.)"]
+  year: 1908
+  kind: book
+  scans: [thirteenbookseu01heibgoog, thirteenbookseu02heibgoog]
+  why: "The standard English Euclid; cited in history and philosophy of mathematics."
+  citations: {recent: 58, years: 2016-2025, total: 233, source: openalex, work: W1986121109, records: 7, checked: 2026-12-19}
+- id: dirac-1930
+  title: "The Principles of Quantum Mechanics"
+  authors: ["P. A. M. Dirac"]
+  year: 1930
+  kind: book
+  scans: [principlesquantummechanics1stdirac1930]
+  why: "Founding text of quantum mechanics notation and theory."
+  citations: {recent: 57, years: 2016-2025, total: 220, source: openalex, work: W7248709782, records: 11, checked: 2026-12-19}
+- id: laplace-probabilites-1820
+  title: "Théorie analytique des probabilités (3rd ed.)"
+  authors: ["Pierre-Simon Laplace"]
+  year: 1820
+  kind: book
+  scans: [theorieanaldepro00laplrich]
+  why: "Founding text of probability theory."
+  citations: {recent: 50, years: 2016-2025, total: 209, source: openalex, work: W1490382868, records: 4, checked: 2026-12-19}
+- id: poincare-1890
+  title: "Sur le problème des trois corps et les équations de la dynamique"
+  authors: ["Henri Poincaré"]
+  year: 1890
+  kind: article
+  in: "Acta Mathematica 13 (1890), 1–270"
+  scans: [actamathematica13upps]
+  why: "Origin of chaos theory and modern dynamical systems."
+  citations: {recent: 45, years: 2016-2025, total: 160, source: openalex, work: W7248665025, records: 1, checked: 2026-12-19}
+- id: burnside-groups-1897
+  title: "Theory of Groups of Finite Order"
+  authors: ["W. Burnside"]
+  year: 1897
+  kind: book
+  scans: [cu31924086163726]
+  why: "Burnside's lemma and problem; cited in group theory."
+  citations: {recent: 45, years: 2016-2025, total: 159, source: openalex, work: W1589940326, records: 3, checked: 2026-12-19}
+- id: wedderburn-1905
+  title: "A theorem on finite algebras"
+  authors: ["J. H. Maclagan-Wedderburn"]
+  year: 1905
+  kind: article
+  in: "Transactions of the American Mathematical Society 6 (1905), 349–352"
+  scans: [jstor-1986226]
+  why: "Wedderburn's little theorem: every finite division ring is a field."
+  citations: {recent: 43, years: 2016-2025, total: 148, source: openalex, work: W2025258516, records: 1, checked: 2026-12-19}
+- id: riemann-werke-1876
+  title: "Gesammelte mathematische Werke"
+  authors: ["Bernhard Riemann"]
+  year: 1876
+  kind: book
+  scans: [bernardrgesamm00riemrich]
+  why: "Contains the 1859 zeta-function paper and the Habilitation lecture."
+  citations: {recent: 37, years: 2016-2025, total: 108, source: openalex, work: W4237733582, records: 5, checked: 2026-12-19}
+- id: ramanujan-papers-1927
+  title: "Collected Papers of Srinivasa Ramanujan"
+  authors: ["Srinivasa Ramanujan"]
+  year: 1927
+  kind: book
+  scans: [collectedpaperso0000rama]
+  why: "Still cited in number theory, partitions and q-series."
+  citations: {recent: 33, years: 2016-2025, total: 59, source: openalex, work: W2071565129, records: 4, checked: 2026-12-19}
+- id: rayleigh-sound-1894
+  title: "The Theory of Sound (2nd ed.)"
+  authors: ["Lord Rayleigh"]
+  year: 1894
+  kind: book
+  scans: [theoryofsound02raylrich]
+  why: "Still cited in acoustics."
+  citations: {recent: 27, years: 2016-2025, total: 66, source: openalex, work: W7206392976, records: 1, checked: 2026-12-19}
+- id: heath-greek-1921
+  title: "A History of Greek Mathematics"
+  authors: ["T. L. Heath"]
+  year: 1921
+  kind: book
+  scans: [cu31924008704219, cu31924008704227]
+  why: "Standard reference in history of mathematics."
+  citations: {recent: 26, years: 2016-2025, total: 152, source: openalex, work: W1966110718, records: 7, checked: 2026-12-19}
+- id: cantor-contributions-1915
+  title: "Contributions to the Founding of the Theory of Transfinite Numbers (tr. P. Jourdain)"
+  authors: ["Georg Cantor"]
+  year: 1915
+  kind: book
+  scans: [contributionstof00cant]
+  why: "The English translation of Cantor's Beiträge that most papers cite."
+  citations: {recent: 21, years: 2016-2025, total: 82, source: openalex, work: W2026762798, records: 6, checked: 2026-12-19}
+- id: landau-primzahlen-1909
+  title: "Handbuch der Lehre von der Verteilung der Primzahlen"
+  authors: ["Edmund Landau"]
+  year: 1909
+  kind: book
+  scans: [handbuchderlehre01landuoft, handbuchderlehre02landuoft]
+  why: "Still cited in analytic number theory."
+  citations: {recent: 20, years: 2016-2025, total: 79, source: openalex, work: W1515528048, records: 2, checked: 2026-12-19}
