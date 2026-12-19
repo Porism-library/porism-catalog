@@ -110,14 +110,17 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
 </publication>
 `;
   files["project.ptx"] = `<?xml version="1.0" encoding="utf-8"?>
-<!-- Project manifest for the PreTeXt-CLI: "pretext build web" and "pretext build print". -->
+<!-- Project manifest for the PreTeXt-CLI: "pretext build web" and "pretext build print".  Version 2   -->
+<!-- defaults: source/main.ptx, publication/publication.ptx, output in output/<target>.                -->
 <project ptx-version="2">
     <targets>
-        <target name="web" format="html" source="source/main.ptx" publication="publication/publication.ptx"/>
-        <target name="print" format="pdf" source="source/main.ptx" publication="publication/publication.ptx"/>
+        <target name="web" format="html"/>
+        <target name="print" format="pdf"/>
     </targets>
 </project>
 `;
+  // docinfo names ../assets, and PreTeXt refuses to build when it is missing; git keeps no empty folder.
+  files["assets/README.md"] = "Figures cropped from the scan, named <entry id>-figure-<n>.pdf and .svg, and any other file the source names.\n";
   files[".gitignore"] = `# builds
 output/
 generated-assets/
