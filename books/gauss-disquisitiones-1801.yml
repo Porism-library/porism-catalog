@@ -24,7 +24,7 @@ contents:
     status: in-progress
     note: Articles 1 to 5 drafted, every line read on the image.
 editions:
-  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/gauss-disquisitiones
+  - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/gauss-disquisitiones
     made_with: pdf-to-pretext
     covers: [sectio1]
     review: {tier: draft}

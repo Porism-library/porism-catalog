@@ -24,7 +24,7 @@ contents:
     status: in-progress
     note: Whole article drafted. The rest of the volume is not yet surveyed.
 editions:
-  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/birkhoff-map-coloring
+  - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/birkhoff-map-coloring
     made_with: pdf-to-pretext
     covers: [birkhoff-1912]
     review: {tier: draft}

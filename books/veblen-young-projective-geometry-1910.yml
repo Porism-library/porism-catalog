@@ -24,7 +24,7 @@ contents:
     status: in-progress
     note: Articles 6 and 7 drafted with Figs. 3 to 5 redrawn in PreFigure.
 editions:
-  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/veblen-young-projective-geometry
+  - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/veblen-young-projective-geometry
     made_with: pdf-to-pretext
     covers: [ch1]
     review: {tier: draft}

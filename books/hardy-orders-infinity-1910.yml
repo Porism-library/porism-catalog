@@ -88,7 +88,7 @@ contents:
     pages: "58-62"
     status: wanted
 editions:
-  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/hardy-orders-of-infinity
+  - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/hardy-orders-of-infinity
     made_with: pdf-to-pretext
     covers: [ch1]
     review: {tier: draft}
