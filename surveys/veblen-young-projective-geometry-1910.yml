@@ -1,0 +1,312 @@
+book_id: veblen-young-projective-geometry-1910
+surveyed: '2026-12-19T02:51:58Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext c704db4
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 6.1
+  minutes: 5.1
+scan:
+  provider: internet-archive
+  provider_id: projectivegeomet01vebluoft
+  file: projectivegeomet01vebluoft.pdf
+  sha256: 3ea57dd4a61ba5758eb820a5cec9d34ecbe610f1fb49ff5003bb20dff980b2e6
+  bytes: 23115509
+  url: https://archive.org/download/projectivegeomet01vebluoft/projectivegeomet01vebluoft.pdf
+ocr:
+  prose_pages: 353
+  median_prose_confidence: 94.8
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 328 of 355
+    page_numbers_not_found:
+      - 5
+      - 6
+      - 7
+      - 9
+      - 10
+      - 12
+      - 13
+      - 14
+      - 16
+      - 25
+      - 47
+      - 48
+      - 51
+      - 69
+      - 87
+      - 89
+      - 93
+      - 126
+      - 131
+      - 151
+      - 191
+      - 192
+      - 196
+      - 213
+      - 235
+      - 326
+      - 331
+    entries: 15
+    figures: 115
+    uncertain: 8
+  warnings:
+    - PDF pages 11-14 between preface and introduction belong to no entry
+pdf_pages: 366
+title_page: 5
+contents_pages: [11, 12, 13, 14]
+page_map:
+  # PDF 1 front cover, 2-3 endpapers, 4 Internet Archive leaf: no segment.
+  - {pdf_first: 5, pdf_last: 14, printed_first: "i", style: roman}
+  - {pdf_first: 15, pdf_last: 359, printed_first: "1", style: arabic}
+  # PDF 360-364 blank leaves/endpapers, 365 library pocket, 366 back cover: no segment.
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-vi"
+    pdf_pages: "7-10"
+    note: "Signed O. Veblen, J. W. Young, August 1910; followed (p. v) by a note to the second impression dated August 1916. Page vi (PDF 10) is blank. Title page (i) and copyright page (ii) are PDF 5-6; contents vii-x are PDF 11-14."
+  - id: introduction
+    kind: chapter
+    title: "Introduction"
+    pages: "1-14"
+    pdf_pages: "15-28"
+    note: "Unnumbered chapter, §§ 1-5; the heading on p. 1 is preceded by the book title 'Projective Geometry'."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Theorems of alignment and the principle of duality"
+    pages: "15-33"
+    pdf_pages: "29-47"
+    note: "§§ 6-12. The catalog's range for this entry ('15-18') covers only §§ 6-7; the chapter runs to p. 33."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Projection, section, perspectivity. Elementary configurations"
+    pages: "34-54"
+    pdf_pages: "48-68"
+    note: "§§ 13-20."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Projectivities of the primitive geometric forms of one, two, and three dimensions"
+    pages: "55-78"
+    pdf_pages: "69-92"
+    note: "§§ 21-29."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Harmonic constructions and the fundamental theorem of projective geometry"
+    pages: "79-108"
+    pdf_pages: "93-122"
+    note: "§§ 30-40."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Conic sections"
+    pages: "109-140"
+    pdf_pages: "123-154"
+    note: "§§ 41-47, with Miscellaneous Exercises at the end. Heading carries an asterisk footnote (Assumptions A, E, P, H0)."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Algebra of points and one-dimensional coördinate systems"
+    pages: "141-168"
+    pdf_pages: "155-182"
+    note: "§§ 48-59."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Coördinate systems in two- and three-dimensional forms"
+    pages: "169-204"
+    pdf_pages: "183-218"
+    note: "§§ 60-72."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Projectivities in one-dimensional forms"
+    pages: "205-235"
+    pdf_pages: "219-249"
+    note: "§§ 73-82."
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Geometric constructions. Invariants"
+    pages: "236-261"
+    pdf_pages: "250-275"
+    note: "§§ 83-92."
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Projective transformations of two-dimensional forms"
+    pages: "262-297"
+    pdf_pages: "276-311"
+    note: "§§ 93-102."
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Families of lines"
+    pages: "298-334"
+    pdf_pages: "312-348"
+    note: "§§ 103-111."
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "335-342"
+    pdf_pages: "349-356"
+    note: "Two-column index; 'The numbers refer to pages'."
+  - id: notes-and-corrections
+    kind: appendix
+    title: "Notes and corrections"
+    pages: "343-345"
+    pdf_pages: "357-359"
+    note: "Added in the second impression (1916), as the preface note on p. v says; not listed in the table of contents. It ends on p. 345, and PDF 360 is the blank verso."
+notation:
+  - "Sections (articles) are numbered consecutively through the whole volume, 1-111, with a bold run-in heading ('6. The assumptions of alignment.'). Cited as '§ 2', '§§ 4, 5', 'cf. § 3, p. 8'. Running heads give the section on rectos ('§ 9]  THE THREE-SPACE  21') and the chapter on versos ('16  THEOREMS OF ALIGNMENT AND DUALITY  [Chap. I'). Starred sections ('*12.', § 47 remainder) may be omitted on a first reading."
+  - "Theorems and corollaries are numbered afresh in each chapter (Theorem 1, 2, ...; Corollary 1, 2 under a theorem), with primes for duals (Theorem 1', 3', 1''; Corollary 1'). Cited across chapters as 'Theorem 3, Chap. II' or 'Theorem 13, Cor. 2, Chap. VI'. Theorem statements are italic; small caps for THEOREM, COROLLARY, DEFINITION, LEMMA, Proof in italic. Dual definitions and theorems are often printed in two parallel columns (e.g. pp. 34-35, 120-121, 129-130)."
+  - "Assumptions are named by sans-serif or roman capitals with numerals: A1, A2, A3, E0, E1, E2, E3, E3', En, En', H0 (H with subscript zero), P; the assumptions a theorem uses are listed in parentheses after it, e.g. '(A, E)', '(A, E, P, H0)'. Propositions K2 and Kn appear in Chap. IX (p. 242, 255). In the Introduction, assumptions are Roman numerals I-VII (p. 2-3)."
+  - "Displayed equations are numbered (1), (2), ... at the left margin, restarting within each section or proof; primed tags like (1') occur (p. 4). Systems of equations are braced or aligned; determinants and matrices are printed with vertical bars and parentheses respectively."
+  - "Letters: points are capital italics (A, B, P, P_1), lines lower-case italics (a, b, l, p), planes lower-case Greek (α, β, π); figures, quadrangular and harmonic sets, throws use sans-serif capitals: figure F (p. 34), Q(ABC, DEF) quadrangular set (p. 49), H(AB, CD) harmonic set (p. 80), T(AB, CD) throw (p. 60). Spaces are S_n (sans-serif S with subscript), S_3 a three-space. Nets of rationality R(ABC), planar net R^2, spatial net R^3 (p. 84-89)."
+  - "Cross ratio is a special capital R with a slash or stroke (black-letter-like) written R(AB, CD) (p. 160, 262); transcribe consistently as one macro."
+  - "Perspectivity sign: an equals sign with a small inverted-V (∧) beneath, the center or axis written above it (p. 57, 60: [P] =̂ [Q] with A over the sign). Projectivity sign: a barred wedge ⊼ (p. 58, 81: '1234 ⊼ 3412'). Projectivities are Greek π, π_1; collineations Π; correlations Γ, Γ'; involutions I, I_1 (roman capital I); identity 1; ∞ for the improper coordinate, with subscripts ∞_x, ∞_y (p. 169)."
+  - "Bracket conventions in Chapters VII-XI: point coordinates in parentheses (x_1, x_2, x_3), line or plane coordinates in square brackets [u_1, u_2, u_3]; Plücker line coordinates p_ij, q_ij (p. 327); the quadric L_4^2 in S_5 (p. 331)."
+  - "Figures are numbered consecutively through the volume, Fig. 1-115, with only a small-caps label 'Fig. n' (no captions); cited in the text in lower case, '(fig. 14)', 'figs. 14 and 15'. Two figures (Figs. 72, 75) sit inside footnotes. Fig. 48 is a single figure holding 'Diagrams I-V'."
+  - "Exercises follow most sections under the small-caps heading EXERCISES (or EXERCISE), numbered 1, 2, ...; an asterisk marks harder exercises (footnote p. 33). Smaller type is used for remarks and historical notes (e.g. p. 81, 110, 126). Footnotes are marked *, †, ‡ and restart on each page."
+  - "Language: American English of 1910. Keep the diaeresis in 'coördinate(s)', 'coördinated' (p. iii, 169) and 'rôle' (p. 81); also 'inclosed' (p. 66), 'center', 'Plücker', 'Möbius' (p. 326), 'Ecole' quotations in French and German titles in footnotes. 'i.e.', 'e.g.', 'cf.', 'viz.' are set roman."
+  - "The University of Toronto copy has a reader's pencil underlining, circling and marginal marks (e.g. pp. 34, 48, 55, 80, contents pp. vii-x, and 'P. 343' written beside Ex. 16 on p. 53); these are not part of the text."
+figures:
+  - {entry: introduction, pdf_page: 19, label: "Fig. 1", caption: "Seven-point triple system with points labelled by digits and letters"}
+  - {entry: introduction, pdf_page: 27, label: "Fig. 2", caption: "Perspective correspondence of lines m, m' from a center P"}
+  - {entry: ch1, pdf_page: 30, label: "Fig. 3", caption: "Assumption A3"}
+  - {entry: ch1, pdf_page: 32, label: "Fig. 4", caption: "Theorem 4, case 2"}
+  - {entry: ch1, pdf_page: 32, label: "Fig. 5", caption: "Theorem 4, case 3"}
+  - {entry: ch1, pdf_page: 33, label: "Fig. 6", caption: "Theorem 5, case 1"}
+  - {entry: ch1, pdf_page: 33, label: "Fig. 7", caption: "Theorem 5, case 2 (i)"}
+  - {entry: ch1, pdf_page: 33, label: "Fig. 8", caption: "Theorem 5, case 2 (ii)"}
+  - {entry: ch1, pdf_page: 34, label: "Fig. 9", caption: "Theorem 6"}
+  - {entry: ch1, pdf_page: 35, label: "Fig. 10", caption: "Theorem 8, case 3"}
+  - {entry: ch1, pdf_page: 35, label: "Fig. 11", caption: "Theorem 8, case 4"}
+  - {entry: ch1, pdf_page: 36, label: "Fig. 12", caption: "Theorem 9"}
+  - {entry: ch1, pdf_page: 37, label: "Fig. 13", caption: "Theorem 10"}
+  - {entry: ch2, pdf_page: 54, label: "Fig. 14", caption: "Desargues configuration as section of a space five-point"}
+  - {entry: ch2, pdf_page: 56, label: "Fig. 15", caption: "Desargues configuration in the P_ij notation"}
+  - {entry: ch2, pdf_page: 57, label: "Fig. 16", caption: "Perspective tetrahedra"}
+  - {entry: ch2, pdf_page: 59, label: "Fig. 17", caption: "Seven-point plane: collinear diagonal points"}
+  - {entry: ch2, pdf_page: 60, label: "Fig. 18", caption: "Quadrangle-quadrilateral configuration"}
+  - {entry: ch2, pdf_page: 62, label: "Fig. 19", caption: "Two quadrangles with five sides meeting on l (Theorem 3)"}
+  - {entry: ch2, pdf_page: 64, label: "Fig. 20", caption: "Quadrangles similarly placed"}
+  - {entry: ch2, pdf_page: 64, label: "Fig. 21", caption: "Quadrangles oppositely placed"}
+  - {entry: ch3, pdf_page: 73, label: "Fig. 22", caption: "Projection of three points by two centers"}
+  - {entry: ch3, pdf_page: 74, label: "Fig. 23", caption: "ABCD projected into BADC"}
+  - {entry: ch3, pdf_page: 75, label: "Fig. 24", caption: "Three concurrent lines, collinear centers (Theorem 3)"}
+  - {entry: ch3, pdf_page: 76, label: "Fig. 25", caption: "Corollary of Theorem 3"}
+  - {entry: ch3, pdf_page: 78, label: "Fig. 26", caption: "Reduction of a chain of perspectivities (Theorem 5)"}
+  - {entry: ch3, pdf_page: 83, label: "Fig. 27", caption: "Group of projectivities with two fixed points (Example 1)"}
+  - {entry: ch3, pdf_page: 84, label: "Fig. 28", caption: "Commutative projectivities (Example 2)"}
+  - {entry: ch3, pdf_page: 86, label: "Fig. 29", caption: "Perspective collineation in a plane (Theorem 9)"}
+  - {entry: ch3, pdf_page: 88, label: "Fig. 30", caption: "Quadrangle carried to quadrangle (Theorem 10)"}
+  - {entry: ch3, pdf_page: 90, label: "Fig. 31", caption: "Perspective collineation in space (Theorem 11)"}
+  - {entry: ch3, pdf_page: 91, label: "Fig. 32", caption: "Theorem 11, B on AO"}
+  - {entry: ch4, pdf_page: 93, label: "Fig. 33", caption: "Section of a quadrangular set of lines"}
+  - {entry: ch4, pdf_page: 94, label: "Fig. 34", caption: "Harmonic set of points"}
+  - {entry: ch4, pdf_page: 94, label: "Fig. 35", caption: "Harmonic set of lines"}
+  - {entry: ch4, pdf_page: 97, label: "Fig. 36", caption: "Sides of a quadrangle harmonic with diagonal triangle"}
+  - {entry: ch4, pdf_page: 100, label: "Fig. 37", caption: "Quadrangular set and net of rationality (Theorem 9)"}
+  - {entry: ch4, pdf_page: 101, label: "Fig. 38", caption: "Planar net (Theorem 10)"}
+  - {entry: ch4, pdf_page: 102, label: "Fig. 39", caption: "Planar net (Theorem 11)"}
+  - {entry: ch4, pdf_page: 104, label: "Fig. 40", caption: "Spatial net (lemma)"}
+  - {entry: ch4, pdf_page: 104, label: "Fig. 41", caption: "Spatial net (Theorem 13)"}
+  - {entry: ch4, pdf_page: 105, label: "Fig. 42", caption: "Spatial net (Theorem 14)"}
+  - {entry: ch4, pdf_page: 105, label: "Fig. 43", caption: "Spatial net (Theorem 14, L1 = L2 = S)"}
+  - {entry: ch4, pdf_page: 112, label: "Fig. 44", caption: "Configuration of Pappus"}
+  - {entry: ch4, pdf_page: 113, label: "Fig. 45", caption: "Mutually inscribed and circumscribed triangles"}
+  - {entry: ch4, pdf_page: 114, label: "Fig. 46", caption: "Construction of a projectivity MNAB to MNA'B'"}
+  - {entry: ch4, pdf_page: 118, label: "Fig. 47", caption: "Axis of homology (Theorem 28)"}
+  - {entry: ch4, pdf_page: 120, label: "Fig. 48", caption: "Diagrams I-V of the types of plane collineations"}
+  - {entry: ch5, pdf_page: 123, label: "Fig. 49", caption: "Point conic"}
+  - {entry: ch5, pdf_page: 123, label: "Fig. 50", caption: "Line conic"}
+  - {entry: ch5, pdf_page: 124, label: "Fig. 51", caption: "Sixth point of a conic on a line"}
+  - {entry: ch5, pdf_page: 127, label: "Fig. 52", caption: "Line meeting a conic in one point"}
+  - {entry: ch5, pdf_page: 128, label: "Fig. 53", caption: "Tangent at a vertex of an inscribed five-point"}
+  - {entry: ch5, pdf_page: 128, label: "Fig. 54", caption: "Inscribed quadrangle and tangent (Theorem 7)"}
+  - {entry: ch5, pdf_page: 129, label: "Fig. 55", caption: "Tangents at two vertices of an inscribed quadrangle (Theorem 8)"}
+  - {entry: ch5, pdf_page: 130, label: "Fig. 56", caption: "Inscribed triangle and tangent triangle (Theorem 9)"}
+  - {entry: ch5, pdf_page: 131, label: "Fig. 57", caption: "Tangents form a line conic (Theorem 11)"}
+  - {entry: ch5, pdf_page: 134, label: "Fig. 58", caption: "Polar of a point (Theorem 13)"}
+  - {entry: ch5, pdf_page: 136, label: "Fig. 59", caption: "Conjugate points (Theorem 17)"}
+  - {entry: ch5, pdf_page: 138, label: "Fig. 60", caption: "Involution of conjugate points (Theorem 18)"}
+  - {entry: ch5, pdf_page: 143, label: "Fig. 61", caption: "Pencil of conics of Type I"}
+  - {entry: ch5, pdf_page: 143, label: "Fig. 62", caption: "Range of conics of Type I"}
+  - {entry: ch5, pdf_page: 143, label: "Fig. 63", caption: "Pencil of conics of Type II"}
+  - {entry: ch5, pdf_page: 143, label: "Fig. 64", caption: "Range of conics of Type II"}
+  - {entry: ch5, pdf_page: 144, label: "Fig. 65", caption: "Pencil of conics of Type IV"}
+  - {entry: ch5, pdf_page: 146, label: "Fig. 66", caption: "Elation carrying conic A^2 to B^2 (Theorem 25)"}
+  - {entry: ch5, pdf_page: 147, label: "Fig. 67", caption: "Involution on a line meeting A^2 and B^2"}
+  - {entry: ch5, pdf_page: 148, label: "Fig. 68", caption: "Pencil of conics of Type III"}
+  - {entry: ch5, pdf_page: 148, label: "Fig. 69", caption: "Range of conics of Type III"}
+  - {entry: ch5, pdf_page: 149, label: "Fig. 70", caption: "Conics of Type V (Theorem 27)"}
+  - {entry: ch6, pdf_page: 156, label: "Fig. 71", caption: "Addition of points"}
+  - {entry: ch6, pdf_page: 156, label: "Fig. 72", caption: "Euclidean origin of the addition construction (in footnote)"}
+  - {entry: ch6, pdf_page: 157, label: "Fig. 73", caption: "Associative law for addition"}
+  - {entry: ch6, pdf_page: 158, label: "Fig. 74", caption: "Multiplication of points"}
+  - {entry: ch6, pdf_page: 159, label: "Fig. 75", caption: "Euclidean origin of the multiplication construction (in footnote)"}
+  - {entry: ch6, pdf_page: 160, label: "Fig. 76", caption: "Associative law for multiplication"}
+  - {entry: ch6, pdf_page: 167, label: "Fig. 77", caption: "Construction of 1/x"}
+  - {entry: ch7, pdf_page: 183, label: "Fig. 78", caption: "Nonhomogeneous point coördinates in a plane"}
+  - {entry: ch7, pdf_page: 184, label: "Fig. 79", caption: "Nonhomogeneous line coördinates"}
+  - {entry: ch7, pdf_page: 185, label: "Fig. 80", caption: "Simultaneous point and line coördinates"}
+  - {entry: ch7, pdf_page: 187, label: "Fig. 81", caption: "Condition that a point be on a line"}
+  - {entry: ch7, pdf_page: 190, label: "Fig. 82", caption: "Homogeneous coördinates: triangle of reference"}
+  - {entry: ch7, pdf_page: 192, label: "Fig. 83", caption: "Homogeneous point and line coördinates, frame of reference"}
+  - {entry: ch7, pdf_page: 205, label: "Fig. 84", caption: "Nonhomogeneous coördinates in space"}
+  - {entry: ch8, pdf_page: 219, label: "Fig. 85", caption: "Characteristic throw (Theorem 1)"}
+  - {entry: ch8, pdf_page: 227, label: "Fig. 86", caption: "Projectivity between two conics (Theorem 9)"}
+  - {entry: ch8, pdf_page: 230, label: "Fig. 87", caption: "Two conics as sections of one cone (Theorem 11)"}
+  - {entry: ch8, pdf_page: 231, label: "Fig. 88", caption: "Projectivity on a conic, axis (Theorem 12)"}
+  - {entry: ch8, pdf_page: 233, label: "Fig. 89", caption: "Center and axis of a projectivity on a conic (Theorem 14)"}
+  - {entry: ch8, pdf_page: 236, label: "Fig. 90", caption: "Involution on a conic (Theorem 16)"}
+  - {entry: ch8, pdf_page: 239, label: "Fig. 91", caption: "Product of two involutions on a conic (Theorem 19)"}
+  - {entry: ch8, pdf_page: 241, label: "Fig. 92", caption: "Harmonic involutions on a conic (Theorem 21)"}
+  - {entry: ch8, pdf_page: 242, label: "Fig. 93", caption: "Commutative group of projectivities (Theorem 22)"}
+  - {entry: ch8, pdf_page: 246, label: "Fig. 94", caption: "Sum and product of points on a conic (two diagrams)"}
+  - {entry: ch8, pdf_page: 246, label: "Fig. 95", caption: "Square root on a conic"}
+  - {entry: ch8, pdf_page: 247, label: "Fig. 96", caption: "Theorem 24"}
+  - {entry: ch8, pdf_page: 248, label: "Fig. 97", caption: "Parametric representation of a conic"}
+  - {entry: ch9, pdf_page: 260, label: "Fig. 98", caption: "Double points of a projectivity found with a fixed conic"}
+  - {entry: ch10, pdf_page: 279, label: "Fig. 99", caption: "Correlation interchanging triangle vertices and sides (Theorem 3)"}
+  - {entry: ch10, pdf_page: 302, label: "Fig. 100", caption: "Two conics with a common self-polar triangle (Theorem 12)"}
+  - {entry: ch10, pdf_page: 303, label: "Fig. 101", caption: "Common self-polar figure of Type II"}
+  - {entry: ch10, pdf_page: 305, label: "Fig. 102", caption: "Pencil of conics of Type III"}
+  - {entry: ch10, pdf_page: 306, label: "Fig. 103", caption: "Pencil of conics of Type IV"}
+  - {entry: ch10, pdf_page: 307, label: "Fig. 104", caption: "Pencil of conics of Type V"}
+  - {entry: ch10, pdf_page: 309, label: "Fig. 105", caption: "Double points of a collineation via two conics"}
+  - {entry: ch10, pdf_page: 310, label: "Fig. 106", caption: "Conics tangent at L = M (Type II)"}
+  - {entry: ch10, pdf_page: 310, label: "Fig. 107", caption: "Conics osculating at L = M = N (Type III)"}
+  - {entry: ch11, pdf_page: 312, label: "Fig. 108", caption: "Regulus (string-model drawing of a hyperboloid)"}
+  - {entry: ch11, pdf_page: 319, label: "Fig. 109", caption: "Regulus joining two projective conics (Theorem 11)"}
+  - {entry: ch11, pdf_page: 321, label: "Fig. 110", caption: "Conics tangent to the common line (Corollary 1)"}
+  - {entry: ch11, pdf_page: 323, label: "Fig. 111", caption: "Quadric through nine points"}
+  - {entry: ch11, pdf_page: 328, label: "Fig. 112", caption: "Congruence: lines meeting AC and BD"}
+  - {entry: ch11, pdf_page: 330, label: "Fig. 113", caption: "Linear congruence and collineation between two planes"}
+  - {entry: ch11, pdf_page: 335, label: "Fig. 114", caption: "Simple skew pentagon determining a complex"}
+  - {entry: ch11, pdf_page: 336, label: "Fig. 115", caption: "Lines of a complex through a point P"}
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover with library barcode; PDF 2-3 are endpapers and PDF 4 is the Internet Archive leaf. None of these belong to the book."}
+  - {pdf_page: 10, problem: "Blank verso (p. vi) with show-through from p. v."}
+  - {pdf_page: 360, problem: "Blank page after p. 345 (presumably the unnumbered verso p. 346). PDF 361-364 are blank endpapers, PDF 365 is the library pocket and card, and PDF 366 is the back cover. These are left out of the page map."}
+  - {pdf_page: 11, problem: "Contents pages (vii-x) carry a reader's pencil underlining; OCR mean confidence ~60 on PDF 11-14. Read them from the images."}
+  - {pdf_page: 48, problem: "Reader's pencil underlining and circling on the text (also PDF 62, 69, 94 and elsewhere). This is not part of the text."}
+uncertain:
+  - {pdf_page: 9, what: "The preface note dated August 1916 and the 'Notes and Corrections' on pp. 343-345 show this scan is the second impression (1916), not the 1910 first printing named in the catalog."}
+  - {pdf_page: 360, what: "Whether PDF 360 is the book's own blank p. 346 or a binder's blank; it carries no number."}
+  - {pdf_page: 357, what: "Kind and id for 'Notes and corrections': recorded as an appendix with an id I made up (notes-and-corrections). It is not listed in the contents."}
+  - {pdf_page: 29, what: "Catalog entry ch1 gives pages '15-18' (presumably the drafted §§ 6-7 only). Reused id ch1 for the whole chapter, pp. 15-33."}
+  - {pdf_page: 15, what: "The Introduction has no chapter number; it is given id 'introduction' and kind chapter."}
+  - {pdf_page: 86, what: "Figs. 29 and 31 (PDF 86, 90) have no 'Fig.' label in the text layer. They are placed by the text's references and were not opened on the page image."}
+  - {pdf_page: 156, what: "Figs. 71 and 72 are both placed on p. 142 (PDF 156) from the text layer; Fig. 72 sits in a footnote. Not opened on the page image."}
+  - {pdf_page: 120, what: "Fig. 48 (Diagrams I-V) is placed on p. 106 from the text layer and was not opened on the page image."}
+summary: "Veblen and Young, Projective Geometry, Volume I (Ginn, copyright 1910; this University of Toronto copy is the 1916 second impression with 'Notes and corrections'). It has 16 entries: the preface, an Introduction, eleven chapters (sections 1-111), the index, and the notes and corrections. There are 115 numbered figures. The scan is complete and clean: printed page = PDF page − 14 from p. 1 to p. 345, with no missing or doubled pages found. There are covers and blank leaves at both ends, and light pencil marks by a reader."
