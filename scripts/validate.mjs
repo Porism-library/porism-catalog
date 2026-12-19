@@ -5,7 +5,7 @@ import path from "node:path";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import { ROOT, loadRaw, tierAtLeast, publicDomainCutoff } from "./lib.mjs";
-import { loadBacklog, validateBacklog } from "./backlog.mjs";
+import { loadBacklog, validateBacklog, validateCited } from "./backlog.mjs";
 
 const schema = JSON.parse(fs.readFileSync(path.join(ROOT, "schema/book.schema.json"), "utf8"));
 const ajv = new Ajv({ allErrors: true });
@@ -93,6 +93,7 @@ const backlog = loadBacklog();
 errors.push(...validateBacklog(backlog, raw.records.map((r) => r.data)));
 
 for (const id of raw.curated) if (!ids.has(id)) errors.push(`curated.yml: unknown record "${id}"`);
+errors.push(...validateCited(raw.cited, backlog, raw.records.map((r) => r.data), ids, publicDomainCutoff()));
 for (const [key, s] of Object.entries(raw.sources)) {
   if (!["auto", "manual"].includes(s.fetch)) errors.push(`sources.yml: ${key} needs fetch: auto or manual`);
   if (!s.item_url?.includes("{id}")) errors.push(`sources.yml: ${key} item_url needs {id}`);

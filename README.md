@@ -16,6 +16,7 @@ a few pages; two are wanted books with no scan yet. Nothing is listed, because n
 | `schema/book.schema.json` | The record format, with a description of every field. |
 | `sources.yml` | The scan providers workers may use, each `fetch: auto` or `fetch: manual`. |
 | `curated.yml` | The maintainers' most-wanted list, highest priority first. |
+| `cited.yml` | Works before the cutoff that are still cited today, most cited first, with what each is cited for. |
 | `msc.yml` | Names of the top-level MSC2020 subjects, for browsing. |
 | `site.yml` | Site name, URL, repository and contact address. |
 | `scripts/` | Validation, the work queue, and the claim bot. |
@@ -52,6 +53,10 @@ keeps up to three **scout** jobs of ten backlog items each. A worker checks each
 title page and imprint dated before the cutoff; not a later reprint, revised edition or translation), then opens one pull
 request that proposes a record for each item that qualifies and marks every item in the batch `proposed` or
 `rejected` with the reason. Merging that pull request is the approval: nothing enters the queue on its own.
+
+Works still cited today go first. Backlog items named in `cited.yml` get up to two scout batches of their own, ahead of
+the rest of the backlog, and a record named there ranks after the most-wanted list and before votes. Priorities are
+written into each job issue (`<!-- porism-priority: N -->`), and workers take the highest first within each kind of job.
 
 `scripts/sync-jobs.mjs` runs on every push to `main` and hourly. It opens one issue (label `job`) for every job in the
 queue, closes issues whose job has left the queue, and records each job's claim for `queue.json`.

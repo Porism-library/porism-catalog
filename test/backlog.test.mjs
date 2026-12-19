@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildScoutJobs, parseCsv, toCsv, validateBacklog } from "../scripts/backlog.mjs";
+import { buildScoutJobs, parseCsv, toCsv, validateBacklog, validateCited } from "../scripts/backlog.mjs";
 
 const row = (ia_id, status = "new", extra = {}) => ({ ia_id, title: "T", creator: "", year: "1900", language: "en",
   downloads: "1", status, record: "", note: "", ...extra });
@@ -31,4 +31,25 @@ test("a batch keeps its id when the batch before it is done", () => {
 test("validation", () => {
   const errs = validateBacklog([row("a", "proposed", { record: "nope" }), row("a", "rejected"), row("b", "odd")], []);
   assert.equal(errs.length, 4);
+});
+
+test("still-cited items get their own batches first, in cited.yml order", () => {
+  const backlog = Array.from({ length: 30 }, (_, i) => row(`i${i}`));
+  const cited = [{ id: "b", scans: ["i25"] }, { id: "a", scans: ["i3", "i99"] }];
+  const jobs = buildScoutJobs(backlog, [], { batch: 10, open: 3, cited });
+  assert.equal(jobs[0].job_id, "scout/i25");
+  assert.deepEqual(jobs[0].items, ["i25", "i3"]);      // i99 is not in the backlog
+  assert.equal(jobs[0].cited, true);
+  assert.equal(jobs[0].priority, 1);
+  assert.equal(jobs[1].priority, -1);
+  assert.ok(!jobs.slice(1).some((j) => j.items.includes("i3") || j.items.includes("i25")));
+  assert.equal(jobs.length, 1 + 3);
+});
+
+test("cited.yml validation", () => {
+  const backlog = [row("x")];
+  const ok = { id: "w", title: "T", kind: "book", year: 1922, why: "w", scans: ["x"] };
+  assert.deepEqual(validateCited([ok], backlog, [], new Set(), 1931), []);
+  const errs = validateCited([{ ...ok, year: 1931, scans: ["y"] }, { ...ok, kind: "article" }], backlog, [], new Set(), 1931);
+  assert.equal(errs.length, 4); // year, unknown scan, missing `in`, listed twice
 });

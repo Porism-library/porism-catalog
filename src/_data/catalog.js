@@ -20,7 +20,9 @@ export default function () {
     .sort((a, b) => sortKey(a.title).localeCompare(sortKey(b.title)));
   const count = (s) => books.filter((b) => b.status === s).length;
   const backlog = loadBacklog();
-  const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...buildScoutJobs(backlog, raw.records.map((r) => r.data))].map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }));
+  const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...buildScoutJobs(backlog, raw.records.map((r) => r.data), { cited: raw.cited })]
+    .sort((a, b) => b.priority - a.priority) // stable: equal priorities keep their order
+    .map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }));
   return {
     site: raw.site,
     sources: raw.sources,

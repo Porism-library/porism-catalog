@@ -55,6 +55,7 @@ export function loadRaw() {
     records,
     sources: readYaml("sources.yml"),
     curated: readYaml("curated.yml") || [],
+    cited: readYaml("cited.yml") || [],
     msc: readYaml("msc.yml"),
     site: readYaml("site.yml"),
   };
@@ -76,15 +77,20 @@ export function scanLink(sources, scan) {
   return src.item_url.replace("{id}", scan.provider_id);
 }
 
-export function priorityOf(record, curated) {
+// Priority bands, highest first: the maintainers' most-wanted list (curated.yml), then
+// works still cited today (cited.yml), then votes on the request.
+export function priorityOf(record, curated, cited = []) {
   const rank = curated.indexOf(record.id);
   if (rank >= 0) return 1000 - rank;           // curated picks first
+  const citedRank = cited.findIndex((c) => c.record === record.id);
+  if (citedRank >= 0) return 500 - citedRank;  // then still-cited works, in cited.yml order
   return record.request?.votes ?? 0;           // then votes
 }
 
 // Everything the site needs about one record, computed once.
 export function enrich(record, raw) {
   const { sources, curated, msc } = raw;
+  const cited = raw.cited || [];
   const contents = (record.contents || []).map((e) => ({
     ...e,
     tier: entryTier(record, e.id),
@@ -118,8 +124,9 @@ export function enrich(record, raw) {
     })),
     editions: (record.editions || []).map((ed) => ({ ...ed, tierLabel: TIER_LABEL[ed.review.tier] })),
     listedEntries: contents.filter((e) => e.status === "listed").length,
-    priority: priorityOf(record, curated),
+    priority: priorityOf(record, curated, cited),
     curated: curated.includes(record.id),
+    stillCited: cited.find((c) => c.record === record.id) || null,
   };
 }
 
