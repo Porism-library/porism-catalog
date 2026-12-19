@@ -122,8 +122,9 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
 output/
 generated-assets/
 .cache/
-# The scan and its renderings stay on the worker's machine; the scan is not ours to redistribute.
-*.pdf
+# The scan and its renderings stay on the worker's machine.  (Figure crops in assets/ are committed.)
+/*.pdf
+transcription/*.pdf
 transcription/original.txt
 transcription/library.txt
 transcription/pages/
