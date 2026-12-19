@@ -43,3 +43,10 @@ test("the skeleton has one file per entry, in the right part of the book", async
   assert.ok(main.indexOf('entries/preface.ptx') < main.indexOf("</frontmatter>"));
   assert.ok(main.indexOf('entries/appendix-1.ptx') > main.indexOf("<backmatter>"));
 });
+
+test("quotation marks in titles become PreTeXt markup", async () => {
+  const { inline } = await import("../scripts/book-skeleton.mjs");
+  assert.equal(inline("The 'Infinitärcalcül' of Paul du Bois-Reymond"), "The <sq>Infinitärcalcül</sq> of Paul du Bois-Reymond");
+  assert.equal(inline('On "scales" & orders'), "On <q>scales</q> &amp; orders");
+  assert.equal(inline("Hardy's tract"), "Hardy's tract");
+});
