@@ -13,9 +13,33 @@ scans:
   - provider: internet-archive
     provider_id: sim_annals-of-mathematics_1912-1913_14
     note: Scanned from microfilm.
-survey: {done: false}
+    sha256: 94694c26c31a54606d6eda72a8766a13d5d63ba7619e958699d322799c461745
+    pages: 221
+    quality: {gate: pass}
+survey: {done: true, issue: 2}
 status: in-progress
 contents:
+  - id: macgregor-1912
+    kind: article
+    title: "Three-dimensional Chains and the Associated Collineations in Space"
+    authors:
+      - "Hazel Hope MacGregor"
+    pages: "1-13"
+    status: wanted
+  - id: miles-1912
+    kind: article
+    title: "Determination of the Constants in Euler's Problem Concerning the Minimum Area Between a Curve and its Evolute"
+    authors:
+      - "E. J. Miles"
+    pages: "14-26"
+    status: wanted
+  - id: glenn-1912
+    kind: article
+    title: "Theorems on Reducible Quantics"
+    authors:
+      - "O. E. Glenn"
+    pages: "27-41"
+    status: wanted
   - id: birkhoff-1912
     kind: article
     title: A Determinant Formula for the Number of Ways of Coloring a Map
@@ -23,6 +47,126 @@ contents:
     pages: "42-46"
     status: in-progress
     note: Whole article drafted. The rest of the volume is not yet surveyed.
+  - id: lefschetz-1912
+    kind: article
+    title: "Two Theorems on Conics"
+    authors:
+      - "S. Lefschetz"
+    pages: "47-50"
+    status: wanted
+  - id: bateman-1912
+    kind: article
+    title: "A New Type of Solution of Laplace's Equation"
+    authors:
+      - "H. Bateman"
+    pages: "51-56"
+    status: wanted
+  - id: emch-1912
+    kind: article
+    title: "Involutoric Circular Transformations as a Particular Case of the Steinerian Transformation and their Invariant Nets of Cubics"
+    authors:
+      - "Arnold Emch"
+    pages: "57-71"
+    status: wanted
+  - id: gronwall-1912
+    kind: article
+    title: "On Analytic Functions of Constant Modulus on a Given Contour"
+    authors:
+      - "T. H. Gronwall"
+    pages: "72-80"
+    status: wanted
+  - id: hildebrandt-1912
+    kind: article
+    title: "Necessary and Sufficient Conditions for the Interchange of Limit and Summation in the Case of Sequences of Infinite Series of a Certain Type"
+    authors:
+      - "T. H. Hildebrandt"
+    pages: "81-83"
+    status: wanted
+  - id: bocher-1912
+    kind: article
+    title: "A Simple Proof of a Fundamental Theorem in the Theory of Integral Equations"
+    authors:
+      - "Maxime Bôcher"
+    pages: "84-85"
+    status: wanted
+  - id: veblen-1912
+    kind: article
+    title: "An Application of Modular Equations in Analysis Situs"
+    authors:
+      - "Oswald Veblen"
+    pages: "86-94"
+    status: wanted
+  - id: miller-1913
+    kind: article
+    title: "Groups which Contain an Abelian Subgroup of Prime Index"
+    authors:
+      - "G. A. Miller"
+    pages: "95-100"
+    status: wanted
+  - id: brand-1913
+    kind: article
+    title: "On Infinite Systems of Linear Integral Equations"
+    authors:
+      - "Louis Brand"
+    pages: "101-118"
+    status: wanted
+  - id: baker-1913
+    kind: article
+    title: "The Method of Monodromie with Applications to Three Parameter Quartic Equations"
+    authors:
+      - "R. P. Baker"
+    pages: "119-136"
+    status: wanted
+  - id: swift-1913
+    kind: article
+    title: 'Note on the Existence of a Minimum of $\int_{x_0y_0}^{x_1y_1} Pdx + Qdy$'
+    authors:
+      - "Elijah Swift"
+    pages: "137-138"
+    status: wanted
+  - id: rice-1913
+    kind: article
+    title: 'Continuant Expressions for $\sqrt{a^2+b}$ and $(\sqrt{a^2+b}+a)^n$'
+    authors:
+      - "L. H. Rice"
+    pages: "139-142"
+    status: wanted
+  - id: osgood-1913
+    kind: article
+    title: "On the Uniformization of Algebraic Functions"
+    authors:
+      - "William F. Osgood"
+    pages: "143-162"
+    status: wanted
+  - id: veblen-1913
+    kind: article
+    title: "Manifolds of N Dimensions"
+    authors:
+      - "O. Veblen"
+      - "J. W. Alexander, II"
+    pages: "163-178"
+    status: wanted
+  - id: reddick-1913
+    kind: article
+    title: "Systems of Plane Curves whose Intrinsic Equations are Analogous to the Intrinsic Equation of an Isothermal System"
+    authors:
+      - "H. W. Reddick"
+    pages: "179-185"
+    status: wanted
+  - id: dodd-1913
+    kind: article
+    title: "The Probability of the Arithmetic Mean Compared with that of Certain Other Functions of the Measurements"
+    authors:
+      - "Edward L. Dodd"
+    pages: "186-198"
+    status: wanted
+  - id: rowe-1913
+    kind: article
+    title: "Cusp and Undulation Invariants of Rational Curves"
+    authors:
+      - "J. E. Rowe"
+    pages: "199-210"
+    status: wanted
 editions:
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/birkhoff-map-coloring
     made_with: pdf-to-pretext
