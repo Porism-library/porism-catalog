@@ -4,9 +4,9 @@ The catalog of [Porism](https://github.com/porism-library/porism-catalog): revie
 and openly licensed mathematics, and the queue of volumes waiting to be converted. The site is static, built by
 GitHub Actions and served by GitHub Pages. It links to editions hosted elsewhere and hosts no scans.
 
-**Status: prototype.** The 12 records are real volumes. Ten are the worked examples on the `ocr-for-scans` branch of
+**Status: prototype.** The 27 records are real volumes. Ten are the worked examples on the `ocr-for-scans` branch of
 [porism-library/pdf-to-pretext](https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples), each a draft of
-a few pages; two are wanted books with no scan yet. Nothing is listed, because nothing has had its AI review.
+a few pages; the other 17 are wanted volumes with no scan yet. Nothing is listed, because nothing has had its AI review.
 
 ## How it is organized
 

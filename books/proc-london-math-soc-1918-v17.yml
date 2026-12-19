@@ -1,0 +1,21 @@
+id: proc-london-math-soc-1918-v17
+type: journal-volume
+title: "Proceedings of the London Mathematical Society, Second Series, Volume 17"
+periodical: {title: Proceedings of the London Mathematical Society, series: "2", volume: "17"}
+published: {year: 1918, place: London}
+language: en
+subjects: ["11", "05"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: Volume 17 of the second series is dated 1918.
+scans: []
+status: wanted
+contents:
+  - id: hardy-ramanujan-1918
+    kind: article
+    title: Asymptotic Formulae in Combinatory Analysis
+    authors: [G. H. Hardy, S. Ramanujan]
+    pages: "75-115"
+    status: wanted
+editions: []

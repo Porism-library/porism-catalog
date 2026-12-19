@@ -1,0 +1,21 @@
+id: proc-london-math-soc-1926-v25
+type: journal-volume
+title: "Proceedings of the London Mathematical Society, Second Series, Volume 25"
+periodical: {title: Proceedings of the London Mathematical Society, series: "2", volume: "25"}
+published: {year: 1926, place: London}
+language: en
+subjects: ["03"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: Volume 25 of the second series is dated 1926.
+scans: []
+status: wanted
+contents:
+  - id: ramsey-1926
+    kind: article
+    title: The Foundations of Mathematics
+    authors: [F. P. Ramsey]
+    pages: "338-384"
+    status: wanted
+editions: []

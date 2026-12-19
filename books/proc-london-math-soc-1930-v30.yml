@@ -1,0 +1,22 @@
+id: proc-london-math-soc-1930-v30
+type: journal-volume
+title: "Proceedings of the London Mathematical Society, Second Series, Volume 30"
+periodical: {title: Proceedings of the London Mathematical Society, series: "2", volume: "30"}
+published: {year: 1930, place: London}
+language: en
+subjects: ["03", "05"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: Volume 30 of the second series is dated 1930; some parts may have been issued in late 1929.
+scans: []
+status: wanted
+contents:
+  - id: ramsey-1930
+    kind: article
+    title: On a Problem of Formal Logic
+    authors: [F. P. Ramsey]
+    pages: "264-286"
+    status: wanted
+    note: The paper that proves Ramsey's theorem. Avoid the publisher's online PDF as a source; its terms of use may restrict reuse.
+editions: []

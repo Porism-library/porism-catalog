@@ -1,0 +1,22 @@
+id: american-journal-of-mathematics-1921-v43
+type: journal-volume
+title: "American Journal of Mathematics, Volume 43"
+periodical: {title: American Journal of Mathematics, volume: "43"}
+published: {year: 1921, place: Baltimore, publisher: Johns Hopkins Press}
+language: en
+subjects: ["03"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: Volume 43 is dated 1921.
+scans: []
+status: wanted
+contents:
+  - id: post-1921
+    kind: article
+    title: Introduction to a General Theory of Elementary Propositions
+    authors: [Emil L. Post]
+    pages: "163-185"
+    status: wanted
+    note: Truth tables and the completeness of propositional logic.
+editions: []

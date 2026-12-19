@@ -1,0 +1,22 @@
+id: pnas-1924-v10
+type: journal-volume
+title: "Proceedings of the National Academy of Sciences of the United States of America, Volume 10"
+periodical: {title: Proceedings of the National Academy of Sciences of the United States of America, volume: "10"}
+published: {year: 1924, place: Washington, publisher: National Academy of Sciences}
+language: en
+subjects: ["57", "54"]
+identifiers: {}
+rights:
+  basis: us-published-before-1931
+  evidence: Volume 10 is dated 1924.
+scans: []
+status: wanted
+contents:
+  - id: alexander-1924
+    kind: article
+    title: An Example of a Simply Connected Surface Bounding a Region which is not Simply Connected
+    authors: [J. W. Alexander]
+    pages: "8-10"
+    status: wanted
+    note: The Alexander horned sphere.
+editions: []
