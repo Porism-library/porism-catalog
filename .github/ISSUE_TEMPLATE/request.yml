@@ -51,7 +51,7 @@ body:
     attributes:
       label: Why is it free to convert?
       options:
-        - Published before 1931
+        - Published more than 95 years ago (before 1931 in 2026, before 1932 in 2027)
         - It carries a CC0, CC BY, or CC BY-SA license
         - Not sure
     validations:

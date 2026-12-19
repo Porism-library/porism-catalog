@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw, enrich, buildQueue, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
+import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
 
 // claims.json is written by scripts/sync-jobs.mjs in CI; a local build has none.
 function loadClaims() {
@@ -35,6 +35,7 @@ export default function () {
       wanted: count("wanted"),
       total: books.length,
     },
+    pdCutoff: publicDomainCutoff(),
     statusLabel: STATUS_LABEL,
     tierLabel: TIER_LABEL,
     generated: new Date().toISOString(),

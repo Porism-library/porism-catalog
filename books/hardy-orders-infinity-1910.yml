@@ -9,7 +9,7 @@ language: en
 subjects: ["26"]
 identifiers: {gutenberg: "38079"}
 rights:
-  basis: us-published-before-1931
+  basis: us-public-domain-by-age
   evidence: Published 1910 (title page).
 scans:
   - provider: internet-archive

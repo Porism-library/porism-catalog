@@ -7,7 +7,7 @@ language: en
 subjects: ["05"]
 identifiers: {}
 rights:
-  basis: us-published-before-1931
+  basis: us-public-domain-by-age
   evidence: Volume 14 covers 1912 to 1913.
 scans:
   - provider: internet-archive

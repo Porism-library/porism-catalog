@@ -60,7 +60,8 @@ Enforced by `scripts/validate.mjs`:
 - An entry is listed only when an edition covering it is at least `ai-reviewed`, with the release it applies to and
   the AI reviewer named.
 - A listed volume needs a Wikidata id and a rights checker's name.
-- `us-published-before-1931` cannot be used for a volume published in 1931 or later.
+- `us-public-domain-by-age` covers volumes published before the current year minus 95 (1931 in 2026, 1932 in
+  2027). The cutoff is computed when the validator runs, so it moves each January 1 with no edits.
 
 ## Roadmap
 
@@ -69,7 +70,7 @@ Future ideas, small and large, are collected in [ROADMAP.md](ROADMAP.md). Sugges
 ## Decisions this prototype follows
 
 From the catalog plan, all marked decided except licenses: the record unit is the volume; version 1 accepts works
-published before 1931 plus CC0, CC BY and CC BY-SA; listing follows one adversarial AI review, with human proofreading
+in the US public domain by age (before 1931 in 2026) plus CC0, CC BY and CC BY-SA; listing follows one adversarial AI review, with human proofreading
 and verification as later badges; editions live in a shared organization; YAML records plus issues are the source of
 truth; user-provided scans go to the Internet Archive first.
 

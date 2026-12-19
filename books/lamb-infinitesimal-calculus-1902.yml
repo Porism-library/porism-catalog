@@ -7,7 +7,7 @@ language: en
 subjects: ["26"]
 identifiers: {}
 rights:
-  basis: us-published-before-1931
+  basis: us-public-domain-by-age
   evidence: The scan's catalog record dates it 1902; check the title page for the edition.
 scans:
   - provider: internet-archive
