@@ -50,3 +50,18 @@ test("quotation marks in titles become PreTeXt markup", async () => {
   assert.equal(inline('On "scales" & orders'), "On <q>scales</q> &amp; orders");
   assert.equal(inline("Hardy's tract"), "Hardy's tract");
 });
+
+test("the survey's glyph census becomes transcription/conventions.md", async () => {
+  const { seedFiles } = await import("../scripts/book-repos.mjs");
+  const survey = [
+    "contents: []",
+    "conventions:",
+    "  - {glyphs: \"a / α\", rule: \"a has the longer, more italic tail\", latex: \"a, \\\\alpha\", reference_pdf_pages: [56], settled: true}",
+    "  - {glyphs: \"ν / v\", rule: \"cannot tell yet\", settled: false}",
+  ].join("\n");
+  const files = seedFiles({ id: "x", title: "X", scans: [] }, survey, { repo: "o/c", name: "P" });
+  const md = files["transcription/conventions.md"];
+  assert.ok(md.includes("**a / α**: a has the longer, more italic tail") && md.includes("(see PDF 56)"));
+  assert.ok(md.includes("Not settled"));
+  assert.ok(!seedFiles({ id: "x", title: "X", scans: [] }, "contents: []", { repo: "o/c", name: "P" })["transcription/conventions.md"]);
+});
