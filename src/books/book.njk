@@ -10,7 +10,10 @@ eleventyComputed:
   title: "{{ b.title }}"
   description: "{{ b.title }} ({{ b.published.year }}): status and PreTeXt editions in the Porism catalog."
 ---
-<article class="book" data-pagefind-body>
+{%- set summaryType = "Journal volume" if b.type == "journal-volume" else "Book" -%}
+{%- set summaryWho = (("Articles by " + (b.articleAuthors | authorList)) if b.articleAuthors.length else "") if b.type == "journal-volume" else (b.authors | authorList) -%}
+{%- set summarySubjects = [] -%}{%- for s in b.subjectLabels %}{% set summarySubjects = (summarySubjects.push(s.name), summarySubjects) %}{% endfor -%}
+<article class="book" data-pagefind-body data-pagefind-meta="summary:{{ summaryWho }}{% if summaryWho %}, {% endif %}{{ b.published.year }}. {{ summaryType }} in {{ b.languageLabel }}{% if summarySubjects.length %} · {{ summarySubjects | join(', ') }}{% endif %} · {{ b.statusLabel }}.">
   <p class="crumbs" data-pagefind-ignore><a href="{{ '/browse/' | url }}">Browse</a> / {{ "Journal volume" if b.type == "journal-volume" else "Book" }}</p>
   <h1><cite lang="{{ b.language }}" data-pagefind-meta="title">{{ b.title }}</cite></h1>
   {% if b.subtitle %}<p class="subtitle" lang="{{ b.language }}">{{ b.subtitle }}</p>{% endif %}

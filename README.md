@@ -62,6 +62,10 @@ Enforced by `scripts/validate.mjs`:
 - A listed volume needs a Wikidata id and a rights checker's name.
 - `us-published-before-1931` cannot be used for a volume published in 1931 or later.
 
+## Roadmap
+
+Future ideas, small and large, are collected in [ROADMAP.md](ROADMAP.md). Suggest new ones with the Idea issue form.
+
 ## Decisions this prototype follows
 
 From the catalog plan, all marked decided except licenses: the record unit is the volume; version 1 accepts works

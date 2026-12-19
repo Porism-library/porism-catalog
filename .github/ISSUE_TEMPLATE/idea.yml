@@ -1,0 +1,17 @@
+name: Suggest an idea
+description: A new feature or direction for Porism. Accepted ideas move into ROADMAP.md.
+title: "[idea] "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would you like Porism to do, and who would it help?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Catalog site, Requests and queue, Conversion worker, Editions, Maintenance, Something bigger]

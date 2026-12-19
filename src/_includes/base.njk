@@ -67,7 +67,15 @@
         showImages: false,
         resetStyles: false,
         {% if pagefindFilters == false %}showEmptyFilters: false, openFilters: [],{% else %}openFilters: ["Status", "Subject"],{% endif %}
-        translations: { placeholder: "Search titles, authors, subjects" }
+        translations: { placeholder: "Search titles, authors, subjects" },
+        // Show each record's tidy summary instead of a run of page text.
+        processResult: (result) => {
+          if (result.meta && result.meta.summary) {
+            result.excerpt = result.meta.summary.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+            delete result.meta.summary; // otherwise it also shows as a tag under the result
+          }
+          return result;
+        }
       });
       const q = new URLSearchParams(location.search).get("q");
       if (q) ui.triggerSearch(q);
