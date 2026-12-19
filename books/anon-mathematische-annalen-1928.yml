@@ -1,0 +1,21 @@
+id: anon-mathematische-annalen-1928
+type: journal-volume
+title: "Mathematische Annalen"
+series: 100. Band
+published: {year: 1928, place: Berlin, publisher: Julius Springer}
+language: de
+subjects: ["00"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1928 in the scan (date printed on PDF p. 1; title page on PDF p. 3, its back on PDF p. 4); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: sim_mathematische-annalen_1928_100
+    sha256: 3cb58372c40b2a9d65619fd94403f686bacf986ab057920c9297148c678fa6ed
+    pages: 761
+    note: Internet Archive copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
