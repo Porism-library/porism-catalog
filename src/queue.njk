@@ -12,10 +12,17 @@ permalink: /queue/
   <thead><tr><th scope="col">Job</th><th scope="col">Volume</th><th scope="col">Scan</th><th scope="col">Status</th><th scope="col">Issue</th></tr></thead>
   <tbody>
   {% for j in catalog.queue %}
+    {% if j.kind == "scout" %}
+    <tr>
+      <td>Scout for new books <span class="muted">({{ j.items.length }} items from the backlog)</span></td>
+      <td><span class="muted">From {{ j.items[0] }}</span></td>
+      <td><a href="https://archive.org/details/{{ j.items[0] }}">Internet Archive</a></td>
+    {% else %}
     <tr>
       <td>{{ { survey: "Survey the volume", entry: "Convert", review: "AI review", figures: "Redraw figures", fix: "Fix an error" }[j.kind] }}{% if j.entry_title %}: <span lang="{{ j.language }}">{{ j.entry_title }}</span>{% endif %}{% if j.page_range %} <span class="muted">(pp. {{ j.page_range }})</span>{% endif %}</td>
       <td><a href="{{ ('/books/' + j.book_id + '/') | url }}"><cite lang="{{ j.language }}">{{ j.title }}</cite></a></td>
       <td><a href="{{ j.scan.url }}">{{ catalog.sources[j.scan.provider].name }}</a>{% if j.scan.fetch == "manual" %} <span class="muted">(manual download)</span>{% endif %}</td>
+    {% endif %}
       <td>{% if not j.claim %}<span class="badge status-wanted">Open</span>{% elif j.claim.status == "submitted" %}<span class="badge status-in-review">Submitted</span> by {{ j.claim.by }}{% if j.claim.pr %}, <a href="{{ j.claim.pr }}">pull request</a>{% endif %}{% else %}<span class="badge status-in-progress">Claimed</span> by {{ j.claim.by }} <span class="muted">until {{ j.claim.lease_expires | replace("T", " ") | truncate(16, true, "") }} UTC</span>{% endif %}</td>
       <td>{% if j.issue %}<a href="https://github.com/{{ catalog.site.repo }}/issues/{{ j.issue }}">#{{ j.issue }}</a>{% else %}<span class="muted">Opens on next sync</span>{% endif %}</td>
     </tr>
@@ -26,4 +33,5 @@ permalink: /queue/
 {% else %}
 <p class="empty">No open jobs right now.</p>
 {% endif %}
+<p>The backlog of possible new books holds {{ catalog.backlogCounts.new }} items not yet scouted; scouts have proposed {{ catalog.backlogCounts.proposed }} and turned back {{ catalog.backlogCounts.rejected }}.</p>
 <p class="muted">Updated {{ catalog.generated | replace("T", " ") | truncate(16, true, "") }} UTC. Lapsed claims reopen within the hour.</p>

@@ -46,6 +46,13 @@ not the files.
 
 People request volumes with the issue form. A maintainer checks the rights and adds a record.
 
+New volumes also come from the backlog, `backlog.csv`: Internet Archive texts on mathematics dated before the cutoff,
+most downloaded first, seeded by `node scripts/seed-backlog.mjs` (lending-library items are left out). The queue
+keeps up to three **scout** jobs of ten backlog items each. A worker checks each item (a free, downloadable scan;
+title page and imprint dated before the cutoff; not a later reprint, revised edition or translation), then opens one pull
+request that proposes a record for each item that qualifies and marks every item in the batch `proposed` or
+`rejected` with the reason. Merging that pull request is the approval: nothing enters the queue on its own.
+
 `scripts/sync-jobs.mjs` runs on every push to `main` and hourly. It opens one issue (label `job`) for every job in the
 queue, closes issues whose job has left the queue, and records each job's claim for `queue.json`.
 

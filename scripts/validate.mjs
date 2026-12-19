@@ -5,6 +5,7 @@ import path from "node:path";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import { ROOT, loadRaw, tierAtLeast, publicDomainCutoff } from "./lib.mjs";
+import { loadBacklog, validateBacklog } from "./backlog.mjs";
 
 const schema = JSON.parse(fs.readFileSync(path.join(ROOT, "schema/book.schema.json"), "utf8"));
 const ajv = new Ajv({ allErrors: true });
@@ -88,6 +89,9 @@ for (const { file, data: r } of raw.records) {
   }
 }
 
+const backlog = loadBacklog();
+errors.push(...validateBacklog(backlog, raw.records.map((r) => r.data)));
+
 for (const id of raw.curated) if (!ids.has(id)) errors.push(`curated.yml: unknown record "${id}"`);
 for (const [key, s] of Object.entries(raw.sources)) {
   if (!["auto", "manual"].includes(s.fetch)) errors.push(`sources.yml: ${key} needs fetch: auto or manual`);
@@ -96,5 +100,5 @@ for (const [key, s] of Object.entries(raw.sources)) {
 
 for (const w of warnings) console.warn(`warning  ${w}`);
 for (const e of errors) console.error(`error    ${e}`);
-console.log(`${raw.records.length} records, ${errors.length} errors, ${warnings.length} warnings`);
+console.log(`${raw.records.length} records, ${backlog.length} backlog items, ${errors.length} errors, ${warnings.length} warnings`);
 process.exit(errors.length ? 1 : 0);
