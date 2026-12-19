@@ -1,0 +1,119 @@
+// Gives every surveyed volume its own repository in the book organization, named after the
+// record id (e.g. porism-library/hardy-orders-infinity-1910), and seeds it.  Volunteers never
+// create repositories: this runs in the catalog's Action, as the organization's GitHub App, when
+// a survey pull request is merged.  Idempotent: an existing, seeded repository is left alone.
+//   node scripts/book-repos.mjs [--dry-run] [--only <id>]
+// Needs GITHUB_TOKEN: an installation token of the App, with Administration and Contents write.
+import fs from "node:fs";
+import path from "node:path";
+import { ROOT, loadRaw } from "./lib.mjs";
+import { gh } from "./github.mjs";
+
+const args = process.argv.slice(2);
+const dryRun = args.includes("--dry-run");
+const only = args.includes("--only") ? args[args.indexOf("--only") + 1] : null;
+const visibility = process.env.BOOK_REPO_VISIBILITY === "public" ? "public" : "private";
+
+export function bookRepoName(record) {
+  return record.id;
+}
+
+// The files a new book repository starts with.  The first entry job lays out the PreTeXt
+// project itself; these say what the repository is and where its scan and survey are.
+export function seedFiles(record, survey, site) {
+  const scan = record.scans?.[0] || {};
+  const catalogUrl = `https://github.com/${site.repo}/blob/main/books/${record.id}.yml`;
+  const scanUrl = scan.provider === "internet-archive" ? `https://archive.org/details/${scan.provider_id}` : scan.link || "";
+  const authors = (record.authors || []).join(", ");
+  const readme = [
+    `# ${record.title}`,
+    "",
+    [authors, record.published?.year].filter(Boolean).join(", "),
+    "",
+    `A PreTeXt edition being made by [${site.name}](https://github.com/${site.repo}). The catalog record is`,
+    `[books/${record.id}.yml](${catalogUrl}); the scan is ${scanUrl ? `[${scan.provider_id}](${scanUrl})` : "listed there"}.`,
+    "",
+    "Work arrives as pull requests from volunteers' workers, one entry (chapter or article) at a time.",
+    "Nothing here is reviewed yet.",
+    "",
+  ].join("\n");
+  const porism = [
+    "# Which catalog record this repository belongs to.  Written by the catalog; do not edit by hand.",
+    `catalog: ${site.repo}`,
+    `book_id: ${record.id}`,
+    `scan: {provider: ${scan.provider}, provider_id: ${JSON.stringify(scan.provider_id || "")}, sha256: ${scan.sha256 || "null"}}`,
+    "",
+  ].join("\n");
+  const files = { "README.md": readme, "porism.yml": porism, ".gitignore": "output/\ngenerated-assets/\n.cache/\n*.pdf\n" };
+  if (survey) files["survey.yml"] = survey;
+  return files;
+}
+
+async function exists(org, name) {
+  try {
+    return await gh("GET", `/repos/${org}/${name}`);
+  } catch (e) {
+    if (String(e.message).includes(": 404 ")) return null;
+    throw e;
+  }
+}
+
+async function hasFile(org, name, file) {
+  try {
+    await gh("GET", `/repos/${org}/${name}/contents/${file}`);
+    return true;
+  } catch (e) {
+    if (String(e.message).includes(": 404 ")) return false;
+    throw e;
+  }
+}
+
+async function main() {
+  const { records, site } = loadRaw();
+  const org = site.book_org;
+  if (!org) throw new Error("site.yml has no book_org");
+  const wanted = records.map((r) => r.data).filter((r) => r.survey?.done && (!only || r.id === only));
+  let made = 0;
+  for (const r of wanted) {
+    const name = bookRepoName(r);
+    const surveyFile = path.join(ROOT, "surveys", `${r.id}.yml`);
+    const survey = fs.existsSync(surveyFile) ? fs.readFileSync(surveyFile, "utf8") : null;
+    if (dryRun) {
+      console.log(`would ensure ${org}/${name} (${visibility}) with ${Object.keys(seedFiles(r, survey, site)).join(", ")}`);
+      continue;
+    }
+    let repo = await exists(org, name);
+    if (!repo) {
+      repo = await gh("POST", `/orgs/${org}/repos`, {
+        name,
+        description: `${r.title}: a ${site.name} PreTeXt edition in progress`.slice(0, 350),
+        visibility,
+        private: visibility === "private",
+        has_wiki: false,
+        has_projects: false,
+        auto_init: false,
+      });
+      console.log(`created ${repo.full_name}`);
+    }
+    if (await hasFile(org, name, "porism.yml")) {
+      console.log(`${org}/${name}: already seeded`);
+      continue;
+    }
+    for (const [file, text] of Object.entries(seedFiles(r, survey, site))) {
+      await gh("PUT", `/repos/${org}/${name}/contents/${file}`, {
+        message: `Seed ${file} from the catalog`,
+        content: Buffer.from(text).toString("base64"),
+      });
+    }
+    console.log(`${org}/${name}: seeded`);
+    made++;
+  }
+  console.log(`${wanted.length} surveyed volume(s); ${made} repository(ies) seeded now`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((e) => {
+    console.error(e.message);
+    process.exit(1);
+  });
+}

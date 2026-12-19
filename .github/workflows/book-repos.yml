@@ -1,0 +1,40 @@
+name: Book repositories
+# When a survey is merged, give the volume its own repository in the book organization and
+# seed it.  Runs as the organization's GitHub App (repository variable PORISM_APP_ID and
+# secret PORISM_APP_PRIVATE_KEY), since the workflow's own token cannot create repositories.
+on:
+  push:
+    branches: [main]
+    paths: ["books/**", "surveys/**", "site.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: book-repos
+  cancel-in-progress: false
+jobs:
+  repos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Without the App, only say what would be done
+        if: vars.PORISM_APP_ID == ''
+        run: |
+          echo "::notice::The Porism GitHub App is not set up (variable PORISM_APP_ID); no repositories created."
+          node scripts/book-repos.mjs --dry-run
+      - id: app
+        if: vars.PORISM_APP_ID != ''
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.PORISM_APP_ID }}
+          private-key: ${{ secrets.PORISM_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+      - name: Create and seed book repositories
+        if: vars.PORISM_APP_ID != ''
+        run: node scripts/book-repos.mjs
+        env:
+          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          BOOK_REPO_VISIBILITY: ${{ vars.BOOK_REPO_VISIBILITY || 'private' }}
