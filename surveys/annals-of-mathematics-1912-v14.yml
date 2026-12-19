@@ -1,0 +1,256 @@
+book_id: annals-of-mathematics-1912-v14
+surveyed: '2026-12-19T01:19:54Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext c704db4
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 5.98
+  minutes: 4.9
+scan:
+  provider: internet-archive
+  provider_id: sim_annals-of-mathematics_1912-1913_14
+  file: sim_annals-of-mathematics_1912-1913_14.pdf
+  sha256: 94694c26c31a54606d6eda72a8766a13d5d63ba7619e958699d322799c461745
+  bytes: 40363869
+  url: https://archive.org/download/sim_annals-of-mathematics_1912-1913_14/sim_annals-of-mathematics_1912-1913_14.pdf
+ocr:
+  prose_pages: 217
+  median_prose_confidence: 94.3
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 185 of 210
+    page_numbers_not_found:
+      - 4
+      - 10
+      - 24
+      - 27
+      - 29
+      - 40
+      - 43
+      - 60
+      - 72
+      - 74
+      - 79
+      - 111
+      - 122
+      - 125
+      - 127
+      - 131
+      - 134
+      - 149
+      - 161
+      - 163
+      - 177
+      - 179
+      - 185
+      - 187
+      - 199
+    entries: 21
+    figures: 14
+    uncertain: 8
+  warnings: []
+pdf_pages: 221
+title_page: 1
+contents_pages: [214, 216, 218, 220]
+page_map:
+  - {pdf_first: 1, pdf_last: 2, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 3, pdf_last: 212, printed_first: "1", style: arabic}
+contents:
+  - id: macgregor-1912
+    kind: article
+    title: "Three-dimensional Chains and the Associated Collineations in Space"
+    authors: ["Hazel Hope MacGregor"]
+    pages: "1-13"
+    pdf_pages: "3-15"
+    note: "No. 1 (September, 1912). Dated University of Kansas, June, 1911."
+  - id: miles-1912
+    kind: article
+    title: "Determination of the Constants in Euler's Problem Concerning the Minimum Area Between a Curve and its Evolute"
+    authors: ["E. J. Miles"]
+    pages: "14-26"
+    pdf_pages: "16-28"
+    note: "No. 1. Five figures and four numerical tables (Table A p. 17, B p. 22, C and D p. 25)."
+  - id: glenn-1912
+    kind: article
+    title: "Theorems on Reducible Quantics"
+    authors: ["O. E. Glenn"]
+    pages: "27-41"
+    pdf_pages: "29-43"
+    note: "No. 1. Heavy multi-index subscript/superscript notation; the OCR of pp. 29-40 is very poor."
+  - id: birkhoff-1912
+    kind: article
+    title: "A Determinant Formula for the Number of Ways of Coloring a Map"
+    authors: ["George D. Birkhoff"]
+    pages: "42-46"
+    pdf_pages: "44-48"
+    note: "No. 1. Already in the catalog (draft edition exists). Dated Princeton University, May 4, 1912."
+  - id: lefschetz-1912
+    kind: article
+    title: "Two Theorems on Conics"
+    authors: ["S. Lefschetz"]
+    pages: "47-50"
+    pdf_pages: "49-52"
+    note: "No. 2 (December, 1912) begins here."
+  - id: bateman-1912
+    kind: article
+    title: "A New Type of Solution of Laplace's Equation"
+    authors: ["H. Bateman"]
+    pages: "51-56"
+    pdf_pages: "53-58"
+    note: "No. 2. The issue contents (pdf 216) print 'Laplace's Equations'; the heading has 'Equation'."
+  - id: emch-1912
+    kind: article
+    title: "Involutoric Circular Transformations as a Particular Case of the Steinerian Transformation and their Invariant Nets of Cubics"
+    authors: ["Arnold Emch"]
+    pages: "57-71"
+    pdf_pages: "59-73"
+    note: "No. 2. Five figures."
+  - id: gronwall-1912
+    kind: article
+    title: "On Analytic Functions of Constant Modulus on a Given Contour"
+    authors: ["T. H. Gronwall"]
+    pages: "72-80"
+    pdf_pages: "74-82"
+    note: "No. 2."
+  - id: hildebrandt-1912
+    kind: article
+    title: "Necessary and Sufficient Conditions for the Interchange of Limit and Summation in the Case of Sequences of Infinite Series of a Certain Type"
+    authors: ["T. H. Hildebrandt"]
+    pages: "81-83"
+    pdf_pages: "83-85"
+    note: "No. 2."
+  - id: bocher-1912
+    kind: article
+    title: "A Simple Proof of a Fundamental Theorem in the Theory of Integral Equations"
+    authors: ["Maxime Bôcher"]
+    pages: "84-85"
+    pdf_pages: "86-87"
+    note: "No. 2. Dated Buntenbock im Harz, July, 1910."
+  - id: veblen-1912
+    kind: article
+    title: "An Application of Modular Equations in Analysis Situs"
+    authors: ["Oswald Veblen"]
+    pages: "86-94"
+    pdf_pages: "88-96"
+    note: "No. 2. One figure. Cited by veblen-1913 as 'pp. 86-94 of this volume'."
+  - id: miller-1913
+    kind: article
+    title: "Groups which Contain an Abelian Subgroup of Prime Index"
+    authors: ["G. A. Miller"]
+    pages: "95-100"
+    pdf_pages: "97-102"
+    note: "No. 3 (March, 1913) begins here."
+  - id: brand-1913
+    kind: article
+    title: "On Infinite Systems of Linear Integral Equations"
+    authors: ["Louis Brand"]
+    pages: "101-118"
+    pdf_pages: "103-120"
+    note: "No. 3. Refers to the Bôcher-Brand paper (Annals, June 1912) as (I)."
+  - id: baker-1913
+    kind: article
+    title: "The Method of Monodromie with Applications to Three Parameter Quartic Equations"
+    authors: ["R. P. Baker"]
+    pages: "119-136"
+    pdf_pages: "121-138"
+    note: "No. 3. The issue contents (pdf 218) misprint 'Mondromie'; the heading has 'Monodromie'."
+  - id: swift-1913
+    kind: article
+    title: 'Note on the Existence of a Minimum of $\int_{x_0y_0}^{x_1y_1} Pdx + Qdy$'
+    authors: ["Elijah Swift"]
+    pages: "137-138"
+    pdf_pages: "139-140"
+    note: "No. 3. The issue contents read 'Note on the Existence Theorem of a Minimum of ... By E. H. Swift'; the heading has no 'Theorem' and reads 'By Elijah Swift'."
+  - id: rice-1913
+    kind: article
+    title: 'Continuant Expressions for $\sqrt{a^2+b}$ and $(\sqrt{a^2+b}+a)^n$'
+    authors: ["L. H. Rice"]
+    pages: "139-142"
+    pdf_pages: "141-144"
+    note: "No. 3. The issue contents print b squared under the radicals; the heading and text have plain b."
+  - id: osgood-1913
+    kind: article
+    title: "On the Uniformization of Algebraic Functions"
+    authors: ["William F. Osgood"]
+    pages: "143-162"
+    pdf_pages: "145-164"
+    note: "No. 4 (June, 1913) begins here. One unlabelled figure (p. 149)."
+  - id: veblen-1913
+    kind: article
+    title: "Manifolds of N Dimensions"
+    authors: ["O. Veblen", "J. W. Alexander, II"]
+    pages: "163-178"
+    pdf_pages: "165-180"
+    note: "No. 4. N is italic in the heading. Many incidence matrices; one diagram (p. 166)."
+  - id: reddick-1913
+    kind: article
+    title: "Systems of Plane Curves whose Intrinsic Equations are Analogous to the Intrinsic Equation of an Isothermal System"
+    authors: ["H. W. Reddick"]
+    pages: "179-185"
+    pdf_pages: "181-187"
+    note: "No. 4. The issue contents print 'Intrinsic Equations of an Isothermal System'; the heading has 'Equation'."
+  - id: dodd-1913
+    kind: article
+    title: "The Probability of the Arithmetic Mean Compared with that of Certain Other Functions of the Measurements"
+    authors: ["Edward L. Dodd"]
+    pages: "186-198"
+    pdf_pages: "188-200"
+    note: "No. 4. One unlabelled figure (p. 189). No closing place/date line."
+  - id: rowe-1913
+    kind: article
+    title: "Cusp and Undulation Invariants of Rational Curves"
+    authors: ["J. E. Rowe"]
+    pages: "199-210"
+    pdf_pages: "201-212"
+    note: "No. 4. Large determinants of three-rowed determinants |abc|; the 8x8 determinant (22) on p. 203 is hard to read."
+notation:
+  - "Each article opens with its title in bold capitals, 'By' plus the author in small capitals, and footnotes marked in the order *, †, ‡, §, ||, ¶, starting again on each page. Running heads give a short title on recto pages and the author on verso pages. Most articles end with the institution in small capitals and a date (e.g. 'University of Kansas, June, 1911.' on pdf 15)."
+  - "Sections are numbered in one of two ways. One style uses '§ 1.' with a bold title (MacGregor, Miles, Glenn, Gronwall, Miller, Baker, Osgood). The other numbers paragraphs '1.', '2.' in bold (Lefschetz, Bateman, Emch, Veblen, Brand, Veblen-Alexander, Dodd). Cross-references are written '§ 2', '§§ 2, 3', '§§ 17, 18' (Brand pdf 103; Veblen-Alexander pdf 166). Several articles use unnumbered bold headings instead ('Introduction.' in MacGregor and Rowe)."
+  - "Equations are numbered in parentheses with arabic numerals, '(1)'. Most articles put the number at the left margin; Lefschetz, Bateman, Reddick and Baker put it at the right. Variants: primed numbers (10'), (13''), (14''') (Miles pdf 23-27); lettered numbers (15a), (16b) (Gronwall pdf 79-80); (A), (B) (Rice pdf 143); roman (I)-(XII) with primes (I')-(VIII') (Reddick pdf 182-183); systems labelled by their matrix, (X_{i-1,i}), (A_{i-1,i}) (Veblen-Alexander pdf 170, 174)."
+  - "Theorems are set as a heading in small capitals or roman followed by an italic statement: 'THEOREM I.' (Hildebrandt pdf 83, Osgood pdf 145), 'THEOREM 1.' (Brand, Dodd), 'Theorem 1:' and 'Corollary 1:' (Glenn). Many theorems have no label and are simply italicized (MacGregor, Miles, Emch, Miller). Proofs begin 'Proof.—' (Dodd, MacGregor). Definitions begin 'Definition.—' or 'DEFINITION.' (MacGregor pdf 4, Brand pdf 111)."
+  - "MacGregor numbers the fundamental properties of three-chains I-XI and cites them in parentheses, e.g. '(IX)'. Earlier papers are cited as (A) and (B). Collineation types are written in brackets with a suffix, '[1, 1, 1, 1]h', '[2, 1, 1]e', '[(1, 1), 1, 1]', in bold sans-serif at the start of a paragraph (pdf 7-14)."
+  - "Fraktur and gothic letters: a gothic C with superscript, ℭ³, for a three-chain (MacGregor pdf 4 onward); Fraktur 𝔄 for the algebraic configuration (Osgood pdf 145); Fraktur 𝔣 for Koebe's constant (Osgood pdf 151-152). Bold T, T_n, appears in Osgood (pdf 161-163). Greek capitals Φ, Φ_k (Osgood) and Ω for the class of square-integrable functions (Brand pdf 103 onward)."
+  - "Bôcher (pdf 86-87), Hildebrandt (pdf 83-85) and Miller (pdf 97) print ≤ and ≥ as one combined glyph: a bar over < or >, sometimes stacked like ⋚. Read it as ≦ / ≧ (e.g. 'a ≦ x ≦ b', pdf 86). Elsewhere the ordinary ≦ ≧ are used (Miles pdf 17, Osgood pdf 151)."
+  - "Radicals are printed with a short sign and an overline, √(a² + b) (Rice pdf 141; Reddick pdf 184). Complex conjugates are shown by a bar over the symbol (Bôcher pdf 86; Brand pdf 103 and following). Hildebrandt writes L_n for the limit as n → ∞ and Σ_p for the sum over p (footnote, pdf 83), and uses e for epsilon."
+  - "Determinants and matrices are set between vertical bars or as bare arrays. Rowe uses |abc| for the three-rowed determinant of columns a, b, c (pdf 203 onward). Continuants appear in Rice (pdf 142-143). Veblen and Veblen-Alexander give 0-1 incidence matrices; the arithmetic is modulo 2 over GF(2) and GF(2²) (pdf 89, 95, 168)."
+  - "In Dodd, a (italic) is the true value and α (alpha) is the interval half-width. The OCR merges them, so read them from the image (pdf 191-196). In Rowe, R_d^n is a rational curve of order n in d dimensions."
+  - "American English of 1912-13: 'coördinates' with a diaeresis (Emch pdf 64; Veblen pdf 96), 'formulæ' with a ligature (Miles pdf 23), 'color', 'center'. Some misprints should be kept as printed: 'preceeding' (Miles pdf 23), 'althought' (Veblen-Alexander pdf 165), 'amd' (Miles pdf 23). Latin abbreviations: 'loc. cit.', 'l. c.', 'cf.', 'i. e.' (with a space)."
+  - "Rowe's footnotes cite 'equation (34) on page 151' (pdf 208) and 'page 8' (pdf 210). These do not match this volume's pagination; transcribe them as printed."
+figures:
+  - {entry: miles-1912, pdf_page: 17, label: "Fig. 1", caption: "Cycloid arc with tangents at A and B meeting at C; angles α, β, δ marked"}
+  - {entry: miles-1912, pdf_page: 18, label: "Fig. 2", caption: "uv-plane: triangles T_1, T_2, T_3, ..., T_2n, T_2n+1 with corner coordinates and line MN"}
+  - {entry: miles-1912, pdf_page: 20, label: "Fig. 3", caption: "Region I in the αβ-plane with segment M'N'"}
+  - {entry: miles-1912, pdf_page: 23, label: "Fig. 4", caption: "Cycloid arc AB containing one cusp, with tangent lines and angles α, β"}
+  - {entry: miles-1912, pdf_page: 26, label: "Fig. 5", caption: "Regions II and III in the αβ-plane with labelled corner points"}
+  - {entry: emch-1912, pdf_page: 63, label: "Fig. 1", caption: "Orthogonal circles R_1, R_2 through the triangle XYZ, with rays p_1, p_2, q_1, q_2 and points M, X_1, Y_1, Z_1"}
+  - {entry: emch-1912, pdf_page: 65, label: "Fig. 2", caption: "Quadrangle A_1A_2A_3A_4 with diagonal points B_1, B_2, B_3 and corresponding points P, P'"}
+  - {entry: emch-1912, pdf_page: 69, label: "Fig. 3", caption: "Construction of a circular cubic from the pencils (S_1), (S_2) and (T); circles K, L, M, C; axes X, Y"}
+  - {entry: emch-1912, pdf_page: 71, label: "Fig. 4", caption: "Circular cubic for P at infinity, symmetric about B_3, with circles S_1, S_2, T', K and asymptote m"}
+  - {entry: emch-1912, pdf_page: 72, label: "Fig. 5", caption: "Cubic for the non-central correspondence: points A_1-A_4, B_2(O), B_3, B_4, D, D', D'' and line m"}
+  - {entry: veblen-1912, pdf_page: 89, label: "Fig. 1", caption: "Map of the projected tetrahedron: vertices V_1-V_4, edges x_1-x_6 (beside the matrices A and B)"}
+  - {entry: osgood-1913, pdf_page: 151, label: "(unlabelled)", caption: "Two panels: a disc about z=0 with radii ρ/𝔣² and ρ and a region Σ; a region S in the t-plane about t=0 with radius ρ/𝔣 and distance d"}
+  - {entry: veblen-1913, pdf_page: 168, label: "(unlabelled)", caption: "Real projective plane divided by three lines into triangles; cells labelled x_i^0, x_i^1, x_i^2 (beside the incidence matrices of § 6)"}
+  - {entry: dodd-1913, pdf_page: 191, label: "(unlabelled)", caption: "Strip S between parallel lines, annulus A centred at (a, a), circle C about the origin, points T_1, T_2; axes X, Y"}
+scan_problems:
+  - {pdf_page: 1, problem: "Volume title page with a 'Stanford Library' perforation stamp; the edge of the facing leaf shows at the left. There is no volume table of contents or index in the scan."}
+  - {pdf_page: 2, problem: "Blank verso of the title leaf."}
+  - {pdf_page: 3, problem: "Perforated 'Stanford Library' stamp in the upper right, clear of the text."}
+  - {pdf_page: 103, problem: "Perforated 'Stanford Library' stamp overlaps the end of the heading ('EQUATIONS.')."}
+  - {pdf_page: 213, problem: "The four issue wrappers (covers with contents on the versos) are bound together at the end, out of issue order relative to the text: No. 1 on pdf 213-214, No. 2 on 215-216, No. 3 on 217-218, No. 4 on 219-220. They belong to no page-map segment and carry library date stamps and handwriting."}
+  - {pdf_page: 221, problem: "Blank end leaf."}
+  - {pdf_page: 17, problem: "A black clamp or finger intrudes at the page edge on many pages (e.g. 16, 17, 23, 44, 145, 201, 212). It sits in the margin and does not hide text on the pages checked."}
+  - {pdf_page: 41, problem: "Microfilm scan; OCR confidence is low (mean 67-73) on several Glenn pages (pdf 31, 33, 36-38, 41) because of dense sub- and superscripts. The page images are legible."}
+  - {pdf_page: 79, problem: "Low OCR confidence (mean 65) on Gronwall formulas; the image is legible."}
+uncertain:
+  - {pdf_page: 1, what: "Pages 1-2 (volume title leaf and blank verso) are given an inferred roman segment [i]-[ii]. No page in the volume carries a roman number."}
+  - {pdf_page: 214, what: "The only lists of articles are the four issue contents on the wrapper versos (pdf 214, 216, 218, 220), which lie outside the numbered text. They are recorded as contents_pages."}
+  - {pdf_page: 88, what: "Article ids use the issue year: Nos. 1-2 are 1912 (Sept., Dec.), Nos. 3-4 are 1913 (March, June). This gives veblen-1912 for the Dec. 1912 paper and veblen-1913 for the Veblen-Alexander paper."}
+  - {pdf_page: 86, what: "The exact form of the ≦/≧ glyph used by Bôcher, Hildebrandt and Miller ('=' bar combined with '<' or '>'). Treated as ≦ ≧; not zoomed."}
+  - {pdf_page: 168, what: "Whether the projective-plane diagram beside the matrices should count as a figure. It is listed as an unlabelled figure."}
+  - {pdf_page: 151, what: "The figure on this page was found only on the image; the text layer gives no sign of it. Not every page image was opened: about 70 were, including every article start, every page the text or word counts suggested might hold a figure, and every short page. A figures job should page through all of pdf 3-212 to catch any other unlabelled diagram."}
+  - {pdf_page: 205, what: "Rowe's 8x8 determinant (22) on p. 203 (pdf 205), and similar arrays on pdf 202-203, are hard to read in the OCR. Check them on the image."}
+  - {pdf_page: 144, what: "Rice p. 142 cites 'Chrystal's Algebra, Part II, Exs. XXXI'; the OCR reads XXXII. The image shows XXXI."}
+summary: "Annals of Mathematics, Second Series, vol. 14 (1912-1913), four numbers (Sept. 1912 - June 1913) paginated continuously 1-210 on pdf 3-212. There are 21 research articles and no volume contents or index; the four issue wrappers with their contents lists are bound at the end (pdf 213-220). The microfilm scan is complete, with no missing or doubled pages found. It is legible throughout, with library stamps, clamp shadows at the margins, and weak OCR on formula-heavy pages."
