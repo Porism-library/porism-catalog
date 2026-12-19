@@ -4,7 +4,19 @@
 // land in any order without touching each other.  The layout is pdf-to-pretext's
 // (references/project-layout.md), with a book in place of an article.
 
+import fs from "node:fs";
+
+// PreTeXt's LaTeX with Porism's house style (small-caps running heads), named by the print target.
+const LATEX_XSL = fs.readFileSync(new URL("./book-skeleton-latex.xsl", import.meta.url), "utf8");
+
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// A title as PreTeXt markup: quotation marks become <q> (double) and <sq> (single), which
+// PreTeXt typesets as proper opening and closing marks in every output.
+export function inline(s) {
+  return esc(s)
+    .replace(/["\u201C]([^"\u201C\u201D]+)["\u201D]/g, "<q>$1</q>")
+    .replace(/(^|[\s(])['\u2018]([^'\u2018\u2019]+)['\u2019](?=$|[\s),.;:!?])/g, "$1<sq>$2</sq>");
+}
 const LANG = { en: "en-GB", de: "de-DE", fr: "fr-FR", la: "la", it: "it-IT", es: "es-ES" };
 
 // Front matter that PreTeXt makes itself, so no file is written for it.
@@ -29,7 +41,7 @@ export function placeholder(entry, element) {
   const number = entry.number ? `<!-- Original: ${esc(entry.number)}. ${esc(entry.title)} -->\n` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
 ${number}<${element} xml:id="${entry.id}" xmlns:xi="http://www.w3.org/2001/XInclude">
-    <title>${esc(entry.title)}</title>
+    <title>${inline(entry.title)}</title>
     <p>
         Not yet transcribed${pages}.
     </p>
@@ -51,7 +63,7 @@ export function skeleton(record) {
     if (el === "part") {
       if (openPart) body.push("        </part>");
       body.push(`        <!-- Original: ${esc([e.number, e.title].filter(Boolean).join(". "))} -->`,
-        `        <part xml:id="${e.id}">`, `            <title>${esc(e.title)}</title>`);
+        `        <part xml:id="${e.id}">`, `            <title>${inline(e.title)}</title>`);
       openPart = e.id;
       continue;
     }
@@ -77,7 +89,7 @@ export function skeleton(record) {
     </docinfo>
 
     <book xml:id="book-${record.id}">
-        <title>${esc(record.title)}</title>${record.subtitle ? `\n        <subtitle>${esc(record.subtitle)}</subtitle>` : ""}
+        <title>${inline(record.title)}</title>${record.subtitle ? `\n        <subtitle>${inline(record.subtitle)}</subtitle>` : ""}
 
         <frontmatter>
             <bibinfo>
@@ -107,6 +119,12 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
         <figures level="1"/>
         <footnotes level="0"/>
     </numbering>
+    <latex>
+        <page>
+            <!-- Count the running head inside the 9in text block, so it sits a full inch below the page edge. -->
+            <geometry>includehead, top=1in, bottom=1in</geometry>
+        </page>
+    </latex>
 </publication>
 `;
   files["project.ptx"] = `<?xml version="1.0" encoding="utf-8"?>
@@ -115,10 +133,11 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
 <project ptx-version="2">
     <targets>
         <target name="web" format="html"/>
-        <target name="print" format="pdf"/>
+        <target name="print" format="pdf" xsl="porism-latex.xsl"/>
     </targets>
 </project>
 `;
+  files["xsl/porism-latex.xsl"] = LATEX_XSL;
   // docinfo names ../assets, and PreTeXt refuses to build when it is missing; git keeps no empty folder.
   files["assets/README.md"] = "Figures cropped from the scan, named <entry id>-figure-<n>.pdf and .svg, and any other file the source names.\n";
   files[".gitignore"] = `# builds

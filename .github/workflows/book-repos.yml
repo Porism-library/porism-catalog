@@ -5,7 +5,7 @@ name: Book repositories
 on:
   push:
     branches: [main]
-    paths: ["books/**", "surveys/**", "site.yml", "scripts/book-repos.mjs", "scripts/book-skeleton.mjs"]
+    paths: ["books/**", "surveys/**", "site.yml", "scripts/book-repos.mjs", "scripts/book-skeleton.mjs", "scripts/book-skeleton-latex.xsl"]
   workflow_dispatch:
 permissions:
   contents: read

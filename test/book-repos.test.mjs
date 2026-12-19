@@ -43,3 +43,25 @@ test("the skeleton has one file per entry, in the right part of the book", async
   assert.ok(main.indexOf('entries/preface.ptx') < main.indexOf("</frontmatter>"));
   assert.ok(main.indexOf('entries/appendix-1.ptx') > main.indexOf("<backmatter>"));
 });
+
+test("quotation marks in titles become PreTeXt markup", async () => {
+  const { inline } = await import("../scripts/book-skeleton.mjs");
+  assert.equal(inline("The 'Infinitärcalcül' of Paul du Bois-Reymond"), "The <sq>Infinitärcalcül</sq> of Paul du Bois-Reymond");
+  assert.equal(inline('On "scales" & orders'), "On <q>scales</q> &amp; orders");
+  assert.equal(inline("Hardy's tract"), "Hardy's tract");
+});
+
+test("the survey's glyph census becomes transcription/conventions.md", async () => {
+  const { seedFiles } = await import("../scripts/book-repos.mjs");
+  const survey = [
+    "contents: []",
+    "conventions:",
+    "  - {glyphs: \"a / α\", rule: \"a has the longer, more italic tail\", latex: \"a, \\\\alpha\", reference_pdf_pages: [56], settled: true}",
+    "  - {glyphs: \"ν / v\", rule: \"cannot tell yet\", settled: false}",
+  ].join("\n");
+  const files = seedFiles({ id: "x", title: "X", scans: [] }, survey, { repo: "o/c", name: "P" });
+  const md = files["transcription/conventions.md"];
+  assert.ok(md.includes("**a / α**: a has the longer, more italic tail") && md.includes("(see PDF 56)"));
+  assert.ok(md.includes("Not settled"));
+  assert.ok(!seedFiles({ id: "x", title: "X", scans: [] }, "contents: []", { repo: "o/c", name: "P" })["transcription/conventions.md"]);
+});

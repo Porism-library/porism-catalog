@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw } from "./lib.mjs";
 import { gh } from "./github.mjs";
+import * as yaml from "js-yaml";
 import { skeleton } from "./book-skeleton.mjs";
 
 const args = process.argv.slice(2);
@@ -46,8 +47,43 @@ export function seedFiles(record, survey, site) {
     "",
   ].join("\n");
   const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record) };
-  if (survey) files["survey.yml"] = survey;
+  if (survey) {
+    files["survey.yml"] = survey;
+    const conventions = conventionsMd(record, survey);
+    if (conventions) files["transcription/conventions.md"] = conventions;
+  }
   return files;
+}
+
+// The book's starting conventions, from the survey's glyph census: one rule per look-alike
+// pair or unusual sign, so that every entry job reads the same glyphs the same way.  Entry
+// jobs and reviewers follow this file; reviewers add to it.
+export function conventionsMd(record, surveyText) {
+  let s;
+  try {
+    s = yaml.load(surveyText);
+  } catch {
+    return null;
+  }
+  const rules = s?.conventions || [];
+  if (!Array.isArray(rules) || !rules.length) return null;
+  const line = (r) => {
+    const refs = (r.reference_pdf_pages || []).length ? ` (see PDF ${r.reference_pdf_pages.join(", ")})` : "";
+    const tex = r.latex ? ` Write: \`${r.latex}\`.` : "";
+    const open = r.settled === false ? " **Not settled: a reviewer decides; until then, flag each occurrence.**" : "";
+    return `- **${r.glyphs}**: ${r.rule}${tex}${refs}${open}`;
+  };
+  return [
+    `# Transcription conventions: ${record.title}`,
+    "",
+    "One reading of every glyph for the whole book, so that entries transcribed separately agree.",
+    "Started from the survey's glyph census; reviewers add rules and settle open ones here.",
+    "",
+    "## Glyphs",
+    "",
+    ...rules.map(line),
+    "",
+  ].join("\n");
 }
 
 async function exists(org, name) {
