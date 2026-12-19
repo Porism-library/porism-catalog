@@ -15,9 +15,17 @@ scans:
   - provider: internet-archive
     provider_id: cu31924001523426
     note: Cornell University Library copy.
-survey: {done: false}
+    sha256: 6ea82db78a5c027903f1cb92ab654f016e593de4cfea26f1734887ae8f19dfa7
+    pages: 84
+    quality: {gate: pass}
+survey: {done: true, issue: 1}
 status: in-progress
 contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "unnumbered"
+    status: wanted
   - id: ch1
     kind: chapter
     number: "I"
@@ -25,6 +33,60 @@ contents:
     pages: "1-4"
     status: in-progress
     note: Articles 1 to 3 drafted as the first test of OCR on a scan. Gutenberg ebook 38079 has a LaTeX edition usable as a scoring key.
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Scales of infinity in general"
+    pages: "7-16"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Logarithmico-exponential scales"
+    pages: "16-21"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Special problems connected with logarithmico-exponential scales"
+    pages: "21-26"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Functions which do not conform to any logarithmico-exponential scale"
+    pages: "26-36"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Differentiation and integration"
+    pages: "36-41"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Some developments of Du Bois-Reymond's Infinitärcalcül"
+    pages: "41-46"
+    status: wanted
+  - id: appendix-1
+    kind: appendix
+    number: "I"
+    title: "General bibliography"
+    pages: "47-48"
+    status: wanted
+  - id: appendix-2
+    kind: appendix
+    number: "II"
+    title: "A sketch of some applications, with references"
+    pages: "48-57"
+    status: wanted
+  - id: appendix-3
+    kind: appendix
+    number: "III"
+    title: "Some numerical illustrations"
+    pages: "58-62"
+    status: wanted
 editions:
   - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/hardy-orders-of-infinity
     made_with: pdf-to-pretext
