@@ -13,7 +13,7 @@ const dryRun = process.argv.includes("--dry-run");
 
 const raw = loadRaw();
 const books = raw.records.map(({ data }) => enrich(data, raw));
-const queue = [...buildQueue(books), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data))];
+const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data))];
 const r = dryRun ? null : repoFromEnv();
 
 const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);

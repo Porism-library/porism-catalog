@@ -125,7 +125,9 @@ export function enrich(record, raw) {
 
 // The open jobs a worker may claim. Claims come from issue comments and are added
 // by the queue Action; a build from the records alone has no claims.
-export function buildQueue(books) {
+// bookOrg: the organization holding one repository per surveyed volume (site.yml book_org);
+// entry and review jobs name theirs as `repo`, where the worker opens its pull request.
+export function buildQueue(books, { bookOrg } = {}) {
   const jobs = [];
   const active = ["scan-ready", "in-progress", "in-review"];
   for (const b of books) {
@@ -153,7 +155,7 @@ export function buildQueue(books) {
       continue; // entry jobs wait for the survey
     }
     for (const e of b.contents) {
-      const entryBase = { ...base, entry_id: e.id, entry_type: e.kind, entry_title: e.title, page_range: e.pages || null, issue: e.issue ?? null };
+      const entryBase = { ...base, ...(bookOrg ? { repo: `${bookOrg}/${b.id}` } : {}), entry_id: e.id, entry_type: e.kind, entry_title: e.title, page_range: e.pages || null, issue: e.issue ?? null };
       if (e.status === "wanted") jobs.push({ job_id: `${b.id}/${e.id}`, kind: "entry", depends_on: [], ...entryBase });
       if (e.status === "in-review") jobs.push({ job_id: `${b.id}/${e.id}/review`, kind: "review", depends_on: [], ...entryBase });
     }

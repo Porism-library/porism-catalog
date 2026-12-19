@@ -4,4 +4,5 @@ tagline: Classic mathematics, made accessible
 description: A catalog of reviewed PreTeXt editions of public-domain and openly licensed mathematics, and the queue of books waiting to be converted.
 url: https://porism-library.github.io/porism-catalog
 repo: porism-library/porism-catalog
+book_org: porism-library   # where each surveyed volume gets its own repository, named after its record id
 contact: ""   # takedown and rights contact address, to be set before launch

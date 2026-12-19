@@ -20,7 +20,7 @@ a few pages; two are wanted books with no scan yet. Nothing is listed, because n
 | `site.yml` | Site name, URL, repository and contact address. |
 | `scripts/` | Validation, the work queue, and the claim bot. |
 | `src/` | Site templates (Eleventy, Nunjucks) and the stylesheet. |
-| `.github/` | Request form, CODEOWNERS, and the three workflows. |
+| `.github/` | Request form, CODEOWNERS, and the workflows. |
 
 ## Work locally
 
@@ -83,3 +83,35 @@ truth; user-provided scans go to the Internet Archive first.
 
 Things to settle before launch: the takedown contact in `site.yml`, the organization that will hold editions, and the
 licenses (code here is MIT; catalog data is intended to be CC0).
+
+## Book repositories
+
+Each surveyed volume gets its own repository in the `book_org` of `site.yml` (porism-library), named after
+its record id, e.g. `porism-library/hardy-orders-infinity-1910`. Volunteers never create repositories: when a
+survey is merged, the **Book repositories** workflow (`scripts/book-repos.mjs`) creates the repository and seeds
+it with a README, `porism.yml` (which record it belongs to) and the survey. Workers then send each entry as a
+pull request to it; entry jobs in the queue name it as `repo`. New repositories are private unless the
+repository variable `BOOK_REPO_VISIBILITY` is `public`.
+
+The workflow runs as an organization-owned GitHub App, because an Action's own token cannot create
+repositories. Until the App is set up it only prints what it would do. To set it up (an organization owner,
+once):
+
+1. Open https://github.com/organizations/porism-library/settings/apps/new.
+2. **GitHub App name**: anything unique, e.g. "Porism Library Bot". **Homepage URL**: this repository's URL.
+3. Under **Webhook**, untick **Active**.
+4. Under **Repository permissions**, set **Administration** to *Read and write* and **Contents** to *Read and
+   write* (Metadata becomes read-only by itself). Leave everything else at *No access*.
+5. **Where can this GitHub App be installed?**: *Only on this account*. Click **Create GitHub App**.
+6. On the App's page, note the **App ID**, then under **Private keys** click **Generate a private key**; a
+   `.pem` file downloads.
+7. In the left sidebar click **Install App**, install it on porism-library, and choose **All repositories**
+   (so it can seed the repositories it creates).
+8. In this repository: **Settings → Secrets and variables → Actions**. On the **Variables** tab add
+   `PORISM_APP_ID` with the App ID. On the **Secrets** tab add `PORISM_APP_PRIVATE_KEY` with the whole
+   contents of the `.pem` file. Then delete the `.pem` from your computer.
+9. **Actions → Book repositories → Run workflow** creates the repositories for volumes already surveyed.
+
+Later jobs (merging reviewed pull requests in book repositories) will need more permissions; GitHub then asks
+an owner to approve the change.
+
