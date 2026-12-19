@@ -1,0 +1,157 @@
+book_id: hardy-orders-infinity-1910
+surveyed: '2026-12-19T00:12:09Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext c704db4
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 1.79
+  minutes: 2.3
+scan:
+  provider: internet-archive
+  provider_id: cu31924001523426
+  file: cu31924001523426.pdf
+  sha256: 6ea82db78a5c027903f1cb92ab654f016e593de4cfea26f1734887ae8f19dfa7
+  bytes: 2210236
+  url: https://archive.org/download/cu31924001523426/cu31924001523426.pdf
+ocr:
+  pages: 73
+  median_confidence: 83
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 61 of 62
+    page_numbers_not_found:
+      - 73
+    entries: 11
+    figures: 11
+    uncertain: 4
+  warnings:
+    - 'contents[0] (preface): no printed page range'
+    - 'contents[7] (ch7): its title is not found near the top of PDF page 55 in the OCR text (match 0.57); check the start page'
+    - PDF pages 12-14 between preface and ch1 belong to no entry
+pdf_pages: 84
+title_page: 9
+contents_pages: [13]
+page_map:            # printed page = PDF page - 14 throughout the body; front matter carries no printed numbers, so its roman numbers are inferred and bracketed
+  - {pdf_first: 7, pdf_last: 14, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 15, pdf_last: 76, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "[v]"
+    pdf_pages: "11-11"
+    note: "One unnumbered page, signed G. H. H., Trinity College, April, 1910. Not listed in the contents."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Introduction"
+    pages: "1-7"
+    pdf_pages: "15-21"
+    note: "Ends in the upper half of p. 7 (a list of exercise relations after § 5); chapter II begins lower on the same page. The catalog's pages \"1-4\" covered only the drafted articles; the whole chapter runs to p. 7. Articles §§ 1-5."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Scales of infinity in general"
+    pages: "7-16"
+    pdf_pages: "21-30"
+    note: "Begins mid-page on p. 7 and ends in the upper half of p. 16, where III begins. Articles §§ 1-10."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Logarithmico-exponential scales"
+    pages: "16-21"
+    pdf_pages: "30-35"
+    note: "Begins mid-page on p. 16 and ends in the upper part of p. 21, where IV begins. Articles §§ 1-4."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Special problems connected with logarithmico-exponential scales"
+    pages: "21-26"
+    pdf_pages: "35-40"
+    note: "Begins mid-page on p. 21 and ends at the top of p. 26, where V begins. Articles §§ 1-5, each with a bold run-in title."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Functions which do not conform to any logarithmico-exponential scale"
+    pages: "26-36"
+    pdf_pages: "40-50"
+    note: "Begins mid-page on p. 26 and ends at the top of p. 36, where VI begins. Articles §§ 1-6. Running head stays LOGARITHMICO-EXPONENTIAL SCALES through p. 35."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Differentiation and integration"
+    pages: "36-41"
+    pdf_pages: "50-55"
+    note: "Begins on p. 36 below the end of V; ends mid-page on p. 41, where VII begins (p. 41 already carries VII's running head). Articles §§ 1-5."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Some developments of Du Bois-Reymond's Infinitärcalcül"
+    pages: "41-46"
+    pdf_pages: "55-60"
+    note: "Begins mid-page on p. 41; ends at the foot of p. 46. 'Infinitärcalcül' is italic in the contents, small capitals in the heading. Articles §§ 1-6, with unnumbered italic subheads ('The accuracy of approximations', 'The approximate solution of equations')."
+  - id: appendix-1
+    kind: appendix
+    number: "I"
+    title: "General bibliography"
+    pages: "47-48"
+    pdf_pages: "61-62"
+    note: "Begins at the top of p. 47; ends with the Pincherle and Borel entries at the top of p. 48, where Appendix II begins."
+  - id: appendix-2
+    kind: appendix
+    number: "II"
+    title: "A sketch of some applications, with references"
+    pages: "48-57"
+    pdf_pages: "62-71"
+    note: "Begins mid-page on p. 48. Divided into lettered sections A-E with italic titles (A. Convergence and divergence of series and integrals; B. Asymptotic formulae for finite series and integrals; C. Formulae involving prime numbers only; D. The theory of integral functions; E. Power series with a finite radius of convergence). Running head APPLICATIONS."
+  - id: appendix-3
+    kind: appendix
+    number: "III"
+    title: "Some numerical illustrations"
+    pages: "58-62"
+    pdf_pages: "72-76"
+    note: "The heading on p. 58 reads 'Some numerical illustrations'; the contents and the running heads read 'Some numerical results'. Begins on a fresh page. Mostly tables, numbered 1-7. P. 62 ends with the printer's imprint (Cambridge: printed by John Clay)."
+notation:
+  - "Chapters are numbered with large roman numerals (I.-VII.) above a capitalised title; the Introduction is chapter I. Articles are numbered 1., 2., ... afresh in each chapter, the number in bold at the start of the paragraph; from IV onwards most articles also have a bold run-in title (e.g. '1. The functions e_r(l_s x)^μ.', p. 21)."
+  - "Cross-references use a small-capital roman chapter numeral plus §: 'II. § 3', 'I. § 5', 'IV. §§ 3-4', 'v. § 3' (printed in small capitals, which the OCR reads as 'm.', 'vit', etc.); within a chapter just '§ 2 (i)'. Theorems are cited by chapter and section (e.g. 'the theorem of III. § 2', Preface)."
+  - "Sub-cases are labelled (i), (ii), (iii), (iv); conditions (a), (b); in II § 8 numbered propositions 1., 2., 3. are proved under (1), (2). Appendix II uses lettered sections A.-E. with (i), (ii) and numbered paragraphs 1.-3."
+  - "Displayed equations are numbered at the right, (1), (2), (3), usually with a dotted leader, and the numbering restarts in each article (e.g. pp. 21-22, 29-30, 34)."
+  - "Theorem statements are italic, introduced by a spaced or small-capital 'Theorem.' or 'Lemma.' (e.g. 'Theorem of Paul du Bois-Reymond', p. 8; 'Lemma.', p. 36; 'Theorem.', p. 39). Remarks and worked examples of lesser importance are set in smaller type (e.g. pp. 7, 9-11, 13, 15)."
+  - "Order relations (defined I §§ 2-3, pp. 2-3): curly ≻ and ≺ (greater/less increase), ≍ (same increase, ratio bounded between positive constants), a variant of ≍ with an extra bar (ratio tends to a limit, p. 2), ~ (ratio tends to 1), and ≽ / ≼ (curly with a bar beneath: f > δφ, f < Δφ, p. 3). Keep these as distinct symbols; the OCR garbles all of them."
+  - "Landau's O(φ) (p. 5); Borel's convention that K is a positive constant not necessarily the same each time (p. 5); δ is an arbitrarily small and Δ an arbitrarily great fixed positive number (p. 6); ε is a function tending to zero (p. 6). In IV § 5 only, a different O is used for Thomae's order notation (footnote, p. 25)."
+  - "Iterated logarithms and exponentials (III § 1, p. 17): l x = log x, l_2 x = l l x, l_3 x, ...; e_1 x = e^x, e_2 x = e^{e^x}, ...; e_0 x = l_0 x = x (p. 22). The letter l is an italic l, easily confused with 1 or I. Also written log_2 x, log_3 x in Appendix III."
+  - "'L-function' (logarithmico-exponential function, III § 2, p. 17), with an italic capital L."
+  - "Functions are usually φ (the open, curly phi), ψ, θ, χ, with Φ, Ψ for bounding functions (p. 12); ϖ (pi with a bar) for π(x), the number of primes less than x (p. 35-36); Π(n) for the same in Appendix II C (p. 52). Fractions often in solidus form, f/φ."
+  - "Small capitals are used for the first word of a chapter (THE, IF, WE) and for author names in Appendix I (DU BOIS-REYMOND, PRINGSHEIM, HADAMARD, PINCHERLE, BOREL)."
+  - "Footnotes are marked *, †, ‡, §, ‖ and the sequence restarts on each page."
+  - "Language: English of 1910, British spelling and older forms ('shews', p. 39; 'rôle', 'rôles', pp. 8, 11; 'Mr', 'Messrs' without a stop). German and French titles and terms keep their accents: Infinitärcalcül (with both umlauts), fonction à croissance irrégulière, Leçons, Théorème, Münchener, Über/Ueber. Decimals in Appendix III use the raised point (2·718)."
+  - "Printer's signature marks at the foot of some pages ('H.' and '1' on p. 1, '1—2' on p. 3, '2' on p. 17, '2—2' on p. 19, '4' on p. 49, '4—2' on p. 51) are not part of the text and should not be transcribed."
+figures:
+  - {entry: ch1, pdf_page: 17, label: "Fig. 1", caption: "Staircase function f between the graphs of φ1 and φ2 (points P1-P4, abscissae x1-x4)"}
+  - {entry: ch2, pdf_page: 23, label: "Fig. 2", caption: "Joining the points (n, ψn(n)): curves ψn, ψn+1 between n and n+1, with a dotted arc"}
+  - {entry: ch2, pdf_page: 25, label: "Fig. 3", caption: "Graphs of φ and φ-bar, illustrating inverse functions"}
+  - {entry: ch2, pdf_page: 26, label: "Fig. 4", caption: "Curves φn, φn+1, ψp, ψp+1 and their intersections P(n,p), P(n+1,p+1)"}
+  - {entry: ch5, pdf_page: 48, label: "Fig. 5", caption: "Graphical construction of f with f f(x) = φ(x): curves y = x, y = φ(x), points P, Q, R"}
+  - {entry: ch6, pdf_page: 53, label: "table", caption: "Table of the types of standard functions (Function / Type), p. 39"}
+  - {entry: appendix-3, pdf_page: 72, label: "Table 1", caption: "Table of the functions log x, log log x, log log log x, etc."}
+  - {entry: appendix-3, pdf_page: 73, label: "Table 2", caption: "Table of the functions e^x, e^{e^x}, e^{e^{e^x}}, etc."}
+  - {entry: appendix-3, pdf_page: 73, label: "Table 3", caption: "Table of the functions n!, n^n, n^{n^n}"}
+  - {entry: appendix-3, pdf_page: 74, label: "Table 4", caption: "Table to illustrate the convergence of the series (1)-(16)"}
+  - {entry: appendix-3, pdf_page: 75, label: "Table 5", caption: "Table to illustrate the divergence of the series (1)-(6)"}
+scan_problems:
+  - {pdf_page: 1, problem: "Front board (marbled paper) with handwritten shelf mark QA 331 H26; not part of the book."}
+  - {pdf_page: 2, problem: "Library bookplate (Cornell, Sage Endowment Fund); pages 2-4 are library material (bookplate, date-due slip with barcode, Cornell reproduction notice), not part of the book."}
+  - {pdf_page: 5, problem: "Printed front wrapper of the tract bound in (series title, arms, 'Price 2s. 6d. net'); pdf 7-8 are the series half-title and its verso (publisher's list); pdf 10 is the title verso (printer's imprint)."}
+  - {pdf_page: 6, problem: "Blank. Pages 12 and 14 (versos of the preface and contents) are also blank, and so are 77-79 and 81-83."}
+  - {pdf_page: 80, problem: "Publisher's list of Cambridge Tracts Nos. 1-12 and those in preparation (probably the back wrapper); not part of the text."}
+  - {pdf_page: 84, problem: "Back board (marbled paper)."}
+  - {pdf_page: 35, problem: "The text layer contains spurious '[set sideways on the page: ...]' passages here and on about a dozen other pages (pdf 23, 38, 46, 51, 56, 65, 68-71, 73, 76). The page images show no rotated text: these are displayed formulae and tables that Tesseract has misplaced. Read these passages from the image."}
+uncertain:
+  - {pdf_page: 16, what: "The exact glyph for 'the ratio tends to a limit' (≍ with an extra horizontal bar, p. 2) needs checking at higher zoom before transcription, and so does the curly ≽ / ≼ on p. 3 (pdf 17). Choose one Unicode/LaTeX rendering for the whole book."}
+  - {pdf_page: 15, what: "The catalog lists ch1 as pp. 1-4. The page images show chapter I running to the top of p. 7 (pdf 21). I have recorded 1-7."}
+  - {pdf_page: 72, what: "Appendix III's title: the heading reads 'Some numerical illustrations' but the contents and running heads read 'Some numerical results'. I have used the heading."}
+  - {pdf_page: 21, what: "Chapters I-VII and Appendices I-II each begin mid-page, so each boundary page belongs to two entries; the page ranges overlap by one page. Later jobs must split these pages at the heading."}
+summary: "G. H. Hardy, Orders of Infinity: the 'Infinitärcalcül' of Paul du Bois-Reymond (Cambridge Tracts in Mathematics and Mathematical Physics No. 12, 1910): an unnumbered preface, seven chapters and three appendices on printed pages 1-62 (PDF 15-76, a constant offset of 14), 11 entries in all. The Cornell scan is complete and clean, with no missing or doubled pages; it also includes the boards, library leaves, the printed wrapper and a publisher's list. The Tesseract text layer is good for prose but poor for mathematics and has misplaced 'sideways' fragments."

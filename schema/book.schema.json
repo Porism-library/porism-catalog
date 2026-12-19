@@ -124,7 +124,11 @@
           "number": { "type": "string" },
           "title": { "type": "string" },
           "authors": { "type": "array", "items": { "type": "string" } },
-          "pages": { "type": "string" },
+          "pages": {
+            "description": "Printed page range, first-last, as the volume numbers it (arabic or roman). A number the page does not print but its place implies is bracketed, as bibliographers do: [v] or [v]-[viii].",
+            "type": "string",
+            "pattern": "^(\\[[0-9ivxlcdmIVXLCDM]+\\]|[0-9ivxlcdmIVXLCDM]+)(-(\\[[0-9ivxlcdmIVXLCDM]+\\]|[0-9ivxlcdmIVXLCDM]+))?$"
+          },
           "identifiers": { "$ref": "#/definitions/identifiers" },
           "rights": {
             "description": "Overrides the volume's rights for this entry only.",
