@@ -1,0 +1,135 @@
+// The PreTeXt skeleton a book repository starts with: a book whose every entry (chapter,
+// article, appendix, preface) is its own file, source/entries/<entry id>.ptx, holding a
+// placeholder until a worker transcribes it.  One file per entry lets entry pull requests
+// land in any order without touching each other.  The layout is pdf-to-pretext's
+// (references/project-layout.md), with a book in place of an article.
+
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const LANG = { en: "en-GB", de: "de-DE", fr: "fr-FR", la: "la", it: "it-IT", es: "es-ES" };
+
+// Front matter that PreTeXt makes itself, so no file is written for it.
+const GENERATED = /^(table of )?contents$|^index$|^list of (figures|tables)$/i;
+
+export function entryElement(entry) {
+  if (entry.kind === "chapter" || entry.kind === "article") return "chapter";
+  if (entry.kind === "appendix") return "appendix";
+  if (entry.kind === "part") return "part";
+  if (entry.kind === "front-matter") {
+    if (GENERATED.test(entry.title.trim())) return null;
+    if (/^introduction$/i.test(entry.title.trim())) return "introduction";
+    if (/acknowledg/i.test(entry.title)) return "acknowledgement";
+    if (/^(foreword)$/i.test(entry.title.trim())) return "foreword";
+    return "preface";
+  }
+  return null;
+}
+
+export function placeholder(entry, element) {
+  const pages = entry.pages ? ` (printed pages ${esc(entry.pages)})` : "";
+  const number = entry.number ? `<!-- Original: ${esc(entry.number)}. ${esc(entry.title)} -->\n` : "";
+  return `<?xml version="1.0" encoding="UTF-8"?>
+${number}<${element} xml:id="${entry.id}" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>${esc(entry.title)}</title>
+    <p>
+        Not yet transcribed${pages}.
+    </p>
+</${element}>
+`;
+}
+
+export function skeleton(record) {
+  const files = {};
+  const front = [], body = [], back = [];
+  let openPart = null;
+  for (const e of record.contents || []) {
+    const el = entryElement(e);
+    if (!el) {
+      front.push(`            <!-- ${esc(e.id)}: ${esc(e.title)}, made by PreTeXt -->`);
+      continue;
+    }
+    const include = (indent) => `${indent}<!-- Original: ${esc([e.number, e.title].filter(Boolean).join(". "))}, printed pages ${esc(e.pages || "?")} -->\n${indent}<xi:include href="entries/${e.id}.ptx"/>`;
+    if (el === "part") {
+      if (openPart) body.push("        </part>");
+      body.push(`        <!-- Original: ${esc([e.number, e.title].filter(Boolean).join(". "))} -->`,
+        `        <part xml:id="${e.id}">`, `            <title>${esc(e.title)}</title>`);
+      openPart = e.id;
+      continue;
+    }
+    files[`source/entries/${e.id}.ptx`] = placeholder(e, el);
+    if (["preface", "introduction", "acknowledgement", "foreword"].includes(el)) front.push(include("            "));
+    else if (el === "appendix") back.push(include("            "));
+    else body.push(include(openPart ? "            " : "        "));
+  }
+  if (openPart) body.push("        </part>");
+  const authors = (record.authors || []).map((a) => `                <author><personname>${esc(a)}</personname></author>`).join("\n");
+  const imprint = [record.published?.place, record.published?.publisher, record.published?.year].filter(Boolean).join(", ");
+  files["source/main.ptx"] = `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Transcribed from: ${esc([...(record.authors || []), record.title].join(", "))}${imprint ? `, ${esc(imprint)}` : ""}. -->
+<!-- Catalog record: books/${record.id}.yml.  Scan: ${esc(record.scans?.[0]?.provider)} ${esc(record.scans?.[0]?.provider_id)}. -->
+<!-- Each entry is its own file in entries/, written by one entry job; the working papers are in ../transcription. -->
+<pretext xml:lang="${LANG[record.language] || record.language || "en-GB"}" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <docinfo>
+        <directories external="../assets"/>
+        <!-- Macros for the whole book, in forms MathJax accepts.  An entry job adds the -->
+        <!-- ones its entry needs, one per line, and never changes or removes another's.  -->
+        <macros>
+        </macros>
+    </docinfo>
+
+    <book xml:id="book-${record.id}">
+        <title>${esc(record.title)}</title>${record.subtitle ? `\n        <subtitle>${esc(record.subtitle)}</subtitle>` : ""}
+
+        <frontmatter>
+            <bibinfo>
+${authors}
+            </bibinfo>
+            <titlepage>
+                <titlepage-items/>
+            </titlepage>
+${front.join("\n")}
+        </frontmatter>
+
+${body.join("\n")}
+${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatter>` : ""}
+    </book>
+</pretext>
+`;
+  files["publication/publication.ptx"] = `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Publication file.  The numbering mimics the original's levels where PreTeXt allows it. -->
+<publication>
+    <source>
+        <directories generated="../generated-assets"/>
+    </source>
+    <numbering>
+        <divisions level="2"/>
+        <blocks level="1"/>
+        <equations level="1"/>
+        <figures level="1"/>
+        <footnotes level="0"/>
+    </numbering>
+</publication>
+`;
+  files["project.ptx"] = `<?xml version="1.0" encoding="utf-8"?>
+<!-- Project manifest for the PreTeXt-CLI: "pretext build web" and "pretext build print". -->
+<project ptx-version="2">
+    <targets>
+        <target name="web" format="html" source="source/main.ptx" publication="publication/publication.ptx"/>
+        <target name="print" format="pdf" source="source/main.ptx" publication="publication/publication.ptx"/>
+    </targets>
+</project>
+`;
+  files[".gitignore"] = `# builds
+output/
+generated-assets/
+.cache/
+# The scan and its renderings stay on the worker's machine; the scan is not ours to redistribute.
+*.pdf
+transcription/original.txt
+transcription/library.txt
+transcription/pages/
+transcription/zoom/
+transcription/crop-work/
+transcription/original-ocr.tsv
+`;
+  return files;
+}

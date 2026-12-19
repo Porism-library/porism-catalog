@@ -1,13 +1,14 @@
 // Gives every surveyed volume its own repository in the book organization, named after the
 // record id (e.g. porism-library/hardy-orders-infinity-1910), and seeds it.  Volunteers never
 // create repositories: this runs in the catalog's Action, as the organization's GitHub App, when
-// a survey pull request is merged.  Idempotent: an existing, seeded repository is left alone.
+// a survey pull request is merged.  Idempotent: it only adds files a repository does not have.
 //   node scripts/book-repos.mjs [--dry-run] [--only <id>]
 // Needs GITHUB_TOKEN: an installation token of the App, with Administration and Contents write.
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw } from "./lib.mjs";
 import { gh } from "./github.mjs";
+import { skeleton } from "./book-skeleton.mjs";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -44,7 +45,7 @@ export function seedFiles(record, survey, site) {
     `scan: {provider: ${scan.provider}, provider_id: ${JSON.stringify(scan.provider_id || "")}, sha256: ${scan.sha256 || "null"}}`,
     "",
   ].join("\n");
-  const files = { "README.md": readme, "porism.yml": porism, ".gitignore": "output/\ngenerated-assets/\n.cache/\n*.pdf\n" };
+  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record) };
   if (survey) files["survey.yml"] = survey;
   return files;
 }
@@ -95,18 +96,19 @@ async function main() {
       });
       console.log(`created ${repo.full_name}`);
     }
-    if (await hasFile(org, name, "porism.yml")) {
-      console.log(`${org}/${name}: already seeded`);
-      continue;
-    }
+    // Add whatever the repository does not have yet; never overwrite a file, since after the
+    // seed the repository's files belong to the people and workers editing them.
+    const added = [];
     for (const [file, text] of Object.entries(seedFiles(r, survey, site))) {
+      if (await hasFile(org, name, file)) continue;
       await gh("PUT", `/repos/${org}/${name}/contents/${file}`, {
         message: `Seed ${file} from the catalog`,
         content: Buffer.from(text).toString("base64"),
       });
+      added.push(file);
     }
-    console.log(`${org}/${name}: seeded`);
-    made++;
+    console.log(`${org}/${name}: ${added.length ? `added ${added.join(", ")}` : "nothing to add"}`);
+    if (added.length) made++;
   }
   console.log(`${wanted.length} surveyed volume(s); ${made} repository(ies) seeded now`);
 }
