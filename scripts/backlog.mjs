@@ -14,6 +14,7 @@ export const COLUMNS = ["ia_id", "title", "creator", "year", "language", "downlo
 export const STATUSES = ["new", "proposed", "rejected", "duplicate"];
 export const SCOUT_BATCH = 10;
 export const SCOUT_OPEN = 3;
+export const CITED_OPEN = 2; // still-cited scout batches open at once, on top of SCOUT_OPEN
 
 export function parseCsv(text) {
   const rows = [];
@@ -53,26 +54,40 @@ export function knownScans(records) {
   return new Set(records.flatMap((r) => (r.scans || []).filter((s) => s.provider === "internet-archive").map((s) => s.provider_id)));
 }
 
-// Scout jobs over the first rows still `new`, in backlog order, skipping scans the catalog
-// already has.  A job's id names its first item, so it stays the same until that batch is done.
-export function buildScoutJobs(backlog, records, { batch = SCOUT_BATCH, open = SCOUT_OPEN } = {}) {
+// The Internet Archive items named in cited.yml, in its order (most cited first).
+export function citedScans(cited = []) {
+  return [...new Set(cited.flatMap((c) => c.scans || []))];
+}
+
+// Scout jobs over the rows still `new`, skipping scans the catalog already has.  Items named
+// in cited.yml (works still cited today) get batches of their own, in cited.yml order, ahead of
+// the rest and at a higher priority; the rest go in backlog order.  A job's id names its first
+// item, so it stays the same until that batch is done.
+export function buildScoutJobs(backlog, records, { batch = SCOUT_BATCH, open = SCOUT_OPEN, cited = [], citedOpen = CITED_OPEN } = {}) {
   const known = knownScans(records);
   const todo = backlog.filter((b) => b.status === "new" && !known.has(b.ia_id));
+  const todoIds = new Set(todo.map((b) => b.ia_id));
+  const citedTodo = citedScans(cited).filter((id) => todoIds.has(id));
+  const citedSet = new Set(citedTodo);
+  const rest = todo.map((b) => b.ia_id).filter((id) => !citedSet.has(id));
   const jobs = [];
-  for (let i = 0; i < todo.length && jobs.length < open; i += batch) {
-    const items = todo.slice(i, i + batch).map((b) => b.ia_id);
-    jobs.push({
-      job_id: `scout/${items[0]}`,
-      kind: "scout",
-      book_id: null,
-      title: `${items.length} Internet Archive items`,
-      items,
-      priority: -1,
-      depends_on: [],
-      claim: null,
-      issue: null,
-    });
-  }
+  const batches = (ids, max, extra) => {
+    for (let i = 0, n = 0; i < ids.length && n < max; i += batch, n++) {
+      const items = ids.slice(i, i + batch);
+      jobs.push({
+        job_id: `scout/${items[0]}`,
+        kind: "scout",
+        book_id: null,
+        items,
+        depends_on: [],
+        claim: null,
+        issue: null,
+        ...extra(items),
+      });
+    }
+  };
+  batches(citedTodo, citedOpen, (items) => ({ title: `${items.length} still-cited works`, priority: 1, cited: true }));
+  batches(rest, open, (items) => ({ title: `${items.length} Internet Archive items`, priority: -1 }));
   return jobs;
 }
 
@@ -88,6 +103,33 @@ export function validateBacklog(backlog, records) {
     if (!STATUSES.includes(b.status)) errors.push(`${where}: status "${b.status}" is not one of ${STATUSES.join(", ")}`);
     if (b.status === "proposed" && !ids.has(b.record)) errors.push(`${where}: proposed, but there is no record "${b.record}"`);
     if (b.status === "rejected" && !b.note) errors.push(`${where}: rejected without a note saying why`);
+  });
+  return errors;
+}
+
+// cited.yml: works published before the cutoff that are still cited today, most cited first.
+// Every scan it names must be a backlog row or a scan of a catalog record, so scouts can find it.
+export function validateCited(cited, backlog, records, recordIds, cutoff) {
+  const errors = [];
+  if (!Array.isArray(cited)) return ["cited.yml: must be a list"];
+  const inBacklog = new Set(backlog.map((b) => b.ia_id));
+  const known = knownScans(records);
+  const seen = new Set();
+  cited.forEach((c, i) => {
+    const where = `cited.yml entry ${i + 1} (${c?.id || "no id"})`;
+    if (!/^[a-z0-9-]+$/.test(c?.id || "")) errors.push(`${where}: id must be lowercase letters, digits and hyphens`);
+    if (seen.has(c.id)) errors.push(`${where}: listed twice`);
+    seen.add(c.id);
+    if (!c.title) errors.push(`${where}: needs a title`);
+    if (!["book", "article"].includes(c.kind)) errors.push(`${where}: kind must be book or article`);
+    if (c.kind === "article" && !c.in) errors.push(`${where}: an article needs \`in\` (journal, volume, year, pages)`);
+    if (!Number.isInteger(c.year) || c.year >= cutoff) errors.push(`${where}: year must be before ${cutoff}`);
+    if (!c.why) errors.push(`${where}: needs \`why\`, the evidence that it is still cited`);
+    if (c.record && !recordIds.has(c.record)) errors.push(`${where}: unknown record "${c.record}"`);
+    if (!c.record && !(c.scans || []).length) errors.push(`${where}: needs scans or a record`);
+    for (const id of c.scans || []) {
+      if (!inBacklog.has(id) && !known.has(id)) errors.push(`${where}: scan "${id}" is neither in backlog.csv nor a record's scan`);
+    }
   });
   return errors;
 }

@@ -13,7 +13,8 @@ const dryRun = process.argv.includes("--dry-run");
 
 const raw = loadRaw();
 const books = raw.records.map(({ data }) => enrich(data, raw));
-const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data))];
+const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
+  .sort((a, b) => b.priority - a.priority);
 const r = dryRun ? null : repoFromEnv();
 
 const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);
@@ -27,9 +28,14 @@ function scoutBody(job) {
   return [
     `<!-- porism-job: ${job.job_id} -->`,
     `<!-- porism-scout: ${job.items.join(" ")} -->`,
+    `<!-- porism-priority: ${job.priority} -->`,
     `**scout job**: check ${job.items.length} Internet Archive items from \`backlog.csv\` and propose catalog records for the ones that qualify.`,
+    job.cited ? "These are works still cited today (see `cited.yml`), so they go ahead of the rest of the backlog." : null,
     "",
-    ...job.items.map((id) => `- https://archive.org/details/${id}`),
+    ...job.items.map((id) => {
+      const c = (raw.cited || []).find((w) => (w.scans || []).includes(id));
+      return `- https://archive.org/details/${id}${c ? `: still cited, *${c.title}*${c.in ? ` (in ${c.in})` : ""}` : ""}`;
+    }),
     "",
     "A worker checks that each is a free, downloadable scan, and reads its title page and imprint: the work must be",
     `dated before ${publicDomainCutoff()}, and not a later reprint, revised edition or translation. It proposes records by pull request;`,
@@ -37,13 +43,14 @@ function scoutBody(job) {
     "",
     "Claim this job by commenting `/claim`. The bot replies with who holds it; wait for that reply before starting.",
     "Comment `/renew` at least every 6 hours, `/release <note>` to give it back, or `/submit <pull request link>`.",
-  ].join("\n");
+  ].filter((l) => l !== null).join("\n");
 }
 
 function issueBody(job) {
   if (job.kind === "scout") return scoutBody(job);
   const lines = [
     `<!-- porism-job: ${job.job_id} -->`,
+    `<!-- porism-priority: ${job.priority} -->`,
     `**${job.kind} job** for *${job.title}*${job.entry_title ? `, ${job.entry_title}` : ""}.`,
     "",
     `- Record: \`books/${job.book_id}.yml\``,
@@ -72,6 +79,12 @@ for (const job of queue) {
     console.log(`opened #${issue.number} for ${job.job_id}`);
   }
   if (!issue) { claims[job.job_id] = { issue: null, claim: null }; continue; }
+  // Keep the body current, so workers see the job's present priority.
+  const body = issueBody(job);
+  if (!dryRun && issue.body !== body) {
+    await gh("PATCH", `/repos/${r.owner}/${r.repo}/issues/${issue.number}`, { body });
+    console.log(`updated #${issue.number} (${job.job_id})`);
+  }
   const { state } = replay((await issueComments(r, issue.number)).filter((c) => !c.isBot), new Date());
   claims[job.job_id] = {
     issue: issue.number,
