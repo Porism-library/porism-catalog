@@ -1,0 +1,22 @@
+id: huntington-handbook-mathematics-engineers-1918
+type: book
+title: "Handbook of mathematics for engineers"
+edition: First edition
+authors: [Edward V. Huntington]
+published: {year: 1918, place: New York, publisher: McGraw-Hill Book Company}
+language: en
+subjects: ["00", "65"]
+identifiers: {oclc: '5388604'}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1918 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: handbookofmathem00huntrich
+    sha256: 5d3b823ae9e452eb0d4e0bfa9eab2c9188127b30a1c0c569ed21477f38348747
+    pages: 208
+    note: University of California Libraries copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
