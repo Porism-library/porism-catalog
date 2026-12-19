@@ -13,9 +13,17 @@ scans:
   - provider: internet-archive
     provider_id: cu31924031219375
     note: Cornell University Library copy.
-survey: {done: false}
+    sha256: f856f700640fede1cdcd1274e7ba2b96893d6312a51555f0f192c049dbd42a6a
+    pages: 648
+    quality: {gate: pass}
+survey: {done: true, issue: 6}
 status: in-progress
 contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface to the second edition"
+    pages: "v-vi"
+    status: wanted
   - id: ch1
     kind: chapter
     number: "I"
@@ -23,6 +31,94 @@ contents:
     pages: "5-8"
     status: in-progress
     note: Art. 4, Perimeter of a Circle, drafted with two figures redrawn in PreFigure.
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Derived functions"
+    pages: "64-99"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Applications of the derived function"
+    pages: "100-143"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Derivatives of higher orders"
+    pages: "144-164"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Integration"
+    pages: "165-207"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Definite integrals"
+    pages: "208-240"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Geometrical applications"
+    pages: "241-287"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Physical applications"
+    pages: "288-331"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Special curves"
+    pages: "332-393"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Curvature"
+    pages: "394-455"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Differential equations of the first order"
+    pages: "456-489"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Differential equations of the second order"
+    pages: "490-540"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Differentiation and integration of infinite series"
+    pages: "541-571"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Taylor's theorem"
+    pages: "572-615"
+    status: wanted
+  - id: appendix
+    kind: appendix
+    title: "Appendix. Numerical tables"
+    pages: "616-618"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "619-623"
+    status: wanted
 editions:
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/lamb-infinitesimal-calculus
     made_with: pdf-to-pretext
