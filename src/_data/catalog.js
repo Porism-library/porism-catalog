@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw, enrich, buildQueue, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
+import { buildScoutJobs, loadBacklog } from "../../scripts/backlog.mjs";
 
 // claims.json is written by scripts/sync-jobs.mjs in CI; a local build has none.
 function loadClaims() {
@@ -18,7 +19,8 @@ export default function () {
     .map(({ data }) => enrich(data, raw))
     .sort((a, b) => sortKey(a.title).localeCompare(sortKey(b.title)));
   const count = (s) => books.filter((b) => b.status === s).length;
-  const queue = buildQueue(books).map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }));
+  const backlog = loadBacklog();
+  const queue = [...buildQueue(books), ...buildScoutJobs(backlog, raw.records.map((r) => r.data))].map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }));
   return {
     site: raw.site,
     sources: raw.sources,
@@ -26,6 +28,7 @@ export default function () {
     records: raw.records.map(({ data }) => data),
     queue,
     queueOpen: queue.filter((j) => !j.claim).length,
+    backlogCounts: Object.fromEntries(["new", "proposed", "rejected", "duplicate"].map((s) => [s, backlog.filter((b) => b.status === s).length])),
     wanted: books
       .filter((b) => ["wanted", "scan-ready"].includes(b.status))
       .sort((a, b) => b.priority - a.priority || a.title.localeCompare(b.title)),

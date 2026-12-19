@@ -6,13 +6,14 @@ import path from "node:path";
 import { ROOT, loadRaw, enrich, buildQueue } from "./lib.mjs";
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
 import { replay } from "./claims.mjs";
+import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
 
 const JOB_MARKER = /<!-- porism-job: (\S+) -->/;
 const dryRun = process.argv.includes("--dry-run");
 
 const raw = loadRaw();
 const books = raw.records.map(({ data }) => enrich(data, raw));
-const queue = buildQueue(books);
+const queue = [...buildQueue(books), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data))];
 const r = dryRun ? null : repoFromEnv();
 
 const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);
@@ -22,7 +23,25 @@ for (const i of issues) {
   if (m) byJob.set(m[1], i);
 }
 
+function scoutBody(job) {
+  return [
+    `<!-- porism-job: ${job.job_id} -->`,
+    `<!-- porism-scout: ${job.items.join(" ")} -->`,
+    `**scout job**: check ${job.items.length} Internet Archive items from \`backlog.csv\` and propose catalog records for the ones that qualify.`,
+    "",
+    ...job.items.map((id) => `- https://archive.org/details/${id}`),
+    "",
+    "A worker checks that each is a free, downloadable scan, and reads its title page and imprint: the work must be",
+    "dated before 1931, and not a later reprint, revised edition or translation. It proposes records by pull request;",
+    "merging that pull request is the approval. Nothing enters the queue on its own.",
+    "",
+    "Claim this job by commenting `/claim`. The bot replies with who holds it; wait for that reply before starting.",
+    "Comment `/renew` at least every 6 hours, `/release <note>` to give it back, or `/submit <pull request link>`.",
+  ].join("\n");
+}
+
 function issueBody(job) {
+  if (job.kind === "scout") return scoutBody(job);
   const lines = [
     `<!-- porism-job: ${job.job_id} -->`,
     `**${job.kind} job** for *${job.title}*${job.entry_title ? `, ${job.entry_title}` : ""}.`,
@@ -45,7 +64,8 @@ for (const job of queue) {
   let issue = byJob.get(job.job_id);
   if (!issue && !dryRun) {
     issue = await gh("POST", `/repos/${r.owner}/${r.repo}/issues`, {
-      title: `[${job.kind}] ${job.title}${job.entry_title ? `: ${job.entry_title}` : ""}`,
+      title: job.kind === "scout" ? `[scout] ${job.title}, from ${job.items[0]}`
+        : `[${job.kind}] ${job.title}${job.entry_title ? `: ${job.entry_title}` : ""}`,
       body: issueBody(job),
       labels: ["job", `job:${job.kind}`],
     });
