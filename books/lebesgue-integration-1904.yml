@@ -24,7 +24,7 @@ contents:
     status: in-progress
     note: Article I, L'intégration des fonctions continues, drafted with Fig. 1 redrawn in PreFigure.
 editions:
-  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/lebesgue-integration
+  - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/lebesgue-integration
     made_with: pdf-to-pretext
     covers: [ch1]
     review: {tier: draft}

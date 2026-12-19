@@ -24,7 +24,7 @@ contents:
     status: in-progress
     note: Art. 4, Perimeter of a Circle, drafted with two figures redrawn in PreFigure.
 editions:
-  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/lamb-infinitesimal-calculus
+  - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/lamb-infinitesimal-calculus
     made_with: pdf-to-pretext
     covers: [ch1]
     review: {tier: draft}

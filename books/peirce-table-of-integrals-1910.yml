@@ -23,7 +23,7 @@ contents:
     status: in-progress
     note: Page 121, complete elliptic integrals K and E; 270 values checked against computed values.
 editions:
-  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/peirce-table-of-integrals
+  - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/peirce-table-of-integrals
     made_with: pdf-to-pretext
     covers: [tables]
     review: {tier: draft}

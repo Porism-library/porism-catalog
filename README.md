@@ -5,7 +5,7 @@ and openly licensed mathematics, and the queue of volumes waiting to be converte
 GitHub Actions and served by GitHub Pages. It links to editions hosted elsewhere and hosts no scans.
 
 **Status: prototype.** The 12 records are real volumes. Ten are the worked examples on the `ocr-for-scans` branch of
-[znorwood2/pdf-to-pretext](https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples), each a draft of
+[porism-library/pdf-to-pretext](https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples), each a draft of
 a few pages; two are wanted books with no scan yet. Nothing is listed, because nothing has had its AI review.
 
 ## How it is organized

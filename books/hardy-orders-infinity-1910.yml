@@ -26,7 +26,7 @@ contents:
     status: in-progress
     note: Articles 1 to 3 drafted as the first test of OCR on a scan. Gutenberg ebook 38079 has a LaTeX edition usable as a scoring key.
 editions:
-  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/hardy-orders-of-infinity
+  - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/hardy-orders-of-infinity
     made_with: pdf-to-pretext
     covers: [ch1]
     review: {tier: draft}

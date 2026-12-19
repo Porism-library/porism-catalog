@@ -25,7 +25,7 @@ contents:
     status: in-progress
     note: Sections 2·1 to 2·2 drafted.
 editions:
-  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/whittaker-watson-modern-analysis
+  - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/whittaker-watson-modern-analysis
     made_with: pdf-to-pretext
     covers: [ch2]
     review: {tier: draft}

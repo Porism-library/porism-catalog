@@ -25,7 +25,7 @@ contents:
     status: in-progress
     note: Articles 1 to 4 drafted.
 editions:
-  - repo: https://github.com/znorwood2/pdf-to-pretext/tree/ocr-for-scans/examples/dickson-linear-groups
+  - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/dickson-linear-groups
     made_with: pdf-to-pretext
     covers: [ch1]
     review: {tier: draft}
