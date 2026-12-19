@@ -31,8 +31,8 @@ contents:
     number: "I"
     title: Introduction
     pages: "1-7"
-    status: in-progress
-    note: Articles 1 to 3 drafted as the first test of OCR on a scan. Gutenberg ebook 38079 has a LaTeX edition usable as a scoring key.
+    status: wanted
+    note: Articles 1 to 3 were drafted as the first test of OCR on a scan (the pdf-to-pretext example); the whole chapter is to be done in the book's repository. Gutenberg ebook 38079 has a LaTeX edition usable as a scoring key.
   - id: ch2
     kind: chapter
     number: "II"

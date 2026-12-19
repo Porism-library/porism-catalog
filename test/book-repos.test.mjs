@@ -12,7 +12,9 @@ const site = { name: "Porism", repo: "porism-library/porism-catalog" };
 test("a book repository is named after its record and seeded with where it came from", () => {
   assert.equal(bookRepoName(record), "hardy-orders-infinity-1910");
   const files = seedFiles(record, "pdf_pages: 84\n", site);
-  assert.deepEqual(Object.keys(files).sort(), [".gitignore", "README.md", "porism.yml", "survey.yml"]);
+  for (const f of [".gitignore", "README.md", "porism.yml", "survey.yml", "project.ptx", "source/main.ptx", "publication/publication.ptx"]) {
+    assert.ok(f in files, f);
+  }
   assert.match(files["porism.yml"], /book_id: hardy-orders-infinity-1910/);
   assert.match(files["README.md"], /archive\.org\/details\/cu31924001523426/);
 });
@@ -23,4 +25,21 @@ test("entry jobs name the book repository", () => {
     contents: [{ id: "ch1", kind: "chapter", title: "I", status: "wanted" }] };
   const [job] = buildQueue([book], { bookOrg: "porism-library" });
   assert.equal(job.repo, "porism-library/hardy-orders-infinity-1910");
+});
+
+test("the skeleton has one file per entry, in the right part of the book", async () => {
+  const { skeleton } = await import("../scripts/book-skeleton.mjs");
+  const files = skeleton({ ...record, language: "en", contents: [
+    { id: "preface", kind: "front-matter", title: "Preface", pages: "[v]" },
+    { id: "contents", kind: "front-matter", title: "Contents", pages: "vii" },
+    { id: "ch1", kind: "chapter", number: "I", title: "Introduction & <scope>", pages: "1-7" },
+    { id: "appendix-1", kind: "appendix", number: "I", title: "Bibliography", pages: "47-48" },
+  ] });
+  assert.deepEqual(Object.keys(files).filter((f) => f.startsWith("source/entries/")).sort(),
+    ["source/entries/appendix-1.ptx", "source/entries/ch1.ptx", "source/entries/preface.ptx"]);
+  assert.match(files["source/entries/preface.ptx"], /<preface xml:id="preface"/);
+  assert.match(files["source/entries/ch1.ptx"], /<title>Introduction &amp; &lt;scope&gt;<\/title>/);
+  const main = files["source/main.ptx"];
+  assert.ok(main.indexOf('entries/preface.ptx') < main.indexOf("</frontmatter>"));
+  assert.ok(main.indexOf('entries/appendix-1.ptx') > main.indexOf("<backmatter>"));
 });

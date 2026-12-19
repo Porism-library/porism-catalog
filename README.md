@@ -89,7 +89,9 @@ licenses (code here is MIT; catalog data is intended to be CC0).
 Each surveyed volume gets its own repository in the `book_org` of `site.yml` (porism-library), named after
 its record id, e.g. `porism-library/hardy-orders-infinity-1910`. Volunteers never create repositories: when a
 survey is merged, the **Book repositories** workflow (`scripts/book-repos.mjs`) creates the repository and seeds
-it with a README, `porism.yml` (which record it belongs to) and the survey. Workers then send each entry as a
+it with a README, `porism.yml` (which record it belongs to), the survey, and a PreTeXt skeleton
+(`scripts/book-skeleton.mjs`): a book whose every entry is its own file, `source/entries/<entry id>.ptx`,
+holding a placeholder until a worker transcribes it, so entry pull requests never touch each other. Workers then send each entry as a
 pull request to it; entry jobs in the queue name it as `repo`. New repositories are private unless the
 repository variable `BOOK_REPO_VISIBILITY` is `public`.
 
