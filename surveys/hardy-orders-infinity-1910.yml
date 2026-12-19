@@ -34,13 +34,14 @@ checks:
 pdf_pages: 84
 title_page: 9
 contents_pages: [13]
-page_map:            # printed page = PDF page - 14 throughout the body; front matter and end leaves carry no printed number
+page_map:            # printed page = PDF page - 14 throughout the body; front matter carries no printed numbers, so its roman numbers are inferred and bracketed
+  - {pdf_first: 7, pdf_last: 14, printed_first: "i", style: roman, inferred: true}
   - {pdf_first: 15, pdf_last: 76, printed_first: "1", style: arabic}
 contents:
   - id: preface
     kind: front-matter
     title: "Preface"
-    pages: "unnumbered"
+    pages: "[v]"
     pdf_pages: "11-11"
     note: "One unnumbered page, signed G. H. H., Trinity College, April, 1910. Not listed in the contents."
   - id: ch1

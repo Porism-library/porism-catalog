@@ -24,13 +24,13 @@ contents:
   - id: preface
     kind: front-matter
     title: "Preface"
-    pages: "unnumbered"
+    pages: "[v]"
     status: wanted
   - id: ch1
     kind: chapter
     number: "I"
     title: Introduction
-    pages: "1-4"
+    pages: "1-7"
     status: in-progress
     note: Articles 1 to 3 drafted as the first test of OCR on a scan. Gutenberg ebook 38079 has a LaTeX edition usable as a scoring key.
   - id: ch2
