@@ -25,11 +25,12 @@ export async function gh(method, path, body, token) {
 }
 
 // Pages explicitly with per_page=100&page=N until a short page comes back.
-export async function ghAll(path) {
+// token: as for gh.
+export async function ghAll(path, token) {
   const out = [];
   for (let page = 1; ; page++) {
     const sep = path.includes("?") ? "&" : "?";
-    const batch = await gh("GET", `${path}${sep}per_page=100&page=${page}`);
+    const batch = await gh("GET", `${path}${sep}per_page=100&page=${page}`, undefined, token);
     out.push(...batch);
     if (batch.length < 100) return out;
   }

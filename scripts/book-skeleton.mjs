@@ -8,13 +8,15 @@ import fs from "node:fs";
 
 // PreTeXt's LaTeX with Porism's house style (small-caps running heads), named by the print target.
 const LATEX_XSL = fs.readFileSync(new URL("./book-skeleton-latex.xsl", import.meta.url), "utf8");
+// PreTeXt's HTML with Porism's additions (the per-page "Report a problem" link), named by the web target.
+const HTML_XSL = fs.readFileSync(new URL("./book-skeleton-html.xsl", import.meta.url), "utf8");
 
 // The PreTeXt CLI release every book builds with, in its checks and on Pages.
 export const PRETEXT_VERSION = "2.59.0";
 // Workflows and the server-side check a book repository starts with (scripts/book-template/).
 const TEMPLATE = new URL("./book-template/", import.meta.url);
 const TEMPLATE_FILES = [".github/workflows/check.yml", ".github/workflows/pages.yml",
-  ".github/workflows/release.yml", ".github/scripts/check_pr.py"];
+  ".github/workflows/release.yml", ".github/scripts/check_pr.py", ".github/ISSUE_TEMPLATE/report.yml"];
 export function templateFiles(record) {
   const out = {};
   for (const f of TEMPLATE_FILES) {
@@ -64,9 +66,15 @@ ${number}<${element} xml:id="${entry.id}" xmlns:xi="http://www.w3.org/2001/XIncl
 `;
 }
 
+// The book repository's "Report a problem" form, which every web page links to.
+export function reportFormUrl(org, record) {
+  return `https://github.com/${org}/${record.id}/issues/new?template=report.yml`;
+}
+
 // chunking: PreTeXt's HTML chunking level, chosen per book by the survey (html_chunking) so web
 // pages are a sensible length: 1 = one page per chapter or article, 2 = one page per section.
-export function skeleton(record, { chunking = 2 } = {}) {
+// reportUrl: the book repository's issue form (reportFormUrl); every web page links to it.
+export function skeleton(record, { chunking = 2, reportUrl = null } = {}) {
   const files = {};
   const front = [], body = [], back = [];
   let openPart = null;
@@ -140,7 +148,11 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
         <figures level="1" distinct="yes"/>
         <footnotes level="0"/>
     </numbering>
-    <latex>
+${reportUrl ? `    <html>
+        <!-- A link at the foot of every page; xsl/porism-html.xsl adds the page and its entry to it. -->
+        <feedback href="${esc(reportUrl)}">Report a problem</feedback>
+    </html>
+` : ""}    <latex>
         <page>
             <!-- Count the running head inside the 9in text block, so it sits a full inch below the page edge. -->
             <geometry>includehead, top=1in, bottom=1in</geometry>
@@ -153,12 +165,13 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
 <!-- defaults: source/main.ptx, publication/publication.ptx, output in output/<target>.                -->
 <project ptx-version="2">
     <targets>
-        <target name="web" format="html"/>
+        <target name="web" format="html" xsl="porism-html.xsl"/>
         <target name="print" format="pdf" xsl="porism-latex.xsl"/>
     </targets>
 </project>
 `;
   files["xsl/porism-latex.xsl"] = LATEX_XSL;
+  files["xsl/porism-html.xsl"] = HTML_XSL;
   // docinfo names ../assets, and PreTeXt refuses to build when it is missing; git keeps no empty folder.
   files["assets/README.md"] = "Figures cropped from the scan, named <entry id>-figure-<n>.pdf and .svg, and any other file the source names.\n";
   files[".gitignore"] = `# builds

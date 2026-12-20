@@ -115,3 +115,16 @@ test("the server-side check holds an entry pull request to its own files and ids
   for (const want of ["source/entries/ch2.ptx: an entry pull request", ".github/workflows/check.yml: an entry pull request",
     'do not begin with "ch1-"', "<interactive> is not allowed", "defined twice"]) assert.ok(bad.stdout.includes(want), want + "\n" + bad.stdout);
 });
+
+test("every web page links to the book's report form, and a fix branch is held to its entry", async () => {
+  const { skeleton, reportFormUrl } = await import("../scripts/book-skeleton.mjs");
+  const rec = { id: "some-book-1900", title: "X", contents: [] };
+  const files = skeleton(rec, { reportUrl: reportFormUrl("porism-library", rec) });
+  assert.ok(files["publication/publication.ptx"].includes('<feedback href="https://github.com/porism-library/some-book-1900/issues/new?template=report.yml">'));
+  assert.ok(files["project.ptx"].includes('xsl="porism-html.xsl"'));
+  assert.ok(files["xsl/porism-html.xsl"].includes('mode="feedback-button"'));
+  assert.ok(files[".github/ISSUE_TEMPLATE/report.yml"].includes("id: entry"));
+  assert.ok(!skeleton(rec)["publication/publication.ptx"].includes("<feedback"));
+  const check = files[".github/scripts/check_pr.py"];
+  assert.ok(check.includes("(?:entry|fix)/"));
+});

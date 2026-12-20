@@ -3,11 +3,12 @@
 // Runs on every push to main and hourly (which is also when lapsed leases show as open).
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff } from "./lib.mjs";
+import { ROOT, loadRaw, enrich, buildQueue, jobBase, publicDomainCutoff } from "./lib.mjs";
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
 import { replay } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
 import { reviewJobs, parsePr } from "./reviews.mjs";
+import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 
 const JOB_MARKER = /<!-- porism-job: (\S+) -->/;
 const dryRun = process.argv.includes("--dry-run");
@@ -17,6 +18,35 @@ const books = raw.records.map(({ data }) => enrich(data, raw));
 const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
   .sort((a, b) => b.priority - a.priority);
 const r = dryRun ? null : repoFromEnv();
+
+// Readers' reports on published editions (scripts/reports.mjs): open issues labelled `report`
+// in each book repository become fix and figure jobs.  BOOK_TOKEN reads private repositories;
+// a published edition's repository is public, so the workflow's own token reads it too.
+async function readReports() {
+  const jobs = [];
+  for (const b of books) {
+    const repo = reportRepo(b, raw.site?.book_org);
+    if (!repo || dryRun) continue;
+    let issues;
+    try {
+      issues = await ghAll(`/repos/${repo}/issues?state=open&labels=${REPORT_LABEL}`, process.env.BOOK_TOKEN || undefined);
+    } catch (e) {
+      console.log(`::warning::could not read the reports in ${repo}: ${String(e.message).slice(0, 120)}`);
+      continue;
+    }
+    const ids = b.contents.map((e) => e.id);
+    const base = jobBase(b);
+    if (!base) continue;
+    base.repo = repo;
+    const { jobs: mine, forPerson } = reportJobs(b, issues.map((i) => parseReport(i, ids)), base);
+    jobs.push(...mine);
+    for (const rep of forPerson) console.log(`${repo}#${rep.number}: left for a person (${rep.kind ? "entry not known" : "not a fix or figure report"})`);
+  }
+  return jobs;
+}
+const reportQueue = await readReports();
+queue.push(...reportQueue);
+queue.sort((a, b) => b.priority - a.priority);
 
 const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);
 const byJob = new Map();
@@ -59,10 +89,13 @@ function issueBody(job) {
     job.page_range ? `- Pages: ${job.page_range}` : null,
     `- Rights: ${job.rights_basis}`,
     "",
+    ...(job.reports ? reportJobLines(job) : []),
     ...(job.kind === "review" && job.pr ? [
       `<!-- porism-pr: ${job.pr} -->`,
       `<!-- porism-transcriber: ${job.transcribed_by} -->`,
-      `Review ${job.pr} (transcribed by @${job.transcribed_by}) against the scan, correct what you find, and push`,
+      job.of_fix
+        ? `Review ${job.pr} (by @${job.transcribed_by}, answering readers' reports) against the scan and the reports, correct what you find, and push`
+        : `Review ${job.pr} (transcribed by @${job.transcribed_by}) against the scan, correct what you find, and push`,
       "the corrections and the record of the review to that pull request. When you `/submit` it here, the",
       "project's bot merges it if its checks pass and the review record is there. You need no right to merge.",
       "",
@@ -140,4 +173,7 @@ for (const [jobId, issue] of byJob) {
 }
 
 fs.writeFileSync(path.join(ROOT, "claims.json"), JSON.stringify(claims, null, 2));
-console.log(`${queue.length} jobs and ${reviews.length} review job(s); claims.json written`);
+// The jobs the records alone do not give (readers' reports, reviews), so the site's queue.json
+// lists them too.
+fs.writeFileSync(path.join(ROOT, "extra-jobs.json"), JSON.stringify([...reportQueue, ...reviews], null, 2));
+console.log(`${queue.length} jobs (${reportQueue.length} from readers' reports) and ${reviews.length} review job(s); claims.json written`);

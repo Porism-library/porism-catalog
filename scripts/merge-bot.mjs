@@ -9,7 +9,7 @@ import fs from "node:fs";
 import { loadRaw } from "./lib.mjs";
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
 import { replay } from "./claims.mjs";
-import { mergeDecision, mergeComment, parsePr, MERGE_MARKER } from "./reviews.mjs";
+import { mergeDecision, mergeComment, parsePr, reviewTarget, MERGE_MARKER } from "./reviews.mjs";
 
 const JOB_MARKER = /<!-- porism-job: (\S+) -->/;
 const WAIT_TRIES = 20;          // while checks are still running: 20 x 30 s
@@ -18,11 +18,12 @@ const WAIT_MS = 30000;
 const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
 const issue = event.issue;
 const jobId = JOB_MARKER.exec(issue?.body || "")?.[1];
-if (!issue || !issue.labels.some((l) => l.name === "job:review") || !jobId || !jobId.endsWith("/review")) {
+const target = reviewTarget(jobId);
+if (!issue || !issue.labels.some((l) => l.name === "job:review") || !target) {
   console.log("Not a review job; nothing to do.");
   process.exit(0);
 }
-const [bookId, entryId] = jobId.split("/");
+const { bookId, entryId } = target;
 const r = repoFromEnv();
 const { site } = loadRaw();
 const bookToken = process.env.BOOK_TOKEN || undefined;
@@ -34,9 +35,9 @@ if (reviewClaim.status !== "submitted") {
   process.exit(0);
 }
 
-// The entry job's own issue says which pull request was handed in.
-const entryJobId = `${bookId}/${entryId}`;
-const jobIssues = await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=all&labels=job:entry`);
+// The reviewed job's own issue (an entry's, or a fix's) says which pull request was handed in.
+const entryJobId = target.jobId;
+const jobIssues = await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=all&labels=job:${target.of}`);
 const entryIssue = jobIssues.filter((i) => JOB_MARKER.exec(i.body || "")?.[1] === entryJobId)
   .sort((a, b) => b.number - a.number)[0];
 const entryClaim = entryIssue
@@ -71,7 +72,7 @@ async function look() {
         }
       }
       try {
-        const file = await gh("GET", `${base}/contents/transcription/review/${entryId}.yml?ref=${pr.head.sha}`, undefined, bookToken);
+        const file = await gh("GET", `${base}/contents/${target.record}?ref=${pr.head.sha}`, undefined, bookToken);
         record = Buffer.from(file.content, "base64").toString("utf8");
       } catch (e) {
         if (!String(e.message).includes(": 404 ")) throw e;
@@ -81,7 +82,7 @@ async function look() {
       pr = null;
     }
   }
-  return { pr, where, decision: mergeDecision({ job: { book_id: bookId, entry_id: entryId }, site, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains }) };
+  return { pr, where, decision: mergeDecision({ job: { book_id: bookId, entry_id: entryId, of: target.of, branch: target.branch, record: target.record }, site, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains }) };
 }
 
 let { pr, where, decision } = await look();
@@ -99,7 +100,7 @@ if (decision.merge && !bookToken) {
   try {
     await gh("PUT", `/repos/${where.owner}/${where.repo}/pulls/${where.number}/merge`, {
       merge_method: "merge", sha: pr.head.sha,
-      commit_title: `Merge ${entryId} after AI review (#${where.number})`,
+      commit_title: `Merge ${target.of === "fix" ? `the fix to ${entryId}` : entryId} after AI review (#${where.number})`,
     }, bookToken);
     result.merged = true;
     const first = parsePr(decision.supersedes);

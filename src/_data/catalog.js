@@ -8,6 +8,11 @@ function loadClaims() {
   const p = path.join(ROOT, "claims.json");
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
 }
+// extra-jobs.json: the jobs sync-jobs.mjs found beyond the records (readers' reports, reviews).
+function loadExtraJobs() {
+  const p = path.join(ROOT, "extra-jobs.json");
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : [];
+}
 
 // Sort titles without a leading article, as a library catalog does.
 const sortKey = (t) => t.replace(/^(?:(?:a|an|the|der|die|das|le|la|les)\s+|l')/i, "");
@@ -20,7 +25,7 @@ export default function () {
     .sort((a, b) => sortKey(a.title).localeCompare(sortKey(b.title)));
   const count = (s) => books.filter((b) => b.status === s).length;
   const backlog = loadBacklog();
-  const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...buildScoutJobs(backlog, raw.records.map((r) => r.data), { cited: raw.cited })]
+  const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...loadExtraJobs(), ...buildScoutJobs(backlog, raw.records.map((r) => r.data), { cited: raw.cited })]
     .sort((a, b) => b.priority - a.priority) // stable: equal priorities keep their order
     .map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }));
   return {
