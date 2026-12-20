@@ -136,3 +136,80 @@ export function mergeComment(result, { pr, by }) {
     "When that is put right, comment `/check` here and the bot looks again; a maintainer can also merge it.",
   ].join("\n");
 }
+
+// Figures jobs (scripts/figures.mjs) carry their review inside: each redraw was compared
+// with the scan's crop by a fresh agent, and the book's figures.yml records the result.
+// The bot merges a submitted figures pull request when it is in order and every figure
+// it marks as redrawn has a review with no must-fix finding.
+//   job           { book_id, entry_id (a readers' report job) or null }
+//   claim         the figures job's claim state (replayed): submitted, by whom, which pull request
+//   record        figures.yml at the pull request's head; baseRecord, at the book's main branch
+export function figuresMergeDecision({ job, site, claim, pr, defaultBranch, checkRuns, record, baseRecord }) {
+  const reasons = [];
+  const no = (r) => reasons.push(r);
+  const where = parsePr(claim?.pr);
+  if (claim?.status !== "submitted" || !where) no("the figures job has not been submitted with a pull request link");
+  if (where && (where.owner !== site?.book_org || where.repo !== job.book_id)) {
+    no(`the pull request is not in ${site?.book_org}/${job.book_id}`);
+  }
+  if (!pr) {
+    no("the pull request could not be read");
+    return { merge: false, reasons };
+  }
+  if (pr.merged) return { merge: false, already: true, reasons: [] };
+  const branch = job.entry_id ? `figures/${job.entry_id}` : "figures/redraw";
+  if (pr.state !== "open") no("the pull request is closed");
+  if (pr.draft) no("the pull request is a draft");
+  if (pr.head?.ref !== branch) no(`the pull request's branch is ${pr.head?.ref}, not ${branch}`);
+  if (pr.base?.ref !== defaultBranch) no(`the pull request is against ${pr.base?.ref}, not ${defaultBranch}`);
+  if (pr.mergeable === false) no("the pull request conflicts with the book's main branch");
+  checkReasons(checkRuns).forEach(no);
+  let head = null, base = {};
+  try {
+    head = record ? yaml.load(record) : null;
+    base = (baseRecord ? yaml.load(baseRecord) : null) || {};
+  } catch {
+    head = undefined;
+  }
+  if (head === null) no("the pull request has no figures.yml");
+  else if (head === undefined || typeof head?.figures !== "object" || head.figures === null) no("figures.yml cannot be read");
+  else {
+    const before = base.figures || {};
+    for (const [id, f] of Object.entries(head.figures)) {
+      if (f?.status !== "redrawn" || JSON.stringify(f) === JSON.stringify(before[id])) continue;
+      if (!f.review || f.review.must_fix !== 0) no(`figures.yml records no clean review for the redraw of ${id}`);
+    }
+  }
+  return { merge: reasons.length === 0, reasons };
+}
+
+// What the checks on a pull request's head say, as reasons not to merge (none when green).
+export function checkReasons(checkRuns) {
+  const out = [];
+  if (checkRuns === null) {
+    out.push("the bot could not read the pull request's checks (the GitHub App needs the permission Checks: Read-only)");
+    return out;
+  }
+  const runs = checkRuns || [];
+  const pending = runs.filter((r) => r.status !== "completed");
+  const failed = runs.filter((r) => r.status === "completed" && !["success", "neutral", "skipped"].includes(r.conclusion));
+  if (!runs.some((r) => r.status === "completed" && r.conclusion === "success")) {
+    out.push("no check has passed on the pull request's last commit (the book repository needs its check workflow)");
+  }
+  if (pending.length) out.push(`checks still running: ${pending.map((r) => r.name).join(", ")}`);
+  if (failed.length) out.push(`checks failed: ${failed.map((r) => r.name).join(", ")}`);
+  return out;
+}
+
+export function figuresMergeComment(result, { pr, by }) {
+  if (result.merged) return `${MERGE_MARKER}\n**Merged** ${pr}, the figures redrawn by @${by} and reviewed against the scan. Thank you.`;
+  if (result.already) return `${MERGE_MARKER}\n${pr} is already merged.`;
+  return [
+    MERGE_MARKER,
+    `**Not merged yet.** ${pr} (figures by @${by}):`,
+    "",
+    ...result.reasons.map((r) => `- ${r}`),
+    "",
+    "When that is put right, comment `/check` here and the bot looks again; a maintainer can also merge it.",
+  ].join("\n");
+}

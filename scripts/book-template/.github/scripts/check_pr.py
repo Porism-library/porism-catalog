@@ -8,7 +8,8 @@ too.  Standard library only.
 DIR is a checkout of the book.  With --base (the branch the pull request targets) the checks
 compare the two: which files changed, and what changed in source/main.ptx.  --branch is the
 pull request's branch; `entry/<id>` may touch only that entry's files, and so may `fix/<id>`
-(a fix answering readers' reports on a published entry).
+(a fix answering readers' reports on a published entry); `figures/<name>` (a figures job's
+redraws) only the figures inside the entries, `figures.yml` and its own working papers.
 
 This script is always run from the base branch's checkout, never from the pull request's,
 so a pull request cannot change the rules it is judged by.
@@ -54,6 +55,43 @@ def allowed_for_entry(eid):
             "transcription/conventions.md"]
 
 
+IMAGE_ELEMENT = re.compile(r"<image\b[^>]*?(?:/>|>.*?</image>)", re.S)
+REDRAWN_FROM = re.compile(r"<!-- Redrawn in PreFigure from the scan's crop, assets/([\w.-]+\.pdf)")
+
+
+def allowed_for_figures(name):
+    entries = "source/entries/*.ptx" if name == "redraw" else f"source/entries/{name}.ptx"
+    return [entries, "figures.yml", "transcription/figures/*"]
+
+
+def without_images(text):
+    return IMAGE_ELEMENT.sub("<image/>", text)
+
+
+def figures_errors(base, head, changed):
+    """A figures pull request changes an entry only inside its <image> elements, and every
+    redrawn figure names its crop, which stays in assets/."""
+    errors = []
+    for f in changed:
+        if not (f.startswith("source/entries/") and f.endswith(".ptx")):
+            continue
+        new_path, old_path = os.path.join(head, f), os.path.join(base, f)
+        if not os.path.exists(old_path) or not os.path.exists(new_path):
+            errors.append(f"{f}: a figures pull request may not add or remove an entry")
+            continue
+        new, old = read(new_path), read(old_path)
+        if without_images(new) != without_images(old):
+            errors.append(f"{f}: a figures pull request may change an entry only inside its <image> elements")
+        for m in IMAGE_ELEMENT.finditer(new):
+            if "<prefigure" in m.group(0):
+                crop = REDRAWN_FROM.search(m.group(0))
+                if not crop:
+                    errors.append(f"{f}: a redrawn figure must name the crop it was drawn from")
+                elif not os.path.exists(os.path.join(head, "assets", crop.group(1))):
+                    errors.append(f"{f}: the crop assets/{crop.group(1)} of a redrawn figure is missing")
+    return errors
+
+
 def macro_lines(main_text):
     m = re.search(r"<macros>(.*?)</macros>", main_text, re.S)
     return [l.strip() for l in (m.group(1) if m else "").splitlines() if l.strip()]
@@ -84,7 +122,14 @@ def check(head, base=None, branch=None):
     if base:
         changed = changed_files(base, head)
         m = re.fullmatch(r"(?:entry|fix)/([a-z0-9]+(?:-[a-z0-9]+)*)", branch or "")
-        if m:
+        fm = re.fullmatch(r"figures/([a-z0-9]+(?:-[a-z0-9]+)*)", branch or "")
+        if fm:
+            allow = allowed_for_figures(fm.group(1))
+            for f in changed:
+                if not any(fnmatch.fnmatchcase(f, pat) for pat in allow):
+                    errors.append(f"{f}: a figures pull request ({branch}) may not change this file")
+            errors += figures_errors(base, head, changed)
+        elif m:
             allow = allowed_for_entry(m.group(1))
             for f in changed:
                 if not any(fnmatch.fnmatchcase(f, pat) for pat in allow):
