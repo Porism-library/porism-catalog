@@ -1,0 +1,277 @@
+book_id: dickson-linear-groups-1901
+surveyed: '2026-12-20T21:57:13Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 1.57
+  tokens:
+  minutes: 3.0
+scan:
+  provider: internet-archive
+  provider_id: lineargroupswith00dickrich
+  file: lineargroupswith00dickrich.pdf
+  sha256: 06f10c52659ed3ecadc27eb20dd92121b9ef528d57d11b5f6093190360f2b894
+  bytes: 38936494
+  url: https://archive.org/download/lineargroupswith00dickrich/lineargroupswith00dickrich.pdf
+ocr:
+  prose_pages: 315
+  median_prose_confidence: 93.7
+  weak_pages:
+    - 314
+checks:
+  facts:
+    page_numbers_found: 307 of 322
+    page_numbers_not_found:
+      - 7
+      - 8
+      - 9
+      - 11
+      - 13
+      - 16
+      - 18
+      - 19
+      - 80
+      - 88
+      - 89
+      - 90
+      - 91
+      - 241
+      - 242
+    conventions: 0
+    conventions_unsettled: 0
+    html_chunking: 1
+    entries: 27
+    figures: 0
+    uncertain: 5
+  warnings:
+    - 'contents[6] (ch3): its title is not found near the top of PDF page 35 in the OCR text (match 0.70); check the start page'
+    - 'contents[8] (ch5): its title is not found near the top of PDF page 70 in the OCR text (match 0.44); check the start page'
+    - 'contents[22] (ch18): its title is not found near the top of PDF page 303 in the OCR text (match 0.64); check the start page'
+    - 'contents[23] (ch19): its title is not found near the top of PDF page 319 in the OCR text (match 0.67); check the start page'
+    - PDF pages 17-18 between symbols and ch1 belong to no entry
+    - PDF pages 88-90 between ch5 and ch6 belong to no entry
+    - 'no glyph census (conventions): entries may read look-alike glyphs differently'
+    - 'no html_chunking: the book will start with level 1 (median entry length); the reviewer should confirm it'
+pdf_pages: 334
+title_page: 7
+contents_pages: [11, 12, 13, 14, 15]
+page_map:            # PDF 1-6 (cover, bookplate, endpapers) and 329-334 (endpapers, loan slip, cover) are not part of the book
+  - {pdf_first: 7, pdf_last: 16, printed_first: "i", style: roman}
+  - {pdf_first: 17, pdf_last: 328, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-iv"
+    pdf_pages: "9-10"
+    note: "Number iii not printed on the opening page; IV printed on PDF 10. Signed Chicago, November, 1900."
+  - id: contents
+    kind: front-matter
+    title: "Table of contents"
+    pages: "v-ix"
+    pdf_pages: "11-15"
+    note: "V not printed on the opening page; VI-IX printed."
+  - id: symbols
+    kind: front-matter
+    title: "Definition of symbols"
+    pages: "x"
+    pdf_pages: "16"
+    note: "Two-column list of group and field symbols with the page of their definition."
+  - id: part1
+    kind: part
+    number: "First Part"
+    title: "Introduction to the Galois field theory"
+    pages: "1-2"
+    pdf_pages: "17-18"
+    note: "Part-title leaf only (p. 2 blank); the part comprises ch1-ch5."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Definition and properties of finite fields"
+    pages: "3-14"
+    pdf_pages: "19-30"
+    note: "First Part, §§ 1-18. Chapter II begins lower on p. 14. The catalog's earlier range 3-4 covered only the drafted articles 1-4."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Proof of the existence of the GF[p^n] for every prime p and integer m"
+    pages: "14-19"
+    pdf_pages: "30-35"
+    note: "First Part, §§ 19-28 (with Exercises, § 28 unnumbered in the contents). Heading prints GF[p^n]; the errata (p. 312) corrects line 12 of p. 14 to GF[p^m], as the contents has it. Starts mid-page after the end of ch1; ch3 starts lower on p. 19."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Classification and determination of irreducible quantics"
+    pages: "19-44"
+    pdf_pages: "35-60"
+    note: "First Part, §§ 29-60; ends with the table of primitive irreducible quantics (§ 60) on p. 44, where ch4 begins."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Miscellaneous properties of Galois fields"
+    pages: "44-54"
+    pdf_pages: "60-70"
+    note: "First Part, §§ 61-75; ch5 begins lower on p. 54."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Analytic representation of substitutions on the marks of a Galois field"
+    pages: "54-71"
+    pdf_pages: "70-87"
+    note: "First Part, §§ 76-96 (Exercises § 96). p. 72 (PDF 88) is blank."
+  - id: part2
+    kind: part
+    number: "Second Part"
+    title: "Theory of linear groups in a Galois field"
+    pages: "73-74"
+    pdf_pages: "89-90"
+    note: "Part-title leaf only (p. 74 blank); the part comprises ch6-ch20, whose chapter numbers restart at I."
+  - id: ch6
+    kind: chapter
+    number: "I"
+    title: "General linear homogeneous group"
+    pages: "75-88"
+    pdf_pages: "91-104"
+    note: "Second Part, chapter I, §§ 97-109."
+  - id: ch7
+    kind: chapter
+    number: "II"
+    title: "The Abelian linear group"
+    pages: "89-109"
+    pdf_pages: "105-125"
+    note: "Second Part, chapter II, §§ 110-123."
+  - id: ch8
+    kind: chapter
+    number: "III"
+    title: "A generalization of the Abelian linear group"
+    pages: "110-115"
+    pdf_pages: "126-131"
+    note: "Second Part, chapter III, §§ 124-128. Its last lines are at the top of p. 115, where ch9 begins (PDF 131); the contents gives 110-114."
+  - id: ch9
+    kind: chapter
+    number: "IV"
+    title: "The hyperabelian group"
+    pages: "115-126"
+    pdf_pages: "131-142"
+    note: "Second Part, chapter IV, §§ 129-138; begins below the last lines of ch8 on p. 115; ch10 begins lower on p. 126."
+  - id: ch10
+    kind: chapter
+    number: "V"
+    title: "The hyperorthogonal and related linear groups"
+    pages: "126-144"
+    pdf_pages: "142-160"
+    note: "Second Part, chapter V, §§ 139-152."
+  - id: ch11
+    kind: chapter
+    number: "VI"
+    title: "The compounds of a linear homogeneous group"
+    pages: "145-155"
+    pdf_pages: "161-171"
+    note: "Second Part, chapter VI, §§ 153-165."
+  - id: ch12
+    kind: chapter
+    number: "VII"
+    title: "Linear homogeneous group in the GF[p^n], p > 2, defined by a quadratic invariant"
+    pages: "156-197"
+    pdf_pages: "172-213"
+    note: "Second Part, chapter VII, §§ 166-198; ch13 begins lower on p. 197."
+  - id: ch13
+    kind: chapter
+    number: "VIII"
+    title: "Linear homogeneous group in the GF[2^n] defined by a quadratic invariant"
+    pages: "197-218"
+    pdf_pages: "213-234"
+    note: "Second Part, chapter VIII, §§ 199-210 (§ 210 miscellaneous exercises on chapters I-VIII); ch14 begins lower on p. 218."
+  - id: ch14
+    kind: chapter
+    number: "IX"
+    title: "Linear groups with certain invariants of degree q > 2"
+    pages: "218-221"
+    pdf_pages: "234-237"
+    note: "Second Part, chapter IX, §§ 211-213; ch15 begins lower on p. 221."
+  - id: ch15
+    kind: chapter
+    number: "X"
+    title: "Canonical form and classification of linear substitutions"
+    pages: "221-241"
+    pdf_pages: "237-257"
+    note: "Second Part, chapter X, §§ 214-223."
+  - id: ch16
+    kind: chapter
+    number: "XI"
+    title: "Operators and cyclic subgroups of the simple group LF(3, p^n)"
+    pages: "242-260"
+    pdf_pages: "258-276"
+    note: "Second Part, chapter XI, §§ 224-238; ch17 begins lower on p. 260."
+  - id: ch17
+    kind: chapter
+    number: "XII"
+    title: "Subgroups of the linear fractional group LF(2, p^n)"
+    pages: "260-287"
+    pdf_pages: "276-303"
+    note: "Second Part, chapter XII, §§ 239-263; ch18 begins lower on p. 287."
+  - id: ch18
+    kind: chapter
+    number: "XIII"
+    title: "Auxiliary theorems on abstract groups. Abstract forms of various linear groups"
+    pages: "287-303"
+    pdf_pages: "303-319"
+    note: "Second Part, chapter XIII, §§ 264-282; ch19 begins lower on p. 303."
+  - id: ch19
+    kind: chapter
+    number: "XIV"
+    title: "Group of the equation for the 27 straight lines on a general surface of the third order"
+    pages: "303-307"
+    pdf_pages: "319-323"
+    note: "Second Part, chapter XIV, §§ 283-286; ch20 begins lower on p. 307."
+  - id: ch20
+    kind: chapter
+    number: "XV"
+    title: "Summary of the known systems of simple groups"
+    pages: "307-310"
+    pdf_pages: "323-326"
+    note: "Second Part, chapter XV, §§ 287-290; § 290 is a table of simple groups of order below a million (pp. 309-310), with a further list up to one billion on p. 310."
+  - id: index
+    kind: appendix
+    title: "Index of subjects"
+    pages: "311-312"
+    pdf_pages: "327-328"
+    note: "Two columns. Ends in the upper part of p. 312, which is shared with the errata."
+  - id: errata
+    kind: appendix
+    title: "Errata"
+    pages: "312"
+    pdf_pages: "328"
+    note: "Not listed in the table of contents; follows the index on the same page. Its corrections (pp. 14-300) should be applied by the transcribers of the chapters concerned."
+notation:
+  - "Articles (sections) are numbered consecutively through the whole book, 1-290, ignoring the division into parts and chapters; each opens with a bold number and period ('1.', PDF 19). They are cited '§ 4', '§§ 61—63', '§§ 270—274' (PDF 20, 60, 323). Some groups of articles carry an italic run-in subheading ending in a citation, e.g. 'Squares, not-squares, mth powers in a Galois Field, §§ 61—63.' (PDF 60), 'Canonical form of linear homogeneous substitutions, §§ 214—216.' (PDF 237)."
+  - "Chapter numbers restart at I in the Second Part; cross-references between parts are made by article number, so § numbers are the stable citation. 'Chapters I—VIII' in § 210 refers to the Second Part."
+  - "Displayed formulas are numbered consecutively through the whole book with an arabic number and a closing parenthesis set at the left margin: '1)' (PDF 20), '36)' (PDF 60), '74)'-'76)' (PDF 105), '261)'-'263)' (PDF 303), '283)' (PDF 319). They are cited the same way in text: 'formulae 88) and 89)', 'relations 261), 262), 263)', 'the sets 232)'. Local labels a), b) (PDF 87), D), and bracketed case labels [A], [B] (PDF 290) also occur."
+  - "Footnotes are numbered from 1 on each page with a superscript closing parenthesis: '1)', '2)' (PDF 91, 105, 161)."
+  - "Enunciations: 'Theorem. — ' followed by the statement in italics (PDF 30, 213); also 'Corollary. — ', 'Corollary I. — ' (PDF 142), 'Example. — ', 'Definition. — ', 'Hint:'. Exercises are headed EXERCISES. and numbered 'Ex. 1.', 'Ex. 2.' (PDF 35, 87). Ordinal enumerations use a degree sign: '1°.', '2°.' (PDF 172, 319)."
+  - "Galois field notation: GF[p^n] with italic GF and square brackets (PDF 30); also F[p^n], F'[p^n]. Irreducible and primitive irreducible quantics: IQ[m, p^n], PIQ[m, p^n]. Groups use italic capitals with round brackets: GLH(m, p^n), SLH(m, p^n), LF(m, p^n), GA(2m, p^n), SA(2m, p^n), A(2m, p^n), H(2m, p^{2n}), HA(2m, p^{2n}), O_1(m, p^n), FO(m, p^n), HO(m, p^{2s}), G(m, q, p^n), J_λ, G_{M(s)}; the full list with defining pages is the Definition of symbols (PDF 16)."
+  - "'Mark' means an element of a field; 'quantic' a polynomial; 'holoedrically isomorphic' means isomorphic (one-to-one); 'self-conjugate' means normal; 'index' (indices) often means a variable of a linear substitution. Keep this vocabulary."
+  - "The sign ≡ is used both for congruence and for identity/definition (PDF 19, 172). Inequality is printed as = or ≡ crossed by a vertical stroke, i.e. ≠ and ≢ (PDF 45: 'B ≡ nb ≢ 0 (mod p)'; PDF 89: 'j ≠ k'). The signs ⪋/⪌ ('less than or equal', set as < over =) appear on PDF 290; ∞ as an adjoined field element on PDF 276."
+  - "Linear substitutions are written as named systems 'S: ξ'_i = Σ α_ij ξ_j (i = 1, ..., m)' with a colon after the name, often with a left brace grouping several lines (PDF 91, 105, 234); variables ξ, η with primes for the transformed indices. Determinants and minors use vertical bars; Sylvester's umbral notation for minors is a two-row array in bars with the matrix letter as subscript (PDF 161). Matrices of substitutions are printed in large braces/parentheses (PDF 314, 319)."
+  - "Italic is used for defined terms and for theorem statements; journal titles are italic in footnotes. Large numbers in tables are spaced in groups of three digits, '51 888' (PDF 326); '½ 9!' denotes the alternating group (PDF 326)."
+  - "Language: English (American), 1901. Spellings and forms of the time: 'can not', 'Abelian', 'quotient-group', 'sub-group' and 'subgroup' both occur, 'self-conjugate', 'trieder' (PDF 320), German 'endliche Körper' in the preface. Running heads ('CHAPTER III. CLASSIFICATION AND DETERMINATION, etc.') and printer's signature marks at the foot ('1*', '2*', 'DICKSON, Linear Groups. 10') are not text."
+figures: []
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover (library binding with UC-NRLF barcode label); PDF 2 is the bookplate, PDF 3-6 endpapers/blank flyleaves. Not part of the book."}
+  - {pdf_page: 7, problem: "Title page carries a handwritten shelf mark 'II/230' and a perforated library stamp at the top; the perforation also appears on PDF 8, 17-20."}
+  - {pdf_page: 8, problem: "Many pages throughout the scan are reproduced with a strong yellow cast, alternating irregularly with greyer pages (e.g. PDF 8, 16, 18, 19, 20, 24, 26, 28, 30, 32, 34, 88, 90, 330); the content is legible."}
+  - {pdf_page: 91, problem: "Handwritten marginal note ('1 letter') beside the first display of § 97."}
+  - {pdf_page: 329, problem: "PDF 329-331 are blank endpapers, PDF 332 a library loan slip, PDF 333 the library pocket and board (handwritten '525066', call number 'QA171 D5', U.C. Berkeley Libraries barcode label), PDF 334 the back cover. Not part of the book."}
+uncertain:
+  - {pdf_page: 19, what: "Figures: no figure was found on any page opened (about 50 pages, including every chapter opening and the pages with the lowest OCR confidence). § 2 (PDF 19) describes 'an instructive diagram' of a regular polygon but none is printed. Not every one of the 334 page images was opened, so a small figure elsewhere cannot be fully excluded; the book appears to have none."}
+  - {pdf_page: 30, what: "Chapter II heading prints GF[p^n]; the contents and the errata give GF[p^m]. The title is recorded as printed."}
+  - {pdf_page: 9, what: "The roman numbers i-iii and v are not printed (title, its verso, first pages of preface and contents); they are counted from the title page as i, which agrees with the printed IV, VI-X. There is no half-title."}
+  - {pdf_page: 11, what: "The contents omits some article numbers (28, 75, 113, 138, 152, 155, 277); these articles exist in the text (e.g. § 75 on PDF 70, § 138 on PDF 142). Chapter boundaries by article were taken from the chapter headings on the page images."}
+  - {pdf_page: 30, what: "Most chapters begin mid-page, so consecutive entries share a page (e.g. ch1 and ch2 both include p. 14, PDF 30). Ranges here include the shared page in both entries."}
+summary: "Dickson, Linear Groups with an Exposition of the Galois Field Theory (Teubner, Leipzig, 1901; Teubner's Sammlung, Band VI): x + 312 pages in two parts (5 + 15 chapters, 290 consecutively numbered articles). 28 entries recorded: preface, contents, definition of symbols, two part-title leaves, 20 chapters, index and errata. The microfilm-derived scan is complete and in order (PDF page = printed page + 16 throughout the arabic sequence), with library covers and leaves at both ends and a few colour-cast pages; OCR of the mathematics is poor."
+html_chunking:
+  level: 1
+  reason: worker default from the median chapter length
