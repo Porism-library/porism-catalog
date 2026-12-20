@@ -8,6 +8,7 @@ import fs from "node:fs";
 
 // PreTeXt's LaTeX with Porism's house style (small-caps running heads), named by the print target.
 const LATEX_XSL = fs.readFileSync(new URL("./book-skeleton-latex.xsl", import.meta.url), "utf8");
+const HTML_XSL = fs.readFileSync(new URL("./book-skeleton-html.xsl", import.meta.url), "utf8");
 
 // The PreTeXt CLI release every book builds with, in its checks and on Pages.
 export const PRETEXT_VERSION = "2.59.0";
@@ -66,7 +67,9 @@ ${number}<${element} xml:id="${entry.id}" xmlns:xi="http://www.w3.org/2001/XIncl
 
 // chunking: PreTeXt's HTML chunking level, chosen per book by the survey (html_chunking) so web
 // pages are a sensible length: 1 = one page per chapter or article, 2 = one page per section.
-export function skeleton(record, { chunking = 2 } = {}) {
+// sectionList: with one page per chapter, a linked list of its sections under the chapter heading
+// in chapters with titled sections ("titled"), in all chapters ("all") or none ("no").
+export function skeleton(record, { chunking = 2, sectionList = "titled" } = {}) {
   const files = {};
   const front = [], body = [], back = [];
   let openPart = null;
@@ -153,12 +156,16 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
 <!-- defaults: source/main.ptx, publication/publication.ptx, output in output/<target>.                -->
 <project ptx-version="2">
     <targets>
-        <target name="web" format="html"/>
+        <target name="web" format="html" xsl="porism-html.xsl">
+            <!-- A linked list of sections under each chapter heading: no, titled or all (see xsl/porism-html.xsl). -->
+            <stringparams porism.chapter-toc="${chunking === 1 && ["titled", "all"].includes(sectionList) ? sectionList : "no"}"/>
+        </target>
         <target name="print" format="pdf" xsl="porism-latex.xsl"/>
     </targets>
 </project>
 `;
   files["xsl/porism-latex.xsl"] = LATEX_XSL;
+  files["xsl/porism-html.xsl"] = HTML_XSL;
   // docinfo names ../assets, and PreTeXt refuses to build when it is missing; git keeps no empty folder.
   files["assets/README.md"] = "Figures cropped from the scan, named <entry id>-figure-<n>.pdf and .svg, and any other file the source names.\n";
   files[".gitignore"] = `# builds
