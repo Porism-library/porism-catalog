@@ -1,0 +1,22 @@
+id: archimedes-works-archimedes-1897
+type: book
+title: "The works of Archimedes"
+subtitle: Edited in modern notation with introductory chapters
+authors: [Archimedes]
+published: {year: 1897, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["01", "51"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1897 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: worksofarchimede00arch
+    sha256: 146476e580719fa8388194da7ecbbeb8be23170e00960ff4e8d2858e56a82a7e
+    pages: 524
+    note: Wellesley College Library copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
