@@ -75,6 +75,18 @@ test("the survey's html_chunking sets the web pages' chunking level", () => {
   assert.match(pub("html_chunking: {level: 2, reason: long}\n"), /<chunking level="2"\/>/);
 });
 
+test("the survey's section_list sets the list of sections under chapter headings", () => {
+  const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [], contents: [{ id: "ch1", kind: "chapter", title: "One" }] };
+  const site = { repo: "o/c", name: "P" };
+  const files = (survey) => seedFiles(rec, survey, site);
+  const toc = (survey) => files(survey)["project.ptx"].match(/porism\.chapter-toc="(\w+)"/)[1];
+  assert.equal(toc("html_chunking: {level: 1, reason: short}\n"), "titled");
+  assert.equal(toc("html_chunking: {level: 1, section_list: all, reason: short}\n"), "all");
+  assert.equal(toc("html_chunking: {level: 1, section_list: no, reason: short}\n"), "no");
+  assert.equal(toc("html_chunking: {level: 2, section_list: all, reason: long}\n"), "no");
+  assert.ok(files(null)["xsl/porism-html.xsl"].includes("porism.chapter-toc"));
+});
+
 test("a book starts with its checks and builds, filled in for that book", async () => {
   const { skeleton, PRETEXT_VERSION } = await import("../scripts/book-skeleton.mjs");
   const files = skeleton({ id: "hardy-orders-infinity-1910", title: "X", contents: [] });
