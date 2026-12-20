@@ -65,6 +65,16 @@ Workers claim jobs by commenting on the job's issue: `/claim`, `/renew` (at leas
 `/submit <pull request link>`. `scripts/claim-bot.mjs` replays the whole comment history on every comment, so the
 first claim in comment order always wins, and keeps one status comment naming the holder. A lease lasts 48 hours.
 
+## Who approves what
+
+People approve two steps for now: a scout pull request (merging it adds the proposed records),
+and the listing of a finished volume (a pull request that names the rights checker and sets
+the volume to `listed`). Everything between is done and merged by AI workers: the survey and
+its AI review, the book's first (pilot) entry and the conventions its review settles, every
+other entry, and the two AI reviews of each entry, whose fixes the worker checks on the page
+image before it merges. What an AI cannot settle becomes an issue labelled `question` in the
+book's repository, for a person to answer while the work goes on.
+
 ## Listing rules
 
 Enforced by `scripts/validate.mjs`:
