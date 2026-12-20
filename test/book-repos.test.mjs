@@ -87,6 +87,17 @@ test("the survey's section_list sets the list of sections under chapter headings
   assert.ok(files(null)["xsl/porism-html.xsl"].includes("porism.chapter-toc"));
 });
 
+test("a journal volume is numbered as printed, a book by PreTeXt's chapters", () => {
+  const site = { repo: "o/c", name: "P" };
+  const rec = (type) => ({ id: "b", type, title: "T", published: { year: 1912 }, scans: [], contents: [{ id: "a1", kind: "article", title: "One" }] });
+  const modes = (type) => [...seedFiles(rec(type), null, site)["project.ptx"].matchAll(/porism\.numbering="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(modes("journal-volume"), ["article", "article"]);
+  assert.deepEqual(modes("book"), ["book", "book"]);
+  const files = seedFiles(rec("book"), null, site);
+  assert.ok(files["xsl/porism-html.xsl"].includes('mode="structure-number"'));
+  assert.ok(files["xsl/porism-latex.xsl"].includes("porismlabel"));
+});
+
 test("a book starts with its checks and builds, filled in for that book", async () => {
   const { skeleton, PRETEXT_VERSION } = await import("../scripts/book-skeleton.mjs");
   const files = skeleton({ id: "hardy-orders-infinity-1910", title: "X", contents: [] });
