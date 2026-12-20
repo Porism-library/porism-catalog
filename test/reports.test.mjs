@@ -46,6 +46,7 @@ test("reports become one fix job and one figure job per entry", () => {
   assert.deepEqual(forPerson.map((r) => r.number).sort(), [6, 7, 8]);
   const text = reportJobLines(jobs[0]).join("\n");
   assert.ok(text.includes("<!-- porism-reports: 4 9 -->") && text.includes("porism-library/b#9") && text.includes("fix/ch1"));
+  assert.ok(reportJobLines(jobs[1]).join("\n").includes("`figures/ch2`"));
 });
 
 test("a report from an entry's own page needs no entry field", () => {

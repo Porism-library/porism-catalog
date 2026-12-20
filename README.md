@@ -107,7 +107,8 @@ A fix job's worker checks every report against the scan, and opens one pull requ
 says `Fixes #n` for each report it corrected and `Closes #n` for each it found matches the original (the
 edition keeps the original's own mistakes). A submitted fix gets a review job (`<book>/<entry>/fix-<n>/review`,
 record `transcription/review/<entry>-fix-<n>.yml`) and the bot merges it as it does an entry; the merge closes
-the reports and the job leaves the queue. A report that arrives after the pull request was handed in starts a
+the reports and the job leaves the queue. A figure job works the same way from the branch `figures/<entry>`, but its
+review happens inside the job (recorded in `figures.yml`), so it gets no separate review job. A report that arrives after the pull request was handed in starts a
 new job.
 
 ## Who approves what

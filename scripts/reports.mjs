@@ -120,6 +120,7 @@ export const REPORTS_MARKER = (job) => `<!-- porism-reports: ${job.reports.map((
 // The part of a report job's issue that says what to do.
 export function reportJobLines(job) {
   const repo = job.repo;
+  const branch = `${job.kind === "fix" ? "fix" : "figures"}/${job.entry_id}`;
   const what = job.kind === "fix"
     ? "Readers reported these problems in the published text"
     : "Readers asked for these figures to be fixed or redrawn";
@@ -131,11 +132,16 @@ export function reportJobLines(job) {
     "",
     "Check each report against the scan before changing anything: the edition reproduces the original as",
     "printed, so a report of a mistake the original itself makes is not a transcription error.",
-    `Open one pull request to \`${repo}\` from the branch \`fix/${job.entry_id}\`. In its description, write`,
+    `Open one pull request to \`${repo}\` from the branch \`${branch}\`. In its description, write`,
     "`Fixes #n` for each report you corrected and `Closes #n` for each you found matches the original, and",
     "say why on that report. Merging the pull request closes the reports, and the job leaves the queue.",
-    "When you `/submit` the pull request here, it gets a review job like any entry, and the project's bot",
-    "merges it once reviewed.",
+    ...(job.kind === "fix" ? [
+      "When you `/submit` the pull request here, it gets a review job like any entry, and the project's bot",
+      "merges it once reviewed.",
+    ] : [
+      "Each redrawn figure is reviewed inside the job, by a fresh session, and recorded in figures.yml; when you",
+      "`/submit` the pull request here, the project's bot merges it if its checks pass and that record is clean.",
+    ]),
     "",
   ];
 }
