@@ -52,11 +52,16 @@ export function entryElement(entry) {
   return null;
 }
 
+// Entry ids PreTeXt will not take as an xml:id: "index" clashes with the HTML build's own
+// index.html. The worker (theon/jobs/entry.py RESERVED_XML_IDS) uses the same map.
+export const RESERVED_XML_IDS = { index: "book-index" };
+export const xmlId = (id) => RESERVED_XML_IDS[id] || id;
+
 export function placeholder(entry, element) {
   const pages = entry.pages ? ` (printed pages ${esc(entry.pages)})` : "";
   const number = entry.number ? `<!-- Original: ${esc(entry.number)}. ${esc(entry.title)} -->\n` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
-${number}<${element} xml:id="${entry.id}" xmlns:xi="http://www.w3.org/2001/XInclude">
+${number}<${element} xml:id="${xmlId(entry.id)}" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>${inline(entry.title)}</title>
     <p>
         Not yet transcribed${pages}.
@@ -83,7 +88,7 @@ export function skeleton(record, { chunking = 2, sectionList = "titled" } = {}) 
     if (el === "part") {
       if (openPart) body.push("        </part>");
       body.push(`        <!-- Original: ${esc([e.number, e.title].filter(Boolean).join(". "))} -->`,
-        `        <part xml:id="${e.id}">`, `            <title>${inline(e.title)}</title>`);
+        `        <part xml:id="${xmlId(e.id)}">`, `            <title>${inline(e.title)}</title>`);
       openPart = e.id;
       continue;
     }
