@@ -11,6 +11,8 @@ identifiers: {gutenberg: "38079"}
 rights:
   basis: us-public-domain-by-age
   evidence: Published 1910 (title page).
+  checked_by: [znorwood2]
+  checked_on: "2026-12-20"
 scans:
   - provider: internet-archive
     provider_id: cu31924001523426
@@ -19,7 +21,7 @@ scans:
     pages: 84
     quality: {gate: pass}
 survey: {done: true, issue: 1}
-status: in-progress
+status: listed
 contents:
   - id: preface
     kind: front-matter

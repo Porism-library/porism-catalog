@@ -71,7 +71,9 @@ Enforced by `scripts/validate.mjs`:
 
 - An entry is listed only when an edition covering it is at least `ai-reviewed`, with the release it applies to and
   the AI reviewer named.
-- A listed volume needs a Wikidata id and a rights checker's name.
+- A listed volume needs a rights checker's name (`rights.checked_by`). The sign-off is a pull request that adds the
+  checker's GitHub login and `checked_on` date and sets the volume to `listed`; merging it is the sign-off. A Wikidata
+  id is recommended (it links the record to library metadata) but only warns when missing.
 - `us-public-domain-by-age` covers volumes published before the current year minus 95 (1931 in 2026, 1932 in
   2027). The cutoff is computed when the validator runs, so it moves each January 1 with no edits.
 

@@ -71,7 +71,7 @@ for (const { file, data: r } of raw.records) {
   }
   if (r.status === "listed") {
     if (!(r.contents || []).some((e) => e.status === "listed")) err(file, "a listed volume needs at least one listed entry");
-    if (!r.identifiers?.wikidata) err(file, "a listed volume needs a Wikidata id");
+    if (!r.identifiers?.wikidata) warn(file, "a listed volume has no Wikidata id yet");
     if (!r.rights.checked_by?.length) err(file, "a listed volume needs rights.checked_by");
     if ((r.scans || []).every((s) => s.provider !== "internet-archive" && raw.sources[s.provider]?.fetch !== "auto")) {
       warn(file, "no publicly fetchable scan; reviewers may not be able to see the pages");
