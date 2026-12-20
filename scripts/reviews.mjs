@@ -1,0 +1,110 @@
+// Review jobs, and the rule by which the project's bot merges a reviewed entry.
+//
+// An entry job ends when its worker comments `/submit <pull request>`.  From then on the
+// queue holds a review job for that pull request, which any worker may claim: it reviews
+// the transcription against the scan with a fresh session, corrects what it finds, pushes
+// the corrections and the record of the review to the pull request, and comments
+// `/submit <pull request>` on the review job.  No worker needs the right to merge: the
+// catalog's Action, as the organization's GitHub App, merges the pull request when
+// everything in mergeDecision holds, and otherwise says what is missing.
+import * as yaml from "js-yaml";
+
+const PR_URL = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/pull\/(\d+)$/;
+
+export function parsePr(url) {
+  const m = PR_URL.exec(url || "");
+  return m ? { owner: m[1], repo: m[2], number: Number(m[3]) } : null;
+}
+
+export const reviewJobId = (entryJobId) => `${entryJobId}/review`;
+
+// queue: the entry jobs (from buildQueue); claims: { job_id: { issue, claim } } as sync-jobs
+// reads them.  One review job per entry job whose work was submitted with a pull request.
+export function reviewJobs(queue, claims) {
+  const have = new Set(queue.map((j) => j.job_id));
+  const out = [];
+  for (const job of queue) {
+    if (job.kind !== "entry") continue;
+    const claim = claims[job.job_id]?.claim;
+    if (!claim || claim.status !== "submitted" || !parsePr(claim.pr)) continue;
+    const id = reviewJobId(job.job_id);
+    if (have.has(id)) continue;
+    out.push({ ...job, job_id: id, kind: "review", issue: null, claim: null, pr: claim.pr, transcribed_by: claim.by });
+  }
+  return out;
+}
+
+// Whether the bot merges, and if not, why.  Everything it looks at is passed in:
+//   job           { book_id, entry_id } of the review job
+//   site          site.yml (book_org; review.allow_self, default true)
+//   entryClaim    the entry job's claim state (replayed): its submitted pull request
+//   reviewClaim   the review job's claim state (replayed): submitted, by whom, which pull request
+//   pr            the pull request, from the API (state, merged, draft, head.ref, head.sha, base.ref, mergeable)
+//   defaultBranch the book repository's default branch
+//   checkRuns     the check runs on the pull request's head commit; null when they could not be read
+//   record        the text of transcription/review/<entry>.yml at the head commit, or null
+//   contains      when the review names another pull request than the entry's: whether its
+//                 head holds the entry pull request's head commit (true), or not, or unknown
+export function mergeDecision({ job, site, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains = null }) {
+  const reasons = [];
+  const no = (r) => reasons.push(r);
+  const where = parsePr(reviewClaim?.pr);
+  if (reviewClaim?.status !== "submitted" || !where) no("the review job has not been submitted with a pull request link");
+  if (entryClaim?.status !== "submitted" || !entryClaim?.pr) no("the entry job has no submitted pull request");
+  else if (reviewClaim?.pr && entryClaim.pr !== reviewClaim.pr && contains !== true) {
+    // A reviewer who cannot push to the transcriber's fork hands in a pull request of their
+    // own; it counts only if it holds every commit of the entry's pull request.
+    no(`the review names ${reviewClaim.pr}, which does not hold the commits of the entry's pull request ${entryClaim.pr}`);
+  }
+  if (where && (where.owner !== site?.book_org || where.repo !== job.book_id)) {
+    no(`the pull request is not in ${site?.book_org}/${job.book_id}`);
+  }
+  if (site?.review?.allow_self === false && reviewClaim?.by && reviewClaim.by === entryClaim?.by) {
+    no(`@${reviewClaim.by} transcribed this entry, and a review must come from someone else`);
+  }
+  if (!pr) {
+    no("the pull request could not be read");
+    return { merge: false, reasons };
+  }
+  if (pr.merged) return { merge: false, already: true, reasons: [] };
+  if (pr.state !== "open") no("the pull request is closed");
+  if (pr.draft) no("the pull request is a draft");
+  if (pr.head?.ref !== `entry/${job.entry_id}`) no(`the pull request's branch is ${pr.head?.ref}, not entry/${job.entry_id}`);
+  if (pr.base?.ref !== defaultBranch) no(`the pull request is against ${pr.base?.ref}, not ${defaultBranch}`);
+  if (pr.mergeable === false) no("the pull request conflicts with the book's main branch");
+  if (checkRuns === null) no("the bot could not read the pull request's checks (the GitHub App needs the permission Checks: Read-only)");
+  const runs = checkRuns || [];
+  const pending = runs.filter((r) => r.status !== "completed");
+  const failed = runs.filter((r) => r.status === "completed" && !["success", "neutral", "skipped"].includes(r.conclusion));
+  if (checkRuns !== null && !runs.some((r) => r.status === "completed" && r.conclusion === "success")) {
+    no("no check has passed on the pull request's last commit (the book repository needs its check workflow)");
+  }
+  if (pending.length) no(`checks still running: ${pending.map((r) => r.name).join(", ")}`);
+  if (failed.length) no(`checks failed: ${failed.map((r) => r.name).join(", ")}`);
+  let rec = null;
+  try {
+    rec = record ? yaml.load(record) : null;
+  } catch {
+    rec = undefined;
+  }
+  if (rec === null) no(`the pull request has no review record (transcription/review/${job.entry_id}.yml)`);
+  else if (rec === undefined || typeof rec !== "object" || !Array.isArray(rec.decisions)) no("the review record cannot be read, or lists no decisions");
+  else if (String(rec.entry) !== String(job.entry_id)) no(`the review record is for ${rec.entry}, not ${job.entry_id}`);
+  const supersedes = reviewClaim?.pr && entryClaim?.pr && reviewClaim.pr !== entryClaim.pr ? entryClaim.pr : null;
+  return { merge: reasons.length === 0, reasons, ...(supersedes ? { supersedes } : {}) };
+}
+
+export const MERGE_MARKER = "<!-- porism-merge -->";
+
+export function mergeComment(result, { pr, by }) {
+  if (result.merged) return `${MERGE_MARKER}\n**Merged** ${pr} after the review by @${by}. Thank you.`;
+  if (result.already) return `${MERGE_MARKER}\n${pr} is already merged.`;
+  return [
+    MERGE_MARKER,
+    `**Not merged yet.** ${pr} was reviewed by @${by}, but:`,
+    "",
+    ...result.reasons.map((r) => `- ${r}`),
+    "",
+    "When that is put right, comment `/check` here and the bot looks again; a maintainer can also merge it.",
+  ].join("\n");
+}

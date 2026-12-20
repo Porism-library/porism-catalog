@@ -7,11 +7,13 @@ export function repoFromEnv() {
   return { owner, repo };
 }
 
-export async function gh(method, path, body) {
+// token: another token than GITHUB_TOKEN for this one call (the organization App's, for a
+// book repository the workflow's own token cannot reach).
+export async function gh(method, path, body, token) {
   const res = await fetch(`${API}${path}`, {
     method,
     headers: {
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      Authorization: `Bearer ${token || process.env.GITHUB_TOKEN}`,
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "porism-catalog-bot",

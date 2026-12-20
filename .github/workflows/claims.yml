@@ -5,6 +5,7 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: write
 concurrency:
   group: claims-${{ github.event.issue.number }}
   cancel-in-progress: false
@@ -15,7 +16,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
       - run: node scripts/claim-bot.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # A submitted entry gets its review job at the next sync: ask for one now instead of
+      # waiting for the hour.
+      - name: Sync the queue after a submission
+        if: contains(github.event.issue.labels.*.name, 'job:entry') && startsWith(github.event.comment.body, '/submit')
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+      # A submitted review: the organization's App merges the entry's pull request when its
+      # checks pass and the review record is in it (scripts/reviews.mjs).
+      - id: app
+        if: contains(github.event.issue.labels.*.name, 'job:review') && vars.PORISM_APP_ID != ''
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.PORISM_APP_ID }}
+          private-key: ${{ secrets.PORISM_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+      - name: Merge a reviewed entry
+        if: contains(github.event.issue.labels.*.name, 'job:review')
+        run: node scripts/merge-bot.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOOK_TOKEN: ${{ steps.app.outputs.token }}
