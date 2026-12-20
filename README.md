@@ -84,6 +84,11 @@ Enforced by `scripts/validate.mjs`:
 - A listed volume needs a rights checker's name (`rights.checked_by`). The sign-off is a pull request that adds the
   checker's GitHub login and `checked_on` date and sets the volume to `listed`; merging it is the sign-off. A Wikidata
   id is recommended (it links the record to library metadata) but only warns when missing.
+- Before signing off, the checker looks at the volume's glyph sheet, `surveys/<id>-glyphs.png` (made by the worker
+  with the survey): each rule the transcription follows for look-alike glyphs (a and α, ≺ and <) beside the places
+  in the scan it was read from. A rule read the wrong way round is wrong all through the book, and this picture
+  is where it shows. The listing pull request should link or show it. (Not enforced: volumes surveyed before the
+  sheet existed have none.)
 - `us-public-domain-by-age` covers volumes published before the current year minus 95 (1931 in 2026, 1932 in
   2027). The cutoff is computed when the validator runs, so it moves each January 1 with no edits.
 
@@ -112,6 +117,21 @@ holding a placeholder until a worker transcribes it, so entry pull requests neve
 pull request to it; entry jobs in the queue name it as `repo`. New repositories are private unless the
 repository variable `BOOK_REPO_VISIBILITY` is `public`.
 
+Every book repository starts with its own checks and builds, copied from `scripts/book-template/` (the
+PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
+
+- `.github/workflows/check.yml` runs on every pull request, from the base branch so a pull request cannot
+  change its own rules: `.github/scripts/check_pr.py` (an `entry/<id>` branch touches only that entry's
+  files; ids carry the entry's prefix; `main.ptx` changes only by added macros, none defined twice;
+  no elements that run code or embed other sites), then a build of the web edition.
+- `.github/workflows/pages.yml` builds the web edition and the PDF on GitHub's servers and publishes both;
+  the PDF is at `<pages url>/<book id>.pdf`, which is what an edition's `pdf` field should name.
+- `.github/workflows/release.yml` attaches the PDF to a GitHub Release when a tag `v*` is pushed. Tag the
+  commit a listing names as its reviewed release.
+
+A seed never overwrites a file, so a book that already has one of these keeps its own; copy the template
+by hand to update it.
+
 The workflow runs as an organization-owned GitHub App, because an Action's own token cannot create
 repositories. Until the App is set up it only prints what it would do. To set it up (an organization owner,
 once):
@@ -119,8 +139,9 @@ once):
 1. Open https://github.com/organizations/porism-library/settings/apps/new.
 2. **GitHub App name**: anything unique, e.g. "Porism Library Bot". **Homepage URL**: this repository's URL.
 3. Under **Webhook**, untick **Active**.
-4. Under **Repository permissions**, set **Administration** to *Read and write* and **Contents** to *Read and
-   write* (Metadata becomes read-only by itself). Leave everything else at *No access*.
+4. Under **Repository permissions**, set **Administration**, **Contents** and **Workflows** to *Read and
+   write* (Metadata becomes read-only by itself). Leave everything else at *No access*. Workflows is what
+   lets the App add the checks and builds below; without it the rest of the seed still lands, with a warning.
 5. **Where can this GitHub App be installed?**: *Only on this account*. Click **Create GitHub App**.
 6. On the App's page, note the **App ID**, then under **Private keys** click **Generate a private key**; a
    `.pem` file downloads.

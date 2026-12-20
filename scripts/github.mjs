@@ -35,5 +35,5 @@ export async function ghAll(path) {
 
 export async function issueComments({ owner, repo }, number) {
   const all = await ghAll(`/repos/${owner}/${repo}/issues/${number}/comments`);
-  return all.map((c) => ({ id: c.id, user: c.user.login, isBot: c.user.type === "Bot", body: c.body, created_at: c.created_at }));
+  return all.map((c) => ({ id: c.id, user: c.user.login, isBot: c.user.type === "Bot", body: c.body, created_at: c.created_at, updated_at: c.updated_at }));
 }
