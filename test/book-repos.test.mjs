@@ -65,3 +65,12 @@ test("the survey's glyph census becomes transcription/conventions.md", async () 
   assert.ok(md.includes("Not settled"));
   assert.ok(!seedFiles({ id: "x", title: "X", scans: [] }, "contents: []", { repo: "o/c", name: "P" })["transcription/conventions.md"]);
 });
+
+test("the survey's html_chunking sets the web pages' chunking level", () => {
+  const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [], contents: [{ id: "ch1", kind: "chapter", title: "One" }] };
+  const site = { repo: "o/c", name: "P" };
+  const pub = (survey) => seedFiles(rec, survey, site)["publication/publication.ptx"];
+  assert.match(pub(null), /<chunking level="2"\/>/);
+  assert.match(pub("html_chunking: {level: 1, reason: short}\n"), /<chunking level="1"\/>/);
+  assert.match(pub("html_chunking: {level: 2, reason: long}\n"), /<chunking level="2"\/>/);
+});

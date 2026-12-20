@@ -49,7 +49,9 @@ ${number}<${element} xml:id="${entry.id}" xmlns:xi="http://www.w3.org/2001/XIncl
 `;
 }
 
-export function skeleton(record) {
+// chunking: PreTeXt's HTML chunking level, chosen per book by the survey (html_chunking) so web
+// pages are a sensible length: 1 = one page per chapter or article, 2 = one page per section.
+export function skeleton(record, { chunking = 2 } = {}) {
   const files = {};
   const front = [], body = [], back = [];
   let openPart = null;
@@ -112,6 +114,10 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
     <source>
         <directories generated="../generated-assets"/>
     </source>
+    <common>
+        <!-- Web pages: 1 = one page per chapter (or article), 2 = one page per section. Chosen per book. -->
+        <chunking level="${chunking === 1 ? 1 : 2}"/>
+    </common>
     <numbering>
         <divisions level="2"/>
         <blocks level="1"/>
