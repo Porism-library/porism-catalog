@@ -177,3 +177,10 @@ test("check_pr.py lets a figures pull request change only the figures", async ()
   assert.equal(other.status, 1);
   assert.ok(other.stdout.includes("source/entries/ch1.ptx: a figures pull request"), other.stdout);
 });
+
+test("an entry id PreTeXt reserves gets another root xml:id", async () => {
+  const { xmlId, placeholder } = await import("../scripts/book-skeleton.mjs");
+  assert.equal(xmlId("index"), "book-index");
+  assert.equal(xmlId("ch1"), "ch1");
+  assert.match(placeholder({ id: "index", title: "Index" }, "appendix"), /<appendix xml:id="book-index"/);
+});
