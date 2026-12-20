@@ -82,6 +82,8 @@ what is missing (`scripts/reviews.mjs`, `mergeDecision`):
   open, on the branch `entry/<entry>`, against the default branch, with no conflict;
 - every check on its last commit has passed, and at least one has run (the book repository's `check.yml`, which
   runs the rules from the base branch on the pull request's files);
+- it changes nothing under `.github/` (those pull requests are merged by a maintainer, since the check
+  workflow runs from the pull request's own branch);
 - the review record is in it, for this entry, with its list of decisions.
 
 Commenting `/check` on the review job makes the bot look again. `site.yml` may set `review: {allow_self: false}`
@@ -161,8 +163,10 @@ repository variable `BOOK_REPO_VISIBILITY` is `public`.
 Every book repository starts with its own checks and builds, copied from `scripts/book-template/` (the
 PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
 
-- `.github/workflows/check.yml` runs on every pull request, from the base branch so a pull request cannot
-  change its own rules: `.github/scripts/check_pr.py` (an `entry/<id>` branch touches only that entry's
+- `.github/workflows/check.yml` runs on every pull request (`pull_request`, since GitHub blocks
+  `pull_request_target` in public repositories by default from December 2026). It takes the rules from
+  the base branch's commit, and the merge bots refuse any pull request that changes `.github/`, so a pull
+  request cannot change its own rules and still be merged automatically: `.github/scripts/check_pr.py` (an `entry/<id>` branch touches only that entry's
   files; ids carry the entry's prefix; `main.ptx` changes only by added macros, none defined twice;
   no elements that run code or embed other sites), then a build of the web edition.
 - `.github/workflows/pages.yml` builds the web edition and the PDF on GitHub's servers and publishes both;

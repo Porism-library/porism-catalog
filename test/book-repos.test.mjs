@@ -103,7 +103,8 @@ test("a book starts with its checks and builds, filled in for that book", async 
   const files = skeleton({ id: "hardy-orders-infinity-1910", title: "X", contents: [] });
   assert.ok(files[".github/workflows/pages.yml"].includes("hardy-orders-infinity-1910.pdf"));
   assert.ok(files[".github/workflows/check.yml"].includes(`pretext==${PRETEXT_VERSION}`));
-  assert.ok(files[".github/workflows/check.yml"].includes("pull_request_target"));
+  assert.ok(/^on:\n  pull_request:/m.test(files[".github/workflows/check.yml"]));
+  assert.ok(files[".github/workflows/check.yml"].includes("prefig init"));
   for (const f of Object.keys(files).filter((f) => f.startsWith(".github/"))) assert.ok(!/__(PRETEXT_VERSION|BOOK_ID)__/.test(files[f]), f);
 });
 

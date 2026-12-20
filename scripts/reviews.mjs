@@ -45,7 +45,8 @@ export function reviewJobs(queue, claims) {
 //   record        the text of transcription/review/<entry>.yml at the head commit, or null
 //   contains      when the review names another pull request than the entry's: whether its
 //                 head holds the entry pull request's head commit (true), or not, or unknown
-export function mergeDecision({ job, site, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains = null }) {
+//   files         the names of the files the pull request changes; null when they could not be read
+export function mergeDecision({ job, site, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains = null, files }) {
   const reasons = [];
   const no = (r) => reasons.push(r);
   const where = parsePr(reviewClaim?.pr);
@@ -72,6 +73,7 @@ export function mergeDecision({ job, site, entryClaim, reviewClaim, pr, defaultB
   if (pr.head?.ref !== `entry/${job.entry_id}`) no(`the pull request's branch is ${pr.head?.ref}, not entry/${job.entry_id}`);
   if (pr.base?.ref !== defaultBranch) no(`the pull request is against ${pr.base?.ref}, not ${defaultBranch}`);
   if (pr.mergeable === false) no("the pull request conflicts with the book's main branch");
+  fileReasons(files).forEach(no);
   if (checkRuns === null) no("the bot could not read the pull request's checks (the GitHub App needs the permission Checks: Read-only)");
   const runs = checkRuns || [];
   const pending = runs.filter((r) => r.status !== "completed");
@@ -116,7 +118,8 @@ export function mergeComment(result, { pr, by }) {
 //   job           { book_id, entry_id (a readers' report job) or null }
 //   claim         the figures job's claim state (replayed): submitted, by whom, which pull request
 //   record        figures.yml at the pull request's head; baseRecord, at the book's main branch
-export function figuresMergeDecision({ job, site, claim, pr, defaultBranch, checkRuns, record, baseRecord }) {
+//   files         the names of the files the pull request changes; null when they could not be read
+export function figuresMergeDecision({ job, site, claim, pr, defaultBranch, checkRuns, record, baseRecord, files }) {
   const reasons = [];
   const no = (r) => reasons.push(r);
   const where = parsePr(claim?.pr);
@@ -135,6 +138,7 @@ export function figuresMergeDecision({ job, site, claim, pr, defaultBranch, chec
   if (pr.head?.ref !== branch) no(`the pull request's branch is ${pr.head?.ref}, not ${branch}`);
   if (pr.base?.ref !== defaultBranch) no(`the pull request is against ${pr.base?.ref}, not ${defaultBranch}`);
   if (pr.mergeable === false) no("the pull request conflicts with the book's main branch");
+  fileReasons(files).forEach(no);
   checkReasons(checkRuns).forEach(no);
   let head = null, base = {};
   try {
@@ -153,6 +157,16 @@ export function figuresMergeDecision({ job, site, claim, pr, defaultBranch, chec
     }
   }
   return { merge: reasons.length === 0, reasons };
+}
+
+// The book's check workflow runs on pull_request (GitHub blocks pull_request_target in public
+// repositories by default since December 2026), so it comes from the pull request's own branch,
+// and a pull request that edits .github/ could change what judges it.  The bot therefore never
+// merges one that touches .github/; a maintainer looks at those by hand.
+export function fileReasons(files) {
+  if (!Array.isArray(files)) return ["the bot could not read which files the pull request changes"];
+  const own = files.filter((f) => f.startsWith(".github/"));
+  return own.length ? [`the pull request changes the repository's own checks or builds (${own.join(", ")}); a maintainer must merge it`] : [];
 }
 
 // What the checks on a pull request's head say, as reasons not to merge (none when green).

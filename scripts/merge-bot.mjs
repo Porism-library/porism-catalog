@@ -43,15 +43,32 @@ const entryClaim = entryIssue
   ? replay((await issueComments(r, entryIssue.number)).filter((c) => !c.isBot), new Date()).state
   : null;
 
+// The names of the files a pull request changes (the API lists at most 3000).
+async function prFiles(base, number) {
+  const out = [];
+  for (let page = 1; page <= 30; page++) {
+    const got = await gh("GET", `${base}/pulls/${number}/files?per_page=100&page=${page}`, undefined, bookToken);
+    out.push(...got.map((f) => f.filename), ...got.filter((f) => f.previous_filename).map((f) => f.previous_filename));
+    if (got.length < 100) break;
+  }
+  return out;
+}
+
 async function look() {
   const where = parsePr(reviewClaim.pr);
-  let pr = null, defaultBranch = null, checkRuns = [], record = null;   // checkRuns null: unreadable
+  let pr = null, defaultBranch = null, checkRuns = [], record = null, files = null;   // checkRuns/files null: unreadable
   let contains = null;
   if (where) {
     const base = `/repos/${where.owner}/${where.repo}`;
     try {
       pr = await gh("GET", `${base}/pulls/${where.number}`, undefined, bookToken);
       defaultBranch = (await gh("GET", base, undefined, bookToken)).default_branch;
+      try {
+        files = await prFiles(base, where.number);
+      } catch (e) {
+        files = null;
+        console.log(`could not read the changed files: ${String(e.message).slice(0, 200)}`);
+      }
       try {
         checkRuns = (await gh("GET", `${base}/commits/${pr.head.sha}/check-runs?per_page=100`, undefined, bookToken)).check_runs;
       } catch (e) {
@@ -81,7 +98,7 @@ async function look() {
       pr = null;
     }
   }
-  return { pr, where, decision: mergeDecision({ job: { book_id: bookId, entry_id: entryId }, site, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains }) };
+  return { pr, where, decision: mergeDecision({ job: { book_id: bookId, entry_id: entryId }, site, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains, files }) };
 }
 
 let { pr, where, decision } = await look();
