@@ -127,3 +127,42 @@ test("the server-side check holds an entry pull request to its own files and ids
   for (const want of ["source/entries/ch2.ptx: an entry pull request", ".github/workflows/check.yml: an entry pull request",
     'do not begin with "ch1-"', "<interactive> is not allowed", "defined twice"]) assert.ok(bad.stdout.includes(want), want + "\n" + bad.stdout);
 });
+
+test("check_pr.py lets a figures pull request change only the figures", async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { spawnSync } = await import("node:child_process");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "book-"));
+  const write = (root, rel, text) => {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+    fs.writeFileSync(path.join(root, rel), text);
+  };
+  const main = `<pretext xmlns:xi="http://www.w3.org/2001/XInclude"><docinfo><macros></macros></docinfo><book><xi:include href="entries/ch1.ptx"/></book></pretext>`;
+  const crop = '<figure xml:id="ch1-figure-1"><caption/><image source="ch1-figure-1" width="35%"><description><p>Two curves.</p></description></image></figure>';
+  const redrawn = '<figure xml:id="ch1-figure-1"><caption/><image width="35%"><!-- Redrawn in PreFigure from the scan\'s crop, assets/ch1-figure-1.pdf, which stays beside it. --><description><p>Two curves.</p></description><prefigure xmlns="https://prefigure.org" label="ch1-figure-1-diagram"><diagram dimensions="(10,10)"><coordinates bbox="(0,0,10,10)"><line endpoints="((0,0),(10,10))"/></coordinates></diagram></prefigure></image></figure>';
+  const entry = (fig, words = "Text.") => `<chapter xml:id="ch1"><title>T</title><p>${words}</p>${fig}</chapter>`;
+  for (const side of ["base", "good", "bad"]) {
+    write(path.join(dir, side), "source/main.ptx", main);
+    write(path.join(dir, side), "source/entries/ch1.ptx", entry(crop));
+    write(path.join(dir, side), "assets/ch1-figure-1.pdf", "%PDF");
+  }
+  write(path.join(dir, "good"), "source/entries/ch1.ptx", entry(redrawn));
+  write(path.join(dir, "good"), "figures.yml", "count: 1\n");
+  write(path.join(dir, "good"), "transcription/figures/ch1-figure-1/compare.png", "png");
+  write(path.join(dir, "bad"), "source/entries/ch1.ptx", entry(redrawn.replace("assets/ch1-figure-1.pdf", "assets/gone.pdf"), "Text changed."));
+  write(path.join(dir, "bad"), "source/main.ptx", main.replace("<macros>", "<macros>\\newcommand{\\b}{b}"));
+  const script = new URL("../scripts/book-template/.github/scripts/check_pr.py", import.meta.url).pathname;
+  const run = (head, branch) => spawnSync("python3", [script, "--base", path.join(dir, "base"), "--head", path.join(dir, head), "--branch", branch], { encoding: "utf8" });
+  const good = run("good", "figures/redraw");
+  assert.equal(good.status, 0, good.stdout);
+  assert.equal(run("good", "figures/ch1").status, 0);
+  const bad = run("bad", "figures/redraw");
+  assert.equal(bad.status, 1);
+  for (const want of ["source/main.ptx: a figures pull request", "only inside its <image> elements", "assets/gone.pdf of a redrawn figure is missing"]) {
+    assert.ok(bad.stdout.includes(want), want + "\n" + bad.stdout);
+  }
+  const other = run("good", "figures/ch2");          // a report job for ch2 may not touch ch1
+  assert.equal(other.status, 1);
+  assert.ok(other.stdout.includes("source/entries/ch1.ptx: a figures pull request"), other.stdout);
+});

@@ -90,3 +90,28 @@ test("a reviewer's own pull request counts when it holds the entry's commits", (
   g.contains = true;
   assert.deepEqual(mergeDecision(g), { merge: true, reasons: [], supersedes: PR });
 });
+
+import { figuresMergeDecision } from "../scripts/reviews.mjs";
+
+test("figures pull requests merge only with a clean review of every new redraw", () => {
+  const site = { book_org: "porism-library" };
+  const job = { book_id: "hardy", entry_id: null };
+  const claim = { status: "submitted", by: "vol", pr: "https://github.com/porism-library/hardy/pull/9" };
+  const pr = { state: "open", merged: false, draft: false, head: { ref: "figures/redraw", sha: "abc" }, base: { ref: "main" }, mergeable: true };
+  const green = [{ name: "check", status: "completed", conclusion: "success" }];
+  const base = "figures:\n  a: {status: redrawn, review: {must_fix: 0}}\n  b: {status: crop}\n";
+  const ok = "figures:\n  a: {status: redrawn, review: {must_fix: 0}}\n  b: {status: redrawn, review: {findings: 2, must_fix: 0}}\n";
+  const args = { job, site, claim, pr, defaultBranch: "main", checkRuns: green, record: ok, baseRecord: base };
+  assert.deepEqual(figuresMergeDecision(args), { merge: true, reasons: [] });
+  const dirty = ok.replace("findings: 2, must_fix: 0", "findings: 2, must_fix: 1");
+  assert.match(figuresMergeDecision({ ...args, record: dirty }).reasons.join(), /no clean review for the redraw of b/);
+  assert.match(figuresMergeDecision({ ...args, record: null }).reasons.join(), /no figures.yml/);
+  assert.match(figuresMergeDecision({ ...args, pr: { ...pr, head: { ref: "entry/ch1" } } }).reasons.join(), /not figures\/redraw/);
+  // A readers' report job uses its entry's branch.
+  const rep = figuresMergeDecision({ ...args, job: { book_id: "hardy", entry_id: "ch2" }, pr: { ...pr, head: { ref: "figures/ch2", sha: "x" } } });
+  assert.equal(rep.merge, true);
+  assert.match(figuresMergeDecision({ ...args, checkRuns: [] }).reasons.join(), /no check has passed/);
+  assert.match(figuresMergeDecision({ ...args, claim: { ...claim, pr: "https://github.com/other/hardy/pull/9" } }).reasons.join(), /not in porism-library\/hardy/);
+  // Recording an attempt that redrew nothing merges too, so the next job knows the tries.
+  assert.equal(figuresMergeDecision({ ...args, record: base.replace("b: {status: crop}", "b: {status: crop, jobs: 1}") }).merge, true);
+});

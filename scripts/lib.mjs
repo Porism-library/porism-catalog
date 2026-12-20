@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
+import { figuresJob } from "./figures.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -134,11 +135,12 @@ export function enrich(record, raw) {
 // by the queue Action; a build from the records alone has no claims.
 // bookOrg: the organization holding one repository per surveyed volume (site.yml book_org);
 // entry and review jobs name theirs as `repo`, where the worker opens its pull request.
-export function buildQueue(books, { bookOrg } = {}) {
+// figures: { [book id]: { count, settled } }, where each book's figures stand (scripts/figures.mjs).
+export function buildQueue(books, { bookOrg, figures = {} } = {}) {
   const jobs = [];
   const active = ["scan-ready", "in-progress", "in-review"];
   for (const b of books) {
-    if (!active.includes(b.status)) continue;
+    if (!active.includes(b.status) && b.status !== "listed") continue;
     const scan = b.scans.find((s) => s.fetch === "auto") || b.scans[0];
     if (!scan) continue;
     const base = {
@@ -157,6 +159,10 @@ export function buildQueue(books, { bookOrg } = {}) {
       },
       claim: null,
     };
+    // A listed book has nothing left but its figures.
+    const fig = figuresJob(b, base, { bookOrg, state: figures[b.id] });
+    if (fig) jobs.push(fig);
+    if (!active.includes(b.status)) continue;
     if (!b.survey?.done) {
       jobs.push({ job_id: `${b.id}/survey`, kind: "survey", issue: b.survey?.issue ?? b.request?.issue ?? null, depends_on: [], ...base });
       continue; // entry jobs wait for the survey
@@ -165,11 +171,6 @@ export function buildQueue(books, { bookOrg } = {}) {
       const entryBase = { ...base, ...(bookOrg ? { repo: `${bookOrg}/${b.id}` } : {}), entry_id: e.id, entry_type: e.kind, entry_title: e.title, page_range: e.pages || null, issue: e.issue ?? null };
       if (e.status === "wanted") jobs.push({ job_id: `${b.id}/${e.id}`, kind: "entry", depends_on: [], ...entryBase });
       if (e.status === "in-review") jobs.push({ job_id: `${b.id}/${e.id}/review`, kind: "review", depends_on: [], ...entryBase });
-    }
-    for (const ed of b.editions) {
-      if (ed.figures && ed.figures.redrawn < ed.figures.count) {
-        jobs.push({ job_id: `${b.id}/figures`, kind: "figures", issue: null, depends_on: [], repo: ed.repo, ...base });
-      }
     }
   }
   return jobs.sort((a, b) => b.priority - a.priority || a.job_id.localeCompare(b.job_id));
