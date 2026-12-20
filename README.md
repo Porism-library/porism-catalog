@@ -88,6 +88,24 @@ Commenting `/check` on the review job makes the bot look again. `site.yml` may s
 to refuse a review by the entry's own transcriber; it is allowed for now, since a review is a fresh session
 whoever runs it. A maintainer's worker still reviews and merges its own entries on the spot.
 
+### Figures jobs
+
+Entries keep each figure as a crop of the scan. Once every entry of a book is listed, the queue holds one
+**figures job** for the book (`<book>/figures`, `scripts/figures.mjs`) until each figure is settled: redrawn in
+PreFigure, or left as the crop after two tries or because it is no line drawing. The book repository's
+`figures.yml`, written by the worker, says where they stand (read by `sync-jobs.mjs` with the App's token);
+before it exists, the survey's figures, tables left out, give the count. Figures jobs have priority 0, so a ranked
+book's transcription comes first, and the worker takes entries before figures at equal priority. Figures never
+hold back an entry or a listing.
+
+The review is inside the job: a fresh agent compares each redraw with the crop, and the result is recorded in
+`figures.yml`. So a figures job gets no review job. On `/submit`, `scripts/figures-merge-bot.mjs` merges the pull
+request (branch `figures/redraw`) when its checks pass and every figure it marks as redrawn has a review with no
+must-fix finding, then closes the job; the next sync opens a fresh one if figures are left to try. A readers'
+report about a figure (`<book>/<entry>/figures-<n>`) is handled the same way from the branch `figures/<entry>`.
+The book template's `check_pr.py` lets a `figures/*` branch change an entry only inside its `<image>` elements,
+and its Pages and Release workflows install PreFigure (and `librsvg2-bin` for the PDF).
+
 ## Who approves what
 
 People approve two steps for now: a scout pull request (merging it adds the proposed records),

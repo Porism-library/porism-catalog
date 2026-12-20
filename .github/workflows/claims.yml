@@ -32,7 +32,7 @@ jobs:
       # A submitted review: the organization's App merges the entry's pull request when its
       # checks pass and the review record is in it (scripts/reviews.mjs).
       - id: app
-        if: contains(github.event.issue.labels.*.name, 'job:review') && vars.PORISM_APP_ID != ''
+        if: (contains(github.event.issue.labels.*.name, 'job:review') || contains(github.event.issue.labels.*.name, 'job:figures')) && vars.PORISM_APP_ID != ''
         uses: actions/create-github-app-token@v2
         with:
           app-id: ${{ vars.PORISM_APP_ID }}
@@ -41,6 +41,14 @@ jobs:
       - name: Merge a reviewed entry
         if: contains(github.event.issue.labels.*.name, 'job:review')
         run: node scripts/merge-bot.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOOK_TOKEN: ${{ steps.app.outputs.token }}
+      # A submitted figures job: the App merges its pull request when its checks pass and the
+      # book's figures.yml records a clean review of every redraw (scripts/reviews.mjs).
+      - name: Merge reviewed figures
+        if: contains(github.event.issue.labels.*.name, 'job:figures')
+        run: node scripts/figures-merge-bot.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BOOK_TOKEN: ${{ steps.app.outputs.token }}

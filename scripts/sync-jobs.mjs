@@ -8,13 +8,45 @@ import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
 import { replay } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
 import { reviewJobs, parsePr } from "./reviews.mjs";
+import { readyForFigures, figureStateFrom, surveyFigureCount } from "./figures.mjs";
+import * as yaml from "js-yaml";
 
 const JOB_MARKER = /<!-- porism-job: (\S+) -->/;
 const dryRun = process.argv.includes("--dry-run");
 
 const raw = loadRaw();
 const books = raw.records.map(({ data }) => enrich(data, raw));
-const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
+
+// Where each finished book's figures stand: its repository's figures.yml (read with the
+// organization App's token, BOOK_TOKEN), or before that, the survey's list of figures.
+async function figureStates() {
+  const out = {};
+  const org = raw.site?.book_org;
+  for (const b of books) {
+    if (!readyForFigures(b, org)) continue;
+    let text = null;
+    if (!dryRun && org) {
+      try {
+        const file = await gh("GET", `/repos/${org}/${b.id}/contents/figures.yml`, undefined, process.env.BOOK_TOKEN || undefined);
+        text = Buffer.from(file.content, "base64").toString("utf8");
+      } catch (e) {
+        if (!String(e.message).includes(": 404 ")) {
+          console.log(`::warning::no figures job for ${b.id}: its figures.yml cannot be read (${String(e.message).slice(0, 100)})`);
+          out[b.id] = { count: 0, settled: 0 };
+          continue;
+        }
+      }
+    }
+    const state = figureStateFrom(text);
+    if (state) { out[b.id] = state; continue; }
+    const surveyPath = path.join(ROOT, "surveys", `${b.id}.yml`);
+    const survey = fs.existsSync(surveyPath) ? yaml.load(fs.readFileSync(surveyPath, "utf8")) : null;
+    out[b.id] = { count: surveyFigureCount(survey), settled: 0 };
+  }
+  return out;
+}
+
+const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: await figureStates() }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
   .sort((a, b) => b.priority - a.priority);
 const r = dryRun ? null : repoFromEnv();
 
@@ -59,6 +91,17 @@ function issueBody(job) {
     job.page_range ? `- Pages: ${job.page_range}` : null,
     `- Rights: ${job.rights_basis}`,
     "",
+    job.kind === "figures" && job.repo ? `- Book repository: https://github.com/${job.repo}` : null,
+    job.kind === "figures" && job.figures ? `- Figures: ${job.figures.settled} of ${job.figures.count} settled` : null,
+    "",
+    ...(job.kind === "figures" ? [
+      "Redraw the book's scanned figures in PreFigure (`theon` does this as a figures job): each crop drawn over in",
+      "its own coordinates, compared with the crop by a fresh agent that has not seen the drawer's notes, and swapped",
+      "into its entry only when that review finds nothing to fix. Open one pull request from the branch",
+      "`figures/redraw` with the book's `figures.yml` updated. When you `/submit` it here, the project's bot merges it",
+      "if its checks pass and `figures.yml` records a clean review for every figure it changes.",
+      "",
+    ] : []),
     ...(job.kind === "review" && job.pr ? [
       `<!-- porism-pr: ${job.pr} -->`,
       `<!-- porism-transcriber: ${job.transcribed_by} -->`,
