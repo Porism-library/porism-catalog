@@ -45,8 +45,8 @@ contents:
     title: A Determinant Formula for the Number of Ways of Coloring a Map
     authors: [George D. Birkhoff]
     pages: "42-46"
-    status: in-progress
-    note: Whole article drafted. The rest of the volume is not yet surveyed.
+    status: wanted
+    note: A draft made with pdf-to-pretext before the volume had its own repository; the article is to be transcribed in the volume's repository like the others.
   - id: lefschetz-1912
     kind: article
     title: "Two Theorems on Conics"
