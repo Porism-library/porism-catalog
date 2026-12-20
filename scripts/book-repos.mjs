@@ -36,7 +36,7 @@ export function seedFiles(record, survey, site) {
     `[books/${record.id}.yml](${catalogUrl}); the scan is ${scanUrl ? `[${scan.provider_id}](${scanUrl})` : "listed there"}.`,
     "",
     "Work arrives as pull requests from volunteers' workers, one entry (chapter or article) at a time.",
-    "Nothing here is reviewed yet.",
+    "The catalog record says which entries are done and what review each has had.",
     "",
   ].join("\n");
   const porism = [
@@ -147,11 +147,18 @@ async function main() {
     const added = [];
     for (const [file, text] of Object.entries(seedFiles(r, survey, site))) {
       if (await hasFile(org, name, file)) continue;
-      await gh("PUT", `/repos/${org}/${name}/contents/${file}`, {
-        message: `Seed ${file} from the catalog`,
-        content: Buffer.from(text).toString("base64"),
-      });
-      added.push(file);
+      try {
+        await gh("PUT", `/repos/${org}/${name}/contents/${file}`, {
+          message: `Seed ${file} from the catalog`,
+          content: Buffer.from(text).toString("base64"),
+        });
+        added.push(file);
+      } catch (e) {
+        // Workflow files need the App's "Workflows" permission; without it GitHub refuses them.
+        // The rest of the seed must still land, so say so and go on.
+        if (!file.startsWith(".github/workflows/")) throw e;
+        console.log(`::warning::${org}/${name}: could not add ${file} (the GitHub App needs the Workflows permission): ${String(e.message).slice(0, 120)}`);
+      }
     }
     console.log(`${org}/${name}: ${added.length ? `added ${added.join(", ")}` : "nothing to add"}`);
     if (added.length) made++;

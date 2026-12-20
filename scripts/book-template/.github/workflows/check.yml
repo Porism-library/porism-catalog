@@ -1,0 +1,49 @@
+# Checks every pull request before anything is merged: the catalog's rules for a book
+# repository (.github/scripts/check_pr.py) and a build of the web edition.
+#
+# It runs on pull_request_target, so the rules and this workflow always come from the base
+# branch: a pull request cannot change what it is judged by.  The pull request's own files
+# are checked out as data, with no credentials, and only its source/ and assets/ are built.
+name: Check pull request
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: The base branch (rules, build settings)
+        uses: actions/checkout@v4
+        with:
+          path: base
+          persist-credentials: false
+      - name: The pull request (data only)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+      - name: Rules
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: python3 base/.github/scripts/check_pr.py --base base --head pr --branch "$BRANCH"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the PreTeXt CLI
+        run: pip install "pretext==__PRETEXT_VERSION__"
+      - name: Build the web edition from the pull request's source and assets
+        run: |
+          rm -rf base/source base/assets
+          cp -r pr/source base/source
+          cp -r pr/assets base/assets
+          cd base && pretext build web

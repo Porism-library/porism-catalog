@@ -9,6 +9,21 @@ import fs from "node:fs";
 // PreTeXt's LaTeX with Porism's house style (small-caps running heads), named by the print target.
 const LATEX_XSL = fs.readFileSync(new URL("./book-skeleton-latex.xsl", import.meta.url), "utf8");
 
+// The PreTeXt CLI release every book builds with, in its checks and on Pages.
+export const PRETEXT_VERSION = "2.59.0";
+// Workflows and the server-side check a book repository starts with (scripts/book-template/).
+const TEMPLATE = new URL("./book-template/", import.meta.url);
+const TEMPLATE_FILES = [".github/workflows/check.yml", ".github/workflows/pages.yml",
+  ".github/workflows/release.yml", ".github/scripts/check_pr.py"];
+export function templateFiles(record) {
+  const out = {};
+  for (const f of TEMPLATE_FILES) {
+    out[f] = fs.readFileSync(new URL(f, TEMPLATE), "utf8")
+      .replaceAll("__PRETEXT_VERSION__", PRETEXT_VERSION).replaceAll("__BOOK_ID__", record.id);
+  }
+  return out;
+}
+
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // A title as PreTeXt markup: quotation marks become <q> (double) and <sq> (single), which
 // PreTeXt typesets as proper opening and closing marks in every output.
@@ -160,5 +175,6 @@ transcription/zoom/
 transcription/crop-work/
 transcription/original-ocr.tsv
 `;
+  Object.assign(files, templateFiles(record));
   return files;
 }

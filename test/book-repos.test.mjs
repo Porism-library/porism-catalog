@@ -74,3 +74,44 @@ test("the survey's html_chunking sets the web pages' chunking level", () => {
   assert.match(pub("html_chunking: {level: 1, reason: short}\n"), /<chunking level="1"\/>/);
   assert.match(pub("html_chunking: {level: 2, reason: long}\n"), /<chunking level="2"\/>/);
 });
+
+test("a book starts with its checks and builds, filled in for that book", async () => {
+  const { skeleton, PRETEXT_VERSION } = await import("../scripts/book-skeleton.mjs");
+  const files = skeleton({ id: "hardy-orders-infinity-1910", title: "X", contents: [] });
+  assert.ok(files[".github/workflows/pages.yml"].includes("hardy-orders-infinity-1910.pdf"));
+  assert.ok(files[".github/workflows/check.yml"].includes(`pretext==${PRETEXT_VERSION}`));
+  assert.ok(files[".github/workflows/check.yml"].includes("pull_request_target"));
+  for (const f of Object.keys(files).filter((f) => f.startsWith(".github/"))) assert.ok(!/__(PRETEXT_VERSION|BOOK_ID)__/.test(files[f]), f);
+});
+
+test("the server-side check holds an entry pull request to its own files and ids", async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { spawnSync } = await import("node:child_process");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "book-"));
+  const write = (root, rel, text) => {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+    fs.writeFileSync(path.join(root, rel), text);
+  };
+  const main = (macros) => `<pretext xmlns:xi="http://www.w3.org/2001/XInclude"><docinfo><macros>\n${macros}\n</macros></docinfo><book><xi:include href="entries/ch1.ptx"/></book></pretext>`;
+  for (const side of ["base", "good", "bad"]) {
+    write(path.join(dir, side), "source/main.ptx", main("\\newcommand{\\a}{a}"));
+    write(path.join(dir, side), "source/entries/ch1.ptx", '<chapter xml:id="ch1"><title>T</title><p>Not yet transcribed</p></chapter>');
+    write(path.join(dir, side), "source/entries/ch2.ptx", '<chapter xml:id="ch2"><title>T</title></chapter>');
+  }
+  write(path.join(dir, "good"), "source/entries/ch1.ptx", '<chapter xml:id="ch1"><title>T</title><p xml:id="ch1-p">x</p></chapter>');
+  write(path.join(dir, "good"), "source/main.ptx", main("\\newcommand{\\a}{a}\n\\newcommand{\\b}{b}"));
+  write(path.join(dir, "bad"), "source/entries/ch1.ptx", '<chapter xml:id="ch1"><title>T</title><p xml:id="p">x</p><interactive/></chapter>');
+  write(path.join(dir, "bad"), "source/entries/ch2.ptx", '<chapter xml:id="ch2"><title>Changed</title></chapter>');
+  write(path.join(dir, "bad"), "source/main.ptx", main("\\newcommand{\\a}{a}\n\\newcommand{\\a}{b}"));
+  write(path.join(dir, "bad"), ".github/workflows/check.yml", "on: push");
+  const script = new URL("../scripts/book-template/.github/scripts/check_pr.py", import.meta.url).pathname;
+  const run = (head) => spawnSync("python3", [script, "--base", path.join(dir, "base"), "--head", path.join(dir, head), "--branch", "entry/ch1"], { encoding: "utf8" });
+  const good = run("good");
+  assert.equal(good.status, 0, good.stdout);
+  const bad = run("bad");
+  assert.equal(bad.status, 1);
+  for (const want of ["source/entries/ch2.ptx: an entry pull request", ".github/workflows/check.yml: an entry pull request",
+    'do not begin with "ch1-"', "<interactive> is not allowed", "defined twice"]) assert.ok(bad.stdout.includes(want), want + "\n" + bad.stdout);
+});
