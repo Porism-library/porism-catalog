@@ -122,7 +122,7 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
         <divisions level="2"/>
         <blocks level="1"/>
         <equations level="1"/>
-        <figures level="1"/>
+        <figures level="1" distinct="yes"/>
         <footnotes level="0"/>
     </numbering>
     <latex>
