@@ -13,9 +13,17 @@ scans:
   - provider: internet-archive
     provider_id: grundlagendergeo00hilb
     note: Wellesley College Library copy.
-survey: {done: false}
+    sha256: aaa12504cd167b17e2837a1c849c8178889449f5c8ee02eee8127cfef0758892
+    pages: 102
+    quality: {gate: pass}
+survey: {done: true, issue: 0}
 status: in-progress
 contents:
+  - id: einleitung
+    kind: front-matter
+    title: "Einleitung"
+    pages: "3"
+    status: wanted
   - id: kap1
     kind: chapter
     number: "I"
@@ -23,6 +31,52 @@ contents:
     pages: "6-7"
     status: in-progress
     note: § 3, the axioms of order, drafted with Figs. 1 to 3 redrawn in PreFigure.
+  - id: kap2
+    kind: chapter
+    number: "II"
+    title: "Die Widerspruchslosigkeit und gegenseitige Unabhängigkeit der Axiome"
+    pages: "19-26"
+    status: wanted
+  - id: kap3
+    kind: chapter
+    number: "III"
+    title: "Die Lehre von den Proportionen"
+    pages: "26-39"
+    status: wanted
+  - id: kap4
+    kind: chapter
+    number: "IV"
+    title: "Die Lehre von den Flächeninhalten in der Ebene"
+    pages: "40-49"
+    status: wanted
+  - id: kap5
+    kind: chapter
+    number: "V"
+    title: "Der Desarguessche Satz"
+    pages: "49-71"
+    status: wanted
+  - id: kap6
+    kind: chapter
+    number: "VI"
+    title: "Der Pascalsche Satz"
+    pages: "71-77"
+    status: wanted
+  - id: kap7
+    kind: chapter
+    number: "VII"
+    title: "Die geometrischen Konstruktionen auf Grund der Axiome I—V"
+    pages: "78-88"
+    status: wanted
+  - id: schlusswort
+    kind: appendix
+    title: "Schlusswort"
+    pages: "89-90"
+    status: wanted
+  - id: inhalt
+    kind: front-matter
+    title: "Inhalt"
+    pages: "91-92"
+    status: wanted
 editions:
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/hilbert-grundlagen
     made_with: pdf-to-pretext
