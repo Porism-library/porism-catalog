@@ -14,9 +14,33 @@ scans:
   - provider: internet-archive
     provider_id: lineargroupswith00dickrich
     note: University of California Libraries copy, scanned from microfilm. The poorest scan of the test set.
-survey: {done: false}
+    sha256: 06f10c52659ed3ecadc27eb20dd92121b9ef528d57d11b5f6093190360f2b894
+    pages: 334
+    quality: {gate: pass}
+survey: {done: true, issue: 0}
 status: in-progress
 contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-iv"
+    status: wanted
+  - id: contents
+    kind: front-matter
+    title: "Table of contents"
+    pages: "v-ix"
+    status: wanted
+  - id: symbols
+    kind: front-matter
+    title: "Definition of symbols"
+    pages: "x"
+    status: wanted
+  - id: part1
+    kind: part
+    number: "First Part"
+    title: "Introduction to the Galois field theory"
+    pages: "1-2"
+    status: wanted
   - id: ch1
     kind: chapter
     number: "I"
@@ -24,6 +48,136 @@ contents:
     pages: "3-4"
     status: in-progress
     note: Articles 1 to 4 drafted.
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Proof of the existence of the GF[p^n] for every prime p and integer m"
+    pages: "14-19"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Classification and determination of irreducible quantics"
+    pages: "19-44"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Miscellaneous properties of Galois fields"
+    pages: "44-54"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Analytic representation of substitutions on the marks of a Galois field"
+    pages: "54-71"
+    status: wanted
+  - id: part2
+    kind: part
+    number: "Second Part"
+    title: "Theory of linear groups in a Galois field"
+    pages: "73-74"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "I"
+    title: "General linear homogeneous group"
+    pages: "75-88"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "II"
+    title: "The Abelian linear group"
+    pages: "89-109"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "III"
+    title: "A generalization of the Abelian linear group"
+    pages: "110-115"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IV"
+    title: "The hyperabelian group"
+    pages: "115-126"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "V"
+    title: "The hyperorthogonal and related linear groups"
+    pages: "126-144"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "VI"
+    title: "The compounds of a linear homogeneous group"
+    pages: "145-155"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "VII"
+    title: "Linear homogeneous group in the GF[p^n], p > 2, defined by a quadratic invariant"
+    pages: "156-197"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "VIII"
+    title: "Linear homogeneous group in the GF[2^n] defined by a quadratic invariant"
+    pages: "197-218"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "IX"
+    title: "Linear groups with certain invariants of degree q > 2"
+    pages: "218-221"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    number: "X"
+    title: "Canonical form and classification of linear substitutions"
+    pages: "221-241"
+    status: wanted
+  - id: ch16
+    kind: chapter
+    number: "XI"
+    title: "Operators and cyclic subgroups of the simple group LF(3, p^n)"
+    pages: "242-260"
+    status: wanted
+  - id: ch17
+    kind: chapter
+    number: "XII"
+    title: "Subgroups of the linear fractional group LF(2, p^n)"
+    pages: "260-287"
+    status: wanted
+  - id: ch18
+    kind: chapter
+    number: "XIII"
+    title: "Auxiliary theorems on abstract groups. Abstract forms of various linear groups"
+    pages: "287-303"
+    status: wanted
+  - id: ch19
+    kind: chapter
+    number: "XIV"
+    title: "Group of the equation for the 27 straight lines on a general surface of the third order"
+    pages: "303-307"
+    status: wanted
+  - id: ch20
+    kind: chapter
+    number: "XV"
+    title: "Summary of the known systems of simple groups"
+    pages: "307-310"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index of subjects"
+    pages: "311-312"
+    status: wanted
+  - id: errata
+    kind: appendix
+    title: "Errata"
+    pages: "312"
+    status: wanted
 editions:
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/dickson-linear-groups
     made_with: pdf-to-pretext
