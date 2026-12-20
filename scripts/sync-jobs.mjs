@@ -7,6 +7,7 @@ import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff } from "./lib.mjs
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
 import { replay } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
+import { reviewJobs, parsePr } from "./reviews.mjs";
 
 const JOB_MARKER = /<!-- porism-job: (\S+) -->/;
 const dryRun = process.argv.includes("--dry-run");
@@ -58,6 +59,14 @@ function issueBody(job) {
     job.page_range ? `- Pages: ${job.page_range}` : null,
     `- Rights: ${job.rights_basis}`,
     "",
+    ...(job.kind === "review" && job.pr ? [
+      `<!-- porism-pr: ${job.pr} -->`,
+      `<!-- porism-transcriber: ${job.transcribed_by} -->`,
+      `Review ${job.pr} (transcribed by @${job.transcribed_by}) against the scan, correct what you find, and push`,
+      "the corrections and the record of the review to that pull request. When you `/submit` it here, the",
+      "project's bot merges it if its checks pass and the review record is there. You need no right to merge.",
+      "",
+    ] : []),
     "Claim this job by commenting `/claim`. The bot replies with who holds it; wait for that reply before starting.",
     "While working, comment `/renew` at least every 6 hours. Comment `/release <note>` to give it back,",
     "or `/submit <pull request link>` when the work is ready for review.",
@@ -65,9 +74,25 @@ function issueBody(job) {
   return lines.filter((l) => l !== null).join("\n");
 }
 
+// Whether a review job's pull request is still open.  BOOK_TOKEN (the organization App's
+// token) reads private book repositories.  A pull request the Action cannot read gets no
+// review job: the bot could not merge it either.
+async function prOpen(url) {
+  const p = parsePr(url);
+  if (!p) return false;
+  if (dryRun) return true;
+  try {
+    const pr = await gh("GET", `/repos/${p.owner}/${p.repo}/pulls/${p.number}`, undefined, process.env.BOOK_TOKEN || undefined);
+    return pr.state === "open";
+  } catch (e) {
+    console.log(`::warning::no review job for ${url}: it cannot be read (${String(e.message).slice(0, 100)})`);
+    return false;
+  }
+}
+
 const claims = {};
 const wanted = new Set(queue.map((j) => j.job_id));
-for (const job of queue) {
+async function ensure(job) {
   let issue = byJob.get(job.job_id);
   if (!issue && !dryRun) {
     issue = await gh("POST", `/repos/${r.owner}/${r.repo}/issues`, {
@@ -78,7 +103,7 @@ for (const job of queue) {
     });
     console.log(`opened #${issue.number} for ${job.job_id}`);
   }
-  if (!issue) { claims[job.job_id] = { issue: null, claim: null }; continue; }
+  if (!issue) { claims[job.job_id] = { issue: null, claim: null }; return; }
   // Keep the body current, so workers see the job's present priority.
   const body = issueBody(job);
   if (!dryRun && issue.body !== body) {
@@ -94,6 +119,17 @@ for (const job of queue) {
     claim: state.status === "open" ? null : { by: state.by, status: state.status, lease_expires: state.expires, pr: state.pr },
   };
 }
+for (const job of queue) await ensure(job);
+
+// A submitted entry gets a review job for its pull request, until that pull request is
+// merged or closed.
+const reviews = [];
+for (const job of reviewJobs(queue, claims)) {
+  if (!(await prOpen(job.pr))) continue;
+  reviews.push(job);
+  wanted.add(job.job_id);
+  await ensure(job);
+}
 
 // Jobs that left the queue (their entry moved on) are closed with a note.
 for (const [jobId, issue] of byJob) {
@@ -104,4 +140,4 @@ for (const [jobId, issue] of byJob) {
 }
 
 fs.writeFileSync(path.join(ROOT, "claims.json"), JSON.stringify(claims, null, 2));
-console.log(`${queue.length} jobs; claims.json written`);
+console.log(`${queue.length} jobs and ${reviews.length} review job(s); claims.json written`);

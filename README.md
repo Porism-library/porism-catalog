@@ -65,6 +65,29 @@ Workers claim jobs by commenting on the job's issue: `/claim`, `/renew` (at leas
 `/submit <pull request link>`. `scripts/claim-bot.mjs` replays the whole comment history on every comment, so the
 first claim in comment order always wins, and keeps one status comment naming the holder. A lease lasts 48 hours.
 
+### Review jobs and the merge
+
+An entry job ends when its worker comments `/submit` with the entry's pull request. From then on the queue holds a
+**review job** for that pull request (`<book>/<entry>/review`, made by `sync-jobs.mjs`, which runs at once after a
+submission), until the pull request is merged or closed. Any worker may claim it: it reviews the transcription
+against the scan with a fresh session, corrects what it finds, pushes the corrections and the record of the review
+(`transcription/review/<entry>.yml`), and comments `/submit` with the pull request on the review job. A reviewer who
+cannot push to the transcriber's fork hands in a pull request of their own that holds the transcriber's commits.
+
+Nobody needs the right to merge. On a submitted review, `scripts/merge-bot.mjs` (in the Claims workflow, as the
+organization's GitHub App) merges the pull request when all of this holds, and otherwise says on the review job
+what is missing (`scripts/reviews.mjs`, `mergeDecision`):
+
+- it is the pull request the entry job handed in (or one that holds its commits), in the volume's own repository,
+  open, on the branch `entry/<entry>`, against the default branch, with no conflict;
+- every check on its last commit has passed, and at least one has run (the book repository's `check.yml`, which
+  runs the rules from the base branch on the pull request's files);
+- the review record is in it, for this entry, with its list of decisions.
+
+Commenting `/check` on the review job makes the bot look again. `site.yml` may set `review: {allow_self: false}`
+to refuse a review by the entry's own transcriber; it is allowed for now, since a review is a fresh session
+whoever runs it. A maintainer's worker still reviews and merges its own entries on the spot.
+
 ## Who approves what
 
 People approve two steps for now: a scout pull request (merging it adds the proposed records),
@@ -139,9 +162,12 @@ once):
 1. Open https://github.com/organizations/porism-library/settings/apps/new.
 2. **GitHub App name**: anything unique, e.g. "Porism Library Bot". **Homepage URL**: this repository's URL.
 3. Under **Webhook**, untick **Active**.
-4. Under **Repository permissions**, set **Administration**, **Contents** and **Workflows** to *Read and
-   write* (Metadata becomes read-only by itself). Leave everything else at *No access*. Workflows is what
-   lets the App add the checks and builds below; without it the rest of the seed still lands, with a warning.
+4. Under **Repository permissions**, set **Administration**, **Contents**, **Workflows** and **Pull requests**
+   to *Read and write*, and **Checks** to *Read-only* (Metadata becomes read-only by itself). Leave everything
+   else at *No access*. Workflows is what lets the App add the checks and builds below; without it the rest of
+   the seed still lands, with a warning. Pull requests and Checks are what let it merge a reviewed entry: it
+   reads the pull request's checks and merges it. After changing an App's permissions, an organization owner
+   must accept them (organization Settings, GitHub Apps, Configure), or the App keeps its old ones.
 5. **Where can this GitHub App be installed?**: *Only on this account*. Click **Create GitHub App**.
 6. On the App's page, note the **App ID**, then under **Private keys** click **Generate a private key**; a
    `.pem` file downloads.
