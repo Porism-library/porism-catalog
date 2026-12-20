@@ -1,0 +1,186 @@
+book_id: peirce-table-of-integrals-1910
+surveyed: '2026-12-20T23:21:32Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.84
+  tokens:
+  minutes: 4.6
+scan:
+  provider: internet-archive
+  provider_id: integralstable00peirrich
+  file: integralstable00peirrich.pdf
+  sha256: eb0b89bfcf54ed5e72e58b93dce1d0a0cc1c593869fd63da130831347b2530e2
+  bytes: 6281667
+  url: https://archive.org/download/integralstable00peirrich/integralstable00peirrich.pdf
+ocr:
+  prose_pages: 31
+  median_prose_confidence: 87.0
+  weak_pages:
+    - 8
+    - 39
+    - 55
+    - 63
+    - 78
+    - 81
+    - 114
+    - 146
+checks:
+  facts:
+    page_numbers_found: 147 of 150
+    page_numbers_not_found:
+      - 11
+      - 13
+      - 115
+    conventions: 12
+    conventions_unsettled: 0
+    html_chunking: 2
+    entries: 11
+    figures: 0
+    uncertain: 7
+  warnings:
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: ≡; ∇; ÷; ± / ∓; √ with vinculum; barred characteristic'
+    - 'html_chunking level 2 differs from what the entry lengths suggest (1); check the reason: a reference table with long chapters (V 27 pp., VIII 42 pp., Tables 37 pp.); VIII splits at its substantial lettered sections A-J'
+pdf_pages: 162
+title_page: 5
+contents_pages: [156]   # the book has no contents list at the front; the "Page Index" on printed p. 152 serves as one
+page_map:
+  - {pdf_first: 5, pdf_last: 6, printed_first: "1", style: arabic, inferred: true}
+  - {pdf_first: 7, pdf_last: 156, printed_first: "3", style: arabic}
+contents:
+  - id: front-matter
+    kind: front-matter
+    title: "A Short Table of Integrals"
+    pages: "[1]-[2]"
+    pdf_pages: "5-6"
+    note: "Title page (Second revised edition, Ginn and Company) and its verso: copyright 1899, 1910; the author's request that readers report misprints, signed B. O. Peirce; Athenaeum Press imprint. No half-title, preface or contents list at the front."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Fundamental forms"
+    pages: "3-4"
+    pdf_pages: "7-8"
+    note: "Begins under the general heading 'Table of Integrals.' Formulas 1-20 (with 19 a, 19 b)."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Rational algebraic functions"
+    pages: "5-15"
+    pdf_pages: "9-19"
+    note: "Subsections A-D (A. Expressions involving (a + bx); B. ... (a + bx^n); C. ... (a + bx + cx^2); D. Rational fractions). Formulas 21-90. Page 9 (PDF 13) is set sideways."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Irrational algebraic functions"
+    pages: "16-30"
+    pdf_pages: "20-34"
+    note: "Subsections A-E. Formulas 91-213, then unnumbered identities on p. 30."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Miscellaneous algebraic expressions"
+    pages: "31-34"
+    pdf_pages: "35-38"
+    note: "Formulas 214-235, then two unnumbered integrals on p. 34."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Transcendental functions"
+    pages: "35-61"
+    pdf_pages: "39-65"
+    note: "Formulas 236-479, then unnumbered formulas on p. 61 (cited from p. 44 and p. 49 as 'See page 61')."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Miscellaneous definite integrals"
+    pages: "62-65"
+    pdf_pages: "66-69"
+    note: "Formulas 480-523. Footnote on the heading cites Bierens de Haan's tables."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Elliptic integrals"
+    pages: "66-72"
+    pdf_pages: "70-76"
+    note: "Formulas 524-569. Footnote at 528: the next forty-two integrals are copied from a classroom list by Prof. W. E. Byerly."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Auxiliary formulas"
+    pages: "73-114"
+    pdf_pages: "77-118"
+    note: "Subsections A. Trigonometric functions (with plane and spherical trigonometry, pp. 77-78, and antitrigonometric functions, pp. 79-80); B. Hyperbolic functions (81); C. Elliptic functions (84); D. Bessel's functions (87); E. Series and products (88); F. Derivatives (97); G. Miscellaneous formulas (106); H. Certain constants (109); I. General formulas of integration (110); J. Integrals useful in the theory of alternating currents (111). Formulas 570-938. Running heads change with the subsection. A long entry: later jobs may want to split it at the lettered subsections."
+  - id: tables
+    kind: appendix
+    title: "Tables"
+    pages: "115-151"
+    pdf_pages: "119-155"
+    note: "No numbered heading. 'TABLES.' is the running head from p. 115, which opens with 'Interpolation'. Tables: probability integral (116-120), complete elliptic integrals K and E (121), F(k, φ) (122), E(k, φ) (123), hyperbolic functions (124-127), e^-x (127), common logarithms of e^x and e^-x (128-129), five-place natural logarithms (130-139), log Γ(n) (140), natural trigonometric functions (141), four-place logarithms (142-145, from J. M. Peirce's Mathematical Tables), trigonometric functions (146-150), radians to degrees and back (151). The catalog's existing entry 'tables' lists only p. 121, the part already converted. Its id is reused here for the whole Tables part."
+  - id: index
+    kind: appendix
+    title: "Page index"
+    pages: "152"
+    pdf_pages: "156"
+    note: "Subject index in two parts, 'Integrals' and 'Auxiliary formulas and tables', with page numbers. It is the volume's only table of contents."
+notation:
+  - "Language: English, American spelling of 1910: 'formulas' (not formulae), 'coördinates' with a diaeresis (p. 107, PDF 111), 'Bessel's Functions', 'semiconvergent'."
+  - "Chapters carry Roman numerals in bold capitals ('I. FUNDAMENTAL FORMS.', p. 3). Their subsections are lettered A., B., ... with a dash and small capitals ('A. — EXPRESSIONS INVOLVING (a + bx).', p. 5). Chapter VIII runs from A to J."
+  - "Formulas are numbered consecutively through the whole book (1-938), not per chapter. The number is a bold Arabic numeral with a period, set before the formula ('21.'). Formula 19 is split into '19 a.' and '19 b.' (p. 4, PDF 8). Some formulas and identities are unnumbered (pp. 15, 30, 34, 61, 72, 85 #721)."
+  - "Cross-references are in square brackets with the bare formula number, '[See 247.]' (p. 38), '[See 241.]', '[See 651.]' (p. 35), '[See 303 and 304.]' (p. 61), or a page, '[See page 61.]' (p. 44). Some references are printed vertically in the margin (p. 41, PDF 45; p. 49, PDF 53)."
+  - "Variables are italic. Function names are roman: sin, cos, tan, ctn (cotangent, not cot), sec, csc, versin, coversin (p. 3); sinh, cosh, tanh, ctnh, sech, csch (p. 58); gd for the Gudermannian (p. 83); inverses are written sin⁻¹ x, sinh⁻¹ x; log is the natural logarithm and log₁₀ the common one."
+  - "Elliptic notation (p. 66, 84): F(φ, k), E(φ, k), Π(φ, n, k), K, K', E, E', am u, sn u, cn u, dn u, tn u, Δφ, k' with k'² = 1 − k²; inverse forms sn⁻¹(x, k)."
+  - "Other symbols: Γ(n), Π(z − 1), Z(y) = D_y[log Γ(y)] (p. 62); Bessel functions J_n(x), K_n(x) (p. 87); Bernoulli and Euler numbers written B_{2n−1}, B_{2n} (p. 90); partial derivatives written D_x f, D_x² V, D_x D_y f (pp. 100-108); ∂ used in Jacobians and in Taylor's theorem (pp. 94, 105), and also, on p. 113 (PDF 117, the bracket after formula 933), as the name of an angle ('tan ∂ = n/m'), where formula 934 uses an upright δ; ∇² (p. 109); h_ξ, h_η, h_ζ for the gradients of curvilinear coördinates (p. 107)."
+  - "≡ marks definitions and identities (pp. 5, 66, 84). Double signs ± and ∓ are used throughout chapter III (p. 20) and in Chapter VIII (p. 75)."
+  - "Conditions follow a formula as 'if a > 0' or flush right (p. 63). Intervals of convergence are printed in square brackets after series, e.g. '[x² < 1.]', '[x² < ∞.]' (p. 88)."
+  - "Footnotes are marked with an asterisk * (p. 6, 8, 20-22, 62, 67). The footnote on pp. 20-21 is referred to as 'See Note on pages 20-21' (p. 21, 22)."
+  - "Multiplication is often shown by a centred dot (a · b, p. 46). Long right-hand sides continue on new lines that start with '='."
+  - "Tables: the logarithm tables print negative characteristics with a bar over them (1̄.9999956571, p. 128). In the log tables an asterisk before an entry ('*0075', p. 130) marks a change in the leading digits. 'Inf.' appears in the F(k, φ) table (p. 122). There are proportional-part (P. P.) and difference (D.) columns (pp. 130, 142)."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a is slim and slanted, with a small tail; α is heavier, rounder and nearly upright, like a bold roman a without the top hook. Formula 299 prints both in 'if b > a, and a = b sin α' (the 'a' in 'sec α', 'sin ½(α ± x)' is α too).", latex: 'a, \alpha', reference_pdf_pages: [45], settled: true, crops: [{pdf_page: 45, box: [40, 570, 220, 22], shows: 'b > a, \text{ and } a = b \sin \alpha'}]}
+  - {glyphs: "w / ω", rule: "Italic w is slanted with pointed bottoms (a V-shaped double stroke); ω is upright with two round bowls and no slant. ω is the angular frequency in the alternating-current formulas (922-938) and the Landen angle on p. 66; u, v, w in formulas 884-886 are Latin.", latex: 'w, \omega', reference_pdf_pages: [70, 111, 115], settled: true, crops: [{pdf_page: 111, box: [280, 560, 160, 22], shows: '+ w \cos (z, n)] \, dS'}, {pdf_page: 70, box: [232, 462, 150, 48], shows: '\tan \phi \equiv \frac{\sin 2\omega}{k + \cos 2\omega}'}]}
+  - {glyphs: "∂ / δ", rule: "∂ has a round back opening to the right with its top curling back to the left; δ is upright, a small loop under a tall hooked stroke. ∂ is the partial sign (pp. 94-95, 105), but on p. 113 the angle in the bracket after 933 is printed with the ∂ glyph ('tan ∂ = n/m', 'sin(ωt+φ+∂)'), while 934 uses δ ('tan δ = b/c'). Transcribe each as printed (the ∂ glyph there as partial, not delta), and do not 'correct' either.", latex: '\partial, \delta', reference_pdf_pages: [99, 117], settled: true, crops: [{pdf_page: 117, box: [100, 240, 120, 20], shows: '\tan \partial = n/m'}, {pdf_page: 117, box: [372, 389, 128, 20], shows: '\tan \delta = b/c'}, {pdf_page: 99, box: [90, 95, 380, 50], shows: '\frac{\partial^3 f(x, y)}{\partial x^3} + 3 h^2 k \frac{\partial^3 f(x, y)}{\partial y \cdot \partial x^2}'}]}
+  - {glyphs: "r / τ", rule: "Italic r is slanted, with a short curled arm and no top bar; τ is upright and heavier, a flat top bar with a stem hooked at the foot. τ is the volume element dτ (defined in words on p. 107); r is a distance.", latex: 'r, \tau', reference_pdf_pages: [111], settled: true, crops: [{pdf_page: 111, box: [60, 355, 230, 24], shows: '\int \frac{\cos (r, n) \, ds}{r} = 0, \pi, \text{ or } 2\pi'}, {pdf_page: 111, box: [160, 455, 130, 20], shows: '\text{and } d\tau \text{ the element}'}]}
+  - {glyphs: "φ (one form)", rule: "The book has a single phi, the closed-loop form with an upright stroke, used for the elliptic amplitude and the phase angle alike; no second (open, curly) phi was found. Write it always as phi (see latex).", latex: '\phi', reference_pdf_pages: [70, 115], settled: true, crops: [{pdf_page: 70, box: [60, 320, 430, 40], shows: '\phi \equiv \operatorname{am} u, \ \sin \phi \equiv x \equiv \operatorname{sn} u'}]}
+  - {glyphs: "< / >", rule: "Only plain < and > were found, set large with a wide opening (in conditions 'if k² < 1' and convergence brackets '[x² < 1.]'); no ≤, ≦, ≺ or slanted forms. Write < and >.", latex: '<, >', reference_pdf_pages: [70, 92], settled: true, crops: [{pdf_page: 70, box: [110, 225, 200, 25], shows: 'k^2 < 1, \ x = \sin \phi'}]}
+  - {glyphs: "≡", rule: "Triple bar for definitions and identities (pp. 5, 66, 84), clearly three strokes beside '='.", latex: '\equiv', reference_pdf_pages: [70], settled: true}
+  - {glyphs: "∇", rule: "Inverted triangle for the Laplacian, printed ∇² (p. 109).", latex: '\nabla^2', reference_pdf_pages: [113], settled: true}
+  - {glyphs: "÷", rule: "Division sign in 'h_u cos(u, v) ÷ h_v' (p. 106).", latex: '\div', reference_pdf_pages: [110], settled: true}
+  - {glyphs: "± / ∓", rule: "Double signs, as printed; ∓ answers ± in the same formula.", latex: '\pm, \mp', reference_pdf_pages: [45], settled: true}
+  - {glyphs: "√ with vinculum", rule: "Ordinary radical with a bar over the radicand; fractional powers are also printed as exponents (½, ⅓).", latex: '\sqrt{a^2 - b^2}', reference_pdf_pages: [45], settled: true}
+  - {glyphs: "barred characteristic", rule: "Negative log characteristic printed with a bar over the digit (p. 128).", latex: '\bar{1}.9999956571', reference_pdf_pages: [132], settled: true}
+html_chunking: {level: 2, reason: "a reference table with long chapters (V 27 pp., VIII 42 pp., Tables 37 pp.); VIII splits at its substantial lettered sections A-J"}
+figures: []
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover, with a UC-NRLF library barcode label. Not part of the book."}
+  - {pdf_page: 2, problem: "Bookplate (University of California, gift of Mrs. G. N. Lewis) on the front pastedown. Not part of the book."}
+  - {pdf_page: 3, problem: "Front endpaper with the name 'Lewis' in red pencil. Not part of the book."}
+  - {pdf_page: 4, problem: "Internet Archive digitization notice inserted by the scanner. Not part of the book."}
+  - {pdf_page: 7, problem: "Handwritten pencil shelfmark at top right, and an 'M623267' accession stamp below the page number."}
+  - {pdf_page: 13, problem: "Printed page 9 (formulas 60-66) is set sideways (rotated 90°) on the page. The text layer is garbled here."}
+  - {pdf_page: 57, problem: "Pencil annotation (an integral) written above the running head."}
+  - {pdf_page: 58, problem: "Faint pencil annotations above and beside the running head and formula 409."}
+  - {pdf_page: 85, problem: "Red-ink handwritten annotations beside formulas 655 and 656."}
+  - {pdf_page: 92, problem: "Faint pencil marks at the bottom left."}
+  - {pdf_page: 145, problem: "Pencil marks circling the rows for 36° and 37° in the natural trigonometric functions table."}
+  - {pdf_page: 157, problem: "Blank page after the Page Index, with no number."}
+  - {pdf_page: 158, problem: "Blank endpaper."}
+  - {pdf_page: 159, problem: "Blank endpaper."}
+  - {pdf_page: 160, problem: "Library loan slip (General Library, University of California, Berkeley) with date stamps. Not part of the book."}
+  - {pdf_page: 161, problem: "Back endpaper with a pencilled price '1.50' and a blue label fragment at the top."}
+  - {pdf_page: 162, problem: "Back cover."}
+  - {pdf_page: 87, problem: "Misprint in the book: formula 699 is numbered '799.' (p. 83)."}
+  - {pdf_page: 113, problem: "Misprint in the book: formula 897 is numbered '397.' (p. 109)."}
+  - {pdf_page: 89, problem: "Formula 721 is printed without its number (p. 85, between 720 and 722)."}
+  - {pdf_page: 20, problem: "The text layer has many '[set sideways on the page: ...]' fragments on pages that are in fact upright (e.g. PDF 20-27, 39-40, 47, 53, 66-67). These are OCR artefacts from formulas, marginal notes or bottom lines, not rotated pages. Only PDF 13 is rotated."}
+uncertain:
+  - {pdf_page: 5, what: "There is no half-title. Printed p. 3 follows the title leaf, so the title page and its verso are counted as pp. [1]-[2] (inferred)."}
+  - {pdf_page: 84, what: "The text layer reads two formulas numbered '648'. On the page image the second looks like '649', but the digit is unclear at 150 dpi."}
+  - {pdf_page: 119, what: "Page 115 ('Interpolation') has the running head 'TABLES.' and the Page Index lists it as 'Note on interpolation'. I put it at the start of the Tables entry, not at the end of Chapter VIII."}
+  - {pdf_page: 125, what: "The catalog's existing 'tables' entry gives pages '121' only. I reused its id for the whole Tables part (pp. 115-151). If the catalog means 'tables' as the p. 121 sample only, the id should be split."}
+  - {pdf_page: 157, what: "This blank page may be the last page of the final printed gathering, not an endpaper. Either way it is unnumbered and in no segment."}
+  - {pdf_page: 156, what: "The Page Index is given kind 'appendix' and id 'index'. It is printed at the back and also serves as the book's only contents list."}
+  - {pdf_page: 77, what: "Chapter VIII (42 pages, ten lettered subsections) and Tables (37 pages, many separate tables) are each one entry here. A later job may prefer to cut them at their subsection or table headings."}
+summary: "B. O. Peirce, A Short Table of Integrals, second revised edition (Ginn, 1910): 938 consecutively numbered formulas in eight Roman-numbered chapters, followed by numerical tables and a one-page Page Index. Eleven entries in all: front matter, eight chapters, Tables, Index. The scan is clean and complete. Printed page = PDF page − 4 from p. 3 (PDF 7) to p. 152 (PDF 156). The book has no figures. Page 9 is set sideways, and there are a few handwritten marks; covers, endpapers, a bookplate, the IA notice and a loan slip lie outside the book."

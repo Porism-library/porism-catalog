@@ -24,6 +24,9 @@ import xml.etree.ElementTree as ET
 
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 XI_INCLUDE = "{http://www.w3.org/2001/XInclude}include"
+# Entry ids PreTeXt will not take as an xml:id ("index" clashes with the HTML build's index.html);
+# the same map as the catalog's book-skeleton.mjs and the worker's RESERVED_XML_IDS.
+RESERVED_XML_IDS = {"index": "book-index"}
 # Elements that put running code, forms or other sites' content into the published pages.
 # A faithful transcription of a printed book needs none of them.
 FORBIDDEN = {"script", "interactive", "slate", "iframe", "webwork", "sage", "sageplot", "video", "audio",
@@ -150,8 +153,9 @@ def check(head, base=None, branch=None):
         except ET.ParseError as e:
             errors.append(f"{rel}: not well-formed XML: {e}")
             continue
-        if root.get(XML_ID) != eid:
-            errors.append(f'{rel}: the root element\'s xml:id is "{root.get(XML_ID)}"; it must be "{eid}"')
+        want = RESERVED_XML_IDS.get(eid, eid)
+        if root.get(XML_ID) != want:
+            errors.append(f'{rel}: the root element\'s xml:id is "{root.get(XML_ID)}"; it must be "{want}"')
         bad = sorted({e.get(XML_ID) for e in root.iter()
                       if e is not root and e.get(XML_ID) and not e.get(XML_ID).startswith(eid + "-")})
         if bad:

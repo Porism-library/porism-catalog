@@ -87,12 +87,24 @@ test("the survey's section_list sets the list of sections under chapter headings
   assert.ok(files(null)["xsl/porism-html.xsl"].includes("porism.chapter-toc"));
 });
 
+test("a journal volume is numbered as printed, a book by PreTeXt's chapters", () => {
+  const site = { repo: "o/c", name: "P" };
+  const rec = (type) => ({ id: "b", type, title: "T", published: { year: 1912 }, scans: [], contents: [{ id: "a1", kind: "article", title: "One" }] });
+  const modes = (type) => [...seedFiles(rec(type), null, site)["project.ptx"].matchAll(/porism\.numbering="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(modes("journal-volume"), ["article", "article"]);
+  assert.deepEqual(modes("book"), ["book", "book"]);
+  const files = seedFiles(rec("book"), null, site);
+  assert.ok(files["xsl/porism-html.xsl"].includes('mode="structure-number"'));
+  assert.ok(files["xsl/porism-latex.xsl"].includes("porismlabel"));
+});
+
 test("a book starts with its checks and builds, filled in for that book", async () => {
   const { skeleton, PRETEXT_VERSION } = await import("../scripts/book-skeleton.mjs");
   const files = skeleton({ id: "hardy-orders-infinity-1910", title: "X", contents: [] });
   assert.ok(files[".github/workflows/pages.yml"].includes("hardy-orders-infinity-1910.pdf"));
   assert.ok(files[".github/workflows/check.yml"].includes(`pretext==${PRETEXT_VERSION}`));
-  assert.ok(files[".github/workflows/check.yml"].includes("pull_request_target"));
+  assert.ok(/^on:\n  pull_request:/m.test(files[".github/workflows/check.yml"]));
+  assert.ok(files[".github/workflows/check.yml"].includes("prefig init"));
   for (const f of Object.keys(files).filter((f) => f.startsWith(".github/"))) assert.ok(!/__(PRETEXT_VERSION|BOOK_ID)__/.test(files[f]), f);
 });
 
@@ -111,6 +123,7 @@ test("the server-side check holds an entry pull request to its own files and ids
     write(path.join(dir, side), "source/main.ptx", main("\\newcommand{\\a}{a}"));
     write(path.join(dir, side), "source/entries/ch1.ptx", '<chapter xml:id="ch1"><title>T</title><p>Not yet transcribed</p></chapter>');
     write(path.join(dir, side), "source/entries/ch2.ptx", '<chapter xml:id="ch2"><title>T</title></chapter>');
+    write(path.join(dir, side), "source/entries/index.ptx", '<appendix xml:id="book-index"><title>Index</title></appendix>');
   }
   write(path.join(dir, "good"), "source/entries/ch1.ptx", '<chapter xml:id="ch1"><title>T</title><p xml:id="ch1-p">x</p></chapter>');
   write(path.join(dir, "good"), "source/main.ptx", main("\\newcommand{\\a}{a}\n\\newcommand{\\b}{b}"));
@@ -178,4 +191,11 @@ test("check_pr.py lets a figures pull request change only the figures", async ()
   const other = run("good", "figures/ch2");          // a report job for ch2 may not touch ch1
   assert.equal(other.status, 1);
   assert.ok(other.stdout.includes("source/entries/ch1.ptx: a figures pull request"), other.stdout);
+});
+
+test("an entry id PreTeXt reserves gets another root xml:id", async () => {
+  const { xmlId, placeholder } = await import("../scripts/book-skeleton.mjs");
+  assert.equal(xmlId("index"), "book-index");
+  assert.equal(xmlId("ch1"), "ch1");
+  assert.match(placeholder({ id: "index", title: "Index" }, "appendix"), /<appendix xml:id="book-index"/);
 });

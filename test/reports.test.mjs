@@ -76,7 +76,7 @@ test("a submitted fix gets a review job, and the bot merges it from fix/<entry>"
     entryClaim: { status: "submitted", by: "ann", pr: PR }, reviewClaim: { status: "submitted", by: "bob", pr: PR },
     pr: { state: "open", merged: false, draft: false, mergeable: true, head: { ref: "fix/ch1", sha: "a" }, base: { ref: "main" } },
     defaultBranch: "main", checkRuns: [{ name: "check", status: "completed", conclusion: "success" }],
-    record: "entry: ch1\ndecisions: []\n",
+    record: "entry: ch1\ndecisions: []\n", files: ["source/entries/ch1.ptx"],
   };
   assert.deepEqual(mergeDecision(args), { merge: true, reasons: [] });
   const wrong = mergeDecision({ ...args, pr: { ...args.pr, head: { ref: "entry/ch1", sha: "a" } }, record: null });

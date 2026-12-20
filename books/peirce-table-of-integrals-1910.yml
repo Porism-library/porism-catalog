@@ -13,15 +13,76 @@ scans:
   - provider: internet-archive
     provider_id: integralstable00peirrich
     note: University of California Libraries copy.
-survey: {done: false}
+    sha256: eb0b89bfcf54ed5e72e58b93dce1d0a0cc1c593869fd63da130831347b2530e2
+    pages: 162
+    quality: {gate: pass}
+survey: {done: true, issue: 0}
 status: in-progress
 contents:
+  - id: front-matter
+    kind: front-matter
+    title: "A Short Table of Integrals"
+    pages: "[1]-[2]"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Fundamental forms"
+    pages: "3-4"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Rational algebraic functions"
+    pages: "5-15"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Irrational algebraic functions"
+    pages: "16-30"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Miscellaneous algebraic expressions"
+    pages: "31-34"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Transcendental functions"
+    pages: "35-61"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Miscellaneous definite integrals"
+    pages: "62-65"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Elliptic integrals"
+    pages: "66-72"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Auxiliary formulas"
+    pages: "73-114"
+    status: wanted
   - id: tables
     kind: chapter
     title: Tables
     pages: "121"
     status: in-progress
     note: Page 121, complete elliptic integrals K and E; 270 values checked against computed values.
+  - id: index
+    kind: appendix
+    title: "Page index"
+    pages: "152"
+    status: wanted
 editions:
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/peirce-table-of-integrals
     made_with: pdf-to-pretext

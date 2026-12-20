@@ -53,11 +53,16 @@ export function entryElement(entry) {
   return null;
 }
 
+// Entry ids PreTeXt will not take as an xml:id: "index" clashes with the HTML build's own
+// index.html. The worker (theon/jobs/entry.py RESERVED_XML_IDS) uses the same map.
+export const RESERVED_XML_IDS = { index: "book-index" };
+export const xmlId = (id) => RESERVED_XML_IDS[id] || id;
+
 export function placeholder(entry, element) {
   const pages = entry.pages ? ` (printed pages ${esc(entry.pages)})` : "";
   const number = entry.number ? `<!-- Original: ${esc(entry.number)}. ${esc(entry.title)} -->\n` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
-${number}<${element} xml:id="${entry.id}" xmlns:xi="http://www.w3.org/2001/XInclude">
+${number}<${element} xml:id="${xmlId(entry.id)}" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>${inline(entry.title)}</title>
     <p>
         Not yet transcribed${pages}.
@@ -90,7 +95,7 @@ export function skeleton(record, { chunking = 2, sectionList = "titled", reportU
     if (el === "part") {
       if (openPart) body.push("        </part>");
       body.push(`        <!-- Original: ${esc([e.number, e.title].filter(Boolean).join(". "))} -->`,
-        `        <part xml:id="${e.id}">`, `            <title>${inline(e.title)}</title>`);
+        `        <part xml:id="${xmlId(e.id)}">`, `            <title>${inline(e.title)}</title>`);
       openPart = e.id;
       continue;
     }
@@ -162,6 +167,9 @@ ${reportUrl ? `    <html>
     </latex>
 </publication>
 `;
+  // A journal volume restarts its numbering in every article, as printed; a book keeps PreTeXt's
+  // chapter-prefixed numbering (Zach, 2026-12-20).
+  const numbering = ` porism.numbering="${record.type === "journal-volume" ? "article" : "book"}"`;
   files["project.ptx"] = `<?xml version="1.0" encoding="utf-8"?>
 <!-- Project manifest for the PreTeXt-CLI: "pretext build web" and "pretext build print".  Version 2   -->
 <!-- defaults: source/main.ptx, publication/publication.ptx, output in output/<target>.                -->
@@ -169,9 +177,12 @@ ${reportUrl ? `    <html>
     <targets>
         <target name="web" format="html" xsl="porism-html.xsl">
             <!-- A linked list of sections under each chapter heading: no, titled or all (see xsl/porism-html.xsl). -->
-            <stringparams porism.chapter-toc="${chunking === 1 && ["titled", "all"].includes(sectionList) ? sectionList : "no"}"/>
+            <stringparams porism.chapter-toc="${chunking === 1 && ["titled", "all"].includes(sectionList) ? sectionList : "no"}"${numbering}/>
         </target>
-        <target name="print" format="pdf" xsl="porism-latex.xsl"/>
+        <target name="print" format="pdf" xsl="porism-latex.xsl">
+            <!-- porism.numbering: "article" numbers each article of a journal volume as printed; "book" keeps PreTeXt's numbering (see the xsl files). -->
+            <stringparams porism.numbering="${record.type === "journal-volume" ? "article" : "book"}"/>
+        </target>
     </targets>
 </project>
 `;

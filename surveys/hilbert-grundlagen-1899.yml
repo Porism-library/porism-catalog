@@ -1,0 +1,218 @@
+book_id: hilbert-grundlagen-1899
+surveyed: '2026-12-20T22:32:58Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.14
+  tokens:
+  minutes: 4.1
+scan:
+  provider: internet-archive
+  provider_id: grundlagendergeo00hilb
+  file: grundlagendergeo00hilb.pdf
+  sha256: aaa12504cd167b17e2837a1c849c8178889449f5c8ee02eee8127cfef0758892
+  bytes: 6581968
+  url: https://archive.org/download/grundlagendergeo00hilb/grundlagendergeo00hilb.pdf
+ocr:
+  prose_pages: 91
+  median_prose_confidence: 94.2
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 89 of 92
+    page_numbers_not_found:
+      - 8
+      - 9
+      - 10
+    conventions: 11
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: titled
+    entries: 10
+    figures: 52
+    uncertain: 9
+  warnings: []
+pdf_pages: 102
+title_page: 5
+contents_pages: [97, 98]
+page_map:
+  # PDF 1 front cover; 2 bookplate; 3-4 blank endpapers: no segment.
+  - {pdf_first: 5, pdf_last: 6, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 7, pdf_last: 98, printed_first: "1", style: arabic}
+  # PDF 99 blank endpaper; 100 date-due slip; 101 card pocket; 102 back cover: no segment.
+contents:
+  - id: einleitung
+    kind: front-matter
+    title: "Einleitung"
+    pages: "3"
+    pdf_pages: "9"
+    note: "Opens with a motto from Kant (Kritik der reinen Vernunft) above the heading; one footnote."
+  - id: kap1
+    kind: chapter
+    number: "I"
+    title: "Die fünf Axiomgruppen"
+    pages: "4-19"
+    pdf_pages: "10-25"
+    note: "§§ 1-8. § 8 ends in the upper half of p. 19 (PDF 25), where Kapitel II begins. The catalog gave this entry pages 6-7, which is only § 3 (the part drafted so far)."
+  - id: kap2
+    kind: chapter
+    number: "II"
+    title: "Die Widerspruchslosigkeit und gegenseitige Unabhängigkeit der Axiome"
+    pages: "19-26"
+    pdf_pages: "25-32"
+    note: "§§ 9-12. Begins in the lower half of p. 19, after the end of § 8. Ends in the upper part of p. 26 (PDF 32), where Kapitel III begins."
+  - id: kap3
+    kind: chapter
+    number: "III"
+    title: "Die Lehre von den Proportionen"
+    pages: "26-39"
+    pdf_pages: "32-45"
+    note: "§§ 13-17. Begins in the lower half of p. 26. P. 39 is a full page that ends the chapter, with the lower quarter blank."
+  - id: kap4
+    kind: chapter
+    number: "IV"
+    title: "Die Lehre von den Flächeninhalten in der Ebene"
+    pages: "40-49"
+    pdf_pages: "46-55"
+    note: "§§ 18-21. Begins at the top of p. 40. Ends with two short paragraphs at the top of p. 49 (PDF 55), where Kapitel V begins."
+  - id: kap5
+    kind: chapter
+    number: "V"
+    title: "Der Desarguessche Satz"
+    pages: "49-71"
+    pdf_pages: "55-77"
+    note: "§§ 22-30. Begins below the end of Kapitel IV on p. 49. § 30 ends in the top quarter of p. 71 (PDF 77), where Kapitel VI begins."
+  - id: kap6
+    kind: chapter
+    number: "VI"
+    title: "Der Pascalsche Satz"
+    pages: "71-77"
+    pdf_pages: "77-83"
+    note: "§§ 31-35. Begins below the end of Kapitel V on p. 71."
+  - id: kap7
+    kind: chapter
+    number: "VII"
+    title: "Die geometrischen Konstruktionen auf Grund der Axiome I—V"
+    pages: "78-88"
+    pdf_pages: "84-94"
+    note: "§§ 36-39."
+  - id: schlusswort
+    kind: appendix
+    title: "Schlusswort"
+    pages: "89-90"
+    pdf_pages: "95-96"
+    note: "Closing remarks: unnumbered end matter, not an appendix proper. On p. 90, after a rule, there is an acknowledgement paragraph (to von Schaper, Minkowski, Sommer) that belongs with it."
+  - id: inhalt
+    kind: front-matter
+    title: "Inhalt"
+    pages: "91-92"
+    pdf_pages: "97-98"
+    note: "The table of contents, printed at the end of the volume. It lists every § with its page."
+notation:
+  - "Sections (Paragraphen) are numbered § 1 to § 39 straight through the book, not restarting with each chapter. A heading is a centred '§ n.' with a bold sans-serif title below it. Cross-references read 'in § 13', 'Kap. II § 12', '§ 24 — § 28', 'vgl. Kap. V § 24'."
+  - "Running heads read 'Kap. I. Die fünf Axiomgruppen. § 2, 3.' (on p. 49 'Kapitel V.'). The page number is in the outer corner. Do not transcribe running heads, or the signature lines at the foot of some pages ('Hilbert, Grundlagen der Geometrie. 2', '2*')."
+  - "Axioms are numbered by group in Roman numerals, followed by an Arabic numeral at the same size and on the same line: I 1 … I 7, II 1 … II 5, III, IV 1 … IV 6, V (PDF 10-12, 16-18, 25). Ranges are written with a long dash: 'I 1—7', 'IV 1—3', 'Axiome I—V', 'II—IV'. Axiom statements are set in italic."
+  - "Theorems are 'Satz 1' to 'Satz 44', numbered straight through the book, with a letterspaced label ('S a t z  10'). Some have a parenthetical name, e.g. 'Satz 10 (Erster Congruenzsatz für Dreiecke)'. Some statements are italic (e.g. Satz 12, 15, 21) and others upright (e.g. Satz 1-11); follow the page. They are cited as 'nach Satz 12' and 'Satz 17 in § 13'."
+  - "Run-in labels are letterspaced: 'Erklärung.', 'Definition.', 'Beweis.' (PDF 10, 12). In § 36 there are 'Aufgabe 1' to 'Aufgabe 5' (PDF 84)."
+  - "§ 13 numbers the arithmetic laws 1-17 (Sätze der Verknüpfung 1-12, der Anordnung 13-16, Archimedischer Satz 17; PDF 32-33). They are cited later as 'Regeln 7—11 in § 13', 'Formel 12', 'Forderung 17'."
+  - "Display equations are mostly unnumbered. Where they are numbered, the number is in parentheses at the left margin and the count restarts inside each argument: (1)-(6) on PDF 36-37; starred (1*)-(6*) on PDF 37-38; (1)-(4) on PDF 74-75; (1)-(2) on PDF 80-81; (1) on PDF 90."
+  - "Footnotes are marked 1), 2), 3) and the numbers restart on each page (e.g. PDF 54 has three)."
+  - "Fonts: points are italic capitals (A, B, C, with primes A', A'', A'''). Lines are lowercase italic (a, b, c). Planes are Greek (α, β, γ). Half-rays (Halbstrahlen) are h, k, l. Emphasis is shown by italic (defined terms such as Strecke, Polygon) and by letterspacing (Sperrsatz). Personal names (Euklid, Pasch, Veronese) are in italic."
+  - "Congruence is the sign ≡, e.g. 'AB ≡ A'B'' (first on PDF 16). In the Streckenrechnung (from § 15) it is replaced by '=' (PDF 39)."
+  - "Angles use a special angle sign shaped like a tilted X with an arc, best rendered ∢ (PDF 17, 18, 19). Angles are written ∢(h, k) and ∢ABC, and sometimes simply (h, k)."
+  - "'Not equal' is printed as an equals sign crossed by a vertical stroke: 'B ≠ C' (PDF 11), 'r₀ (≠ 0)' (PDF 79, 80)."
+  - "Stacked comparison signs: '≦' (PDF 79), '≧ 0' (PDF 79). On PDF 75 there are stacked double inequalities: in the chains 'u'''x₁ ⋚ u'''x₂ ⋚ u'''x₃', 'v'''y₁ ⋚ v'''y₂ ⋚ v'''y₃', 'y₁ ⋚ y₂ ⋚ y₃' the sign is three separate strokes, < over two bars over > (⪋, \\lesseqqgtr), which the text reads as 'das obere ... das mittlere ... das untere Zeichen'. In the first chain, 'x₁ ≶ x₂ ≶ x₃', only < over > is printed, with no middle bar (≶, \\lessgtr). Transcribe each from the image."
+  - "A triangle is denoted by a slanted Δ, with subscripts Δₖ, Δₜ, Δₜₛ (PDF 50, 51). Its area measure is F(Δ) and F(P) (PDF 49-52)."
+  - "Number domains use a capital omega: Ω, Ω(t), Ω(s, t), Ω(R) (PDF 26, 30, 80, 87). A lowercase italic omega ω appears in √(1+ω²) (PDF 26, 30, 88). In this typeface its tips curl inward at the top, but it has no bar: it is ω (\\omega), not ϖ. Script theta ϑ: PDF 90-91."
+  - "Ratios are written 'a : b = a' : b'', and line coordinates as '(u : v : w)' and '(u : v : w : r)' (PDF 26, 74). Products of segments are juxtaposed or use a centred dot (a·1)."
+  - "A Greek quotation appears on PDF 49: „Καὶ τὸ ὅλον τοῦ μέρους μεῖζόν ἐστιν“. There is a superscript ordinal '39ster' on the same page."
+  - "Language: German of 1899, old orthography, kept as printed: giebt, Thatsache, Hülfe, Zuhülfenahme, definiren, construiren, existirt, Coordinaten, Congruenz, Axe, nothwendig/notwendig, Werthe/Wert, Princip. 'ss' is used where modern German has ß (heissen, grösser, schliessen). Both 'Construction' and 'Konstruktion' occur. Quotation marks are „…“. Abbreviations: d. h., u. s. w., bez., vgl., Math. Ann. Bd."
+figures:
+  - {entry: kap1, pdf_page: 12, label: "Fig. 1", caption: "Points A, B, C on a line (axiom II 1)"}
+  - {entry: kap1, pdf_page: 12, label: "Fig. 2", caption: "Points A, B, C, D on a line (axiom II 2)"}
+  - {entry: kap1, pdf_page: 13, label: "Fig. 3", caption: "Triangle ABC cut by a line (axiom II 5)"}
+  - {entry: kap1, pdf_page: 13, label: "Fig. 4", caption: "Points A, B, C, D, E, …, K in order on a line (Satz 4)"}
+  - {entry: kap1, pdf_page: 14, label: "Fig. 5", caption: "Line a separating points A, A' from B (Satz 5)"}
+  - {entry: kap1, pdf_page: 14, label: "Fig. 6", caption: "Points A, A', O, B on a line (half-rays)"}
+  - {entry: kap1, pdf_page: 15, label: "Fig. 7", caption: "Simple polygon with inner points A, A' and outer points B, B' (Satz 6)"}
+  - {entry: kap1, pdf_page: 17, label: "Fig. 8", caption: "Segments A, B, C on a and A', B', C' on a' (axiom IV 3)"}
+  - {entry: kap1, pdf_page: 20, label: "Fig. 9", caption: "Triangles ABC and A'B'C' with D' (proof of Satz 10)"}
+  - {entry: kap1, pdf_page: 20, label: "Fig. 10", caption: "Supplementary angles at B and B' (Satz 12)"}
+  - {entry: kap1, pdf_page: 21, label: "Fig. 11", caption: "Angles (h, k) and (h', k') with rays l, l' (Satz 13)"}
+  - {entry: kap1, pdf_page: 22, label: "Fig. 12", caption: "Right angles at A and A' with D'', D, D''' (Satz 15)"}
+  - {entry: kap1, pdf_page: 25, label: "Fig. 13", caption: "Points A, A1, A2, A3, A4, …, An-1, B, An on a line (Archimedean axiom V)"}
+  - {entry: kap2, pdf_page: 27, label: "Fig. 14", caption: "Rotation about O(0,0) carrying (x,y) to (x',y'), with C(a,b) and E(1,0)"}
+  - {entry: kap2, pdf_page: 30, label: "Fig. 15", caption: "Right triangle O(0,0), A(1,0), B(0,1) with C(1/2,1/2)"}
+  - {entry: kap3, pdf_page: 34, label: "Fig. 16", caption: "Pascal configuration A, B, C and A', B', C' (Satz 21)"}
+  - {entry: kap3, pdf_page: 35, label: "Fig. 17", caption: "Right triangle with leg a, hypotenuse c and base angle α"}
+  - {entry: kap3, pdf_page: 35, label: "Fig. 18", caption: "Proof that αβc ≡ βαc: points A, B, C, D, E"}
+  - {entry: kap3, pdf_page: 36, label: "Fig. 19", caption: "Pascal figure with segments a, b, c, a', b', c' and perpendiculars l, m, n, l*, m*, n*"}
+  - {entry: kap3, pdf_page: 37, label: "Fig. 20", caption: "Second proof of Pascal's theorem with the circle through D', C, B, A'"}
+  - {entry: kap3, pdf_page: 39, label: "(unnumbered)", caption: "Sum of segments: a and b laid end to end, c = a + b"}
+  - {entry: kap3, pdf_page: 39, label: "Fig 21", caption: "Product of segments ab built on a right angle with unit 1"}
+  - {entry: kap3, pdf_page: 40, label: "Fig. 22", caption: "ab = ba"}
+  - {entry: kap3, pdf_page: 40, label: "Fig. 23", caption: "a(bc) = (ab)c"}
+  - {entry: kap3, pdf_page: 41, label: "Fig. 24", caption: "a(b + c) = ab + ac"}
+  - {entry: kap3, pdf_page: 42, label: "Fig. 25", caption: "Similar right triangles: segments b', b, e and 1, a, a' (Satz 22)"}
+  - {entry: kap3, pdf_page: 42, label: "Fig. 26", caption: "Triangle with incentre S, perpendiculars r and side segments a_b, a_c, b_c, b_a, c_a, c_b"}
+  - {entry: kap3, pdf_page: 44, label: "Fig. 27", caption: "Axes X, Y; line l through O and C(a, b); parallel l' through c"}
+  - {entry: kap4, pdf_page: 47, label: "Fig. 28", caption: "Polygons P1, P2, P3 dissected into numbered triangles 1-16 (Satz 24)"}
+  - {entry: kap4, pdf_page: 48, label: "Fig. 29", caption: "Two pairs of parallelograms with equal base and height (Satz 25)"}
+  - {entry: kap4, pdf_page: 48, label: "Fig. 30", caption: "Triangle ABC and parallelogram ABFD (Satz 26)"}
+  - {entry: kap4, pdf_page: 49, label: "Fig. 31", caption: "Triangle ABC with altitudes h_a = AD, h_b = BE"}
+  - {entry: kap4, pdf_page: 50, label: "Fig. 32", caption: "Triangle with repeated transversal decompositions"}
+  - {entry: kap4, pdf_page: 50, label: "Fig. 33", caption: "Triangle with vertex A cut into triangles by transversals (dotted)"}
+  - {entry: kap4, pdf_page: 52, label: "Fig. 34", caption: "Right triangles ABC and AB'C' at A"}
+  - {entry: kap4, pdf_page: 53, label: "Fig. 35", caption: "Triangle ABC with base points A1, A2, A3, …, An-1, pieces g1 … gn and height h = 1"}
+  - {entry: kap5, pdf_page: 56, label: "(unnumbered)", caption: "Desargues configuration: two triangles with parallel sides and the lines joining their vertices"}
+  - {entry: kap5, pdf_page: 59, label: "Fig. 36", caption: "Ellipse with axes X, Y, the point F(3/2, 0), points P, Q and dashed circular arcs (non-Desarguesian geometry)"}
+  - {entry: kap5, pdf_page: 60, label: "Fig. 37", caption: "Angles at B and B' on the ellipse with points A, C, D and A', C', D'"}
+  - {entry: kap5, pdf_page: 61, label: "Fig. 38", caption: "Ellipse with points (3/5, 2/5) and (-3/5, -2/5), F(3/2, 0) and dashed arcs"}
+  - {entry: kap5, pdf_page: 62, label: "Fig. 39", caption: "Sum of segments a + b in the new Streckenrechnung (O, A, E, B, C; A', E', C', A'')"}
+  - {entry: kap5, pdf_page: 63, label: "Fig. 40", caption: "Product ab in the new Streckenrechnung (O, A, E, B; A', E', C')"}
+  - {entry: kap5, pdf_page: 64, label: "Fig. 41", caption: "a + b = b + a"}
+  - {entry: kap5, pdf_page: 64, label: "Fig. 42", caption: "a + (b + c) = (a + b) + c (hatched)"}
+  - {entry: kap5, pdf_page: 65, label: "Fig. 43", caption: "a(bc) = (ab)c"}
+  - {entry: kap5, pdf_page: 67, label: "Fig. 44", caption: "a(b + c) = ab + ac (hatched; footnote credits von Schaper)"}
+  - {entry: kap5, pdf_page: 69, label: "Fig. 45", caption: "(a + b)c = ac + bc"}
+  - {entry: kap5, pdf_page: 70, label: "Fig. 46", caption: "Oblique axes X, Y; line l through O, C, P; parallels g, h, e (Satz 34)"}
+  - {entry: kap5, pdf_page: 71, label: "Fig. 47", caption: "Lines l and l' with O, O', P, P', C, C', D, D' (hatched)"}
+  - {entry: kap7, pdf_page: 85, label: "Fig. 48", caption: "Parallel PQ through P built by bisecting through A, B, C (Aufgabe 2)"}
+  - {entry: kap7, pdf_page: 85, label: "Fig. 49", caption: "Perpendicular FH built from B, A, C, D, E (Aufgabe 5)"}
+  - {entry: kap7, pdf_page: 86, label: "Fig. 50", caption: "Laying off the angle β at A with points B, C, D, E (Aufgabe 4)"}
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover (marbled boards), not part of the book."}
+  - {pdf_page: 2, problem: "Owner's signature (Helen A. Merrill, Göttingen, May 1902) and Wellesley College bookplate; not part of the book."}
+  - {pdf_page: 3, problem: "Blank endpaper (also PDF 4); not part of the book."}
+  - {pdf_page: 6, problem: "Verso of the series title page, carrying only library markings (accession stamp, call number QA 681 H58)."}
+  - {pdf_page: 8, problem: "This is printed p. 2, the verso of the inner title. The scan shows the Internet Archive digitization notice on it, so its original appearance (probably blank) cannot be seen."}
+  - {pdf_page: 54, problem: "A dark strip runs along the top edge, above the running head. The text is not affected."}
+  - {pdf_page: 99, problem: "Blank endpaper. PDF 100 (date-due slip), 101 (card pocket and barcode) and 102 (back cover) are also not part of the book."}
+  - {pdf_page: 28, problem: "A dark binding shadow runs along the right edge on several pages (e.g. PDF 28, 30, 32, 36, 42). The text is fully legible."}
+uncertain:
+  - {pdf_page: 5, what: "PDF 5-6 is the Festschrift series title leaf. It comes before the book's own p. 1 (PDF 7, the inner title) and bears no page number. I gave it an inferred roman segment [i]-[ii]. It could instead be treated as lying outside both segments."}
+  - {pdf_page: 7, what: "Pages 1-4 (PDF 7-10) print no folio; the '1' and '1*' at their feet are signature marks. Their arabic numbers follow from the first printed folio, '5' on PDF 11, and from the contents (Einleitung 3, § 1 4). The sequence 1-92 is otherwise unbroken: every page from PDF 11 to PDF 98 carries the expected number, and no page is missing, doubled or out of order."}
+  - {pdf_page: 25, what: "P. 19 is shared by the end of Kapitel I (§ 8) and the start of Kapitel II. Similarly, p. 26 (PDF 32) is shared by Kap. II/III, p. 49 (PDF 55) by IV/V, and p. 71 (PDF 77) by V/VI. A job for either chapter must cut its text by the heading on these pages, not by whole pages."}
+  - {pdf_page: 39, what: "The figure at the top of p. 33 (c = a + b) has no 'Fig.' number. The figure on p. 50 (PDF 56, Desargues configuration) is also unnumbered. The title page's 'Mit 50 … Figuren' counts only the numbered ones; the book has 52 drawings. On the same page, Fig. 21's label is printed 'Fig 21' without a period."}
+  - {pdf_page: 13, what: "In Fig. 3 the line is labelled with a script or calligraphic letter a, as in Figs. 5, 8 and 17, where the figure lettering uses a cursive 'a'. Check the glyph when the figure is redrawn."}
+  - {pdf_page: 29, what: "The length formula in § 11 is printed √((x₁−x₂+y₁−y₂)² + (y₁−y₂)² + (z₁−z₂)²). This is Hilbert's deliberately non-Euclidean length, not an OCR error. Keep it as printed."}
+  - {pdf_page: 73, what: "P. 67 reads 'so nennen wir die Strecke a = OA grösser als die Strecke b = OA'. The second 'OA' is probably a misprint for OB. Transcribe as printed, and perhaps add a note."}
+  - {pdf_page: 95, what: "Schlusswort is given kind 'appendix' for lack of a closer kind; it is unnumbered closing matter. The acknowledgement paragraph on p. 90 (PDF 96) has no heading and is included in it."}
+  - {pdf_page: 10, what: "The catalog's existing entry kap1 has pages '6-7', which is the range of § 3 only. The chapter runs pp. 4-19. I kept the id kap1 and used kap2-kap7 for the other chapters to match."}
+conventions:
+  - {glyphs: "a / α", rule: "Italic a (lines, segments, coefficients a₁ … aₘ) has a closed bowl and a short upright stem on the right that ends in a small foot. α (planes, angles, the number α) is wider and rounder, has no stem, and its right side ends in two small hooks, like a fish's tail.", latex: "a, \\alpha", reference_pdf_pages: [11, 35, 90], settled: true, crops: [{pdf_page: 11, box: [560, 636, 180, 30], shows: "ABC = \\alpha"}, {pdf_page: 11, box: [78, 574, 300, 28], shows: "B \\neq C, \\text{ so ist auch } BC = a"}, {pdf_page: 35, box: [228, 258, 95, 36], shows: "a = \\alpha c"}, {pdf_page: 90, box: [300, 1088, 165, 34], shows: "\\alpha = a_1 \\vartheta^{m-1} +"}]}
+  - {glyphs: "w / ω", rule: "Italic w has pointed, V-shaped bottoms and straight strokes. ω has two round bottom bowls, and its two tips curl inward at the top. It has no bar over it, so write \\omega, never \\varpi.", latex: "w, \\omega", reference_pdf_pages: [26], settled: true, crops: [{pdf_page: 26, box: [178, 392, 148, 28], shows: "(u : v : w) \\text{ aus } \\Omega"}, {pdf_page: 26, box: [266, 264, 88, 32], shows: "\\sqrt{1+\\omega^2}"}]}
+  - {glyphs: "x / χ", rule: "Italic x stays within the x-height on the baseline and is made of two back-to-back curved strokes. χ (only on PDF 90, as a function name) drops well below the baseline: a long descending stroke crossed by a shorter one.", latex: "x, \\chi", reference_pdf_pages: [90], settled: true, crops: [{pdf_page: 90, box: [300, 698, 120, 30], shows: "f(x)"}, {pdf_page: 90, box: [560, 1148, 140, 34], shows: "c_m = \\chi(\\vartheta)"}]}
+  - {glyphs: "≡ / =", rule: "Congruence ≡ has three equal bars and equality = has two. § 15 (PDF 39) switches from ≡ to = for the Streckenrechnung. Do not normalise one into the other.", latex: "\\equiv, =", reference_pdf_pages: [35, 39], settled: true, crops: [{pdf_page: 39, box: [575, 98, 110, 28], shows: "\\text{Zeichens } \\equiv"}, {pdf_page: 39, box: [60, 152, 130, 28], shows: "\\text{Zeichens } =."}, {pdf_page: 35, box: [338, 462, 118, 32], shows: "\\alpha\\beta c \\equiv \\beta\\alpha c"}]}
+  - {glyphs: "< / ≦ (and > / ≧)", rule: "The book's 'less than or equal' is < over two full bars (≦), not a single bar. Plain < and > have no bar.", latex: "<, \\leqq, >, \\geqq", reference_pdf_pages: [79], settled: true, crops: [{pdf_page: 79, box: [322, 106, 220, 36], shows: "md < a \\leqq (m+1)d"}]}
+  - {glyphs: "≶ / ⪋", rule: "Stacked three-way sign ⪋ is <, a separate double bar (two strokes), and >. ≶ is < directly over > with an empty gap and no bar. Both occur on PDF 75: ≶ in 'x₁ ≶ x₂ ≶ x₃', ⪋ in the chains derived from it (checked on the page: two bars, so \\lesseqqgtr, not \\lesseqgtr).", latex: "\\lessgtr, \\lesseqqgtr", reference_pdf_pages: [75], settled: true, crops: [{pdf_page: 75, box: [370, 485, 230, 60], shows: "x_1 \\lessgtr x_2 \\lessgtr x_3"}, {pdf_page: 75, box: [335, 550, 255, 55], shows: "u'''x_1 \\lesseqqgtr u'''x_2 \\lesseqqgtr u'''x_3"}]}
+  - {glyphs: "angle sign ∢", rule: "Special angle sign before point letters or (h, k): a sharp < crossed by an arc, like a tilted X.", latex: "\\sphericalangle", reference_pdf_pages: [35], settled: true, crops: [{pdf_page: 35, box: [326, 1094, 135, 32], shows: "\\sphericalangle DAE \\equiv \\alpha"}]}
+  - {glyphs: "≠ (vertical stroke)", rule: "'Not equal' is printed as = crossed by an upright stroke. It means ordinary ≠.", latex: "\\neq", reference_pdf_pages: [11], settled: true, crops: [{pdf_page: 11, box: [78, 574, 300, 28], shows: "B \\neq C"}]}
+  - {glyphs: "Ω", rule: "Italic capital omega with feet, for number domains Ω, Ω(t), Ω(s, t). The OCR reads it as '&' or '2'.", latex: "\\Omega", reference_pdf_pages: [26], settled: true, crops: [{pdf_page: 26, box: [178, 392, 148, 28], shows: "(u : v : w) \\text{ aus } \\Omega"}]}
+  - {glyphs: "ϑ, φ, ϱ (variant Greek)", rule: "On PDF 90-91 theta is the script form ϑ, phi the open curly form φ, and rho the form with a curled tail ϱ. Write the variant forms.", latex: "\\vartheta, \\varphi, \\varrho", reference_pdf_pages: [90], settled: true, crops: [{pdf_page: 90, box: [560, 1088, 140, 34], shows: "a_m = \\varphi(\\vartheta)"}, {pdf_page: 90, box: [560, 1168, 140, 36], shows: "d_m = \\varrho(\\vartheta)"}]}
+  - {glyphs: "old-style surd", rule: "Radical sign with a vinculum over the whole radicand.", latex: "\\sqrt{\\,}", reference_pdf_pages: [26], settled: true, crops: [{pdf_page: 26, box: [266, 264, 88, 32], shows: "\\sqrt{1+\\omega^2}"}]}
+html_chunking: {level: 1, section_list: titled, reason: "chapters of 6-23 pages, cut into 39 titled §§ of about 2 pages each"}
+summary: "Hilbert's Grundlagen der Geometrie (Leipzig: Teubner, 1899), the first part of the Festschrift for the unveiling of the Gauss-Weber monument in Göttingen: 92 numbered pages and 52 drawings (Figs. 1-50 plus two unnumbered). The survey records 10 entries: the Einleitung, Kapitel I-VII (§§ 1-39), the Schlusswort and the Inhalt, which is printed at the end. The Wellesley College copy is a clean, complete scan with no missing pages; PDF pages 1-4 and 99-102 are binding and library leaves, and PDF 8 carries the Internet Archive notice."
