@@ -46,13 +46,23 @@ export function seedFiles(record, survey, site) {
     `scan: {provider: ${scan.provider}, provider_id: ${JSON.stringify(scan.provider_id || "")}, sha256: ${scan.sha256 || "null"}}`,
     "",
   ].join("\n");
-  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record) };
+  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record, { chunking: chunkingLevel(survey) }) };
   if (survey) {
     files["survey.yml"] = survey;
     const conventions = conventionsMd(record, survey);
     if (conventions) files["transcription/conventions.md"] = conventions;
   }
   return files;
+}
+
+// The web chunking level the survey chose (html_chunking.level), or PreTeXt's default, 2.
+export function chunkingLevel(surveyText) {
+  if (!surveyText) return 2;
+  try {
+    return yaml.load(surveyText)?.html_chunking?.level === 1 ? 1 : 2;
+  } catch {
+    return 2;
+  }
 }
 
 // The book's starting conventions, from the survey's glyph census: one rule per look-alike
