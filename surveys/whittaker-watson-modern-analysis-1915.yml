@@ -1,0 +1,322 @@
+book_id: whittaker-watson-modern-analysis-1915
+surveyed: '2026-12-20T23:33:52Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 2
+  cost_usd: 16.42
+  tokens:
+  minutes: 9.8
+scan:
+  provider: internet-archive
+  provider_id: courseofmodernan00whituoft
+  file: courseofmodernan00whituoft.pdf
+  sha256: ce1542691f215ee9715c2c62fc7bb251a7fa53c0bd420a6196c1ea04d69e9650
+  bytes: 33173830
+  url: https://archive.org/download/courseofmodernan00whituoft/courseofmodernan00whituoft.pdf
+ocr:
+  prose_pages: 561
+  median_prose_confidence: 93.4
+  weak_pages:
+    - 1
+    - 578
+checks:
+  facts:
+    page_numbers_found: 528 of 560
+    page_numbers_not_found:
+      - 13
+      - 14
+      - 23
+      - 53
+      - 73
+      - 83
+      - 89
+      - 94
+      - 123
+      - 137
+      - 162
+      - 172
+      - 200
+      - 217
+      - 238
+      - 239
+      - 240
+      - 241
+      - 271
+      - 287
+      - 308
+      - 343
+      - 361
+      - 391
+      - 409
+      - 434
+      - 467
+      - 496
+      - 531
+      - 541
+      - 553
+      - 557
+    conventions: 13
+    conventions_unsettled: 1
+    html_chunking: 2
+    entries: 30
+    figures: 8
+    uncertain: 3
+  warnings:
+    - PDF pages 13-14 between additions-and-corrections and ch1 belong to no entry
+    - PDF pages 238-240 between ch11 and ch12 belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: unusual signs'
+pdf_pages: 578
+title_page: 7
+contents_pages: [11]
+page_map:
+  # PDF 1-4: front cover, Internet Archive leaf, two blank endpapers (no segment).
+  # Front matter prints no page numbers; counted from the half-title (PDF 5) as [i].
+  # The count is confirmed by the indexes, which cite "viii" for the Additions and
+  # Corrections page (PDF 12).
+  - {pdf_first: 5, pdf_last: 12, printed_first: "i", style: roman, inferred: true}
+  # The body runs at printed = PDF - 12 throughout. Part titles, blank versos and
+  # chapter openings print no folio (or only a signature) but fall in the sequence.
+  - {pdf_first: 13, pdf_last: 572, printed_first: "1", style: arabic}
+  # PDF 573-574: publisher's advertisements (unnumbered); 575-576 blank;
+  # 577 library pocket; 578 back cover. No segment.
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "[v]-[vi]"
+    pdf_pages: "9-10"
+    note: "Signed E. T. Whittaker, July 1915. [vi] (PDF 10) is blank."
+  - id: contents
+    kind: front-matter
+    title: "Contents"
+    pages: "[vii]"
+    pdf_pages: "11"
+    note: "Ends with a note on Peano's decimal paragraphing."
+  - id: additions-and-corrections
+    kind: front-matter
+    title: "Additions and corrections"
+    pages: "[viii]"
+    pdf_pages: "12"
+    note: "Errata to pp. 13, 15, 16, 27, 29, 36, 87, 147, 186, 320, 370; the indexes cite this page as viii."
+  - id: part-1
+    kind: part
+    number: "I"
+    title: "The processes of analysis"
+    pages: "1-2"
+    pdf_pages: "13-14"
+    note: "Part title leaf (no folio printed; falls at p. 1 in the arabic sequence); verso blank."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Complex numbers"
+    pages: "3-10"
+    pdf_pages: "15-22"
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "The theory of convergence"
+    pages: "11-40"
+    pdf_pages: "23-52"
+    note: "The catalog's range 11-12 covered only the drafted sections; the chapter runs to p. 40."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Continuous functions and uniform convergence"
+    pages: "41-60"
+    pdf_pages: "53-72"
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The theory of Riemann integration"
+    pages: "61-81"
+    pdf_pages: "73-93"
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "The fundamental properties of analytic functions; Taylor's, Laurent's and Liouville's theorems"
+    pages: "82-110"
+    pdf_pages: "94-122"
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "The theory of residues; application to the evaluation of definite integrals"
+    pages: "111-124"
+    pdf_pages: "123-136"
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "The expansion of functions in infinite series"
+    pages: "125-149"
+    pdf_pages: "137-161"
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Asymptotic expansions and summable series"
+    pages: "150-159"
+    pdf_pages: "162-171"
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Fourier series"
+    pages: "160-187"
+    pdf_pages: "172-199"
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Linear differential equations"
+    pages: "188-204"
+    pdf_pages: "200-216"
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Integral equations"
+    pages: "205-225"
+    pdf_pages: "217-237"
+    note: "Followed by a blank page [226] (PDF 238), which belongs to no entry."
+  - id: part-2
+    kind: part
+    number: "II"
+    title: "The transcendental functions"
+    pages: "227-228"
+    pdf_pages: "239-240"
+    note: "Part title leaf; verso blank. The page image prints 'PART II'; OCR reads 'PART I'."
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "The Gamma function"
+    pages: "229-258"
+    pdf_pages: "241-270"
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "The Zeta function of Riemann"
+    pages: "259-274"
+    pdf_pages: "271-286"
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "The hypergeometric function"
+    pages: "275-295"
+    pdf_pages: "287-307"
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "Legendre functions"
+    pages: "296-330"
+    pdf_pages: "308-342"
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "The confluent hypergeometric function"
+    pages: "331-348"
+    pdf_pages: "343-360"
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Bessel functions"
+    pages: "349-378"
+    pdf_pages: "361-390"
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "The equations of mathematical physics"
+    pages: "379-396"
+    pdf_pages: "391-408"
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "Mathieu functions"
+    pages: "397-421"
+    pdf_pages: "409-433"
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "Elliptic functions. General theorems and the Weierstrassian functions"
+    pages: "422-454"
+    pdf_pages: "434-466"
+  - id: ch21
+    kind: chapter
+    number: "XXI"
+    title: "The Theta functions"
+    pages: "455-483"
+    pdf_pages: "467-495"
+  - id: ch22
+    kind: chapter
+    number: "XXII"
+    title: "The Jacobian elliptic functions"
+    pages: "484-528"
+    pdf_pages: "496-540"
+  - id: appendix
+    kind: appendix
+    title: "Appendix. The elementary transcendental functions"
+    pages: "529-540"
+    pdf_pages: "541-552"
+    note: "Sections numbered A·1, A·11, A·12, ..., A·7."
+  - id: list-of-authors
+    kind: appendix
+    title: "List of authors quoted"
+    pages: "541-544"
+    pdf_pages: "553-556"
+  - id: index
+    kind: appendix
+    title: "General index"
+    pages: "545-560"
+    pdf_pages: "557-572"
+    note: "Ends with the printer's imprint (Cambridge: John Clay) on p. 560."
+notation:
+  - "Peano's decimal paragraphing: the integer part is the chapter, so § 2·21 is a section of Chapter II and 9·632 comes before 9·7 (note at the foot of the contents, PDF 11). The decimal point is a raised dot (2·21). Section numbers are bold in headings and cited as '§ 2·21', '§§ 9·6–9·632'. Section titles are in italics. A few major headings are in small capitals (e.g. § 8·5 Hardy's convergence theorem, PDF 168; § 9·2, PDF 176)."
+  - "The appendix numbers its sections A·1, A·12, A·51 and so on (PDF 541, 548)."
+  - "Chapter numbers are Roman capitals in headings ('CHAPTER XIV'). In the text and in running heads chapters are cited in small-capital Roman numerals ('Chapter xiv', '[CHAP. XV'). Volume numbers in references are also lower-case or small-capital Roman ('Crelle, LXXVI.')."
+  - "Running heads: the left page carries the page number, the part title ('THE PROCESSES OF ANALYSIS' / 'THE TRANSCENDENTAL FUNCTIONS') and '[CHAP. n'. The right page carries the section numbers on that page (e.g. '5·61, 5·62]'), the chapter title and the page number. Gathering signatures appear at the foot ('W. M. A.', '7—2')."
+  - "Equations are mostly unnumbered. Occasional labels at the right margin after dotted leaders: (A), (B) (PDF 200, 343, 368) and (1) (PDF 138). Theorems are not labelled; their statements are set in italics in running text."
+  - "Examples: 'Example 1.', 'Example.' in italics, set in smaller type, inside sections. Each chapter ends with REFERENCES (authors in small capitals) and MISCELLANEOUS EXAMPLES, numbered 1, 2, ..., with sources in parentheses at the right, e.g. '(Math. Trip. 1895.)', '(Trinity, 1898.)', '(Jacobi.)'."
+  - "Remarks and digressions are set in smaller type. There are bracketed notes '[NOTE. ...]' (small capitals 'Note'), and bracketed hints closing examples '[...]'. Corollaries are 'Corollary.' in italics."
+  - "Footnotes use the reference marks *, †, ‡, §, ||, ¶, restarting on each page."
+  - "Fonts: italic for variables and functions (f(z), F(a, b; c; z)); upright for sin, cos, log, exp, sn, cn, dn, cd, sd, nd, am, cosec, arc tan. The index uses bold headwords, and italic page numbers mark references to theorems contained in a few of the more important examples (the index's own preamble, PDF 557)."
+  - "Signs: (−)^n is written for (−1)^n throughout (e.g. PDF 147, 174). R(z) and I(z) denote the real and imaginary parts (PDF 129, 271). '→' means 'tends to' (PDF 23, arrow due to Leathem). O( ) and o( ) are Landau symbols (§ 2·11, PDF 23-24). ≶, ⩽ and ⩾ appear as slanted inequality signs. 'Not equal' is printed as an equals sign with a stroke, which looks like '+' with a stroke (≠) (PDF 141, φ'(a) ≠ 0)."
+  - "P∫ is the principal value of an integral (§ 6·23, PDF 129). Contour-integral limits are written like ∫^{(1+, z+)}_A or ∫^{(0+)}_{−∞} (PDF 313, 345, 361). Riemann's P-symbol is a three-row brace scheme (§ 10·7, PDF 212-214, 343)."
+  - "Special functions use the Weierstrassian ℘(z), ζ(z) and σ(z) (PDF 450, Chapter XX); Theta-functions ϑ1, ϑ2, ϑ3, ϑ4 with a script theta (PDF 482, Chapter XXI); Σ' and Π for sums and products with exclusions (PDF 450); and W_{k,m}(z), M_{k,m}(z) (Chapter XVI, PDF 345). B_n are Bernoullian numbers with the old indexing B_1 = 1/6, B_2 = 1/30 (§ 7·2, PDF 138). φ_n(z) are the Bernoullian polynomials."
+  - "Determinants are printed with vertical rules and dotted rows (PDF 159, 220, 465). One determinant on PDF 52 has diagonal arrows drawn inside it."
+  - "Tables (to be set as tables, not figures): the classification of confluent equations in § 10·6 (PDF 210, p. 198), and the sign scheme in § 22·72 example 1 (PDF 521, p. 509); the grid of signs for the periods of the Theta-functions in § 21·11 example 3 (PDF 470, p. 458); the table of abridged Theta-function notation [1], [2], [3], [4] (PDF 473, p. 461); and the comparison of Theta-function notations of Jacobi, Tannery and Molk, Briot and Bouquet, Weierstrass and others in § 21·9 (PDF 492, p. 480)."
+  - "Language and spelling are British English of 1915: 'shew', 'shewn', 'connexion', 'derivate' (for derivative), 'reflexion', 'generalised', 'analytic continuation', 'integral function' (for entire function), 'Gamma-function', 'Zeta-function', 'Theta-functions' (hyphenated), 'Bernoullian numbers', 'Math. Trip.' for the Mathematical Tripos. Keep these spellings."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a has a closed bowl with an upright right-hand stem ending in a small foot; α is a rounder, wider bowl, open at the right, with two crossed tails and no stem. On PDF 212 the singularities a, b, c and their exponents α, α′; β, β′; γ, γ′ are printed on successive lines.", latex: 'a, \alpha', reference_pdf_pages: [212], settled: true, crops: [{pdf_page: 212, box: [310, 425, 260, 50], shows: 'a, b, c;\ \alpha, \alpha^{\prime};\ \beta, \beta^{\prime};\ \gamma, \gamma^{\prime}'}]}
+  - {glyphs: "ε / ∈", rule: "The book's epsilon is always the small lunate form, x-height and shaped like ∈ (| z_n − l | < ε, PDF 23; ½ε, PDF 24). It is the Greek letter: write it as epsilon. No set-membership sign was seen in the places examined.", latex: '\epsilon', reference_pdf_pages: [23, 24], settled: true, crops: [{pdf_page: 23, box: [365, 560, 130, 32], shows: '| z_n - l | < \epsilon'}]}
+  - {glyphs: "l / 1", rule: "Italic l (the limit, § 2·1) is a tall slanted stroke as high as the ascenders, with a curled foot; the digit 1 is upright, with a flag at the top and a flat serif foot, and in subscripts is small and upright (z_1). The OCR reads l as '/' or '|', so go by the image.", latex: 'l, 1', reference_pdf_pages: [23], settled: true, crops: [{pdf_page: 23, box: [100, 484, 240, 52], shows: 'z_1, z_2, z_3, \dots\ \text{a number}\ l'}, {pdf_page: 23, box: [365, 560, 130, 32], shows: '| z_n - l | < \epsilon'}]}
+  - {glyphs: "θ / ϑ", rule: "θ (angles and arguments) is a closed upright oval with a crossbar; ϑ (the Theta-functions ϑ, ϑ1-ϑ4 of Chapters XXI-XXII) is the open curly form, a looped top swinging into a tail at the right, and looks nothing like an oval. They were not found side by side; the two crops are from different pages.", latex: '\theta, \vartheta', reference_pdf_pages: [22, 468], settled: true, crops: [{pdf_page: 22, box: [338, 318, 160, 30], shows: 'z_1 = r_1 (\cos\theta_1 + i \sin\theta_1)'}, {pdf_page: 468, box: [265, 422, 175, 40], shows: '\vartheta(z, q)'}]}
+  - {glyphs: "ζ / z", rule: "ζ has a hooked top and a stroke that curls down below the baseline; italic z sits on the baseline with a flat top and a flat foot. § 2·11 sets ζ_n and z_n side by side. ξ was not seen in the places examined: if an entry meets it, ξ has three stacked curls.", latex: '\zeta, z', reference_pdf_pages: [24, 452], settled: true, crops: [{pdf_page: 24, box: [290, 188, 200, 32], shows: '\zeta_n = o(z_n)'}, {pdf_page: 452, box: [336, 1134, 228, 60], shows: '\zeta(z + 2\omega_1) = \zeta(z) + 2\eta_1,\quad \sigma(z + 2\omega_1) = c e^{2\eta_1 z} \sigma(z)'}]}
+  - {glyphs: "o / σ / 0", rule: "Landau's o is a plain small italic o with no tail; σ (the Weierstrassian Sigma-function, § 20·42) has a level tail running out of the top at the right; the digit 0 is a taller, lining-height oval. They were not found side by side.", latex: 'o, \sigma, 0', reference_pdf_pages: [24, 452], settled: true, crops: [{pdf_page: 24, box: [290, 188, 200, 32], shows: '\zeta_n = o(z_n)'}, {pdf_page: 452, box: [336, 1134, 228, 60], shows: '\zeta(z + 2\omega_1) = \zeta(z) + 2\eta_1,\quad \sigma(z + 2\omega_1) = c e^{2\eta_1 z} \sigma(z)'}]}
+  - {glyphs: "w / ω", rule: "ω (the periods ω1, ω2, ω3 of Chapter XX) is a round double bowl, open at the top, with no points; an italic w would be angular, with pointed bottoms. Only ω was seen in the places examined, but its shape and its use as a subscripted family make it unmistakable.", latex: '\omega, w', reference_pdf_pages: [449, 452], settled: true, crops: [{pdf_page: 449, box: [330, 514, 300, 50], shows: '1,\ \wp(z)\ \dots\ 0,\ \omega_3,\ \omega_1 + \omega_3,\ \omega_1'}]}
+  - {glyphs: "℘ / p", rule: "Weierstrass's ℘ is a script letter, larger than p, with a looped stroke that descends below the line and curls back; italic p has a straight descender and a closed bowl on the right (p(z), PDF 212).", latex: '\wp, p', reference_pdf_pages: [449, 212], settled: true, crops: [{pdf_page: 449, box: [330, 514, 300, 50], shows: '1,\ \wp(z)\ \dots\ 0,\ \omega_3,\ \omega_1 + \omega_3,\ \omega_1'}]}
+  - {glyphs: "u / υ, v / ν, x / χ", rule: "Only the Latin italic forms were seen: u with an open top and a short stem at the right, v pointed at the bottom, x with two crossed strokes sitting on the baseline (x + iy and u + iv, PDF 21). The Bessel order is n, not ν (PDF 361-362). No υ, ν or χ was seen in the places examined; if an entry meets one, ask a reviewer.", latex: 'u, v, x', reference_pdf_pages: [21], settled: true, crops: [{pdf_page: 21, box: [290, 155, 225, 32], shows: 'x + iy\ \text{and}\ u + iv'}]}
+  - {glyphs: "k / κ", rule: "k occurs (Whittaker's W_{k,m}, Chapter XVI; the modulus k, Chapter XXII), going by the text layer only. No κ was found and neither was zoomed, so no rule by shape is given. A reviewer should settle this if an entry meets a κ-like letter.", latex: 'k, \kappa', reference_pdf_pages: [343], settled: false, crops: []}
+  - {glyphs: "< / ⩽ / ≦ (and > / ⩾ / ≧)", rule: "Both forms of 'less than or equal' are printed. The slanted ⩽ has a single bar sloping parallel to the lower arm of < (PDF 24, |...| ⩽ |...| + |...|). The upright ≦ has two level bars under < (PDF 21, −π < arg z ≦ π). Write each as it is printed, and likewise for ⩾ and ≧. ≶ also occurs (notation list).", latex: '<, \leqslant, \leqq, \geqslant, \geqq, \lessgtr', reference_pdf_pages: [21, 24], settled: true, crops: [{pdf_page: 21, box: [65, 1090, 130, 30], shows: '-\pi < \arg z \leqq \pi'}, {pdf_page: 24, box: [375, 972, 120, 66], shows: '(l + l^{\prime}) | \leqslant | (z_m - \quad < \epsilon'}]}
+  - {glyphs: "raised decimal point · / multiplication", rule: "The point in section numbers sits high, level with the top half of the digits (1·4, 1·5 in running heads; § 2·21 in text). It is part of the number: write it as the text character · (U+00B7), as in '2·21', never as a math multiplication dot or a full stop.", latex: '2·21', reference_pdf_pages: [21], settled: true, crops: [{pdf_page: 21, box: [72, 78, 90, 28], shows: '1{\cdot}4,\ 1{\cdot}5]'}]}
+  - {glyphs: "unusual signs", rule: "Write (−)^n as printed, with no 1 inserted (PDF 362, J_{−n}(z) = (−)^n J_n(z)). The LaTeX, in order, is for (−)^n, ℘, ϑ, → ('tends to'), P∫ (principal value, PDF 129), Σ′ (a sum with the origin omitted, PDF 450) and ≶. These are taken from the notation list and the text layer; only ℘, ϑ and → were zoomed. No Fraktur letters or old-style surds were seen in the places examined.", latex: '(-)^{n}, \wp, \vartheta, \to, P\int, \sum{}^{\prime}, \lessgtr', reference_pdf_pages: [23, 129, 362, 450], settled: true, crops: []}
+html_chunking: {level: 2, reason: "a treatise of 10-45-page chapters of dense mathematics; each decimal section (2·1, 2·2, ...) runs to a few pages"}
+figures:
+  - {entry: ch6, pdf_page: 130, label: "(unlabelled)", caption: "Contour for § 6·24: a large circle of radius ρ and a small circle about O, joined along the positive real axis, with arrows. Printed to the right of the text on p. 118."}
+  - {entry: ch7, pdf_page: 153, label: "(unlabelled)", caption: "§ 7·81 Borel's polygon: a circle about O, the lines from O to the singularities, and the perpendiculars to them forming a polygon. p. 141."}
+  - {entry: ch8, pdf_page: 169, label: "(unlabelled)", caption: "§ 8·5 Hardy's convergence theorem: rectangles under the points P0, P1, P2, ..., Pk, with the line y = h − x tan θ and axes O, x, y. p. 157."}
+  - {entry: ch12, pdf_page: 251, label: "(unlabelled)", caption: "§ 12·22 Hankel's contour D: a loop from +∞ along the real axis, round the origin O and back, with arrows. Mid-page, p. 239."}
+  - {entry: ch12, pdf_page: 263, label: "(unlabelled)", caption: "§ 12·43 Pochhammer's double-circuit contour from P round the points 0 and 1: two loops joined by four parallel lines marked a, b, c, d, with arrows. p. 251."}
+  - {entry: ch15, pdf_page: 313, label: "(unlabelled)", caption: "§ 15·2: two contours from A enclosing 1 and z but not −1, showing that P_n(z) is not one-valued. p. 301."}
+  - {entry: ch17, pdf_page: 369, label: "(unlabelled)", caption: "§ 17·231: the contour C, the circle |u| = 1 about O joined at −1 to the real axis taken twice out to −∞, with arrows. Near the top of p. 357."}
+  - {entry: ch21, pdf_page: 487, label: "(unlabelled)", caption: "§ 21·711: contour ABCDEFE'D'C'B'A, a rectangle over −1 to 1 indented by circular arcs at the bottom, with axis labels −1, 0, 1. p. 475."}
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover (plain brown cloth, with a library barcode), not part of the book; its text layer is noise."}
+  - {pdf_page: 2, problem: "Internet Archive digitization leaf, not part of the book."}
+  - {pdf_page: 3, problem: "Blank endpaper (PDF 3-4)."}
+  - {pdf_page: 5, problem: "Half-title carries a handwritten library mark above the title."}
+  - {pdf_page: 112, problem: "The lower part of p. 100 (Example 1 and the footnotes) is printed or scanned faint; the OCR of it is unreliable."}
+  - {pdf_page: 124, problem: "The last lines of p. 112 (Example 1 under § 6·21) are faint."}
+  - {pdf_page: 573, problem: "Publisher's catalogue advertisements (PDF 573-574), unnumbered, not part of the book's contents."}
+  - {pdf_page: 575, problem: "Blank leaves (PDF 575-576), then the library pocket label (577) and back cover (578)."}
+uncertain:
+  - {pdf_page: 227, what: "I opened every page image from PDF 5 to 226 looking for figures. For PDF 227-572 I opened a sample (about one page in 15-20, every chapter opening, and every page whose text layer refers to a figure or contour 'shewn'). A figure without such a reference in that range could have been missed."}
+  - {pdf_page: 15, what: "Chapter opening pages print no folio at the head. The bottom of some carries a signature such as '17—2'. Their numbers are inferred from the neighbouring pages. The offset printed = PDF − 12 was confirmed on every chapter opening and on sampled pages through PDF 572."}
+  - {pdf_page: 9, what: "The preface and the other front-matter pages print no numbers. [v]-[viii] are counted from the half-title. The cross-check is that the indexes cite 'viii' for material on the Additions and Corrections page."}
+summary: "Whittaker and Watson, A Course of Modern Analysis, 2nd edition (Cambridge, 1915), in the University of Toronto copy scanned by the Internet Archive: 578 PDF pages, with the body at printed page = PDF − 12. There are 30 entries: preface, contents, additions and corrections, two part titles, 22 chapters, the appendix, the list of authors quoted and the general index. There are eight unlabelled figures. The scan is clean and complete, with no missing or doubled pages; a few faint passages are noted."
