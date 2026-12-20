@@ -122,6 +122,7 @@ test("the server-side check holds an entry pull request to its own files and ids
     write(path.join(dir, side), "source/main.ptx", main("\\newcommand{\\a}{a}"));
     write(path.join(dir, side), "source/entries/ch1.ptx", '<chapter xml:id="ch1"><title>T</title><p>Not yet transcribed</p></chapter>');
     write(path.join(dir, side), "source/entries/ch2.ptx", '<chapter xml:id="ch2"><title>T</title></chapter>');
+    write(path.join(dir, side), "source/entries/index.ptx", '<appendix xml:id="book-index"><title>Index</title></appendix>');
   }
   write(path.join(dir, "good"), "source/entries/ch1.ptx", '<chapter xml:id="ch1"><title>T</title><p xml:id="ch1-p">x</p></chapter>');
   write(path.join(dir, "good"), "source/main.ptx", main("\\newcommand{\\a}{a}\n\\newcommand{\\b}{b}"));
