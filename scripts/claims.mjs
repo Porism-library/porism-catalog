@@ -21,11 +21,17 @@ export function parseCommand(body) {
   return { verb: m[1].toLowerCase(), arg: m[2].trim() };
 }
 
-// comments: [{ user: "login", body: "...", created_at: ISO string }] in any order.
+// A command counts from the time its comment was last edited, not from when the comment was
+// first posted: otherwise an old comment edited into "/claim" would win over a claim made
+// honestly in between.
+export const commandTime = (c) => (c.updated_at && c.updated_at !== c.created_at ? c.updated_at : c.created_at);
+
+// comments: [{ user: "login", body: "...", created_at: ISO string, updated_at?: ISO string }] in any order.
 // now: a Date. Returns the claim state at `now` and a log of what each command did.
 export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS) {
   const lease = leaseHours * HOUR;
-  const sorted = [...comments].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
+  const sorted = comments.map((c) => ({ ...c, created_at: commandTime(c) }))
+    .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
   let state = { status: "open", by: null, since: null, expires: null, pr: null, note: null };
   const log = [];
   const expired = (t) => state.status === "claimed" && t >= Date.parse(state.expires);

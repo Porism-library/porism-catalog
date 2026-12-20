@@ -50,3 +50,10 @@ test("ordinary comments are ignored", () => {
   const { state } = replay([c("ann", "I might /claim this later", at(0)), c("bob", "looks good", at(1))], new Date(at(2)));
   assert.equal(state.status, "open");
 });
+
+test("an old comment edited into a claim counts from the edit, not from when it was posted", () => {
+  const edited = { user: "bob", body: "/claim", created_at: at(0), updated_at: at(2) };
+  const { state, log } = replay([edited, c("ann", "/claim", at(1))], new Date(at(3)));
+  assert.equal(state.by, "ann");
+  assert.match(log[1].result, /refused/);
+});

@@ -85,7 +85,10 @@ for (const job of queue) {
     await gh("PATCH", `/repos/${r.owner}/${r.repo}/issues/${issue.number}`, { body });
     console.log(`updated #${issue.number} (${job.job_id})`);
   }
-  const { state } = replay((await issueComments(r, issue.number)).filter((c) => !c.isBot), new Date());
+  // An issue nobody has commented on is open: no request needed.  (The bot's status comment
+  // only appears after a first command, so unclaimed jobs, which are most of them, cost nothing.)
+  const comments = issue.comments === 0 ? [] : await issueComments(r, issue.number);
+  const { state } = replay(comments.filter((c) => !c.isBot), new Date());
   claims[job.job_id] = {
     issue: issue.number,
     claim: state.status === "open" ? null : { by: state.by, status: state.status, lease_expires: state.expires, pr: state.pr },
