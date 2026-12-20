@@ -46,7 +46,7 @@ export function seedFiles(record, survey, site) {
     `scan: {provider: ${scan.provider}, provider_id: ${JSON.stringify(scan.provider_id || "")}, sha256: ${scan.sha256 || "null"}}`,
     "",
   ].join("\n");
-  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record, { chunking: chunkingLevel(survey), reportUrl: site.book_org ? reportFormUrl(site.book_org, record) : null }) };
+  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record, { chunking: chunkingLevel(survey), sectionList: sectionList(survey), reportUrl: site.book_org ? reportFormUrl(site.book_org, record) : null }) };
   if (survey) {
     files["survey.yml"] = survey;
     const conventions = conventionsMd(record, survey);
@@ -62,6 +62,17 @@ export function chunkingLevel(surveyText) {
     return yaml.load(surveyText)?.html_chunking?.level === 1 ? 1 : 2;
   } catch {
     return 2;
+  }
+}
+
+// With one page per chapter, whether a linked list of a chapter's sections goes under its heading
+// (html_chunking.section_list): titled (the default), all, or no.  See book-skeleton-html.xsl.
+export function sectionList(surveyText) {
+  try {
+    const v = yaml.load(surveyText || "")?.html_chunking?.section_list;
+    return ["titled", "all", "no"].includes(v) ? v : "titled";
+  } catch {
+    return "titled";
   }
 }
 

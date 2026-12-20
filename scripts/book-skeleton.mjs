@@ -8,7 +8,7 @@ import fs from "node:fs";
 
 // PreTeXt's LaTeX with Porism's house style (small-caps running heads), named by the print target.
 const LATEX_XSL = fs.readFileSync(new URL("./book-skeleton-latex.xsl", import.meta.url), "utf8");
-// PreTeXt's HTML with Porism's additions (the per-page "Report a problem" link), named by the web target.
+// PreTeXt's HTML with Porism's additions (chapter section lists, the per-page "Report a problem" link), named by the web target.
 const HTML_XSL = fs.readFileSync(new URL("./book-skeleton-html.xsl", import.meta.url), "utf8");
 
 // The PreTeXt CLI release every book builds with, in its checks and on Pages.
@@ -73,8 +73,10 @@ export function reportFormUrl(org, record) {
 
 // chunking: PreTeXt's HTML chunking level, chosen per book by the survey (html_chunking) so web
 // pages are a sensible length: 1 = one page per chapter or article, 2 = one page per section.
+// sectionList: with one page per chapter, a linked list of its sections under the chapter heading
+// in chapters with titled sections ("titled"), in all chapters ("all") or none ("no").
 // reportUrl: the book repository's issue form (reportFormUrl); every web page links to it.
-export function skeleton(record, { chunking = 2, reportUrl = null } = {}) {
+export function skeleton(record, { chunking = 2, sectionList = "titled", reportUrl = null } = {}) {
   const files = {};
   const front = [], body = [], back = [];
   let openPart = null;
@@ -165,7 +167,10 @@ ${reportUrl ? `    <html>
 <!-- defaults: source/main.ptx, publication/publication.ptx, output in output/<target>.                -->
 <project ptx-version="2">
     <targets>
-        <target name="web" format="html" xsl="porism-html.xsl"/>
+        <target name="web" format="html" xsl="porism-html.xsl">
+            <!-- A linked list of sections under each chapter heading: no, titled or all (see xsl/porism-html.xsl). -->
+            <stringparams porism.chapter-toc="${chunking === 1 && ["titled", "all"].includes(sectionList) ? sectionList : "no"}"/>
+        </target>
         <target name="print" format="pdf" xsl="porism-latex.xsl"/>
     </targets>
 </project>
