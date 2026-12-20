@@ -88,6 +88,9 @@ export function conventionsMd(record, surveyText) {
     "",
     "One reading of every glyph for the whole book, so that entries transcribed separately agree.",
     "Started from the survey's glyph census; reviewers add rules and settle open ones here.",
+    ...(rules.some((r) => (r.crops || []).length)
+      ? ["", `The places in the scan these rules were read from are pictured in the catalog: \`surveys/${record.id}-glyphs.png\`.`]
+      : []),
     "",
     "## Glyphs",
     "",

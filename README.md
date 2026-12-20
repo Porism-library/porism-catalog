@@ -84,6 +84,11 @@ Enforced by `scripts/validate.mjs`:
 - A listed volume needs a rights checker's name (`rights.checked_by`). The sign-off is a pull request that adds the
   checker's GitHub login and `checked_on` date and sets the volume to `listed`; merging it is the sign-off. A Wikidata
   id is recommended (it links the record to library metadata) but only warns when missing.
+- Before signing off, the checker looks at the volume's glyph sheet, `surveys/<id>-glyphs.png` (made by the worker
+  with the survey): each rule the transcription follows for look-alike glyphs (a and α, ≺ and <) beside the places
+  in the scan it was read from. A rule read the wrong way round is wrong all through the book, and this picture
+  is where it shows. The listing pull request should link or show it. (Not enforced: volumes surveyed before the
+  sheet existed have none.)
 - `us-public-domain-by-age` covers volumes published before the current year minus 95 (1931 in 2026, 1932 in
   2027). The cutoff is computed when the validator runs, so it moves each January 1 with no edits.
 
