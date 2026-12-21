@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Published 1904.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: leonssurlint00lebeuoft
@@ -17,7 +19,7 @@ scans:
     pages: 158
     quality: {gate: pass}
 survey: {done: true, issue: 0}
-status: in-progress
+status: listed
 contents:
   - id: preface
     kind: front-matter
@@ -28,7 +30,7 @@ contents:
     kind: front-matter
     title: "Index"
     pages: "[viii]"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
@@ -41,7 +43,7 @@ contents:
     number: "II"
     title: "La définition de l'intégrale donnée par Riemann"
     pages: "15-35"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
@@ -83,6 +85,16 @@ contents:
     pages: "137-138"
     status: wanted
 editions:
+  - repo: https://github.com/porism-library/lebesgue-integration-1904
+    html: https://porism-library.github.io/lebesgue-integration-1904/
+    pdf: https://porism-library.github.io/lebesgue-integration-1904/lebesgue-integration-1904.pdf
+    made_with: worker
+    covers: [index, ch2]
+    review:
+      tier: ai-reviewed
+      release: "423a4a7"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-21"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/lebesgue-integration
     made_with: pdf-to-pretext
     covers: [ch1]
