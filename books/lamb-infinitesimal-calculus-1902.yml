@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: The scan's catalog record dates it 1902; check the title page for the edition.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: cu31924031219375
@@ -17,7 +19,7 @@ scans:
     pages: 648
     quality: {gate: pass}
 survey: {done: true, issue: 6}
-status: in-progress
+status: listed
 contents:
   - id: preface
     kind: front-matter
@@ -36,7 +38,7 @@ contents:
     number: "II"
     title: "Derived functions"
     pages: "64-99"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
@@ -84,7 +86,7 @@ contents:
     number: "X"
     title: "Curvature"
     pages: "394-455"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
@@ -113,13 +115,23 @@ contents:
     kind: appendix
     title: "Appendix. Numerical tables"
     pages: "616-618"
-    status: wanted
+    status: listed
   - id: index
     kind: appendix
     title: "Index"
     pages: "619-623"
     status: wanted
 editions:
+  - repo: https://github.com/porism-library/lamb-infinitesimal-calculus-1902
+    html: https://porism-library.github.io/lamb-infinitesimal-calculus-1902/
+    pdf: https://porism-library.github.io/lamb-infinitesimal-calculus-1902/lamb-infinitesimal-calculus-1902.pdf
+    made_with: worker
+    covers: [ch2, ch10, appendix]
+    review:
+      tier: ai-reviewed
+      release: 4dcae56
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-21"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/lamb-infinitesimal-calculus
     made_with: pdf-to-pretext
     covers: [ch1]
