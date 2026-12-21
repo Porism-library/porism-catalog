@@ -1,0 +1,20 @@
+id: bachelier-theorie-speculation-1900
+type: book
+title: "Théorie de la spéculation"
+authors: [L. Bachelier]
+published: {year: 1900, place: Paris, publisher: Gauthier-Villars}
+language: fr
+subjects: ["60", "91"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1900 in the scan (date printed on PDF p. 7; title page on PDF p. 11, its back on PDF p. 12); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: bachelier-theorie-de-la-speculation
+    sha256: 0bc8ceded20a5864d8ef696b774895aec318c077195cb20abc8026716a1f5acd
+    pages: 86
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

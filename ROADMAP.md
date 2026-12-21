@@ -32,6 +32,22 @@ Plans: [project plan](https://claude.ai/artifact/Tp4s8va6k3Dw7ZPheGqaVD) ·
 - Show "changed since review" when an edition has commits after its reviewed release.
 - Bring 1931 to 1963 works into scope, with renewal checks (NYPL records) and care for foreign works whose US
   copyright was restored.
+  - First candidates, with the date each enters the US public domain under the 95-year term. US-published items
+    may be free sooner if their copyright was never renewed; British and Dutch items had their US copyright
+    restored and run the full term.
+    - 1 January 2027: Ramsey, *The Foundations of Mathematics* (ed. Braithwaite, 1931; Braithwaite's editorial
+      text stays in UK copyright until 2060); Veblen, *Analysis Situs*, 2nd ed. (AMS Colloquium 5, 1931);
+      Birkhoff, "Proof of the ergodic theorem" (PNAS 17, 1931).
+    - 1 January 2028: R. L. Moore, *Foundations of Point Set Theory* (AMS Colloquium 13, 1932; first edition
+      only); von Neumann's mean ergodic theorem (PNAS 18, 1932); Church, "A set of postulates for the foundation
+      of logic" (Annals 33, 1932); Lewis and Langford, *Symbolic Logic* (1932).
+    - 1 January 2031: Erdős and Szekeres, "A combinatorial problem in geometry" (Compositio 2, 1935);
+      P. Hall, "On representatives of subsets" (J. LMS 10, 1935); Kleene and Rosser, "The inconsistency of
+      certain formal logics" (Annals 36, 1935).
+    - 1 January 2032: Church, "An unsolvable problem of elementary number theory" (Amer. J. Math. 58, 1936) and
+      "A note on the Entscheidungsproblem" (JSL 1, 1936); Post, "Finite combinatory processes—formulation 1"
+      (JSL 1, 1936); Turing, "On computable numbers" (Proc. LMS 42, 1936–37; 2032 or 2033 by issue date, and
+      already free in the UK since 2025).
 - Move search to Pagefind's newer Component UI.
 
 ## Editions

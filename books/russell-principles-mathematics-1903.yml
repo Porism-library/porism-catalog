@@ -1,0 +1,16 @@
+id: russell-principles-mathematics-1903
+type: book
+title: "The Principles of Mathematics"
+edition: "First edition"
+authors: [Bertrand Russell]
+published: {year: 1903, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["03", "00"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Published 1903. Use the first edition; the 1937 second edition adds a new introduction that is not in scope.
+scans: []
+status: wanted
+contents: []
+editions: []

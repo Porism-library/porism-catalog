@@ -1,0 +1,21 @@
+id: thompson-growth-form-1917
+type: book
+title: "On growth and form"
+authors: [D'Arcy Wentworth Thompson]
+published: {year: 1917, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["92"]
+identifiers: {oclc: '14786876'}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1917 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: ongrowthform1917thom
+    sha256: f450e2e4428c6c8a9a557887b7c477b891bd6a0118d7099ef38f8a2a10fe754b
+    pages: 820
+    note: MBLWHOI Library copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

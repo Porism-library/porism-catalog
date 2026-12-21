@@ -1,0 +1,21 @@
+id: american-journal-of-mathematics-1908-v30
+type: journal-volume
+title: "American Journal of Mathematics, Volume 30"
+periodical: {title: American Journal of Mathematics, volume: "30"}
+published: {year: 1908, place: Baltimore, publisher: Johns Hopkins Press}
+language: en
+subjects: ["03"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Volume 30 is dated 1908.
+scans: []
+status: wanted
+contents:
+  - id: russell-1908
+    kind: article
+    title: Mathematical Logic as Based on the Theory of Types
+    authors: [Bertrand Russell]
+    pages: "222-262"
+    status: wanted
+editions: []
