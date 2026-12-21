@@ -32,7 +32,10 @@ const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").
 export function inline(s) {
   return esc(s)
     .replace(/["\u201C]([^"\u201C\u201D]+)["\u201D]/g, "<q>$1</q>")
-    .replace(/(^|[\s(])['\u2018]([^'\u2018\u2019]+)['\u2019](?=$|[\s),.;:!?])/g, "$1<sq>$2</sq>");
+    .replace(/(^|[\s(])['\u2018]([^'\u2018\u2019]+)['\u2019](?=$|[\s),.;:!?])/g, "$1<sq>$2</sq>")
+    // PreTeXt's checks warn on Unicode dashes in text ("Axiome I\u2014V"), failing a book's validation.
+    .replace(/\u2014/g, "<mdash/>")
+    .replace(/\u2013/g, "<ndash/>");
 }
 const LANG = { en: "en-GB", de: "de-DE", fr: "fr-FR", la: "la", it: "it-IT", es: "es-ES" };
 

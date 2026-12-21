@@ -25,6 +25,15 @@ test("entry jobs name the book repository", () => {
     contents: [{ id: "ch1", kind: "chapter", title: "I", status: "wanted" }] };
   const [job] = buildQueue([book], { bookOrg: "porism-library" });
   assert.equal(job.repo, "porism-library/hardy-orders-infinity-1910");
+  // Parts and front matter PreTeXt makes have no file to transcribe, so no job.
+  const withParts = { ...book, contents: [{ id: "part1", kind: "part", title: "P", status: "wanted" },
+    { id: "toc", kind: "front-matter", title: "Contents", status: "wanted" }, ...book.contents] };
+  assert.deepEqual(buildQueue([withParts], { bookOrg: "porism-library" }).map((j) => j.job_id), ["hardy-orders-infinity-1910/ch1"]);
+});
+
+test("seeded titles use PreTeXt dashes", async () => {
+  const { inline } = await import("../scripts/book-skeleton.mjs");
+  assert.equal(inline("Axiome I\u2014V, pp. 1\u20133"), "Axiome I<mdash/>V, pp. 1<ndash/>3");
 });
 
 test("the skeleton has one file per entry, in the right part of the book", async () => {

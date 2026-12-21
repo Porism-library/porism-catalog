@@ -130,3 +130,8 @@ test("the merge bot merges only reviews handed in by a listed reviewer", () => {
   assert.equal(d.merge, false);
   assert.ok(d.reasons.some((r) => r.includes("reviewers.yml")));
 });
+
+test("pull request links compare owner and repository without case", async () => {
+  const { parsePr } = await import("../scripts/reviews.mjs");
+  assert.deepEqual(parsePr("https://github.com/Porism-library/Annals-X/pull/43"), { owner: "porism-library", repo: "annals-x", number: 43 });
+});

@@ -1,6 +1,7 @@
 // Loads the catalog's YAML files and derives what the site and the worker queue need.
 // Used by scripts/validate.mjs and by the site build (src/_data/catalog.js).
 import fs from "node:fs";
+import { entryElement } from "./book-skeleton.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
@@ -200,6 +201,10 @@ export function buildQueue(books, { bookOrg, figures = {} } = {}) {
       continue; // entry jobs wait for the survey
     }
     for (const e of b.contents) {
+      // A part is a division with no file of its own, and some front matter PreTeXt makes
+      // itself: neither is transcribed, so neither gets a job.
+      const el = entryElement(e);
+      if (!el || el === "part") continue;
       const entryBase = { ...base, ...(bookOrg ? { repo: `${bookOrg}/${b.id}` } : {}), entry_id: e.id, entry_type: e.kind, entry_title: e.title, page_range: e.pages || null, issue: e.issue ?? null };
       if (e.status === "wanted") jobs.push({ job_id: `${b.id}/${e.id}`, kind: "entry", depends_on: [], ...entryBase });
       if (e.status === "in-review") jobs.push({ job_id: `${b.id}/${e.id}/review`, kind: "review", depends_on: [], ...entryBase });
