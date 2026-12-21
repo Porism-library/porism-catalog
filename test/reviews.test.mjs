@@ -123,3 +123,10 @@ test("the bot never merges a pull request that touches .github/, or whose files 
   assert.match(mergeDecision({ ...g, files: null }).reasons.join(), /could not read which files/);
   assert.match(mergeDecision({ ...g, files: undefined }).reasons.join(), /could not read which files/);
 });
+
+test("the merge bot merges only reviews handed in by a listed reviewer", () => {
+  assert.equal(mergeDecision({ ...good(), reviewers: ["bob"] }).merge, true);
+  const d = mergeDecision({ ...good(), reviewers: ["someone-else"] });
+  assert.equal(d.merge, false);
+  assert.ok(d.reasons.some((r) => r.includes("reviewers.yml")));
+});

@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import { loadRaw } from "./lib.mjs";
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
-import { replay } from "./claims.mjs";
+import { replay, claimRule, LEASE_HOURS } from "./claims.mjs";
 import { mergeDecision, mergeComment, parsePr, MERGE_MARKER } from "./reviews.mjs";
 
 const JOB_MARKER = /<!-- porism-job: (\S+) -->/;
@@ -24,11 +24,11 @@ if (!issue || !issue.labels.some((l) => l.name === "job:review") || !jobId || !j
 }
 const [bookId, entryId] = jobId.split("/");
 const r = repoFromEnv();
-const { site } = loadRaw();
+const { site, reviewers } = loadRaw();
 const bookToken = process.env.BOOK_TOKEN || undefined;
 
 const comments = await issueComments(r, issue.number);
-const reviewClaim = replay(comments.filter((c) => !c.isBot), new Date()).state;
+const reviewClaim = replay(comments.filter((c) => !c.isBot), new Date(), LEASE_HOURS, claimRule("review", reviewers)).state;
 if (reviewClaim.status !== "submitted") {
   console.log(`#${issue.number}: ${reviewClaim.status}; nothing to merge.`);
   process.exit(0);
@@ -98,7 +98,7 @@ async function look() {
       pr = null;
     }
   }
-  return { pr, where, decision: mergeDecision({ job: { book_id: bookId, entry_id: entryId }, site, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains, files }) };
+  return { pr, where, decision: mergeDecision({ job: { book_id: bookId, entry_id: entryId }, site, reviewers, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains, files }) };
 }
 
 let { pr, where, decision } = await look();

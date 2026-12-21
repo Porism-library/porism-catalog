@@ -1,0 +1,9 @@
+# Accounts the bots trust.  Anyone may claim transcription jobs and open pull requests from
+# a fork, but only the accounts listed here can claim review jobs, and the merge bots merge
+# only work one of them vouches for: an entry whose review job one of them handed in, or a
+# figures pull request one of them handed in.  Anything else waits for a maintainer.
+#
+# This follows Tau Ceti, whose merge queue counts only reviews from its invited reviewers
+# team.  Membership is by invitation; adding a name is a pull request a maintainer merges.
+reviewers:
+  - znorwood2

@@ -27,7 +27,7 @@ if (!issue || !issue.labels.some((l) => l.name === "job:figures") || !m) {
 }
 const [, bookId, entryId] = m;
 const r = repoFromEnv();
-const { site } = loadRaw();
+const { site, reviewers } = loadRaw();
 const bookToken = process.env.BOOK_TOKEN || undefined;
 
 const comments = await issueComments(r, issue.number);
@@ -85,7 +85,7 @@ async function look() {
       pr = null;
     }
   }
-  const decision = figuresMergeDecision({ job: { book_id: bookId, entry_id: entryId || null }, site, claim, pr,
+  const decision = figuresMergeDecision({ job: { book_id: bookId, entry_id: entryId || null }, site, reviewers, claim, pr,
     defaultBranch, checkRuns, record, baseRecord, files });
   return { pr, where, decision };
 }
