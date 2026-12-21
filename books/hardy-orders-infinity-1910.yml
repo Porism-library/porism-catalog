@@ -92,6 +92,7 @@ contents:
 editions:
   - repo: https://github.com/porism-library/hardy-orders-infinity-1910
     html: https://porism-library.github.io/hardy-orders-infinity-1910/
+    pdf: https://porism-library.github.io/hardy-orders-infinity-1910/hardy-orders-infinity-1910.pdf
     made_with: worker
     covers: [preface, ch1, ch2, ch3, ch4, ch5, ch6, ch7, appendix-1, appendix-2, appendix-3]
     review:
