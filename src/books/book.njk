@@ -46,7 +46,7 @@ eleventyComputed:
     {% for ed in b.editions %}
       <li>
         <span class="badge tier-{{ ed.review.tier }}">{{ ed.tierLabel }}</span>
-        {% if ed.html %}<a href="{{ ed.html }}">Read online</a> · {% endif %}<a href="{{ ed.repo }}">Source</a>{% if ed.pdf %} · <a href="{{ ed.pdf }}">PDF</a>{% endif %}{% if b.reportForm and b.reportForm.startsWith(ed.repo) %} · <a href="{{ b.reportForm }}">Report a problem</a>{% endif %}
+        {% if ed.html %}<a href="{{ ed.html }}">Read online</a> · {% endif %}<a href="{{ ed.repo }}">Source</a>{% if ed.pdf %} · <a href="{{ ed.pdf }}">Download PDF</a>{% endif %}{% if b.reportForm and b.reportForm.startsWith(ed.repo) %} · <a href="{{ b.reportForm }}">Report a problem</a>{% endif %}
         <span class="muted">Made with {{ ed.made_with }}{% if ed.review.release %}; review covers release {{ ed.review.release }}{% endif %}{% if ed.figures %}; {{ ed.figures.redrawn }} of {{ ed.figures.count }} figures redrawn{% endif %}.</span>
       </li>
     {% endfor %}
