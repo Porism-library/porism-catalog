@@ -28,6 +28,11 @@ test("each file is current, added, updated by the template, or edited here", () 
 });
 
 test("the book's own web settings are read from its files and kept", () => {
+  // A book with parts: publication.ptx says each level one higher (divisions 3); older files did not.
+  assert.equal(bookSettings("", '<chunking level="2"/><divisions level="3"/>').chunking, 1);
+  assert.equal(bookSettings("", '<chunking level="3"/><divisions level="3"/>').chunking, 2);
+  assert.equal(bookSettings("", '<chunking level="1"/><divisions level="2"/>').chunking, 1);
+  assert.equal(bookSettings("", '<chunking level="2"/><divisions level="2"/>').chunking, 2);
   assert.deepEqual(bookSettings('<target name="web" format="html" xsl="porism-html.xsl"><stringparams porism.chapter-toc="titled"/>', '<chunking level="1"/>'),
     { chunking: 1, sectionList: "titled" });
   assert.deepEqual(bookSettings('<target name="web" format="html" xsl="porism-html.xsl">', '<chunking level="1"/>'), { chunking: 1, sectionList: "no" });

@@ -70,8 +70,13 @@ export function planSync(want, repoBlobs, manifest) {
 // The book's own settings, as its project.ptx and publication.ptx say them; null where a file
 // does not say (the survey's choice is used then).  A web target that already uses
 // porism-html.xsl without porism.chapter-toc has the stylesheet's default, "no".
+// In a book with parts every PreTeXt level is one higher (levelsFor in book-skeleton.mjs); a
+// publication.ptx written that way says divisions level 3.  Older ones in books with parts said
+// divisions 2 and meant the chunking level as if there were no parts, so it is read as is.
 export function bookSettings(projectPtx, publicationPtx) {
-  const level = /<chunking\s+level="(\d)"/.exec(publicationPtx || "")?.[1];
+  const shifted = /<divisions\s+level="3"/.test(publicationPtx || "");
+  const raw = /<chunking\s+level="(\d)"/.exec(publicationPtx || "")?.[1];
+  const level = raw && shifted ? String(Number(raw) - 1) : raw;
   const toc = /porism\.chapter-toc="(\w+)"/.exec(projectPtx || "")?.[1];
   return {
     chunking: level === "1" ? 1 : level ? 2 : null,
