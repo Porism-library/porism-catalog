@@ -31,8 +31,7 @@ contents:
     number: "I"
     title: Continuity
     pages: "5-8"
-    status: in-progress
-    note: Art. 4, Perimeter of a Circle, drafted with two figures redrawn in PreFigure.
+    status: wanted
   - id: ch2
     kind: chapter
     number: "II"

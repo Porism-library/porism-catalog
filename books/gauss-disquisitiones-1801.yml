@@ -39,8 +39,7 @@ contents:
     number: "Sectio Prima"
     title: De numerorum congruentia in genere
     pages: "1-4"
-    status: in-progress
-    note: Articles 1 to 5 drafted, every line read on the image.
+    status: wanted
   - id: sectio2
     kind: chapter
     number: "Sectio secunda"

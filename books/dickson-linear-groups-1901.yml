@@ -46,8 +46,7 @@ contents:
     number: "I"
     title: Definition and Properties of Finite Fields
     pages: "3-4"
-    status: in-progress
-    note: Articles 1 to 4 drafted.
+    status: wanted
   - id: ch2
     kind: chapter
     number: "II"

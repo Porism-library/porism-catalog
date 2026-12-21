@@ -34,8 +34,7 @@ contents:
     number: "I"
     title: L'intégrale avant Riemann
     pages: "1-7"
-    status: in-progress
-    note: Article I, L'intégration des fonctions continues, drafted with Fig. 1 redrawn in PreFigure.
+    status: wanted
   - id: ch2
     kind: chapter
     number: "II"
