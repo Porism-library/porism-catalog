@@ -240,7 +240,8 @@ fs.writeFileSync(path.join(ROOT, "figures.json"), JSON.stringify(figureStatuses,
 fs.writeFileSync(path.join(ROOT, "extra-jobs.json"), JSON.stringify([...reportQueue, ...reviews], null, 2));
 console.log(`${queue.length} jobs (${reportQueue.length} from readers' reports) and ${reviews.length} review job(s); claims.json written`);
 
-// A volume whose last entry has merged gets its listing pull request (scripts/listing.mjs).
+// Entries transcribed and merged in their book repository get a listing pull request
+// (scripts/listing.mjs); after a volume's rights sign-off the sync merges them itself.
 // It needs the organization App's token: the workflow's own token cannot read private book
 // repositories, and a pull request it opens would not run the catalog's checks.
 if (!dryRun && process.env.BOOK_TOKEN) {
