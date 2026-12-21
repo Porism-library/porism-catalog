@@ -1,0 +1,273 @@
+book_id: annalen-der-physik-1905-v17-5
+surveyed: '2026-12-21T05:19:16Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.75
+  tokens:
+  minutes: 8.9
+scan:
+  provider: internet-archive
+  provider_id: sim_annalen-der-physik_1905_17_5
+  file: sim_annalen-der-physik_1905_17_5.pdf
+  sha256: fc81b533b7f2679b4583235f351052493cedcaf147ed8e6e39f3ee0a276540f3
+  bytes: 44161345
+  url: https://archive.org/download/sim_annalen-der-physik_1905_17_5/sim_annalen-der-physik_1905_17_5.pdf
+ocr:
+  prose_pages: 257
+  median_prose_confidence: 94.3
+  weak_pages:
+    - 206
+    - 207
+    - 268
+checks:
+  facts:
+    page_numbers_found: 220 of 240
+    page_numbers_not_found:
+      - 5
+      - 6
+      - 8
+      - 9
+      - 11
+      - 13
+      - 17
+      - 21
+      - 22
+      - 30
+      - 34
+      - 54
+      - 67
+      - 72
+      - 74
+      - 76
+      - 132
+      - 146
+      - 229
+      - 236
+    conventions: 5
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: titled
+    entries: 15
+    figures: 55
+    uncertain: 7
+  warnings: []
+pdf_pages: 271
+title_page: 1
+contents_pages: [2]
+page_map:
+  # PDF 1-2 are the issue's wrapper (front cover; inside cover with the Inhalt, printed "II");
+  # PDF 3-4 and 271 are black microfilm frames; PDF 245-246 are Tafel V and its blank verso;
+  # PDF 247-270 are the publisher's advertisement leaves (wrapper, roman III-XXVII).
+  # None of these belongs to a segment.
+  - {pdf_first: 5, pdf_last: 244, printed_first: "781", style: arabic}
+contents:
+  - id: ewers-1905
+    kind: article
+    number: "1"
+    title: "Die Spitzenentladung in ein- und zweiatomigen Gasen"
+    authors: ["P. Ewers"]
+    pages: "781-860"
+    pdf_pages: "5-84"
+    note: "First page (781) carries the volume head 'Annalen der Physik. Vierte Folge. Band 17' and no page number. Dated München, 30. November 1904; Eingegangen 1. Juni 1905."
+  - id: madelung-1905
+    kind: article
+    number: "2"
+    title: "Über Magnetisierung durch schnellverlaufende Ströme und die Wirkungsweise des Rutherford-Marconischen Magnetdetektors"
+    authors: ["E. Madelung"]
+    pages: "861-890"
+    pdf_pages: "85-114"
+    note: "Göttingen dissertation (footnote on p. 861); Eingegangen 2. August 1905."
+  - id: einstein-1905
+    kind: article
+    number: "3"
+    title: "Zur Elektrodynamik bewegter Körper"
+    authors: ["A. Einstein"]
+    pages: "891-921"
+    pdf_pages: "115-145"
+    note: "Two parts (I. Kinematischer Teil, II. Elektrodynamischer Teil), §§ 1-10. Bern, Juni 1905; Eingegangen 30. Juni 1905."
+  - id: greinacher-1905
+    kind: article
+    number: "4"
+    title: "Über eine an dünnen Isolatorschichten beobachtete Erscheinung"
+    authors: ["H. Greinacher", "K. Herrmann"]
+    pages: "922-934"
+    pdf_pages: "146-158"
+  - id: reiger-1905
+    kind: article
+    number: "5"
+    title: "Lichtelektrische Zerstreuung an Isolatoren bei Atmosphärendruck"
+    authors: ["R. Reiger"]
+    pages: "935-946"
+    pdf_pages: "159-170"
+    note: "Subtitle: (Auszug aus einem Kapitel meiner Erlanger Habilitationsschrift.)"
+  - id: reiger-1905-2
+    kind: article
+    number: "6"
+    title: "Über das Verhältnis ε/μ bei Kathodenstrahlen verschiedenen Ursprunges"
+    authors: ["R. Reiger"]
+    pages: "947-959"
+    pdf_pages: "171-183"
+    note: "Subtitle: (Auszug aus einem Kapitel meiner Erlanger Habilitationsschrift.) The title's ratio is printed with Greek ε/μ."
+  - id: aschkinass-1905
+    kind: article
+    number: "7"
+    title: "Die Wärmestrahlung der Metalle"
+    authors: ["E. Aschkinass"]
+    pages: "960-976"
+    pdf_pages: "184-200"
+  - id: warburg-1905
+    kind: article
+    number: "8"
+    title: "Über die Reflexion der Kathodenstrahlen an dünnen Metallblättchen. Nach Versuchen von S. Williams mitgeteilt"
+    authors: ["E. Warburg"]
+    pages: "977-985"
+    pdf_pages: "201-209"
+    note: "Heading: 'Nach Versuchen von S. Williams mitgeteilt von E. Warburg'; running head 'S. Williams u. E. Warburg'. '(Der Berl. Akad. vorgelegt am 27. April 1905.)' PDF 208 (p. 984) is a table set sideways."
+  - id: olszewski-1905
+    kind: article
+    number: "9"
+    title: "Ein Beitrag zur Bestimmung des kritischen Punktes des Wasserstoffs"
+    authors: ["K. Olszewski"]
+    pages: "986-993"
+    pdf_pages: "210-217"
+    note: "(Aus dem „Bulletin International de l'Académie des Sciences de Cracovie“, Juli 1905.)"
+  - id: olszewski-1905-2
+    kind: article
+    number: "10"
+    title: "Weitere Versuche, das Helium zu verflüssigen"
+    authors: ["K. Olszewski"]
+    pages: "994-998"
+    pdf_pages: "218-222"
+    note: "(Aus dem Bulletin International de l'Académie des Sciences de Cracovie, Juli 1905.)"
+  - id: wiersch-1905
+    kind: article
+    number: "11"
+    title: "Über die Deutlichkeit akustischer Reproduktionen unter dem Einfluß der Eigentöne, sowie über Membranen zur möglichst deutlichen Wiedergabe der Sprache"
+    authors: ["Edmund Wiersch"]
+    pages: "999-1004"
+    pdf_pages: "223-228"
+  - id: himstedt-1905
+    kind: article
+    number: "12"
+    title: "Über die Bildung von Helium aus der Radiumemanation"
+    authors: ["F. Himstedt", "G. Meyer"]
+    pages: "1005-1008"
+    pdf_pages: "229-232"
+    note: "(Aus Freib. Ber. 16. p. 13. 1905.)"
+  - id: kahlbaum-1905
+    kind: article
+    number: "13"
+    title: "Notiz über die verzerrten Bilder, welche durch Radiumbromid auf der photographischen Platte hervorgerufen werden"
+    authors: ["Georg W. A. Kahlbaum"]
+    pages: "1009-1011"
+    pdf_pages: "233-235"
+    note: "(Hierzu Taf. V.) The plate is bound at the end of the Heft: PDF 245 (Tafel V, 'Annalen der Physik, IV. Folge, Band 17. Taf. V.', signed G. W. A. Kahlbaum), blank verso PDF 246. Basel, 6. Juni 1905."
+  - id: forch-1905
+    kind: article
+    number: "14"
+    title: "Das Molekularvolum des gelösten Naphtalins"
+    authors: ["Carl Forch"]
+    pages: "1012-1017"
+    pdf_pages: "236-241"
+  - id: nernst-1905
+    kind: article
+    number: "15"
+    title: "Zur Bestimmung der Gefrierpunkte verdünnter Lösungen (Antwort an Hrn. Meyer-Wildermann)"
+    authors: ["W. Nernst", "H. Hausrath"]
+    pages: "1018-1020"
+    pdf_pages: "242-244"
+    note: "p. 1020 ends the Heft (printer's line 'Druck von Metzger & Wittig in Leipzig')."
+notation:
+  - "Language German of 1905, set in roman (Antiqua) type with ß: daß, muß, Einfluß; Theorie, Funktion, Koordinaten, Konstante; abbreviations bez. (beziehungsweise), Hr./Hrn., l. c., vgl., Proz.; decimal comma (0,53, 2,5.10^{-8})."
+  - "Emphasis is by italics; personal names in the text are letter-spaced (gesperrt), e.g. 'Lummer und Pringsheim' (PDF 197), 'Maxwell-Hertz' (PDF 131). Keep the spacing as emphasis of names only, not as a semantic emphasis."
+  - "Each article heading: number with period, bold-italic title, 'von' + author in italic spaced type (PDF 5, 115). Running heads: author on even pages, short title on odd pages."
+  - "Footnotes numbered 1), 2) ... afresh on each page, set at the foot; citations in the form 'Wied. Ann. 67. p. 846. 1899.' and 'Ann. d. Phys. 17. p. 123. 1905.' (volume in bold)."
+  - 'Einstein: sections "§ 1." ... "§ 10." with italic-bold titles, grouped as "I. Kinematischer Teil" and "II. Elektrodynamischer Teil"; cross-references "in § 3", "gemäß § 1". Speed of light is V (capital italic), velocity v (small italic), \beta = 1/\sqrt{1-(v/V)^2}; field components X, Y, Z and L, M, N; primes for moving-system quantities (x′, \nu′); Greek \xi, \eta, \zeta, \tau for moving coordinates (PDF 124). Few numbered displays; the Maxwell-Hertz system is not numbered; the equations of motion are labelled (A) (PDF 142-143).'
+  - 'Madelung: numbered paragraphs "1.", "2." ... in bold at the start of a paragraph; equations numbered (1)-(4) at left (PDF 102-103); Fraktur letters for magnetic quantities: \mathfrak{H} field, \mathfrak{B} induction, probably \mathfrak{J} magnetization (PDF 103; see uncertain).'
+  - "Ewers: formulas labelled with roman numerals at left, (I), (II), (III), (IIIa) (PDF 41, 77, 81-82); 'Gesetz I von p. 815' etc.; subsections 'a) Positive Entladung', 'b) Negative Entladung'; many tables 'Tabelle 1'...'Tabelle 31' with powers of ten as '1,25.10^{-8}' (centred-dot multiplication printed as a period)."
+  - "Greinacher-Herrmann, Warburg and Wiersch use '§ 1.', '§ 2.' paragraph numbers; Aschkinass numbers equations (1)-(21) at left (PDF 184-200)."
+  - 'Temperatures printed "+18°", "−189°"; pressures "p = 721 mm"; units in roman: Volt, Amp., mm Hg, Dynen/cm^2, \mu for micron (Warburg, Aschkinass).'
+  - 'Multiplication is often shown with a raised or low dot or a period between letters: "w . b . \mathfrak{H}_w" (PDF 103), "k . \mathfrak{H}_w".'
+conventions:
+  - {glyphs: "v / ν", rule: "Italic Latin v (velocity) is round at the bottom with a curl at the top right; Greek ν (frequency, Einstein § 7) comes to a point at the bottom with a hooked left stem. Both stand in ν' = ν (1 − cos φ · v/V)/√(1 − (v/V)²) on PDF 135.", latex: 'v, \nu', reference_pdf_pages: [135, 136], settled: true, crops: [{pdf_page: 135, box: [238, 872, 200, 46], shows: '\nu'' = \nu \frac{1 - \cos\varphi \frac{v}{V}}{\cdots}'}, {pdf_page: 124, box: [300, 328, 330, 52], shows: '\eta = V\tau = aV\left(t - \frac{v}{V^2 - v^2}x''\right)'}]}
+  - {glyphs: "V / v", rule: "Einstein's light speed V is a capital italic V (cap height, sharp serifs, no curl); velocity v is x-height with a curl. Never write c for V.", latex: 'V, v', reference_pdf_pages: [124], settled: true, crops: [{pdf_page: 124, box: [300, 328, 330, 52], shows: '\eta = V\tau = aV\left(t - \frac{v}{V^2 - v^2}x''\right)'}]}
+  - {glyphs: "ε / e / ∈", rule: "The charge of the electron (Einstein § 10) and the ratio ε/μ (Reiger) are a Greek epsilon of the two-bowl form (like a reversed 3), not a Latin e and never the element sign ∈.", latex: '\varepsilon', reference_pdf_pages: [143, 171], settled: true, crops: [{pdf_page: 143, box: [262, 188, 250, 44], shows: '= \varepsilon\beta\left(Y - \frac{v}{V}N\right) = \varepsilon Y'''}]}
+  - {glyphs: "φ / ϕ", rule: "Einstein's function φ(v) and angle φ are printed in the open, looped form.", latex: '\varphi', reference_pdf_pages: [124, 135], settled: true, crops: [{pdf_page: 124, box: [300, 590, 210, 90], shows: '\tau = \varphi(v)\beta(t - \cdots),\ \xi = \varphi(v)\beta(x - \cdots),\ \eta = \varphi(v)y'}]}
+  - {glyphs: "Fraktur H, B (J)", rule: "Madelung writes field and induction in Fraktur H (with subscript w for the eddy-current field) and Fraktur B, probably also Fraktur J; Latin italic k, w, b, a stand beside them.", latex: '\mathfrak{H}, \mathfrak{B}, \mathfrak{J}', reference_pdf_pages: [103], settled: true, crops: [{pdf_page: 103, box: [205, 292, 190, 50], shows: '\frac{d\mathfrak{B}}{dt} = -k\,.\,\mathfrak{H}_w'}]}
+html_chunking: {level: 1, section_list: titled, reason: "journal issue: one page per article"}
+figures:
+  - {entry: ewers-1905, pdf_page: 14, label: "Fig. 1", caption: "apparatus drawing (no caption)"}
+  - {entry: ewers-1905, pdf_page: 16, label: "Fig. 2", caption: "apparatus drawing (no caption)"}
+  - {entry: ewers-1905, pdf_page: 17, label: "Fig. 3", caption: "apparatus drawing (no caption)"}
+  - {entry: ewers-1905, pdf_page: 30, label: "Fig. 4", caption: "apparatus drawing (no caption)"}
+  - {entry: ewers-1905, pdf_page: 32, label: "Fig. 5", caption: "apparatus drawing (no caption)"}
+  - {entry: ewers-1905, pdf_page: 38, label: "Fig. 6", caption: "Helium (Minimalpotentiale M)"}
+  - {entry: ewers-1905, pdf_page: 46, label: "Fig. 7", caption: "Helium + bei 18° (Stromcharakteristiken)"}
+  - {entry: ewers-1905, pdf_page: 47, label: "Fig. 8", caption: "Helium + bei 485 mm"}
+  - {entry: ewers-1905, pdf_page: 49, label: "Fig. 9", caption: "Helium + bei 167 mm"}
+  - {entry: ewers-1905, pdf_page: 49, label: "Fig. 10", caption: "Helium + bei 49 mm"}
+  - {entry: ewers-1905, pdf_page: 52, label: "Fig. 11", caption: "Helium − bei 18° (Stromcharakteristiken)"}
+  - {entry: ewers-1905, pdf_page: 55, label: "Fig. 12", caption: "Argon (Minimalpotentiale M)"}
+  - {entry: ewers-1905, pdf_page: 60, label: "Fig. 13", caption: "Wasserstoff und Stickstoff bei 18° (Minimalpotentiale M)"}
+  - {entry: ewers-1905, pdf_page: 62, label: "Fig. 14", caption: "Wasserstoff + bei 18° (Stromcharakteristiken)"}
+  - {entry: ewers-1905, pdf_page: 67, label: "Fig. 15", caption: "Wasserstoff + bei 18° (Stromcharakteristiken)"}
+  - {entry: ewers-1905, pdf_page: 68, label: "Fig. 16", caption: "Wasserstoff bei − 189° (Stromcharakteristiken)"}
+  - {entry: ewers-1905, pdf_page: 68, label: "Fig. 17", caption: "Wasserstoff bei 97 mm"}
+  - {entry: ewers-1905, pdf_page: 70, label: "Fig. 18", caption: "Wasserstoff − bei +18° (Stromcharakteristiken)"}
+  - {entry: ewers-1905, pdf_page: 70, label: "Fig. 19", caption: "Wasserstoff − bei 703 mm"}
+  - {entry: ewers-1905, pdf_page: 75, label: "Fig. 20", caption: "Stickstoff + bei − 189° (Stromcharakteristiken)"}
+  - {entry: madelung-1905, pdf_page: 89, label: "Fig. 1", caption: "magnetization curve (no caption)"}
+  - {entry: madelung-1905, pdf_page: 90, label: "Fig. 2", caption: "magnetization curve (no caption)"}
+  - {entry: madelung-1905, pdf_page: 92, label: "Fig. 3", caption: "Braun tube (no caption)"}
+  - {entry: madelung-1905, pdf_page: 92, label: "Fig. 4", caption: "screen (no caption)"}
+  - {entry: madelung-1905, pdf_page: 93, label: "Fig. 5", caption: "coil arrangement (no caption)"}
+  - {entry: madelung-1905, pdf_page: 93, label: "Fig. 6", caption: "coil arrangement (no caption)"}
+  - {entry: madelung-1905, pdf_page: 95, label: "Fig. 7", caption: "apparatus (no caption)"}
+  - {entry: madelung-1905, pdf_page: 95, label: "Fig. 8", caption: "contacts (no caption)"}
+  - {entry: madelung-1905, pdf_page: 96, label: "Fig. 9", caption: "circuit diagram (no caption)"}
+  - {entry: madelung-1905, pdf_page: 97, label: "Fig. 10", caption: "curves (no caption)"}
+  - {entry: madelung-1905, pdf_page: 98, label: "Fig. 11", caption: "curves (no caption)"}
+  - {entry: madelung-1905, pdf_page: 99, label: "Fig. 12", caption: "curves (no caption)"}
+  - {entry: madelung-1905, pdf_page: 103, label: "Fig. 13", caption: "constructed curves 1, 2, 3 (no caption)"}
+  - {entry: madelung-1905, pdf_page: 105, label: "Fig. 14", caption: "curves (no caption)"}
+  - {entry: madelung-1905, pdf_page: 106, label: "Fig. 15", caption: "hysteresis curves (no caption)"}
+  - {entry: madelung-1905, pdf_page: 107, label: "Fig. 16", caption: "oscillation curve (no caption)"}
+  - {entry: madelung-1905, pdf_page: 108, label: "Fig. 17", caption: "curves (no caption)"}
+  - {entry: madelung-1905, pdf_page: 109, label: "Fig. 18", caption: "curves (no caption)"}
+  - {entry: madelung-1905, pdf_page: 109, label: "Fig. 19", caption: "curves (no caption)"}
+  - {entry: madelung-1905, pdf_page: 110, label: "Fig. 20", caption: "curves (no caption)"}
+  - {entry: madelung-1905, pdf_page: 110, label: "Fig. 21", caption: "curves (no caption)"}
+  - {entry: madelung-1905, pdf_page: 111, label: "Fig. 22", caption: "circuit diagram (no caption)"}
+  - {entry: madelung-1905, pdf_page: 113, label: "Fig. 23", caption: "graph against amplitude (no caption)"}
+  - {entry: greinacher-1905, pdf_page: 149, label: "Fig. 1", caption: "discharge curves (no caption)"}
+  - {entry: greinacher-1905, pdf_page: 152, label: "Fig. 2", caption: "apparatus (no caption)"}
+  - {entry: reiger-1905, pdf_page: 160, label: "Fig. 1", caption: "circuit diagram (no caption)"}
+  - {entry: reiger-1905, pdf_page: 167, label: "Fig. 2", caption: "current against potential (no caption)"}
+  - {entry: reiger-1905-2, pdf_page: 173, label: "Fig. 1", caption: "tube diagram (no caption)"}
+  - {entry: reiger-1905-2, pdf_page: 179, label: "Fig. 2", caption: "discharge tube (no caption)"}
+  - {entry: aschkinass-1905, pdf_page: 197, label: "", caption: "unnumbered, uncaptioned graph: energy distribution of platinum at 802°-1845° against wavelength 0-5 μ"}
+  - {entry: warburg-1905, pdf_page: 202, label: "Fig. 1", caption: "apparatus, with a printed key of letters"}
+  - {entry: warburg-1905, pdf_page: 203, label: "Fig. 2", caption: "spectra regions (small boxed diagram)"}
+  - {entry: warburg-1905, pdf_page: 206, label: "Kurve 1-4", caption: "Kurve 1. Entladungspotential 16500 Volt; Kurven 2-4 with Blättchendicke = 0,53 μ (four graphs)"}
+  - {entry: warburg-1905, pdf_page: 207, label: "Kurve 5-9", caption: "Kurven 5-9, Entladungspotential 16500-27800 Volt, Blättchendicke 0,53-2,55 μ (five graphs)"}
+  - {entry: kahlbaum-1905, pdf_page: 245, label: "Taf. V", caption: "photographic plate (radiographs of objects: a key, rings, discs), signed G. W. A. Kahlbaum"}
+scan_problems:
+  - {pdf_page: 3, problem: "Black microfilm frame (no page); also PDF 4 and 271."}
+  - {pdf_page: 1, problem: "Front wrapper with library stamp ('Michigan State Normal College'); dark and low-contrast at the edges."}
+  - {pdf_page: 246, problem: "Blank verso of Tafel V."}
+  - {pdf_page: 267, problem: "Advertisement leaves out of order and partly repeated: XXII (PDF 266) is followed by XXV (PDF 267); PDF 268 is a second Max Kohl page that looks like a re-shot or variant of XXII; XXIII-XXIV are absent. Wrapper material only; no article affected."}
+  - {pdf_page: 47, problem: "Low OCR confidence on table and graph pages throughout Ewers (e.g. PDF 42-47, 60-68) and on Einstein's formula pages (e.g. PDF 140); read numbers and mathematics from the image."}
+  - {pdf_page: 208, problem: "Table printed sideways (rotated 90°); the text layer reads it badly."}
+uncertain:
+  - {pdf_page: 124, what: "Glyph census covers only the pairs listed; a / α, u / υ, o / σ, x / χ, w / ω and k / κ were not checked side by side. Transcribers should settle any such instance on the image of their own article."}
+  - {pdf_page: 103, what: "Madelung's third Fraktur letter (OCR '3' in '3 = (… + …)') is taken to be Fraktur J, magnetization; not zoomed. Check on the image."}
+  - {pdf_page: 2, what: "Inhalt is on the inside front cover (printed page II), part of the wrapper; it is recorded as the contents page but kept out of the page map."}
+  - {pdf_page: 202, what: "Warburg article: the heading credits experiments by S. Williams and authorship to E. Warburg; only Warburg is listed as author (running head names both)."}
+  - {pdf_page: 89, what: "Madelung's and Ewers' apparatus figures carry only a 'Fig. n' label; the descriptive captions given here for uncaptioned figures are my descriptions from contact sheets, not printed text."}
+  - {pdf_page: 203, what: "Warburg Fig. 2 is small; label read from contact sheet and text ('Spektren I und II (Fig. 2)')."}
+  - {pdf_page: 206, what: "Warburg's unit after Blättchendicke is read by OCR as 'u'; by context it is μ (micron). Not zoomed."}
+summary: "Heft 5 of Annalen der Physik, 4. Folge, Band 17 (1905), pp. 781-1020, with Einstein's 'Zur Elektrodynamik bewegter Körper' (pp. 891-921); 15 articles, plus Tafel V for Kahlbaum and the wrapper with its Inhalt and advertisements. A microfilm scan, complete and in order for the text pages (PDF 5-244 = pp. 781-1020 with no gaps); only the advertisement leaves are disordered."

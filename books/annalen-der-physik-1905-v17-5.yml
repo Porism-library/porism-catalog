@@ -13,7 +13,133 @@ scans:
   - provider: internet-archive
     provider_id: sim_annalen-der-physik_1905_17_5
     note: "Scanned from microfilm. One issue (the year's tenth Heft), which holds Einstein's \"Zur Elektrodynamik bewegter Körper\" (pp. 891-921)."
-survey: {done: false}
+    sha256: fc81b533b7f2679b4583235f351052493cedcaf147ed8e6e39f3ee0a276540f3
+    pages: 271
+    quality: {gate: pass}
+survey: {done: true, issue: 245}
 status: scan-ready
-contents: []
+contents:
+  - id: ewers-1905
+    kind: article
+    number: "1"
+    title: "Die Spitzenentladung in ein- und zweiatomigen Gasen"
+    authors:
+      - "P. Ewers"
+    pages: "781-860"
+    status: wanted
+  - id: madelung-1905
+    kind: article
+    number: "2"
+    title: "Über Magnetisierung durch schnellverlaufende Ströme und die Wirkungsweise des Rutherford-Marconischen Magnetdetektors"
+    authors:
+      - "E. Madelung"
+    pages: "861-890"
+    status: wanted
+  - id: einstein-1905
+    kind: article
+    number: "3"
+    title: "Zur Elektrodynamik bewegter Körper"
+    authors:
+      - "A. Einstein"
+    pages: "891-921"
+    status: wanted
+  - id: greinacher-1905
+    kind: article
+    number: "4"
+    title: "Über eine an dünnen Isolatorschichten beobachtete Erscheinung"
+    authors:
+      - "H. Greinacher"
+      - "K. Herrmann"
+    pages: "922-934"
+    status: wanted
+  - id: reiger-1905
+    kind: article
+    number: "5"
+    title: "Lichtelektrische Zerstreuung an Isolatoren bei Atmosphärendruck"
+    authors:
+      - "R. Reiger"
+    pages: "935-946"
+    status: wanted
+  - id: reiger-1905-2
+    kind: article
+    number: "6"
+    title: "Über das Verhältnis ε/μ bei Kathodenstrahlen verschiedenen Ursprunges"
+    authors:
+      - "R. Reiger"
+    pages: "947-959"
+    status: wanted
+  - id: aschkinass-1905
+    kind: article
+    number: "7"
+    title: "Die Wärmestrahlung der Metalle"
+    authors:
+      - "E. Aschkinass"
+    pages: "960-976"
+    status: wanted
+  - id: warburg-1905
+    kind: article
+    number: "8"
+    title: "Über die Reflexion der Kathodenstrahlen an dünnen Metallblättchen. Nach Versuchen von S. Williams mitgeteilt"
+    authors:
+      - "E. Warburg"
+    pages: "977-985"
+    status: wanted
+  - id: olszewski-1905
+    kind: article
+    number: "9"
+    title: "Ein Beitrag zur Bestimmung des kritischen Punktes des Wasserstoffs"
+    authors:
+      - "K. Olszewski"
+    pages: "986-993"
+    status: wanted
+  - id: olszewski-1905-2
+    kind: article
+    number: "10"
+    title: "Weitere Versuche, das Helium zu verflüssigen"
+    authors:
+      - "K. Olszewski"
+    pages: "994-998"
+    status: wanted
+  - id: wiersch-1905
+    kind: article
+    number: "11"
+    title: "Über die Deutlichkeit akustischer Reproduktionen unter dem Einfluß der Eigentöne, sowie über Membranen zur möglichst deutlichen Wiedergabe der Sprache"
+    authors:
+      - "Edmund Wiersch"
+    pages: "999-1004"
+    status: wanted
+  - id: himstedt-1905
+    kind: article
+    number: "12"
+    title: "Über die Bildung von Helium aus der Radiumemanation"
+    authors:
+      - "F. Himstedt"
+      - "G. Meyer"
+    pages: "1005-1008"
+    status: wanted
+  - id: kahlbaum-1905
+    kind: article
+    number: "13"
+    title: "Notiz über die verzerrten Bilder, welche durch Radiumbromid auf der photographischen Platte hervorgerufen werden"
+    authors:
+      - "Georg W. A. Kahlbaum"
+    pages: "1009-1011"
+    status: wanted
+  - id: forch-1905
+    kind: article
+    number: "14"
+    title: "Das Molekularvolum des gelösten Naphtalins"
+    authors:
+      - "Carl Forch"
+    pages: "1012-1017"
+    status: wanted
+  - id: nernst-1905
+    kind: article
+    number: "15"
+    title: "Zur Bestimmung der Gefrierpunkte verdünnter Lösungen (Antwort an Hrn. Meyer-Wildermann)"
+    authors:
+      - "W. Nernst"
+      - "H. Hausrath"
+    pages: "1018-1020"
+    status: wanted
 editions: []
