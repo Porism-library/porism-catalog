@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: "Heft 5 of Band 17 was issued on 26 September 1905 (cover: \"Ausgegeben am 26. September 1905\")."
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: sim_annalen-der-physik_1905_17_5
@@ -17,7 +19,7 @@ scans:
     pages: 271
     quality: {gate: pass}
 survey: {done: true, issue: 245}
-status: scan-ready
+status: listed
 contents:
   - id: ewers-1905
     kind: article
@@ -42,7 +44,7 @@ contents:
     authors:
       - "A. Einstein"
     pages: "891-921"
-    status: wanted
+    status: listed
   - id: greinacher-1905
     kind: article
     number: "4"
@@ -142,4 +144,14 @@ contents:
       - "H. Hausrath"
     pages: "1018-1020"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/annalen-der-physik-1905-v17-5
+    html: https://porism-library.github.io/annalen-der-physik-1905-v17-5/
+    pdf: https://porism-library.github.io/annalen-der-physik-1905-v17-5/annalen-der-physik-1905-v17-5.pdf
+    made_with: worker
+    covers: [einstein-1905]
+    review:
+      tier: ai-reviewed
+      release: cf04330
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-21"
