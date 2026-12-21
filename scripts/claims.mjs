@@ -26,9 +26,21 @@ export function parseCommand(body) {
 // honestly in between.
 export const commandTime = (c) => (c.updated_at && c.updated_at !== c.created_at ? c.updated_at : c.created_at);
 
+// Who may claim a job.  Review jobs are for the accounts in reviewers.yml only, so a
+// stranger can neither review an entry nor sit on its review job; any other job is open to
+// all.  Returns null when anyone may claim.
+export function claimRule(kindOrLabels, reviewers = []) {
+  const isReview = Array.isArray(kindOrLabels) ? kindOrLabels.includes("job:review") : kindOrLabels === "review";
+  if (!isReview) return null;
+  const set = new Set(reviewers.map((u) => String(u).toLowerCase()));
+  return (user) => set.has(String(user).toLowerCase());
+}
+export const NOT_A_REVIEWER = "refused: review jobs are for the reviewers listed in reviewers.yml";
+
 // comments: [{ user: "login", body: "...", created_at: ISO string, updated_at?: ISO string }] in any order.
-// now: a Date. Returns the claim state at `now` and a log of what each command did.
-export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS) {
+// now: a Date. canClaim: null, or a function of a login (see claimRule).
+// Returns the claim state at `now` and a log of what each command did.
+export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS, canClaim = null) {
   const lease = leaseHours * HOUR;
   const sorted = comments.map((c) => ({ ...c, created_at: commandTime(c) }))
     .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
@@ -47,7 +59,9 @@ export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS) {
     const mine = state.by === c.user;
     switch (cmd.verb) {
       case "claim":
-        if (state.status === "open") {
+        if (canClaim && !canClaim(c.user)) {
+          log.push({ at: c.created_at, user: c.user, result: NOT_A_REVIEWER });
+        } else if (state.status === "open") {
           state = { status: "claimed", by: c.user, since: c.created_at, expires: new Date(t + lease).toISOString(), pr: null, note: state.note };
           log.push({ at: c.created_at, user: c.user, result: "claimed" });
         } else {
