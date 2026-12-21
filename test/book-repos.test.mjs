@@ -211,3 +211,17 @@ test("an entry id PreTeXt reserves gets another root xml:id", async () => {
   assert.equal(xmlId("ch1"), "ch1");
   assert.match(placeholder({ id: "index", title: "Index" }, "appendix"), /<appendix xml:id="book-index"/);
 });
+
+test("a book repository's main is protected like the catalog's, and the App may still seed it", async () => {
+  const { bookRuleset } = await import("../scripts/book-repos.mjs");
+  const catalog = { name: "Protect main", current_user_can_bypass: "always",
+    rules: [{ type: "deletion" }, { type: "non_fast_forward" }, { type: "pull_request", parameters: { required_approving_review_count: 0 } }],
+    bypass_actors: [{ actor_id: 111091410, actor_type: "User", bypass_mode: "always" }] };
+  const r = bookRuleset(catalog, 42);
+  assert.deepEqual(r.rules, catalog.rules);
+  assert.deepEqual(r.conditions.ref_name.include, ["~DEFAULT_BRANCH"]);
+  assert.deepEqual(r.bypass_actors.map((b) => b.actor_type), ["User", "Integration"]);
+  assert.equal(bookRuleset(catalog, 42).bypass_actors.length, 2);
+  // Without the catalog's ruleset to copy, the same three rules.
+  assert.deepEqual(bookRuleset(null, null).rules.map((x) => x.type), ["deletion", "non_fast_forward", "pull_request"]);
+});
