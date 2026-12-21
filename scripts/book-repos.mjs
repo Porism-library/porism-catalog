@@ -4,6 +4,9 @@
 // a survey pull request is merged.  Idempotent: it only adds files a repository does not have.
 //   node scripts/book-repos.mjs [--dry-run] [--only <id>]
 // Needs GITHUB_TOKEN: an installation token of the App, with Administration and Contents write.
+// New repositories are public (BOOK_REPO_VISIBILITY=private makes them private), get GitHub Pages
+// built by Actions (the App's Pages permission), and get the catalog's own main-branch ruleset.
+// Pages and the ruleset are also made sure of for every existing public book repository.
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw } from "./lib.mjs";
@@ -15,7 +18,8 @@ import { MANIFEST, manifestText, pickManaged } from "./template.mjs";
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1] : null;
-const visibility = process.env.BOOK_REPO_VISIBILITY === "public" ? "public" : "private";
+const visibility = process.env.BOOK_REPO_VISIBILITY === "private" ? "private" : "public";
+const RULESET = "Protect main";
 
 export function bookRepoName(record) {
   return record.id;
@@ -132,12 +136,84 @@ async function hasFile(org, name, file) {
   }
 }
 
+// The book repository's main-branch ruleset: the same rules as the catalog's own "Protect main"
+// (no deleting main, no force pushes, changes only through pull requests) and the same people
+// may bypass it, plus the App itself, which seeds files a repository lacks straight onto main.
+// Merging a pull request, which is all the merge bots do, needs no bypass.
+export function bookRuleset(catalogRuleset, appId) {
+  const bypass = (catalogRuleset?.bypass_actors || []).map(({ actor_id, actor_type, bypass_mode }) => ({ actor_id, actor_type, bypass_mode }));
+  if (appId && !bypass.some((b) => b.actor_type === "Integration" && b.actor_id === appId)) {
+    bypass.push({ actor_id: appId, actor_type: "Integration", bypass_mode: "always" });
+  }
+  const rules = catalogRuleset?.rules?.length
+    ? catalogRuleset.rules.map(({ type, parameters }) => (parameters ? { type, parameters } : { type }))
+    : [{ type: "deletion" }, { type: "non_fast_forward" },
+       { type: "pull_request", parameters: { required_approving_review_count: 0, dismiss_stale_reviews_on_push: false,
+         require_code_owner_review: false, require_last_push_approval: false, required_review_thread_resolution: false } }];
+  return { name: RULESET, target: "branch", enforcement: "active",
+    conditions: { ref_name: { include: ["~DEFAULT_BRANCH"], exclude: [] } }, rules, bypass_actors: bypass };
+}
+
+async function catalogRuleset(site) {
+  try {
+    const list = await gh("GET", `/repos/${site.repo}/rulesets`);
+    const found = list.find((r) => r.name === RULESET);
+    return found ? await gh("GET", `/repos/${site.repo}/rulesets/${found.id}`) : null;
+  } catch (e) {
+    console.log(`::warning::could not read ${site.repo}'s rulesets, using the default rules: ${String(e.message).slice(0, 120)}`);
+    return null;
+  }
+}
+
+const warn = (repo, what, e) => console.log(`::warning::${repo}: ${what}: ${String(e.message).slice(0, 160)}`);
+
+// GitHub Pages built by the repository's own pages.yml.  Returns true if it was turned on now.
+async function ensurePages(org, name) {
+  try {
+    await gh("GET", `/repos/${org}/${name}/pages`);
+    return false;
+  } catch (e) {
+    if (!String(e.message).includes(": 404 ")) return warn(`${org}/${name}`, "could not read its Pages settings", e), false;
+  }
+  try {
+    await gh("POST", `/repos/${org}/${name}/pages`, { build_type: "workflow" });
+    console.log(`${org}/${name}: turned on GitHub Pages`);
+    return true;
+  } catch (e) {
+    warn(`${org}/${name}`, "could not turn on GitHub Pages (the App needs the Pages permission; or do it in Settings → Pages, Source: GitHub Actions)", e);
+    return false;
+  }
+}
+
+async function ensureRuleset(org, name, ruleset) {
+  try {
+    const list = await gh("GET", `/repos/${org}/${name}/rulesets`);
+    if (list.some((r) => r.name === RULESET)) return;
+    await gh("POST", `/repos/${org}/${name}/rulesets`, ruleset);
+    console.log(`${org}/${name}: protected main`);
+  } catch (e) {
+    warn(`${org}/${name}`, "could not protect main", e);
+  }
+}
+
+// Publish once now: a repository that has just got Pages has had no successful deploy yet.
+async function deploy(org, name, branch) {
+  try {
+    await gh("POST", `/repos/${org}/${name}/actions/workflows/pages.yml/dispatches`, { ref: branch || "main" });
+    console.log(`${org}/${name}: started a Pages deploy`);
+  } catch (e) {
+    warn(`${org}/${name}`, "could not start a Pages deploy (the App needs the Actions permission; or run Publish to GitHub Pages by hand)", e);
+  }
+}
+
 async function main() {
   const { records, site } = loadRaw();
   const org = site.book_org;
   if (!org) throw new Error("site.yml has no book_org");
   const wanted = records.map((r) => r.data).filter((r) => r.survey?.done && (!only || r.id === only));
   let made = 0;
+  const appId = Number(process.env.PORISM_APP_ID) || null;
+  const ruleset = dryRun ? null : bookRuleset(await catalogRuleset(site), appId);
   for (const r of wanted) {
     const name = bookRepoName(r);
     const surveyFile = path.join(ROOT, "surveys", `${r.id}.yml`);
@@ -183,6 +259,13 @@ async function main() {
     }
     console.log(`${org}/${name}: ${added.length ? `added ${added.join(", ")}` : "nothing to add"}`);
     if (added.length) made++;
+    // Pages and branch rules need a public repository on the organization's free plan.  They come
+    // after the seed, so a new repository's first commits land on main directly.
+    if (repo.visibility === "public" || (created && visibility === "public")) {
+      const pagesNow = await ensurePages(org, name);
+      await ensureRuleset(org, name, ruleset);
+      if (pagesNow && (await hasFile(org, name, ".github/workflows/pages.yml"))) await deploy(org, name, repo.default_branch);
+    }
   }
   console.log(`${wanted.length} surveyed volume(s); ${made} repository(ies) seeded now`);
 }

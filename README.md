@@ -188,8 +188,12 @@ survey is merged, the **Book repositories** workflow (`scripts/book-repos.mjs`) 
 it with a README, `porism.yml` (which record it belongs to), the survey, and a PreTeXt skeleton
 (`scripts/book-skeleton.mjs`): a book whose every entry is its own file, `source/entries/<entry id>.ptx`,
 holding a placeholder until a worker transcribes it, so entry pull requests never touch each other. Workers then send each entry as a
-pull request to it; entry jobs in the queue name it as `repo`. New repositories are private unless the
-repository variable `BOOK_REPO_VISIBILITY` is `public`.
+pull request to it; entry jobs in the queue name it as `repo`. New repositories are public (set the
+repository variable `BOOK_REPO_VISIBILITY` to `private` to change that). For every public book repository
+the workflow also turns on GitHub Pages (source: GitHub Actions), starting one deploy when it does, and
+copies this repository's **Protect main** ruleset onto it: main cannot be deleted or force-pushed and
+changes only through pull requests, with the same people allowed to bypass, plus the App so later seeds
+can still add files. The merge bots only merge pull requests, so the ruleset does not stop them.
 
 Every book repository starts with its own checks and builds, copied from `scripts/book-template/` (the
 PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
@@ -228,9 +232,10 @@ once):
 1. Open https://github.com/organizations/porism-library/settings/apps/new.
 2. **GitHub App name**: anything unique, e.g. "Porism Library Bot". **Homepage URL**: this repository's URL.
 3. Under **Webhook**, untick **Active**.
-4. Under **Repository permissions**, set **Administration**, **Contents**, **Workflows** and **Pull requests**
-   to *Read and write*, and **Checks** to *Read-only* (Metadata becomes read-only by itself). Leave everything
-   else at *No access*. Workflows is what lets the App add the checks and builds below; without it the rest of
+4. Under **Repository permissions**, set **Administration**, **Contents**, **Workflows**, **Pull requests**,
+   **Pages** and **Actions** to *Read and write*, and **Checks** to *Read-only* (Metadata becomes read-only by itself). Leave everything
+   else at *No access*. Pages and Actions let it turn on a new book's web edition and start its first deploy
+   (without them it warns, and a person does it in the book's settings). Workflows is what lets the App add the checks and builds below; without it the rest of
    the seed still lands, with a warning. Pull requests and Checks are what let it merge a reviewed entry: it
    reads the pull request's checks and merges it. After changing an App's permissions, an organization owner
    must accept them (organization Settings, GitHub Apps, Configure), or the App keeps its old ones.

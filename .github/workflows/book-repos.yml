@@ -37,4 +37,5 @@ jobs:
         run: node scripts/book-repos.mjs
         env:
           GITHUB_TOKEN: ${{ steps.app.outputs.token }}
-          BOOK_REPO_VISIBILITY: ${{ vars.BOOK_REPO_VISIBILITY || 'private' }}
+          BOOK_REPO_VISIBILITY: ${{ vars.BOOK_REPO_VISIBILITY || 'public' }}
+          PORISM_APP_ID: ${{ vars.PORISM_APP_ID }}
