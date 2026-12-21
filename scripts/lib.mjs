@@ -74,6 +74,16 @@ function entryTier(record, entryId) {
   return best;
 }
 
+// An edition is superseded when another edition of a higher tier covers every entry it covers:
+// the early pdf-to-pretext excerpts, say, once the worker's reviewed edition is out. The site
+// shows only the editions that are not superseded; the record keeps them all.
+export function superseded(record, ed) {
+  const covers = ed.covers || [];
+  if (!covers.length) return false;
+  return covers.every((id) => (record.editions || []).some((o) => o !== ed && (o.covers || []).includes(id)
+    && tierAtLeast(o.review.tier, ed.review.tier) && o.review.tier !== ed.review.tier));
+}
+
 export function scanLink(sources, scan) {
   const src = sources[scan.provider];
   if (!src) return null;
@@ -125,7 +135,7 @@ export function enrich(record, raw) {
       providerName: sources[s.provider]?.name || s.provider,
       fetch: sources[s.provider]?.fetch,
     })),
-    editions: (record.editions || []).map((ed) => ({ ...ed, tierLabel: TIER_LABEL[ed.review.tier] })),
+    editions: (record.editions || []).map((ed) => ({ ...ed, tierLabel: TIER_LABEL[ed.review.tier], superseded: superseded(record, ed) })),
     listedEntries: contents.filter((e) => e.status === "listed").length,
     priority: priorityOf(record, curated, cited),
     curated: curated.includes(record.id),
