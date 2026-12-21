@@ -32,3 +32,30 @@ test("figures.yml and the survey give the counts", () => {
   const text = "count: 4\nfigures:\n  a: {status: redrawn}\n  b: {status: crop, jobs: 1}\n  c: {status: crop, jobs: 2}\n  d: {status: crop, not_redrawable: true}\n";
   assert.deepEqual(figureStateFrom(text), { count: 4, settled: 3 });
 });
+
+import { figureStatus, figurePhrase, figureLine } from "../scripts/figures.mjs";
+
+test("figure status per book and entry, from figures.yml or else the survey", () => {
+  const text = `figures:
+  ch1-figure-1: {entry: ch1, original: Fig. 1, status: redrawn, jobs: 1}
+  ch2-figure-1: {entry: ch2, original: Fig. 2, status: crop, jobs: 2}
+  ch2-figure-2: {entry: ch2, original: Fig. 3, status: crop, jobs: 0}
+  ch3-figure-1: {entry: ch3, status: redrawn, checked_by: ann}
+  ch3-figure-2: {entry: ch3, status: crop, not_redrawable: true}
+`;
+  const s = figureStatus(text, null);
+  assert.deepEqual([s.source, s.count, s.redrawn, s.checked, s.waiting, s.kept], ["figures.yml", 5, 1, 1, 1, 2]);
+  assert.deepEqual([s.entries.ch2.count, s.entries.ch2.kept, s.entries.ch2.waiting], [2, 1, 1]);
+  assert.equal(s.entries.ch2.figures[0].label, "Fig. 2");
+  assert.match(s.entries.ch3.figures[1].why, /cannot be redrawn/);
+  assert.equal(figurePhrase(s), "2 of 5 redrawn");
+  assert.equal(figurePhrase(s.entries.ch1), "1 redrawn");
+  assert.equal(figurePhrase(s.entries.ch2), "2 scan images");
+  assert.equal(figureLine(s), "2 of 5 redrawn in PreFigure, AI-checked against the scan; 1 is still a scan image, queued for redrawing; 2 are kept as scan images (could not be redrawn)");
+  assert.equal(figureLine({ count: 3, redrawn: 3, checked: 0, waiting: 0, kept: 0 }), "all 3 redrawn in PreFigure, AI-checked against the scan");
+  const survey = { figures: [{ entry: "a", label: "Fig. 1" }, { entry: "a", label: "Table I" }, { entry: "b", label: "Fig. 2" }] };
+  const v = figureStatus(null, survey);
+  assert.deepEqual([v.source, v.count, v.waiting, Object.keys(v.entries)], ["survey", 2, 2, ["a", "b"]]);
+  assert.equal(figureStatus(null, { figures: [] }), null);
+  assert.equal(figureStatus("not: [valid", null), null);
+});
