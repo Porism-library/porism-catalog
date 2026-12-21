@@ -39,7 +39,7 @@ editions:
     review: {tier: draft}
 `;
 const record = yaml.load(TEXT);
-const opts = { org: "porism-library", release: "abc1234", date: "2026-12-21", checker: "znorwood2" };
+const opts = { org: "porism-library", release: "4243100", date: "2026-12-21", checker: "znorwood2" };
 
 test("entries are listable once transcribed, one by one", () => {
   assert.deepEqual(fileEntries(record), ["ch1", "ch2"]);
@@ -75,4 +75,9 @@ test("the first listing lists those entries, the volume and the edition, and nam
 test("the pull request says whether it is the sign-off", () => {
   assert.match(listingBody(record, { ...opts, ids: ["ch1"], signed: false }), /rights sign-off\*\* by @znorwood2/);
   assert.match(listingBody(record, { ...opts, ids: ["ch1"], signed: true }), /merges this itself/);
+});
+
+test("an all-digit release stays a string", () => {
+  const r = yaml.load(listedText(TEXT, record, { ...opts, release: "4243100", ids: ["ch1"] }));
+  assert.equal(r.editions[0].review.release, "4243100");
 });
