@@ -314,3 +314,5 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .fig-speech { margin: 0.5rem 0 0; padding: 0.5rem 0.7rem; min-height: 4.2em; font-size: 0.88rem; border-left: 3px solid var(--accent, #2a6f97); background: var(--panel, rgba(0,0,0,0.03)); }
 /* diagcess's own message lines: keep them for screen readers, show #fig-speech instead. */
 .cacc-message { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The diagram sits on white in both modes, so its MathJax labels (currentColor) stay black. */
+.compare-figure .ChemAccess-element { color: #000; }

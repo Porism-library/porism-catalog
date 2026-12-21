@@ -242,4 +242,17 @@
     </xsl:if>
 </xsl:template>
 
+<!-- ================================================================== -->
+<!-- Dark mode and PreFigure diagrams.  An explorable PreFigure diagram  -->
+<!-- (diagcess) is drawn inline on a white ground, and its MathJax       -->
+<!-- labels are painted in the text colour, which dark mode makes pale.  -->
+<!-- Keep the diagram's ink black, as on paper, in either mode.          -->
+<!-- ================================================================== -->
+<xsl:template name="diagcess-header">
+    <xsl:if test="$b-has-prefigure-annotations">
+        <script src="{$html.js.dir}/diagcess/diagcess.js"></script>
+        <style>.ChemAccess-element { color: #000; }</style>
+    </xsl:if>
+</xsl:template>
+
 </xsl:stylesheet>
