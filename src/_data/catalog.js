@@ -42,6 +42,34 @@ function withFigures(book, status) {
 // Sort titles without a leading article, as a library catalog does.
 const sortKey = (t) => t.replace(/^(?:(?:a|an|the|der|die|das|le|la|les)\s+|l')/i, "");
 
+// The landing page's bookshelf: one spine per listed volume, with the link to read it.
+// Colors and heights come from the record id, so a spine keeps its look between builds.
+const SPINES = ["#7b2d26", "#1f4e5f", "#2f5d3a", "#5b3a6b", "#8a5a1c", "#28406e", "#6b2f45", "#3d5a4c"];
+function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+function spineOf(b) {
+  const h = hash(b.id);
+  const journal = b.type === "journal-volume";
+  const total = b.contents.filter((e) => e.status !== "withdrawn").length;
+  const edition = b.editions.find((ed) => ed.html && ed.review.tier !== "draft" && !ed.superseded);
+  const listedArticles = journal ? b.contents.filter((e) => e.status === "listed") : [];
+  return {
+    label: journal ? b.title.split(",")[0] : b.title.replace(/,\s*Volume\s+\w+$/i, ""),
+    by: journal ? "" : (b.authors[0] || "").split(" ").at(-1),
+    color: SPINES[h % SPINES.length],
+    height: 82 + (h >> 4) % 18,              // percent of the shelf height
+    width: Math.max(2.6, Math.min(4, 2.4 + total / 12)), // rem; thicker volumes have more entries
+    readUrl: edition?.html || null,
+    complete: !b.partial,
+    total,
+    // For a journal volume, who is in it: the listed articles' authors, first few.
+    highlight: journal
+      ? (listedArticles.length <= 2
+          ? listedArticles.map((e) => `${(e.authors || []).join(", ")}, ${e.title}`).join("; ")
+          : `Articles by ${[...new Set(listedArticles.flatMap((e) => e.authors || []))].slice(0, 3).join(", ")} and others`)
+      : (b.subtitle || ""),
+  };
+}
+
 export default function () {
   const raw = loadRaw();
   const claims = loadClaims();
@@ -54,8 +82,21 @@ export default function () {
   const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...loadExtraJobs(), ...buildScoutJobs(backlog, raw.records.map((r) => r.data), { cited: raw.cited })]
     .sort((a, b) => b.priority - a.priority) // stable: equal priorities keep their order
     .map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }));
+  const shelf = books
+    .filter((b) => b.status === "listed")
+    .map((b) => ({ ...b, spine: spineOf(b) }))
+    .sort((a, b) => a.published.year - b.published.year);
+  const featured = [...shelf].sort((a, b) => (b.spine.complete - a.spine.complete) || (b.listedCount / b.spine.total - a.listedCount / a.spine.total));
+  const working = (s) => ["in-progress", "in-review"].includes(s) ? 0 : 1;
+  const upNext = books
+    .filter((b) => ["scan-ready", "in-progress", "in-review"].includes(b.status))
+    .sort((a, b) => working(a.status) - working(b.status) || b.priority - a.priority || a.title.localeCompare(b.title))
+    .slice(0, 6);
   return {
     site: raw.site,
+    shelf,
+    featured,
+    upNext,
     sources: raw.sources,
     books,
     records: raw.records.map(({ data }) => data),
