@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Volume 14 covers 1912 to 1913.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: sim_annals-of-mathematics_1912-1913_14
@@ -17,7 +19,7 @@ scans:
     pages: 221
     quality: {gate: pass}
 survey: {done: true, issue: 2}
-status: in-progress
+status: listed
 contents:
   - id: macgregor-1912
     kind: article
@@ -25,119 +27,118 @@ contents:
     authors:
       - "Hazel Hope MacGregor"
     pages: "1-13"
-    status: wanted
+    status: listed
   - id: miles-1912
     kind: article
     title: "Determination of the Constants in Euler's Problem Concerning the Minimum Area Between a Curve and its Evolute"
     authors:
       - "E. J. Miles"
     pages: "14-26"
-    status: wanted
+    status: listed
   - id: glenn-1912
     kind: article
     title: "Theorems on Reducible Quantics"
     authors:
       - "O. E. Glenn"
     pages: "27-41"
-    status: wanted
+    status: listed
   - id: birkhoff-1912
     kind: article
     title: A Determinant Formula for the Number of Ways of Coloring a Map
     authors: [George D. Birkhoff]
     pages: "42-46"
-    status: wanted
-    note: A draft made with pdf-to-pretext before the volume had its own repository; the article is to be transcribed in the volume's repository like the others.
+    status: listed
   - id: lefschetz-1912
     kind: article
     title: "Two Theorems on Conics"
     authors:
       - "S. Lefschetz"
     pages: "47-50"
-    status: wanted
+    status: listed
   - id: bateman-1912
     kind: article
     title: "A New Type of Solution of Laplace's Equation"
     authors:
       - "H. Bateman"
     pages: "51-56"
-    status: wanted
+    status: listed
   - id: emch-1912
     kind: article
     title: "Involutoric Circular Transformations as a Particular Case of the Steinerian Transformation and their Invariant Nets of Cubics"
     authors:
       - "Arnold Emch"
     pages: "57-71"
-    status: wanted
+    status: listed
   - id: gronwall-1912
     kind: article
     title: "On Analytic Functions of Constant Modulus on a Given Contour"
     authors:
       - "T. H. Gronwall"
     pages: "72-80"
-    status: wanted
+    status: listed
   - id: hildebrandt-1912
     kind: article
     title: "Necessary and Sufficient Conditions for the Interchange of Limit and Summation in the Case of Sequences of Infinite Series of a Certain Type"
     authors:
       - "T. H. Hildebrandt"
     pages: "81-83"
-    status: wanted
+    status: listed
   - id: bocher-1912
     kind: article
     title: "A Simple Proof of a Fundamental Theorem in the Theory of Integral Equations"
     authors:
       - "Maxime Bôcher"
     pages: "84-85"
-    status: wanted
+    status: listed
   - id: veblen-1912
     kind: article
     title: "An Application of Modular Equations in Analysis Situs"
     authors:
       - "Oswald Veblen"
     pages: "86-94"
-    status: wanted
+    status: listed
   - id: miller-1913
     kind: article
     title: "Groups which Contain an Abelian Subgroup of Prime Index"
     authors:
       - "G. A. Miller"
     pages: "95-100"
-    status: wanted
+    status: listed
   - id: brand-1913
     kind: article
     title: "On Infinite Systems of Linear Integral Equations"
     authors:
       - "Louis Brand"
     pages: "101-118"
-    status: wanted
+    status: listed
   - id: baker-1913
     kind: article
     title: "The Method of Monodromie with Applications to Three Parameter Quartic Equations"
     authors:
       - "R. P. Baker"
     pages: "119-136"
-    status: wanted
+    status: listed
   - id: swift-1913
     kind: article
     title: 'Note on the Existence of a Minimum of $\int_{x_0y_0}^{x_1y_1} Pdx + Qdy$'
     authors:
       - "Elijah Swift"
     pages: "137-138"
-    status: wanted
+    status: listed
   - id: rice-1913
     kind: article
     title: 'Continuant Expressions for $\sqrt{a^2+b}$ and $(\sqrt{a^2+b}+a)^n$'
     authors:
       - "L. H. Rice"
     pages: "139-142"
-    status: wanted
+    status: listed
   - id: osgood-1913
     kind: article
     title: "On the Uniformization of Algebraic Functions"
     authors:
       - "William F. Osgood"
     pages: "143-162"
-    status: wanted
+    status: listed
   - id: veblen-1913
     kind: article
     title: "Manifolds of N Dimensions"
@@ -145,29 +146,39 @@ contents:
       - "O. Veblen"
       - "J. W. Alexander, II"
     pages: "163-178"
-    status: wanted
+    status: listed
   - id: reddick-1913
     kind: article
     title: "Systems of Plane Curves whose Intrinsic Equations are Analogous to the Intrinsic Equation of an Isothermal System"
     authors:
       - "H. W. Reddick"
     pages: "179-185"
-    status: wanted
+    status: listed
   - id: dodd-1913
     kind: article
     title: "The Probability of the Arithmetic Mean Compared with that of Certain Other Functions of the Measurements"
     authors:
       - "Edward L. Dodd"
     pages: "186-198"
-    status: wanted
+    status: listed
   - id: rowe-1913
     kind: article
     title: "Cusp and Undulation Invariants of Rational Curves"
     authors:
       - "J. E. Rowe"
     pages: "199-210"
-    status: wanted
+    status: listed
 editions:
+  - repo: https://github.com/porism-library/annals-of-mathematics-1912-v14
+    html: https://porism-library.github.io/annals-of-mathematics-1912-v14/
+    pdf: https://porism-library.github.io/annals-of-mathematics-1912-v14/annals-of-mathematics-1912-v14.pdf
+    made_with: worker
+    covers: [macgregor-1912, miles-1912, glenn-1912, birkhoff-1912, lefschetz-1912, bateman-1912, emch-1912, gronwall-1912, hildebrandt-1912, bocher-1912, veblen-1912, miller-1913, brand-1913, baker-1913, swift-1913, rice-1913, osgood-1913, veblen-1913, reddick-1913, dodd-1913, rowe-1913]
+    review:
+      tier: ai-reviewed
+      release: 9a94095
+      ai_reviewer: "Each article reviewed against the scan by Claude and Codex gpt-6.1-sol (theon finish), findings fixed or answered by the reviewer before merge (Dec 2026)."
+      date: "2026-12-21"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/birkhoff-map-coloring
     made_with: pdf-to-pretext
     covers: [birkhoff-1912]
