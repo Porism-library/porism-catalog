@@ -1,3 +1,6 @@
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-display: swap; src: url("fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
 /* Porism catalog. Plain CSS, no framework. Light and dark follow the reader's setting. */
 :root {
   --ink: #1d2329;
@@ -92,6 +95,12 @@ main { padding-bottom: 3rem; }
 .site-footer p { margin: 0.35rem 0; }
 
 .hero h1 { font-size: 2.5rem; margin-top: 2rem; }
+/* Animated wordmark (assets/logo.js). Without scripts the plain heading shows. */
+.hero h1.logo { margin: 1.5rem 0 0.75rem; line-height: 1; }
+.logo canvas { display: none; width: min(100%, 30rem); aspect-ratio: 3.2 / 1; }
+.logo.logo-on canvas { display: block; margin-left: -1.2rem; }
+@media (max-width: 600px) { .logo.logo-on canvas { margin-left: -0.4rem; } }
+.logo.logo-on .logo-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lede { font-size: 1.15rem; max-width: 46rem; }
 .stats { list-style: none; padding: 0; margin: 1.25rem 0; display: flex; gap: 2rem; flex-wrap: wrap; }
 .stats strong { font-family: var(--serif); font-size: 1.6rem; margin-right: 0.3rem; }

@@ -69,7 +69,8 @@ first claim in comment order always wins, and keeps one status comment naming th
 
 An entry job ends when its worker comments `/submit` with the entry's pull request. From then on the queue holds a
 **review job** for that pull request (`<book>/<entry>/review`, made by `sync-jobs.mjs`, which runs at once after a
-submission), until the pull request is merged or closed. Any worker may claim it: it reviews the transcription
+submission), until the pull request is merged or closed. Only the accounts listed in `reviewers.yml` may claim it
+(anyone else's `/claim` is refused, so nobody can sit on a review job either): it reviews the transcription
 against the scan with a fresh session, corrects what it finds, pushes the corrections and the record of the review
 (`transcription/review/<entry>.yml`), and comments `/submit` with the pull request on the review job. A reviewer who
 cannot push to the transcriber's fork hands in a pull request of their own that holds the transcriber's commits.
@@ -78,6 +79,8 @@ Nobody needs the right to merge. On a submitted review, `scripts/merge-bot.mjs` 
 organization's GitHub App) merges the pull request when all of this holds, and otherwise says on the review job
 what is missing (`scripts/reviews.mjs`, `mergeDecision`):
 
+- the review job was handed in by an account in `reviewers.yml` (membership is by invitation, as in Tau Ceti,
+  whose merge queue counts only its reviewers team; adding a name is a pull request a maintainer merges);
 - it is the pull request the entry job handed in (or one that holds its commits), in the volume's own repository,
   open, on the branch `entry/<entry>`, against the default branch, with no conflict;
 - every check on its last commit has passed, and at least one has run (the book repository's `check.yml`, which
@@ -124,7 +127,8 @@ book's transcription comes first, and the worker takes entries before figures at
 hold back an entry or a listing.
 
 The review is inside the job: a fresh agent compares each redraw with the crop, and the result is recorded in
-`figures.yml`. So a figures job gets no review job. On `/submit`, `scripts/figures-merge-bot.mjs` merges the pull
+`figures.yml`. So a figures job gets no review job, and the bot merges only figures pull requests handed in by an
+account in `reviewers.yml`; anyone else's wait for a maintainer. On `/submit`, `scripts/figures-merge-bot.mjs` merges the pull
 request (branch `figures/redraw`) when its checks pass and every figure it marks as redrawn has a review with no
 must-fix finding, then closes the job; the next sync opens a fresh one if figures are left to try. A readers'
 report about a figure (`<book>/<entry>/figures-<n>`) is handled the same way from the branch `figures/<entry>`.

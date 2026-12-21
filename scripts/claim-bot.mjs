@@ -2,7 +2,8 @@
 // rewrites the bot's single status comment and the issue's labels to match.
 import fs from "node:fs";
 import { repoFromEnv, gh, issueComments } from "./github.mjs";
-import { replay, statusComment, STATUS_MARKER } from "./claims.mjs";
+import { replay, statusComment, claimRule, STATUS_MARKER, LEASE_HOURS } from "./claims.mjs";
+import { loadRaw } from "./lib.mjs";
 
 const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
 const issue = event.issue;
@@ -14,7 +15,8 @@ if (!issue || !issue.labels.some((l) => l.name === "job")) {
 const r = repoFromEnv();
 const comments = await issueComments(r, issue.number);
 const human = comments.filter((c) => !c.isBot);
-const result = replay(human, new Date());
+const rule = claimRule(issue.labels.map((l) => l.name), loadRaw().reviewers);
+const result = replay(human, new Date(), LEASE_HOURS, rule);
 const body = statusComment(result);
 
 const existing = comments.find((c) => c.isBot && c.body.includes(STATUS_MARKER));

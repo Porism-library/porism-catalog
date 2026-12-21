@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw, enrich, buildQueue, jobBase, publicDomainCutoff } from "./lib.mjs";
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
-import { replay } from "./claims.mjs";
+import { replay, claimRule, LEASE_HOURS } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
 import { reviewJobs, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
@@ -189,7 +189,7 @@ async function ensure(job) {
   // An issue nobody has commented on is open: no request needed.  (The bot's status comment
   // only appears after a first command, so unclaimed jobs, which are most of them, cost nothing.)
   const comments = issue.comments === 0 ? [] : await issueComments(r, issue.number);
-  const { state } = replay(comments.filter((c) => !c.isBot), new Date());
+  const { state } = replay(comments.filter((c) => !c.isBot), new Date(), LEASE_HOURS, claimRule(job.kind, raw.reviewers));
   claims[job.job_id] = {
     issue: issue.number,
     claim: state.status === "open" ? null : { by: state.by, status: state.status, lease_expires: state.expires, pr: state.pr },
