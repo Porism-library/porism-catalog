@@ -10,6 +10,7 @@ import { ROOT, loadRaw } from "./lib.mjs";
 import { gh } from "./github.mjs";
 import * as yaml from "js-yaml";
 import { skeleton, reportFormUrl } from "./book-skeleton.mjs";
+import { MANIFEST, manifestText, pickManaged } from "./template.mjs";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -47,6 +48,8 @@ export function seedFiles(record, survey, site) {
     "",
   ].join("\n");
   const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record, { chunking: chunkingLevel(survey), sectionList: sectionList(survey), reportUrl: site.book_org ? reportFormUrl(site.book_org, record) : null }) };
+  // The record of which template version the template files came from (template-sync.mjs).
+  files[MANIFEST] = manifestText(site.repo, process.env.GITHUB_SHA, pickManaged(files));
   if (survey) {
     files["survey.yml"] = survey;
     const conventions = conventionsMd(record, survey);
@@ -144,6 +147,7 @@ async function main() {
       continue;
     }
     let repo = await exists(org, name);
+    const created = !repo;
     if (!repo) {
       repo = await gh("POST", `/orgs/${org}/repos`, {
         name,
@@ -160,6 +164,9 @@ async function main() {
     // seed the repository's files belong to the people and workers editing them.
     const added = [];
     for (const [file, text] of Object.entries(seedFiles(r, survey, site))) {
+      // The template record is true only of files this run wrote; an older repository gets it
+      // from its first template sync pull request instead.
+      if (file === MANIFEST && !created) continue;
       if (await hasFile(org, name, file)) continue;
       try {
         await gh("PUT", `/repos/${org}/${name}/contents/${file}`, {

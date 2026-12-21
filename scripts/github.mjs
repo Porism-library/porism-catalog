@@ -13,7 +13,7 @@ export async function gh(method, path, body, token) {
   const res = await fetch(`${API}${path}`, {
     method,
     headers: {
-      Authorization: `Bearer ${token || process.env.GITHUB_TOKEN}`,
+      ...((token || process.env.GITHUB_TOKEN) ? { Authorization: `Bearer ${token || process.env.GITHUB_TOKEN}` } : {}),
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "porism-catalog-bot",
