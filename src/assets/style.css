@@ -288,3 +288,21 @@ thead th { border-bottom: 2px solid var(--rule); font-weight: 600; }
 .steps li { counter-increment: step; background: var(--panel); border-radius: 8px; padding: 0.9rem 1rem; font-size: 0.95rem; }
 .steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-bottom: 0.4rem; }
 .steps strong { display: block; font-family: var(--serif); font-size: 1.05rem; }
+
+/* Contribute page: the process diagram (src/_includes/process.svg.njk). */
+.process { margin: 1rem 0 2rem; overflow-x: auto; }
+.process-svg { width: 100%; min-width: 40rem; height: auto; display: block; font-family: var(--sans); }
+.process-svg .edges path { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.process-svg .arrowhead { fill: var(--muted); }
+.process-svg .edge-labels text, .process-svg .aftercare text, .process-svg .legend text { font-size: 12.5px; fill: var(--ink); }
+.process-svg .node rect { fill: var(--panel); stroke: var(--rule); stroke-width: 1.5; }
+.process-svg .node rect.faint { fill: var(--paper); stroke-dasharray: 5 4; }
+.process-svg .node.listed rect { fill: var(--good-bg); stroke: var(--good); }
+.process-svg .n1 { font-family: var(--serif); font-weight: 700; font-size: 15px; fill: var(--ink); }
+.process-svg .n2 { font-size: 11.5px; fill: var(--muted); }
+pre { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 0.75rem 1rem; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+.alert { color: #a3241b; background: #fbe9e7; border: 1px solid #e7b3ad; border-radius: 6px; padding: 0.5rem 0.85rem; font-weight: 600; }
+.alert a { color: inherit; }
+:root[data-theme="dark"] .alert { color: #ffb4a9; background: #3a1d1a; border-color: #6b302a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .alert { color: #ffb4a9; background: #3a1d1a; border-color: #6b302a; } }

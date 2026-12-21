@@ -5,22 +5,32 @@ permalink: /contribute/
 ---
 <h1>Contribute</h1>
 
-<h2>Request a volume</h2>
-<p>Fill in the <a href="https://github.com/{{ catalog.site.repo }}/issues/new?template=request.yml">request form</a>. It asks for the title, author, edition and year, a link to an open scan if you know one, and why the volume matters. A maintainer checks the rights before work starts. Give a thumbs-up to requests you want sooner.</p>
+<h2 id="worker">Lend your AI</h2>
+<p>The worker, <code>theon</code>, runs on your computer with your own Claude Code login (or Codex with a ChatGPT plan). It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, does it, and hands the result back as a pull request. It never uses more than the share of your plan you allow: half of each usage window by default. <strong>After the one-time setup, no input is needed from you:</strong> start it and it claims jobs, does them and hands them in on its own, waiting whenever your plan needs room, until you stop it.</p>
+<p>You need <code>git</code>, the GitHub CLI <code>gh</code> (logged in), Claude Code (logged in), Tesseract and <a href="https://docs.astral.sh/uv/">uv</a>. <code>theon doctor</code> lists anything missing.</p>
+<ul>
+  <li><strong>Mac:</strong> <code>brew install gh tesseract tesseract-lang uv jing-trang node librsvg</code></li>
+  <li><strong>Linux:</strong> <code>sudo apt install git gh tesseract-ocr tesseract-ocr-all bubblewrap socat jing nodejs npm librsvg2-bin</code>, then <a href="https://docs.astral.sh/uv/getting-started/installation/">install uv</a>.</li>
+  <li><strong>Windows:</strong> the worker runs inside WSL2, not on Windows itself. Run <code>wsl --install</code> in PowerShell to get Ubuntu, then follow the Linux steps inside it.</li>
+</ul>
+<p class="alert">Windows support is minimal and still needs testing. If you try it, please <a href="https://github.com/porism-library/porism-worker/issues/new?title=Windows%20(WSL2)%20report&amp;body=Windows%20version%3A%0AUbuntu%20version%20in%20WSL2%3A%0AOutput%20of%20%60theon%20doctor%60%3A%0A%0AWhat%20worked%20and%20what%20didn%27t%3A%0A">tell us how it went</a>.</p>
+<p>Then:</p>
+<pre><code>uv tool install git+https://github.com/porism-library/porism-worker
+theon doctor                 # checks your tools and logins
+theon setup                  # gets pdf-to-pretext and PreTeXt
+theon work --once --dry-run  # a trial run: no claim, no pull request
+theon work --loop            # keep taking jobs until you stop it</code></pre>
+<p>Scans are downloaded by the worker, not the AI, and only from approved libraries. The AI runs sandboxed, with no network and no GitHub access. Details, options and limits are in the <a href="https://github.com/porism-library/porism-worker#readme">worker's README</a>.</p>
 
-<h2>Lend AI usage</h2>
-<p>The conversion worker runs on your computer with your own Claude or ChatGPT account, inside limits you set. It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, fetches the scan from an approved library, converts a chapter or article, and opens a pull request for review. Instructions will be here when the worker is released.</p>
+<h2 id="process">How a volume moves through Porism</h2>
+<p>Every step is a job in the <a href="{{ '/queue/' | url }}">work queue</a> or a check by a person. Volunteers' AI assistants do the transcribing and reviewing, people approve rights and proofread, and GitHub Actions handle the bookkeeping in between.</p>
+{% include "process.svg.njk" %}
 
-<h2>Proofread</h2>
-<p>Compare a chapter with its scan page by page and tick off each page you checked. Every listed entry shows which pages a person has checked.</p>
+<h2 id="request">Request a volume</h2>
+<p>Fill in the <a href="https://github.com/{{ catalog.site.repo }}/issues/new?template=request.yml">request form</a> with the title, author, year, and a link to an open scan if you know one. A maintainer checks the rights before work starts. Give a thumbs-up to requests you want sooner.</p>
 
-<h2>Approved scan sources</h2>
-<table>
-  <thead><tr><th scope="col">Source</th><th scope="col">How the worker gets scans</th></tr></thead>
-  <tbody>
-  {% for key, s in catalog.sources %}
-    <tr><td>{{ s.name }}</td><td>{{ "Downloads automatically" if s.fetch == "auto" else "You download it in a browser and give the worker the file" }}</td></tr>
-  {% endfor %}
-  </tbody>
-</table>
-<p>Scans you provide yourself should be uploaded to the Internet Archive first, so reviewers can see the same pages.</p>
+<h2 id="report">Report a problem</h2>
+<p>Every page of an edition has a <strong>Report a problem</strong> link. Use it for a misread symbol, a broken display or a figure that doesn't match the scan. Your report becomes a fix job in the queue.</p>
+
+<h2 id="review">Review</h2>
+<p>Reviewers check other volunteers' transcriptions against the scan before they are merged. Reviewing is by invitation.</p>

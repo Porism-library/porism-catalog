@@ -1,0 +1,83 @@
+<figure class="process">
+<svg viewBox="0 0 1000 650" role="img" aria-labelledby="process-title process-desc" class="process-svg">
+  <title id="process-title">How a volume moves through Porism</title>
+  <desc id="process-desc">A state diagram. A request becomes wanted once a maintainer checks its rights, and scan ready once a good scan is found; a scout can also propose a backlog item straight to scan ready. An AI survey, then an AI survey review, makes the volume surveyed and creates one job per chapter. A volunteer's AI transcribes a chapter into a pull request, which goes to review; an AI review either sends it back for fixes or passes it, and the merge bot merges it. A listing pull request then lists the chapter, with a maintainer's rights sign-off the first time. Claims lapse after 48 hours and go back to the queue. Once every chapter is listed, one job redraws the volume's figures in PreFigure: an AI redraws, a second AI reviews against the scan, and a bot merges what passes. People proofread for badges, and readers' reports become fix jobs that go back through review.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="arrowhead"/>
+    </marker>
+  </defs>
+
+  <!-- Edges first, so nodes sit on top -->
+  <g class="edges" marker-end="url(#arr)">
+    <path d="M190 88 H286"/>
+    <path d="M440 88 H536"/>
+    <path d="M690 88 H786"/>
+    <path d="M190 196 C 380 196, 560 170, 605 120"/>
+    <path d="M865 116 V296"/>
+    <path d="M786 328 H694"/>
+    <path d="M536 328 H444"/>
+    <path d="M286 328 H194"/>
+    <path d="M190 340 C 250 345, 300 400, 345 466"/>
+    <path d="M115 356 V466"/>
+    <path d="M440 490 C 520 480, 575 420, 600 360"/>
+    <path d="M940 312 C 990 300, 990 358, 944 346"/>
+    <path d="M640 356 C 650 410, 700 410, 680 360"/>
+  </g>
+
+  <g class="edge-labels">
+    <text x="238" y="64" text-anchor="middle"><tspan class="who">👤</tspan> rights</text>
+    <text x="238" y="78" text-anchor="middle">checked</text>
+    <text x="488" y="64" text-anchor="middle"><tspan class="who">👤</tspan> good scan</text>
+    <text x="488" y="78" text-anchor="middle">found</text>
+    <text x="738" y="64" text-anchor="middle"><tspan class="who">🤖</tspan> survey,</text>
+    <text x="738" y="78" text-anchor="middle"><tspan class="who">🤖</tspan> its review</text>
+    <text x="240" y="152"><tspan class="who">🤖</tspan> scout proposes a record,</text>
+    <text x="240" y="167"><tspan class="who">👤</tspan> maintainer merges it</text>
+    <text x="878" y="196"><tspan class="who">⚙</tspan> book repo +</text>
+    <text x="878" y="212">one job per</text>
+    <text x="878" y="228">chapter</text>
+    <text x="740" y="312" text-anchor="middle"><tspan class="who">🤖</tspan> transcribe</text>
+    <text x="490" y="298" text-anchor="middle"><tspan class="who">🤖</tspan> review passes,</text>
+    <text x="490" y="312" text-anchor="middle"><tspan class="who">⚙</tspan> merge bot</text>
+    <text x="240" y="312" text-anchor="middle"><tspan class="who">⚙</tspan> listing PR</text>
+    <text x="700" y="398"><tspan class="who">🤖</tspan> review finds</text>
+    <text x="700" y="412">errors, <tspan class="who">🤖</tspan> fix</text>
+    <text x="935" y="388" text-anchor="middle">claim lapses</text>
+    <text x="935" y="402" text-anchor="middle">after 48 h</text>
+    <text x="560" y="470" text-anchor="middle"><tspan class="who">🤖</tspan> fix job</text>
+    <text x="312" y="404"><tspan class="who">👤</tspan> reader</text>
+    <text x="312" y="418">reports a problem</text>
+    <text x="124" y="392"><tspan class="who">🤖</tspan> redraw</text>
+    <text x="124" y="408"><tspan class="who">🤖</tspan> review</text>
+    <text x="124" y="424"><tspan class="who">⚙</tspan> merge</text>
+  </g>
+
+  <g class="nodes">
+    <g class="node"><rect x="40" y="60" width="150" height="56" rx="12"/><text x="115" y="84" text-anchor="middle" class="n1">Requested</text><text x="115" y="102" text-anchor="middle" class="n2">anyone, by issue form</text></g>
+    <g class="node"><rect x="40" y="168" width="150" height="56" rx="12" class="faint"/><text x="115" y="192" text-anchor="middle" class="n1">Backlog item</text><text x="115" y="210" text-anchor="middle" class="n2">old scans, unchecked</text></g>
+    <g class="node"><rect x="290" y="60" width="150" height="56" rx="12"/><text x="365" y="84" text-anchor="middle" class="n1">Wanted</text><text x="365" y="102" text-anchor="middle" class="n2">rights OK, no scan</text></g>
+    <g class="node"><rect x="540" y="60" width="150" height="56" rx="12"/><text x="615" y="84" text-anchor="middle" class="n1">Scan ready</text><text x="615" y="102" text-anchor="middle" class="n2">in the work queue</text></g>
+    <g class="node"><rect x="790" y="60" width="150" height="56" rx="12"/><text x="865" y="84" text-anchor="middle" class="n1">Surveyed</text><text x="865" y="102" text-anchor="middle" class="n2">chapters and glyphs</text></g>
+    <g class="node"><rect x="790" y="300" width="150" height="56" rx="12"/><text x="865" y="324" text-anchor="middle" class="n1">Chapter to do</text><text x="865" y="342" text-anchor="middle" class="n2">claimed with /claim</text></g>
+    <g class="node"><rect x="540" y="300" width="150" height="56" rx="12"/><text x="615" y="324" text-anchor="middle" class="n1">In review</text><text x="615" y="342" text-anchor="middle" class="n2">pull request open</text></g>
+    <g class="node"><rect x="290" y="300" width="150" height="56" rx="12"/><text x="365" y="324" text-anchor="middle" class="n1">Merged</text><text x="365" y="342" text-anchor="middle" class="n2">in the book repo</text></g>
+    <g class="node listed"><rect x="40" y="470" width="150" height="56" rx="12"/><text x="115" y="494" text-anchor="middle" class="n1">Figures redrawn</text><text x="115" y="512" text-anchor="middle" class="n2">once all chapters listed</text></g>
+    <g class="node listed"><rect x="40" y="300" width="150" height="56" rx="12"/><text x="115" y="324" text-anchor="middle" class="n1">Listed</text><text x="115" y="342" text-anchor="middle" class="n2">scanned figures for now</text></g>
+    <g class="node"><rect x="290" y="470" width="150" height="56" rx="12" class="faint"/><text x="365" y="494" text-anchor="middle" class="n1">Report filed</text><text x="365" y="512" text-anchor="middle" class="n2">becomes a fix job</text></g>
+  </g>
+
+  <g class="aftercare" transform="translate(0 50)">
+    <text x="40" y="520" class="n1">After listing</text>
+    <text x="40" y="544"><tspan class="who">👤</tspan> people proofread and verify, earning Proofread and Verified badges</text>
+    <text x="40" y="566"><tspan class="who">👤</tspan> the first listing of a volume waits for a maintainer's rights sign-off</text>
+  </g>
+
+  <g class="legend" transform="translate(650 570)">
+    <text x="0" y="0" class="n1">Who moves it</text>
+    <text x="0" y="24"><tspan class="who">🤖</tspan> a volunteer's AI (worker)</text>
+    <text x="0" y="46"><tspan class="who">👤</tspan> a person</text>
+    <text x="0" y="68"><tspan class="who">⚙</tspan> automatic (GitHub Actions)</text>
+  </g>
+</svg>
+</figure>
