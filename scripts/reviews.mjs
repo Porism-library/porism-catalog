@@ -8,7 +8,7 @@
 // catalog's Action, as the organization's GitHub App, merges the pull request when
 // everything in mergeDecision holds, and otherwise says what is missing.
 import * as yaml from "js-yaml";
-import { claimRule } from "./claims.mjs";
+import { claimRule, who } from "./claims.mjs";
 
 const PR_URL = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/pull\/(\d+)$/;
 
@@ -133,7 +133,7 @@ export function mergeDecision({ job, site, reviewers = null, entryClaim, reviewC
 export const MERGE_MARKER = "<!-- porism-merge -->";
 
 export function mergeComment(result, { pr, by }) {
-  if (result.merged) return `${MERGE_MARKER}\n**Merged** ${pr} after the review by @${by}. Thank you.`;
+  if (result.merged) return `${MERGE_MARKER}\n**Merged** ${pr} after the review by ${who(by)}. Thank you.`;
   if (result.already) return `${MERGE_MARKER}\n${pr} is already merged.`;
   return [
     MERGE_MARKER,
@@ -226,7 +226,7 @@ export function checkReasons(checkRuns) {
 }
 
 export function figuresMergeComment(result, { pr, by }) {
-  if (result.merged) return `${MERGE_MARKER}\n**Merged** ${pr}, the figures redrawn by @${by} and reviewed against the scan. Thank you.`;
+  if (result.merged) return `${MERGE_MARKER}\n**Merged** ${pr}, the figures redrawn by ${who(by)} and reviewed against the scan. Thank you.`;
   if (result.already) return `${MERGE_MARKER}\n${pr} is already merged.`;
   return [
     MERGE_MARKER,

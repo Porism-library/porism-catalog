@@ -99,16 +99,23 @@ export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS, can
   return { state, log };
 }
 
+// A GitHub login as a profile link, not an @-mention: the bot's routine comments (claim status,
+// review job bodies, "Merged") must not email the people they name.  Comments that need someone
+// to act still @-mention them.
+export function who(login) {
+  return login ? `[${login}](https://github.com/${login})` : "";
+}
+
 // The bot's status comment. Workers read the first line to learn who holds the job.
 export const STATUS_MARKER = "<!-- porism-claim-status -->";
 
 export function statusComment({ state, log }) {
   const head = {
     open: "**Open.** Comment `/claim` to take this job.",
-    claimed: `**Claimed by @${state.by}** until ${state.expires}. Renew with \`/renew\`; give it back with \`/release\`.`,
-    submitted: `**Submitted by @${state.by}**: ${state.pr}. Waiting for review.`,
+    claimed: `**Claimed by ${who(state.by)}** until ${state.expires}. Renew with \`/renew\`; give it back with \`/release\`.`,
+    submitted: `**Submitted by ${who(state.by)}**: ${state.pr}. Waiting for review.`,
   }[state.status];
-  const rows = log.slice(-10).map((l) => `| ${l.at} | ${l.user ? "@" + l.user : ""} | ${l.result} |`);
+  const rows = log.slice(-10).map((l) => `| ${l.at} | ${who(l.user)} | ${l.result} |`);
   return [
     STATUS_MARKER,
     head,
