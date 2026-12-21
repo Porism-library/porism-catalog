@@ -12,9 +12,11 @@ import { claimRule } from "./claims.mjs";
 
 const PR_URL = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/pull\/(\d+)$/;
 
+// Owner and repository names are case-insensitive on GitHub, and links come both ways
+// ("Porism-library" since the organization's display name changed): compare them lowercased.
 export function parsePr(url) {
   const m = PR_URL.exec(url || "");
-  return m ? { owner: m[1], repo: m[2], number: Number(m[3]) } : null;
+  return m ? { owner: m[1].toLowerCase(), repo: m[2].toLowerCase(), number: Number(m[3]) } : null;
 }
 
 export const reviewJobId = (entryJobId) => `${entryJobId}/review`;
@@ -84,7 +86,7 @@ export function mergeDecision({ job, site, reviewers = null, entryClaim, reviewC
     // own; it counts only if it holds every commit of the entry's pull request.
     no(`the review names ${reviewClaim.pr}, which does not hold the commits of the entry's pull request ${entryClaim.pr}`);
   }
-  if (where && (where.owner !== site?.book_org || where.repo !== job.book_id)) {
+  if (where && (where.owner !== String(site?.book_org).toLowerCase() || where.repo !== String(job.book_id).toLowerCase())) {
     no(`the pull request is not in ${site?.book_org}/${job.book_id}`);
   }
   if (reviewers && reviewClaim?.by && !claimRule("review", reviewers)(reviewClaim.by)) {
@@ -160,7 +162,7 @@ export function figuresMergeDecision({ job, site, reviewers = null, claim, pr, d
   if (reviewers && claim?.by && !claimRule("review", reviewers)(claim.by)) {
     no(`@${claim.by} is not in reviewers.yml, so a maintainer merges this figures pull request`);
   }
-  if (where && (where.owner !== site?.book_org || where.repo !== job.book_id)) {
+  if (where && (where.owner !== String(site?.book_org).toLowerCase() || where.repo !== String(job.book_id).toLowerCase())) {
     no(`the pull request is not in ${site?.book_org}/${job.book_id}`);
   }
   if (!pr) {
