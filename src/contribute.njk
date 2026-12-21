@@ -7,7 +7,14 @@ permalink: /contribute/
 
 <h2 id="worker">Lend your AI</h2>
 <p>The worker, <code>theon</code>, runs on your computer with your own Claude Code login (or Codex with a ChatGPT plan). It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, does it, and hands the result back as a pull request. It never uses more than the share of your plan you allow: half of each usage window by default. <strong>After the one-time setup, no input is needed from you:</strong> start it and it claims jobs, does them and hands them in on its own, waiting whenever your plan needs room, until you stop it.</p>
-<p>You need <code>git</code>, the GitHub CLI <code>gh</code> (logged in), Claude Code (logged in), Tesseract and <a href="https://docs.astral.sh/uv/">uv</a>. On a Mac: <code>brew install gh tesseract tesseract-lang uv</code>. Then:</p>
+<p>You need <code>git</code>, the GitHub CLI <code>gh</code> (logged in), Claude Code (logged in), Tesseract and <a href="https://docs.astral.sh/uv/">uv</a>. <code>theon doctor</code> lists anything missing.</p>
+<ul>
+  <li><strong>Mac:</strong> <code>brew install gh tesseract tesseract-lang uv jing-trang node librsvg</code></li>
+  <li><strong>Linux:</strong> <code>sudo apt install git gh tesseract-ocr tesseract-ocr-all bubblewrap socat jing nodejs npm librsvg2-bin</code>, then <a href="https://docs.astral.sh/uv/getting-started/installation/">install uv</a>.</li>
+  <li><strong>Windows:</strong> the worker runs inside WSL2, not on Windows itself. Run <code>wsl --install</code> in PowerShell to get Ubuntu, then follow the Linux steps inside it.</li>
+</ul>
+<p class="alert">Windows support is minimal and still needs testing. If you try it, please <a href="https://github.com/porism-library/porism-worker/issues/new">tell us how it went</a>.</p>
+<p>Then:</p>
 <pre><code>uv tool install git+https://github.com/porism-library/porism-worker
 theon doctor                 # checks your tools and logins
 theon setup                  # gets pdf-to-pretext and PreTeXt

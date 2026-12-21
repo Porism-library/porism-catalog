@@ -302,3 +302,7 @@ thead th { border-bottom: 2px solid var(--rule); font-weight: 600; }
 .process-svg .n2 { font-size: 11.5px; fill: var(--muted); }
 pre { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 0.75rem 1rem; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
 code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+.alert { color: #a3241b; background: #fbe9e7; border: 1px solid #e7b3ad; border-radius: 6px; padding: 0.5rem 0.85rem; font-weight: 600; }
+.alert a { color: inherit; }
+:root[data-theme="dark"] .alert { color: #ffb4a9; background: #3a1d1a; border-color: #6b302a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .alert { color: #ffb4a9; background: #3a1d1a; border-color: #6b302a; } }
