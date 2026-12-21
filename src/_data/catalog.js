@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
 import { buildScoutJobs, loadBacklog } from "../../scripts/backlog.mjs";
+import { figurePhrase, figureLine } from "../../scripts/figures.mjs";
 
 // claims.json is written by scripts/sync-jobs.mjs in CI; a local build has none.
 function loadClaims() {
@@ -14,14 +15,39 @@ function loadExtraJobs() {
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : [];
 }
 
+// figures.json: each book's figure status, written by sync-jobs.mjs from the book's figures.yml
+// (scripts/figures.mjs figureStatus).  A local build has none and shows no figure status.
+function loadFigures() {
+  const p = path.join(ROOT, "figures.json");
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
+}
+
+const WHY = { waiting: "still the scan image; a figures job will redraw it", redrawn: "redrawn in PreFigure, AI-checked against the scan",
+  checked: "redrawn in PreFigure, checked against the scan by a person", kept: "kept as the scan image" };
+
+// The figure status the pages show: phrases for the book and each entry, and a hover note
+// naming each figure and where it stands.
+function withFigures(book, status) {
+  if (!status) return book;
+  const figures = { ...status, phrase: figurePhrase(status), line: figureLine(status), scans: status.waiting + status.kept };
+  const contents = book.contents.map((e) => {
+    const t = status.entries[e.id];
+    if (!t) return e;
+    const note = t.figures.map((f) => `${f.label}: ${WHY[f.status]}${f.why ? ` (${f.why})` : ""}`).join("; ");
+    return { ...e, figures: { ...t, phrase: figurePhrase(t), note } };
+  });
+  return { ...book, figures, contents };
+}
+
 // Sort titles without a leading article, as a library catalog does.
 const sortKey = (t) => t.replace(/^(?:(?:a|an|the|der|die|das|le|la|les)\s+|l')/i, "");
 
 export default function () {
   const raw = loadRaw();
   const claims = loadClaims();
+  const figures = loadFigures();
   const books = raw.records
-    .map(({ data }) => enrich(data, raw))
+    .map(({ data }) => withFigures(enrich(data, raw), figures[data.id]))
     .sort((a, b) => sortKey(a.title).localeCompare(sortKey(b.title)));
   const count = (s) => books.filter((b) => b.status === s).length;
   const backlog = loadBacklog();

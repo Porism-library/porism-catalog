@@ -130,6 +130,9 @@ main { padding-bottom: 3rem; }
 .tier-ai-reviewed { color: var(--info); background: var(--info-bg); }
 .status-in-progress, .status-in-review, .status-scan-ready { color: var(--info); background: var(--info-bg); }
 .status-wanted, .curated { color: var(--warn); background: var(--warn-bg); }
+.scan-figures { color: var(--warn); background: var(--warn-bg); }
+.figures-line { font-size: 0.92rem; }
+.figures-cell[title] { text-decoration: underline dotted; cursor: help; }
 .status-withdrawn, .tier-draft { color: var(--muted); background: var(--quiet-bg); }
 
 .callout { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 0.25rem 1.25rem 1rem; margin-top: 2.5rem; }

@@ -66,3 +66,77 @@ export function figuresJob(book, base, { bookOrg, state } = {}) {
     figures: { count: s.count, settled: s.settled },
   };
 }
+
+// Where each figure of a book stands, for the site: from the book's figures.yml, or before
+// that exists, the survey's list (every figure still the scan's crop).  Per figure:
+//   waiting   still the scan's crop, a figures job will try it
+//   redrawn   redrawn in PreFigure and reviewed against the scan by an AI reviewer
+//   checked   redrawn, and a person has checked it against the scan (checked_by in figures.yml)
+//   kept      left as the scan's crop: not redrawable, or two jobs without a redraw that passed
+// Returns { source, count, waiting, redrawn, checked, kept, entries: { [entry]: same counts
+// plus figures: [{ id, label, status, why }] } }, or null when there is nothing to show.
+export function figureStatus(text, survey) {
+  let figs = null, source = null;
+  if (text) {
+    try {
+      const data = yaml.load(text);
+      if (data?.figures && typeof data.figures === "object") {
+        source = "figures.yml";
+        figs = Object.entries(data.figures).map(([id, f]) => {
+          let status = "waiting", why = null;
+          if (f?.status === "redrawn") status = f.checked_by ? "checked" : "redrawn";
+          else if (f?.not_redrawable || Number(f?.jobs || 0) >= 2) {
+            status = "kept";
+            why = f?.not_redrawable ? "the worker found it cannot be redrawn faithfully" : "two tries did not give a redraw that passed review";
+          }
+          return { id, entry: f?.entry ?? String(id).replace(/-figure-\d+$/, ""), label: f?.original || id, status, why };
+        });
+      }
+    } catch {
+      figs = null;
+    }
+  }
+  if (!figs && survey) {
+    source = "survey";
+    figs = (survey.figures || []).filter((f) => !/^\s*table/i.test(String(f?.label ?? "")))
+      .map((f, i) => ({ id: `${f.entry}-${i + 1}`, entry: f.entry, label: f.label || `Figure ${i + 1}`, status: "waiting", why: null }));
+  }
+  if (!figs || !figs.length) return null;
+  const tally = (list) => {
+    const t = { count: list.length, waiting: 0, redrawn: 0, checked: 0, kept: 0 };
+    for (const f of list) t[f.status]++;
+    return t;
+  };
+  const entries = {};
+  for (const f of figs) (entries[f.entry] ||= []).push({ id: f.id, label: f.label, status: f.status, why: f.why });
+  return {
+    source,
+    ...tally(figs),
+    entries: Object.fromEntries(Object.entries(entries).map(([e, list]) => [e, { ...tally(list), figures: list }])),
+  };
+}
+
+// One short phrase for a tally: "5 of 5 redrawn", "3 of 7 redrawn, 4 still scan images".
+export function figurePhrase(t) {
+  if (!t || !t.count) return null;
+  const done = t.redrawn + t.checked;
+  const scans = t.waiting + t.kept;
+  if (!done) return `${t.count} scan image${t.count === 1 ? "" : "s"}`;
+  if (!scans) return `${done} redrawn`;
+  return `${done} of ${t.count} redrawn`;
+}
+
+// The book page's sentence about its figures.
+export function figureLine(t) {
+  if (!t || !t.count) return null;
+  const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+  const parts = [];
+  const done = t.redrawn + t.checked;
+  if (done) {
+    const how = t.checked && !t.redrawn ? "checked against the scan by a person" : "AI-checked against the scan";
+    parts.push(`${done === t.count ? `all ${t.count}` : `${done} of ${t.count}`} redrawn in PreFigure, ${how}`);
+  }
+  if (t.waiting) parts.push(`${n(t.waiting, "is still a scan image", "are still scan images")}, queued for redrawing`);
+  if (t.kept) parts.push(`${n(t.kept, "is kept as a scan image", "are kept as scan images")} (could not be redrawn)`);
+  return parts.join("; ");
+}

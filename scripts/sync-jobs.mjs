@@ -9,7 +9,7 @@ import { replay, claimRule, LEASE_HOURS } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
 import { reviewJobs, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
-import { readyForFigures, figureStateFrom, surveyFigureCount } from "./figures.mjs";
+import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
 import * as yaml from "js-yaml";
 
 const JOB_MARKER = /<!-- porism-job: (\S+) -->/;
@@ -18,36 +18,53 @@ const dryRun = process.argv.includes("--dry-run");
 const raw = loadRaw();
 const books = raw.records.map(({ data }) => enrich(data, raw));
 
-// Where each finished book's figures stand: its repository's figures.yml (read with the
-// organization App's token, BOOK_TOKEN), or before that, the survey's list of figures.
-async function figureStates() {
+// Where each book's figures stand: its repository's figures.yml (read with the organization
+// App's token, BOOK_TOKEN), or before that, the survey's list of figures.  The texts feed both
+// the figures jobs (finished books only) and figures.json, which the site shows for every book
+// with a worker edition.
+async function figureTexts() {
   const out = {};
   const org = raw.site?.book_org;
   for (const b of books) {
-    if (!readyForFigures(b, org)) continue;
-    let text = null;
+    if (!workerEdition(b, org)) continue;
+    let text = null, unreadable = false;
     if (!dryRun && org) {
       try {
         const file = await gh("GET", `/repos/${org}/${b.id}/contents/figures.yml`, undefined, process.env.BOOK_TOKEN || undefined);
         text = Buffer.from(file.content, "base64").toString("utf8");
       } catch (e) {
         if (!String(e.message).includes(": 404 ")) {
-          console.log(`::warning::no figures job for ${b.id}: its figures.yml cannot be read (${String(e.message).slice(0, 100)})`);
-          out[b.id] = { count: 0, settled: 0 };
-          continue;
+          console.log(`::warning::${b.id}: its figures.yml cannot be read (${String(e.message).slice(0, 100)})`);
+          unreadable = true;
         }
       }
     }
-    const state = figureStateFrom(text);
-    if (state) { out[b.id] = state; continue; }
     const surveyPath = path.join(ROOT, "surveys", `${b.id}.yml`);
     const survey = fs.existsSync(surveyPath) ? yaml.load(fs.readFileSync(surveyPath, "utf8")) : null;
-    out[b.id] = { count: surveyFigureCount(survey), settled: 0 };
+    out[b.id] = { text, unreadable, survey };
+  }
+  return out;
+}
+const texts = await figureTexts();
+
+function figureStates() {
+  const out = {};
+  for (const b of books) {
+    if (!readyForFigures(b, raw.site?.book_org) || !texts[b.id]) continue;
+    const { text, unreadable, survey } = texts[b.id];
+    if (unreadable) { out[b.id] = { count: 0, settled: 0 }; continue; }
+    out[b.id] = figureStateFrom(text) || { count: surveyFigureCount(survey), settled: 0 };
   }
   return out;
 }
 
-const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: await figureStates() }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
+// figures.json: each book's figure status for the site (scripts/figures.mjs figureStatus).
+const figureStatuses = Object.fromEntries(Object.entries(texts)
+  .filter(([, t]) => !t.unreadable)
+  .map(([id, t]) => [id, figureStatus(t.text, t.survey)])
+  .filter(([, s]) => s));
+
+const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figureStates() }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
   .sort((a, b) => b.priority - a.priority);
 const r = dryRun ? null : repoFromEnv();
 
@@ -218,5 +235,6 @@ for (const [jobId, issue] of byJob) {
 fs.writeFileSync(path.join(ROOT, "claims.json"), JSON.stringify(claims, null, 2));
 // The jobs the records alone do not give (readers' reports, reviews), so the site's queue.json
 // lists them too.
+fs.writeFileSync(path.join(ROOT, "figures.json"), JSON.stringify(figureStatuses, null, 2));
 fs.writeFileSync(path.join(ROOT, "extra-jobs.json"), JSON.stringify([...reportQueue, ...reviews], null, 2));
 console.log(`${queue.length} jobs (${reportQueue.length} from readers' reports) and ${reviews.length} review job(s); claims.json written`);
