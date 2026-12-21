@@ -135,6 +135,24 @@ report about a figure (`<book>/<entry>/figures-<n>`) is handled the same way fro
 The book template's `check_pr.py` lets a `figures/*` branch change an entry only inside its `<image>` elements,
 and its Pages and Release workflows install PreFigure (and `librsvg2-bin` for the PDF).
 
+### Skill lessons
+
+Every review leaves a record of what it found: the fixing agent's decisions in the book repository's
+`transcription/review/<entry>.yml` (each with a `cause`, and for a misread symbol the pair in `glyphs`), and what
+each figure's reviewer caught in `figures.yml` (`review.caught`). Each Monday the **Skill lessons** workflow
+(`scripts/sync-lessons.mjs`, no AI) reads those records from every worker edition and groups the decisions that
+share a cause: the same symbol misread, the same kind of false alarm from one reviewer, the same figure mistake.
+A pattern seen in at least three entries (or figures) becomes an issue labelled `skill-lesson`, with links to
+its examples and the files a change would go in; it is kept up to date each week, at most five new ones a run.
+Records written before decisions named a cause are grouped by a few phrases of their notes, and the issue says so.
+
+A maintainer labels a lesson `accepted` to queue a **skill job** (`skill/lesson-<n>`, priority 3000). Like review
+jobs, only accounts in `reviewers.yml` may claim it. The worker reads the examples, drafts the smallest change to
+the skill (the pdf-to-pretext skill, the worker's prompts, or its figure-redraw skill) and opens a pull request
+that closes the lesson. A person always merges it: no bot merges a skill change, because a wrong rule would
+quietly affect every later job. Closing a lesson as not planned drops it for good; one closed as done gets a
+comment if new examples keep arriving, which says whether the change worked.
+
 ## Who approves what
 
 People approve two steps for now: a scout pull request (merging it adds the proposed records),

@@ -11,6 +11,7 @@ import { reviewJobs, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
 import { openListingPrs } from "./listing.mjs";
+import { skillJobs, LESSON_LABEL, ACCEPTED_LABEL } from "./lessons.mjs";
 import * as yaml from "js-yaml";
 
 const JOB_MARKER = /<!-- porism-job: (\S+) -->/;
@@ -96,6 +97,11 @@ async function readReports() {
 }
 const reportQueue = await readReports();
 queue.push(...reportQueue);
+
+// Skill lessons a person accepted (scripts/lessons.mjs): each is a skill-update job, for
+// reviewers' workers only, until its lesson issue is closed.
+const skillQueue = dryRun ? [] : skillJobs(await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=${LESSON_LABEL},${ACCEPTED_LABEL}`));
+queue.push(...skillQueue);
 queue.sort((a, b) => b.priority - a.priority);
 
 const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);
@@ -127,8 +133,29 @@ function scoutBody(job) {
   ].filter((l) => l !== null).join("\n");
 }
 
+function skillBody(job) {
+  return [
+    `<!-- porism-job: ${job.job_id} -->`,
+    `<!-- porism-lesson-issue: ${job.lesson} -->`,
+    `<!-- porism-priority: ${job.priority} -->`,
+    `**skill job**: turn the skill lesson in #${job.lesson} into a change to the skill.`,
+    "",
+    `Read the lesson's examples in their book repositories, find what the skill (pdf-to-pretext, or the worker's`,
+    "prompts and figure-redraw skill) says or fails to say that let the mistake happen, and open a pull request with",
+    `the smallest change that would have prevented it. The pull request closes porism-library/porism-catalog#${job.lesson}.`,
+    "A person reviews and merges it: no bot merges a skill change, because a wrong rule would affect every later job.",
+    "",
+    "Only the reviewers in `reviewers.yml` can claim this job.",
+    "",
+    "Claim this job by commenting `/claim`. The bot replies with who holds it; wait for that reply before starting.",
+    "While working, comment `/renew` at least every 6 hours. Comment `/release <note>` to give it back,",
+    "or `/submit <pull request link>` when the pull request is open.",
+  ].join("\n");
+}
+
 function issueBody(job) {
   if (job.kind === "scout") return scoutBody(job);
+  if (job.kind === "skill") return skillBody(job);
   const lines = [
     `<!-- porism-job: ${job.job_id} -->`,
     `<!-- porism-priority: ${job.priority} -->`,
@@ -191,6 +218,7 @@ async function ensure(job) {
   if (!issue && !dryRun) {
     issue = await gh("POST", `/repos/${r.owner}/${r.repo}/issues`, {
       title: job.kind === "scout" ? `[scout] ${job.title}, from ${job.items[0]}`
+        : job.kind === "skill" ? `[skill] ${job.title}`
         : `[${job.kind}] ${job.title}${job.entry_title ? `: ${job.entry_title}` : ""}`,
       body: issueBody(job),
       labels: ["job", `job:${job.kind}`],
@@ -237,8 +265,8 @@ fs.writeFileSync(path.join(ROOT, "claims.json"), JSON.stringify(claims, null, 2)
 // The jobs the records alone do not give (readers' reports, reviews), so the site's queue.json
 // lists them too.
 fs.writeFileSync(path.join(ROOT, "figures.json"), JSON.stringify(figureStatuses, null, 2));
-fs.writeFileSync(path.join(ROOT, "extra-jobs.json"), JSON.stringify([...reportQueue, ...reviews], null, 2));
-console.log(`${queue.length} jobs (${reportQueue.length} from readers' reports) and ${reviews.length} review job(s); claims.json written`);
+fs.writeFileSync(path.join(ROOT, "extra-jobs.json"), JSON.stringify([...reportQueue, ...skillQueue, ...reviews], null, 2));
+console.log(`${queue.length} jobs (${reportQueue.length} from readers' reports, ${skillQueue.length} skill update(s)) and ${reviews.length} review job(s); claims.json written`);
 
 // Entries transcribed and merged in their book repository get a listing pull request
 // (scripts/listing.mjs); after a volume's rights sign-off the sync merges them itself.
