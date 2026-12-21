@@ -34,8 +34,7 @@ contents:
     number: "I"
     title: Theorems of Alignment and the Principle of Duality
     pages: "15-33"
-    status: in-progress
-    note: Articles 6 and 7 drafted with Figs. 3 to 5 redrawn in PreFigure.
+    status: wanted
   - id: ch2
     kind: chapter
     number: "II"

@@ -54,8 +54,7 @@ contents:
     number: "II"
     title: The Theory of Convergence
     pages: "11-12"
-    status: in-progress
-    note: Sections 2·1 to 2·2 drafted.
+    status: wanted
   - id: ch3
     kind: chapter
     number: "III"
