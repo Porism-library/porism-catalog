@@ -15,7 +15,7 @@ const HTML_XSL = fs.readFileSync(new URL("./book-skeleton-html.xsl", import.meta
 export const PRETEXT_VERSION = "2.59.0";
 // Workflows and the server-side check a book repository starts with (scripts/book-template/).
 const TEMPLATE = new URL("./book-template/", import.meta.url);
-const TEMPLATE_FILES = [".github/workflows/check.yml", ".github/workflows/pages.yml",
+export const TEMPLATE_FILES = [".github/workflows/check.yml", ".github/workflows/pages.yml",
   ".github/workflows/release.yml", ".github/scripts/check_pr.py", ".github/ISSUE_TEMPLATE/report.yml"];
 export function templateFiles(record) {
   const out = {};

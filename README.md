@@ -202,8 +202,20 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
   commit a listing names as its reviewed release.
 - `.github/ISSUE_TEMPLATE/report.yml` is the readers' report form (see "Readers' reports").
 
-A seed never overwrites a file, so a book that already has one of these keeps its own; copy the template
-by hand to update it.
+A seed never overwrites a file. To bring existing books up to date, the **template sync**
+(`.github/workflows/template-sync.yml`, `scripts/template-sync.mjs`) runs whenever the template changes on
+`main`, weekly, and by hand (Actions → Template sync → Run workflow, optionally for one book or as a dry
+run). It renders the template files for each book (the files above, `xsl/porism-*.xsl`, `project.ptx`,
+`publication/publication.ptx`, `.gitignore`; see `MANAGED_FILES` in `scripts/template.mjs`) and, for
+each repository that differs, opens or refreshes one pull request from the branch `template-sync`. A
+person merges it, since it changes `.github/`. The book's own web settings (chunking level, chapter
+section lists) are read from its `project.ptx` and `publication.ptx` and kept; entries, `main.ptx`,
+conventions, the survey and the README are never touched. Each repository records the template version
+its files came from in `.github/porism-template.yml` (catalog commit and git blob ids), so the next pull
+request can say which files the template changed and which were edited in the book repository and would
+be replaced. Set the repository variable `TEMPLATE_SYNC_REVIEWERS` (comma-separated logins) to have those
+people assigned and asked to review. A template change that alters book content (numbering, transcription
+rules) cannot be copied this way; it becomes re-review work for the workers.
 
 The workflow runs as an organization-owned GitHub App, because an Action's own token cannot create
 repositories. Until the App is set up it only prints what it would do. To set it up (an organization owner,
