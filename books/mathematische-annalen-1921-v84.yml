@@ -1,0 +1,23 @@
+id: mathematische-annalen-1921-v84
+type: journal-volume
+title: "Mathematische Annalen"
+periodical:
+  title: Mathematische Annalen
+  volume: '84'
+published: {year: 1921, place: Berlin, publisher: Julius Springer}
+language: de
+subjects: ["11", "30", "34"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1921 in the scan (date printed on PDF p. 1; title page on PDF p. 3, its back on PDF p. 4); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: sim_mathematische-annalen_1921_84
+    sha256: c642ea49d5d483dff08d6f9044924a7afa77bafe6593892c797406f66084a881
+    pages: 329
+    note: Internet Archive copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

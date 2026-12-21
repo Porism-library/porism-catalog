@@ -1,0 +1,23 @@
+id: mathematische-annalen-1908-v65
+type: journal-volume
+title: "Mathematische Annalen"
+periodical:
+  title: Mathematische Annalen
+  volume: '65'
+published: {year: 1908, place: Leipzig, publisher: B. G. Teubner}
+language: de
+subjects: ["03", "45", "34"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1908 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: sim_mathematische-annalen_1908_65
+    sha256: 50a0253ef1907b789eef59573157fcc0c77a1a1a16159e074d374d935cb6837b
+    pages: 581
+    note: Internet Archive copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
