@@ -39,11 +39,12 @@ eleventyComputed:
     {% if b.identifiers.gutenberg %}<dt>Project Gutenberg</dt><dd><a href="https://www.gutenberg.org/ebooks/{{ b.identifiers.gutenberg }}">ebook {{ b.identifiers.gutenberg }}</a></dd>{% endif %}
   </dl>
 
-  {% if b.editions.length %}
+  {% set shown = b.editions | rejectattr("superseded") | list %}
+  {% if shown.length %}
   <section aria-labelledby="editions-h">
     <h2 id="editions-h">PreTeXt editions</h2>
     <ul class="editions">
-    {% for ed in b.editions %}
+    {% for ed in shown %}
       <li>
         <span class="badge tier-{{ ed.review.tier }}">{{ ed.tierLabel }}</span>
         {% if ed.html %}<a href="{{ ed.html }}">Read online</a> · {% endif %}<a href="{{ ed.repo }}">Source</a>{% if ed.pdf %} · <a href="{{ ed.pdf }}">Download PDF</a>{% endif %}{% if b.reportForm and b.reportForm.startsWith(ed.repo) %} · <a href="{{ b.reportForm }}">Report a problem</a>{% endif %}
