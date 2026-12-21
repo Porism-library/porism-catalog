@@ -218,7 +218,8 @@ export function describe(key) {
     return {
       title: `figure redraws: ${FIGURE_KINDS[a] || a}`,
       what: `Must-fix findings of the figure reviewer: ${FIGURE_KINDS[a] || a}. Each sent the drawer back for another round.`,
-      targets: ["porism-library/porism-worker: theon/skills/figure-redraw/SKILL.md"],
+      targets: ["the figure-redraw skill (porism-library/prefigure-redraw, or theon/skills/figure-redraw/SKILL.md in porism-worker before it moved)",
+        "porism-library/porism-worker: theon/prompts/figure.md"],
     };
   }
   return { title: key, what: key, targets: [] };
