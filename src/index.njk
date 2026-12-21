@@ -51,7 +51,7 @@ pagefindFilters: false
       {% if b.spine.highlight %}<p class="card-note">{{ b.spine.highlight }}</p>{% endif %}
       <p class="card-status">
         {% if b.spine.complete %}<span class="badge status-listed">Complete</span>{% else %}<span class="badge status-listed status-partial">{{ b.listedNote }}</span>{% endif %}
-        {% if b.bestTier and b.bestTier != "draft" %}<span class="badge tier-{{ b.bestTier }}">{{ b.bestTierLabel }}</span>{% endif %}
+        {% if b.bestTier and b.bestTier != "draft" %}<span class="badge tier-{{ b.bestTier }}">{{ b.bestTierLabel | tierBadge | safe }}</span>{% endif %}
       </p>
       <p class="card-links">{% if b.spine.readUrl %}<a class="button button-small" href="{{ b.spine.readUrl }}">Read</a>{% endif %}<a href="{{ b.url | url }}">Details</a></p>
     </li>
