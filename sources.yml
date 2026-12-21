@@ -2,7 +2,7 @@
 # fetch: auto   = a worker may download through the provider's API.
 # fetch: manual = a volunteer downloads in a browser and gives the worker the file;
 #                 the worker checks it against the sha256 in the record.
-# Change this list by pull request; it needs a maintainer's review (CODEOWNERS).
+# Change this list by pull request; a maintainer reviews it (workflow Maintainer review).
 internet-archive:
   name: Internet Archive
   fetch: auto

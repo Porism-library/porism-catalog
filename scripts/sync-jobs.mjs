@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw, enrich, buildQueue, jobBase, publicDomainCutoff } from "./lib.mjs";
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
-import { replay, claimRule, LEASE_HOURS } from "./claims.mjs";
+import { replay, claimRule, LEASE_HOURS, who } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
 import { reviewJobs, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
@@ -155,8 +155,8 @@ function issueBody(job) {
       `<!-- porism-pr: ${job.pr} -->`,
       `<!-- porism-transcriber: ${job.transcribed_by} -->`,
       job.of_fix
-        ? `Review ${job.pr} (by @${job.transcribed_by}, answering readers' reports) against the scan and the reports, correct what you find, and push`
-        : `Review ${job.pr} (transcribed by @${job.transcribed_by}) against the scan, correct what you find, and push`,
+        ? `Review ${job.pr} (by ${who(job.transcribed_by)}, answering readers' reports) against the scan and the reports, correct what you find, and push`
+        : `Review ${job.pr} (transcribed by ${who(job.transcribed_by)}) against the scan, correct what you find, and push`,
       "the corrections and the record of the review to that pull request. When you `/submit` it here, the",
       "project's bot merges it if its checks pass and the review record is there. You need no right to merge.",
       "",

@@ -21,7 +21,7 @@ a few pages; two are wanted books with no scan yet. Nothing is listed, because n
 | `site.yml` | Site name, URL, repository and contact address. |
 | `scripts/` | Validation, the work queue, and the claim bot. |
 | `src/` | Site templates (Eleventy, Nunjucks) and the stylesheet. |
-| `.github/` | Request form, CODEOWNERS, and the workflows. |
+| `.github/` | Request form and the workflows (Maintainer review asks for a review on rights-bearing files). |
 
 ## Work locally
 
