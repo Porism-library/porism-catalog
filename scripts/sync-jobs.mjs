@@ -10,6 +10,7 @@ import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
 import { reviewJobs, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 import { readyForFigures, figureStateFrom, surveyFigureCount } from "./figures.mjs";
+import { openListingPrs } from "./listing.mjs";
 import * as yaml from "js-yaml";
 
 const JOB_MARKER = /<!-- porism-job: (\S+) -->/;
@@ -220,3 +221,17 @@ fs.writeFileSync(path.join(ROOT, "claims.json"), JSON.stringify(claims, null, 2)
 // lists them too.
 fs.writeFileSync(path.join(ROOT, "extra-jobs.json"), JSON.stringify([...reportQueue, ...reviews], null, 2));
 console.log(`${queue.length} jobs (${reportQueue.length} from readers' reports) and ${reviews.length} review job(s); claims.json written`);
+
+// A volume whose last entry has merged gets its listing pull request (scripts/listing.mjs).
+// It needs the organization App's token: the workflow's own token cannot read private book
+// repositories, and a pull request it opens would not run the catalog's checks.
+if (!dryRun && process.env.BOOK_TOKEN) {
+  try {
+    await openListingPrs({
+      records: raw.records.map((x) => ({ ...x, text: fs.readFileSync(path.join(ROOT, x.file), "utf8") })),
+      org: raw.site?.book_org, catalog: r, checker: raw.site?.rights_checker, token: process.env.BOOK_TOKEN,
+    });
+  } catch (e) {
+    console.log(`::warning::listing pull requests: ${String(e.message).slice(0, 200)}`);
+  }
+}
