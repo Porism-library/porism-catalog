@@ -1,0 +1,200 @@
+book_id: lebesgue-integration-1904
+surveyed: '2026-12-21T00:01:42Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 2
+  cost_usd: 3.62
+  tokens:
+  minutes: 3.9
+scan:
+  provider: internet-archive
+  provider_id: leonssurlint00lebeuoft
+  file: leonssurlint00lebeuoft.pdf
+  sha256: e86028200a03dc57fa3897e01a2d2998e26e124e12bac6303f002d3e9197c20d
+  bytes: 11720912
+  url: https://archive.org/download/leonssurlint00lebeuoft/leonssurlint00lebeuoft.pdf
+ocr:
+  prose_pages: 143
+  median_prose_confidence: 94.3
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 114 of 140
+    page_numbers_not_found:
+      - 15
+      - 21
+      - 29
+      - 35
+      - 41
+      - 45
+      - 46
+      - 50
+      - 61
+      - 63
+      - 78
+      - 85
+      - 87
+      - 89
+      - 99
+      - 112
+      - 115
+      - 119
+      - 127
+      - 129
+      - 132
+      - 134
+      - 139
+      - 144
+      - 146
+      - 151
+    conventions: 12
+    conventions_unsettled: 0
+    html_chunking: 2
+    entries: 11
+    figures: 3
+    uncertain: 7
+  warnings:
+    - 'html_chunking level 2 differs from what the entry lengths suggest (1); check the reason: chapters of 13-32 pages, each in 2-7 titled sections of 3-9 pages'
+pdf_pages: 158
+title_page: 9
+contents_pages: [14, 151, 152]
+page_map:
+  # PDF 1-6: cover, blank leaves and endpapers (no segment).
+  # PDF 7-14: front matter, i-viii. Only vi (PDF 12) and vii (PDF 13) are printed; the
+  # others are counted from the half-title (PDF 7 = i) and are bracketed in `pages`.
+  - {pdf_first: 7, pdf_last: 11, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 12, pdf_last: 13, printed_first: "vi", style: roman}
+  - {pdf_first: 14, pdf_last: 14, printed_first: "viii", style: roman, inferred: true}
+  # PDF 15-152: text, pp. 1-138 (PDF = printed + 14 throughout; checked on PDF 15, 16, 28,
+  # 29, 40, 50, 63, 70, 78, 84, 85, 99, 104, 112, 120, 135, 143, 144, 145, 151, 152).
+  - {pdf_first: 15, pdf_last: 152, printed_first: "1", style: arabic}
+  # PDF 153-158: blank leaves, endpapers, library card pocket, back cover (no segment).
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Préface"
+    pages: "[v]-vii"
+    pdf_pages: "11-13"
+    note: "Signed 'Rennes, le 3 décembre 1903. Henri Lebesgue.' Only vi and vii carry printed numbers."
+  - id: index
+    kind: front-matter
+    title: "Index"
+    pages: "[viii]"
+    pdf_pages: "14"
+    note: "A one-page list of chapters with their pages, headed INDEX, not an alphabetical index. It gives the Note as p. 131 (it starts on p. 130)."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "L'intégrale avant Riemann"
+    pages: "1-14"
+    pdf_pages: "15-28"
+    note: "p. 1 repeats the book title above the chapter heading. Sections: 1 [printed '1.'] L'intégration des fonctions continues (p. 1); II. L'intégration des fonctions discontinues (p. 7). p. 14 (PDF 28) is the short last page of the chapter: four lines of italic text and a closing ornament. The catalog entry gives pages '1-7', which is only section I. The chapter runs to p. 14."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "La définition de l'intégrale donnée par Riemann"
+    pages: "15-35"
+    pdf_pages: "29-49"
+    note: "Sections: I. Propriétés relatives aux fonctions (15); II. Conditions d'intégrabilité (23; the Table des matières says 22); III. Propriétés de l'intégrale (30); IV. Intégrales par défaut et par excès (33)."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Définition géométrique de l'intégrale"
+    pages: "36-48"
+    pdf_pages: "50-62"
+    note: "Sections: I. La mesure des ensembles (36); II. Définition de l'intégrale (45)."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Les fonctions à variation bornée"
+    pages: "49-63"
+    pdf_pages: "63-77"
+    note: "Sections: I. Les fonctions à variation bornée (49); II. Les courbes rectifiables (59)."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "La recherche des fonctions primitives"
+    pages: "64-84"
+    pdf_pages: "78-98"
+    note: "Sections: I. L'intégrale indéfinie (64); II. Les nombres dérivés (67); III. Fonctions déterminées par un de leurs nombres dérivés (74); IV. Recherche de la fonction dont un nombre dérivé est connu (80); V. L'intégration riemannienne considérée comme l'opération inverse de la dérivation (82)."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "L'intégrale définie à l'aide des fonctions primitives"
+    pages: "85-97"
+    pdf_pages: "99-111"
+    note: "The Table des matières (p. 137) titles this chapter 'L'intégration définie à l'aide des fonctions primitives'. Here the title follows the heading and the Index. Sections: I. Recherche directe des fonctions primitives (85); II. Propriétés des fonctions dérivées (89); III. L'intégrale déduite des fonctions primitives (92)."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Les fonctions sommables"
+    pages: "98-129"
+    pdf_pages: "112-143"
+    note: "Sections: I. Le problème d'intégration (98); II. La mesure des ensembles (102); III. Les fonctions mesurables (110); IV. Définition analytique de l'intégrale (112); V. Définition géométrique de l'intégrale (116); VI. La recherche des fonctions primitives (120); VII. La rectification des courbes (125). p. 129 (PDF 143) is the short last page of the chapter: the end of the text, two footnotes and a closing ornament."
+  - id: note
+    kind: appendix
+    title: "Note. Sur les ensembles de nombres"
+    pages: "130-136"
+    pdf_pages: "144-150"
+    note: "Set throughout in smaller type. Sections: I. Les ensembles dérivés (130); II. Les nombres transfinis (133); III. Les ensembles réductibles et les ensembles parfaits (134). Numbered propositions I.-VIII. Ends with 'FIN.' The Index gives p. 131, but the heading is on p. 130."
+  - id: contents
+    kind: front-matter
+    title: "Table des matières"
+    pages: "137-138"
+    pdf_pages: "151-152"
+    note: "Back matter: the full table of contents, with sections. p. 138 ends with the printer's colophon '34043 Paris. — Imprimerie Gauthier-Villars'."
+notation:
+  - "Language: French of 1903-04. Keep period spellings and forms: 'polynome' (no circumflex), 'quarrable', 'Leibnitz', 'Scheeffer', 'Balzano-Weierstrass' (misprint in the source, PDF 144), 'dénombrable', 'intégrale par excès / par défaut', 'nombres dérivés'. Honorifics 'M.' and 'MM.' come before names, and cited authors are set in small caps."
+  - "Chapters: 'CHAPITRE I.' to 'CHAPITRE VII.', with the title in spaced small capitals. Sections inside a chapter are numbered in roman with an em dash and an italic title: 'I. — Propriétés relatives aux fonctions.' The first section of Ch. I is printed '1. —' (PDF 15). Cross-references use 'Chapitre VII, § V' (PDF 59), 'p. 26', 'page 55', 'note 1, p. 19'."
+  - "Theorem statements are set in italics inside running text, with no 'Théorème' label. The Note numbers its propositions with roman numerals I.-VIII. in italics (PDF 144-150). In Ch. VII, conditions are numbered 1.-6. (PDF 112) and 1'. 2'. 3'. (PDF 117)."
+  - "Equations: displayed formulas get local numbers (1), (2) at the left margin. Numbers restart within each argument and are referred to as 'la formule (1)'. Some displays get letter labels: (S) on p. 100 (PDF 114) and (S₁) in a footnote on p. 106 (PDF 120)."
+  - "Footnotes are marked (¹), (²), ... with numbering restarting on each page. Long footnotes run onto the next page."
+  - "Fonts: italic Latin letters for variables (x, a, b, f), upright capitals for sets and points (E, Z, A, B), Greek for intervals and small quantities (δ, ε, ω, λ, α, β). Upright 'o' (old-style zero) is used for 0 throughout, and old-style figures are used in the text."
+  - "Intervals are written (a, b). 'Intervalle positif' means b > a. Sets are written E[f(x) = l], E[α < f(x) < β], E(f > m). The complement of E relative to AB is C_{AB}(E)."
+  - "Derived sets: E', E'' and also E¹, E², ..., E^ω, E^{ω+1}, E^Ω (PDF 25-26, 144-150). The triadic perfect set is called Z (p. 26, PDF 40)."
+  - "Extent and measure: e_e(E), e_i(E) for outer and inner extent (Jordan); m_e(E), m_i(E) for outer and inner measure; m_s, m_l for surface and linear measure (PDF 52, 118, 131). 'mesurable J' and 'mesurable B' carry upright capital letters."
+  - "Upper and lower integrals (intégrales par excès / par défaut) are written as an integral sign with a bar over it or under it (p. 33, PDF 47)."
+  - "Dini derivates: Λ_d, λ_d, Λ_g, λ_g (upper/lower, right/left), together with the difference quotient r[f(x), a, b] (p. 68, PDF 82). The footnote there gives the alternative notations D⁺, D₊, etc."
+  - "The sign ≦ (less than over equals) is used for ≤ throughout, e.g. a₀ = a ≦ a₁ ≦ ... (p. 49, PDF 63). OCR reads it as '£'."
+  - "A script capital L (ℒ) is used for the natural logarithm: 'cos ℒ|x|' (p. 64, PDF 78)."
+  - "Limits are written with the subscript 'm = ∞' under 'lim', e.g. lim_{m=∞} [lim_{n=∞} (cos m! πx)^{2n}] (p. 15, PDF 29). Ellipses are written ' . . . '."
+  - "The excess function is written (x) ('excès de x', p. 15). Dirichlet's function is χ(x)."
+  - "Leave out the printer's signature marks at the foot of some pages ('L.' with a gathering number, e.g. 'L. 4' on PDF 63) and the running heads (chapter number on verso, chapter title on recto)."
+figures:
+  - {entry: ch1, pdf_page: 16, label: "Fig. 1", caption: "(no caption) Curve Γ, y = f(x), over the x-axis, with points A, B, C, the abscissas a, b, c, and a strip of width δ_i with heights l_i, L_i (dashed)."}
+  - {entry: ch5, pdf_page: 84, label: "Fig. 2", caption: "(no caption) Curve C from A to B with the chord AB, the parallel A'B' cutting C, the arc PQ, and the abscissas a, b."}
+  - {entry: ch5, pdf_page: 85, label: "Fig. 3", caption: "(no caption) Curve C below the chord AB, the parallel A'B' at its last position meeting C at P, and the abscissas a, b."}
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover of the library binding, with a University of Toronto barcode. Not part of the book."}
+  - {pdf_page: 6, problem: "Blank leaf with show-through. The text layer holds sideways garbage from it."}
+  - {pdf_page: 7, problem: "Handwritten library marks ('85' circled, 'T') on the half-title."}
+  - {pdf_page: 9, problem: "Handwritten accession numbers on the title page, over the lower right of the publisher's device."}
+  - {pdf_page: 10, problem: "Verso of the title [iv]: University of Toronto blind stamp and pencilled call number 'QA 308 L42'. No printed text."}
+  - {pdf_page: 104, problem: "The page image (p. 90) is normal, but the text layer treated the whole page as sideways text. Read this page from the image."}
+  - {pdf_page: 157, problem: "University of Toronto library card pocket, pasted in. Not part of the book."}
+uncertain:
+  - {pdf_page: 15, what: "The first section of Ch. I is numbered '1.' in the heading, but the second is 'II.' and the Table des matières has 'I.'. Probably a misprint for 'I.'."}
+  - {pdf_page: 15, what: "The catalog's ch1 entry gives pages '1-7'. Ch. I runs pp. 1-14 (PDF 15-28): '1-7' covers only its section I. The catalog's pages for ch1 should be corrected."}
+  - {pdf_page: 14, what: "The Index gives the Note as starting on p. 131. The NOTE heading is on p. 130 (PDF 144), which matches the Table des matières."}
+  - {pdf_page: 78, what: "The sign before |x| in 'cos ℒ|x|' (and in the footnote 'sin ℒ|x| + cos ℒ|x|') is a script L. Taken to mean the natural logarithm, as in other Gauthier-Villars books of the period."}
+  - {pdf_page: 151, what: "The Table des matières gives p. 22 for Ch. II §II 'Conditions d'intégrabilité'. The heading is on p. 23 (checked on the image, PDF 37). The 22 looks like an error in the table; the survey uses 23."}
+  - {pdf_page: 16, what: "Figures were found by reading the whole text layer for 'Fig.' labels and for blocks of garbled text, then viewing PDF 16, 84 and 85. Not every page image was opened, so a figure with no label and no OCR trace could have been missed."}
+  - {pdf_page: 2, what: "PDF 2, 4, 5, 153-156 and 158 were not opened. The text layer and OCR report show them as blank or as covers and endpapers, so they are left out of the page map."}
+conventions:
+  - {glyphs: "a / α", rule: "Italic a is a closed bowl with an upright stem on the right ending in a small tail. α has no stem: a rounder, more upright loop whose two strokes cross and open out to the right like a fish tail. Intervals and limits use a, b; the varying point and lower bound of a set use α, β.", latex: 'a, \alpha', reference_pdf_pages: [21, 124], settled: true, crops: [{pdf_page: 21, box: [308, 195, 200, 72], shows: '\int_a^X f(x)\,dx = K_1 + \int_\alpha'}, {pdf_page: 124, box: [255, 1088, 228, 38], shows: 'E[\alpha < f(x) < \beta] = E(\varepsilon_1)'}]}
+  - {glyphs: "x / χ", rule: "Italic x is small and curly and sits on the baseline. χ (Dirichlet's function only) is larger and drops below the baseline, with one long straight stroke crossed by a shorter curved one.", latex: 'x, \chi', reference_pdf_pages: [29], settled: true, crops: [{pdf_page: 29, box: [225, 558, 300, 46], shows: '\chi(x) = \lim_{m=\infty}\Big[\lim_{n=\infty}(\cos m!\,\pi x)^{2n}\Big],'}]}
+  - {glyphs: "v / ν", rule: "The letter for the variation (PDF 63-64) has a round bottom and a right arm that curls over. It matches the v of the italic words 'variation totale' on the same line, so it is the Latin italic v. No Greek ν was found in the places checked. If a sharp-bottomed ν turns up, flag it.", latex: 'v', reference_pdf_pages: [63, 64], settled: true, crops: [{pdf_page: 63, box: [128, 912, 140, 30], shows: 'v \text{ est born\''ee}'}, {pdf_page: 63, box: [505, 912, 95, 30], shows: '\textit{variation}'}]}
+  - {glyphs: "o (letter) / o (zero) / ω", rule: "Zero is the old-style 'o', an UPRIGHT roman o the height of the x-height, even in italic text and in formulas ('α = o', 'valeurs o et 1'). Write it 0. The italic letter o (the oscillation sum o, total oscillation O) slants. ω is a wide double bowl, open at the top, and is always subscripted (ω_i) when it is an oscillation. No σ was found in the places checked.", latex: '0, o, \omega', reference_pdf_pages: [64, 78], settled: true, crops: [{pdf_page: 64, box: [308, 322, 210, 36], shows: 'o = \omega_1 + \omega_2 + \dots + \omega_n;'}, {pdf_page: 78, box: [395, 860, 120, 30], shows: '\text{pour } \alpha = 0 \text{ quand}'}]}
+  - {glyphs: "ε / ∈ / E", rule: "ε is the small open epsilon, like a reversed 3, used for small quantities and their index families (ε_1, ε_2). No membership sign ∈ was seen in the places checked. The set letter E is an upright roman capital.", latex: '\varepsilon, E', reference_pdf_pages: [124], settled: true, crops: [{pdf_page: 124, box: [255, 1088, 228, 38], shows: 'E[\alpha < f(x) < \beta] = E(\varepsilon_1)'}]}
+  - {glyphs: "< / ≦ / ≠", rule: "Strict < is a bare angle. ≦ has two short horizontal bars under the angle (less-than over a double bar); OCR reads it as '£'. ≠ is = with a slanted stroke. Transcribe the sign as printed. PDF 124 last line prints 'E[α < f(x) > β]', which is a misprint for <. Keep it as printed and mark it with a comment.", latex: '<, \leqq, \neq', reference_pdf_pages: [63, 124, 78], settled: true, crops: [{pdf_page: 63, box: [250, 744, 300, 36], shows: 'a_0 = a \leqq a_1 \leqq a_2 \leqq \dots \leqq a_n = b;'}, {pdf_page: 124, box: [255, 1088, 228, 38], shows: 'E[\alpha < f(x) < \beta] = E(\varepsilon_1)'}]}
+  - {glyphs: "1 / I", rule: "Old-style figure 1 has a slanted flag at the top left and no serif at the top right. Roman I has matching serifs at top and bottom. The first section heading of Ch. I prints '1.' (a misprint for I.). Footnote marks (¹) and superscripts E¹ are figures. Chapter and section numbers are roman.", latex: '1, \mathrm{I}', reference_pdf_pages: [15, 29], settled: true, crops: [{pdf_page: 15, box: [130, 696, 120, 28], shows: '1.\ \text{---}\ \textit{L''int}'}, {pdf_page: 29, box: [160, 382, 130, 28], shows: '\mathrm{I}.\ \text{---}\ \textit{Propr}'}]}
+  - {glyphs: "E′ / E¹", rule: "The prime is a short slanted stroke close to the letter. The superscript 1 is a small old-style figure with a flag. The book uses both for the first derived set ('E′ ou E¹'): keep whichever is printed.", latex: "E', E^1", reference_pdf_pages: [144], settled: true, crops: [{pdf_page: 144, box: [470, 664, 80, 24], shows: 'E'' \text{ ou } E^1'}]}
+  - {glyphs: "λ / Λ", rule: "Dini derivates: λ is lowercase with a tall slanted ascender. Λ is an upright capital, an inverted V with serifs. Subscripts g, d are italic.", latex: '\lambda_g, \Lambda_g, \lambda_d, \Lambda_d', reference_pdf_pages: [82], settled: true, crops: [{pdf_page: 82, box: [330, 244, 170, 30], shows: '\lambda_g,\ \Lambda_g,\ \lambda_d.\ \Lambda_d;'}]}
+  - {glyphs: "ξ", rule: "ξ (the function ξ(x) of p. 55, cited on PDF 143) has stacked wavy strokes with a tail below the baseline. No ζ was found in the places checked.", latex: '\xi', reference_pdf_pages: [143], settled: true, crops: [{pdf_page: 143, box: [362, 180, 48, 34], shows: '\xi(x)'}]}
+  - {glyphs: "script L (logarithm)", rule: "A script capital L with a looped stem, used as the logarithm in 'cos ℒ|x|'. It is not the roman L.", latex: '\mathcal{L}', reference_pdf_pages: [78], settled: true, crops: [{pdf_page: 78, box: [300, 920, 290, 34], shows: 'f(x) = \cos\mathcal{L}|x| \text{ pour } x \neq 0'}]}
+  - {glyphs: "upper / lower integral", rule: "The upper integral (par excès) has a bar over the integral, which runs from the sign across f(x) dx. The lower integral (par défaut) has the bar underneath. Write the standard Darboux forms.", latex: '\overline{\int_a^b} f(x)\,dx, \underline{\int_a^b} f(x)\,dx', reference_pdf_pages: [47], settled: true, crops: [{pdf_page: 47, box: [315, 545, 145, 64], shows: '\overline{\int_a^b f(x)\,dx}'}]}
+html_chunking: {level: 2, section_list: titled, reason: "chapters of 13-32 pages, each in 2-7 titled sections of 3-9 pages"}
+summary: "Lebesgue's Leçons sur l'intégration et la recherche des fonctions primitives (Gauthier-Villars, 1904; Collection Borel), University of Toronto copy: front matter i-viii (PDF 7-14), text pp. 1-138 (PDF 15-152, PDF = printed + 14 with no gaps or repeated pages found), plus covers and endpapers. 11 entries: preface, a one-page chapter index, seven chapters, the Note 'Sur les ensembles de nombres', and the Table des matières; three figures (pp. 2, 70, 71). The scan is clean and complete, apart from library stamps and marks on the preliminary leaves and a misread text layer on PDF 104."
