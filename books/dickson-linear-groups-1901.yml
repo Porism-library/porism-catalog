@@ -26,7 +26,7 @@ contents:
     kind: front-matter
     title: "Preface"
     pages: "iii-iv"
-    status: wanted
+    status: listed
   - id: contents
     kind: front-matter
     title: "Table of contents"
@@ -36,7 +36,7 @@ contents:
     kind: front-matter
     title: "Definition of symbols"
     pages: "x"
-    status: wanted
+    status: listed
   - id: part1
     kind: part
     number: "First Part"
@@ -48,7 +48,7 @@ contents:
     number: "I"
     title: Definition and Properties of Finite Fields
     pages: "3-4"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
@@ -60,19 +60,19 @@ contents:
     number: "III"
     title: "Classification and determination of irreducible quantics"
     pages: "19-44"
-    status: wanted
+    status: listed
   - id: ch4
     kind: chapter
     number: "IV"
     title: "Miscellaneous properties of Galois fields"
     pages: "44-54"
-    status: wanted
+    status: listed
   - id: ch5
     kind: chapter
     number: "V"
     title: "Analytic representation of substitutions on the marks of a Galois field"
     pages: "54-71"
-    status: wanted
+    status: listed
   - id: part2
     kind: part
     number: "Second Part"
@@ -84,110 +84,110 @@ contents:
     number: "I"
     title: "General linear homogeneous group"
     pages: "75-88"
-    status: wanted
+    status: listed
   - id: ch7
     kind: chapter
     number: "II"
     title: "The Abelian linear group"
     pages: "89-109"
-    status: wanted
+    status: listed
   - id: ch8
     kind: chapter
     number: "III"
     title: "A generalization of the Abelian linear group"
     pages: "110-115"
-    status: wanted
+    status: listed
   - id: ch9
     kind: chapter
     number: "IV"
     title: "The hyperabelian group"
     pages: "115-126"
-    status: wanted
+    status: listed
   - id: ch10
     kind: chapter
     number: "V"
     title: "The hyperorthogonal and related linear groups"
     pages: "126-144"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "VI"
     title: "The compounds of a linear homogeneous group"
     pages: "145-155"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "VII"
     title: "Linear homogeneous group in the GF[p^n], p > 2, defined by a quadratic invariant"
     pages: "156-197"
-    status: wanted
+    status: listed
   - id: ch13
     kind: chapter
     number: "VIII"
     title: "Linear homogeneous group in the GF[2^n] defined by a quadratic invariant"
     pages: "197-218"
-    status: wanted
+    status: listed
   - id: ch14
     kind: chapter
     number: "IX"
     title: "Linear groups with certain invariants of degree q > 2"
     pages: "218-221"
-    status: wanted
+    status: listed
   - id: ch15
     kind: chapter
     number: "X"
     title: "Canonical form and classification of linear substitutions"
     pages: "221-241"
-    status: wanted
+    status: listed
   - id: ch16
     kind: chapter
     number: "XI"
     title: "Operators and cyclic subgroups of the simple group LF(3, p^n)"
     pages: "242-260"
-    status: wanted
+    status: listed
   - id: ch17
     kind: chapter
     number: "XII"
     title: "Subgroups of the linear fractional group LF(2, p^n)"
     pages: "260-287"
-    status: wanted
+    status: listed
   - id: ch18
     kind: chapter
     number: "XIII"
     title: "Auxiliary theorems on abstract groups. Abstract forms of various linear groups"
     pages: "287-303"
-    status: wanted
+    status: listed
   - id: ch19
     kind: chapter
     number: "XIV"
     title: "Group of the equation for the 27 straight lines on a general surface of the third order"
     pages: "303-307"
-    status: wanted
+    status: listed
   - id: ch20
     kind: chapter
     number: "XV"
     title: "Summary of the known systems of simple groups"
     pages: "307-310"
-    status: wanted
+    status: listed
   - id: index
     kind: appendix
     title: "Index of subjects"
     pages: "311-312"
-    status: wanted
+    status: listed
   - id: errata
     kind: appendix
     title: "Errata"
     pages: "312"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/dickson-linear-groups-1901
     html: https://porism-library.github.io/dickson-linear-groups-1901/
     pdf: https://porism-library.github.io/dickson-linear-groups-1901/dickson-linear-groups-1901.pdf
     made_with: worker
-    covers: [contents, part1, ch2, part2]
+    covers: [preface, contents, symbols, part1, ch1, ch2, ch3, ch4, ch5, part2, ch6, ch7, ch8, ch9, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch20, index, errata]
     review:
       tier: ai-reviewed
-      release: "0104516"
+      release: "c3dab4f"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-21"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/dickson-linear-groups
