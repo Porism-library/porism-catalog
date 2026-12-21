@@ -80,6 +80,7 @@ export function bookSettings(projectPtx, publicationPtx) {
   const toc = /porism\.chapter-toc="(\w+)"/.exec(projectPtx || "")?.[1];
   return {
     chunking: level === "1" ? 1 : level ? 2 : null,
+    sectionNumbers: /porism\.section-number="printed"/.test(projectPtx || "") ? "printed" : null,
     sectionList: ["titled", "all", "no"].includes(toc) ? toc : /xsl="porism-html\.xsl"/.test(projectPtx || "") ? "no" : null,
   };
 }

@@ -97,7 +97,7 @@ export function hasParts(record) {
   return (record.contents || []).some((e) => entryElement(e) === "part");
 }
 
-export function skeleton(record, { chunking = 2, sectionList = "titled", reportUrl = null } = {}) {
+export function skeleton(record, { chunking = 2, sectionList = "titled", sectionNumbers = "pretext", reportUrl = null } = {}) {
   const files = {};
   const lv = levelsFor(chunking, hasParts(record));
   const front = [], body = [], back = [];
@@ -188,6 +188,8 @@ ${reportUrl ? `    <html>
   // A journal volume restarts its numbering in every article, as printed; a book keeps PreTeXt's
   // chapter-prefixed numbering (Zach, 2026-12-20).
   const numbering = ` porism.numbering="${record.type === "journal-volume" ? "article" : "book"}"`;
+  // Printed article numbers (§ 29) in section headings, for books that number articles straight through.
+  const sectionNumbering = sectionNumbers === "printed" ? ` porism.section-number="printed"` : "";
   files["project.ptx"] = `<?xml version="1.0" encoding="utf-8"?>
 <!-- Project manifest for the PreTeXt-CLI: "pretext build web" and "pretext build print".  Version 2   -->
 <!-- defaults: source/main.ptx, publication/publication.ptx, output in output/<target>.                -->
@@ -195,11 +197,11 @@ ${reportUrl ? `    <html>
     <targets>
         <target name="web" format="html" xsl="porism-html.xsl">
             <!-- A linked list of sections under each chapter heading: no, titled or all (see xsl/porism-html.xsl). -->
-            <stringparams porism.chapter-toc="${chunking === 1 && ["titled", "all"].includes(sectionList) ? sectionList : "no"}"${numbering}/>
+            <stringparams porism.chapter-toc="${chunking === 1 && ["titled", "all"].includes(sectionList) ? sectionList : "no"}"${numbering}${sectionNumbering}/>
         </target>
         <target name="print" format="pdf" xsl="porism-latex.xsl">
             <!-- porism.numbering: "article" numbers each article of a journal volume as printed; "book" keeps PreTeXt's numbering (see the xsl files). -->
-            <stringparams porism.numbering="${record.type === "journal-volume" ? "article" : "book"}"/>
+            <stringparams porism.numbering="${record.type === "journal-volume" ? "article" : "book"}"${sectionNumbering}/>
         </target>
     </targets>
 </project>

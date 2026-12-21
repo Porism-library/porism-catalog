@@ -14,7 +14,7 @@ import path from "node:path";
 import { ROOT, loadRaw } from "./lib.mjs";
 import { gh } from "./github.mjs";
 import { skeleton, reportFormUrl } from "./book-skeleton.mjs";
-import { chunkingLevel, sectionList } from "./book-repos.mjs";
+import { chunkingLevel, sectionList, sectionNumbers } from "./book-repos.mjs";
 import { MANIFEST, MANAGED_FILES, manifestText, parseManifest, planSync, bookSettings, blobSha, pickManaged } from "./template.mjs";
 
 export const BRANCH = "template-sync";
@@ -27,8 +27,9 @@ export function wantedFiles(record, surveyText, site, current = {}) {
   const s = bookSettings(current["project.ptx"], current["publication/publication.ptx"]);
   const chunking = s.chunking ?? chunkingLevel(surveyText);
   const list = s.sectionList ?? sectionList(surveyText);
-  const files = skeleton(record, { chunking, sectionList: list, reportUrl: site.book_org ? reportFormUrl(site.book_org, record) : null });
-  return { files: pickManaged(files), settings: { chunking, sectionList: chunking === 1 ? list : "no", numbering: record.type === "journal-volume" ? "article" : "book" } };
+  const numbers = s.sectionNumbers ?? sectionNumbers(surveyText);
+  const files = skeleton(record, { chunking, sectionList: list, sectionNumbers: numbers, reportUrl: site.book_org ? reportFormUrl(site.book_org, record) : null });
+  return { files: pickManaged(files), settings: { chunking, sectionList: chunking === 1 ? list : "no", numbering: record.type === "journal-volume" ? "article" : "book", sectionNumbers: numbers } };
 }
 
 const WHAT = {
@@ -51,7 +52,7 @@ export function prBody({ site, version, manifest, plan, settings }) {
     ...changed.map((p) => `| \`${p.file}\` | ${WHAT[p.status]} |`),
     "",
     ...(manifest ? [] : ["This is the repository's first sync, so there is no record to tell a template change from an edit made here: please read each file's diff.", ""]),
-    `Kept from this book: web pages ${settings.chunking === 1 ? "one per chapter" : "one per section"}, chapter section lists \`${settings.sectionList}\`, numbering \`${settings.numbering}\` (from the catalog record).`,
+    `Kept from this book: web pages ${settings.chunking === 1 ? "one per chapter" : "one per section"}, chapter section lists \`${settings.sectionList}\`, numbering \`${settings.numbering}\` (from the catalog record), section numbers \`${settings.sectionNumbers}\`.`,
     "Entries, `source/main.ptx`, conventions, the survey and the README are never touched.",
     "",
     "Merge by hand: the merge bot never merges a pull request that changes `.github/`.",
