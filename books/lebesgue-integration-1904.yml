@@ -13,9 +13,22 @@ scans:
   - provider: internet-archive
     provider_id: leonssurlint00lebeuoft
     note: University of Toronto copy.
-survey: {done: false}
+    sha256: e86028200a03dc57fa3897e01a2d2998e26e124e12bac6303f002d3e9197c20d
+    pages: 158
+    quality: {gate: pass}
+survey: {done: true, issue: 0}
 status: in-progress
 contents:
+  - id: preface
+    kind: front-matter
+    title: "Préface"
+    pages: "[v]-vii"
+    status: wanted
+  - id: index
+    kind: front-matter
+    title: "Index"
+    pages: "[viii]"
+    status: wanted
   - id: ch1
     kind: chapter
     number: "I"
@@ -23,6 +36,52 @@ contents:
     pages: "1-7"
     status: in-progress
     note: Article I, L'intégration des fonctions continues, drafted with Fig. 1 redrawn in PreFigure.
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "La définition de l'intégrale donnée par Riemann"
+    pages: "15-35"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Définition géométrique de l'intégrale"
+    pages: "36-48"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Les fonctions à variation bornée"
+    pages: "49-63"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "La recherche des fonctions primitives"
+    pages: "64-84"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "L'intégrale définie à l'aide des fonctions primitives"
+    pages: "85-97"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Les fonctions sommables"
+    pages: "98-129"
+    status: wanted
+  - id: note
+    kind: appendix
+    title: "Note. Sur les ensembles de nombres"
+    pages: "130-136"
+    status: wanted
+  - id: contents
+    kind: front-matter
+    title: "Table des matières"
+    pages: "137-138"
+    status: wanted
 editions:
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/lebesgue-integration
     made_with: pdf-to-pretext
