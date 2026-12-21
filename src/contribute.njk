@@ -6,7 +6,7 @@ permalink: /contribute/
 <h1>Contribute</h1>
 
 <h2 id="worker">Lend your AI</h2>
-<p>The worker, <code>theon</code>, runs on your computer with your own Claude Code login (or Codex with a ChatGPT plan). It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, does it, and hands the result back as a pull request. It never uses more than the share of your plan you allow: half of each usage window by default.</p>
+<p>The worker, <code>theon</code>, runs on your computer with your own Claude Code login (or Codex with a ChatGPT plan). It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, does it, and hands the result back as a pull request. It never uses more than the share of your plan you allow: half of each usage window by default. <strong>After the one-time setup, no input is needed from you:</strong> start it and it claims jobs, does them and hands them in on its own, waiting whenever your plan needs room, until you stop it.</p>
 <p>You need <code>git</code>, the GitHub CLI <code>gh</code> (logged in), Claude Code (logged in), Tesseract and <a href="https://docs.astral.sh/uv/">uv</a>. On a Mac: <code>brew install gh tesseract tesseract-lang uv</code>. Then:</p>
 <pre><code>uv tool install git+https://github.com/porism-library/porism-worker
 theon doctor                 # checks your tools and logins
