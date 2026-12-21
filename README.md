@@ -139,7 +139,9 @@ and its Pages and Release workflows install PreFigure (and `librsvg2-bin` for th
 
 People approve two steps for now: a scout pull request (merging it adds the proposed records),
 and the listing of a finished volume (a pull request that names the rights checker and sets
-the volume to `listed`). Everything between is done and merged by AI workers: the survey and
+the volume to `listed`; the catalog's hourly sync opens it, from `scripts/listing.mjs`, as soon as
+every entry is transcribed in the book repository, and assigns it to `site.yml`'s `rights_checker`).
+Everything between is done and merged by AI workers: the survey and
 its AI review, the book's first (pilot) entry and the conventions its review settles, every
 other entry, and the two AI reviews of each entry, whose fixes the worker checks on the page
 image before it merges. What an AI cannot settle becomes an issue labelled `question` in the
