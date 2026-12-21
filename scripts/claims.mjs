@@ -26,16 +26,19 @@ export function parseCommand(body) {
 // honestly in between.
 export const commandTime = (c) => (c.updated_at && c.updated_at !== c.created_at ? c.updated_at : c.created_at);
 
-// Who may claim a job.  Review jobs are for the accounts in reviewers.yml only, so a
-// stranger can neither review an entry nor sit on its review job; any other job is open to
+// Who may claim a job.  Review jobs, and skill jobs (a change to the rules every later job
+// follows), are for the accounts in reviewers.yml only, so a stranger can neither review an
+// entry nor sit on its review job; any other job is open to
 // all.  Returns null when anyone may claim.
 export function claimRule(kindOrLabels, reviewers = []) {
-  const isReview = Array.isArray(kindOrLabels) ? kindOrLabels.includes("job:review") : kindOrLabels === "review";
+  const isReview = Array.isArray(kindOrLabels)
+    ? RESTRICTED.some((k) => kindOrLabels.includes(`job:${k}`)) : RESTRICTED.includes(kindOrLabels);
   if (!isReview) return null;
   const set = new Set(reviewers.map((u) => String(u).toLowerCase()));
   return (user) => set.has(String(user).toLowerCase());
 }
-export const NOT_A_REVIEWER = "refused: review jobs are for the reviewers listed in reviewers.yml";
+export const RESTRICTED = ["review", "skill"];
+export const NOT_A_REVIEWER = "refused: review and skill jobs are for the reviewers listed in reviewers.yml";
 
 // comments: [{ user: "login", body: "...", created_at: ISO string, updated_at?: ISO string }] in any order.
 // now: a Date. canClaim: null, or a function of a login (see claimRule).
