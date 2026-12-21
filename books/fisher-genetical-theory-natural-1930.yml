@@ -1,0 +1,21 @@
+id: fisher-genetical-theory-natural-1930
+type: book
+title: "The genetical theory of natural selection"
+authors: [R. A. Fisher]
+published: {year: 1930, place: Oxford, publisher: Clarendon Press}
+language: en
+subjects: ["92", "60"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1930 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: geneticaltheoryo00fishuoft
+    sha256: f7a59da6b19fd0981a806a8c988d4f56ab9473e93364b69217b6c46c2a4ce3ed
+    pages: 302
+    note: Gerstein - University of Toronto copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
