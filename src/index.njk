@@ -62,6 +62,7 @@ pagefindFilters: false
   {% endif %}
 </section>
 
+{% set fig = { base: "/hardy-orders-infinity-1910/" } %}
 <section aria-labelledby="why-h">
   <h2 id="why-h">From scan to living text</h2>
   <div class="compare">
@@ -72,6 +73,18 @@ pagefindFilters: false
     <figure>
       <img src="{{ '/assets/img/hardy-edition.jpg' | url }}" width="1000" height="641" loading="lazy" alt="The same passage in the Porism edition: clean text with typeset formulas.">
       <figcaption>The same passage in the <a href="https://porism-library.github.io/hardy-orders-infinity-1910/ch2.html#ch2-art-9">Porism edition</a></figcaption>
+    </figure>
+  </div>
+  <h3 id="figure-h">Figures you can explore</h3>
+  <div class="compare compare-figure">
+    <figure>
+      <img src="{{ '/assets/img/hardy-fig-scan.jpg' | url }}" width="685" height="1063" loading="lazy" alt="Hardy's Fig. 1 as scanned: two rising curves crossed by two vertical lines, with a straight chord and a dotted arc between them.">
+      <figcaption>Hardy's Fig. 1, as scanned. To a screen reader it is a single picture with one description.</figcaption>
+    </figure>
+    <figure>
+      <div class="ChemAccess-element" data-src="{{ fig.base }}generated/prefigure/ch2-figure-1-diagram-diagcess.svg" data-cml="{{ fig.base }}generated/prefigure/ch2-figure-1-diagram-annotations.xml"></div>
+      <p class="fig-speech" id="fig-speech" aria-hidden="true">What a screen reader says will appear here.</p>
+      <figcaption>The same figure redrawn in PreFigure, live from the <a href="{{ fig.base }}ch2.html#ch2-figure-joining-points">Porism edition</a>. Click it and press Enter, then use the arrow keys to step through its curves, lines and labels; a screen reader speaks each one. Escape leaves.</figcaption>
     </figure>
   </div>
   <p class="pretext-credit">Every edition is written in <a href="https://pretextbook.org">PreTeXt</a>, the free authoring system built by the PreTeXt community and used for hundreds of open textbooks. Figures are redrawn in <a href="https://prefigure.org">PreFigure</a>, its companion for accessible diagrams that screen readers can explore and that can also be made into tactile graphics. If you write in PreTeXt, we would love your help and your advice.</p>
@@ -98,3 +111,17 @@ pagefindFilters: false
 </section>
 
 <script src="{{ '/assets/logo.js' | url }}" defer></script>
+<script src="{{ fig.base }}_static/pretext/js/dist/diagcess/diagcess.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  if (!window.diagcess) return;
+  diagcess.Base.init();
+  // Show sighted visitors what the screen reader is told.
+  const out = document.getElementById('fig-speech');
+  new MutationObserver(() => {
+    const msg = document.querySelector('.cacc-message[aria-live]');
+    const t = msg && msg.textContent.trim();
+    if (t && t !== out.textContent) out.textContent = t;
+  }).observe(document.body, { subtree: true, childList: true, characterData: true });
+});
+</script>
