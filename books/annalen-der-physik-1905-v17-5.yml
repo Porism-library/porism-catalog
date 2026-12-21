@@ -1,0 +1,19 @@
+id: annalen-der-physik-1905-v17-5
+type: journal-volume
+title: "Annalen der Physik, Vierte Folge, Band 17, Heft 5"
+periodical: {title: Annalen der Physik, series: "4", volume: "17", issue: "5"}
+published: {year: 1905, place: Leipzig, publisher: Johann Ambrosius Barth}
+language: de
+subjects: ["83", "78"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: "Heft 5 of Band 17 was issued on 26 September 1905 (cover: \"Ausgegeben am 26. September 1905\")."
+scans:
+  - provider: internet-archive
+    provider_id: sim_annalen-der-physik_1905_17_5
+    note: "Scanned from microfilm. One issue (the year's tenth Heft), which holds Einstein's \"Zur Elektrodynamik bewegter Körper\" (pp. 891-921)."
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
