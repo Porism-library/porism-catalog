@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Published 1910.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: projectivegeomet01vebluoft
@@ -17,7 +19,7 @@ scans:
     pages: 366
     quality: {gate: pass}
 survey: {done: true, issue: 9}
-status: in-progress
+status: listed
 contents:
   - id: preface
     kind: front-matter
@@ -28,7 +30,7 @@ contents:
     kind: chapter
     title: "Introduction"
     pages: "1-14"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
@@ -106,6 +108,16 @@ contents:
     pages: "343-345"
     status: wanted
 editions:
+  - repo: https://github.com/porism-library/veblen-young-projective-geometry-1910
+    html: https://porism-library.github.io/veblen-young-projective-geometry-1910/
+    pdf: https://porism-library.github.io/veblen-young-projective-geometry-1910/veblen-young-projective-geometry-1910.pdf
+    made_with: worker
+    covers: [introduction]
+    review:
+      tier: ai-reviewed
+      release: "9df0ddc"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-21"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/veblen-young-projective-geometry
     made_with: pdf-to-pretext
     covers: [ch1]
