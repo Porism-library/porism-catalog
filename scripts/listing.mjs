@@ -57,7 +57,7 @@ export function listedText(text, record, { ids, org, release, date, checker }) {
     `    covers: [${listed.join(", ")}]`,
     `    review:`,
     `      tier: ai-reviewed`,
-    `      release: ${release}`,
+    `      release: "${release}"`,
     `      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."`,
     `      date: "${date}"`,
   ].join("\n") + "\n";
