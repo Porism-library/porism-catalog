@@ -8,6 +8,7 @@
 // catalog's Action, as the organization's GitHub App, merges the pull request when
 // everything in mergeDecision holds, and otherwise says what is missing.
 import * as yaml from "js-yaml";
+import { claimRule } from "./claims.mjs";
 
 const PR_URL = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/pull\/(\d+)$/;
 
@@ -46,7 +47,7 @@ export function reviewJobs(queue, claims) {
 //   contains      when the review names another pull request than the entry's: whether its
 //                 head holds the entry pull request's head commit (true), or not, or unknown
 //   files         the names of the files the pull request changes; null when they could not be read
-export function mergeDecision({ job, site, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains = null, files }) {
+export function mergeDecision({ job, site, reviewers = null, entryClaim, reviewClaim, pr, defaultBranch, checkRuns, record, contains = null, files }) {
   const reasons = [];
   const no = (r) => reasons.push(r);
   const where = parsePr(reviewClaim?.pr);
@@ -59,6 +60,9 @@ export function mergeDecision({ job, site, entryClaim, reviewClaim, pr, defaultB
   }
   if (where && (where.owner !== site?.book_org || where.repo !== job.book_id)) {
     no(`the pull request is not in ${site?.book_org}/${job.book_id}`);
+  }
+  if (reviewers && reviewClaim?.by && !claimRule("review", reviewers)(reviewClaim.by)) {
+    no(`@${reviewClaim.by} is not in reviewers.yml, so a maintainer merges this pull request`);
   }
   if (site?.review?.allow_self === false && reviewClaim?.by && reviewClaim.by === entryClaim?.by) {
     no(`@${reviewClaim.by} transcribed this entry, and a review must come from someone else`);
@@ -119,11 +123,15 @@ export function mergeComment(result, { pr, by }) {
 //   claim         the figures job's claim state (replayed): submitted, by whom, which pull request
 //   record        figures.yml at the pull request's head; baseRecord, at the book's main branch
 //   files         the names of the files the pull request changes; null when they could not be read
-export function figuresMergeDecision({ job, site, claim, pr, defaultBranch, checkRuns, record, baseRecord, files }) {
+export function figuresMergeDecision({ job, site, reviewers = null, claim, pr, defaultBranch, checkRuns, record, baseRecord, files }) {
   const reasons = [];
   const no = (r) => reasons.push(r);
   const where = parsePr(claim?.pr);
   if (claim?.status !== "submitted" || !where) no("the figures job has not been submitted with a pull request link");
+  // Figures pull requests get no review job, so the bot merges only those a reviewer handed in.
+  if (reviewers && claim?.by && !claimRule("review", reviewers)(claim.by)) {
+    no(`@${claim.by} is not in reviewers.yml, so a maintainer merges this figures pull request`);
+  }
   if (where && (where.owner !== site?.book_org || where.repo !== job.book_id)) {
     no(`the pull request is not in ${site?.book_org}/${job.book_id}`);
   }

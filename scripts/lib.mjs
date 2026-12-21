@@ -59,6 +59,7 @@ export function loadRaw() {
     cited: readYaml("cited.yml") || [],
     msc: readYaml("msc.yml"),
     site: readYaml("site.yml"),
+    reviewers: fs.existsSync(path.join(ROOT, "reviewers.yml")) ? (readYaml("reviewers.yml")?.reviewers || []).map(String) : [],
   };
 }
 
