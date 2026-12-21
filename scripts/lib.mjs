@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
+import { reportRepo } from "./reports.mjs";
 import { figuresJob } from "./figures.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -129,6 +130,33 @@ export function enrich(record, raw) {
     priority: priorityOf(record, curated, cited),
     curated: curated.includes(record.id),
     stillCited: cited.find((c) => c.record === record.id) || null,
+    // The "Report a problem" form of the volume's published edition in the book organization.
+    reportForm: (() => {
+      const repo = reportRepo(record, raw.site?.book_org);
+      return repo ? `https://github.com/${repo}/issues/new?template=report.yml` : null;
+    })(),
+  };
+}
+
+// The fields every job of a volume carries, or null when it has no scan.
+export function jobBase(b) {
+  const scan = b.scans.find((s) => s.fetch === "auto") || b.scans[0];
+  if (!scan) return null;
+  return {
+    book_id: b.id,
+    book_type: b.type,
+    title: b.title,
+    language: b.language,
+    rights_basis: b.rights.basis,
+    priority: b.priority,
+    scan: {
+      provider: scan.provider,
+      provider_id: scan.provider_id,
+      url: scan.link,
+      fetch: scan.fetch,
+      sha256: scan.sha256 || null,
+    },
+    claim: null,
   };
 }
 
@@ -142,24 +170,8 @@ export function buildQueue(books, { bookOrg, figures = {} } = {}) {
   const active = ["scan-ready", "in-progress", "in-review"];
   for (const b of books) {
     if (!active.includes(b.status) && b.status !== "listed") continue;
-    const scan = b.scans.find((s) => s.fetch === "auto") || b.scans[0];
-    if (!scan) continue;
-    const base = {
-      book_id: b.id,
-      book_type: b.type,
-      title: b.title,
-      language: b.language,
-      rights_basis: b.rights.basis,
-      priority: b.priority,
-      scan: {
-        provider: scan.provider,
-        provider_id: scan.provider_id,
-        url: scan.link,
-        fetch: scan.fetch,
-        sha256: scan.sha256 || null,
-      },
-      claim: null,
-    };
+    const base = jobBase(b);
+    if (!base) continue;
     // A listed book has nothing left but its figures.
     const fig = figuresJob(b, base, { bookOrg, state: figures[b.id] });
     if (fig) jobs.push(fig);

@@ -9,7 +9,7 @@ import path from "node:path";
 import { ROOT, loadRaw } from "./lib.mjs";
 import { gh } from "./github.mjs";
 import * as yaml from "js-yaml";
-import { skeleton } from "./book-skeleton.mjs";
+import { skeleton, reportFormUrl } from "./book-skeleton.mjs";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -46,7 +46,7 @@ export function seedFiles(record, survey, site) {
     `scan: {provider: ${scan.provider}, provider_id: ${JSON.stringify(scan.provider_id || "")}, sha256: ${scan.sha256 || "null"}}`,
     "",
   ].join("\n");
-  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record, { chunking: chunkingLevel(survey), sectionList: sectionList(survey) }) };
+  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record, { chunking: chunkingLevel(survey), sectionList: sectionList(survey), reportUrl: site.book_org ? reportFormUrl(site.book_org, record) : null }) };
   if (survey) {
     files["survey.yml"] = survey;
     const conventions = conventionsMd(record, survey);

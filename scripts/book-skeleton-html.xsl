@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Porism house style for the web edition ("pretext build web").              -->
+<!-- Two additions: a list of sections under each chapter heading, and the     -->
+<!-- page and entry in each page's "Report a problem" link (at the end).       -->
 <!-- The CLI puts PreTeXt's own stylesheets in ./core next to this file.        -->
 <!--                                                                            -->
 <!-- Chapter section list: when a chapter (or appendix) is a page of its own,   -->
@@ -155,6 +157,38 @@
             </xsl:if>
         </a>
     </li>
+</xsl:template>
+
+<!-- The "Report a problem" link at the foot of every page (publication file:    -->
+<!-- html/feedback/@href, the book repository's issue form).  PreTeXt gives      -->
+<!-- every page the same link; this one also names the page and its entry        -->
+<!-- (the chapter, article, appendix or preface it belongs to), which fill in    -->
+<!-- the form's `entry` and `page` fields, so a report says where it came from.  -->
+<xsl:template match="*" mode="feedback-button">
+    <xsl:if test="$b-has-feedback-button">
+        <xsl:variable name="entry" select="ancestor-or-self::*[parent::book or parent::part or parent::frontmatter or parent::backmatter][not(self::part)][1]/@xml:id"/>
+        <xsl:variable name="file">
+            <xsl:apply-templates select="." mode="containing-filename"/>
+        </xsl:variable>
+        <xsl:variable name="separator">
+            <xsl:choose>
+                <xsl:when test="contains($feedback-button-href, '?')">&amp;</xsl:when>
+                <xsl:otherwise>?</xsl:otherwise>
+            </xsl:choose>
+        </xsl:variable>
+        <a class="feedback-link" target="_blank" href="{$feedback-button-href}{$separator}entry={$entry}&amp;page={$file}">
+            <xsl:choose>
+                <xsl:when test="not($feedback-button-text = '')">
+                    <xsl:value-of select="$feedback-button-text"/>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:apply-templates select="." mode="type-name">
+                        <xsl:with-param name="string-id" select="'feedback'"/>
+                    </xsl:apply-templates>
+                </xsl:otherwise>
+            </xsl:choose>
+        </a>
+    </xsl:if>
 </xsl:template>
 
 </xsl:stylesheet>

@@ -19,24 +19,50 @@ export function parsePr(url) {
 
 export const reviewJobId = (entryJobId) => `${entryJobId}/review`;
 
+// Jobs whose pull requests get a review job: entries, and fixes answering readers' reports
+// (scripts/reports.mjs).
+const REVIEWED_KINDS = new Set(["entry", "fix"]);
+
+// What a review job reviews, from its id: `<book>/<entry>/review` reviews an entry's
+// transcription, from the branch entry/<entry>, and records the review in
+// transcription/review/<entry>.yml; `<book>/<entry>/fix-<n>/review` reviews a fix, from the
+// branch fix/<entry>, recorded in transcription/review/<entry>-fix-<n>.yml.
+export function reviewTarget(reviewJobIdText) {
+  const parts = String(reviewJobIdText || "").split("/");
+  if (parts.at(-1) !== "review" || parts.length < 3 || parts.length > 4) return null;
+  const [bookId, entryId] = parts;
+  const fix = parts.length === 4 ? parts[2] : null;
+  if (fix !== null && !/^fix-\d+$/.test(fix)) return null;
+  return {
+    bookId,
+    entryId,
+    of: fix ? "fix" : "entry",
+    jobId: parts.slice(0, -1).join("/"),
+    branch: fix ? `fix/${entryId}` : `entry/${entryId}`,
+    record: `transcription/review/${fix ? `${entryId}-${fix}` : entryId}.yml`,
+  };
+}
+
 // queue: the entry jobs (from buildQueue); claims: { job_id: { issue, claim } } as sync-jobs
 // reads them.  One review job per entry job whose work was submitted with a pull request.
 export function reviewJobs(queue, claims) {
   const have = new Set(queue.map((j) => j.job_id));
   const out = [];
   for (const job of queue) {
-    if (job.kind !== "entry") continue;
+    if (!REVIEWED_KINDS.has(job.kind)) continue;
     const claim = claims[job.job_id]?.claim;
     if (!claim || claim.status !== "submitted" || !parsePr(claim.pr)) continue;
     const id = reviewJobId(job.job_id);
     if (have.has(id)) continue;
-    out.push({ ...job, job_id: id, kind: "review", issue: null, claim: null, pr: claim.pr, transcribed_by: claim.by });
+    out.push({ ...job, job_id: id, kind: "review", issue: null, claim: null, pr: claim.pr, transcribed_by: claim.by,
+      ...(job.kind === "fix" ? { of_fix: true } : {}) });
   }
   return out;
 }
 
 // Whether the bot merges, and if not, why.  Everything it looks at is passed in:
-//   job           { book_id, entry_id } of the review job
+//   job           { book_id, entry_id } of the review job; for a fix's review also branch and record
+//                 (reviewTarget), which default to an entry's
 //   site          site.yml (book_org; review.allow_self, default true)
 //   entryClaim    the entry job's claim state (replayed): its submitted pull request
 //   reviewClaim   the review job's claim state (replayed): submitted, by whom, which pull request
@@ -52,7 +78,7 @@ export function mergeDecision({ job, site, reviewers = null, entryClaim, reviewC
   const no = (r) => reasons.push(r);
   const where = parsePr(reviewClaim?.pr);
   if (reviewClaim?.status !== "submitted" || !where) no("the review job has not been submitted with a pull request link");
-  if (entryClaim?.status !== "submitted" || !entryClaim?.pr) no("the entry job has no submitted pull request");
+  if (entryClaim?.status !== "submitted" || !entryClaim?.pr) no(`the ${job.of === "fix" ? "fix" : "entry"} job has no submitted pull request`);
   else if (reviewClaim?.pr && entryClaim.pr !== reviewClaim.pr && contains !== true) {
     // A reviewer who cannot push to the transcriber's fork hands in a pull request of their
     // own; it counts only if it holds every commit of the entry's pull request.
@@ -74,7 +100,9 @@ export function mergeDecision({ job, site, reviewers = null, entryClaim, reviewC
   if (pr.merged) return { merge: false, already: true, reasons: [] };
   if (pr.state !== "open") no("the pull request is closed");
   if (pr.draft) no("the pull request is a draft");
-  if (pr.head?.ref !== `entry/${job.entry_id}`) no(`the pull request's branch is ${pr.head?.ref}, not entry/${job.entry_id}`);
+  const branch = job.branch || `entry/${job.entry_id}`;
+  const recordPath = job.record || `transcription/review/${job.entry_id}.yml`;
+  if (pr.head?.ref !== branch) no(`the pull request's branch is ${pr.head?.ref}, not ${branch}`);
   if (pr.base?.ref !== defaultBranch) no(`the pull request is against ${pr.base?.ref}, not ${defaultBranch}`);
   if (pr.mergeable === false) no("the pull request conflicts with the book's main branch");
   fileReasons(files).forEach(no);
@@ -93,7 +121,7 @@ export function mergeDecision({ job, site, reviewers = null, entryClaim, reviewC
   } catch {
     rec = undefined;
   }
-  if (rec === null) no(`the pull request has no review record (transcription/review/${job.entry_id}.yml)`);
+  if (rec === null) no(`the pull request has no review record (${recordPath})`);
   else if (rec === undefined || typeof rec !== "object" || !Array.isArray(rec.decisions)) no("the review record cannot be read, or lists no decisions");
   else if (String(rec.entry) !== String(job.entry_id)) no(`the review record is for ${rec.entry}, not ${job.entry_id}`);
   const supersedes = reviewClaim?.pr && entryClaim?.pr && reviewClaim.pr !== entryClaim.pr ? entryClaim.pr : null;

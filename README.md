@@ -93,6 +93,29 @@ Commenting `/check` on the review job makes the bot look again. `site.yml` may s
 to refuse a review by the entry's own transcriber; it is allowed for now, since a review is a fresh session
 whoever runs it. A maintainer's worker still reviews and merges its own entries on the spot.
 
+### Readers' reports
+
+Every page of a published edition ends with a **Report a problem** link to its book repository's issue form
+(`.github/ISSUE_TEMPLATE/report.yml`); the link fills in the page and its entry (`xsl/porism-html.xsl`), and the
+catalog's book page has one per listed entry. Reports are issues labelled `report` in the book repository, so
+anyone with a GitHub account can file one, and the edition's repository must be public (it is, for Pages).
+At each sync, `scripts/reports.mjs` turns the open reports of every edition in the book organization into jobs:
+
+- a transcription error or a display problem: a **fix job** per entry, `<book>/<entry>/fix-<n>`;
+- a figure: a **figure job** per entry, `<book>/<entry>/figures-<n>`;
+
+where `n` is the oldest open report in the job. They come before every other job (priority 2000 and up), since
+the text is already listed. A report of "something else", one whose entry cannot be told, or one labelled
+`needs-person` waits for a maintainer; `not-planned`, `duplicate`, `invalid`, `wontfix` and `spam` are ignored.
+
+A fix job's worker checks every report against the scan, and opens one pull request from `fix/<entry>` that
+says `Fixes #n` for each report it corrected and `Closes #n` for each it found matches the original (the
+edition keeps the original's own mistakes). A submitted fix gets a review job (`<book>/<entry>/fix-<n>/review`,
+record `transcription/review/<entry>-fix-<n>.yml`) and the bot merges it as it does an entry; the merge closes
+the reports and the job leaves the queue. A figure job works the same way from the branch `figures/<entry>`, but its
+review happens inside the job (recorded in `figures.yml`), so it gets no separate review job. A report that arrives after the pull request was handed in starts a
+new job.
+
 ### Figures jobs
 
 Entries keep each figure as a crop of the scan. Once every entry of a book is listed, the queue holds one
@@ -170,13 +193,14 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
 - `.github/workflows/check.yml` runs on every pull request (`pull_request`, since GitHub blocks
   `pull_request_target` in public repositories by default from December 2026). It takes the rules from
   the base branch's commit, and the merge bots refuse any pull request that changes `.github/`, so a pull
-  request cannot change its own rules and still be merged automatically: `.github/scripts/check_pr.py` (an `entry/<id>` branch touches only that entry's
+  request cannot change its own rules and still be merged automatically: `.github/scripts/check_pr.py` (an `entry/<id>` or `fix/<id>` branch touches only that entry's
   files; ids carry the entry's prefix; `main.ptx` changes only by added macros, none defined twice;
   no elements that run code or embed other sites), then a build of the web edition.
 - `.github/workflows/pages.yml` builds the web edition and the PDF on GitHub's servers and publishes both;
   the PDF is at `<pages url>/<book id>.pdf`, which is what an edition's `pdf` field should name.
 - `.github/workflows/release.yml` attaches the PDF to a GitHub Release when a tag `v*` is pushed. Tag the
   commit a listing names as its reviewed release.
+- `.github/ISSUE_TEMPLATE/report.yml` is the readers' report form (see "Readers' reports").
 
 A seed never overwrites a file, so a book that already has one of these keeps its own; copy the template
 by hand to update it.
