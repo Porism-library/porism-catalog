@@ -82,6 +82,9 @@
         <xsl:text>\def\porism@share#1#2{\@ifundefined{thetcb@cnt@#1}{}{\expandafter\global\expandafter\let\csname thetcb@cnt@#1\endcsname#2}}&#xa;</xsl:text>
         <xsl:text>\@for\porism@n:=theorem,lemma,corollary,proposition,claim,fact,identity,algorithm,conjecture,axiom,principle,heuristic,hypothesis,assumption,definition,example,question,problem,remark,convention,note,observation,warning,insight,computation,technology,data,inlineexercise,project,activity,exploration,investigation\do{\expandafter\porism@share\expandafter{\porism@n}{\thetcb@cnt@block}}&#xa;</xsl:text>
         <xsl:text>\@ifundefined{c@tcb@cnt@figuredistinct}{}{\@for\porism@n:=figureptx,tableptx,listingptx,listptx\do{\expandafter\porism@share\expandafter{\porism@n}{\thetcb@cnt@figuredistinct}}}&#xa;</xsl:text>
+        <xsl:text>%% An article is not a chapter: its heading and its contents line show the title alone&#xa;</xsl:text>
+        <xsl:text>\titleformat{\chapter}[display]{\divisionfont\huge\bfseries}{}{0pt}{\Huge#1}[{\Large\authorsptx}]&#xa;</xsl:text>
+        <xsl:text>\titlecontents{chapter}[0pt]{\contentsmargin{0em}\addvspace{1pc}\contentsfont\bfseries}{\large}{\large}{\hfill\bfseries\thecontentspage}[\addvspace{.5pc}]&#xa;</xsl:text>
         <xsl:text>\newcommand{\porismlabel}[1]{\gdef\porism@label{#1}}&#xa;</xsl:text>
         <xsl:text>\newcommand{\porismunlabel}{\global\let\porism@label\@empty\addtocounter{tcb@cnt@block}{-1}}&#xa;</xsl:text>
         <xsl:text>\makeatother&#xa;</xsl:text>
@@ -112,7 +115,14 @@
         <xsl:when test="not($b-latex-two-sides)">
             <xsl:text>%% Single pages: chapter in small caps, page number at right&#xa;</xsl:text>
             <xsl:text>\renewpagestyle{headings}{%&#xa;</xsl:text>
-            <xsl:text>\sethead{\pagefont\scshape\ifthechapter{\chaptertitlename\space\thechapter.\space}{}\chaptertitle}{}{\pagefont\thepage}%&#xa;</xsl:text>
+            <xsl:choose>
+                <xsl:when test="$porism.numbering = 'article'">
+                    <xsl:text>\sethead{\pagefont\scshape\chaptertitle}{}{\pagefont\thepage}%&#xa;</xsl:text>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:text>\sethead{\pagefont\scshape\ifthechapter{\chaptertitlename\space\thechapter.\space}{}\chaptertitle}{}{\pagefont\thepage}%&#xa;</xsl:text>
+                </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>}%&#xa;</xsl:text>
         </xsl:when>
         <xsl:otherwise>
@@ -121,7 +131,14 @@
             <xsl:text>\sethead%&#xa;</xsl:text>
             <xsl:text>[\pagefont\thepage]%&#xa;</xsl:text>
             <xsl:text>[]&#xa;</xsl:text>
-            <xsl:text>[\pagefont\scshape\ifthechapter{\chaptertitlename\space\thechapter.\space}{}\chaptertitle]%&#xa;</xsl:text>
+            <xsl:choose>
+                <xsl:when test="$porism.numbering = 'article'">
+                    <xsl:text>[\pagefont\scshape\chaptertitle]%&#xa;</xsl:text>
+                </xsl:when>
+                <xsl:otherwise>
+                    <xsl:text>[\pagefont\scshape\ifthechapter{\chaptertitlename\space\thechapter.\space}{}\chaptertitle]%&#xa;</xsl:text>
+                </xsl:otherwise>
+            </xsl:choose>
             <xsl:text>{\pagefont\scshape\ifthesection{\thesection.\space\sectiontitle}{}}%&#xa;</xsl:text>
             <xsl:text>{}%&#xa;</xsl:text>
             <xsl:text>{\pagefont\thepage}%&#xa;</xsl:text>

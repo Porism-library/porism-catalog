@@ -96,6 +96,9 @@ test("a journal volume is numbered as printed, a book by PreTeXt's chapters", ()
   const files = seedFiles(rec("book"), null, site);
   assert.ok(files["xsl/porism-html.xsl"].includes('mode="structure-number"'));
   assert.ok(files["xsl/porism-latex.xsl"].includes("porismlabel"));
+  // an article is not a chapter: no "Chapter N" in a journal volume's headings or running heads
+  assert.ok(files["xsl/porism-html.xsl"].includes('match="chapter" mode="heading-content"'));
+  assert.ok(files["xsl/porism-latex.xsl"].includes("\\sethead{\\pagefont\\scshape\\chaptertitle}"));
 });
 
 test("a book starts with its checks and builds, filled in for that book", async () => {
