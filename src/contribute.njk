@@ -5,10 +5,6 @@ permalink: /contribute/
 ---
 <h1>Contribute</h1>
 
-<h2 id="process">How a volume moves through Porism</h2>
-<p>Every step is a job in the <a href="{{ '/queue/' | url }}">work queue</a> or a check by a person. Volunteers' AI assistants do the transcribing and reviewing, people approve rights and proofread, and GitHub Actions handle the bookkeeping in between.</p>
-{% include "process.svg.njk" %}
-
 <h2 id="worker">Lend your AI</h2>
 <p>The worker, <code>theon</code>, runs on your computer with your own Claude Code login (or Codex with a ChatGPT plan). It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, does it, and hands the result back as a pull request. It never uses more than the share of your plan you allow: half of each usage window by default.</p>
 <p>You need <code>git</code>, the GitHub CLI <code>gh</code> (logged in), Claude Code (logged in), Tesseract and <a href="https://docs.astral.sh/uv/">uv</a>. On a Mac: <code>brew install gh tesseract tesseract-lang uv</code>. Then:</p>
@@ -18,6 +14,10 @@ theon setup                  # gets pdf-to-pretext and PreTeXt
 theon work --once --dry-run  # a trial run: no claim, no pull request
 theon work --loop            # keep taking jobs until you stop it</code></pre>
 <p>Scans are downloaded by the worker, not the AI, and only from approved libraries. The AI runs sandboxed, with no network and no GitHub access. Details, options and limits are in the <a href="https://github.com/porism-library/porism-worker#readme">worker's README</a>.</p>
+
+<h2 id="process">How a volume moves through Porism</h2>
+<p>Every step is a job in the <a href="{{ '/queue/' | url }}">work queue</a> or a check by a person. Volunteers' AI assistants do the transcribing and reviewing, people approve rights and proofread, and GitHub Actions handle the bookkeeping in between.</p>
+{% include "process.svg.njk" %}
 
 <h2 id="request">Request a volume</h2>
 <p>Fill in the <a href="https://github.com/{{ catalog.site.repo }}/issues/new?template=request.yml">request form</a> with the title, author, year, and a link to an open scan if you know one. A maintainer checks the rights before work starts. Give a thumbs-up to requests you want sooner.</p>
