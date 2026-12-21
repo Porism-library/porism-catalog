@@ -79,6 +79,31 @@
     </xsl:if>
 </xsl:template>
 
+<!-- An article of a journal volume is not a chapter: it has no number   -->
+<!-- and no "Chapter" label, in its heading, the contents or a reference; -->
+<!-- its title (and authors) stand alone, as in the printed volume.       -->
+<xsl:template match="chapter" mode="serial-number">
+    <xsl:choose>
+        <xsl:when test="$porism.numbering = 'article'"/>
+        <xsl:otherwise>
+            <xsl:apply-imports/>
+        </xsl:otherwise>
+    </xsl:choose>
+</xsl:template>
+
+<xsl:template match="chapter" mode="heading-content">
+    <xsl:choose>
+        <xsl:when test="$porism.numbering = 'article'">
+            <span class="title">
+                <xsl:apply-templates select="." mode="title-full"/>
+            </span>
+        </xsl:when>
+        <xsl:otherwise>
+            <xsl:apply-imports/>
+        </xsl:otherwise>
+    </xsl:choose>
+</xsl:template>
+
 <!-- A block numbered by its printed numeral: "Theorem I."  (Matched by  -->
 <!-- shape alone; in a book the title follows PreTeXt's number as usual.) -->
 <xsl:template match="*[self::theorem or self::lemma or self::proposition or self::corollary or self::claim or self::fact or self::conjecture or self::axiom or self::principle or self::definition or self::example or self::remark][ancestor::chapter][normalize-space(title) != ''][translate(normalize-space(title), 'IVXLC', '') = '']" mode="heading-full">
