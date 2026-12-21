@@ -13,9 +13,27 @@ scans:
   - provider: internet-archive
     provider_id: disquisitionesa00gaus
     note: Smithsonian Libraries copy. Worn type and foxed paper; OCR got about 1 word in 5 wrong.
-survey: {done: false}
+    sha256: 8d03214d3671dab98480a80191b9b2e5c6dfef1d0de4663bc81afb5dafdd600f
+    pages: 714
+    quality: {gate: pass}
+survey: {done: true, issue: 0}
 status: in-progress
 contents:
+  - id: dedicatio
+    kind: front-matter
+    title: "Serenissimo principi ac domino Carolo Guilielmo Ferdinando Brunovicensium ac Luneburgensium duci"
+    pages: "[iii]-[vi]"
+    status: wanted
+  - id: praefatio
+    kind: front-matter
+    title: "Praefatio"
+    pages: "vii-xii"
+    status: wanted
+  - id: contenta
+    kind: front-matter
+    title: "Contenta"
+    pages: "xiii-xviii"
+    status: wanted
   - id: sectio1
     kind: chapter
     number: "Sectio Prima"
@@ -23,6 +41,57 @@ contents:
     pages: "1-4"
     status: in-progress
     note: Articles 1 to 5 drafted, every line read on the image.
+  - id: sectio2
+    kind: chapter
+    number: "Sectio secunda"
+    title: "De congruentiis primi gradus"
+    pages: "8-40"
+    status: wanted
+  - id: sectio3
+    kind: chapter
+    number: "Sectio tertia"
+    title: "De residuis potestatum"
+    pages: "41-91"
+    status: wanted
+  - id: sectio4
+    kind: chapter
+    number: "Sectio quarta"
+    title: "De congruentiis secundi gradus"
+    pages: "92-164"
+    status: wanted
+  - id: sectio5
+    kind: chapter
+    number: "Sectio quinta"
+    title: "De formis aequationibusque indeterminatis secundi gradus"
+    pages: "165-539"
+    status: wanted
+  - id: sectio6
+    kind: chapter
+    number: "Sectio sexta"
+    title: "Variae disquisitionum praecedentium applicationes"
+    pages: "540-591"
+    status: wanted
+  - id: sectio7
+    kind: chapter
+    number: "Sectio septima"
+    title: "De aequationibus circuli sectiones definientibus"
+    pages: "592-665"
+    status: wanted
+  - id: additamenta
+    kind: appendix
+    title: "Additamenta"
+    pages: "666-668"
+    status: wanted
+  - id: tabulae
+    kind: appendix
+    title: "Tabulae"
+    pages: "[669]-[674]"
+    status: wanted
+  - id: errata
+    kind: appendix
+    title: "Errata typographica"
+    pages: "[675]-[678]"
+    status: wanted
 editions:
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/gauss-disquisitiones
     made_with: pdf-to-pretext
