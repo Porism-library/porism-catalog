@@ -1,7 +1,8 @@
-// The listing pull request: when every entry of a volume is transcribed in its book repository,
-// open a catalog pull request that lists the volume, its entries and its web edition, and names
-// the rights checker.  Merging it is the rights sign-off (README, "Who approves what"), so a
-// person still decides; this only makes sure the request is never forgotten.
+// Listing pull requests: entries are listed as they are transcribed and merged in the book
+// repository (Zach, 2026-12-21).  A volume's first listing pull request names the rights checker,
+// and merging it is the volume's rights sign-off (README, "Who approves what"); later ones only
+// list more entries, and the sync merges them itself.  A volume with entries still to come shows
+// as "Partially listed" on the site (scripts/lib.mjs enrich).
 // Runs from sync-jobs.mjs.  BOOK_TOKEN (the organization App) reads the book repositories and
 // opens the pull request, so the catalog's own checks run on it.
 import { entryElement } from "./book-skeleton.mjs";
@@ -15,31 +16,45 @@ export function fileEntries(record) {
   return (record.contents || []).filter((e) => e.status !== "withdrawn" && entryElement(e) && entryElement(e) !== "part").map((e) => e.id);
 }
 
-// Whether a volume waits for its listing pull request: surveyed, not yet listed, every entry
-// with a file transcribed (files: { id: text }, missing ids = not read).
-export function readyToList(record, files) {
-  if (!record.survey?.done || ["listed", "withdrawn", "wanted"].includes(record.status)) return false;
-  const ids = fileEntries(record);
-  return ids.length > 0 && ids.every((id) => typeof files[id] === "string" && !files[id].includes(PLACEHOLDER));
+// Entries that are ready to list: their file is transcribed (files: { id: text }; an id that is
+// missing was not read) and they are not listed yet.
+export function newlyListable(record, files) {
+  if (!record.survey?.done || ["withdrawn", "wanted"].includes(record.status)) return [];
+  const byId = Object.fromEntries((record.contents || []).map((e) => [e.id, e]));
+  return fileEntries(record).filter((id) => byId[id].status !== "listed"
+    && typeof files[id] === "string" && !files[id].includes(PLACEHOLDER));
 }
 
-// The record's YAML text with the volume and every entry listed, the rights checker named, and
-// the worker edition added (or replaced).  Text edits keep the file's own layout.
-export function listedText(text, record, { org, release, date, checker }) {
+// The record's YAML text with the given entries listed (and, on the first listing, the entries
+// that have no file of their own: parts and front matter PreTeXt makes), the volume listed, the
+// rights checker named if none is, and the worker edition added or replaced so that it covers
+// every listed entry.  Text edits keep the file's own layout.
+export function listedText(text, record, { ids, org, release, date, checker }) {
+  const withFile = new Set(fileEntries(record));
+  const list = new Set(ids);
+  for (const e of record.contents || []) if (!withFile.has(e.id) && e.status !== "withdrawn") list.add(e.id);
   let s = text;
   if (checker && !/^  checked_by:/m.test(s)) {
     s = s.replace(/^(rights:\n(?:  .*\n)*?  evidence:.*\n)/m, `$1  checked_by: [${checker}]\n  checked_on: "${date}"\n`);
   }
   s = s.replace(/^status: .*$/m, "status: listed");
-  s = s.replace(/^( {4}status: )(?!withdrawn).*$/gm, "$1listed");
+  let inContents = false, current = null;
+  s = s.split("\n").map((line) => {
+    if (/^\S/.test(line)) { inContents = line.startsWith("contents:"); current = null; return line; }
+    if (!inContents) return line;
+    const m = line.match(/^  - id: (\S+)/);
+    if (m) current = m[1].replace(/^["']|["']$/g, "");
+    if (current && list.has(current) && /^    status: /.test(line)) return "    status: listed";
+    return line;
+  }).join("\n");
+  const listed = (record.contents || []).filter((e) => e.status === "listed" || list.has(e.id)).map((e) => e.id);
   const repo = `https://github.com/${org}/${record.id}`;
-  const covers = (record.contents || []).filter((e) => e.status !== "withdrawn").map((e) => e.id);
   const edition = [
     `  - repo: ${repo}`,
     `    html: https://${org}.github.io/${record.id}/`,
     `    pdf: https://${org}.github.io/${record.id}/${record.id}.pdf`,
     `    made_with: worker`,
-    `    covers: [${covers.join(", ")}]`,
+    `    covers: [${listed.join(", ")}]`,
     `    review:`,
     `      tier: ai-reviewed`,
     `      release: ${release}`,
@@ -54,51 +69,60 @@ export function listedText(text, record, { org, release, date, checker }) {
   let body = lines.slice(start + 1).join("\n");
   if (lines[start] === "editions: []") body = body.replace(/^\n*/, "");
   const items = body.split(/\n(?=  - )/).filter((x) => x.trim());
-  const rest = items.filter((it) => !it.startsWith(`  - repo: ${repo}\n`) && it.trim() !== `- repo: ${repo}`);
+  const rest = items.filter((it) => !it.startsWith(`  - repo: ${repo}\n`));
   return head + "editions:\n" + edition + rest.map((it) => it.replace(/\n*$/, "\n")).join("");
 }
 
-export function listingBody(record, { org, release, checker }) {
+export function listingBody(record, { ids, org, release, checker, signed }) {
+  const titles = Object.fromEntries((record.contents || []).map((e) => [e.id, e.title]));
   return [
-    `Every entry of *${record.title}* is transcribed and merged in [${org}/${record.id}](https://github.com/${org}/${record.id}) (release ${release}).`,
+    `${ids.length} entr${ids.length === 1 ? "y is" : "ies are"} transcribed, AI-reviewed and merged in [${org}/${record.id}](https://github.com/${org}/${record.id}) (release ${release}) and not yet listed:`,
     "",
-    `This pull request lists the volume and its entries with the web edition https://${org}.github.io/${record.id}/ and its PDF.`,
+    ...ids.map((id) => `- \`${id}\`: ${titles[id] || ""}`),
     "",
-    `**Merging it is the rights sign-off**${checker ? ` by @${checker}` : ""}: check that the scan's title page and date support the rights basis (\`${record.rights?.basis}\`: ${record.rights?.evidence || "no evidence given"}), and that the edition reads well.`,
+    `This lists them, with the web edition https://${org}.github.io/${record.id}/ and its PDF. A volume whose entries are not all listed shows as "Partially listed".`,
     "",
-    "Opened automatically by the catalog's sync when the volume's last entry merged.",
+    signed
+      ? "The volume's rights were signed off at its first listing, so the catalog's sync merges this itself once it is opened."
+      : `**Merging it is the volume's rights sign-off**${checker ? ` by @${checker}` : ""}: check that the scan's title page and date support the rights basis (\`${record.rights?.basis}\`: ${record.rights?.evidence || "no evidence given"}). Later entries are then listed without another sign-off.`,
+    "",
+    "Opened automatically by the catalog's sync (scripts/listing.mjs).",
   ].join("\n");
 }
 
-// Read the volume's entry files from its book repository.
+// Read the volume's entry files from its book repository; null when it has no repository yet.
+// A missing entry file is left out (that entry is not ready).
 async function readEntries(org, record, token) {
+  try { await gh("GET", `/repos/${org}/${record.id}`, undefined, token); } catch { return null; }
   const files = {};
   for (const id of fileEntries(record)) {
     try {
       const f = await gh("GET", `/repos/${org}/${record.id}/contents/source/entries/${id}.ptx`, undefined, token);
       files[id] = Buffer.from(f.content, "base64").toString("utf8");
-    } catch {
-      return null;   // no repository yet, or an entry file missing: not ready
-    }
+    } catch { /* not there */ }
   }
   return files;
 }
 
-// Open the listing pull request for every volume that is ready and has none yet.
+// Open a listing pull request for every volume with entries ready to list and none open yet.
+// A volume whose rights are already signed off gets its pull request merged by the sync.
 export async function openListingPrs({ records, org, catalog, checker, token, dryRun, log = console.log }) {
   if (!org) return [];
   const opened = [];
   for (const { data: record, text, file } of records) {
-    if (!record.survey?.done || ["listed", "withdrawn", "wanted"].includes(record.status)) continue;
+    if (!record.survey?.done || ["withdrawn", "wanted"].includes(record.status)) continue;
     const files = dryRun ? null : await readEntries(org, record, token);
-    if (!files || !readyToList(record, files)) continue;
+    if (!files) continue;
+    const ids = newlyListable(record, files);
+    if (!ids.length) continue;
     const branch = LISTING_BRANCH(record.id);
     const open = await gh("GET", `/repos/${catalog.owner}/${catalog.repo}/pulls?state=open&head=${catalog.owner}:${encodeURIComponent(branch)}`, undefined, token);
-    if (open.length) continue;
+    if (open.length) continue;   // the last one waits for its sign-off
+    const signed = Boolean(record.rights?.checked_by?.length);
     const head = await gh("GET", `/repos/${org}/${record.id}/commits/main`, undefined, token);
     const release = head.sha.slice(0, 7);
     const date = new Date().toISOString().slice(0, 10);
-    const newText = listedText(text, record, { org, release, date, checker });
+    const newText = listedText(text, record, { ids, org, release, date, checker });
     const base = await gh("GET", `/repos/${catalog.owner}/${catalog.repo}/git/ref/heads/main`, undefined, token);
     try {
       await gh("POST", `/repos/${catalog.owner}/${catalog.repo}/git/refs`, { ref: `refs/heads/${branch}`, sha: base.object.sha }, token);
@@ -106,20 +130,30 @@ export async function openListingPrs({ records, org, catalog, checker, token, dr
       await gh("PATCH", `/repos/${catalog.owner}/${catalog.repo}/git/refs/heads/${branch}`, { sha: base.object.sha, force: true }, token);
     }
     const cur = await gh("GET", `/repos/${catalog.owner}/${catalog.repo}/contents/${file}?ref=${encodeURIComponent(branch)}`, undefined, token);
+    const n = ids.length;
     await gh("PUT", `/repos/${catalog.owner}/${catalog.repo}/contents/${file}`, {
-      message: `List ${record.title}: web and PDF edition, rights sign-off`,
+      message: signed ? `List ${n} more entr${n === 1 ? "y" : "ies"} of ${record.title}` : `List ${record.title}: first entries, rights sign-off`,
       content: Buffer.from(newText).toString("base64"), sha: cur.sha, branch,
     }, token);
     const pr = await gh("POST", `/repos/${catalog.owner}/${catalog.repo}/pulls`, {
-      title: `List ${record.title} (rights sign-off)`, head: branch, base: "main",
-      body: listingBody(record, { org, release, checker }),
+      title: signed ? `List ${n} more entr${n === 1 ? "y" : "ies"} of ${record.title}` : `List ${record.title} (rights sign-off, ${n} entr${n === 1 ? "y" : "ies"})`,
+      head: branch, base: "main", body: listingBody(record, { ids, org, release, checker, signed }),
     }, token);
-    if (checker) {
+    if (signed) {
       try {
-        await gh("POST", `/repos/${catalog.owner}/${catalog.repo}/issues/${pr.number}/assignees`, { assignees: [checker] }, token);
-      } catch { /* an assignee who cannot be assigned: the pull request stands */ }
+        await gh("PUT", `/repos/${catalog.owner}/${catalog.repo}/pulls/${pr.number}/merge`, { merge_method: "squash" }, token);
+        log(`listed ${n} more entries of ${record.id}: ${pr.html_url}`);
+      } catch (e) {
+        log(`::warning::${pr.html_url} could not be merged (${String(e.message).slice(0, 120)}); it waits for a person`);
+      }
+    } else {
+      if (checker) {
+        try {
+          await gh("POST", `/repos/${catalog.owner}/${catalog.repo}/issues/${pr.number}/assignees`, { assignees: [checker] }, token);
+        } catch { /* an assignee who cannot be assigned: the pull request stands */ }
+      }
+      log(`listing pull request for ${record.id} (rights sign-off): ${pr.html_url}`);
     }
-    log(`listing pull request for ${record.id}: ${pr.html_url}`);
     opened.push(pr.html_url);
   }
   return opened;

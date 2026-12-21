@@ -129,6 +129,7 @@ main { padding-bottom: 3rem; }
 .status-listed, .tier-verified, .tier-proofread { color: var(--good); background: var(--good-bg); }
 .tier-ai-reviewed { color: var(--info); background: var(--info-bg); }
 .status-in-progress, .status-in-review, .status-scan-ready { color: var(--info); background: var(--info-bg); }
+.status-listed.status-partial { color: var(--info); background: var(--info-bg); }
 .status-wanted, .curated { color: var(--warn); background: var(--warn-bg); }
 .status-withdrawn, .tier-draft { color: var(--muted); background: var(--quiet-bg); }
 

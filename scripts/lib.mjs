@@ -113,6 +113,12 @@ export function enrich(record, raw) {
     (best, ed) => (best === null || tierAtLeast(ed.review.tier, best) ? ed.review.tier : best),
     null,
   );
+  // A listed volume whose entries are not all listed yet is "partially listed": entries are
+  // listed one by one as they are transcribed and reviewed (scripts/listing.mjs).
+  const active = contents.filter((e) => e.status !== "withdrawn");
+  const listedCount = active.filter((e) => e.status === "listed").length;
+  const partial = record.status === "listed" && listedCount < active.length;
+  const unit = record.type === "journal-volume" ? "articles" : "entries";
   // A journal volume has no authors of its own; its articles do.
   const authors = record.authors || [];
   const articleAuthors = [...new Set(contents.flatMap((e) => e.authors || []))];
@@ -122,7 +128,10 @@ export function enrich(record, raw) {
     articleAuthors,
     contents,
     url: `/books/${record.id}/`,
-    statusLabel: STATUS_LABEL[record.status],
+    statusLabel: partial ? "Partially listed" : STATUS_LABEL[record.status],
+    listedNote: partial ? `${listedCount} of ${active.length} ${unit} listed` : null,
+    partial,
+    listedCount,
     bestTier,
     bestTierLabel: bestTier ? TIER_LABEL[bestTier] : null,
     rightsLabel: RIGHTS_LABEL[record.rights.basis],
