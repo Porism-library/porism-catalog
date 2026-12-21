@@ -5,7 +5,11 @@ pagefindFilters: false
 ---
 <section class="hero">
   <h1 class="logo"><canvas id="porism-logo" aria-hidden="true"></canvas><span class="logo-text">{{ catalog.site.name }}</span></h1>
-  <p class="lede">Classic mathematics in an accessible form. {{ catalog.site.name }} lists PreTeXt editions of public-domain and openly licensed books and journal volumes, each checked against its original scan, and keeps the queue of what volunteers are converting next.</p>
+  <p class="lede">Classic mathematics, rebuilt for the web. {{ catalog.site.name }} turns public-domain books and journal volumes into <a href="https://pretextbook.org">PreTeXt</a> editions you can read on a phone, search, quote, and hear with a screen reader. Before an edition is listed, a second AI that did not make it checks every page against the original scan.</p>
+  <p class="cta">
+    <a class="button" href="#shelf-h">Start reading</a>
+    <a class="button button-quiet" href="{{ '/contribute/' | url }}">Help convert a book</a>
+  </p>
   <ul class="stats" aria-label="Catalog at a glance">
     <li><strong>{{ catalog.counts.listed }}</strong> listed</li>
     <li><strong>{{ catalog.counts.working }}</strong> in progress</li>
@@ -14,24 +18,90 @@ pagefindFilters: false
   <div id="search" class="search-box"></div>
 </section>
 
-<section aria-labelledby="listed-h">
-  <h2 id="listed-h">Listed editions</h2>
-  {% set listed = catalog.books | byStatus("listed") %}
-  {% if listed.length %}
-  <ul class="book-list">{% for b in listed %}{% include "book-row.njk" %}{% endfor %}</ul>
+<section aria-labelledby="shelf-h">
+  <h2 id="shelf-h">On the shelf</h2>
+  {% if catalog.shelf.length %}
+  <div class="stacks">
+    <ul class="shelf" aria-label="Listed editions">
+      {% for b in catalog.shelf %}
+      <li class="spine" style="--spine: {{ b.spine.color }}; --h: {{ b.spine.height }}%; --w: {{ b.spine.width }}rem;">
+        <a href="{{ b.spine.readUrl or (b.url | url) }}" title="{{ b.title }}{% if b.listedNote %} ({{ b.listedNote }}){% endif %}">
+          <span class="spine-title" lang="{{ b.language }}">{{ b.spine.label }}{% if b.spine.by %}<span class="spine-by"> · {{ b.spine.by }}</span>{% endif %}</span>
+          <span class="spine-foot">{{ b.published.year }}</span>
+        </a>
+      </li>
+      {% endfor %}
+      {% for b in catalog.upNext %}
+      <li class="spine spine-coming" style="--h: {{ 78 + loop.index * 3 }}%; --w: 2.5rem;">
+        <a href="{{ b.url | url }}" title="{{ b.title }}: {{ b.statusLabel | lower }}">
+          <span class="spine-title" lang="{{ b.language }}">{{ b.title }}</span>
+          <span class="visually-hidden">({{ b.statusLabel | lower }})</span>
+        </a>
+      </li>
+      {% endfor %}
+      <li class="bookend" aria-hidden="true"></li>
+    </ul>
+  </div>
+  <p class="shelf-note muted">Each spine opens its edition.<span class="pale"> The pale ones are still being converted.</span></p>
+
+  <ul class="cards">
+    {% for b in catalog.featured %}
+    <li class="card" style="--spine: {{ b.spine.color }};">
+      <h3><a href="{{ b.url | url }}"><cite lang="{{ b.language }}">{{ b.title }}</cite></a></h3>
+      <p class="card-by">{% if b.type == "journal-volume" %}Journal volume{% else %}{{ b.authors | authorList }}{% endif %}, {{ b.published.year }}</p>
+      {% if b.spine.highlight %}<p class="card-note">{{ b.spine.highlight }}</p>{% endif %}
+      <p class="card-status">
+        {% if b.spine.complete %}<span class="badge status-listed">Complete</span>{% else %}<span class="badge status-listed status-partial">{{ b.listedNote }}</span>{% endif %}
+        {% if b.bestTier and b.bestTier != "draft" %}<span class="badge tier-{{ b.bestTier }}">{{ b.bestTierLabel }}</span>{% endif %}
+      </p>
+      <p class="card-links">{% if b.spine.readUrl %}<a class="button button-small" href="{{ b.spine.readUrl }}">Read</a>{% endif %}<a href="{{ b.url | url }}">Details</a></p>
+    </li>
+    {% endfor %}
+  </ul>
   {% else %}
-  <p class="empty">Nothing is listed yet. An edition is listed once an independent AI reviewer has checked every page against the scan. The volumes below are on their way.</p>
+  <p class="empty">Nothing is listed yet. An edition is listed once an independent AI reviewer has checked every page against the scan.</p>
   {% endif %}
 </section>
 
-<section aria-labelledby="working-h">
-  <h2 id="working-h">In progress</h2>
-  <ul class="book-list">{% for b in catalog.books | byStatus("scan-ready", "in-progress", "in-review") %}{% include "book-row.njk" %}{% endfor %}</ul>
+<section aria-labelledby="why-h">
+  <h2 id="why-h">From scan to living text</h2>
+  <div class="compare">
+    <figure>
+      <img src="{{ '/assets/img/hardy-scan.jpg' | url }}" width="1000" height="484" loading="lazy" alt="A scanned page of Hardy's Orders of Infinity, 1910: section 9, with formulas set in old type.">
+      <figcaption>The 1910 printing, as scanned by Cornell University Library</figcaption>
+    </figure>
+    <figure>
+      <img src="{{ '/assets/img/hardy-edition.jpg' | url }}" width="1000" height="641" loading="lazy" alt="The same passage in the Porism edition: clean text with typeset formulas.">
+      <figcaption>The same passage in the <a href="https://porism-library.github.io/hardy-orders-infinity-1910/ch2.html#ch2-art-9">Porism edition</a></figcaption>
+    </figure>
+  </div>
+  <ul class="benefits">
+    <li><strong>Reads anywhere.</strong> Text reflows on a phone, and formulas are real mathematics that screen readers can speak, not pictures.</li>
+    <li><strong>Searchable and quotable.</strong> Every theorem and equation has a link you can cite, and the text can be searched and copied.</li>
+    <li><strong>Faithful.</strong> The printed text is kept, errors included. Known misprints get a visible note instead of a silent fix.</li>
+    <li><strong>Open.</strong> Each edition's source is on GitHub, with a PDF alongside the web version, and anyone can report a problem from any page.</li>
+  </ul>
+  <p class="pretext-credit">Every edition is written in <a href="https://pretextbook.org">PreTeXt</a>, the free authoring system built by the PreTeXt community and used for hundreds of open textbooks. If you write in PreTeXt, we would love your help and your advice.</p>
+</section>
+
+<section aria-labelledby="how-h">
+  <h2 id="how-h">How a book gets here</h2>
+  <ol class="steps">
+    <li><strong>Find a scan.</strong> Anyone can request a volume. A maintainer checks that it is in the public domain or openly licensed, and finds a good scan at an open library.</li>
+    <li><strong>Convert and review.</strong> Volunteers' AI assistants transcribe it chapter by chapter into PreTeXt. A separate AI review compares every page with the scan, and each difference is fixed or marked.</li>
+    <li><strong>List and improve.</strong> A maintainer signs off on the rights, and the edition is listed. Readers' reports and human proofreading keep improving it after that.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="next-h">
+  <h2 id="next-h">Up next</h2>
+  <ul class="book-list">{% for b in catalog.upNext %}{% include "book-row.njk" %}{% endfor %}</ul>
+  <p><a href="{{ '/browse/' | url }}">Browse all {{ catalog.counts.total }} volumes</a> · <a href="{{ '/wanted/' | url }}">Most wanted</a> · <a href="{{ '/queue/' | url }}">Work queue</a></p>
 </section>
 
 <section aria-labelledby="help-h" class="callout">
   <h2 id="help-h">Help build the library</h2>
-  <p><a href="https://github.com/{{ catalog.site.repo }}/issues/new?template=request.yml">Request a book or journal volume</a>, proofread a draft against its scan, or lend spare Claude or ChatGPT usage to the conversion worker. <a href="{{ '/contribute/' | url }}">How to contribute</a>.</p>
+  <p><a href="https://github.com/{{ catalog.site.repo }}/issues/new?template=request.yml">Request a book or journal volume</a>, proofread an edition against its scan, or lend spare Claude or ChatGPT usage to the conversion worker. <a href="{{ '/contribute/' | url }}">How to contribute</a>.</p>
 </section>
 
 <script src="{{ '/assets/logo.js' | url }}" defer></script>
