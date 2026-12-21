@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Published 1910.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: integralstable00peirrich
@@ -17,7 +19,7 @@ scans:
     pages: 162
     quality: {gate: pass}
 survey: {done: true, issue: 0}
-status: in-progress
+status: listed
 contents:
   - id: front-matter
     kind: front-matter
@@ -29,7 +31,7 @@ contents:
     number: "I"
     title: "Fundamental forms"
     pages: "3-4"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
@@ -84,6 +86,16 @@ contents:
     pages: "152"
     status: wanted
 editions:
+  - repo: https://github.com/porism-library/peirce-table-of-integrals-1910
+    html: https://porism-library.github.io/peirce-table-of-integrals-1910/
+    pdf: https://porism-library.github.io/peirce-table-of-integrals-1910/peirce-table-of-integrals-1910.pdf
+    made_with: worker
+    covers: [ch1]
+    review:
+      tier: ai-reviewed
+      release: "894b2f0"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-21"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/peirce-table-of-integrals
     made_with: pdf-to-pretext
     covers: [tables]
