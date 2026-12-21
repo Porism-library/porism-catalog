@@ -5,4 +5,5 @@ description: A catalog of reviewed PreTeXt editions of public-domain and openly 
 url: https://porism-library.github.io/porism-catalog
 repo: porism-library/porism-catalog
 book_org: porism-library   # where each surveyed volume gets its own repository, named after its record id
+rights_checker: znorwood2   # named in each automatic listing pull request; merging it is the rights sign-off
 contact: ""   # takedown and rights contact address, to be set before launch
