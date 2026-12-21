@@ -51,7 +51,7 @@ export function seedFiles(record, survey, site) {
     `scan: {provider: ${scan.provider}, provider_id: ${JSON.stringify(scan.provider_id || "")}, sha256: ${scan.sha256 || "null"}}`,
     "",
   ].join("\n");
-  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record, { chunking: chunkingLevel(survey), sectionList: sectionList(survey), reportUrl: site.book_org ? reportFormUrl(site.book_org, record) : null }) };
+  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record, { chunking: chunkingLevel(survey), sectionList: sectionList(survey), sectionNumbers: sectionNumbers(survey), reportUrl: site.book_org ? reportFormUrl(site.book_org, record) : null }) };
   // The record of which template version the template files came from (template-sync.mjs).
   files[MANIFEST] = manifestText(site.repo, process.env.GITHUB_SHA, pickManaged(files));
   if (survey) {
@@ -80,6 +80,17 @@ export function sectionList(surveyText) {
     return ["titled", "all", "no"].includes(v) ? v : "titled";
   } catch {
     return "titled";
+  }
+}
+
+// How section headings are numbered (html_chunking.section_numbers): "pretext" (the default,
+// 3.1, 3.2, ...) or "printed", the article numbers the book prints and cites (§ 29), taken from
+// the entry ids <entry>-art-<n>.  For books that number articles straight through.
+export function sectionNumbers(surveyText) {
+  try {
+    return yaml.load(surveyText || "")?.html_chunking?.section_numbers === "printed" ? "printed" : "pretext";
+  } catch {
+    return "pretext";
   }
 }
 

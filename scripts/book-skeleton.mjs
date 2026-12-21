@@ -84,8 +84,22 @@ export function reportFormUrl(org, record) {
 // sectionList: with one page per chapter, a linked list of its sections under the chapter heading
 // in chapters with titled sections ("titled"), in all chapters ("all") or none ("no").
 // reportUrl: the book repository's issue form (reportFormUrl); every web page links to it.
-export function skeleton(record, { chunking = 2, sectionList = "titled", reportUrl = null } = {}) {
+//
+// PreTeXt counts a part as a level of its own, for chunking and for every numbering level, so in
+// a book with parts a chapter is level 2 and a section level 3.  levelsFor shifts every level by
+// one there, so "one page per chapter" and chapter-prefixed numbers mean the same in both.
+export function levelsFor(chunking, hasParts) {
+  const o = hasParts ? 1 : 0;
+  return { chunking: (chunking === 1 ? 1 : 2) + o, divisions: 2 + o, blocks: 1 + o, equations: 1 + o, figures: 1 + o };
+}
+
+export function hasParts(record) {
+  return (record.contents || []).some((e) => entryElement(e) === "part");
+}
+
+export function skeleton(record, { chunking = 2, sectionList = "titled", sectionNumbers = "pretext", reportUrl = null } = {}) {
   const files = {};
+  const lv = levelsFor(chunking, hasParts(record));
   const front = [], body = [], back = [];
   let openPart = null;
   for (const e of record.contents || []) {
@@ -148,14 +162,15 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
         <directories generated="../generated-assets"/>
     </source>
     <common>
-        <!-- Web pages: 1 = one page per chapter (or article), 2 = one page per section. Chosen per book. -->
-        <chunking level="${chunking === 1 ? 1 : 2}"/>
+        <!-- Web pages: one page per chapter (or article), or one page per section, chosen per book. -->
+        <!-- PreTeXt counts parts as a level, so in a book with parts every level here is one higher. -->
+        <chunking level="${lv.chunking}"/>
     </common>
     <numbering>
-        <divisions level="2"/>
-        <blocks level="1"/>
-        <equations level="1"/>
-        <figures level="1" distinct="yes"/>
+        <divisions level="${lv.divisions}"/>
+        <blocks level="${lv.blocks}"/>
+        <equations level="${lv.equations}"/>
+        <figures level="${lv.figures}" distinct="yes"/>
         <footnotes level="0"/>
     </numbering>
 ${reportUrl ? `    <html>
@@ -173,6 +188,8 @@ ${reportUrl ? `    <html>
   // A journal volume restarts its numbering in every article, as printed; a book keeps PreTeXt's
   // chapter-prefixed numbering (Zach, 2026-12-20).
   const numbering = ` porism.numbering="${record.type === "journal-volume" ? "article" : "book"}"`;
+  // Printed article numbers (§ 29) in section headings, for books that number articles straight through.
+  const sectionNumbering = sectionNumbers === "printed" ? ` porism.section-number="printed"` : "";
   files["project.ptx"] = `<?xml version="1.0" encoding="utf-8"?>
 <!-- Project manifest for the PreTeXt-CLI: "pretext build web" and "pretext build print".  Version 2   -->
 <!-- defaults: source/main.ptx, publication/publication.ptx, output in output/<target>.                -->
@@ -180,11 +197,11 @@ ${reportUrl ? `    <html>
     <targets>
         <target name="web" format="html" xsl="porism-html.xsl">
             <!-- A linked list of sections under each chapter heading: no, titled or all (see xsl/porism-html.xsl). -->
-            <stringparams porism.chapter-toc="${chunking === 1 && ["titled", "all"].includes(sectionList) ? sectionList : "no"}"${numbering}/>
+            <stringparams porism.chapter-toc="${chunking === 1 && ["titled", "all"].includes(sectionList) ? sectionList : "no"}"${numbering}${sectionNumbering}/>
         </target>
         <target name="print" format="pdf" xsl="porism-latex.xsl">
             <!-- porism.numbering: "article" numbers each article of a journal volume as printed; "book" keeps PreTeXt's numbering (see the xsl files). -->
-            <stringparams porism.numbering="${record.type === "journal-volume" ? "article" : "book"}"/>
+            <stringparams porism.numbering="${record.type === "journal-volume" ? "article" : "book"}"${sectionNumbering}/>
         </target>
     </targets>
 </project>

@@ -106,6 +106,35 @@
     </xsl:if>
 </xsl:template>
 
+<!-- ================================================================== -->
+<!-- Printed article numbers (porism.section-number = printed): as in   -->
+<!-- the web edition, a division with an xml:id <entry>-art-<n> shows   -->
+<!-- "§ n" in its heading, the contents and the running head; others    -->
+<!-- keep PreTeXt's number.  See book-skeleton-html.xsl.                 -->
+<!-- ================================================================== -->
+<xsl:param name="porism.section-number" select="'pretext'"/>
+
+<xsl:template match="section|exercises|subsection">
+    <xsl:variable name="art" select="substring-after(@xml:id, '-art-')"/>
+    <xsl:choose>
+        <xsl:when test="$porism.section-number = 'printed' and $art != '' and translate($art, '0123456789', '') = ''">
+            <xsl:variable name="cmd">
+                <xsl:choose>
+                    <xsl:when test="self::subsection or parent::section">\thesubsection</xsl:when>
+                    <xsl:otherwise>\thesection</xsl:otherwise>
+                </xsl:choose>
+            </xsl:variable>
+            <!-- keep the usual definition, show the printed number, then put it back -->
+            <xsl:value-of select="concat('\let\porismthe', $cmd, '\renewcommand{', $cmd, '}{\S\,', $art, '}%&#xa;')"/>
+            <xsl:apply-imports/>
+            <xsl:value-of select="concat('\let', $cmd, '\porismthe%&#xa;')"/>
+        </xsl:when>
+        <xsl:otherwise>
+            <xsl:apply-imports/>
+        </xsl:otherwise>
+    </xsl:choose>
+</xsl:template>
+
 <xsl:template match="book" mode="titleps-style">
     <xsl:text>%% Plain pages should have the same font for page numbers&#xa;</xsl:text>
     <xsl:text>\renewpagestyle{plain}{%&#xa;</xsl:text>

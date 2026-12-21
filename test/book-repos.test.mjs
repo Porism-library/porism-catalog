@@ -84,6 +84,25 @@ test("the survey's html_chunking sets the web pages' chunking level", () => {
   assert.match(pub("html_chunking: {level: 2, reason: long}\n"), /<chunking level="2"\/>/);
 });
 
+test("in a book with parts every chunking and numbering level is one higher", () => {
+  const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [],
+    contents: [{ id: "part1", kind: "part", title: "First" }, { id: "ch1", kind: "chapter", title: "One" }] };
+  const site = { repo: "o/c", name: "P" };
+  const pub = (survey) => seedFiles(rec, survey, site)["publication/publication.ptx"];
+  const one = pub("html_chunking: {level: 1, reason: short}\n");
+  for (const re of [/<chunking level="2"\/>/, /<divisions level="3"\/>/, /<blocks level="2"\/>/, /<equations level="2"\/>/, /<figures level="2" distinct="yes"\/>/])
+    assert.match(one, re);
+  assert.match(pub("html_chunking: {level: 2, reason: long}\n"), /<chunking level="3"\/>/);
+});
+
+test("the survey's section_numbers: printed shows the printed article numbers", () => {
+  const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [], contents: [{ id: "ch1", kind: "chapter", title: "One" }] };
+  const site = { repo: "o/c", name: "P" };
+  const project = (survey) => seedFiles(rec, survey, site)["project.ptx"];
+  assert.equal((project("html_chunking: {level: 1, section_numbers: printed, reason: r}\n").match(/porism\.section-number="printed"/g) || []).length, 2);
+  assert.ok(!project("html_chunking: {level: 1, reason: r}\n").includes("section-number"));
+});
+
 test("the survey's section_list sets the list of sections under chapter headings", () => {
   const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [], contents: [{ id: "ch1", kind: "chapter", title: "One" }] };
   const site = { repo: "o/c", name: "P" };
