@@ -10,6 +10,11 @@
 import * as yaml from "js-yaml";
 import { claimRule, who } from "./claims.mjs";
 
+// A review goes ahead of new transcription, whatever the book: the work is already done, and
+// only reviewers can take it.  Below readers' reports (2000 and up, scripts/reports.mjs).
+export const REVIEW_BOOST = 1000;
+export const reviewPriority = (p) => (p >= 2000 ? p : Math.min((p || 0) + REVIEW_BOOST, 1999));
+
 const PR_URL = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/pull\/(\d+)$/;
 
 // Owner and repository names are case-insensitive on GitHub, and links come both ways
@@ -56,7 +61,7 @@ export function reviewJobs(queue, claims) {
     if (!claim || claim.status !== "submitted" || !parsePr(claim.pr)) continue;
     const id = reviewJobId(job.job_id);
     if (have.has(id)) continue;
-    out.push({ ...job, job_id: id, kind: "review", issue: null, claim: null, pr: claim.pr, transcribed_by: claim.by,
+    out.push({ ...job, job_id: id, kind: "review", priority: reviewPriority(job.priority), issue: null, claim: null, pr: claim.pr, transcribed_by: claim.by,
       ...(job.kind === "fix" ? { of_fix: true } : {}) });
   }
   return out;
