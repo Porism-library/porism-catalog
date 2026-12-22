@@ -1,0 +1,23 @@
+id: whitehead-russell-principia-mathematica-v3-1927
+type: book
+title: "Principia Mathematica, Volume III"
+edition: Second edition
+authors: [Alfred North Whitehead, Bertrand Russell]
+published: {year: 1927, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["03"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1927 in the scan (title page on PDF p. 9; its back on PDF p. 10 gives First Edition 1913, Second Edition 1927); no later printing, edition or copyright date on either page.
+scans:
+  - provider: internet-archive
+    provider_id: in.ernet.dli.2015.220247
+    sha256: 2efae5f54b927103975a0e17f6320e56b17aa1917527c8ba1ad124fbaebcbfdb
+    pages: 511
+    note: 'Osmania University Library copy (Digital Library of India), 600 dpi. Printed p. n is PDF p. n + 14. The signs are tabulated in vol. I, pp. 667-674. Notes on the symbolism are in the request, issue 557.'
+request: {issue: 557}
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
