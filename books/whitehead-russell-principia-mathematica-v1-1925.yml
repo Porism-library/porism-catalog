@@ -1,0 +1,33 @@
+id: whitehead-russell-principia-mathematica-v1-1925
+type: book
+title: "Principia Mathematica, Volume I"
+edition: Second edition
+authors: [Alfred North Whitehead, Bertrand Russell]
+published: {year: 1925, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["03"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: >-
+    Second edition, published 1925: the 1925 printing is in the second scan below (title page on PDF p. 4 dated 1925; its
+    back on PDF p. 5 gives First Edition 1910, Second Edition 1925). The first scan, used for transcription because it is
+    far sharper, is the 1935 reprint of that edition (title page on PDF p. 9; its back on PDF p. 10 gives Second Edition
+    1925, Reprinted 1935). Their text layers line up page for page on all 424 pages with enough prose to compare, and no
+    new matter was seen in the reprint. Its dust jacket is not part of the 1925 book and is not transcribed.
+scans:
+  - provider: internet-archive
+    provider_id: principia-mathematica_202509
+    sha256: b14db6053db68601a5bbe62b4795f046a0a5dc5cb74199c53c9ea59a4c2fb29a
+    pages: 733
+    note: 'Library of Congress Rare Book Collection copy, 1935 reprint, 300 dpi colour. Printed p. n is PDF p. n + 52. The List of Definitions, pp. 667-674 (PDF pp. 719-726), is a table of nearly every sign used in all three volumes: use it for the glyph census. Notes on the symbolism are in the request, issue 557.'
+  - provider: internet-archive
+    provider_id: dli.ernet.247278
+    sha256: 6c3057f49ecf688994aeb09ffbd140de272ad56aefb60974b0f37913dc6b9a40
+    pages: 722
+    note: 'Amar Singh College, Srinagar copy (Digital Library of India), 1925 printing. Only 708 x 1000 pixels a page: evidence of the date, too coarse to transcribe from. Printed p. n is PDF p. n + 47.'
+request: {issue: 557}
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
