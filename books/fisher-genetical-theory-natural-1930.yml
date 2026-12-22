@@ -90,7 +90,7 @@ contents:
     number: "X"
     title: "Reproduction in relation to social class"
     pages: "210-227"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
@@ -118,9 +118,9 @@ editions:
     html: https://porism-library.github.io/fisher-genetical-theory-natural-1930/
     pdf: https://porism-library.github.io/fisher-genetical-theory-natural-1930/fisher-genetical-theory-natural-1930.pdf
     made_with: worker
-    covers: [ch1]
+    covers: [ch1, ch10]
     review:
       tier: ai-reviewed
-      release: "a6c36be"
+      release: "cc1970b"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-22"
