@@ -16,8 +16,8 @@ permalink: /contribute/
 <h3 id="windows">On Windows</h3>
 <p>The worker needs WSL2, Microsoft's own way to run Linux inside Windows 10 or 11, in order to run the AI safely in a sandbox. You need administrator rights once, so a computer managed by your university may not allow it.</p>
 <ol>
-  <li>Open PowerShell as administrator, run <code>wsl --install</code>, and restart the computer.</li>
-  <li>Open <strong>Ubuntu</strong> from the Start menu and choose a user name and password. Do everything from here on in that window, not in PowerShell.</li>
+  <li>Open PowerShell as administrator, run <code>wsl --install -d Ubuntu</code>, and restart the computer.</li>
+  <li>Open <strong>Ubuntu</strong> from the Start menu and choose a user name and password. If it isn't in the Start menu, open PowerShell and run <code>wsl -d Ubuntu --cd ~</code>, which opens the same thing. If that says there is no such distribution, the first step only got as far as WSL itself: run <code>wsl --install -d Ubuntu</code> once more. Do everything from here on in the Ubuntu window, not at the PowerShell prompt.</li>
   <li>Install the tools. Ubuntu needs its own copies, even if Windows already has Claude Code or GitHub's tools:
 <pre><code>sudo apt update
 sudo apt install git gh tesseract-ocr tesseract-ocr-all bubblewrap socat jing nodejs npm librsvg2-bin python3-venv python3-dev libcairo2-dev pkg-config
