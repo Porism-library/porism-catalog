@@ -1,0 +1,222 @@
+book_id: fisher-genetical-theory-natural-1930
+surveyed: '2026-12-22T18:38:46Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.355
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.52
+  tokens:
+  minutes: 6.4
+scan:
+  provider: internet-archive
+  provider_id: geneticaltheoryo00fishuoft
+  file: geneticaltheoryo00fishuoft.pdf
+  sha256: f7a59da6b19fd0981a806a8c988d4f56ab9473e93364b69217b6c46c2a4ce3ed
+  bytes: 16612727
+  url: https://archive.org/download/geneticaltheoryo00fishuoft/geneticaltheoryo00fishuoft.pdf
+ocr:
+  prose_pages: 282
+  median_prose_confidence: 96.1
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 259 of 279
+    page_numbers_not_found:
+      - 17
+      - 19
+      - 21
+      - 42
+      - 55
+      - 56
+      - 68
+      - 90
+      - 101
+      - 117
+      - 141
+      - 166
+      - 183
+      - 196
+      - 214
+      - 236
+      - 254
+      - 282
+      - 292
+      - 295
+    conventions: 9
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: titled
+    entries: 16
+    figures: 13
+    uncertain: 4
+  warnings:
+    - PDF pages 17-18 between preface and plates-description belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: decimal point ·'
+    - 'html_chunking level 1 differs from what the entry lengths suggest (2); check the reason: chapters of 10-30 pages divided into several short titled sections (2-5 pages each); one page per chapter with a list of its section titles'
+pdf_pages: 302
+title_page: 9
+contents_pages: [17, 18]
+page_map:
+  # PDF 1-4: cover and blank endpapers (no segment).
+  - {pdf_first: 5, pdf_last: 6, printed_first: "i", style: roman, inferred: true}
+  # PDF 7-8: an unnumbered leaf where the frontispiece should be (PDF 8 reads
+  # "For description of the frontispiece see p. xiii"); not counted in the pagination.
+  - {pdf_first: 9, pdf_last: 13, printed_first: "iii", style: roman, inferred: true}
+  - {pdf_first: 14, pdf_last: 20, printed_first: "viii", style: roman}
+  - {pdf_first: 21, pdf_last: 176, printed_first: "1", style: arabic}
+  # PDF 177-182: plates, unnumbered (Plate II with its description leaf, then Plate I).
+  - {pdf_first: 183, pdf_last: 298, printed_first: "157", style: arabic}
+  # PDF 299-302: blank endpapers and back cover (no segment).
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "[vii]-x"
+    pdf_pages: "13-16"
+    note: "Signed R. A. F., Rothamsted, June 1929."
+  - id: plates-description
+    kind: front-matter
+    title: "Description of coloured plates"
+    pages: "xiii-xiv"
+    pdf_pages: "19-20"
+    note: "Listed in the contents as 'List of Illustrations'. Describes Plate I (frontispiece) and Plate II (facing p. 156). The contents (PDF 17-18, pp. xi-xii) is not an entry."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "The nature of inheritance"
+    pages: "1-21"
+    pdf_pages: "21-41"
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "The fundamental theorem of natural selection"
+    pages: "22-47"
+    pdf_pages: "42-67"
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The evolution of dominance"
+    pages: "48-69"
+    pdf_pages: "68-89"
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Variation as determined by mutation and selection"
+    pages: "70-96"
+    pdf_pages: "90-116"
+    note: "No summary of its own; summarized with Chapter V (Preface, p. x)."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Variation as determined by mutation and selection (continued)"
+    pages: "97-120"
+    pdf_pages: "117-140"
+    note: "The contents abbreviates the title as 'Variation &c. (continued)'; the heading on p. 97 prints it in full."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Sexual reproduction and sexual selection"
+    pages: "121-145"
+    pdf_pages: "141-165"
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Mimicry"
+    pages: "146-169"
+    pdf_pages: "166-195"
+    note: "PDF 177-182 inside this range are the two coloured plates (Plate II at 177-180, Plate I at 181-182), not text pages; the text runs 166-176 (pp. 146-156) and 183-195 (pp. 157-169)."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Man and society"
+    pages: "170-187"
+    pdf_pages: "196-213"
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "The inheritance of human fertility"
+    pages: "188-209"
+    pdf_pages: "214-235"
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Reproduction in relation to social class"
+    pages: "210-227"
+    pdf_pages: "236-253"
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "The social selection of fertility"
+    pages: "228-255"
+    pdf_pages: "254-281"
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Conditions of permanent civilization"
+    pages: "256-265"
+    pdf_pages: "282-291"
+  - id: works-cited
+    kind: appendix
+    title: "Works cited"
+    pages: "266-268"
+    pdf_pages: "292-294"
+    note: "Bibliography, alphabetical by author, with year in parentheses; the text cites by author and year."
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "269-272"
+    pdf_pages: "295-298"
+    note: "Two columns. Printer's imprint (Oxford University Press, John Johnson) at foot of p. 272."
+notation:
+  - "Language: British English of 1930, Oxford spelling (connexion, recognized, minimize, colour, judgement); keep spelling and hyphenation as printed. Single quotation marks for quotations and coined terms ('inappreciable', 'struggle for existence')."
+  - "Structure: twelve chapters numbered with roman numerals (I-XII), each opening with a summary list of its section titles in small type, then one or more epigraphs in italic with the author in small capitals (e.g. DARWIN, 1856), then sections with centred bold-face titles and no numbers (e.g. 'The life table', 'Reproductive value'). Every chapter except IV ends with a section 'Summary'. Cross-references are to chapters ('Chapter II', 'Chapter IV') and pages ('p. 34'), never to section numbers."
+  - "Chapters VIII-XII form a group on Man (Preface, p. x); Chapter IV is a mathematical chapter summarized with Chapter V."
+  - "Equations are displayed but not numbered; no equation is cited by number."
+  - "Tables are numbered in arabic through the book (Table 1 on p. 51, PDF 71, to Table 12 on p. 235, PDF 261), heading 'TABLE n.' in small capitals above a short italic caption."
+  - "Figures are numbered Fig. 1 to Fig. 11 through the book, caption below beginning 'Fig. n.' in small capitals; the two coloured plates are Plate I and Plate II, with figures within each (Plate I, Figs. 1-7 and 2a; Plate II, Figs. 1-6, 1a-3a)."
+  - 'Decimal point is a raised dot: 0·99, 0·577216 (PDF 77, 107); write it as {\cdot} in mathematics and the character · in prose (0·99), consistently. Thousands separated by commas (1,000,000).'
+  - "Italic letters for variables (p, q for gene frequencies, written as a ratio p : q with spaced colon; n population size; m Malthusian parameter; W genetic variance in fitness; v relative fitness of heterozygote in Ch. III). Greek: α average excess and a average effect (Ch. II, PDF 54-55); α, β in Ch. V (PDF 128); θ angle variate, τ time, δ small increment, ∂ partial derivative (PDF 108-113); φ generating function, ν index, μ moments (PDF 99-105); γ Euler's constant (PDF 106-107)."
+  - 'Summation sign is a slanted italic capital Sigma set before a parenthesis, Σ(αdp) (PDF 55); write \Sigma, not S.'
+  - 'Fractions in running text as small built-up fractions (½a sin θ, PDF 112) or with a solidus (1/2n, PDF 113). Square root with vinculum: a√pq (PDF 112), written a\sqrt{pq}.'
+  - "Literature is cited by author and year, sometimes with page, e.g. 'DARWIN, 1856. (Life and Letters, ii, 87.)'; book titles in italic. Footnotes are rare and marked with superior figures (e.g. p. 198, PDF 224)."
+  - "Latin and biological names in italic (Drosophila, Papilio polytes, ceteris paribus, a priori)."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a has a straight right-hand stem ending in a small hooked foot; α is a rounder bowl open on the right, its two strokes crossing into a short forward flick, with no upright stem. In Ch. II a (average effect) and α (average excess) stand side by side (pqaα); in Ch. V α : β is the dominance ratio.", latex: 'a, \alpha', reference_pdf_pages: [54, 55, 128], settled: true, crops: [{pdf_page: 54, box: [340, 1098, 150, 40], shows: '\alpha\,dp = pqa\alpha\,dt'}, {pdf_page: 55, box: [220, 95, 270, 36], shows: '\Sigma(\alpha\,dp) = \Sigma(pqa\alpha)\,dt = W\,dt'}]}
+  - {glyphs: "v / ν", rule: "Italic v is round-bottomed with a curl at the top left; ν is pointed at the foot (V-shaped) with a hooked left arm. PDF 105 prints v_ν with both together.", latex: 'v, \nu', reference_pdf_pages: [105, 77], settled: true, crops: [{pdf_page: 105, box: [295, 870, 135, 66], shows: 'v_\nu = \frac{1}{1-u_\nu}'}, {pdf_page: 105, box: [275, 608, 175, 40], shows: 'u_{\nu-1} = 1 + \log u_\nu'}]}
+  - {glyphs: "u / μ", rule: "μ has a long descender on its left stroke; italic u sits on the line with no descender.", latex: 'u, \mu', reference_pdf_pages: [99, 105], settled: true, crops: [{pdf_page: 99, box: [280, 1000, 170, 66], shows: '\mu_p = p!\left(\frac{n}{2}\right)^{p-1}'}]}
+  - {glyphs: "δ / ∂ / d", rule: "δ (increment) is an upright-looking Greek delta with a closed bowl and a curled top; ∂ (partial derivative) leans back with an open, hooked top; the ordinary differential d is italic d with a tall straight ascender (dp, dt).", latex: '\delta, \partial, d', reference_pdf_pages: [112, 108], settled: true, crops: [{pdf_page: 112, box: [270, 185, 230, 45], shows: '\delta\theta = a\sqrt{pq} = \tfrac12 a\sin\theta'}, {pdf_page: 112, box: [160, 288, 150, 62], shows: '\frac{\partial y}{\partial\tau} = -\tfrac12 a\frac{\partial}{\partial\theta}'}]}
+  - {glyphs: "φ (phi)", rule: 'Printed as the closed-loop phi with a vertical stroke through it. Use \phi throughout for the generating function; never \varphi.', latex: '\phi', reference_pdf_pages: [105, 99], settled: true, crops: [{pdf_page: 105, box: [270, 295, 190, 38], shows: '\phi(e^{x-1}) - \phi(x) = \tfrac12'}]}
+  - {glyphs: "< (less than)", rule: "Plain upright < without bar or slant; no ≤, ⩽ or ≺ seen in the book.", latex: '<', reference_pdf_pages: [128], settled: true, crops: [{pdf_page: 128, box: [360, 718, 110, 72], shows: '\frac{\alpha}{\beta} < \frac{q^2}{p^2}'}]}
+  - {glyphs: "Σ (summation)", rule: "Slanted italic capital Sigma used as the summation sign before a parenthesis; not a capital S.", latex: '\Sigma', reference_pdf_pages: [55], settled: true, crops: [{pdf_page: 55, box: [220, 95, 270, 36], shows: '\Sigma(\alpha\,dp) = \Sigma(pqa\alpha)\,dt = W\,dt'}]}
+  - {glyphs: "γ / y", rule: "γ (Euler's constant, Ch. IV) has a looped, open-topped descender with a curved left arm; italic y (a variable, e.g. ∂y/∂τ on PDF 112) has a straight, slanted tail. OCR reads every γ as 'y': 'where γ is Euler's constant 0·577216' (PDF 107) and '(γ + log 2n)' (PDF 106, 111).", latex: '\gamma, y', reference_pdf_pages: [107, 106, 111, 112], settled: true, crops: [{pdf_page: 107, box: [40, 62, 250, 30], shows: 'where \gamma is Euler''s constant'}, {pdf_page: 112, box: [160, 288, 150, 62], shows: '\frac{\partial y}{\partial\tau}'}]}
+  - {glyphs: "decimal point ·", rule: "The decimal point is a raised (centred) dot, 0·99; OCR reads it as '-' or ':' (0-99, 0:916667).", latex: '0{\cdot}99', reference_pdf_pages: [77, 106], settled: true}
+html_chunking: {level: 1, section_list: titled, reason: "chapters of 10-30 pages divided into several short titled sections (2-5 pages each); one page per chapter with a list of its section titles"}
+figures:
+  - {entry: ch7, pdf_page: 181, label: "Plate I", caption: "Models and mimics in Australian (Figs. 1-3) and tropical American (Figs. 4-7) insects. Coloured plate, the frontispiece, bound out of place after Plate II, inside ch7's PDF range; described on p. xiii (entry plates-description)."}
+  - {entry: ch1, pdf_page: 35, label: "Fig. 1", caption: "The frequency with which test objects of different weights are judged heavier than a standard 100 gram weight. (Urban's data, for a single subject.) Illustrating the fact that with a sufficient number of trials, differences in weight, however 'inappreciable', will affect the frequency of the judgement."}
+  - {entry: ch2, pdf_page: 48, label: "Fig. 2", caption: "Reproductive value of Australian women. The reproductive value for female persons calculated from the birth- and death-rates current in the Commonwealth of Australia about 1911. The Malthusian parameter is +0·01231 per annum."}
+  - {entry: ch2, pdf_page: 60, label: "Fig. 3", caption: "The relation between the magnitude of an undirected change and the probability of improving adaptation, where the number of dimensions (n) is large; a formula for p (an integral of the normal curve) follows the caption."}
+  - {entry: ch3, pdf_page: 83, label: "Fig. 4", caption: "The relation between the severity of the handicap imposed by a mutation, and the time needed to repair the defect by the selection of modifiers, supposing the variance of v to be proportional to v(1-v)."}
+  - {entry: ch3, pdf_page: 84, label: "Fig. 5", caption: "Trajectories of improvement of the heterozygote, on the supposition that the modificatory variance depends also on the magnitude of the unmodified effect."}
+  - {entry: ch4, pdf_page: 107, label: "Fig. 6", caption: "Frequencies with which factors are represented by 1, 2, 3, ... genes in the whole population, in the case of steady extinction without mutation. The upper line represents unit frequency at each value, which is approached for the higher values. Random survival will exterminate genes at the rate of one in every two generations, while leaving the distribution exhibited unchanged."}
+  - {entry: ch4, pdf_page: 108, label: "Fig. 7", caption: "Distribution of the measure of gene-ratio z, when the variance is in a state of steady decay, with neither mutations nor selection. The time of relaxation is now twice as many generations as the number of parents in each generation."}
+  - {entry: ch4, pdf_page: 111, label: "Fig. 8", caption: "Frequencies with which factors are represented by 1, 2, 3, ... genes in the whole population, in the case when the variation is maintained by fresh mutations at a constant level. For one new mutation in each generation the frequency for r genes is nearly 2/r."}
+  - {entry: ch5, pdf_page: 129, label: "Fig. 9", caption: "The relations between frequency, mutation rate, and degree of dominance, in a factor having simple metrical effect only. For detailed explanation see text."}
+  - {entry: ch7, pdf_page: 179, label: "Plate II", caption: "Models and mimics in African (Figs. 1-3a) and Oriental (Figs. 4-6) insects. Coloured plate facing p. 156; its description is printed on the preceding leaf (PDF 178) and on p. xiv."}
+  - {entry: ch9, pdf_page: 222, label: "Fig. 10", caption: "Average number of children born to peeresses, according to the size of the families of their mother."}
+  - {entry: ch9, pdf_page: 223, label: "Fig. 11", caption: "Average number of children born to granddaughters, according to the number born to their paternal grandmothers."}
+scan_problems:
+  - {pdf_page: 7, problem: "The frontispiece position (PDF 7-8) holds only an unprinted leaf whose verso reads 'For description of the frontispiece see p. xiii'; the coloured Plate I itself is bound out of place at PDF 181 (after Plate II)."}
+  - {pdf_page: 177, problem: "Plate II group, PDF 177-180: PDF 177 is a blank (show-through only), PDF 178 a leaf printing the plate's description, PDF 179 the plate, PDF 180 blank. Plate I follows at PDF 181 with a blank verso at 182. None of these carry page numbers; text resumes at p. 157 on PDF 183."}
+  - {pdf_page: 13, problem: "Pencil underlining and marginal marks by a reader throughout (e.g. PDF 13-15, 22, 149-151); library stamp on PDF 10. They obscure no text but OCR picks up stray characters."}
+  - {pdf_page: 55, problem: "A strip from p. 37 is pasted over the top right of p. 35: the running head reads '... NATURAL SELECTION 37' (the folio is wrong; the page is p. 35) and the right-hand ends of the first five lines are covered by fragments of p. 37 ('...ition among the', '...ltimately be', '...ve should'), so p. 35's own line ends ('the total cha...', 'fitne...', 'varianc...') are lost; restore them with care, using library.txt as a second reading."}
+  - {pdf_page: 56, problem: "A strip from p. 34 is pasted over the top left of p. 36: the running head reads '34 FUNDAMENTAL THEOREM ...' (the folio is wrong; the page is p. 36) and the left edges of the first lines show p. 34 text ('the offspring.', 'substitution...', 'average of...', 'of the...'), covering the start of p. 36's first sentence ('...measured over one generation, will have a standard [error due to ran]dom survival equal to (1/T)√(W/2n), where T ...'); restore it with care, using library.txt as a second reading."}
+  - {pdf_page: 1, problem: "PDF 1-4 and 299-302 are covers and blank endpapers, outside the book."}
+uncertain:
+  - {pdf_page: 13, what: "Pages i-vii print no folio (the preface's first page shows only a handwritten mark at the top right); the front matter is counted from the half-title (PDF 5) as i, skipping the unnumbered frontispiece leaf PDF 7-8, which agrees with the printed viii on PDF 14."}
+  - {pdf_page: 7, what: "Whether PDF 7-8 is the frontispiece's tissue guard or a blank leaf is not clear from the scan; it is left outside the pagination either way."}
+  - {pdf_page: 128, what: "The numerator of α/β is small at the scan's resolution; read as α from the context ('value of α', the ratio α : β), not from its shape alone."}
+  - {pdf_page: 111, what: "The OCR reads the table heading here as 'TABLE 6.', while the text says 'table 5 shows'; check the printed table number on the image when transcribing."}
+summary: "R. A. Fisher's The Genetical Theory of Natural Selection (Oxford, Clarendon Press, 1930): preface, a description of the coloured plates, twelve chapters, works cited and index, 16 entries in all, with eleven text figures and two coloured plates. The scan (University of Toronto copy) is complete and clear, with reader's pencil markings; the frontispiece plate is bound out of place after Plate II, at PDF 181."

@@ -15,7 +15,100 @@ scans:
     sha256: f7a59da6b19fd0981a806a8c988d4f56ab9473e93364b69217b6c46c2a4ce3ed
     pages: 302
     note: Gerstein - University of Toronto copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 271}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "[vii]-x"
+    status: wanted
+  - id: plates-description
+    kind: front-matter
+    title: "Description of coloured plates"
+    pages: "xiii-xiv"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "The nature of inheritance"
+    pages: "1-21"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "The fundamental theorem of natural selection"
+    pages: "22-47"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The evolution of dominance"
+    pages: "48-69"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Variation as determined by mutation and selection"
+    pages: "70-96"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Variation as determined by mutation and selection (continued)"
+    pages: "97-120"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Sexual reproduction and sexual selection"
+    pages: "121-145"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Mimicry"
+    pages: "146-169"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Man and society"
+    pages: "170-187"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "The inheritance of human fertility"
+    pages: "188-209"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Reproduction in relation to social class"
+    pages: "210-227"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "The social selection of fertility"
+    pages: "228-255"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Conditions of permanent civilization"
+    pages: "256-265"
+    status: wanted
+  - id: works-cited
+    kind: appendix
+    title: "Works cited"
+    pages: "266-268"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "269-272"
+    status: wanted
 editions: []
