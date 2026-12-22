@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Published 1801.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: disquisitionesa00gaus
@@ -17,7 +19,7 @@ scans:
     pages: 714
     quality: {gate: pass}
 survey: {done: true, issue: 0}
-status: in-progress
+status: listed
 contents:
   - id: dedicatio
     kind: front-matter
@@ -39,7 +41,7 @@ contents:
     number: "Sectio Prima"
     title: De numerorum congruentia in genere
     pages: "1-4"
-    status: wanted
+    status: listed
   - id: sectio2
     kind: chapter
     number: "Sectio secunda"
@@ -92,6 +94,16 @@ contents:
     pages: "[675]-[678]"
     status: wanted
 editions:
+  - repo: https://github.com/porism-library/gauss-disquisitiones-1801
+    html: https://porism-library.github.io/gauss-disquisitiones-1801/
+    pdf: https://porism-library.github.io/gauss-disquisitiones-1801/gauss-disquisitiones-1801.pdf
+    made_with: worker
+    covers: [sectio1]
+    review:
+      tier: ai-reviewed
+      release: "a2ed322"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-22"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/gauss-disquisitiones
     made_with: pdf-to-pretext
     covers: [sectio1]
