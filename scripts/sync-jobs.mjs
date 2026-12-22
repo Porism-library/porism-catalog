@@ -11,6 +11,7 @@ import { reviewJobs, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
 import { openListingPrs, readAllEntries, newlyListable } from "./listing.mjs";
+import { syncQuestions } from "./questions.mjs";
 import { skillJobs, LESSON_LABEL, ACCEPTED_LABEL } from "./lessons.mjs";
 import * as yaml from "js-yaml";
 
@@ -286,5 +287,14 @@ if (!dryRun && process.env.BOOK_TOKEN) {
     });
   } catch (e) {
     console.log(`::warning::listing pull requests: ${String(e.message).slice(0, 200)}`);
+  }
+}
+
+// The questions AI reviews left in the book repositories, as one list for the maintainer.
+if (!dryRun && process.env.BOOK_TOKEN) {
+  try {
+    await syncQuestions({ records: raw.records, org: raw.site?.book_org, catalog: r, person: raw.site?.rights_checker, token: process.env.BOOK_TOKEN });
+  } catch (e) {
+    console.log(`::warning::list of open questions: ${String(e.message).slice(0, 200)}`);
   }
 }
