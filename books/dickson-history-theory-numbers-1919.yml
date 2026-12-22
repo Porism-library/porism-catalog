@@ -152,7 +152,7 @@ contents:
     kind: appendix
     title: "Author index"
     pages: "467-483"
-    status: wanted
+    status: listed
   - id: subject-index
     kind: appendix
     title: "Subject index"
@@ -163,9 +163,9 @@ editions:
     html: https://porism-library.github.io/dickson-history-theory-numbers-1919/
     pdf: https://porism-library.github.io/dickson-history-theory-numbers-1919/dickson-history-theory-numbers-1919.pdf
     made_with: worker
-    covers: [ch1]
+    covers: [ch1, author-index]
     review:
       tier: ai-reviewed
-      release: "3f4741d"
+      release: "22868fe"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-22"
