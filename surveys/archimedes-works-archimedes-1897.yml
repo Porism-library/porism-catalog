@@ -1,0 +1,503 @@
+book_id: archimedes-works-archimedes-1897
+surveyed: '2026-12-22T04:35:36Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.354
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.61
+  tokens:
+  minutes: 10.1
+scan:
+  provider: internet-archive
+  provider_id: worksofarchimede00arch
+  file: worksofarchimede00arch.pdf
+  sha256: 146476e580719fa8388194da7ecbbeb8be23170e00960ff4e8d2858e56a82a7e
+  bytes: 25032933
+  url: https://archive.org/download/worksofarchimede00arch/worksofarchimede00arch.pdf
+ocr:
+  prose_pages: 501
+  median_prose_confidence: 89.3
+  weak_pages:
+    - 15
+    - 16
+    - 24
+    - 35
+    - 160
+    - 161
+    - 162
+    - 163
+    - 164
+    - 165
+    - 166
+    - 167
+    - 168
+    - 170
+    - 171
+    - 172
+    - 173
+    - 175
+    - 176
+    - 177
+    - 178
+    - 179
+    - 180
+    - 181
+    - 182
+    - 183
+    - 184
+    - 185
+    - 186
+    - 187
+    - 188
+    - 189
+    - 190
+checks:
+  facts:
+    page_numbers_found: 397 of 512
+    page_numbers_not_found:
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 11
+      - 14
+      - 15
+      - 17
+      - 18
+      - 19
+      - 21
+      - 22
+      - 25
+      - 27
+      - 28
+      - 30
+      - 31
+      - 32
+      - 33
+      - 35
+      - 36
+      - 37
+      - 38
+      - 41
+      - 42
+      - 43
+      - 46
+      - 47
+      - 52
+      - 54
+      - 62
+      - 65
+      - 66
+      - 67
+      - 70
+      - 71
+      - 72
+      - 74
+      - 75
+    conventions: 7
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: titled
+    entries: 25
+    figures: 188
+    uncertain: 5
+  warnings:
+    - 'contents[11] (works): no printed page range'
+    - PDF pages 14-14 between preface and works-consulted belong to no entry
+    - PDF pages 17-18 between works-consulted and ch1 belong to no entry
+    - PDF pages 191-192 between ch8 and sphere-cylinder-1 belong to no entry
+pdf_pages: 524
+title_page: 7
+contents_pages: [17, 18]
+page_map:
+  # PDF 1 front cover, 2 library bookplate, 3-4 blank flyleaves: no segment.
+  # PDF 5 (half-title) = i; numbers printed from vi (PDF 10) onward, unprinted on
+  # opening and blank pages, but the sequence runs unbroken to clxxxvi.
+  - {pdf_first: 5, pdf_last: 190, printed_first: "i", style: roman}
+  # PDF 191 divisional title "The Works of Archimedes", 192 its blank back: unnumbered.
+  - {pdf_first: 193, pdf_last: 518, printed_first: "1", style: arabic}
+  # PDF 519-521 blank leaves, 522 date-due slip, 523 library pocket and card, 524 back cover.
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-ix"
+    pdf_pages: "9-13"
+    note: "Signed T. L. Heath, March, 1897. PDF 14 (p. x) is blank."
+  - id: works-consulted
+    kind: front-matter
+    title: "List of the principal works consulted"
+    pages: "xi-xii"
+    pdf_pages: "15-16"
+  - id: introduction
+    kind: part
+    title: "Introduction"
+    pages: "xv"
+    pdf_pages: "19"
+    note: "Part heading only, printed above the heading of Chapter I on the same page; its chapters ch1-ch8 follow as separate entries."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Archimedes"
+    pages: "xv-xxii"
+    pdf_pages: "19-26"
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Manuscripts and principal editions—order of composition—dialect—lost works"
+    pages: "xxiii-xxxviii"
+    pdf_pages: "27-42"
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The relation of Archimedes to his predecessors"
+    pages: "xxxix-lxvii"
+    pdf_pages: "43-71"
+    note: "Sections § 1-§ 5 with titles."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Arithmetic in Archimedes"
+    pages: "lxviii-xcix"
+    pdf_pages: "72-103"
+    note: "Sections § 1-§ 8 and an unnumbered 'Note on alternative hypotheses with regard to the approximations to √3' (p. xc, PDF 94). Greek numerals and sexagesimal working tables."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "On the problems known as νεύσεις"
+    pages: "c-cxxii"
+    pdf_pages: "104-126"
+    note: "Heading printed in Greek capitals ΝΕΥΣΕΙΣ. Sections § 1-§ 6."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Cubic equations"
+    pages: "cxxiii-cxli"
+    pdf_pages: "127-145"
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Anticipations by Archimedes of the integral calculus"
+    pages: "cxlii-cliv"
+    pdf_pages: "146-158"
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "The terminology of Archimedes"
+    pages: "clv-clxxxvi"
+    pdf_pages: "159-190"
+    note: "Glossary of Greek technical terms under bold run-in headings (Points and lines, Angles, ...); heavy Greek."
+  - id: works
+    kind: part
+    title: "The works of Archimedes"
+    pages: "unnumbered"
+    pdf_pages: "191-192"
+    note: "Divisional title leaf (PDF 191) and its blank back (PDF 192), both unnumbered; its treatises follow as separate entries."
+  - id: sphere-cylinder-1
+    kind: chapter
+    title: "On the sphere and cylinder, Book I"
+    pages: "1-55"
+    pdf_pages: "193-247"
+    note: "Prefatory letter to Dositheus, Definitions, Assumptions, Props. 1-44 (Lemmas after Prop. 16)."
+  - id: sphere-cylinder-2
+    kind: chapter
+    title: "On the sphere and cylinder, Book II"
+    pages: "56-90"
+    pdf_pages: "248-282"
+    note: "Props. 1-9, with Eutocius' extract and the solutions of Dionysodorus and Diocles inserted after Prop. 4. PDF 282 (p. 90) is a short final page."
+  - id: measurement-circle
+    kind: chapter
+    title: "Measurement of a circle"
+    pages: "91-98"
+    pdf_pages: "283-290"
+    note: "Props. 1-3."
+  - id: conoids-spheroids
+    kind: chapter
+    title: "On conoids and spheroids"
+    pages: "99-150"
+    pdf_pages: "291-342"
+    note: "Introduction (letter and definitions), Lemma, Props. 1-32."
+  - id: spirals
+    kind: chapter
+    title: "On spirals"
+    pages: "151-188"
+    pdf_pages: "343-380"
+    note: "Props. 1-28, Definitions after Prop. 11."
+  - id: equilibrium-planes-1
+    kind: chapter
+    title: "On the equilibrium of planes or the centres of gravity of planes, Book I"
+    pages: "189-202"
+    pdf_pages: "381-394"
+    note: "Postulates 1-7, Props. 1-15."
+  - id: equilibrium-planes-2
+    kind: chapter
+    title: "On the equilibrium of planes, Book II"
+    pages: "203-220"
+    pdf_pages: "395-412"
+    note: "Props. 1-10, with 'Definition and lemmas preliminary to Proposition 2'."
+  - id: sand-reckoner
+    kind: chapter
+    title: "The Sand-reckoner"
+    pages: "221-232"
+    pdf_pages: "413-424"
+  - id: quadrature-parabola
+    kind: chapter
+    title: "Quadrature of the parabola"
+    pages: "233-252"
+    pdf_pages: "425-444"
+    note: "Prefatory letter, Props. 1-24."
+  - id: floating-bodies-1
+    kind: chapter
+    title: "On floating bodies, Book I"
+    pages: "253-262"
+    pdf_pages: "445-454"
+    note: "Postulates 1-2, Props. 1-9."
+  - id: floating-bodies-2
+    kind: chapter
+    title: "On floating bodies, Book II"
+    pages: "263-300"
+    pdf_pages: "455-492"
+    note: "Props. 1-10; Prop. 10 (pp. 283-300) is long, with many large figures."
+  - id: book-of-lemmas
+    kind: chapter
+    title: "Book of lemmas"
+    pages: "301-318"
+    pdf_pages: "493-510"
+    note: "Props. 1-15."
+  - id: cattle-problem
+    kind: chapter
+    title: "The Cattle-problem"
+    pages: "319-326"
+    pdf_pages: "511-518"
+    note: "Ends with the printer's imprint on p. 326 (PDF 518). Very large integers."
+notation:
+  - "Introduction chapters are numbered I-VIII in roman; chapters III, IV and V divide into numbered sections printed '§ 1.', '§ 2.' with italic or bold run-in titles; the numbering restarts in each chapter."
+  - "The treatises are divided into Propositions, headed in bold 'Proposition 14.' (sometimes grouped: 'Propositions 19, 20.', 'Propositions 27, 28, 29, 30.'), with the enunciation in italics. Also headed: 'Definitions.', 'Assumptions.', 'Postulate 1.', 'Lemmas.', 'Cor. 1.', 'Analysis.', 'Synthesis.', '(Problem.)', 'Alternative proof.'"
+  - "Cross-references in square brackets at the right of a line: '[Prop. 14]', '[Prop. 39, Cor.]', '[I. 42, 43]' (Book and Prop. of the same work), '[Lemma 1]', '[Assumptions, 4]', '[Eucl. XII. 2]' (Euclid book in small-capital roman numerals), '[Post. 3]'. Heath's own insertions in text are also in square brackets, in the same type (Preface, PDF 12)."
+  - "Equations are tagged at the right after a dotted leader: '(1)', '(2)', also Greek '(α)', '(β)', '(γ)' (e.g. PDF 234 footnote; Introduction PDF 50; Conoids PDF 330) and primed '(α′)'; numbering restarts with each proposition."
+  - "Points are italic capitals A, B, C, primed A′, B′ and with subscripts (O₁, P₁, Q₁); lower-case italic letters for points of a second figure (a, b, m′ on PDF 234). Magnitudes in proofs: italic capitals and Greek β, γ, δ, ε (PDF 232-234)."
+  - "Ratios with a colon 'A : B'; products of lines with a raised or centred dot 'CD . EF', 'AB . BC'; compound expressions in parentheses written out in words '(surface of prism) : (polygon in B)'."
+  - "Signs: △ for triangle ('△ KDM', PDF 209), a slanted parallelogram sign for parallelogram/rectangle ('▱ EL', PDF 209), ∠ for angle, 'rect.' and 'sq.' in words, 'sector OAB', 'segmt.' etc. in words."
+  - "Fractions usually set small and built-up: '¾AC', '⅔', '3½', '10/71'; mixed numbers frequent in Measurement of a circle (PDF 283-290)."
+  - "Surds as √ with a vinculum: '√3', '√(AB . ½BB′)' (PDF 237)."
+  - "Exponents for large numbers in Sand-reckoner and Cattle-problem: '10⁸', 'P^{10^8}', '(100,000,000)^{100,000,000}' (PDF 419-421)."
+  - "Greek: much polytonic Greek in the Introduction (esp. ch. II, IV, VIII) and in footnotes, with Doric accents in Heiberg quotations (PDF 159). Greek numerals with acute-stroke and myriad 'M' with superscript (ch. IV, PDF 73-79). Sexagesimal fractions with ° ′ ″ (PDF 75-80)."
+  - "Footnotes marked *, †, ‡, §, ||, ¶, restarting on each page."
+  - "English of 1897, British spelling: 'centre', 'connexion', 'recognise', 'show';'a fortiori', 'ex aequali', 'componendo', 'dividendo', 'alternately' in italics as technical terms; 'Q.E.D.' rare."
+  - "Running heads: verso 'ARCHIMEDES' (in the works) or 'INTRODUCTION.', recto the short title of the work or chapter; signature marks at foot ('H. A.', '2—2'): not text."
+conventions:
+  - {glyphs: "a / α", rule: "italic a has a closed bowl with a vertical stem and a hook foot at right; α is an open, wider loop whose right side crosses into a short flick, with no stem. In ch. VII a is the radius and α an angle", latex: 'a, \alpha', reference_pdf_pages: [150], settled: true, crops: [{pdf_page: 150, box: [265, 238, 380, 50], shows: '\pi a^2 . 2\cos\frac{\alpha}{2n}(1-\cos\alpha)'}]}
+  - {glyphs: "x / ε (ϵ)", rule: "italic x is two crossing curved strokes; the Greek epsilon is the lunate form ϵ (open, rounded, middle bar), set as a magnitude letter beside β, γ, δ. No set-membership sign ∈ occurs in the book", latex: 'x, \epsilon', reference_pdf_pages: [234], settled: true, crops: [{pdf_page: 234, box: [70, 968, 220, 26], shows: 'x > \epsilon,\ y > \gamma'}]}
+  - {glyphs: "y / γ", rule: "italic y has a straight right stroke descending into a tail turned left; γ is upright with a looped or V-shaped descender below the baseline and no left tail", latex: 'y, \gamma', reference_pdf_pages: [234], settled: true, crops: [{pdf_page: 234, box: [70, 968, 220, 26], shows: 'x > \epsilon,\ y > \gamma'}]}
+  - {glyphs: "< / ≮ and > / ≯", rule: "the book prints 'not less than' and 'not greater than' as < or > with a short oblique stroke through it; plain < and > have no stroke. Never write them as ≥ or ≤", latex: '<, \not<, >, \not>', reference_pdf_pages: [210, 457], settled: true, crops: [{pdf_page: 210, box: [360, 250, 80, 34], shows: 'B \not< S'}, {pdf_page: 457, box: [285, 488, 125, 36], shows: 'AN \not> \tfrac{3}{4}p'}]}
+  - {glyphs: "'= or >' stacked sign", rule: "On floating bodies II prints '=' above a small 'or >' as one relation, meaning 'equal to or greater than'; keep the printed form rather than ≥", latex: '\mathrel{\substack{=\\ \text{or}\,>}}', reference_pdf_pages: [465], settled: true, crops: [{pdf_page: 465, box: [232, 200, 238, 46], shows: 'PV : PI \mathrel{\substack{=\\ \text{or}\,>}} KM : AK'}]}
+  - {glyphs: "△ (triangle sign)", rule: "an open upright triangle before the letters of a triangle", latex: '\triangle', reference_pdf_pages: [209], settled: true, crops: [{pdf_page: 209, box: [190, 540, 140, 30], shows: '\triangle KDM ='}]}
+  - {glyphs: "▱ (parallelogram sign)", rule: "a slanted parallelogram before two letters, 'the parallelogram (rectangle) EL'; not a square □", latex: '\unicode{x25B1}', reference_pdf_pages: [209, 210], settled: true, crops: [{pdf_page: 209, box: [195, 572, 140, 34], shows: '\unicode{x25B1}\, EL ='}]}
+html_chunking: {level: 1, section_list: titled, reason: "introduction chapters of 8-32 pages with a few titled sections; each treatise is one continuous run of many short propositions, read best as one page per work"}
+figures:
+  # Figures are unnumbered and uncaptioned throughout; 'label' gives the place in the text.
+  - {entry: ch2, pdf_page: 34, label: "", caption: "Stemma of the manuscripts (boxed diagram, Heiberg's scheme)"}
+  - {entry: ch2, pdf_page: 37, label: "", caption: "The salinon (figure in the account of the Liber Assumptorum)"}
+  - {entry: ch3, pdf_page: 49, label: "", caption: "Spheroid with tangent planes (On conoids and spheroids, Props. 31, 32)"}
+  - {entry: ch3, pdf_page: 54, label: "", caption: "Pyramid divided into prisms and pyramids (Eucl. XII. 3)"}
+  - {entry: ch3, pdf_page: 59, label: "", caption: "Two figures: sections of a paraboloid and a hyperboloid of revolution"}
+  - {entry: ch3, pdf_page: 61, label: "", caption: "Section of a hyperboloid"}
+  - {entry: ch3, pdf_page: 66, label: "", caption: "Triangle figure for Euclid's surface-loci lemma"}
+  - {entry: ch4, pdf_page: 80, label: "", caption: "Square divided into gnomons (Theon's extraction of √4500)"}
+  - {entry: ch4, pdf_page: 83, label: "", caption: "Square and circle-quadrant figure in footnote (Aristarchus)"}
+  - {entry: ch5, pdf_page: 105, label: "", caption: "Two figures: the νεύσεις of On spirals Props. 5-8"}
+  - {entry: ch5, pdf_page: 111, label: "", caption: "Nicomedes' conchoid instrument"}
+  - {entry: ch5, pdf_page: 112, label: "", caption: "Pappus' solution: circle with hyperbola"}
+  - {entry: ch5, pdf_page: 114, label: "", caption: "Two mean proportionals by the conchoid"}
+  - {entry: ch5, pdf_page: 116, label: "", caption: "Two figures: trisection of an angle"}
+  - {entry: ch5, pdf_page: 117, label: "", caption: "Rhombus νεῦσις figure"}
+  - {entry: ch5, pdf_page: 121, label: "", caption: "Apollonius' plane νεῦσις, circle figure"}
+  - {entry: ch5, pdf_page: 124, label: "", caption: "Small figure in footnote (square νεῦσις)"}
+  - {entry: ch5, pdf_page: 125, label: "", caption: "Heraclitus' lemma: semicircle on square"}
+  - {entry: sphere-cylinder-1, pdf_page: 197, label: "Props. 1, 2", caption: "Two figures"}
+  - {entry: sphere-cylinder-1, pdf_page: 198, label: "Prop. 3", caption: "Two figures (circle; right triangle)"}
+  - {entry: sphere-cylinder-1, pdf_page: 199, label: "Prop. 4", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 200, label: "Prop. 5", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 201, label: "Prop. 6", caption: "Pentagon about circle, and square"}
+  - {entry: sphere-cylinder-1, pdf_page: 203, label: "Prop. 9", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 205, label: "Prop. 10", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 208, label: "Prop. 13", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 211, label: "Prop. 14", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 213, label: "Prop. 16", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 215, label: "Prop. 17", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 216, label: "Prop. 18", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 218, label: "Prop. 19", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 219, label: "Prop. 20", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 220, label: "Prop. 21", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 221, label: "Prop. 22", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 222, label: "Prop. 23", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 223, label: "Prop. 24", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 224, label: "Prop. 25", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 225, label: "Prop. 26", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 227, label: "Prop. 28", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 228, label: "Prop. 30", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 230, label: "Prop. 32", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 232, label: "Prop. 33", caption: "Polygons with lines β, γ"}
+  - {entry: sphere-cylinder-1, pdf_page: 234, label: "Prop. 34", caption: "Polygons with lines β, δ, ε, γ"}
+  - {entry: sphere-cylinder-1, pdf_page: 236, label: "Prop. 35", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 238, label: "Prop. 37", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 239, label: "Prop. 38", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 240, label: "Prop. 39", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 241, label: "Prop. 40", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 243, label: "Prop. 41", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 244, label: "Prop. 42", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 245, label: "Prop. 43", caption: ""}
+  - {entry: sphere-cylinder-1, pdf_page: 246, label: "Prop. 44", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 249, label: "Prop. 1", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 251, label: "Prop. 2", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 253, label: "Prop. 3", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 254, label: "Prop. 4", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 259, label: "Prop. 4, Eutocius' analysis", caption: "Parabola and hyperbola"}
+  - {entry: sphere-cylinder-2, pdf_page: 260, label: "Prop. 4, synthesis", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 262, label: "Prop. 4, proof of διορισμός", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 264, label: "Dionysodorus' solution", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 267, label: "Diocles' solution", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 268, label: "Diocles' solution", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 272, label: "Prop. 5", caption: "Three figures and lines"}
+  - {entry: sphere-cylinder-2, pdf_page: 275, label: "Prop. 6", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 276, label: "Prop. 7", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 278, label: "Prop. 8", caption: ""}
+  - {entry: sphere-cylinder-2, pdf_page: 281, label: "Prop. 9", caption: "Fig. 1 and Fig. 2 (referred to in the text)"}
+  - {entry: measurement-circle, pdf_page: 283, label: "Prop. 1", caption: "Circle with squares; triangle K"}
+  - {entry: measurement-circle, pdf_page: 286, label: "Prop. 3", caption: ""}
+  - {entry: measurement-circle, pdf_page: 288, label: "Prop. 3", caption: "Semicircle"}
+  - {entry: conoids-spheroids, pdf_page: 299, label: "Lemma to Prop. 2", caption: "Lines A1 ... An"}
+  - {entry: conoids-spheroids, pdf_page: 303, label: "Prop. 3", caption: ""}
+  - {entry: conoids-spheroids, pdf_page: 305, label: "Prop. 4", caption: "Ellipse and circle"}
+  - {entry: conoids-spheroids, pdf_page: 308, label: "Prop. 7", caption: ""}
+  - {entry: conoids-spheroids, pdf_page: 310, label: "Prop. 8", caption: ""}
+  - {entry: conoids-spheroids, pdf_page: 311, label: "Prop. 9", caption: ""}
+  - {entry: conoids-spheroids, pdf_page: 312, label: "Prop. 9", caption: ""}
+  - {entry: conoids-spheroids, pdf_page: 315, label: "Prop. 12", caption: ""}
+  - {entry: conoids-spheroids, pdf_page: 316, label: "Props. 13, 14", caption: "Two figures"}
+  - {entry: conoids-spheroids, pdf_page: 319, label: "Prop. 16", caption: "Small figure"}
+  - {entry: conoids-spheroids, pdf_page: 322, label: "Props. 19, 20", caption: ""}
+  - {entry: conoids-spheroids, pdf_page: 324, label: "Props. 21, 22", caption: ""}
+  - {entry: conoids-spheroids, pdf_page: 326, label: "Prop. 23", caption: ""}
+  - {entry: conoids-spheroids, pdf_page: 327, label: "Prop. 24", caption: ""}
+  - {entry: conoids-spheroids, pdf_page: 329, label: "Props. 25, 26", caption: "Two figures (segment; rectangles)"}
+  - {entry: conoids-spheroids, pdf_page: 334, label: "Props. 27-30", caption: "Two figures (segment; rectangles)"}
+  - {entry: conoids-spheroids, pdf_page: 339, label: "Props. 31, 32", caption: ""}
+  - {entry: spirals, pdf_page: 349, label: "Prop. 5", caption: ""}
+  - {entry: spirals, pdf_page: 350, label: "Prop. 6", caption: ""}
+  - {entry: spirals, pdf_page: 351, label: "Prop. 7", caption: ""}
+  - {entry: spirals, pdf_page: 352, label: "Prop. 8", caption: ""}
+  - {entry: spirals, pdf_page: 353, label: "Prop. 9", caption: ""}
+  - {entry: spirals, pdf_page: 355, label: "Prop. 11", caption: "Lines in arithmetical progression"}
+  - {entry: spirals, pdf_page: 359, label: "Prop. 13", caption: ""}
+  - {entry: spirals, pdf_page: 360, label: "Prop. 14", caption: ""}
+  - {entry: spirals, pdf_page: 361, label: "Props. 16, 17", caption: ""}
+  - {entry: spirals, pdf_page: 362, label: "Props. 16, 17", caption: ""}
+  - {entry: spirals, pdf_page: 363, label: "Props. 18, 19", caption: ""}
+  - {entry: spirals, pdf_page: 365, label: "Props. 18, 19", caption: ""}
+  - {entry: spirals, pdf_page: 367, label: "Prop. 20", caption: ""}
+  - {entry: spirals, pdf_page: 369, label: "Props. 21-23", caption: "Two figures"}
+  - {entry: spirals, pdf_page: 371, label: "Prop. 24", caption: ""}
+  - {entry: spirals, pdf_page: 372, label: "Prop. 24", caption: ""}
+  - {entry: spirals, pdf_page: 374, label: "Props. 25-27 (preceding discussion)", caption: ""}
+  - {entry: spirals, pdf_page: 376, label: "Props. 25-27", caption: "Two figures"}
+  - {entry: spirals, pdf_page: 379, label: "Prop. 28", caption: ""}
+  - {entry: equilibrium-planes-1, pdf_page: 382, label: "Prop. 3", caption: ""}
+  - {entry: equilibrium-planes-1, pdf_page: 384, label: "Props. 6, 7", caption: ""}
+  - {entry: equilibrium-planes-1, pdf_page: 385, label: "Props. 6, 7", caption: ""}
+  - {entry: equilibrium-planes-1, pdf_page: 386, label: "Prop. 8", caption: ""}
+  - {entry: equilibrium-planes-1, pdf_page: 387, label: "Prop. 9", caption: ""}
+  - {entry: equilibrium-planes-1, pdf_page: 388, label: "Props. 10, 11", caption: "Two figures"}
+  - {entry: equilibrium-planes-1, pdf_page: 389, label: "Prop. 12", caption: ""}
+  - {entry: equilibrium-planes-1, pdf_page: 390, label: "Prop. 13", caption: ""}
+  - {entry: equilibrium-planes-1, pdf_page: 392, label: "Prop. 13, alternative proof", caption: ""}
+  - {entry: equilibrium-planes-1, pdf_page: 393, label: "Prop. 15", caption: ""}
+  - {entry: equilibrium-planes-2, pdf_page: 395, label: "Prop. 1", caption: ""}
+  - {entry: equilibrium-planes-2, pdf_page: 397, label: "Lemmas preliminary to Prop. 2", caption: ""}
+  - {entry: equilibrium-planes-2, pdf_page: 400, label: "Prop. 4", caption: ""}
+  - {entry: equilibrium-planes-2, pdf_page: 401, label: "Prop. 4", caption: ""}
+  - {entry: equilibrium-planes-2, pdf_page: 402, label: "Prop. 5", caption: ""}
+  - {entry: equilibrium-planes-2, pdf_page: 403, label: "Prop. 5", caption: ""}
+  - {entry: equilibrium-planes-2, pdf_page: 405, label: "Prop. 6", caption: ""}
+  - {entry: equilibrium-planes-2, pdf_page: 406, label: "Prop. 7", caption: "Two figures"}
+  - {entry: equilibrium-planes-2, pdf_page: 407, label: "Prop. 8", caption: ""}
+  - {entry: equilibrium-planes-2, pdf_page: 408, label: "Prop. 9 (Lemma)", caption: "Lines in the margin"}
+  - {entry: equilibrium-planes-2, pdf_page: 411, label: "Prop. 10", caption: ""}
+  - {entry: sand-reckoner, pdf_page: 417, label: "", caption: "Circle of the universe with the sun's diameter (measurement of the angle)"}
+  - {entry: quadrature-parabola, pdf_page: 426, label: "Prop. 1", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 427, label: "Prop. 2", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 428, label: "Prop. 3", caption: "Two figures"}
+  - {entry: quadrature-parabola, pdf_page: 429, label: "Prop. 5", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 430, label: "Props. 6, 7", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 431, label: "Props. 8, 9", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 432, label: "Props. 10, 11", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 433, label: "Props. 12, 13", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 434, label: "Props. 14, 15", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 436, label: "Prop. 16", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 438, label: "Prop. 17", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 439, label: "Props. 18, 19", caption: "Two figures"}
+  - {entry: quadrature-parabola, pdf_page: 440, label: "Props. 20, 21", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 441, label: "Prop. 22", caption: ""}
+  - {entry: quadrature-parabola, pdf_page: 442, label: "Prop. 23", caption: "Areas A, B, C, D as squares"}
+  - {entry: quadrature-parabola, pdf_page: 443, label: "Prop. 24", caption: ""}
+  - {entry: floating-bodies-1, pdf_page: 446, label: "Prop. 2", caption: ""}
+  - {entry: floating-bodies-1, pdf_page: 447, label: "Prop. 3", caption: ""}
+  - {entry: floating-bodies-1, pdf_page: 448, label: "Prop. 4", caption: ""}
+  - {entry: floating-bodies-1, pdf_page: 449, label: "Prop. 5", caption: ""}
+  - {entry: floating-bodies-1, pdf_page: 450, label: "Prop. 6", caption: "Two small figures"}
+  - {entry: floating-bodies-1, pdf_page: 451, label: "Prop. 7", caption: ""}
+  - {entry: floating-bodies-1, pdf_page: 454, label: "Prop. 9", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 455, label: "Prop. 1", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 457, label: "Prop. 2", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 459, label: "Prop. 3", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 460, label: "Prop. 4", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 463, label: "Prop. 5", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 464, label: "Prop. 6", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 466, label: "Prop. 6, second figure", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 468, label: "Prop. 7", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 469, label: "Prop. 8", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 471, label: "Prop. 8", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 473, label: "Prop. 9", caption: "Two figures (line; segment)"}
+  - {entry: floating-bodies-2, pdf_page: 475, label: "Prop. 9", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 476, label: "Prop. 10", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 479, label: "Prop. 10", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 480, label: "Prop. 10, footnote", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 481, label: "Prop. 10", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 483, label: "Prop. 10", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 485, label: "Prop. 10", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 486, label: "Prop. 10", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 487, label: "Prop. 10", caption: ""}
+  - {entry: floating-bodies-2, pdf_page: 488, label: "Prop. 10", caption: "Two figures"}
+  - {entry: floating-bodies-2, pdf_page: 489, label: "Prop. 10", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 493, label: "Prop. 1", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 494, label: "Prop. 2", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 495, label: "Prop. 3", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 497, label: "Prop. 4", caption: "The arbelos"}
+  - {entry: book-of-lemmas, pdf_page: 498, label: "Prop. 5", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 499, label: "Prop. 6", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 500, label: "Prop. 6, footnote", caption: "Chain of circles in the arbelos"}
+  - {entry: book-of-lemmas, pdf_page: 501, label: "Prop. 8", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 502, label: "Prop. 9", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 503, label: "Prop. 10", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 504, label: "Prop. 11", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 505, label: "Prop. 12", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 506, label: "Prop. 13", caption: ""}
+  - {entry: book-of-lemmas, pdf_page: 507, label: "Prop. 14", caption: "The salinon"}
+  - {entry: book-of-lemmas, pdf_page: 509, label: "Prop. 15", caption: ""}
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover; PDF 2 library bookplate; PDF 3-4 blank flyleaves (outside the book)."}
+  - {pdf_page: 8, problem: "Back of title page carries handwritten library accession and shelf marks."}
+  - {pdf_page: 14, problem: "Blank page (p. x)."}
+  - {pdf_page: 192, problem: "Blank back of the divisional title; PDF 191-192 carry no page numbers."}
+  - {pdf_page: 519, problem: "PDF 519-521 blank leaves; 522 date-due slip; 523 library pocket and card; 524 back cover (outside the book)."}
+  - {pdf_page: 19, problem: "Text layer garbles all Greek (polytonic) throughout, e.g. footnotes on PDF 19-20 and ch. VIII (PDF 159-190); read Greek from the images."}
+uncertain:
+  - {pdf_page: 191, what: "The divisional title 'The Works of Archimedes' and its blank back are unnumbered; left outside both page-map segments rather than counted as [clxxxvii]-[clxxxviii] or as part of the arabic sequence."}
+  - {pdf_page: 209, what: 'LaTeX for the slanted parallelogram sign: \unicode{x25B1} proposed; a reviewer may prefer another macro.'}
+  - {pdf_page: 465, what: 'LaTeX for the stacked "= or >" relation proposed with \substack; a reviewer may prefer another form.'}
+  - {pdf_page: 232, what: "Figure-to-proposition assignments were read from contact sheets; where a figure falls on a page shared by two propositions (e.g. PDF 232, 238, 239, 374, 406, 468) the proposition given may be the neighbouring one."}
+  - {pdf_page: 34, what: "The manuscript stemma on PDF 34 is a typeset boxed diagram rather than a drawing; listed as a figure, may be better set as a table."}
+summary: "T. L. Heath's 1897 edition The Works of Archimedes (Cambridge), Wellesley College copy: preface, list of works consulted, an Introduction of eight chapters (pp. xv-clxxxvi) and thirteen treatises (pp. 1-326), 25 entries in all (21 chapters, 2 front-matter, 2 part headings). The scan is complete and clean with no missing or misordered pages; the page map is one roman run (PDF 5-190) and one arabic run (PDF 193-518); 187 figure pages are listed, nearly all unnumbered, uncaptioned proposition diagrams."

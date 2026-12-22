@@ -1,0 +1,171 @@
+id: dickson-history-theory-numbers-1919
+type: book
+title: "History of the theory of numbers"
+subtitle: 'Volume I: Divisibility and primality'
+authors: [Leonard Eugene Dickson]
+series: Carnegie Institution of Washington Publication No. 256, Vol. I
+published: {year: 1919, place: Washington, publisher: Carnegie Institution of Washington}
+language: en
+subjects: ["11", "01"]
+identifiers: {oclc: '10422297'}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1919 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
+scans:
+  - provider: internet-archive
+    provider_id: historyoftheoryo01dick
+    sha256: 6568600faf73728c2c93b4f583b74b6cd2788290c9c6d8c4eab69adbb1af499a
+    pages: 516
+    note: University of California Libraries copy.
+    quality: {gate: pass}
+survey: {done: true, issue: 96}
+status: listed
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-xii"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Perfect, multiply perfect, and amicable numbers"
+    pages: "3-50"
+    status: listed
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Formulas for the number and sum of divisors, problems of Fermat and Wallis"
+    pages: "51-58"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Fermat's and Wilson's theorems, generalizations and converses; symmetric functions of 1, 2, ..., p-1 modulo p"
+    pages: "59-103"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Residue of (u^(p-1)-1)/p modulo p"
+    pages: "105-112"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Euler's φ-function, generalizations, Farey series"
+    pages: "113-158"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Periodic decimal fractions; periodic fractions; factors of 10^n ± 1"
+    pages: "159-179"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Primitive roots, binomial congruences"
+    pages: "181-222"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Higher congruences"
+    pages: "223-262"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Divisibility of factorials and multinomial coefficients"
+    pages: "263-278"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Sum and number of divisors"
+    pages: "279-325"
+    status: listed
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Miscellaneous theorems on divisibility, greatest common divisor, least common multiple"
+    pages: "327-336"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Criteria for divisibility by a given number"
+    pages: "337-346"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Factor tables, lists of primes"
+    pages: "347-356"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Methods of factoring"
+    pages: "357-374"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "Fermat numbers F_n = 2^(2^n) + 1"
+    pages: "375-380"
+    status: wanted
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "Factors of a^n ± b^n"
+    pages: "381-391"
+    status: wanted
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Recurring series; Lucas' u_n, v_n"
+    pages: "393-411"
+    status: wanted
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Theory of prime numbers"
+    pages: "413-440"
+    status: wanted
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "Inversion of functions; Möbius' function μ(n); numerical integrals and derivatives"
+    pages: "441-451"
+    status: wanted
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "Properties of the digits of numbers"
+    pages: "453-465"
+    status: wanted
+  - id: author-index
+    kind: appendix
+    title: "Author index"
+    pages: "467-483"
+    status: listed
+  - id: subject-index
+    kind: appendix
+    title: "Subject index"
+    pages: "484-486"
+    status: wanted
+editions:
+  - repo: https://github.com/porism-library/dickson-history-theory-numbers-1919
+    html: https://porism-library.github.io/dickson-history-theory-numbers-1919/
+    pdf: https://porism-library.github.io/dickson-history-theory-numbers-1919/dickson-history-theory-numbers-1919.pdf
+    made_with: worker
+    covers: [ch1, ch10, author-index]
+    review:
+      tier: ai-reviewed
+      release: "9ef1625"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-22"

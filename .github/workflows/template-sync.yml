@@ -1,0 +1,58 @@
+name: Template sync
+# Keeps every book repository's template files (workflows, the PR check, the issue form, the
+# XSL, project.ptx, publication.ptx, .gitignore) up to date with scripts/book-template and
+# book-skeleton.mjs.  For each repository that is behind, opens or refreshes one "Update
+# template files from the catalog" pull request, which a person merges.  Book content and
+# conventions are never touched.  Runs as the organization's GitHub App, which needs Contents,
+# Pull requests and Workflows write on the book repositories.
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/book-template/**", "scripts/book-skeleton.mjs", "scripts/book-skeleton-*.xsl",
+            "scripts/template.mjs", "scripts/template-sync.mjs", ".github/workflows/template-sync.yml"]
+  schedule:
+    - cron: "17 6 * * 1"   # weekly, to catch repositories edited by hand
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only this book (record id); empty for all"
+        required: false
+      dry_run:
+        description: "Only say what would change"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: template-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Without the App, only say what would be done
+        if: vars.PORISM_APP_ID == ''
+        run: |
+          echo "::notice::The Porism GitHub App is not set up (variable PORISM_APP_ID); no pull requests opened."
+          node scripts/template-sync.mjs --dry-run
+        env:
+          GITHUB_TOKEN: ""
+      - id: app
+        if: vars.PORISM_APP_ID != ''
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.PORISM_APP_ID }}
+          private-key: ${{ secrets.PORISM_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+      - name: Open or refresh template pull requests
+        if: vars.PORISM_APP_ID != ''
+        run: node scripts/template-sync.mjs ${DRY_RUN:+--dry-run} ${ONLY:+--only "$ONLY"}
+        env:
+          DRY_RUN: ${{ inputs.dry_run && 'yes' || '' }}
+          ONLY: ${{ inputs.only }}
+          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          TEMPLATE_SYNC_REVIEWERS: ${{ vars.TEMPLATE_SYNC_REVIEWERS }}

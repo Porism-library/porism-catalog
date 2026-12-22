@@ -1,9 +1,12 @@
 // Loads the catalog's YAML files and derives what the site and the worker queue need.
 // Used by scripts/validate.mjs and by the site build (src/_data/catalog.js).
 import fs from "node:fs";
+import { entryElement } from "./book-skeleton.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
+import { reportRepo } from "./reports.mjs";
+import { figuresJob } from "./figures.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -58,6 +61,7 @@ export function loadRaw() {
     cited: readYaml("cited.yml") || [],
     msc: readYaml("msc.yml"),
     site: readYaml("site.yml"),
+    reviewers: fs.existsSync(path.join(ROOT, "reviewers.yml")) ? (readYaml("reviewers.yml")?.reviewers || []).map(String) : [],
   };
 }
 
@@ -69,6 +73,16 @@ function entryTier(record, entryId) {
     if (best === null || tierAtLeast(ed.review.tier, best)) best = ed.review.tier;
   }
   return best;
+}
+
+// An edition is superseded when another edition of a higher tier covers every entry it covers:
+// the early pdf-to-pretext excerpts, say, once the worker's reviewed edition is out. The site
+// shows only the editions that are not superseded; the record keeps them all.
+export function superseded(record, ed) {
+  const covers = ed.covers || [];
+  if (!covers.length) return false;
+  return covers.every((id) => (record.editions || []).some((o) => o !== ed && (o.covers || []).includes(id)
+    && tierAtLeast(o.review.tier, ed.review.tier) && o.review.tier !== ed.review.tier));
 }
 
 export function scanLink(sources, scan) {
@@ -100,6 +114,12 @@ export function enrich(record, raw) {
     (best, ed) => (best === null || tierAtLeast(ed.review.tier, best) ? ed.review.tier : best),
     null,
   );
+  // A listed volume whose entries are not all listed yet is "partially listed": entries are
+  // listed one by one as they are transcribed and reviewed (scripts/listing.mjs).
+  const active = contents.filter((e) => e.status !== "withdrawn");
+  const listedCount = active.filter((e) => e.status === "listed").length;
+  const partial = record.status === "listed" && listedCount < active.length;
+  const unit = record.type === "journal-volume" ? "articles" : "entries";
   // A journal volume has no authors of its own; its articles do.
   const authors = record.authors || [];
   const articleAuthors = [...new Set(contents.flatMap((e) => e.authors || []))];
@@ -109,7 +129,10 @@ export function enrich(record, raw) {
     articleAuthors,
     contents,
     url: `/books/${record.id}/`,
-    statusLabel: STATUS_LABEL[record.status],
+    statusLabel: partial ? "Partially listed" : STATUS_LABEL[record.status],
+    listedNote: partial ? `${listedCount} of ${active.length} ${unit} listed` : null,
+    partial,
+    listedCount,
     bestTier,
     bestTierLabel: bestTier ? TIER_LABEL[bestTier] : null,
     rightsLabel: RIGHTS_LABEL[record.rights.basis],
@@ -122,11 +145,38 @@ export function enrich(record, raw) {
       providerName: sources[s.provider]?.name || s.provider,
       fetch: sources[s.provider]?.fetch,
     })),
-    editions: (record.editions || []).map((ed) => ({ ...ed, tierLabel: TIER_LABEL[ed.review.tier] })),
+    editions: (record.editions || []).map((ed) => ({ ...ed, tierLabel: TIER_LABEL[ed.review.tier], superseded: superseded(record, ed) })),
     listedEntries: contents.filter((e) => e.status === "listed").length,
     priority: priorityOf(record, curated, cited),
     curated: curated.includes(record.id),
     stillCited: cited.find((c) => c.record === record.id) || null,
+    // The "Report a problem" form of the volume's published edition in the book organization.
+    reportForm: (() => {
+      const repo = reportRepo(record, raw.site?.book_org);
+      return repo ? `https://github.com/${repo}/issues/new?template=report.yml` : null;
+    })(),
+  };
+}
+
+// The fields every job of a volume carries, or null when it has no scan.
+export function jobBase(b) {
+  const scan = b.scans.find((s) => s.fetch === "auto") || b.scans[0];
+  if (!scan) return null;
+  return {
+    book_id: b.id,
+    book_type: b.type,
+    title: b.title,
+    language: b.language,
+    rights_basis: b.rights.basis,
+    priority: b.priority,
+    scan: {
+      provider: scan.provider,
+      provider_id: scan.provider_id,
+      url: scan.link,
+      fetch: scan.fetch,
+      sha256: scan.sha256 || null,
+    },
+    claim: null,
   };
 }
 
@@ -134,42 +184,30 @@ export function enrich(record, raw) {
 // by the queue Action; a build from the records alone has no claims.
 // bookOrg: the organization holding one repository per surveyed volume (site.yml book_org);
 // entry and review jobs name theirs as `repo`, where the worker opens its pull request.
-export function buildQueue(books, { bookOrg } = {}) {
+// figures: { [book id]: { count, settled } }, where each book's figures stand (scripts/figures.mjs).
+export function buildQueue(books, { bookOrg, figures = {} } = {}) {
   const jobs = [];
   const active = ["scan-ready", "in-progress", "in-review"];
   for (const b of books) {
+    if (!active.includes(b.status) && b.status !== "listed") continue;
+    const base = jobBase(b);
+    if (!base) continue;
+    // A listed book has nothing left but its figures.
+    const fig = figuresJob(b, base, { bookOrg, state: figures[b.id] });
+    if (fig) jobs.push(fig);
     if (!active.includes(b.status)) continue;
-    const scan = b.scans.find((s) => s.fetch === "auto") || b.scans[0];
-    if (!scan) continue;
-    const base = {
-      book_id: b.id,
-      book_type: b.type,
-      title: b.title,
-      language: b.language,
-      rights_basis: b.rights.basis,
-      priority: b.priority,
-      scan: {
-        provider: scan.provider,
-        provider_id: scan.provider_id,
-        url: scan.link,
-        fetch: scan.fetch,
-        sha256: scan.sha256 || null,
-      },
-      claim: null,
-    };
     if (!b.survey?.done) {
       jobs.push({ job_id: `${b.id}/survey`, kind: "survey", issue: b.survey?.issue ?? b.request?.issue ?? null, depends_on: [], ...base });
       continue; // entry jobs wait for the survey
     }
     for (const e of b.contents) {
+      // A part is a division with no file of its own, and some front matter PreTeXt makes
+      // itself: neither is transcribed, so neither gets a job.
+      const el = entryElement(e);
+      if (!el || el === "part") continue;
       const entryBase = { ...base, ...(bookOrg ? { repo: `${bookOrg}/${b.id}` } : {}), entry_id: e.id, entry_type: e.kind, entry_title: e.title, page_range: e.pages || null, issue: e.issue ?? null };
       if (e.status === "wanted") jobs.push({ job_id: `${b.id}/${e.id}`, kind: "entry", depends_on: [], ...entryBase });
       if (e.status === "in-review") jobs.push({ job_id: `${b.id}/${e.id}/review`, kind: "review", depends_on: [], ...entryBase });
-    }
-    for (const ed of b.editions) {
-      if (ed.figures && ed.figures.redrawn < ed.figures.count) {
-        jobs.push({ job_id: `${b.id}/figures`, kind: "figures", issue: null, depends_on: [], repo: ed.repo, ...base });
-      }
     }
   }
   return jobs.sort((a, b) => b.priority - a.priority || a.job_id.localeCompare(b.job_id));

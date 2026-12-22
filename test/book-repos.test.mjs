@@ -25,6 +25,15 @@ test("entry jobs name the book repository", () => {
     contents: [{ id: "ch1", kind: "chapter", title: "I", status: "wanted" }] };
   const [job] = buildQueue([book], { bookOrg: "porism-library" });
   assert.equal(job.repo, "porism-library/hardy-orders-infinity-1910");
+  // Parts and front matter PreTeXt makes have no file to transcribe, so no job.
+  const withParts = { ...book, contents: [{ id: "part1", kind: "part", title: "P", status: "wanted" },
+    { id: "toc", kind: "front-matter", title: "Contents", status: "wanted" }, ...book.contents] };
+  assert.deepEqual(buildQueue([withParts], { bookOrg: "porism-library" }).map((j) => j.job_id), ["hardy-orders-infinity-1910/ch1"]);
+});
+
+test("seeded titles use PreTeXt dashes", async () => {
+  const { inline } = await import("../scripts/book-skeleton.mjs");
+  assert.equal(inline("Axiome I\u2014V, pp. 1\u20133"), "Axiome I<mdash/>V, pp. 1<ndash/>3");
 });
 
 test("the skeleton has one file per entry, in the right part of the book", async () => {
@@ -42,4 +51,196 @@ test("the skeleton has one file per entry, in the right part of the book", async
   const main = files["source/main.ptx"];
   assert.ok(main.indexOf('entries/preface.ptx') < main.indexOf("</frontmatter>"));
   assert.ok(main.indexOf('entries/appendix-1.ptx') > main.indexOf("<backmatter>"));
+});
+
+test("quotation marks in titles become PreTeXt markup", async () => {
+  const { inline } = await import("../scripts/book-skeleton.mjs");
+  assert.equal(inline("The 'Infinitärcalcül' of Paul du Bois-Reymond"), "The <sq>Infinitärcalcül</sq> of Paul du Bois-Reymond");
+  assert.equal(inline('On "scales" & orders'), "On <q>scales</q> &amp; orders");
+  assert.equal(inline("Hardy's tract"), "Hardy's tract");
+});
+
+test("the survey's glyph census becomes transcription/conventions.md", async () => {
+  const { seedFiles } = await import("../scripts/book-repos.mjs");
+  const survey = [
+    "contents: []",
+    "conventions:",
+    "  - {glyphs: \"a / α\", rule: \"a has the longer, more italic tail\", latex: \"a, \\\\alpha\", reference_pdf_pages: [56], settled: true}",
+    "  - {glyphs: \"ν / v\", rule: \"cannot tell yet\", settled: false}",
+  ].join("\n");
+  const files = seedFiles({ id: "x", title: "X", scans: [] }, survey, { repo: "o/c", name: "P" });
+  const md = files["transcription/conventions.md"];
+  assert.ok(md.includes("**a / α**: a has the longer, more italic tail") && md.includes("(see PDF 56)"));
+  assert.ok(md.includes("Not settled"));
+  assert.ok(!seedFiles({ id: "x", title: "X", scans: [] }, "contents: []", { repo: "o/c", name: "P" })["transcription/conventions.md"]);
+});
+
+test("the survey's html_chunking sets the web pages' chunking level", () => {
+  const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [], contents: [{ id: "ch1", kind: "chapter", title: "One" }] };
+  const site = { repo: "o/c", name: "P" };
+  const pub = (survey) => seedFiles(rec, survey, site)["publication/publication.ptx"];
+  assert.match(pub(null), /<chunking level="2"\/>/);
+  assert.match(pub("html_chunking: {level: 1, reason: short}\n"), /<chunking level="1"\/>/);
+  assert.match(pub("html_chunking: {level: 2, reason: long}\n"), /<chunking level="2"\/>/);
+});
+
+test("in a book with parts every chunking and numbering level is one higher", () => {
+  const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [],
+    contents: [{ id: "part1", kind: "part", title: "First" }, { id: "ch1", kind: "chapter", title: "One" }] };
+  const site = { repo: "o/c", name: "P" };
+  const pub = (survey) => seedFiles(rec, survey, site)["publication/publication.ptx"];
+  const one = pub("html_chunking: {level: 1, reason: short}\n");
+  for (const re of [/<chunking level="2"\/>/, /<divisions level="3"\/>/, /<blocks level="2"\/>/, /<equations level="2"\/>/, /<figures level="2" distinct="yes"\/>/])
+    assert.match(one, re);
+  assert.match(pub("html_chunking: {level: 2, reason: long}\n"), /<chunking level="3"\/>/);
+});
+
+test("the survey's section_numbers: printed shows the printed article numbers", () => {
+  const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [], contents: [{ id: "ch1", kind: "chapter", title: "One" }] };
+  const site = { repo: "o/c", name: "P" };
+  const project = (survey) => seedFiles(rec, survey, site)["project.ptx"];
+  assert.equal((project("html_chunking: {level: 1, section_numbers: printed, reason: r}\n").match(/porism\.section-number="printed"/g) || []).length, 2);
+  assert.ok(!project("html_chunking: {level: 1, reason: r}\n").includes("section-number"));
+});
+
+test("the survey's section_list sets the list of sections under chapter headings", () => {
+  const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [], contents: [{ id: "ch1", kind: "chapter", title: "One" }] };
+  const site = { repo: "o/c", name: "P" };
+  const files = (survey) => seedFiles(rec, survey, site);
+  const toc = (survey) => files(survey)["project.ptx"].match(/porism\.chapter-toc="(\w+)"/)[1];
+  assert.equal(toc("html_chunking: {level: 1, reason: short}\n"), "titled");
+  assert.equal(toc("html_chunking: {level: 1, section_list: all, reason: short}\n"), "all");
+  assert.equal(toc("html_chunking: {level: 1, section_list: no, reason: short}\n"), "no");
+  assert.equal(toc("html_chunking: {level: 2, section_list: all, reason: long}\n"), "no");
+  assert.ok(files(null)["xsl/porism-html.xsl"].includes("porism.chapter-toc"));
+});
+
+test("a journal volume is numbered as printed, a book by PreTeXt's chapters", () => {
+  const site = { repo: "o/c", name: "P" };
+  const rec = (type) => ({ id: "b", type, title: "T", published: { year: 1912 }, scans: [], contents: [{ id: "a1", kind: "article", title: "One" }] });
+  const modes = (type) => [...seedFiles(rec(type), null, site)["project.ptx"].matchAll(/porism\.numbering="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(modes("journal-volume"), ["article", "article"]);
+  assert.deepEqual(modes("book"), ["book", "book"]);
+  const files = seedFiles(rec("book"), null, site);
+  assert.ok(files["xsl/porism-html.xsl"].includes('mode="structure-number"'));
+  assert.ok(files["xsl/porism-latex.xsl"].includes("porismlabel"));
+  // an article is not a chapter: no "Chapter N" in a journal volume's headings or running heads
+  assert.ok(files["xsl/porism-html.xsl"].includes('match="chapter" mode="heading-content"'));
+  assert.ok(files["xsl/porism-latex.xsl"].includes("\\sethead{\\pagefont\\scshape\\chaptertitle}"));
+});
+
+test("a book starts with its checks and builds, filled in for that book", async () => {
+  const { skeleton, PRETEXT_VERSION } = await import("../scripts/book-skeleton.mjs");
+  const files = skeleton({ id: "hardy-orders-infinity-1910", title: "X", contents: [] });
+  assert.ok(files[".github/workflows/pages.yml"].includes("hardy-orders-infinity-1910.pdf"));
+  assert.ok(files[".github/workflows/check.yml"].includes(`pretext==${PRETEXT_VERSION}`));
+  assert.ok(/^on:\n  pull_request:/m.test(files[".github/workflows/check.yml"]));
+  assert.ok(files[".github/workflows/check.yml"].includes("prefig init"));
+  for (const f of Object.keys(files).filter((f) => f.startsWith(".github/"))) assert.ok(!/__(PRETEXT_VERSION|BOOK_ID)__/.test(files[f]), f);
+});
+
+test("the server-side check holds an entry pull request to its own files and ids", async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { spawnSync } = await import("node:child_process");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "book-"));
+  const write = (root, rel, text) => {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+    fs.writeFileSync(path.join(root, rel), text);
+  };
+  const main = (macros) => `<pretext xmlns:xi="http://www.w3.org/2001/XInclude"><docinfo><macros>\n${macros}\n</macros></docinfo><book><xi:include href="entries/ch1.ptx"/></book></pretext>`;
+  for (const side of ["base", "good", "bad"]) {
+    write(path.join(dir, side), "source/main.ptx", main("\\newcommand{\\a}{a}"));
+    write(path.join(dir, side), "source/entries/ch1.ptx", '<chapter xml:id="ch1"><title>T</title><p>Not yet transcribed</p></chapter>');
+    write(path.join(dir, side), "source/entries/ch2.ptx", '<chapter xml:id="ch2"><title>T</title></chapter>');
+    write(path.join(dir, side), "source/entries/index.ptx", '<appendix xml:id="book-index"><title>Index</title></appendix>');
+  }
+  write(path.join(dir, "good"), "source/entries/ch1.ptx", '<chapter xml:id="ch1"><title>T</title><p xml:id="ch1-p">x</p></chapter>');
+  write(path.join(dir, "good"), "source/main.ptx", main("\\newcommand{\\a}{a}\n\\newcommand{\\b}{b}"));
+  write(path.join(dir, "bad"), "source/entries/ch1.ptx", '<chapter xml:id="ch1"><title>T</title><p xml:id="p">x</p><interactive/></chapter>');
+  write(path.join(dir, "bad"), "source/entries/ch2.ptx", '<chapter xml:id="ch2"><title>Changed</title></chapter>');
+  write(path.join(dir, "bad"), "source/main.ptx", main("\\newcommand{\\a}{a}\n\\newcommand{\\a}{b}"));
+  write(path.join(dir, "bad"), ".github/workflows/check.yml", "on: push");
+  const script = new URL("../scripts/book-template/.github/scripts/check_pr.py", import.meta.url).pathname;
+  const run = (head) => spawnSync("python3", [script, "--base", path.join(dir, "base"), "--head", path.join(dir, head), "--branch", "entry/ch1"], { encoding: "utf8" });
+  const good = run("good");
+  assert.equal(good.status, 0, good.stdout);
+  const bad = run("bad");
+  assert.equal(bad.status, 1);
+  for (const want of ["source/entries/ch2.ptx: an entry pull request", ".github/workflows/check.yml: an entry pull request",
+    'do not begin with "ch1-"', "<interactive> is not allowed", "defined twice"]) assert.ok(bad.stdout.includes(want), want + "\n" + bad.stdout);
+});
+
+test("every web page links to the book's report form, and a fix branch is held to its entry", async () => {
+  const { skeleton, reportFormUrl } = await import("../scripts/book-skeleton.mjs");
+  const rec = { id: "some-book-1900", title: "X", contents: [] };
+  const files = skeleton(rec, { reportUrl: reportFormUrl("porism-library", rec) });
+  assert.ok(files["publication/publication.ptx"].includes('<feedback href="https://github.com/porism-library/some-book-1900/issues/new?template=report.yml">'));
+  assert.ok(files["project.ptx"].includes('xsl="porism-html.xsl"'));
+  assert.ok(files["xsl/porism-html.xsl"].includes('mode="feedback-button"'));
+  assert.ok(files[".github/ISSUE_TEMPLATE/report.yml"].includes("id: entry"));
+  assert.ok(!skeleton(rec)["publication/publication.ptx"].includes("<feedback"));
+  const check = files[".github/scripts/check_pr.py"];
+  assert.ok(check.includes("(?:entry|fix)/"));
+});
+
+test("check_pr.py lets a figures pull request change only the figures", async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { spawnSync } = await import("node:child_process");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "book-"));
+  const write = (root, rel, text) => {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+    fs.writeFileSync(path.join(root, rel), text);
+  };
+  const main = `<pretext xmlns:xi="http://www.w3.org/2001/XInclude"><docinfo><macros></macros></docinfo><book><xi:include href="entries/ch1.ptx"/></book></pretext>`;
+  const crop = '<figure xml:id="ch1-figure-1"><caption/><image source="ch1-figure-1" width="35%"><description><p>Two curves.</p></description></image></figure>';
+  const redrawn = '<figure xml:id="ch1-figure-1"><caption/><image width="35%"><!-- Redrawn in PreFigure from the scan\'s crop, assets/ch1-figure-1.pdf, which stays beside it. --><description><p>Two curves.</p></description><prefigure xmlns="https://prefigure.org" label="ch1-figure-1-diagram"><diagram dimensions="(10,10)"><coordinates bbox="(0,0,10,10)"><line endpoints="((0,0),(10,10))"/></coordinates></diagram></prefigure></image></figure>';
+  const entry = (fig, words = "Text.") => `<chapter xml:id="ch1"><title>T</title><p>${words}</p>${fig}</chapter>`;
+  for (const side of ["base", "good", "bad"]) {
+    write(path.join(dir, side), "source/main.ptx", main);
+    write(path.join(dir, side), "source/entries/ch1.ptx", entry(crop));
+    write(path.join(dir, side), "assets/ch1-figure-1.pdf", "%PDF");
+  }
+  write(path.join(dir, "good"), "source/entries/ch1.ptx", entry(redrawn));
+  write(path.join(dir, "good"), "figures.yml", "count: 1\n");
+  write(path.join(dir, "good"), "transcription/figures/ch1-figure-1/compare.png", "png");
+  write(path.join(dir, "bad"), "source/entries/ch1.ptx", entry(redrawn.replace("assets/ch1-figure-1.pdf", "assets/gone.pdf"), "Text changed."));
+  write(path.join(dir, "bad"), "source/main.ptx", main.replace("<macros>", "<macros>\\newcommand{\\b}{b}"));
+  const script = new URL("../scripts/book-template/.github/scripts/check_pr.py", import.meta.url).pathname;
+  const run = (head, branch) => spawnSync("python3", [script, "--base", path.join(dir, "base"), "--head", path.join(dir, head), "--branch", branch], { encoding: "utf8" });
+  const good = run("good", "figures/redraw");
+  assert.equal(good.status, 0, good.stdout);
+  assert.equal(run("good", "figures/ch1").status, 0);
+  const bad = run("bad", "figures/redraw");
+  assert.equal(bad.status, 1);
+  for (const want of ["source/main.ptx: a figures pull request", "only inside its <image> elements", "assets/gone.pdf of a redrawn figure is missing"]) {
+    assert.ok(bad.stdout.includes(want), want + "\n" + bad.stdout);
+  }
+  const other = run("good", "figures/ch2");          // a report job for ch2 may not touch ch1
+  assert.equal(other.status, 1);
+  assert.ok(other.stdout.includes("source/entries/ch1.ptx: a figures pull request"), other.stdout);
+});
+
+test("an entry id PreTeXt reserves gets another root xml:id", async () => {
+  const { xmlId, placeholder } = await import("../scripts/book-skeleton.mjs");
+  assert.equal(xmlId("index"), "book-index");
+  assert.equal(xmlId("ch1"), "ch1");
+  assert.match(placeholder({ id: "index", title: "Index" }, "appendix"), /<appendix xml:id="book-index"/);
+});
+
+test("a book repository's main is protected like the catalog's, and the App may still seed it", async () => {
+  const { bookRuleset } = await import("../scripts/book-repos.mjs");
+  const catalog = { name: "Protect main", current_user_can_bypass: "always",
+    rules: [{ type: "deletion" }, { type: "non_fast_forward" }, { type: "pull_request", parameters: { required_approving_review_count: 0 } }],
+    bypass_actors: [{ actor_id: 111091410, actor_type: "User", bypass_mode: "always" }] };
+  const r = bookRuleset(catalog, 42);
+  assert.deepEqual(r.rules, catalog.rules);
+  assert.deepEqual(r.conditions.ref_name.include, ["~DEFAULT_BRANCH"]);
+  assert.deepEqual(r.bypass_actors.map((b) => b.actor_type), ["User", "Integration"]);
+  assert.equal(bookRuleset(catalog, 42).bypass_actors.length, 2);
+  // Without the catalog's ruleset to copy, the same three rules.
+  assert.deepEqual(bookRuleset(null, null).rules.map((x) => x.type), ["deletion", "non_fast_forward", "pull_request"]);
 });

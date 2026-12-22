@@ -1,0 +1,389 @@
+book_id: lamb-infinitesimal-calculus-1902
+surveyed: '2026-12-19T02:19:09Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext c704db4
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 7.83
+  minutes: 6.7
+scan:
+  provider: internet-archive
+  provider_id: cu31924031219375
+  file: cu31924031219375.pdf
+  sha256: f856f700640fede1cdcd1274e7ba2b96893d6312a51555f0f192c049dbd42a6a
+  bytes: 16385070
+  url: https://archive.org/download/cu31924031219375/cu31924031219375.pdf
+ocr:
+  prose_pages: 610
+  median_prose_confidence: 92.4
+  weak_pages:
+    - 93
+    - 98
+    - 104
+    - 110
+    - 165
+    - 168
+    - 196
+    - 205
+    - 209
+    - 220
+    - 226
+    - 236
+    - 497
+    - 542
+    - 616
+    - 629
+checks:
+  facts:
+    page_numbers_found: 609 of 639
+    page_numbers_not_found:
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 11
+      - 12
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 68
+      - 84
+      - 120
+      - 164
+      - 185
+      - 223
+      - 228
+      - 261
+      - 308
+      - 352
+      - 357
+      - 414
+      - 443
+      - 476
+      - 510
+      - 561
+      - 592
+      - 639
+    entries: 17
+    figures: 152
+    uncertain: 7
+  warnings:
+    - PDF pages 11-20 between preface and ch1 belong to no entry
+pdf_pages: 648
+title_page: 7
+contents_pages: [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+page_map:            # PDF 1-4 (front cover, Cornell bookplate, barcode leaf, archive.org notice) and 644-648 (blank leaves, back cover) carry no book page
+  - {pdf_first: 5, pdf_last: 20, printed_first: "i", style: roman}
+  - {pdf_first: 21, pdf_last: 643, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface to the second edition"
+    pages: "v-vi"
+    pdf_pages: "9-10"
+    note: "Dated September, 1902. Half-title (PDF 5), publisher's verso (6), title (7) and edition verso (8) precede it; the contents follow on vii-xvi (PDF 11-20)."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Continuity"
+    pages: "1-63"
+    pdf_pages: "21-83"
+    note: "Arts. 1-30; Examples I-IV. The catalog record gives pages 5-8 for ch1, but that range covers only Art. 4 (Perimeter of a Circle), the part already drafted. The whole chapter runs from p. 1 to p. 63."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Derived functions"
+    pages: "64-99"
+    pdf_pages: "84-119"
+    note: "Arts. 31-46; Examples V-XII."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Applications of the derived function"
+    pages: "100-143"
+    pdf_pages: "120-163"
+    note: "Arts. 47-62; Examples XIII-XVII."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Derivatives of higher orders"
+    pages: "144-164"
+    pdf_pages: "164-184"
+    note: "Arts. 63-70; Examples XVIII-XIX."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Integration"
+    pages: "165-207"
+    pdf_pages: "185-227"
+    note: "Arts. 71-85; Examples XX-XXVII. No figures."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Definite integrals"
+    pages: "208-240"
+    pdf_pages: "228-260"
+    note: "Arts. 86-96; Examples XXVIII-XXXI."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Geometrical applications"
+    pages: "241-287"
+    pdf_pages: "261-307"
+    note: "Arts. 97-114; Examples XXXII-XXXV."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Physical applications"
+    pages: "288-331"
+    pdf_pages: "308-351"
+    note: "Arts. 115-132; Examples XXXVI-XXXIX."
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Special curves"
+    pages: "332-393"
+    pdf_pages: "352-413"
+    note: "Arts. 133-149; Examples XL-XLIII. The most heavily illustrated chapter (Figs. 74-113)."
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Curvature"
+    pages: "394-455"
+    pdf_pages: "414-475"
+    note: "Arts. 150-169; Examples XLIV-XLVI."
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Differential equations of the first order"
+    pages: "456-489"
+    pdf_pages: "476-509"
+    note: "Arts. 170-180; Examples XLVII-L."
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Differential equations of the second order"
+    pages: "490-540"
+    pdf_pages: "510-560"
+    note: "Arts. 181-192; Examples LI-LII. No figures."
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Differentiation and integration of infinite series"
+    pages: "541-571"
+    pdf_pages: "561-591"
+    note: "Arts. 193-200; Examples LIII."
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Taylor's theorem"
+    pages: "572-615"
+    pdf_pages: "592-635"
+    note: "Arts. 201-213; Examples LIV-LV."
+  - id: appendix
+    kind: appendix
+    title: "Appendix. Numerical tables"
+    pages: "616-618"
+    pdf_pages: "636-638"
+    note: "Tables A (squares, 10-100), B.1 and B.2 (square roots), C (reciprocals), D (circular functions at intervals of one-twentieth of the quadrant), E (exponential and hyperbolic functions, 0 to 2.5), F (logarithms to base e). Tables A and B.1 share p. 616 with the heading."
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "619-623"
+    pdf_pages: "639-643"
+    note: "Two-column index ('The numerals refer to the pages'). The printer's imprint (Cambridge: printed by J. & C. F. Clay) is at the foot of p. 623."
+notation:
+  - "Language and spelling: English, Cambridge 1902. Keep the period forms: 'shew', 'shewn', 'formulae' printed as 'formulæ', 'abscissæ', 'laminæ', 'inflexion', 'centre', 'Leibnitz', '&c.'. Generic pronoun 'he' for the student."
+  - "Articles are numbered consecutively through the book, 1-213, with a bold heading on its own line: '31. Definition, and Notation.' They are cited as 'Art. 13' or 'Arts. 14, 15', never with §. Running heads give the article range, e.g. '[11-12]' on the left and '[CH. II' on the right."
+  - "Optional articles carry an asterisk, e.g. '66*.' (p. 151, with a footnote saying 'Arts. 66, 67 can be postponed') and '*114.' (p. 282)."
+  - "Numbered sub-cases inside an article are written with a degree sign: '1°.', '2°.' (e.g. Art. 13, p. 24; Art. 35, p. 71). They are cited as 'Art. 29, 2°' or 'Art. 176, 2°'."
+  - "Equation numbers restart in each article. They are set at the right margin after a dotted leader: '................(1).' Equations are cited as '(3)' within the article, and as 'Art. 17 (12)' or 'Art. 22 (2)' from elsewhere. Some cross-references to other articles use the form 'Art. 203 (23)'."
+  - "Worked examples in the text are italic 'Ex. 1.', 'Ex. 2.' and are cited as 'Art. 50, Ex. 4'. Exercise sets are headed 'EXAMPLES. I.' up to 'EXAMPLES. LV.', with Roman numerals running continuously through the book (the contents prints 'Examples I', 'Examples II, III'). Exercises are numbered '1.', '2.', and answers often follow in square brackets at the right, e.g. '[y = Cx.]'. An asterisked exercise number (e.g. '*13.' on p. 236) marks harder exercises."
+  - "Figures are labelled 'Fig. 1.' to 'Fig. 152.', numbered consecutively through the whole book, with no caption beyond the label. They are cited as 'Fig. 4, p. 7' or 'Figs. 13, 17, 18, 33'."
+  - "Footnotes are marked with the symbols *, †, ‡ (restarting on each page), not with numbers. The preface uses superscript numerals 1, 2."
+  - "Decimals use a raised (centred) point: '·43429', 'e = 2·7182818' (p. 39), '·5773' (p. 120). Long decimals are grouped in threes with spaces: '·000 198 413' (p. 40), '3·141 592 653 6' (p. 556)."
+  - "Variables are italic. Chapter titles, running heads and 'EXAMPLES' are set in small capitals. Article headings are bold. Book and theorem names in the text are italic."
+  - "Derivatives are written dy/dx (often with a solidus inline), φ'(x), φ''(x), f⁽ⁿ⁾(x), and y', y'', y⁽ⁿ⁾ (Art. 63, p. 144). D stands for d/dx (introduced p. 66) and D⁻¹ for the inverse operator (p. 166); D^n, (D - λ) and similar are used as algebraic operators in Chs. XII-XIV. In Art. 191 (p. 528) the operator x d/dx = d/dθ gets its own symbol (OCR reads '3'; probably a script ϑ; check the image)."
+  - "Partial derivatives use a round ∂: ∂u/∂x, ∂²u/∂x∂y (Art. 45, p. 97; Art. 209, p. 595). Subscript forms are φ_x, φ_y, φ_xx, φ_xy (p. 595) and the compact notation φ_x(x, y)."
+  - "Increments are δx, δy (Greek delta, roman for 'small change'). Differentials are dx, dy (Art. 57)."
+  - "Limits are written lim with the condition below or as a subscript, e.g. 'lim_{x=a}', 'lim_{n=∞}', 'lim_{h=0}' (pp. 54-58), using '=' rather than an arrow."
+  - "Absolute value is written with vertical bars |x| (introduced p. 2)."
+  - "Inverse functions are written sin⁻¹x, cos⁻¹x, tan⁻¹x, sinh⁻¹x, cosh⁻¹x, tanh⁻¹x (Arts. 21, 23). Hyperbolic functions: sinh, cosh, tanh, sech, cosech, coth (Art. 19)."
+  - "'log x' always means the natural logarithm (p. 48). Common logarithms are written log₁₀ x, and μ = ·43429... is the modulus (p. 48)."
+  - "E(x) denotes the exponential series (Art. 17, p. 35) before e^x is introduced. θ is 'some quantity between 0 and 1' in mean-value and Taylor remainders (Art. 56, p. 131; Art. 203)."
+  - "Integrals are written ∫ φ(x) dx; definite integrals take limits on the sign. Evaluation between limits uses square brackets with limits at the right, [ψ(x)]ᵃᵇ (Art. 92, p. 222). Double and triple integrals are written ∫∫ and ∫∫∫ (Art. 114)."
+  - "Factorials are written n! (e.g. pp. 238, 581). Summation uses Σ, and Σ(PQ) is used for sums round a polygon (p. 7). The sign ≷ (greater or less) appears on p. 615."
+  - "Standard integral forms in Art. 72 (pp. 168-169) are lettered (A) to (Q) at the right and cited as 'Art. 72 (Q)'."
+  - "The appendix tables are referred to in the text as 'Table E', 'Tables A, B, C', and so on."
+figures:
+  - {entry: ch1, pdf_page: 22, label: "Fig. 1", caption: "Representation of a magnitude by a point M on the line X'X from origin O"}
+  - {entry: ch1, pdf_page: 23, label: "Fig. 2", caption: "Ascending sequence of points M1, M2, M3, ... to the left of A"}
+  - {entry: ch1, pdf_page: 26, label: "Fig. 3", caption: "Inscribed and circumscribed polygons of a circle"}
+  - {entry: ch1, pdf_page: 27, label: "Fig. 4", caption: "Side PQ of an inscribed polygon with tangents PT, QT"}
+  - {entry: ch1, pdf_page: 30, label: "Fig. 5", caption: "Points M1, M2, ... representing partial sums of an alternating series"}
+  - {entry: ch1, pdf_page: 34, label: "Fig. 6", caption: "Graphical representation of a function (rectangle OMPN)"}
+  - {entry: ch1, pdf_page: 34, label: "Fig. 7", caption: "Spaces against times for a falling body (parabola)"}
+  - {entry: ch1, pdf_page: 37, label: "Fig. 8", caption: "Continuous function changing sign between A and B"}
+  - {entry: ch1, pdf_page: 39, label: "Fig. 9", caption: "Graph of y = x^2"}
+  - {entry: ch1, pdf_page: 40, label: "Fig. 10", caption: "Pressure of saturated steam against temperature"}
+  - {entry: ch1, pdf_page: 42, label: "Fig. 11", caption: "Period of a pendulum against amplitude"}
+  - {entry: ch1, pdf_page: 43, label: "Fig. 12", caption: "Velocity against time with a sudden impulse (discontinuity)"}
+  - {entry: ch1, pdf_page: 47, label: "Fig. 13", caption: "Curve y = x(1 - x)"}
+  - {entry: ch1, pdf_page: 49, label: "Fig. 14", caption: "Rational fraction, Art. 15, Ex. 1"}
+  - {entry: ch1, pdf_page: 50, label: "Fig. 15", caption: "Rational fraction, Art. 15, Ex. 2 (oblique asymptote)"}
+  - {entry: ch1, pdf_page: 51, label: "Fig. 16", caption: "y = 2x/(1 - x^2)"}
+  - {entry: ch1, pdf_page: 51, label: "Fig. 17", caption: "y = 2x/(1 + x^2)"}
+  - {entry: ch1, pdf_page: 54, label: "Fig. 18", caption: "y = sin x"}
+  - {entry: ch1, pdf_page: 54, label: "Fig. 19", caption: "y = tan x"}
+  - {entry: ch1, pdf_page: 58, label: "Fig. 20", caption: "Exponential curve y = E(x)"}
+  - {entry: ch1, pdf_page: 62, label: "Fig. 21", caption: "y = e^x, y = e^-x, y = cosh x, y = sinh x"}
+  - {entry: ch1, pdf_page: 63, label: "Fig. 22", caption: "y = tanh x"}
+  - {entry: ch1, pdf_page: 64, label: "Fig. 23", caption: "Inverse function (y steadily increasing from a to b)"}
+  - {entry: ch1, pdf_page: 67, label: "Fig. 24", caption: "y = log x (full line) and log10 x (dotted)"}
+  - {entry: ch1, pdf_page: 73, label: "Fig. 25", caption: "Points M1, M2, M3 on AB in the proof that a continuous function attains its upper limit"}
+  - {entry: ch2, pdf_page: 86, label: "Fig. 26", caption: "Chord PQ and tangent PT; geometrical meaning of the derivative"}
+  - {entry: ch2, pdf_page: 87, label: "Fig. 27", caption: "Gradient of a curve; branches with right- and left-derivatives"}
+  - {entry: ch2, pdf_page: 106, label: "Fig. 28", caption: "y = sin^-1 x (full page)"}
+  - {entry: ch2, pdf_page: 108, label: "Fig. 29", caption: "y = tan^-1 x"}
+  - {entry: ch2, pdf_page: 116, label: "Fig. 30", caption: "Surface z = φ(x, y) and its sections; partial derivatives"}
+  - {entry: ch3, pdf_page: 122, label: "Fig. 31", caption: "Function increasing where the derivative vanishes at an isolated point"}
+  - {entry: ch3, pdf_page: 124, label: "Fig. 32", caption: "Cases where the theorem of Art. 48 fails"}
+  - {entry: ch3, pdf_page: 125, label: "Fig. 33", caption: "Graph of 4x^3 - 21x^2 + 18x + 20"}
+  - {entry: ch3, pdf_page: 130, label: "Fig. 34", caption: "y = x^3"}
+  - {entry: ch3, pdf_page: 131, label: "Fig. 35", caption: "y = x^(2/3) (minimum where the derivative is infinite)"}
+  - {entry: ch3, pdf_page: 141, label: "Fig. 36", caption: "Tangent, normal, subtangent TM and subnormal MG"}
+  - {entry: ch3, pdf_page: 143, label: "Fig. 37", caption: "Tangent to the rectangular hyperbola bisected at the point of contact"}
+  - {entry: ch3, pdf_page: 145, label: "Fig. 38", caption: "Polar coordinates; neighbouring points P, P'"}
+  - {entry: ch3, pdf_page: 146, label: "Fig. 39", caption: "Circle r = 2a sin θ"}
+  - {entry: ch3, pdf_page: 150, label: "Fig. 40", caption: "Mean-value theorem: tangent parallel to chord PQ"}
+  - {entry: ch3, pdf_page: 154, label: "Fig. 41", caption: "Triangle ABC; error in the computed side"}
+  - {entry: ch4, pdf_page: 173, label: "Fig. 42", caption: "Chord PP' and ordinate AQ; second difference"}
+  - {entry: ch4, pdf_page: 175, label: "Fig. 43", caption: "Deviation QV of a curve from its tangent"}
+  - {entry: ch4, pdf_page: 178, label: "Fig. 44", caption: "Concavity upwards"}
+  - {entry: ch4, pdf_page: 179, label: "Fig. 45", caption: "Point of inflexion"}
+  - {entry: ch6, pdf_page: 229, label: "Fig. 46", caption: "Rectangles approximating the area under a curve"}
+  - {entry: ch6, pdf_page: 232, label: "Fig. 47", caption: "Upper and lower sums for an increasing function"}
+  - {entry: ch6, pdf_page: 234, label: "Fig. 48", caption: "Range divided into intervals of monotone increase and decrease"}
+  - {entry: ch6, pdf_page: 234, label: "Fig. 49", caption: "Trapezium PABQ under y = x"}
+  - {entry: ch6, pdf_page: 235, label: "Fig. 50", caption: "Area under the parabola y = x^2"}
+  - {entry: ch6, pdf_page: 237, label: "Fig. 51", caption: "Additivity of integrals over adjacent ranges"}
+  - {entry: ch6, pdf_page: 238, label: "Fig. 52", caption: "Mean-value property of the integral"}
+  - {entry: ch6, pdf_page: 240, label: "Fig. 53", caption: "Derivative of an integral with respect to its upper limit"}
+  - {entry: ch6, pdf_page: 253, label: "Fig. 54", caption: "Integral of an even function"}
+  - {entry: ch6, pdf_page: 254, label: "Fig. 55", caption: "Integral of an odd function"}
+  - {entry: ch7, pdf_page: 263, label: "Fig. 56", caption: "Hyperbolic sector and circular sector AOP (two diagrams)"}
+  - {entry: ch7, pdf_page: 264, label: "Fig. 57", caption: "Area with oblique axes (parabola referred to a diameter)"}
+  - {entry: ch7, pdf_page: 265, label: "Fig. 58", caption: "Sign attributed to an area"}
+  - {entry: ch7, pdf_page: 266, label: "Fig. 59", caption: "Generalized areas swept by the ordinate; self-cutting curve"}
+  - {entry: ch7, pdf_page: 267, label: "Fig. 60", caption: "Polar area built up of circular sectors"}
+  - {entry: ch7, pdf_page: 269, label: "Fig. 61", caption: "Area swept over by a moving line PQ"}
+  - {entry: ch7, pdf_page: 270, label: "Fig. 62", caption: "Line PQ returning to its original position"}
+  - {entry: ch7, pdf_page: 271, label: "Fig. 63", caption: "Amsler's planimeter"}
+  - {entry: ch7, pdf_page: 271, label: "Fig. 64", caption: "Planimeter bar: motion of points R, R'"}
+  - {entry: ch7, pdf_page: 278, label: "Fig. 65", caption: "Tetrahedron divided into laminae"}
+  - {entry: ch7, pdf_page: 281, label: "Fig. 66", caption: "Prismoid with polygonal ends"}
+  - {entry: ch7, pdf_page: 282, label: "Fig. 67", caption: "Solid with hyperbolic-paraboloid lateral faces"}
+  - {entry: ch7, pdf_page: 289, label: "Fig. 68", caption: "Arc in polar coordinates (PN, NP')"}
+  - {entry: ch7, pdf_page: 291, label: "Fig. 69", caption: "Surface generated by a straight line PQ (frustum of a cone)"}
+  - {entry: ch7, pdf_page: 292, label: "Fig. 70", caption: "Anchor-ring"}
+  - {entry: ch7, pdf_page: 296, label: "Fig. 71", caption: "Trapezoidal approximation to an area"}
+  - {entry: ch7, pdf_page: 303, label: "Fig. 72", caption: "Volume under a surface over a region S (double integral)"}
+  - {entry: ch8, pdf_page: 345, label: "Fig. 73", caption: "Homogeneous strain: circle and square into ellipse and parallelogram"}
+  - {entry: ch9, pdf_page: 355, label: "Fig. 74", caption: "Cubic curves y^2 = (1/4)(x^3 - 3x^2 + C) as contour lines"}
+  - {entry: ch9, pdf_page: 356, label: "Fig. 75", caption: "Semi-cubical parabola"}
+  - {entry: ch9, pdf_page: 357, label: "Fig. 76", caption: "Curve of Art. 133, Ex. 3 (asymptote x = 0)"}
+  - {entry: ch9, pdf_page: 357, label: "Fig. 77", caption: "Witch of Agnesi"}
+  - {entry: ch9, pdf_page: 358, label: "Fig. 78", caption: "Nodal cubic of Art. 133, Ex. 5"}
+  - {entry: ch9, pdf_page: 358, label: "Fig. 79", caption: "Cissoid"}
+  - {entry: ch9, pdf_page: 359, label: "Fig. 80", caption: "Curve with isolated point and oblique asymptotes, Art. 133, Ex. 7"}
+  - {entry: ch9, pdf_page: 363, label: "Fig. 81", caption: "Catenary"}
+  - {entry: ch9, pdf_page: 364, label: "Fig. 82", caption: "Tractrix"}
+  - {entry: ch9, pdf_page: 365, label: "Fig. 83", caption: "Construction of Lissajous' curves (ellipse)"}
+  - {entry: ch9, pdf_page: 367, label: "Fig. 84", caption: "Cycloid with rolling circle"}
+  - {entry: ch9, pdf_page: 369, label: "Fig. 85", caption: "Trochoids k = a/2, k = a, k = 2a (whole page, printed sideways)"}
+  - {entry: ch9, pdf_page: 371, label: "Fig. 86", caption: "Epicycloid: fixed and rolling circles"}
+  - {entry: ch9, pdf_page: 372, label: "Fig. 87", caption: "Pericycloid and hypocycloid"}
+  - {entry: ch9, pdf_page: 374, label: "Fig. 88", caption: "Involute of a circle"}
+  - {entry: ch9, pdf_page: 375, label: "Fig. 89", caption: "Epi- and hypocycloid, ratio of radii 1"}
+  - {entry: ch9, pdf_page: 375, label: "Fig. 90", caption: "Epi- and hypocycloid, ratio of radii 1/2"}
+  - {entry: ch9, pdf_page: 376, label: "Fig. 91", caption: "Epi- and hypocycloid, ratio of radii 1/3"}
+  - {entry: ch9, pdf_page: 376, label: "Fig. 92", caption: "Cardioid generated by a rolling circle"}
+  - {entry: ch9, pdf_page: 377, label: "Fig. 93", caption: "Circle rolling inside a circle of twice its radius"}
+  - {entry: ch9, pdf_page: 379, label: "Fig. 94", caption: "Four-cusped hypocycloid (astroid)"}
+  - {entry: ch9, pdf_page: 380, label: "Fig. 95", caption: "Superposition of circular motions (parallelogram OQPQ')"}
+  - {entry: ch9, pdf_page: 381, label: "Fig. 96", caption: "Epicyclic"}
+  - {entry: ch9, pdf_page: 381, label: "Fig. 97", caption: "Epicyclic"}
+  - {entry: ch9, pdf_page: 381, label: "Fig. 98", caption: "Epicyclic"}
+  - {entry: ch9, pdf_page: 381, label: "Fig. 99", caption: "Epicyclic"}
+  - {entry: ch9, pdf_page: 386, label: "Fig. 100", caption: "Equiangular spiral"}
+  - {entry: ch9, pdf_page: 387, label: "Fig. 101", caption: "Spiral of Archimedes"}
+  - {entry: ch9, pdf_page: 388, label: "Fig. 102", caption: "Reciprocal spiral"}
+  - {entry: ch9, pdf_page: 389, label: "Fig. 103", caption: "Limaçons and cardioid"}
+  - {entry: ch9, pdf_page: 398, label: "Fig. 104", caption: "Inversion: corresponding points P, Q and P', Q'"}
+  - {entry: ch9, pdf_page: 399, label: "Fig. 105", caption: "Inverse of a straight line is a circle"}
+  - {entry: ch9, pdf_page: 400, label: "Fig. 106", caption: "Inverse of a circle (two diagrams)"}
+  - {entry: ch9, pdf_page: 401, label: "Fig. 107", caption: "Peaucellier's linkage (two positions)"}
+  - {entry: ch9, pdf_page: 401, label: "Fig. 108", caption: "Hart's linkage (crossed parallelogram)"}
+  - {entry: ch9, pdf_page: 403, label: "Fig. 109", caption: "Pedal: perpendiculars OZ, OZ' on consecutive tangents"}
+  - {entry: ch9, pdf_page: 405, label: "Fig. 110", caption: "Reciprocal polar with respect to a circle"}
+  - {entry: ch9, pdf_page: 407, label: "Fig. 111", caption: "Bipolar coordinates"}
+  - {entry: ch9, pdf_page: 408, label: "Fig. 112", caption: "Cartesian ovals"}
+  - {entry: ch9, pdf_page: 409, label: "Fig. 113", caption: "Ovals of Cassini and the lemniscate"}
+  - {entry: ch10, pdf_page: 416, label: "Fig. 114", caption: "Consecutive normals meeting at the centre of curvature"}
+  - {entry: ch10, pdf_page: 421, label: "Fig. 115", caption: "Perpendiculars from the origin on consecutive normals"}
+  - {entry: ch10, pdf_page: 422, label: "Fig. 116", caption: "Newton's method: circle touching at P through Q"}
+  - {entry: ch10, pdf_page: 424, label: "Fig. 117", caption: "Chord of curvature of the parabola"}
+  - {entry: ch10, pdf_page: 424, label: "Fig. 118", caption: "Chord of curvature of the ellipse"}
+  - {entry: ch10, pdf_page: 426, label: "Fig. 119", caption: "Osculating circle PQR"}
+  - {entry: ch10, pdf_page: 434, label: "Fig. 120", caption: "Envelope of equal circles with centres on a line"}
+  - {entry: ch10, pdf_page: 435, label: "Fig. 121", caption: "Envelope of a line cutting off a triangle of constant area"}
+  - {entry: ch10, pdf_page: 439, label: "Fig. 122", caption: "Contact of an envelope with the curves of the family"}
+  - {entry: ch10, pdf_page: 442, label: "Fig. 123", caption: "Evolute of the parabola"}
+  - {entry: ch10, pdf_page: 443, label: "Fig. 124", caption: "Evolute of the ellipse"}
+  - {entry: ch10, pdf_page: 444, label: "Fig. 125", caption: "Evolute of the cycloid"}
+  - {entry: ch10, pdf_page: 446, label: "Fig. 126", caption: "Arc of an evolute"}
+  - {entry: ch10, pdf_page: 448, label: "Fig. 127", caption: "Involute of a circle"}
+  - {entry: ch10, pdf_page: 448, label: "Fig. 128", caption: "Parallel curves"}
+  - {entry: ch10, pdf_page: 454, label: "Fig. 129", caption: "Centre of rotation of a displaced figure"}
+  - {entry: ch10, pdf_page: 455, label: "Fig. 130", caption: "Rod with ends on two perpendicular lines; instantaneous centre"}
+  - {entry: ch10, pdf_page: 456, label: "Fig. 131", caption: "Crank and connecting rod"}
+  - {entry: ch10, pdf_page: 457, label: "Fig. 132", caption: "Oscillating cylinder"}
+  - {entry: ch10, pdf_page: 457, label: "Fig. 133", caption: "Ultimate intersection of a moving line with its consecutive position"}
+  - {entry: ch10, pdf_page: 458, label: "Fig. 134", caption: "Astroid as envelope of a line of constant length"}
+  - {entry: ch10, pdf_page: 459, label: "Fig. 135", caption: "One curve rolling on another"}
+  - {entry: ch10, pdf_page: 460, label: "Fig. 136", caption: "Diameter of a rolling circle enveloping a cycloid"}
+  - {entry: ch10, pdf_page: 461, label: "Fig. 137", caption: "Curvature of a point-roulette"}
+  - {entry: ch10, pdf_page: 462, label: "Fig. 138", caption: "Circle of inflexions"}
+  - {entry: ch10, pdf_page: 463, label: "Fig. 139", caption: "Curvature of a line-roulette"}
+  - {entry: ch10, pdf_page: 465, label: "Fig. 140", caption: "Polygons of successive centres of rotation"}
+  - {entry: ch10, pdf_page: 466, label: "Fig. 141", caption: "Approach of the polygon to the centrode"}
+  - {entry: ch10, pdf_page: 467, label: "Fig. 142", caption: "Centrodes for a rod with ends on two lines"}
+  - {entry: ch10, pdf_page: 468, label: "Fig. 143", caption: "Crossed parallelogram; elliptic centrodes"}
+  - {entry: ch10, pdf_page: 469, label: "Fig. 144", caption: "Jointed parallelogram OQPQ'; instantaneous centres I, I'"}
+  - {entry: ch10, pdf_page: 470, label: "Fig. 145", caption: "Double generation of an epicycloid"}
+  - {entry: ch10, pdf_page: 471, label: "Fig. 146", caption: "Pitch-circles of two wheels"}
+  - {entry: ch10, pdf_page: 473, label: "Fig. 147", caption: "Involute teeth with base-circles"}
+  - {entry: ch11, pdf_page: 500, label: "Fig. 148", caption: "Two orthogonal systems of coaxial circles"}
+  - {entry: ch13, pdf_page: 566, label: "Fig. 149", caption: "Approximation-curves y = S_n(x) for a series not uniformly convergent"}
+  - {entry: ch13, pdf_page: 567, label: "Fig. 150", caption: "Approximation-curves y = tanh nx"}
+  - {entry: ch13, pdf_page: 572, label: "Fig. 151", caption: "Approximation-curve for a series not integrable term by term"}
+  - {entry: ch14, pdf_page: 598, label: "Fig. 152", caption: "y = log(1 + x) and its Maclaurin approximations 1, 2, 3, ..."}
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover (green cloth), with Cornell bookplate, barcode leaf and archive.org notice on PDF 2-4. These are not part of the book."}
+  - {pdf_page: 8, problem: "Library accession numbers and initials are handwritten on the title verso. The printed text ('First Edition 1897. Second Edition 1902') is legible."}
+  - {pdf_page: 644, problem: "PDF 644-647 are blank and PDF 648 is the back cover. No book pages are missing: printed pp. 1-623 run without gaps, repeats or reordering at offset +20 (checked on images at PDF 21, 41, 51, 63, 84, 88, 106, 120, 141, 164, 185, 205, 228, 234, 235, 245, 261, 263, 285, 308, 330, 352, 355, 369, 376, 399, 401, 403, 414, 435, 476, 500, 510, 535, 561, 575, 592, 615, 635, 636, 638, 639, 643, and on every running head in the text layer)."}
+  - {pdf_page: 369, problem: "Fig. 85 (trochoids) is printed sideways on the page."}
+uncertain:
+  - {pdf_page: 21, what: "The catalog record gives ch1 (Continuity) as pages '5-8'. The heading on p. 1 (PDF 21) and the start of Ch. II on p. 64 (PDF 84) show that the chapter is pp. 1-63. The catalog range seems to cover only Art. 4, the part already drafted. I kept the id ch1 and recorded the full range."}
+  - {pdf_page: 5, what: "Front matter is counted from the half-title (PDF 5) as i. This is consistent with the printed 'vi' (PDF 10) and 'xvi' (PDF 20), so the roman numbers are not marked inferred. Pages i-v and vii print no number."}
+  - {pdf_page: 644, what: "PDF 644 is blank. It may be the unnumbered verso [624] of the last index leaf rather than an endpaper. I left it outside the page map."}
+  - {pdf_page: 88, what: "p. 68 says 'The figure illustrates some of these cases' (right- and left-derivatives), but there is no figure on p. 68. The figure meant is presumably Fig. 27 on p. 67 (PDF 87)."}
+  - {pdf_page: 597, what: "On p. 577 the text layer reads 'illustrated by Fig. 149', and on p. 588 (PDF 608) 'Fig. 149, p. 572'. The figure described (log(1+x) and its approximations) is Fig. 152 on p. 578. This looks like a printed error, but I did not check it on the image."}
+  - {pdf_page: 22, what: "The text layer marks many pages '[set sideways on the page: ...]'. Most of these are rotated axis labels, running heads or displayed formulas that Tesseract misread, not rotated pages: only Fig. 85 (PDF 369) is really printed sideways. Displayed mathematics in the text layer is badly garbled throughout (e.g. 'Y HSIN We' for y = sin^m x on p. 81), so transcribers must read formulas from the images."}
+  - {pdf_page: 49, what: "Figure captions in the figure list are my short descriptions taken from the surrounding text; the book prints only 'Fig. N.' Descriptions for Figs. 14, 15, 31, 51-53, 57-59 are approximate."}
+summary: "Horace Lamb, An Elementary Course of Infinitesimal Calculus, second edition, revised (Cambridge University Press, 1902), Cornell University Library copy, 648 PDF pages. There are 17 entries: the preface, fourteen chapters (213 consecutively numbered articles, Examples I-LV), an appendix of numerical tables and the index, with 152 numbered figures. The scan is complete and clean, with printed pp. 1-623 at a constant offset of +20 and no missing pages. The Tesseract text layer is good for prose but unreliable for displayed mathematics."

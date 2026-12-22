@@ -11,6 +11,8 @@ identifiers: {gutenberg: "38079"}
 rights:
   basis: us-public-domain-by-age
   evidence: Published 1910 (title page).
+  checked_by: [znorwood2]
+  checked_on: "2026-12-20"
 scans:
   - provider: internet-archive
     provider_id: cu31924001523426
@@ -19,75 +21,85 @@ scans:
     pages: 84
     quality: {gate: pass}
 survey: {done: true, issue: 1}
-status: in-progress
+status: listed
 contents:
   - id: preface
     kind: front-matter
     title: "Preface"
     pages: "[v]"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
     title: Introduction
     pages: "1-7"
-    status: wanted
+    status: listed
     note: Articles 1 to 3 were drafted as the first test of OCR on a scan (the pdf-to-pretext example); the whole chapter is to be done in the book's repository. Gutenberg ebook 38079 has a LaTeX edition usable as a scoring key.
   - id: ch2
     kind: chapter
     number: "II"
     title: "Scales of infinity in general"
     pages: "7-16"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
     title: "Logarithmico-exponential scales"
     pages: "16-21"
-    status: wanted
+    status: listed
   - id: ch4
     kind: chapter
     number: "IV"
     title: "Special problems connected with logarithmico-exponential scales"
     pages: "21-26"
-    status: wanted
+    status: listed
   - id: ch5
     kind: chapter
     number: "V"
     title: "Functions which do not conform to any logarithmico-exponential scale"
     pages: "26-36"
-    status: wanted
+    status: listed
   - id: ch6
     kind: chapter
     number: "VI"
     title: "Differentiation and integration"
     pages: "36-41"
-    status: wanted
+    status: listed
   - id: ch7
     kind: chapter
     number: "VII"
     title: "Some developments of Du Bois-Reymond's Infinitärcalcül"
     pages: "41-46"
-    status: wanted
+    status: listed
   - id: appendix-1
     kind: appendix
     number: "I"
     title: "General bibliography"
     pages: "47-48"
-    status: wanted
+    status: listed
   - id: appendix-2
     kind: appendix
     number: "II"
     title: "A sketch of some applications, with references"
     pages: "48-57"
-    status: wanted
+    status: listed
   - id: appendix-3
     kind: appendix
     number: "III"
     title: "Some numerical illustrations"
     pages: "58-62"
-    status: wanted
+    status: listed
 editions:
+  - repo: https://github.com/porism-library/hardy-orders-infinity-1910
+    html: https://porism-library.github.io/hardy-orders-infinity-1910/
+    pdf: https://porism-library.github.io/hardy-orders-infinity-1910/hardy-orders-infinity-1910.pdf
+    made_with: worker
+    covers: [preface, ch1, ch2, ch3, ch4, ch5, ch6, ch7, appendix-1, appendix-2, appendix-3]
+    review:
+      tier: ai-reviewed
+      release: d6d133c
+      ai_reviewer: "Two rounds of AI review against the scan, each by Claude (theon review) and Codex gpt-6.1-sol; all findings fixed before merge (Dec 2026)."
+      date: "2026-12-20"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/hardy-orders-of-infinity
     made_with: pdf-to-pretext
     covers: [ch1]

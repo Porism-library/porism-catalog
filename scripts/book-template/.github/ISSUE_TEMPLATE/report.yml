@@ -1,0 +1,55 @@
+# The form behind the "Report a problem" link at the foot of every page of this edition.
+# Each page's link fills in `entry` and `page`.  The catalog's queue reads open reports:
+# a transcription or display problem becomes a fix job for the entry, a figure becomes a
+# figure job, and the rest wait for a person (scripts/reports.mjs in the catalog).
+name: Report a problem
+description: Something in this edition differs from the printed original, or reads badly.
+title: "[report] "
+labels: [report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Each report is checked against the scan of the original before anything changes.
+        This edition reproduces the original as printed, so if the original itself has a mistake,
+        say so: it is kept, and a note may be added.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Transcription error (a word, symbol or formula differs from the original)
+        - Figure (missing, wrong, or should be redrawn)
+        - Display (formula or page renders badly, a link is broken)
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: entry
+    attributes:
+      label: Chapter or article
+      description: Filled in by the link on each page.
+    validations:
+      required: false
+  - type: input
+    id: page
+    attributes:
+      label: Web page
+      description: Filled in by the link on each page.
+    validations:
+      required: false
+  - type: input
+    id: where
+    attributes:
+      label: Where on the page?
+      description: A section or equation number, or a few words near the problem.
+      placeholder: "§ 12, equation (3)"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what should it be?
+      description: If you can, quote what this edition shows and what the original prints. A printed page number helps.
+    validations:
+      required: true

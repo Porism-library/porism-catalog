@@ -1,0 +1,46 @@
+name: Skill lessons
+# Gathers the mistakes that keep coming back in the book repositories' review records into
+# `skill-lesson` issues (scripts/sync-lessons.mjs).  No AI runs here.  Labelling a lesson
+# `accepted` queues a skill-update job at once (the sync in deploy.yml).
+on:
+  schedule:
+    - cron: "41 6 * * 1"   # Mondays
+  workflow_dispatch:
+  issues:
+    types: [labeled]
+permissions:
+  contents: read
+  issues: write
+  actions: write
+concurrency:
+  group: lessons
+  cancel-in-progress: false
+jobs:
+  gather:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - id: app
+        if: vars.PORISM_APP_ID != ''
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.PORISM_APP_ID }}
+          private-key: ${{ secrets.PORISM_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+      - run: node scripts/sync-lessons.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BOOK_TOKEN: ${{ steps.app.outputs.token }}
+  # An accepted lesson becomes a skill-update job at the next sync: ask for one now.
+  queue:
+    if: github.event_name == 'issues' && github.event.label.name == 'accepted' && contains(github.event.issue.labels.*.name, 'skill-lesson')
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}

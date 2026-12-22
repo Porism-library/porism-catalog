@@ -50,3 +50,26 @@ test("ordinary comments are ignored", () => {
   const { state } = replay([c("ann", "I might /claim this later", at(0)), c("bob", "looks good", at(1))], new Date(at(2)));
   assert.equal(state.status, "open");
 });
+
+test("an old comment edited into a claim counts from the edit, not from when it was posted", () => {
+  const edited = { user: "bob", body: "/claim", created_at: at(0), updated_at: at(2) };
+  const { state, log } = replay([edited, c("ann", "/claim", at(1))], new Date(at(3)));
+  assert.equal(state.by, "ann");
+  assert.match(log[1].result, /refused/);
+});
+
+test("only listed reviewers can claim a review job", async () => {
+  const { replay, claimRule, LEASE_HOURS } = await import("../scripts/claims.mjs");
+  const at = (m) => new Date(Date.UTC(2026, 11, 20, 12, m)).toISOString();
+  const comments = [
+    { user: "stranger", body: "/claim", created_at: at(0) },
+    { user: "Reviewer", body: "/claim", created_at: at(1) },
+  ];
+  const rule = claimRule(["job", "job:review"], ["reviewer"]);
+  const { state, log } = replay(comments, new Date(at(2)), LEASE_HOURS, rule);
+  assert.equal(state.by, "Reviewer");
+  assert.match(log[0].result, /reviewers\.yml/);
+  // other jobs are open to anyone
+  assert.equal(claimRule(["job", "job:entry"], ["reviewer"]), null);
+  assert.equal(replay(comments, new Date(at(2)), LEASE_HOURS, claimRule("entry", [])).state.by, "stranger");
+});

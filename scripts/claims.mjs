@@ -21,11 +21,32 @@ export function parseCommand(body) {
   return { verb: m[1].toLowerCase(), arg: m[2].trim() };
 }
 
-// comments: [{ user: "login", body: "...", created_at: ISO string }] in any order.
-// now: a Date. Returns the claim state at `now` and a log of what each command did.
-export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS) {
+// A command counts from the time its comment was last edited, not from when the comment was
+// first posted: otherwise an old comment edited into "/claim" would win over a claim made
+// honestly in between.
+export const commandTime = (c) => (c.updated_at && c.updated_at !== c.created_at ? c.updated_at : c.created_at);
+
+// Who may claim a job.  Review jobs, and skill jobs (a change to the rules every later job
+// follows), are for the accounts in reviewers.yml only, so a stranger can neither review an
+// entry nor sit on its review job; any other job is open to
+// all.  Returns null when anyone may claim.
+export function claimRule(kindOrLabels, reviewers = []) {
+  const isReview = Array.isArray(kindOrLabels)
+    ? RESTRICTED.some((k) => kindOrLabels.includes(`job:${k}`)) : RESTRICTED.includes(kindOrLabels);
+  if (!isReview) return null;
+  const set = new Set(reviewers.map((u) => String(u).toLowerCase()));
+  return (user) => set.has(String(user).toLowerCase());
+}
+export const RESTRICTED = ["review", "skill"];
+export const NOT_A_REVIEWER = "refused: review and skill jobs are for the reviewers listed in reviewers.yml";
+
+// comments: [{ user: "login", body: "...", created_at: ISO string, updated_at?: ISO string }] in any order.
+// now: a Date. canClaim: null, or a function of a login (see claimRule).
+// Returns the claim state at `now` and a log of what each command did.
+export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS, canClaim = null) {
   const lease = leaseHours * HOUR;
-  const sorted = [...comments].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
+  const sorted = comments.map((c) => ({ ...c, created_at: commandTime(c) }))
+    .sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
   let state = { status: "open", by: null, since: null, expires: null, pr: null, note: null };
   const log = [];
   const expired = (t) => state.status === "claimed" && t >= Date.parse(state.expires);
@@ -41,7 +62,9 @@ export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS) {
     const mine = state.by === c.user;
     switch (cmd.verb) {
       case "claim":
-        if (state.status === "open") {
+        if (canClaim && !canClaim(c.user)) {
+          log.push({ at: c.created_at, user: c.user, result: NOT_A_REVIEWER });
+        } else if (state.status === "open") {
           state = { status: "claimed", by: c.user, since: c.created_at, expires: new Date(t + lease).toISOString(), pr: null, note: state.note };
           log.push({ at: c.created_at, user: c.user, result: "claimed" });
         } else {
@@ -79,16 +102,23 @@ export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS) {
   return { state, log };
 }
 
+// A GitHub login as a profile link, not an @-mention: the bot's routine comments (claim status,
+// review job bodies, "Merged") must not email the people they name.  Comments that need someone
+// to act still @-mention them.
+export function who(login) {
+  return login ? `[${login}](https://github.com/${login})` : "";
+}
+
 // The bot's status comment. Workers read the first line to learn who holds the job.
 export const STATUS_MARKER = "<!-- porism-claim-status -->";
 
 export function statusComment({ state, log }) {
   const head = {
     open: "**Open.** Comment `/claim` to take this job.",
-    claimed: `**Claimed by @${state.by}** until ${state.expires}. Renew with \`/renew\`; give it back with \`/release\`.`,
-    submitted: `**Submitted by @${state.by}**: ${state.pr}. Waiting for review.`,
+    claimed: `**Claimed by ${who(state.by)}** until ${state.expires}. Renew with \`/renew\`; give it back with \`/release\`.`,
+    submitted: `**Submitted by ${who(state.by)}**: ${state.pr}. Waiting for review.`,
   }[state.status];
-  const rows = log.slice(-10).map((l) => `| ${l.at} | ${l.user ? "@" + l.user : ""} | ${l.result} |`);
+  const rows = log.slice(-10).map((l) => `| ${l.at} | ${who(l.user)} | ${l.result} |`);
   return [
     STATUS_MARKER,
     head,

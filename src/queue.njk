@@ -17,6 +17,11 @@ permalink: /queue/
       <td>{% if j.cited %}Scout still-cited works{% else %}Scout for new books{% endif %} <span class="muted">({{ j.items.length }} items from the backlog)</span></td>
       <td><span class="muted">From {{ j.items[0] }}</span></td>
       <td><a href="https://archive.org/details/{{ j.items[0] }}">Internet Archive</a></td>
+    {% elif j.kind == "skill" %}
+    <tr>
+      <td>Improve the skill: {{ j.title }} <span class="muted">(reviewers only)</span></td>
+      <td><span class="muted">Every later job</span></td>
+      <td><a href="https://github.com/{{ catalog.site.repo }}/issues/{{ j.lesson }}">Lesson #{{ j.lesson }}</a></td>
     {% else %}
     <tr>
       <td>{{ { survey: "Survey the volume", entry: "Convert", review: "AI review", figures: "Redraw figures", fix: "Fix an error" }[j.kind] }}{% if j.entry_title %}: <span lang="{{ j.language }}">{{ j.entry_title }}</span>{% endif %}{% if j.page_range %} <span class="muted">(pp. {{ j.page_range }})</span>{% endif %}</td>

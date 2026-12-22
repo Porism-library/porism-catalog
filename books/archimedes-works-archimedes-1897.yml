@@ -1,0 +1,155 @@
+id: archimedes-works-archimedes-1897
+type: book
+title: "The works of Archimedes"
+subtitle: Edited in modern notation with introductory chapters
+authors: [Archimedes]
+published: {year: 1897, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["01", "51"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1897 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: worksofarchimede00arch
+    sha256: 146476e580719fa8388194da7ecbbeb8be23170e00960ff4e8d2858e56a82a7e
+    pages: 524
+    note: Wellesley College Library copy.
+    quality: {gate: pass}
+survey: {done: true, issue: 95}
+status: scan-ready
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-ix"
+    status: wanted
+  - id: works-consulted
+    kind: front-matter
+    title: "List of the principal works consulted"
+    pages: "xi-xii"
+    status: wanted
+  - id: introduction
+    kind: part
+    title: "Introduction"
+    pages: "xv"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Archimedes"
+    pages: "xv-xxii"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Manuscripts and principal editions—order of composition—dialect—lost works"
+    pages: "xxiii-xxxviii"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The relation of Archimedes to his predecessors"
+    pages: "xxxix-lxvii"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Arithmetic in Archimedes"
+    pages: "lxviii-xcix"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "On the problems known as νεύσεις"
+    pages: "c-cxxii"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Cubic equations"
+    pages: "cxxiii-cxli"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Anticipations by Archimedes of the integral calculus"
+    pages: "cxlii-cliv"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "The terminology of Archimedes"
+    pages: "clv-clxxxvi"
+    status: wanted
+  - id: works
+    kind: part
+    title: "The works of Archimedes"
+    status: wanted
+  - id: sphere-cylinder-1
+    kind: chapter
+    title: "On the sphere and cylinder, Book I"
+    pages: "1-55"
+    status: wanted
+  - id: sphere-cylinder-2
+    kind: chapter
+    title: "On the sphere and cylinder, Book II"
+    pages: "56-90"
+    status: wanted
+  - id: measurement-circle
+    kind: chapter
+    title: "Measurement of a circle"
+    pages: "91-98"
+    status: wanted
+  - id: conoids-spheroids
+    kind: chapter
+    title: "On conoids and spheroids"
+    pages: "99-150"
+    status: wanted
+  - id: spirals
+    kind: chapter
+    title: "On spirals"
+    pages: "151-188"
+    status: wanted
+  - id: equilibrium-planes-1
+    kind: chapter
+    title: "On the equilibrium of planes or the centres of gravity of planes, Book I"
+    pages: "189-202"
+    status: wanted
+  - id: equilibrium-planes-2
+    kind: chapter
+    title: "On the equilibrium of planes, Book II"
+    pages: "203-220"
+    status: wanted
+  - id: sand-reckoner
+    kind: chapter
+    title: "The Sand-reckoner"
+    pages: "221-232"
+    status: wanted
+  - id: quadrature-parabola
+    kind: chapter
+    title: "Quadrature of the parabola"
+    pages: "233-252"
+    status: wanted
+  - id: floating-bodies-1
+    kind: chapter
+    title: "On floating bodies, Book I"
+    pages: "253-262"
+    status: wanted
+  - id: floating-bodies-2
+    kind: chapter
+    title: "On floating bodies, Book II"
+    pages: "263-300"
+    status: wanted
+  - id: book-of-lemmas
+    kind: chapter
+    title: "Book of lemmas"
+    pages: "301-318"
+    status: wanted
+  - id: cattle-problem
+    kind: chapter
+    title: "The Cattle-problem"
+    pages: "319-326"
+    status: wanted
+editions: []

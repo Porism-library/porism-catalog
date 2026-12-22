@@ -4,7 +4,39 @@
 // land in any order without touching each other.  The layout is pdf-to-pretext's
 // (references/project-layout.md), with a book in place of an article.
 
+import fs from "node:fs";
+
+// PreTeXt's LaTeX with Porism's house style (small-caps running heads), named by the print target.
+const LATEX_XSL = fs.readFileSync(new URL("./book-skeleton-latex.xsl", import.meta.url), "utf8");
+// PreTeXt's HTML with Porism's additions (chapter section lists, the per-page "Report a problem" link), named by the web target.
+const HTML_XSL = fs.readFileSync(new URL("./book-skeleton-html.xsl", import.meta.url), "utf8");
+
+// The PreTeXt CLI release every book builds with, in its checks and on Pages.
+export const PRETEXT_VERSION = "2.59.0";
+// Workflows and the server-side check a book repository starts with (scripts/book-template/).
+const TEMPLATE = new URL("./book-template/", import.meta.url);
+export const TEMPLATE_FILES = [".github/workflows/check.yml", ".github/workflows/pages.yml",
+  ".github/workflows/release.yml", ".github/scripts/check_pr.py", ".github/ISSUE_TEMPLATE/report.yml"];
+export function templateFiles(record) {
+  const out = {};
+  for (const f of TEMPLATE_FILES) {
+    out[f] = fs.readFileSync(new URL(f, TEMPLATE), "utf8")
+      .replaceAll("__PRETEXT_VERSION__", PRETEXT_VERSION).replaceAll("__BOOK_ID__", record.id);
+  }
+  return out;
+}
+
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// A title as PreTeXt markup: quotation marks become <q> (double) and <sq> (single), which
+// PreTeXt typesets as proper opening and closing marks in every output.
+export function inline(s) {
+  return esc(s)
+    .replace(/["\u201C]([^"\u201C\u201D]+)["\u201D]/g, "<q>$1</q>")
+    .replace(/(^|[\s(])['\u2018]([^'\u2018\u2019]+)['\u2019](?=$|[\s),.;:!?])/g, "$1<sq>$2</sq>")
+    // PreTeXt's checks warn on Unicode dashes in text ("Axiome I\u2014V"), failing a book's validation.
+    .replace(/\u2014/g, "<mdash/>")
+    .replace(/\u2013/g, "<ndash/>");
+}
 const LANG = { en: "en-GB", de: "de-DE", fr: "fr-FR", la: "la", it: "it-IT", es: "es-ES" };
 
 // Front matter that PreTeXt makes itself, so no file is written for it.
@@ -24,12 +56,17 @@ export function entryElement(entry) {
   return null;
 }
 
+// Entry ids PreTeXt will not take as an xml:id: "index" clashes with the HTML build's own
+// index.html. The worker (theon/jobs/entry.py RESERVED_XML_IDS) uses the same map.
+export const RESERVED_XML_IDS = { index: "book-index" };
+export const xmlId = (id) => RESERVED_XML_IDS[id] || id;
+
 export function placeholder(entry, element) {
   const pages = entry.pages ? ` (printed pages ${esc(entry.pages)})` : "";
   const number = entry.number ? `<!-- Original: ${esc(entry.number)}. ${esc(entry.title)} -->\n` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
-${number}<${element} xml:id="${entry.id}" xmlns:xi="http://www.w3.org/2001/XInclude">
-    <title>${esc(entry.title)}</title>
+${number}<${element} xml:id="${xmlId(entry.id)}" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <title>${inline(entry.title)}</title>
     <p>
         Not yet transcribed${pages}.
     </p>
@@ -37,8 +74,32 @@ ${number}<${element} xml:id="${entry.id}" xmlns:xi="http://www.w3.org/2001/XIncl
 `;
 }
 
-export function skeleton(record) {
+// The book repository's "Report a problem" form, which every web page links to.
+export function reportFormUrl(org, record) {
+  return `https://github.com/${org}/${record.id}/issues/new?template=report.yml`;
+}
+
+// chunking: PreTeXt's HTML chunking level, chosen per book by the survey (html_chunking) so web
+// pages are a sensible length: 1 = one page per chapter or article, 2 = one page per section.
+// sectionList: with one page per chapter, a linked list of its sections under the chapter heading
+// in chapters with titled sections ("titled"), in all chapters ("all") or none ("no").
+// reportUrl: the book repository's issue form (reportFormUrl); every web page links to it.
+//
+// PreTeXt counts a part as a level of its own, for chunking and for every numbering level, so in
+// a book with parts a chapter is level 2 and a section level 3.  levelsFor shifts every level by
+// one there, so "one page per chapter" and chapter-prefixed numbers mean the same in both.
+export function levelsFor(chunking, hasParts) {
+  const o = hasParts ? 1 : 0;
+  return { chunking: (chunking === 1 ? 1 : 2) + o, divisions: 2 + o, blocks: 1 + o, equations: 1 + o, figures: 1 + o };
+}
+
+export function hasParts(record) {
+  return (record.contents || []).some((e) => entryElement(e) === "part");
+}
+
+export function skeleton(record, { chunking = 2, sectionList = "titled", sectionNumbers = "pretext", reportUrl = null } = {}) {
   const files = {};
+  const lv = levelsFor(chunking, hasParts(record));
   const front = [], body = [], back = [];
   let openPart = null;
   for (const e of record.contents || []) {
@@ -51,7 +112,7 @@ export function skeleton(record) {
     if (el === "part") {
       if (openPart) body.push("        </part>");
       body.push(`        <!-- Original: ${esc([e.number, e.title].filter(Boolean).join(". "))} -->`,
-        `        <part xml:id="${e.id}">`, `            <title>${esc(e.title)}</title>`);
+        `        <part xml:id="${xmlId(e.id)}">`, `            <title>${inline(e.title)}</title>`);
       openPart = e.id;
       continue;
     }
@@ -77,7 +138,7 @@ export function skeleton(record) {
     </docinfo>
 
     <book xml:id="book-${record.id}">
-        <title>${esc(record.title)}</title>${record.subtitle ? `\n        <subtitle>${esc(record.subtitle)}</subtitle>` : ""}
+        <title>${inline(record.title)}</title>${record.subtitle ? `\n        <subtitle>${inline(record.subtitle)}</subtitle>` : ""}
 
         <frontmatter>
             <bibinfo>
@@ -100,25 +161,53 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
     <source>
         <directories generated="../generated-assets"/>
     </source>
+    <common>
+        <!-- Web pages: one page per chapter (or article), or one page per section, chosen per book. -->
+        <!-- PreTeXt counts parts as a level, so in a book with parts every level here is one higher. -->
+        <chunking level="${lv.chunking}"/>
+    </common>
     <numbering>
-        <divisions level="2"/>
-        <blocks level="1"/>
-        <equations level="1"/>
-        <figures level="1"/>
+        <divisions level="${lv.divisions}"/>
+        <blocks level="${lv.blocks}"/>
+        <equations level="${lv.equations}"/>
+        <figures level="${lv.figures}" distinct="yes"/>
         <footnotes level="0"/>
     </numbering>
+${reportUrl ? `    <html>
+        <!-- A link at the foot of every page; xsl/porism-html.xsl adds the page and its entry to it. -->
+        <feedback href="${esc(reportUrl)}">Report a problem</feedback>
+    </html>
+` : ""}    <latex>
+        <page>
+            <!-- Count the running head inside the 9in text block, so it sits a full inch below the page edge. -->
+            <geometry>includehead, top=1in, bottom=1in</geometry>
+        </page>
+    </latex>
 </publication>
 `;
+  // A journal volume restarts its numbering in every article, as printed; a book keeps PreTeXt's
+  // chapter-prefixed numbering (Zach, 2026-12-20).
+  const numbering = ` porism.numbering="${record.type === "journal-volume" ? "article" : "book"}"`;
+  // Printed article numbers (§ 29) in section headings, for books that number articles straight through.
+  const sectionNumbering = sectionNumbers === "printed" ? ` porism.section-number="printed"` : "";
   files["project.ptx"] = `<?xml version="1.0" encoding="utf-8"?>
 <!-- Project manifest for the PreTeXt-CLI: "pretext build web" and "pretext build print".  Version 2   -->
 <!-- defaults: source/main.ptx, publication/publication.ptx, output in output/<target>.                -->
 <project ptx-version="2">
     <targets>
-        <target name="web" format="html"/>
-        <target name="print" format="pdf"/>
+        <target name="web" format="html" xsl="porism-html.xsl">
+            <!-- A linked list of sections under each chapter heading: no, titled or all (see xsl/porism-html.xsl). -->
+            <stringparams porism.chapter-toc="${chunking === 1 && ["titled", "all"].includes(sectionList) ? sectionList : "no"}"${numbering}${sectionNumbering}/>
+        </target>
+        <target name="print" format="pdf" xsl="porism-latex.xsl">
+            <!-- porism.numbering: "article" numbers each article of a journal volume as printed; "book" keeps PreTeXt's numbering (see the xsl files). -->
+            <stringparams porism.numbering="${record.type === "journal-volume" ? "article" : "book"}"${sectionNumbering}/>
+        </target>
     </targets>
 </project>
 `;
+  files["xsl/porism-latex.xsl"] = LATEX_XSL;
+  files["xsl/porism-html.xsl"] = HTML_XSL;
   // docinfo names ../assets, and PreTeXt refuses to build when it is missing; git keeps no empty folder.
   files["assets/README.md"] = "Figures cropped from the scan, named <entry id>-figure-<n>.pdf and .svg, and any other file the source names.\n";
   files[".gitignore"] = `# builds
@@ -135,5 +224,6 @@ transcription/zoom/
 transcription/crop-work/
 transcription/original-ocr.tsv
 `;
+  Object.assign(files, templateFiles(record));
   return files;
 }

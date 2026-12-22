@@ -10,21 +10,203 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Second edition, 1915.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: courseofmodernan00whituoft
     note: University of Toronto copy.
-survey: {done: false}
-status: in-progress
+    sha256: ce1542691f215ee9715c2c62fc7bb251a7fa53c0bd420a6196c1ea04d69e9650
+    pages: 578
+    quality: {gate: pass}
+survey: {done: true, issue: 0}
+status: listed
 contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "[v]-[vi]"
+    status: wanted
+  - id: contents
+    kind: front-matter
+    title: "Contents"
+    pages: "[vii]"
+    status: listed
+  - id: additions-and-corrections
+    kind: front-matter
+    title: "Additions and corrections"
+    pages: "[viii]"
+    status: listed
+  - id: part-1
+    kind: part
+    number: "I"
+    title: "The processes of analysis"
+    pages: "1-2"
+    status: listed
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Complex numbers"
+    pages: "3-10"
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
     title: The Theory of Convergence
     pages: "11-12"
-    status: in-progress
-    note: Sections 2·1 to 2·2 drafted.
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Continuous functions and uniform convergence"
+    pages: "41-60"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The theory of Riemann integration"
+    pages: "61-81"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "The fundamental properties of analytic functions; Taylor's, Laurent's and Liouville's theorems"
+    pages: "82-110"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "The theory of residues; application to the evaluation of definite integrals"
+    pages: "111-124"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "The expansion of functions in infinite series"
+    pages: "125-149"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Asymptotic expansions and summable series"
+    pages: "150-159"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Fourier series"
+    pages: "160-187"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Linear differential equations"
+    pages: "188-204"
+    status: listed
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Integral equations"
+    pages: "205-225"
+    status: listed
+  - id: part-2
+    kind: part
+    number: "II"
+    title: "The transcendental functions"
+    pages: "227-228"
+    status: listed
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "The Gamma function"
+    pages: "229-258"
+    status: listed
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "The Zeta function of Riemann"
+    pages: "259-274"
+    status: listed
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "The hypergeometric function"
+    pages: "275-295"
+    status: listed
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "Legendre functions"
+    pages: "296-330"
+    status: listed
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "The confluent hypergeometric function"
+    pages: "331-348"
+    status: listed
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Bessel functions"
+    pages: "349-378"
+    status: wanted
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "The equations of mathematical physics"
+    pages: "379-396"
+    status: wanted
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "Mathieu functions"
+    pages: "397-421"
+    status: wanted
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "Elliptic functions. General theorems and the Weierstrassian functions"
+    pages: "422-454"
+    status: wanted
+  - id: ch21
+    kind: chapter
+    number: "XXI"
+    title: "The Theta functions"
+    pages: "455-483"
+    status: wanted
+  - id: ch22
+    kind: chapter
+    number: "XXII"
+    title: "The Jacobian elliptic functions"
+    pages: "484-528"
+    status: wanted
+  - id: appendix
+    kind: appendix
+    title: "Appendix. The elementary transcendental functions"
+    pages: "529-540"
+    status: listed
+  - id: list-of-authors
+    kind: appendix
+    title: "List of authors quoted"
+    pages: "541-544"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "General index"
+    pages: "545-560"
+    status: wanted
 editions:
+  - repo: https://github.com/porism-library/whittaker-watson-modern-analysis-1915
+    html: https://porism-library.github.io/whittaker-watson-modern-analysis-1915/
+    pdf: https://porism-library.github.io/whittaker-watson-modern-analysis-1915/whittaker-watson-modern-analysis-1915.pdf
+    made_with: worker
+    covers: [contents, additions-and-corrections, part-1, ch1, ch10, ch11, part-2, ch12, ch13, ch14, ch15, ch16, appendix]
+    review:
+      tier: ai-reviewed
+      release: "4243100"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-21"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/whittaker-watson-modern-analysis
     made_with: pdf-to-pretext
     covers: [ch2]

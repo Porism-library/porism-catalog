@@ -7,11 +7,13 @@ export function repoFromEnv() {
   return { owner, repo };
 }
 
-export async function gh(method, path, body) {
+// token: another token than GITHUB_TOKEN for this one call (the organization App's, for a
+// book repository the workflow's own token cannot reach).
+export async function gh(method, path, body, token) {
   const res = await fetch(`${API}${path}`, {
     method,
     headers: {
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      ...((token || process.env.GITHUB_TOKEN) ? { Authorization: `Bearer ${token || process.env.GITHUB_TOKEN}` } : {}),
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "porism-catalog-bot",
@@ -23,11 +25,12 @@ export async function gh(method, path, body) {
 }
 
 // Pages explicitly with per_page=100&page=N until a short page comes back.
-export async function ghAll(path) {
+// token: as for gh.
+export async function ghAll(path, token) {
   const out = [];
   for (let page = 1; ; page++) {
     const sep = path.includes("?") ? "&" : "?";
-    const batch = await gh("GET", `${path}${sep}per_page=100&page=${page}`);
+    const batch = await gh("GET", `${path}${sep}per_page=100&page=${page}`, undefined, token);
     out.push(...batch);
     if (batch.length < 100) return out;
   }
@@ -35,5 +38,5 @@ export async function ghAll(path) {
 
 export async function issueComments({ owner, repo }, number) {
   const all = await ghAll(`/repos/${owner}/${repo}/issues/${number}/comments`);
-  return all.map((c) => ({ id: c.id, user: c.user.login, isBot: c.user.type === "Bot", body: c.body, created_at: c.created_at }));
+  return all.map((c) => ({ id: c.id, user: c.user.login, isBot: c.user.type === "Bot", body: c.body, created_at: c.created_at, updated_at: c.updated_at }));
 }

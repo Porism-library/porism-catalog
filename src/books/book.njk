@@ -24,8 +24,8 @@ eleventyComputed:
     {% if b.published.place %}{{ b.published.place }}{% if b.published.publisher %}: {{ b.published.publisher }}{% endif %}, {% endif %}{{ b.published.year }}.
   </p>
   <p class="badges" data-pagefind-ignore>
-    <span class="badge status-{{ b.status }}" data-pagefind-filter="Status">{{ b.statusLabel }}</span>
-    {% if b.bestTier %}<span class="badge tier-{{ b.bestTier }}">Best edition: {{ b.bestTierLabel }}</span>{% endif %}
+    <span class="badge status-{{ b.status }}{% if b.partial %} status-partial{% endif %}" data-pagefind-filter="Status">{{ b.statusLabel }}</span>{% if b.listedNote %} <span class="muted">{{ b.listedNote }}</span>{% endif %}
+    {% if b.bestTier %}<span class="badge tier-{{ b.bestTier }}">Best edition: {{ b.bestTierLabel | tierBadge | safe }}</span>{% endif %}
     {% if b.curated %}<span class="badge curated">Most wanted</span>{% endif %}
     {% if b.stillCited %}<span class="badge curated" title="{{ b.stillCited.why }}">Still cited{% if b.stillCited.citations.recent %}: {{ b.stillCited.citations.recent }} citations {{ b.stillCited.citations.years }}{% endif %}</span>{% endif %}
   </p>
@@ -39,6 +39,47 @@ eleventyComputed:
     {% if b.identifiers.gutenberg %}<dt>Project Gutenberg</dt><dd><a href="https://www.gutenberg.org/ebooks/{{ b.identifiers.gutenberg }}">ebook {{ b.identifiers.gutenberg }}</a></dd>{% endif %}
   </dl>
 
+  {% set shown = b.editions | rejectattr("superseded") | list %}
+  {% if shown.length %}
+  <section aria-labelledby="editions-h">
+    <h2 id="editions-h">PreTeXt editions</h2>
+    <ul class="editions">
+    {% for ed in shown %}
+      <li>
+        <span class="badge tier-{{ ed.review.tier }}">{{ ed.tierLabel | tierBadge | safe }}</span>
+        {% if ed.html %}<a href="{{ ed.html }}">Read online</a> · {% endif %}<a href="{{ ed.repo }}">Source</a>{% if ed.pdf %} · <a href="{{ ed.pdf }}">Download PDF</a>{% endif %}{% if b.reportForm and b.reportForm.startsWith(ed.repo) %} · <a href="{{ b.reportForm }}">Report a problem</a>{% endif %}
+        <span class="muted">Made with {{ ed.made_with }}{% if ed.review.release %}; review covers release {{ ed.review.release }}{% endif %}{% if ed.figures and not (b.figures and ed.made_with == "worker") %}; {{ ed.figures.redrawn }} of {{ ed.figures.count }} figures redrawn{% endif %}.</span>
+        {% if b.figures and ed.made_with == "worker" %}<br><span class="figures-line">Figures: {{ b.figures.line }}.</span>{% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="contents-h">
+    <h2 id="contents-h">{{ "Articles" if b.type == "journal-volume" else "Contents" }}</h2>
+    {% if b.contents.length %}
+    <table>
+      <caption class="visually-hidden">Entries in this volume and their status</caption>
+      <thead><tr><th scope="col">{{ "Article" if b.type == "journal-volume" else "Chapter" }}</th><th scope="col">Pages</th><th scope="col">Status</th><th scope="col">Edition</th>{% if b.figures %}<th scope="col">Figures</th>{% endif %}</tr></thead>
+      <tbody>
+      {% for e in b.contents %}
+        <tr>
+          <td>{% if e.number %}{{ e.number }}. {% endif %}<span lang="{{ b.language }}">{{ e.title }}</span>{% if e.authors %}<br><span data-pagefind-filter="Author">{{ e.authors | authorList }}</span>{% endif %}{% if e.note %}<br><span class="muted">{{ e.note }}</span>{% endif %}</td>
+          <td>{{ e.pages }}</td>
+          <td><span class="badge status-{{ e.status }}">{{ e.statusLabel }}</span></td>
+          <td>{% if e.tier %}<span class="badge tier-{{ e.tier }}">{{ catalog.tierLabel[e.tier] | tierBadge | safe }}</span>{% else %}None{% endif %}{% if b.reportForm and e.status == "listed" %}<br><a class="muted" href="{{ b.reportForm }}&amp;entry={{ e.id | urlencode }}">Report a problem</a>{% endif %}</td>
+          {% if b.figures %}<td>{% if e.figures %}<span title="{{ e.figures.note }}" class="figures-cell{% if e.figures.waiting + e.figures.kept %} has-scans{% endif %}">{{ e.figures.phrase }}</span>{% else %}<span class="muted">None</span>{% endif %}</td>{% endif %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if not b.survey.done %}<p class="muted">The volume has not been surveyed yet, so only entries already worked on are shown.</p>{% endif %}
+    {% else %}
+    <p>Nothing converted yet.</p>
+    {% endif %}
+  </section>
+
   <section aria-labelledby="scans-h">
     <h2 id="scans-h">Source scans</h2>
     {% if b.scans.length %}
@@ -50,50 +91,12 @@ eleventyComputed:
     {% endif %}
   </section>
 
-  <section aria-labelledby="contents-h">
-    <h2 id="contents-h">{{ "Articles" if b.type == "journal-volume" else "Contents" }}</h2>
-    {% if b.contents.length %}
-    <table>
-      <caption class="visually-hidden">Entries in this volume and their status</caption>
-      <thead><tr><th scope="col">{{ "Article" if b.type == "journal-volume" else "Chapter" }}</th><th scope="col">Pages</th><th scope="col">Status</th><th scope="col">Edition</th></tr></thead>
-      <tbody>
-      {% for e in b.contents %}
-        <tr>
-          <td>{% if e.number %}{{ e.number }}. {% endif %}<span lang="{{ b.language }}">{{ e.title }}</span>{% if e.authors %}<br><span data-pagefind-filter="Author">{{ e.authors | authorList }}</span>{% endif %}{% if e.note %}<br><span class="muted">{{ e.note }}</span>{% endif %}</td>
-          <td>{{ e.pages }}</td>
-          <td><span class="badge status-{{ e.status }}">{{ e.statusLabel }}</span></td>
-          <td>{% if e.tier %}<span class="badge tier-{{ e.tier }}">{{ catalog.tierLabel[e.tier] }}</span>{% else %}None{% endif %}</td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-    {% if not b.survey.done %}<p class="muted">The volume has not been surveyed yet, so only entries already worked on are shown.</p>{% endif %}
-    {% else %}
-    <p>Nothing converted yet.</p>
-    {% endif %}
-  </section>
-
-  {% if b.editions.length %}
-  <section aria-labelledby="editions-h">
-    <h2 id="editions-h">PreTeXt editions</h2>
-    <ul class="editions">
-    {% for ed in b.editions %}
-      <li>
-        <span class="badge tier-{{ ed.review.tier }}">{{ ed.tierLabel }}</span>
-        {% if ed.html %}<a href="{{ ed.html }}">Read online</a> · {% endif %}<a href="{{ ed.repo }}">Source</a>{% if ed.pdf %} · <a href="{{ ed.pdf }}">PDF</a>{% endif %}
-        <span class="muted">Made with {{ ed.made_with }}{% if ed.review.release %}; review covers release {{ ed.review.release }}{% endif %}{% if ed.figures %}; {{ ed.figures.redrawn }} of {{ ed.figures.count }} figures redrawn{% endif %}.</span>
-      </li>
-    {% endfor %}
-    </ul>
-  </section>
-  {% endif %}
-
   <section aria-labelledby="help-h" class="callout" data-pagefind-ignore>
     <h2 id="help-h">Help with this {{ "volume" if b.type == "journal-volume" else "book" }}</h2>
     <ul>
       {% if b.request.issue %}<li><a href="https://github.com/{{ catalog.site.repo }}/issues/{{ b.request.issue }}">Follow or vote on the request</a></li>{% endif %}
       {% if b.status in ["scan-ready", "in-progress", "in-review"] %}<li>Run the worker to take an open job for it from the <a href="{{ '/queue/' | url }}">work queue</a>.</li>{% endif %}
-      {% if b.editions.length %}<li>Proofread {{ "an article" if b.type == "journal-volume" else "a chapter" }} against the scan, or <a href="{{ b.editions[0].repo }}">report an error</a>.</li>{% endif %}
+      {% if b.editions.length %}<li>Proofread {{ "an article" if b.type == "journal-volume" else "a chapter" }} against the scan, or <a href="{{ b.reportForm or b.editions[0].repo }}">report a problem</a>{% if b.reportForm %} (every page of the edition also has a link at its foot){% endif %}.</li>{% endif %}
       <li><a href="https://github.com/{{ catalog.site.repo }}/edit/main/books/{{ b.id }}.yml">Improve this record</a></li>
     </ul>
   </section>

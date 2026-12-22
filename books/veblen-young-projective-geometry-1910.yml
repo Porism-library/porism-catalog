@@ -9,21 +9,115 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Published 1910.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: projectivegeomet01vebluoft
     note: University of Toronto copy, with a reader's pencil marks (not transcribed).
-survey: {done: false}
-status: in-progress
+    sha256: 3ea57dd4a61ba5758eb820a5cec9d34ecbe610f1fb49ff5003bb20dff980b2e6
+    pages: 366
+    quality: {gate: pass}
+survey: {done: true, issue: 9}
+status: listed
 contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-vi"
+    status: wanted
+  - id: introduction
+    kind: chapter
+    title: "Introduction"
+    pages: "1-14"
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
     title: Theorems of Alignment and the Principle of Duality
-    pages: "15-18"
-    status: in-progress
-    note: Articles 6 and 7 drafted with Figs. 3 to 5 redrawn in PreFigure.
+    pages: "15-33"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Projection, section, perspectivity. Elementary configurations"
+    pages: "34-54"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Projectivities of the primitive geometric forms of one, two, and three dimensions"
+    pages: "55-78"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Harmonic constructions and the fundamental theorem of projective geometry"
+    pages: "79-108"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Conic sections"
+    pages: "109-140"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Algebra of points and one-dimensional coördinate systems"
+    pages: "141-168"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Coördinate systems in two- and three-dimensional forms"
+    pages: "169-204"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Projectivities in one-dimensional forms"
+    pages: "205-235"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Geometric constructions. Invariants"
+    pages: "236-261"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Projective transformations of two-dimensional forms"
+    pages: "262-297"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Families of lines"
+    pages: "298-334"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "335-342"
+    status: wanted
+  - id: notes-and-corrections
+    kind: appendix
+    title: "Notes and corrections"
+    pages: "343-345"
+    status: wanted
 editions:
+  - repo: https://github.com/porism-library/veblen-young-projective-geometry-1910
+    html: https://porism-library.github.io/veblen-young-projective-geometry-1910/
+    pdf: https://porism-library.github.io/veblen-young-projective-geometry-1910/veblen-young-projective-geometry-1910.pdf
+    made_with: worker
+    covers: [introduction]
+    review:
+      tier: ai-reviewed
+      release: "9df0ddc"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-21"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/veblen-young-projective-geometry
     made_with: pdf-to-pretext
     covers: [ch1]

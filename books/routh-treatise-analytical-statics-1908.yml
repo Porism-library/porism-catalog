@@ -1,0 +1,21 @@
+id: routh-treatise-analytical-statics-1908
+type: book
+title: "A treatise on analytical statics"
+subtitle: With illustrations taken from the theories of electricity and magnetism. Volume II
+authors: [Edward John Routh]
+published: {year: 1908, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["70", "31", "78"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1908 in the scan (date printed on PDF p. 2; title page on PDF p. 2, its back on PDF p. 3); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: ATreatiseOnAnalyticalStaticsIi
+    sha256: 5a84fbd1f4a7a3094c84b0aa803f3a8444e9cd248b9dbc764d6f62be9a6d2a3e
+    pages: 389
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

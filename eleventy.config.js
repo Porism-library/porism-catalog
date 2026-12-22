@@ -15,6 +15,10 @@ export default function (eleventyConfig) {
     return `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`;
   });
   eleventyConfig.addFilter("byStatus", (books, ...statuses) => books.filter((b) => statuses.includes(b.status)));
+  // Tier badges show a robot for "AI" (AI-checked -> 🤖-checked); screen readers still hear "AI".
+  eleventyConfig.addFilter("tierBadge", (label) =>
+    String(label ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/^AI-/, '<span aria-hidden="true">🤖</span><span class="visually-hidden">AI</span>-'));
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString());
 
   return {

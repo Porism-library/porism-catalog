@@ -1,0 +1,248 @@
+book_id: dickson-history-theory-numbers-1919
+surveyed: '2026-12-22T06:01:39Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.354
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.01
+  tokens:
+  minutes: 10.5
+scan:
+  provider: internet-archive
+  provider_id: historyoftheoryo01dick
+  file: historyoftheoryo01dick.pdf
+  sha256: 6568600faf73728c2c93b4f583b74b6cd2788290c9c6d8c4eab69adbb1af499a
+  bytes: 40508718
+  url: https://archive.org/download/historyoftheoryo01dick/historyoftheoryo01dick.pdf
+ocr:
+  prose_pages: 489
+  median_prose_confidence: 89.8
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 487 of 498
+    page_numbers_not_found:
+      - 8
+      - 9
+      - 20
+      - 57
+      - 122
+      - 198
+      - 344
+      - 410
+      - 430
+      - 470
+      - 484
+    conventions: 5
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: titled
+    entries: 23
+    figures: 0
+    uncertain: 4
+  warnings:
+    - PDF pages 19-20 between preface and ch1 belong to no entry
+    - PDF pages 122-122 between ch3 and ch4 belong to no entry
+    - PDF pages 198-198 between ch6 and ch7 belong to no entry
+    - PDF pages 344-344 between ch10 and ch11 belong to no entry
+    - PDF pages 410-410 between ch16 and ch17 belong to no entry
+    - PDF pages 430-430 between ch17 and ch18 belong to no entry
+    - PDF pages 470-470 between ch19 and ch20 belong to no entry
+    - PDF pages 484-484 between ch20 and author-index belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: [x]'
+pdf_pages: 516
+title_page: 7
+contents_pages: [19]
+page_map:
+  # PDF 1-6: cover, endpapers, library due-date leaf and blank leaves (no segment).
+  # Roman front matter: title (i, unnumbered), its back (ii), preface iii-xii (iii printed at the foot, iv-xii at the head).
+  - {pdf_first: 7, pdf_last: 18, printed_first: "i", style: roman}
+  # Arabic numbering begins with the contents page, which prints "1" at its foot; PDF 20 is p. 2 (blank);
+  # chapter I begins on p. 3. Printed = PDF - 18 throughout, checked on every contact sheet.
+  - {pdf_first: 19, pdf_last: 504, printed_first: "1", style: arabic}
+  # PDF 505 blank leaf; PDF 506 a second capture of p. 486 with a library slip over it;
+  # PDF 507-516 endpapers, library leaves and back cover (no segment).
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-xii"
+    pdf_pages: "9-18"
+    note: "Signed L. E. Dickson, November, 1918 (PDF 18). Page iii prints its number centred at the foot (OCR 'II1'), like the first pages of chapters; iv-xii print it at the head."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Perfect, multiply perfect, and amicable numbers"
+    pages: "3-50"
+    pdf_pages: "21-68"
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Formulas for the number and sum of divisors, problems of Fermat and Wallis"
+    pages: "51-58"
+    pdf_pages: "69-76"
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Fermat's and Wilson's theorems, generalizations and converses; symmetric functions of 1, 2, ..., p-1 modulo p"
+    pages: "59-103"
+    pdf_pages: "77-121"
+    note: "The heading sets the title in capitals, so p shows as P. Page 104 (PDF 122) is blank."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Residue of (u^(p-1)-1)/p modulo p"
+    pages: "105-112"
+    pdf_pages: "123-130"
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Euler's φ-function, generalizations, Farey series"
+    pages: "113-158"
+    pdf_pages: "131-176"
+    note: "The contents has 'generalizations; Farey series' (with a semicolon); the heading has a comma."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Periodic decimal fractions; periodic fractions; factors of 10^n ± 1"
+    pages: "159-179"
+    pdf_pages: "177-197"
+    note: "Page 180 (PDF 198) is blank."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Primitive roots, binomial congruences"
+    pages: "181-222"
+    pdf_pages: "199-240"
+    note: "The contents has 'Primitive roots, exponents, indices, binomial congruences'; the heading as given."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Higher congruences"
+    pages: "223-262"
+    pdf_pages: "241-280"
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Divisibility of factorials and multinomial coefficients"
+    pages: "263-278"
+    pdf_pages: "281-296"
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Sum and number of divisors"
+    pages: "279-325"
+    pdf_pages: "297-343"
+    note: "Page 326 (PDF 344) is blank."
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Miscellaneous theorems on divisibility, greatest common divisor, least common multiple"
+    pages: "327-336"
+    pdf_pages: "345-354"
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Criteria for divisibility by a given number"
+    pages: "337-346"
+    pdf_pages: "355-364"
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Factor tables, lists of primes"
+    pages: "347-356"
+    pdf_pages: "365-374"
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Methods of factoring"
+    pages: "357-374"
+    pdf_pages: "375-392"
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "Fermat numbers F_n = 2^(2^n) + 1"
+    pages: "375-380"
+    pdf_pages: "393-398"
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "Factors of a^n ± b^n"
+    pages: "381-391"
+    pdf_pages: "399-409"
+    note: "Page 392 (PDF 410) is blank."
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Recurring series; Lucas' u_n, v_n"
+    pages: "393-411"
+    pdf_pages: "411-429"
+    note: "Page 412 (PDF 430) is blank."
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Theory of prime numbers"
+    pages: "413-440"
+    pdf_pages: "431-458"
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "Inversion of functions; Möbius' function μ(n); numerical integrals and derivatives"
+    pages: "441-451"
+    pdf_pages: "459-469"
+    note: "Page 452 (PDF 470) is blank."
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "Properties of the digits of numbers"
+    pages: "453-465"
+    pdf_pages: "471-483"
+    note: "Page 466 (PDF 484) is blank."
+  - id: author-index
+    kind: appendix
+    title: "Author index"
+    pages: "467-483"
+    pdf_pages: "485-501"
+    note: "Arranged by chapter, each with its own subheading; numbers refer to pages; those in parentheses relate to cross-references, those in brackets refer to editors or translators, and the other numbers refer to actual reports (stated at the head, PDF 485)."
+  - id: subject-index
+    kind: appendix
+    title: "Subject index"
+    pages: "484-486"
+    pdf_pages: "502-504"
+    note: "PDF 506 is a second capture of p. 486 with a library slip pasted over part of it; use PDF 504."
+notation:
+  - "Each chapter is divided into unnumbered sections with titles set in small capitals (e.g. 'Perfect, abundant, and deficient numbers', PDF 21); some chapters (X, XII, XIII, XV, XVI, XX) have none at the start. There are no numbered articles or § signs."
+  - "The text is a chronological digest: each paragraph opens with an author's initials and surname followed by a superscript reference number (e.g. 'N. H. Abel¹', PDF 123). The footnotes give the bibliographic reference; they are numbered consecutively within each chapter, starting again at 1 in each chapter, with letter suffixes for inserted ones ('1a', PDF 177; '20a' etc.). A later mention reuses the number ('Lucas⁸⁰', 'Euler³'); references to another chapter read 'Lucas⁸⁰ of Ch. XVII' or 'Cf. Thibault³¹ of Ch. VI' (PDF 123). Footnote marks must be kept with the chapter's numbering."
+  - "A footnote number with an asterisk in the notes marks a work not available to the author ('*before author, not available', subject index, PDF 504; preface PDF 18)."
+  - "Cross-references are by page ('p. 105', '(pp. 15-31)') and by chapter ('Ch. VII'). Page references must be kept as printed."
+  - "Displayed formulas are numbered (1), (2), ... with the number at the left margin; the numbering is local, restarting with a new author's results or within a section, and formulas are cited as '(1)' in the nearby text (e.g. PDF 123, 132)."
+  - "Square brackets enclose the author's editorial remarks and corrections (e.g. a bracketed note on the signs of a formula, PDF 123)."
+  - "Congruence is written ≡ with '(mod p)' in roman; italic for variables, roman capitals for named points; Greek: φ for Euler's function (set as ϕ, closed loop with vertical stroke), σ_k(n), τ(n), μ(n), θ(n), ζ(s); [x] for the integral part of x (subject index PDF 504)."
+  - "Sums are written with Σ and the range given in words or under the sign; products with Π; binomial coefficients in parentheses one over the other; factorial m!; Fermat numbers F_n; Lucas' functions u_n, v_n are set in a bold-looking italic in the chapter XVII heading (PDF 411)."
+  - "Factorizations and large numbers are printed with a raised dot for multiplication (2·3·5, PDF 431) and dotted ellipses '. . .'."
+  - "Language: English, American spelling of 1919 ('generalizations');titles of works and quotations in French, German, Latin, Italian kept as printed, with accents (Théorie des nombres, Mâridini)."
+  - "Running heads: verso 'History of the Theory of Numbers. [Chap. N', recto 'Chap. N]' at the left, then the chapter or section topic and the page number (e.g. 'Chap. V]  Euler's φ-Function.  115', PDF 133); first pages of chapters have the page number centred at the foot."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a (variables, e.g. 100a+b) is narrow and light, with a straight right-hand stem ending in a hooked tail. α is wider and heavier, a near-round bowl whose right stroke crosses and ends in a short flick, with no stem. Chapter IV's 'integers α for which α^{p-1} ≡ 1 (mod p²)' is α by this rule, though OCR reads a.", latex: 'a, \alpha', reference_pdf_pages: [132, 355, 123], settled: true, crops: [{pdf_page: 132, box: [690, 664, 170, 30], shows: 'x\equiv\alpha \pmod{A}'}, {pdf_page: 355, box: [150, 228, 330, 34], shows: '100a+b'}, {pdf_page: 123, box: [560, 222, 240, 30], shows: '\text{integers } \alpha \text{ for which}'}]}
+  - {glyphs: "φ / ϕ", rule: "Euler's function is printed in the closed form (loop crossed by a vertical stroke); there is no second form in use. Write it with the phi macro given here throughout.", latex: '\phi', reference_pdf_pages: [132], settled: true, crops: [{pdf_page: 132, box: [190, 256, 140, 28], shows: '\phi(pqr)=pqr'}]}
+  - {glyphs: "< / ≦ (and > / ≧)", rule: "The less-or-equal sign is printed with two horizontal bars under the angle (≦), a clear contrast to the plain <. The greater-or-equal sign is ≧. At 150 dpi some instances look like they have one bar (PDF 132, 'integers ≦M'); treat all as the same sign.", latex: '<, \leqq, >, \geqq', reference_pdf_pages: [132], settled: true, crops: [{pdf_page: 132, box: [200, 198, 220, 28], shows: 'r \text{ multiples} \leqq pqr'}]}
+  - {glyphs: "∫ / f (Euler's sum of divisors)", rule: "A long-s/integral sign before a letter is Euler's notation for the sum of all the divisors of a number: 'He wrote ∫m for the sum of all the divisors of m', with '∫m=∫n, ∫a·∫m=a(m+n)' (p. 42, PDF 60, ch. I; subject index 'Symbols ... ∫n, 42', PDF 504). It is not a numerical integral. OCR reads it as the letter f ('fm', 'fa'); the sign is tall, upright and descends below the line, unlike italic f. Check nearby pages of ch. I for the same sign.", latex: '\int m', reference_pdf_pages: [60, 504], settled: true, crops: [{pdf_page: 60, box: [780, 410, 110, 36], shows: '\text{wrote } \int m'}, {pdf_page: 60, box: [330, 470, 420, 40], shows: '\int m=\int n,\quad \int a\cdot\int m=a(m+n)'}]}
+  - {glyphs: "[x]", rule: "Square brackets round an expression mean its integral part (greatest integer); they look like the editorial brackets but stand inside formulas.", latex: '[x]', reference_pdf_pages: [504], settled: true, crops: []}
+html_chunking: {level: 1, section_list: titled, reason: "chapters of 6-48 pages with only a few long, titled sections; footnote numbering runs through each chapter, so one page per chapter keeps references intact"}
+figures: []
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1-6 are the front cover, endpapers, a library due-date leaf (PDF 3) and blank leaves; not part of the book."}
+  - {pdf_page: 8, problem: "Back of the title page: the series line 'Carnegie Institution of Washington, Publication No. 256, Vol. I' and printer's imprint; OCR reads it as noise (show-through)."}
+  - {pdf_page: 19, problem: "Pencil ticks in the margin beside chapters XIV and XVIII in the contents."}
+  - {pdf_page: 505, problem: "Blank leaf inside the subject index sequence."}
+  - {pdf_page: 506, problem: "Second capture of p. 486 (same text as PDF 504) with a library slip pasted over the lower part; duplicate, not a new page."}
+  - {pdf_page: 507, problem: "PDF 507-516 are endpapers, library stamps, a barcode leaf and the back cover; not part of the book."}
+  - {pdf_page: 21, problem: "A dark gutter shadow runs along the inner margin of many pages; the text itself is clear."}
+uncertain:
+  - {pdf_page: 123, what: "Whether chapter IV's opening uses α or italic a for the base of the Fermat quotient: by shape it is α (see conventions), but the chapter title prints U and Eisenstein's q_u uses u, so the transcriber should compare each occurrence."}
+  - {pdf_page: 132, what: "Whether the book ever prints a single-bar ≤ as well as ≦; at 150 dpi some signs look single-barred."}
+  - {pdf_page: 19, what: "The '1' at the foot of the contents page is taken as its page number (so chapter I on PDF 21 is p. 3, as the contents says), not a signature mark."}
+  - {pdf_page: 387, what: "Small tables of numbers (PDF 387, 389, 229, etc.) are tables, not figures; no drawn figures were found anywhere in the volume."}
+summary: "Dickson's History of the Theory of Numbers, vol. I (Divisibility and Primality), Carnegie Institution, 1919: preface, 20 chapters and author and subject indexes, 23 entries in all. The scan (University of California copy) is complete and clean at 150 dpi with printed = PDF - 18 throughout the body; the only defects are a duplicated capture of p. 486 (PDF 506) and library leaves at both ends. No figures."

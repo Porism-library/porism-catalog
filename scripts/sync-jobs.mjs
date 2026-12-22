@@ -3,19 +3,106 @@
 // Runs on every push to main and hourly (which is also when lapsed leases show as open).
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff } from "./lib.mjs";
+import { ROOT, loadRaw, enrich, buildQueue, jobBase, publicDomainCutoff } from "./lib.mjs";
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
-import { replay } from "./claims.mjs";
+import { replay, claimRule, LEASE_HOURS, who } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
+import { reviewJobs, parsePr } from "./reviews.mjs";
+import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
+import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
+import { openListingPrs } from "./listing.mjs";
+import { skillJobs, LESSON_LABEL, ACCEPTED_LABEL } from "./lessons.mjs";
+import * as yaml from "js-yaml";
 
 const JOB_MARKER = /<!-- porism-job: (\S+) -->/;
 const dryRun = process.argv.includes("--dry-run");
 
 const raw = loadRaw();
 const books = raw.records.map(({ data }) => enrich(data, raw));
-const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
+
+// Where each book's figures stand: its repository's figures.yml (read with the organization
+// App's token, BOOK_TOKEN), or before that, the survey's list of figures.  The texts feed both
+// the figures jobs (finished books only) and figures.json, which the site shows for every book
+// with a worker edition.
+async function figureTexts() {
+  const out = {};
+  const org = raw.site?.book_org;
+  for (const b of books) {
+    if (!workerEdition(b, org)) continue;
+    let text = null, unreadable = false;
+    if (!dryRun && org) {
+      try {
+        const file = await gh("GET", `/repos/${org}/${b.id}/contents/figures.yml`, undefined, process.env.BOOK_TOKEN || undefined);
+        text = Buffer.from(file.content, "base64").toString("utf8");
+      } catch (e) {
+        if (!String(e.message).includes(": 404 ")) {
+          console.log(`::warning::${b.id}: its figures.yml cannot be read (${String(e.message).slice(0, 100)})`);
+          unreadable = true;
+        }
+      }
+    }
+    const surveyPath = path.join(ROOT, "surveys", `${b.id}.yml`);
+    const survey = fs.existsSync(surveyPath) ? yaml.load(fs.readFileSync(surveyPath, "utf8")) : null;
+    out[b.id] = { text, unreadable, survey };
+  }
+  return out;
+}
+const texts = await figureTexts();
+
+function figureStates() {
+  const out = {};
+  for (const b of books) {
+    if (!readyForFigures(b, raw.site?.book_org) || !texts[b.id]) continue;
+    const { text, unreadable, survey } = texts[b.id];
+    if (unreadable) { out[b.id] = { count: 0, settled: 0 }; continue; }
+    out[b.id] = figureStateFrom(text) || { count: surveyFigureCount(survey), settled: 0 };
+  }
+  return out;
+}
+
+// figures.json: each book's figure status for the site (scripts/figures.mjs figureStatus).
+const figureStatuses = Object.fromEntries(Object.entries(texts)
+  .filter(([, t]) => !t.unreadable)
+  .map(([id, t]) => [id, figureStatus(t.text, t.survey)])
+  .filter(([, s]) => s));
+
+const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figureStates() }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
   .sort((a, b) => b.priority - a.priority);
 const r = dryRun ? null : repoFromEnv();
+
+// Readers' reports on published editions (scripts/reports.mjs): open issues labelled `report`
+// in each book repository become fix and figure jobs.  BOOK_TOKEN reads private repositories;
+// a published edition's repository is public, so the workflow's own token reads it too.
+async function readReports() {
+  const jobs = [];
+  for (const b of books) {
+    const repo = reportRepo(b, raw.site?.book_org);
+    if (!repo || dryRun) continue;
+    let issues;
+    try {
+      issues = await ghAll(`/repos/${repo}/issues?state=open&labels=${REPORT_LABEL}`, process.env.BOOK_TOKEN || undefined);
+    } catch (e) {
+      console.log(`::warning::could not read the reports in ${repo}: ${String(e.message).slice(0, 120)}`);
+      continue;
+    }
+    const ids = b.contents.map((e) => e.id);
+    const base = jobBase(b);
+    if (!base) continue;
+    base.repo = repo;
+    const { jobs: mine, forPerson } = reportJobs(b, issues.map((i) => parseReport(i, ids)), base);
+    jobs.push(...mine);
+    for (const rep of forPerson) console.log(`${repo}#${rep.number}: left for a person (${rep.kind ? "entry not known" : "not a fix or figure report"})`);
+  }
+  return jobs;
+}
+const reportQueue = await readReports();
+queue.push(...reportQueue);
+
+// Skill lessons a person accepted (scripts/lessons.mjs): each is a skill-update job, for
+// reviewers' workers only, until its lesson issue is closed.
+const skillQueue = dryRun ? [] : skillJobs(await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=${LESSON_LABEL},${ACCEPTED_LABEL}`));
+queue.push(...skillQueue);
+queue.sort((a, b) => b.priority - a.priority);
 
 const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);
 const byJob = new Map();
@@ -46,8 +133,29 @@ function scoutBody(job) {
   ].filter((l) => l !== null).join("\n");
 }
 
+function skillBody(job) {
+  return [
+    `<!-- porism-job: ${job.job_id} -->`,
+    `<!-- porism-lesson-issue: ${job.lesson} -->`,
+    `<!-- porism-priority: ${job.priority} -->`,
+    `**skill job**: turn the skill lesson in #${job.lesson} into a change to the skill.`,
+    "",
+    `Read the lesson's examples in their book repositories, find what the skill (pdf-to-pretext, or the worker's`,
+    "prompts and figure-redraw skill) says or fails to say that let the mistake happen, and open a pull request with",
+    `the smallest change that would have prevented it. The pull request closes porism-library/porism-catalog#${job.lesson}.`,
+    "A person reviews and merges it: no bot merges a skill change, because a wrong rule would affect every later job.",
+    "",
+    "Only the reviewers in `reviewers.yml` can claim this job.",
+    "",
+    "Claim this job by commenting `/claim`. The bot replies with who holds it; wait for that reply before starting.",
+    "While working, comment `/renew` at least every 6 hours. Comment `/release <note>` to give it back,",
+    "or `/submit <pull request link>` when the pull request is open.",
+  ].join("\n");
+}
+
 function issueBody(job) {
   if (job.kind === "scout") return scoutBody(job);
+  if (job.kind === "skill") return skillBody(job);
   const lines = [
     `<!-- porism-job: ${job.job_id} -->`,
     `<!-- porism-priority: ${job.priority} -->`,
@@ -58,6 +166,28 @@ function issueBody(job) {
     job.page_range ? `- Pages: ${job.page_range}` : null,
     `- Rights: ${job.rights_basis}`,
     "",
+    ...(job.reports ? reportJobLines(job) : []),
+    job.kind === "figures" && !job.reports && job.repo ? `- Book repository: https://github.com/${job.repo}` : null,
+    job.kind === "figures" && job.figures ? `- Figures: ${job.figures.settled} of ${job.figures.count} settled` : null,
+    job.kind === "figures" && !job.reports ? "" : null,
+    ...(job.kind === "figures" && !job.reports ? [
+      "Redraw the book's scanned figures in PreFigure (`theon` does this as a figures job): each crop drawn over in",
+      "its own coordinates, compared with the crop by a fresh agent that has not seen the drawer's notes, and swapped",
+      "into its entry only when that review finds nothing to fix. Open one pull request from the branch",
+      "`figures/redraw` with the book's `figures.yml` updated. When you `/submit` it here, the project's bot merges it",
+      "if its checks pass and `figures.yml` records a clean review for every figure it changes.",
+      "",
+    ] : []),
+    ...(job.kind === "review" && job.pr ? [
+      `<!-- porism-pr: ${job.pr} -->`,
+      `<!-- porism-transcriber: ${job.transcribed_by} -->`,
+      job.of_fix
+        ? `Review ${job.pr} (by ${who(job.transcribed_by)}, answering readers' reports) against the scan and the reports, correct what you find, and push`
+        : `Review ${job.pr} (transcribed by ${who(job.transcribed_by)}) against the scan, correct what you find, and push`,
+      "the corrections and the record of the review to that pull request. When you `/submit` it here, the",
+      "project's bot merges it if its checks pass and the review record is there. You need no right to merge.",
+      "",
+    ] : []),
     "Claim this job by commenting `/claim`. The bot replies with who holds it; wait for that reply before starting.",
     "While working, comment `/renew` at least every 6 hours. Comment `/release <note>` to give it back,",
     "or `/submit <pull request link>` when the work is ready for review.",
@@ -65,31 +195,62 @@ function issueBody(job) {
   return lines.filter((l) => l !== null).join("\n");
 }
 
+// Whether a review job's pull request is still open.  BOOK_TOKEN (the organization App's
+// token) reads private book repositories.  A pull request the Action cannot read gets no
+// review job: the bot could not merge it either.
+async function prOpen(url) {
+  const p = parsePr(url);
+  if (!p) return false;
+  if (dryRun) return true;
+  try {
+    const pr = await gh("GET", `/repos/${p.owner}/${p.repo}/pulls/${p.number}`, undefined, process.env.BOOK_TOKEN || undefined);
+    return pr.state === "open";
+  } catch (e) {
+    console.log(`::warning::no review job for ${url}: it cannot be read (${String(e.message).slice(0, 100)})`);
+    return false;
+  }
+}
+
 const claims = {};
 const wanted = new Set(queue.map((j) => j.job_id));
-for (const job of queue) {
+async function ensure(job) {
   let issue = byJob.get(job.job_id);
   if (!issue && !dryRun) {
     issue = await gh("POST", `/repos/${r.owner}/${r.repo}/issues`, {
       title: job.kind === "scout" ? `[scout] ${job.title}, from ${job.items[0]}`
+        : job.kind === "skill" ? `[skill] ${job.title}`
         : `[${job.kind}] ${job.title}${job.entry_title ? `: ${job.entry_title}` : ""}`,
       body: issueBody(job),
       labels: ["job", `job:${job.kind}`],
     });
     console.log(`opened #${issue.number} for ${job.job_id}`);
   }
-  if (!issue) { claims[job.job_id] = { issue: null, claim: null }; continue; }
+  if (!issue) { claims[job.job_id] = { issue: null, claim: null }; return; }
   // Keep the body current, so workers see the job's present priority.
   const body = issueBody(job);
   if (!dryRun && issue.body !== body) {
     await gh("PATCH", `/repos/${r.owner}/${r.repo}/issues/${issue.number}`, { body });
     console.log(`updated #${issue.number} (${job.job_id})`);
   }
-  const { state } = replay((await issueComments(r, issue.number)).filter((c) => !c.isBot), new Date());
+  // An issue nobody has commented on is open: no request needed.  (The bot's status comment
+  // only appears after a first command, so unclaimed jobs, which are most of them, cost nothing.)
+  const comments = issue.comments === 0 ? [] : await issueComments(r, issue.number);
+  const { state } = replay(comments.filter((c) => !c.isBot), new Date(), LEASE_HOURS, claimRule(job.kind, raw.reviewers));
   claims[job.job_id] = {
     issue: issue.number,
     claim: state.status === "open" ? null : { by: state.by, status: state.status, lease_expires: state.expires, pr: state.pr },
   };
+}
+for (const job of queue) await ensure(job);
+
+// A submitted entry gets a review job for its pull request, until that pull request is
+// merged or closed.
+const reviews = [];
+for (const job of reviewJobs(queue, claims)) {
+  if (!(await prOpen(job.pr))) continue;
+  reviews.push(job);
+  wanted.add(job.job_id);
+  await ensure(job);
 }
 
 // Jobs that left the queue (their entry moved on) are closed with a note.
@@ -101,4 +262,23 @@ for (const [jobId, issue] of byJob) {
 }
 
 fs.writeFileSync(path.join(ROOT, "claims.json"), JSON.stringify(claims, null, 2));
-console.log(`${queue.length} jobs; claims.json written`);
+// The jobs the records alone do not give (readers' reports, reviews), so the site's queue.json
+// lists them too.
+fs.writeFileSync(path.join(ROOT, "figures.json"), JSON.stringify(figureStatuses, null, 2));
+fs.writeFileSync(path.join(ROOT, "extra-jobs.json"), JSON.stringify([...reportQueue, ...skillQueue, ...reviews], null, 2));
+console.log(`${queue.length} jobs (${reportQueue.length} from readers' reports, ${skillQueue.length} skill update(s)) and ${reviews.length} review job(s); claims.json written`);
+
+// Entries transcribed and merged in their book repository get a listing pull request
+// (scripts/listing.mjs); after a volume's rights sign-off the sync merges them itself.
+// It needs the organization App's token: the workflow's own token cannot read private book
+// repositories, and a pull request it opens would not run the catalog's checks.
+if (!dryRun && process.env.BOOK_TOKEN) {
+  try {
+    await openListingPrs({
+      records: raw.records.map((x) => ({ ...x, text: fs.readFileSync(path.join(ROOT, x.file), "utf8") })),
+      org: raw.site?.book_org, catalog: r, checker: raw.site?.rights_checker, token: process.env.BOOK_TOKEN,
+    });
+  } catch (e) {
+    console.log(`::warning::listing pull requests: ${String(e.message).slice(0, 200)}`);
+  }
+}

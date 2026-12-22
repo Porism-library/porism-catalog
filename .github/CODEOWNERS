@@ -1,6 +1,0 @@
-# Records, scan sources and the schema all make public claims about rights,
-# so every change to them needs a maintainer's review.
-/books/        @znorwood2
-/sources.yml   @znorwood2
-/curated.yml   @znorwood2
-/schema/       @znorwood2

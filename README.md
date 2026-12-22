@@ -21,7 +21,7 @@ a few pages; two are wanted books with no scan yet. Nothing is listed, because n
 | `site.yml` | Site name, URL, repository and contact address. |
 | `scripts/` | Validation, the work queue, and the claim bot. |
 | `src/` | Site templates (Eleventy, Nunjucks) and the stylesheet. |
-| `.github/` | Request form, CODEOWNERS, and the workflows. |
+| `.github/` | Request form and the workflows (Maintainer review asks for a review on rights-bearing files). |
 
 ## Work locally
 
@@ -65,13 +65,122 @@ Workers claim jobs by commenting on the job's issue: `/claim`, `/renew` (at leas
 `/submit <pull request link>`. `scripts/claim-bot.mjs` replays the whole comment history on every comment, so the
 first claim in comment order always wins, and keeps one status comment naming the holder. A lease lasts 48 hours.
 
+### Review jobs and the merge
+
+An entry job ends when its worker comments `/submit` with the entry's pull request. From then on the queue holds a
+**review job** for that pull request (`<book>/<entry>/review`, made by `sync-jobs.mjs`, which runs at once after a
+submission), until the pull request is merged or closed. Only the accounts listed in `reviewers.yml` may claim it
+(anyone else's `/claim` is refused, so nobody can sit on a review job either): it reviews the transcription
+against the scan with a fresh session, corrects what it finds, pushes the corrections and the record of the review
+(`transcription/review/<entry>.yml`), and comments `/submit` with the pull request on the review job. A reviewer who
+cannot push to the transcriber's fork hands in a pull request of their own that holds the transcriber's commits.
+
+Nobody needs the right to merge. On a submitted review, `scripts/merge-bot.mjs` (in the Claims workflow, as the
+organization's GitHub App) merges the pull request when all of this holds, and otherwise says on the review job
+what is missing (`scripts/reviews.mjs`, `mergeDecision`):
+
+- the review job was handed in by an account in `reviewers.yml` (membership is by invitation, as in Tau Ceti,
+  whose merge queue counts only its reviewers team; adding a name is a pull request a maintainer merges);
+- it is the pull request the entry job handed in (or one that holds its commits), in the volume's own repository,
+  open, on the branch `entry/<entry>`, against the default branch, with no conflict;
+- every check on its last commit has passed, and at least one has run (the book repository's `check.yml`, which
+  runs the rules from the base branch on the pull request's files);
+- it changes nothing under `.github/` (those pull requests are merged by a maintainer, since the check
+  workflow runs from the pull request's own branch);
+- the review record is in it, for this entry, with its list of decisions.
+
+Commenting `/check` on the review job makes the bot look again. `site.yml` may set `review: {allow_self: false}`
+to refuse a review by the entry's own transcriber; it is allowed for now, since a review is a fresh session
+whoever runs it. A maintainer's worker still reviews and merges its own entries on the spot.
+
+### Readers' reports
+
+Every page of a published edition ends with a **Report a problem** link to its book repository's issue form
+(`.github/ISSUE_TEMPLATE/report.yml`); the link fills in the page and its entry (`xsl/porism-html.xsl`), and the
+catalog's book page has one per listed entry. Reports are issues labelled `report` in the book repository, so
+anyone with a GitHub account can file one, and the edition's repository must be public (it is, for Pages).
+At each sync, `scripts/reports.mjs` turns the open reports of every edition in the book organization into jobs:
+
+- a transcription error or a display problem: a **fix job** per entry, `<book>/<entry>/fix-<n>`;
+- a figure: a **figure job** per entry, `<book>/<entry>/figures-<n>`;
+
+where `n` is the oldest open report in the job. They come before every other job (priority 2000 and up), since
+the text is already listed. A report of "something else", one whose entry cannot be told, or one labelled
+`needs-person` waits for a maintainer; `not-planned`, `duplicate`, `invalid`, `wontfix` and `spam` are ignored.
+
+A fix job's worker checks every report against the scan, and opens one pull request from `fix/<entry>` that
+says `Fixes #n` for each report it corrected and `Closes #n` for each it found matches the original (the
+edition keeps the original's own mistakes). A submitted fix gets a review job (`<book>/<entry>/fix-<n>/review`,
+record `transcription/review/<entry>-fix-<n>.yml`) and the bot merges it as it does an entry; the merge closes
+the reports and the job leaves the queue. A figure job works the same way from the branch `figures/<entry>`, but its
+review happens inside the job (recorded in `figures.yml`), so it gets no separate review job. A report that arrives after the pull request was handed in starts a
+new job.
+
+### Figures jobs
+
+Entries keep each figure as a crop of the scan. Once every entry of a book is listed, the queue holds one
+**figures job** for the book (`<book>/figures`, `scripts/figures.mjs`) until each figure is settled: redrawn in
+PreFigure, or left as the crop after two tries or because it is no line drawing. The book repository's
+`figures.yml`, written by the worker, says where they stand (read by `sync-jobs.mjs` with the App's token);
+before it exists, the survey's figures, tables left out, give the count. Figures jobs have priority 0, so a ranked
+book's transcription comes first, and the worker takes entries before figures at equal priority. Figures never
+hold back an entry or a listing.
+
+The review is inside the job: a fresh agent compares each redraw with the crop, and the result is recorded in
+`figures.yml`. So a figures job gets no review job, and the bot merges only figures pull requests handed in by an
+account in `reviewers.yml`; anyone else's wait for a maintainer. On `/submit`, `scripts/figures-merge-bot.mjs` merges the pull
+request (branch `figures/redraw`) when its checks pass and every figure it marks as redrawn has a review with no
+must-fix finding, then closes the job; the next sync opens a fresh one if figures are left to try. A readers'
+report about a figure (`<book>/<entry>/figures-<n>`) is handled the same way from the branch `figures/<entry>`.
+The book template's `check_pr.py` lets a `figures/*` branch change an entry only inside its `<image>` elements,
+and its Pages and Release workflows install PreFigure (and `librsvg2-bin` for the PDF).
+
+### Skill lessons
+
+Every review leaves a record of what it found: the fixing agent's decisions in the book repository's
+`transcription/review/<entry>.yml` (each with a `cause`, and for a misread symbol the pair in `glyphs`), and what
+each figure's reviewer caught in `figures.yml` (`review.caught`). Each Monday the **Skill lessons** workflow
+(`scripts/sync-lessons.mjs`, no AI) reads those records from every worker edition and groups the decisions that
+share a cause: the same symbol misread, the same kind of false alarm from one reviewer, the same figure mistake.
+A pattern seen in at least three entries (or figures) becomes an issue labelled `skill-lesson`, with links to
+its examples and the files a change would go in; it is kept up to date each week, at most five new ones a run.
+Records written before decisions named a cause are grouped by a few phrases of their notes, and the issue says so.
+
+A maintainer labels a lesson `accepted` to queue a **skill job** (`skill/lesson-<n>`, priority 3000). Like review
+jobs, only accounts in `reviewers.yml` may claim it. The worker reads the examples, drafts the smallest change to
+the skill (the pdf-to-pretext skill, the worker's prompts, or its figure-redraw skill) and opens a pull request
+that closes the lesson. A person always merges it: no bot merges a skill change, because a wrong rule would
+quietly affect every later job. Closing a lesson as not planned drops it for good; one closed as done gets a
+comment if new examples keep arriving, which says whether the change worked.
+
+## Who approves what
+
+People approve two steps for now: a scout pull request (merging it adds the proposed records),
+and a volume's first listing (a pull request that names the rights checker and lists the
+entries transcribed so far; merging it is the volume's rights sign-off). Entries are listed as
+they merge: the catalog's hourly sync (`scripts/listing.mjs`) opens that first pull request,
+assigned to `site.yml`'s `rights_checker`, and after the sign-off lists each newly merged entry
+itself. A volume with entries still to come shows as "Partially listed".
+Everything between is done and merged by AI workers: the survey and
+its AI review, the book's first (pilot) entry and the conventions its review settles, every
+other entry, and the two AI reviews of each entry, whose fixes the worker checks on the page
+image before it merges. What an AI cannot settle becomes an issue labelled `question` in the
+book's repository, for a person to answer while the work goes on.
+
 ## Listing rules
 
 Enforced by `scripts/validate.mjs`:
 
 - An entry is listed only when an edition covering it is at least `ai-reviewed`, with the release it applies to and
   the AI reviewer named.
-- A listed volume needs a Wikidata id and a rights checker's name.
+- A listed volume needs a rights checker's name (`rights.checked_by`). The sign-off is a pull request that adds the
+  checker's GitHub login and `checked_on` date and sets the volume to `listed`; merging it is the sign-off. A Wikidata
+  id is recommended (it links the record to library metadata) but only warns when missing.
+- Before signing off, the checker looks at the volume's glyph sheet, `surveys/<id>-glyphs.png` (made by the worker
+  with the survey): each rule the transcription follows for look-alike glyphs (a and α, ≺ and <) beside the places
+  in the scan it was read from. A rule read the wrong way round is wrong all through the book, and this picture
+  is where it shows. The listing pull request should link or show it. (Not enforced: volumes surveyed before the
+  sheet existed have none.)
 - `us-public-domain-by-age` covers volumes published before the current year minus 95 (1931 in 2026, 1932 in
   2027). The cutoff is computed when the validator runs, so it moves each January 1 with no edits.
 
@@ -97,8 +206,42 @@ survey is merged, the **Book repositories** workflow (`scripts/book-repos.mjs`) 
 it with a README, `porism.yml` (which record it belongs to), the survey, and a PreTeXt skeleton
 (`scripts/book-skeleton.mjs`): a book whose every entry is its own file, `source/entries/<entry id>.ptx`,
 holding a placeholder until a worker transcribes it, so entry pull requests never touch each other. Workers then send each entry as a
-pull request to it; entry jobs in the queue name it as `repo`. New repositories are private unless the
-repository variable `BOOK_REPO_VISIBILITY` is `public`.
+pull request to it; entry jobs in the queue name it as `repo`. New repositories are public (set the
+repository variable `BOOK_REPO_VISIBILITY` to `private` to change that). For every public book repository
+the workflow also turns on GitHub Pages (source: GitHub Actions), starting one deploy when it does, and
+copies this repository's **Protect main** ruleset onto it: main cannot be deleted or force-pushed and
+changes only through pull requests, with the same people allowed to bypass, plus the App so later seeds
+can still add files. The merge bots only merge pull requests, so the ruleset does not stop them.
+
+Every book repository starts with its own checks and builds, copied from `scripts/book-template/` (the
+PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
+
+- `.github/workflows/check.yml` runs on every pull request (`pull_request`, since GitHub blocks
+  `pull_request_target` in public repositories by default from December 2026). It takes the rules from
+  the base branch's commit, and the merge bots refuse any pull request that changes `.github/`, so a pull
+  request cannot change its own rules and still be merged automatically: `.github/scripts/check_pr.py` (an `entry/<id>` or `fix/<id>` branch touches only that entry's
+  files; ids carry the entry's prefix; `main.ptx` changes only by added macros, none defined twice;
+  no elements that run code or embed other sites), then a build of the web edition.
+- `.github/workflows/pages.yml` builds the web edition and the PDF on GitHub's servers and publishes both;
+  the PDF is at `<pages url>/<book id>.pdf`, which is what an edition's `pdf` field should name.
+- `.github/workflows/release.yml` attaches the PDF to a GitHub Release when a tag `v*` is pushed. Tag the
+  commit a listing names as its reviewed release.
+- `.github/ISSUE_TEMPLATE/report.yml` is the readers' report form (see "Readers' reports").
+
+A seed never overwrites a file. To bring existing books up to date, the **template sync**
+(`.github/workflows/template-sync.yml`, `scripts/template-sync.mjs`) runs whenever the template changes on
+`main`, weekly, and by hand (Actions → Template sync → Run workflow, optionally for one book or as a dry
+run). It renders the template files for each book (the files above, `xsl/porism-*.xsl`, `project.ptx`,
+`publication/publication.ptx`, `.gitignore`; see `MANAGED_FILES` in `scripts/template.mjs`) and, for
+each repository that differs, opens or refreshes one pull request from the branch `template-sync`. A
+person merges it, since it changes `.github/`. The book's own web settings (chunking level, chapter
+section lists) are read from its `project.ptx` and `publication.ptx` and kept; entries, `main.ptx`,
+conventions, the survey and the README are never touched. Each repository records the template version
+its files came from in `.github/porism-template.yml` (catalog commit and git blob ids), so the next pull
+request can say which files the template changed and which were edited in the book repository and would
+be replaced. Set the repository variable `TEMPLATE_SYNC_REVIEWERS` (comma-separated logins) to have those
+people assigned and asked to review. A template change that alters book content (numbering, transcription
+rules) cannot be copied this way; it becomes re-review work for the workers.
 
 The workflow runs as an organization-owned GitHub App, because an Action's own token cannot create
 repositories. Until the App is set up it only prints what it would do. To set it up (an organization owner,
@@ -107,8 +250,13 @@ once):
 1. Open https://github.com/organizations/porism-library/settings/apps/new.
 2. **GitHub App name**: anything unique, e.g. "Porism Library Bot". **Homepage URL**: this repository's URL.
 3. Under **Webhook**, untick **Active**.
-4. Under **Repository permissions**, set **Administration** to *Read and write* and **Contents** to *Read and
-   write* (Metadata becomes read-only by itself). Leave everything else at *No access*.
+4. Under **Repository permissions**, set **Administration**, **Contents**, **Workflows**, **Pull requests**,
+   **Pages** and **Actions** to *Read and write*, and **Checks** to *Read-only* (Metadata becomes read-only by itself). Leave everything
+   else at *No access*. Pages and Actions let it turn on a new book's web edition and start its first deploy
+   (without them it warns, and a person does it in the book's settings). Workflows is what lets the App add the checks and builds below; without it the rest of
+   the seed still lands, with a warning. Pull requests and Checks are what let it merge a reviewed entry: it
+   reads the pull request's checks and merges it. After changing an App's permissions, an organization owner
+   must accept them (organization Settings, GitHub Apps, Configure), or the App keeps its old ones.
 5. **Where can this GitHub App be installed?**: *Only on this account*. Click **Create GitHub App**.
 6. On the App's page, note the **App ID**, then under **Private keys** click **Generate a private key**; a
    `.pem` file downloads.

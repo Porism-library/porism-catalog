@@ -1,0 +1,64 @@
+# Build the web edition and the PDF with the PreTeXt CLI, on GitHub's servers, and publish
+# both on GitHub Pages.  The PDF is served beside the HTML as __BOOK_ID__.pdf.
+name: Publish to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # PreFigure draws the figures redrawn from the scan (figures jobs); its labels are set
+      # with MathJax under Node.js, which `prefig init` installs.
+      - name: Install the PreTeXt CLI and PreFigure
+        run: |
+          pip install "pretext==__PRETEXT_VERSION__" "prefig==0.8.0"
+          prefig init
+      - name: Build the web target
+        run: pretext build web
+      # The PDF must never hold back the web edition: if LaTeX fails, the site is still published.
+      - name: Install TeX Live
+        continue-on-error: true
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends texlive-xetex texlive-latex-extra \
+            texlive-latex-recommended texlive-fonts-recommended texlive-science texlive-pictures lmodern fonts-lmodern \
+            librsvg2-bin
+      - name: Build the PDF
+        id: pdf
+        continue-on-error: true
+        run: |
+          pretext build print
+          cp output/print/main.pdf "output/web/__BOOK_ID__.pdf"
+      - name: Say so if there is no PDF
+        if: steps.pdf.outcome != 'success'
+        run: echo "::warning::The PDF did not build; the web edition is published without it."
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: output/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
