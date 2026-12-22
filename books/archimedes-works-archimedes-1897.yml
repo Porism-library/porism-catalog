@@ -86,7 +86,6 @@ contents:
   - id: works
     kind: part
     title: "The works of Archimedes"
-    pages: "unnumbered"
     status: wanted
   - id: sphere-cylinder-1
     kind: chapter
