@@ -10,6 +10,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Dated 1897 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: worksofarchimede00arch
@@ -18,7 +20,7 @@ scans:
     note: Wellesley College Library copy.
     quality: {gate: pass}
 survey: {done: true, issue: 95}
-status: scan-ready
+status: listed
 contents:
   - id: preface
     kind: front-matter
@@ -34,13 +36,13 @@ contents:
     kind: part
     title: "Introduction"
     pages: "xv"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
     title: "Archimedes"
     pages: "xv-xxii"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
@@ -87,7 +89,7 @@ contents:
     kind: part
     title: "The works of Archimedes"
     pages: "unnumbered"
-    status: wanted
+    status: listed
   - id: sphere-cylinder-1
     kind: chapter
     title: "On the sphere and cylinder, Book I"
@@ -153,4 +155,14 @@ contents:
     title: "The Cattle-problem"
     pages: "319-326"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/archimedes-works-archimedes-1897
+    html: https://porism-library.github.io/archimedes-works-archimedes-1897/
+    pdf: https://porism-library.github.io/archimedes-works-archimedes-1897/archimedes-works-archimedes-1897.pdf
+    made_with: worker
+    covers: [introduction, ch1, works]
+    review:
+      tier: ai-reviewed
+      release: "a81d62e"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-22"
