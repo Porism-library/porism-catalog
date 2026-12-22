@@ -17,7 +17,143 @@ scans:
     sha256: 6568600faf73728c2c93b4f583b74b6cd2788290c9c6d8c4eab69adbb1af499a
     pages: 516
     note: University of California Libraries copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 96}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-xii"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Perfect, multiply perfect, and amicable numbers"
+    pages: "3-50"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Formulas for the number and sum of divisors, problems of Fermat and Wallis"
+    pages: "51-58"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Fermat's and Wilson's theorems, generalizations and converses; symmetric functions of 1, 2, ..., p-1 modulo p"
+    pages: "59-103"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Residue of (u^(p-1)-1)/p modulo p"
+    pages: "105-112"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Euler's φ-function, generalizations, Farey series"
+    pages: "113-158"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Periodic decimal fractions; periodic fractions; factors of 10^n ± 1"
+    pages: "159-179"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Primitive roots, binomial congruences"
+    pages: "181-222"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Higher congruences"
+    pages: "223-262"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Divisibility of factorials and multinomial coefficients"
+    pages: "263-278"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Sum and number of divisors"
+    pages: "279-325"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Miscellaneous theorems on divisibility, greatest common divisor, least common multiple"
+    pages: "327-336"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Criteria for divisibility by a given number"
+    pages: "337-346"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Factor tables, lists of primes"
+    pages: "347-356"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Methods of factoring"
+    pages: "357-374"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "Fermat numbers F_n = 2^(2^n) + 1"
+    pages: "375-380"
+    status: wanted
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "Factors of a^n ± b^n"
+    pages: "381-391"
+    status: wanted
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Recurring series; Lucas' u_n, v_n"
+    pages: "393-411"
+    status: wanted
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Theory of prime numbers"
+    pages: "413-440"
+    status: wanted
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "Inversion of functions; Möbius' function μ(n); numerical integrals and derivatives"
+    pages: "441-451"
+    status: wanted
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "Properties of the digits of numbers"
+    pages: "453-465"
+    status: wanted
+  - id: author-index
+    kind: appendix
+    title: "Author index"
+    pages: "467-483"
+    status: wanted
+  - id: subject-index
+    kind: appendix
+    title: "Subject index"
+    pages: "484-486"
+    status: wanted
 editions: []
