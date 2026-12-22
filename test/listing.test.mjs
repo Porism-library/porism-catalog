@@ -1,8 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as yaml from "js-yaml";
-import { scoutApproval, openListingPrs, listingAction, newlyListable, listedText, fileEntries, listingBody, PLACEHOLDER } from "../scripts/listing.mjs";
+import { readAllEntries, scoutApproval, openListingPrs, listingAction, newlyListable, listedText, fileEntries, listingBody, PLACEHOLDER } from "../scripts/listing.mjs";
 import { enrich, buildQueue } from "../scripts/lib.mjs";
+import { entryElement, placeholder } from "../scripts/book-skeleton.mjs";
+import { blobSha } from "../scripts/template.mjs";
 
 const TEXT = `id: x-1900
 type: book
@@ -145,4 +147,34 @@ test("merging the scout pull request is the rights sign-off, if the rights check
   const r = yaml.load(listedText(text, yaml.load(text), { ...opts, ids: ["ch1"], checkedOn: "2026-12-20" }));
   assert.equal(r.rights.checked_on, "2026-12-20");
   assert.doesNotMatch(r.rights.evidence, /to be confirmed/);
+});
+
+test("reading a book's entries asks only for the file list and the entries that changed", async () => {
+  const record = { id: "x-1900", status: "in-progress", survey: { done: true }, contents: [
+    { id: "ch1", kind: "chapter", title: "One", status: "listed" },
+    { id: "ch2", kind: "chapter", title: "Two", status: "queued" },
+    { id: "ch3", kind: "chapter", title: "Three", status: "queued" },
+    { id: "ch4", kind: "chapter", title: "Four", status: "queued" },
+  ] };
+  const e = (id) => `source/entries/${id}.ptx`;
+  const tree = [
+    { type: "blob", path: e("ch1"), sha: "one" },
+    { type: "blob", path: e("ch2"), sha: "two" },
+    { type: "blob", path: e("ch3"), sha: blobSha(placeholder(record.contents[2], entryElement(record.contents[2]))) },
+  ];
+  const asked = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const p = String(url).replace(/^.*?\/repos\//, "");
+    asked.push(p);
+    if (p.startsWith("o/x-1900/git/trees/")) return new Response(JSON.stringify({ tree, truncated: false }));
+    if (p === "o/x-1900/git/blobs/two") return new Response(JSON.stringify({ content: Buffer.from("<chapter/>").toString("base64") }));
+    return new Response("no", { status: p.startsWith("o/gone") ? 404 : 403 });
+  };
+  try {
+    assert.deepEqual(await readAllEntries({ records: [{ data: record }], org: "o" }), { "x-1900": { ch2: "<chapter/>" } });
+    assert.equal(asked.length, 2);
+    assert.deepEqual(await readAllEntries({ records: [{ data: { ...record, id: "gone" } }], org: "o" }), {});
+    await assert.rejects(readAllEntries({ records: [{ data: { ...record, id: "limited" } }], org: "o" }), /403/);
+  } finally { globalThis.fetch = real; }
 });

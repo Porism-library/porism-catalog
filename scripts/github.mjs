@@ -36,6 +36,22 @@ export async function ghAll(path, token) {
   }
 }
 
+// Every file on a repository's default branch, { path: blob sha }, in one request.  null when
+// there is no such repository; {} when it has no commit yet.  Asking for files one by one used
+// up the App's hourly limit once the books had hundreds of entries.
+export async function repoFiles(repo, token) {
+  let t;
+  try {
+    t = await gh("GET", `/repos/${repo}/git/trees/HEAD?recursive=1`, undefined, token);
+  } catch (e) {
+    if (String(e.message).includes(": 409 ")) return {};
+    if (String(e.message).includes(": 404 ")) return null;
+    throw e;
+  }
+  if (t.truncated) throw new Error(`${repo}: its file list is too long for one request`);
+  return Object.fromEntries(t.tree.filter((f) => f.type === "blob").map((f) => [f.path, f.sha]));
+}
+
 export async function issueComments({ owner, repo }, number) {
   const all = await ghAll(`/repos/${owner}/${repo}/issues/${number}/comments`);
   return all.map((c) => ({ id: c.id, user: c.user.login, isBot: c.user.type === "Bot", body: c.body, created_at: c.created_at, updated_at: c.updated_at }));

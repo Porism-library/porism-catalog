@@ -6,8 +6,9 @@
 // as "Partially listed" on the site (scripts/lib.mjs enrich).
 // Runs from sync-jobs.mjs.  BOOK_TOKEN (the organization App) reads the book repositories and
 // opens the pull request, so the catalog's own checks run on it.
-import { entryElement } from "./book-skeleton.mjs";
-import { gh, ghAll } from "./github.mjs";
+import { entryElement, placeholder } from "./book-skeleton.mjs";
+import { blobSha } from "./template.mjs";
+import { gh, ghAll, repoFiles } from "./github.mjs";
 import * as yaml from "js-yaml";
 import fs from "node:fs";
 import path from "node:path";
@@ -141,19 +142,20 @@ export async function readAllEntries({ records, org, token }) {
   return out;
 }
 
-// Read the volume's entry files from its book repository; null when it has no repository yet.
-// A missing entry file is left out (that entry is not ready).
+// Read the volume's unlisted entry files from its book repository; null when it has no repository
+// yet.  An entry whose file is missing, or still the placeholder the catalog seeded, is left out
+// without being fetched (it is not ready).  A failure other than "not there" stops the run, so
+// that a hiccup on GitHub's side never reads as an entry still to be transcribed.
 async function readEntries(org, record, token) {
-  // Only a 404 means "not there": any other failure stops the run, so that a hiccup on GitHub's
-  // side never reads as an entry still to be transcribed and reopens its job.
-  const missing = (e) => { if (!String(e.message).includes(": 404 ")) throw e; };
-  try { await gh("GET", `/repos/${org}/${record.id}`, undefined, token); } catch (e) { missing(e); return null; }
+  const shas = await repoFiles(`${org}/${record.id}`, token);
+  if (!shas) return null;
+  const byId = Object.fromEntries(record.contents.map((e) => [e.id, e]));
   const files = {};
   for (const id of fileEntries(record)) {
-    try {
-      const f = await gh("GET", `/repos/${org}/${record.id}/contents/source/entries/${id}.ptx`, undefined, token);
-      files[id] = Buffer.from(f.content, "base64").toString("utf8");
-    } catch (e) { missing(e); }
+    const sha = shas[`source/entries/${id}.ptx`];
+    if (byId[id].status === "listed" || !sha || sha === blobSha(placeholder(byId[id], entryElement(byId[id])))) continue;
+    const f = await gh("GET", `/repos/${org}/${record.id}/git/blobs/${sha}`, undefined, token);
+    files[id] = Buffer.from(f.content, "base64").toString("utf8");
   }
   return files;
 }
