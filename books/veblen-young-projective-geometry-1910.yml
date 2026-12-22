@@ -115,9 +115,9 @@ editions:
     covers: [preface, introduction, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, index, notes-and-corrections]
     review:
       tier: ai-reviewed
-      release: "55c361d"
+      release: "9e10a90"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-21"
+      date: "2026-12-22"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/veblen-young-projective-geometry
     made_with: pdf-to-pretext
     covers: [ch1]
