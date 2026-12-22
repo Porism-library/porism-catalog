@@ -1,0 +1,482 @@
+book_id: whitehead-russell-principia-mathematica-v2-1927
+surveyed: '2026-12-22T20:09:54Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.355
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 5.07
+  tokens:
+  minutes: 7.8
+scan:
+  provider: internet-archive
+  provider_id: in.ernet.dli.2015.221192
+  file: 2015.221192.Principia-Mathematica.pdf
+  sha256: 353b6798f8290420f8e035f4826ba56d8d4af6f016eae092e76533abb9cb896f
+  bytes: 45442769
+  url: https://archive.org/download/in.ernet.dli.2015.221192/2015.221192.Principia-Mathematica.pdf
+ocr:
+  prose_pages: 541
+  median_prose_confidence: 91.5
+  weak_pages:
+    - 53
+    - 88
+    - 90
+    - 95
+    - 97
+    - 98
+    - 133
+    - 134
+    - 145
+    - 158
+    - 162
+    - 163
+    - 185
+    - 191
+    - 193
+    - 204
+    - 205
+    - 207
+    - 213
+    - 226
+    - 244
+    - 245
+    - 260
+    - 270
+    - 280
+    - 289
+    - 292
+    - 298
+    - 309
+    - 314
+    - 338
+    - 344
+    - 354
+    - 368
+    - 380
+    - 385
+    - 389
+    - 390
+    - 396
+    - 397
+    - 398
+    - 399
+    - 405
+    - 408
+    - 409
+    - 419
+    - 449
+    - 455
+    - 457
+    - 460
+    - 461
+    - 462
+    - 464
+    - 473
+    - 475
+    - 476
+    - 478
+    - 479
+    - 485
+    - 547
+    - 554
+    - 555
+    - 568
+    - 586
+    - 592
+    - 672
+    - 675
+    - 700
+    - 704
+    - 705
+    - 731
+    - 733
+    - 738
+    - 739
+    - 742
+    - 765
+    - 766
+checks:
+  facts:
+    page_numbers_found: 641 of 774
+    page_numbers_not_found:
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 11
+      - 12
+      - 13
+      - 17
+      - 21
+      - 22
+      - 25
+      - 26
+      - 27
+      - 30
+      - 32
+      - 33
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 40
+      - 47
+      - 49
+      - 54
+      - 59
+      - 65
+      - 71
+      - 77
+      - 86
+      - 87
+      - 93
+      - 99
+      - 108
+      - 114
+      - 120
+      - 129
+      - 137
+      - 141
+    conventions: 16
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: "no"
+    entries: 87
+    figures: 6
+    uncertain: 4
+  warnings:
+    - 'contents[73] (star-210): its title is not found near the top of PDF page 630 in the OCR text (match 0.63); check the start page'
+    - PDF pages 36-48 between prefatory-statement and star-100 belong to no entry
+    - PDF pages 99-107 between star-106 and star-110 belong to no entry
+    - PDF pages 217-222 between note-cardinal-correlators and star-118 belong to no entry
+    - PDF pages 327-333 between star-126 and star-150 belong to no entry
+    - PDF pages 373-376 between star-155 and star-160 belong to no entry
+    - PDF pages 427-434 between star-166 and star-170 belong to no entry
+    - PDF pages 494-497 between star-177 and star-180 belong to no entry
+    - PDF pages 531-537 between star-186 and star-200 belong to no entry
+    - PDF pages 627-629 between star-208 and star-210 belong to no entry
+    - PDF pages 723-727 between star-217 and star-230 belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: printed numbers; groups of dots; inverted commas as operators; dotted signs; ℵ₀; ≡ (equivalence) / = (identity, definition); ι (unit class) / 1 / i, t'
+pdf_pages: 786
+title_page: 7
+contents_pages: [9, 10]
+page_map:
+  - {pdf_first: 5, pdf_last: 36, printed_first: "i", style: roman}
+  - {pdf_first: 37, pdf_last: 778, printed_first: "1", style: arabic}
+contents:
+  - id: prefatory-statement
+    kind: front-matter
+    title: "Prefatory statement of symbolic conventions"
+    pages: "vii-xxxi"
+    pdf_pages: "11-35"
+    note: "Sections I-VII with roman numbers and titles (e.g. 'I. General observations on types', 'VII. Final working rule in arithmetic'). PDF 36 (p. xxxii) is blank."
+
+  # ---------------- PART III ----------------
+  - id: part3
+    kind: part
+    number: "III"
+    title: "Cardinal arithmetic"
+    pages: "1-3"
+    pdf_pages: "37-39"
+    note: "Part-title leaf (p. 1, verso p. 2 blank) and the 'Summary of Part III' (p. 3)."
+  - id: part3-section-a
+    kind: part
+    number: "A"
+    title: "Definition and logical properties of cardinal numbers"
+    pages: "4-12"
+    pdf_pages: "40-48"
+    note: "Section A of Part III: heading and 'Summary of Section A'."
+  - {id: star-100, kind: chapter, number: "*100", title: "Definition and elementary properties of cardinal numbers", pages: "13-17", pdf_pages: "49-53"}
+  - {id: star-101, kind: chapter, number: "*101", title: "On 0 and 1 and 2", pages: "18-22", pdf_pages: "54-58"}
+  - {id: star-102, kind: chapter, number: "*102", title: "On cardinal numbers of assigned types", pages: "23-34", pdf_pages: "59-70"}
+  - {id: star-103, kind: chapter, number: "*103", title: "Homogeneous cardinals", pages: "35-40", pdf_pages: "71-76"}
+  - {id: star-104, kind: chapter, number: "*104", title: "Ascending cardinals", pages: "41-49", pdf_pages: "77-85"}
+  - {id: star-105, kind: chapter, number: "*105", title: "Descending cardinals", pages: "50-56", pdf_pages: "86-92"}
+  - {id: star-106, kind: chapter, number: "*106", title: "Cardinals of relational types", pages: "57-62", pdf_pages: "93-98"}
+  - id: part3-section-b
+    kind: part
+    number: "B"
+    title: "Addition, multiplication and exponentiation"
+    pages: "63-71"
+    pdf_pages: "99-107"
+    note: "Section B of Part III: heading and 'Summary of Section B'."
+  - {id: star-110, kind: chapter, number: "*110", title: "The arithmetical sum of two classes and of two cardinals", pages: "72-83", pdf_pages: "108-119"}
+  - {id: star-111, kind: chapter, number: "*111", title: "Double similarity", pages: "84-92", pdf_pages: "120-128"}
+  - {id: star-112, kind: chapter, number: "*112", title: "The arithmetical sum of a class of classes", pages: "93-100", pdf_pages: "129-136"}
+  - {id: star-113, kind: chapter, number: "*113", title: "On the arithmetical product of two classes or of two cardinals", pages: "101-118", pdf_pages: "137-154"}
+  - {id: star-114, kind: chapter, number: "*114", title: "The arithmetical product of a class of classes", pages: "119-129", pdf_pages: "155-165"}
+  - {id: star-115, kind: chapter, number: "*115", title: "Multiplicative classes and arithmetical classes", pages: "130-137", pdf_pages: "166-173"}
+  - {id: star-116, kind: chapter, number: "*116", title: "Exponentiation", pages: "138-164", pdf_pages: "174-200"}
+  - {id: star-117, kind: chapter, number: "*117", title: "Greater and less", pages: "165-178", pdf_pages: "201-214"}
+  - id: note-cardinal-correlators
+    kind: appendix
+    title: "General note on cardinal correlators"
+    pages: "179-180"
+    pdf_pages: "215-216"
+    note: "Unnumbered note closing Section B of Part III; listed in the contents under *117. Kind 'appendix' only because it is a separate unnumbered part."
+  - id: part3-section-c
+    kind: part
+    number: "C"
+    title: "Finite and infinite"
+    pages: "181-186"
+    pdf_pages: "217-222"
+    note: "Section C of Part III: heading and 'Summary of Section C'."
+  - {id: star-118, kind: chapter, number: "*118", title: "Arithmetical substitution and uniform formal numbers", pages: "187-193", pdf_pages: "223-229"}
+  - {id: star-119, kind: chapter, number: "*119", title: "Subtraction", pages: "194-199", pdf_pages: "230-235"}
+  - {id: star-120, kind: chapter, number: "*120", title: "Inductive cardinals", pages: "200-225", pdf_pages: "236-261"}
+  - {id: star-121, kind: chapter, number: "*121", title: "Intervals", pages: "226-244", pdf_pages: "262-280"}
+  - {id: star-122, kind: chapter, number: "*122", title: "Progressions", pages: "245-259", pdf_pages: "281-295"}
+  - {id: star-123, kind: chapter, number: "*123", title: "ℵ₀", pages: "260-269", pdf_pages: "296-305", note: 'The title is the sign aleph with subscript 0 alone; in LaTeX $\aleph_0$.'}
+  - {id: star-124, kind: chapter, number: "*124", title: "Reflexive classes and cardinals", pages: "270-280", pdf_pages: "306-316"}
+  - {id: star-125, kind: chapter, number: "*125", title: "The axiom of infinity", pages: "281-284", pdf_pages: "317-320"}
+  - {id: star-126, kind: chapter, number: "*126", title: "On typically indefinite inductive cardinals", pages: "285-290", pdf_pages: "321-326", note: "Opens with 'Recapitulation of conventions and summary of *126'."}
+
+  # ---------------- PART IV ----------------
+  - id: part4
+    kind: part
+    number: "IV"
+    title: "Relation-arithmetic"
+    pages: "291-294"
+    pdf_pages: "327-330"
+    note: "Part-title leaf (p. 291, verso p. 292 blank) and 'Summary of Part IV' (pp. 293-294)."
+  - id: part4-section-a
+    kind: part
+    number: "A"
+    title: "Ordinal similarity and relation-numbers"
+    pages: "295-297"
+    pdf_pages: "331-333"
+    note: "Section A of Part IV: heading and 'Summary of Section A'."
+  - {id: star-150, kind: chapter, number: "*150", title: "Internal transformation of a relation", pages: "298-309", pdf_pages: "334-345"}
+  - {id: star-151, kind: chapter, number: "*151", title: "Ordinal similarity", pages: "310-319", pdf_pages: "346-355"}
+  - {id: star-152, kind: chapter, number: "*152", title: "Definition and elementary properties of relation-numbers", pages: "320-323", pdf_pages: "356-359"}
+  - {id: star-153, kind: chapter, number: "*153", title: "The relation-numbers 0r, 2r, and 1s", pages: "324-328", pdf_pages: "360-364", note: "Title in LaTeX: 'The relation-numbers $0_r$, $2_r$, and $1_s$'."}
+  - {id: star-154, kind: chapter, number: "*154", title: "Relation-numbers of assigned types", pages: "329-333", pdf_pages: "365-369"}
+  - {id: star-155, kind: chapter, number: "*155", title: "Homogeneous relation-numbers", pages: "334-336", pdf_pages: "370-372"}
+  - id: part4-section-b
+    kind: part
+    number: "B"
+    title: "Addition of relations, and the product of two relations"
+    pages: "337-340"
+    pdf_pages: "373-376"
+    note: "Section B of Part IV: heading and 'Summary of Section B'."
+  - {id: star-160, kind: chapter, number: "*160", title: "The sum of two relations", pages: "341-346", pdf_pages: "377-382"}
+  - {id: star-161, kind: chapter, number: "*161", title: "Addition of a term to a relation", pages: "347-351", pdf_pages: "383-387"}
+  - {id: star-162, kind: chapter, number: "*162", title: "The sum of the relations of a field", pages: "352-357", pdf_pages: "388-393"}
+  - {id: star-163, kind: chapter, number: "*163", title: "Relations of mutually exclusive relations", pages: "358-364", pdf_pages: "394-400"}
+  - {id: star-164, kind: chapter, number: "*164", title: "Double likeness", pages: "365-374", pdf_pages: "401-410"}
+  - {id: star-165, kind: chapter, number: "*165", title: "Relations of relations of couples", pages: "375-383", pdf_pages: "411-419"}
+  - {id: star-166, kind: chapter, number: "*166", title: "The product of two relations", pages: "384-390", pdf_pages: "420-426"}
+  - id: part4-section-c
+    kind: part
+    number: "C"
+    title: "The principle of first differences, and the multiplication and exponentiation of relations"
+    pages: "391-398"
+    pdf_pages: "427-434"
+    note: "Section C of Part IV: heading and 'Summary of Section C'."
+  - {id: star-170, kind: chapter, number: "*170", title: "On the relation of first differences among the sub-classes of a given class", pages: "399-410", pdf_pages: "435-446"}
+  - {id: star-171, kind: chapter, number: "*171", title: "The principle of first differences (continued)", pages: "411-415", pdf_pages: "447-451"}
+  - {id: star-172, kind: chapter, number: "*172", title: "The product of the relations of a field", pages: "416-429", pdf_pages: "452-465"}
+  - {id: star-173, kind: chapter, number: "*173", title: "The product of the relations of a field (continued)", pages: "430-433", pdf_pages: "466-469"}
+  - {id: star-174, kind: chapter, number: "*174", title: "The associative law of relational multiplication", pages: "434-443", pdf_pages: "470-479"}
+  - {id: star-176, kind: chapter, number: "*176", title: "Exponentiation", pages: "444-455", pdf_pages: "480-491", note: "There is no *175; the book goes from *174 to *176."}
+  - {id: star-177, kind: chapter, number: "*177", title: "Propositions connecting Pdf with products and powers", pages: "456-457", pdf_pages: "492-493", note: 'Title in LaTeX: Propositions connecting $P_{\mathrm{df}}$ with products and powers.'}
+  - id: part4-section-d
+    kind: part
+    number: "D"
+    title: "Arithmetic of relation-numbers"
+    pages: "458-461"
+    pdf_pages: "494-497"
+    note: "Section D of Part IV: heading and 'Summary of Section D'."
+  - {id: star-180, kind: chapter, number: "*180", title: "The sum of two relation-numbers", pages: "462-466", pdf_pages: "498-502"}
+  - {id: star-181, kind: chapter, number: "*181", title: "On the addition of unity to a relation-number", pages: "467-471", pdf_pages: "503-507"}
+  - {id: star-182, kind: chapter, number: "*182", title: "On separated relations", pages: "472-480", pdf_pages: "508-516"}
+  - {id: star-183, kind: chapter, number: "*183", title: "The sum of the relation-numbers of a field", pages: "481-485", pdf_pages: "517-521"}
+  - {id: star-184, kind: chapter, number: "*184", title: "The product of two relation-numbers", pages: "486-489", pdf_pages: "522-525"}
+  - {id: star-185, kind: chapter, number: "*185", title: "The product of the relation-numbers of a field", pages: "490-491", pdf_pages: "526-527"}
+  - {id: star-186, kind: chapter, number: "*186", title: "Powers of relation-numbers", pages: "492-494", pdf_pages: "528-530"}
+
+  # ---------------- PART V ----------------
+  - id: part5
+    kind: part
+    number: "V"
+    title: "Series"
+    pages: "495-499"
+    pdf_pages: "531-535"
+    note: "Part-title leaf (p. 495, verso p. 496 blank) and 'Summary of Part V' (pp. 497-499)."
+  - id: part5-section-a
+    kind: part
+    number: "A"
+    title: "General theory of series"
+    pages: "500-501"
+    pdf_pages: "536-537"
+    note: "Section A of Part V: heading and 'Summary of Section A'."
+  - {id: star-200, kind: chapter, number: "*200", title: "Relations contained in diversity", pages: "502-507", pdf_pages: "538-543"}
+  - {id: star-201, kind: chapter, number: "*201", title: "Transitive relations", pages: "508-515", pdf_pages: "544-551"}
+  - {id: star-202, kind: chapter, number: "*202", title: "Connected relations", pages: "516-528", pdf_pages: "552-564"}
+  - {id: star-204, kind: chapter, number: "*204", title: "Elementary properties of series", pages: "529-540", pdf_pages: "565-576", note: "There is no *203."}
+  - {id: star-205, kind: chapter, number: "*205", title: "Maximum and minimum points", pages: "541-558", pdf_pages: "577-594"}
+  - {id: star-206, kind: chapter, number: "*206", title: "Sequent points", pages: "559-574", pdf_pages: "595-610"}
+  - {id: star-207, kind: chapter, number: "*207", title: "Limits", pages: "575-584", pdf_pages: "611-620"}
+  - {id: star-208, kind: chapter, number: "*208", title: "The correlation of series", pages: "585-590", pdf_pages: "621-626"}
+  - id: part5-section-b
+    kind: part
+    number: "B"
+    title: "On sections, segments, stretches, and derivatives"
+    pages: "591-593"
+    pdf_pages: "627-629"
+    note: "Section B of Part V: heading and 'Summary of Section B'."
+  - {id: star-210, kind: chapter, number: "*210", title: "On series of classes generated by the relation of inclusion", pages: "594-602", pdf_pages: "630-638", note: "On the scan only the heading's last line, 'RELATION OF INCLUSION', shows; the first line is missing (see scan_problems). Title taken from the contents and running heads."}
+  - {id: star-211, kind: chapter, number: "*211", title: "On sections and segments", pages: "603-627", pdf_pages: "639-663"}
+  - {id: star-212, kind: chapter, number: "*212", title: "The series of segments", pages: "628-643", pdf_pages: "664-679"}
+  - {id: star-213, kind: chapter, number: "*213", title: "Sectional relations", pages: "644-658", pdf_pages: "680-694"}
+  - {id: star-214, kind: chapter, number: "*214", title: "Dedekindian relations", pages: "659-664", pdf_pages: "695-700"}
+  - {id: star-215, kind: chapter, number: "*215", title: "Stretches", pages: "665-673", pdf_pages: "701-709"}
+  - {id: star-216, kind: chapter, number: "*216", title: "Derivatives", pages: "674-682", pdf_pages: "710-718"}
+  - {id: star-217, kind: chapter, number: "*217", title: "On segments of sums and converses", pages: "683-686", pdf_pages: "719-722"}
+  - id: part5-section-c
+    kind: part
+    number: "C"
+    title: "On convergence, and the limits of functions"
+    pages: "687-691"
+    pdf_pages: "723-727"
+    note: "Section C of Part V: heading and 'Summary of Section C'."
+  - {id: star-230, kind: chapter, number: "*230", title: "On convergents", pages: "692-698", pdf_pages: "728-734"}
+  - {id: star-231, kind: chapter, number: "*231", title: "Limiting sections and ultimate oscillation of a function", pages: "699-707", pdf_pages: "735-743"}
+  - {id: star-232, kind: chapter, number: "*232", title: "On the oscillation of a function as the argument approaches a given limit", pages: "708-715", pdf_pages: "744-751"}
+  - {id: star-233, kind: chapter, number: "*233", title: "On the limits of functions", pages: "716-723", pdf_pages: "752-759"}
+  - {id: star-234, kind: chapter, number: "*234", title: "Continuity of functions", pages: "724-742", pdf_pages: "760-778", note: "Last text page p. 742 (PDF 778); PDF 779 is the printer's colophon, unnumbered."}
+
+notation:
+  - "Units are 'numbers' (*100, *101, ... *234), each with a heading '*NNN. TITLE' in capitals, then an italic 'Summary of *NNN.' in prose, then the numbered propositions. Numbers are not consecutive: there is no *107-*109, *127-*149, *156-*159, *167-*169, *175, *178-*179, *187-*199, *203, *209, *218-*229. Keep the printed star numbers (maintainer's decision)."
+  - "Propositions and definitions are numbered *NNN·d with a raised (centred) decimal point: *117·05, *120·4622, *163·441. Bold in the heading of each proposition. Several at once are cited with further raised points: *117·02·03, *126·121·122, *73·88. Cite as printed, with the star (a six-pointed asterisk) and the raised point (·), never a full stop."
+  - "Assertion sign ⊢ (LaTeX vdash) opens every proposition; definitions end with 'Df' (roman) set at the right. 'Dem.' (italic) opens a proof; proofs end '⊢ . (1) . (2) . ⊃ ⊢ . Prop'. References to earlier propositions in a proof stand in square brackets at the left margin ([*100·1]) or after the formula; references in round brackets inside square ones ('[(*117·01)]') mark a proposition that follows from a definition."
+  - "Numbered steps within a proof carry (1), (2), ... at the right margin and are cited as (1). Hypotheses: 'Hp' and 'Hp *234·52' (the hypothesis of that proposition). 'Transp', 'Syll', 'Comm', 'Fact', 'Exp', 'Imp' are names of logical principles, roman."
+  - "Dots as brackets: groups of dots (. : :. ::) are both brackets and 'and'; keep the exact number and kind of dots (catalog warning). OCR loses or doubles them everywhere; read them from the image."
+  - "Single and double inverted commas are operators: R‘y (the R of y) and R“β (the class of R's of members of β); never quotation marks. They are visibly heavier and set close to the letters (e.g. PDF 105, 'μ, ν ∈ NC . κ ∈ ν ∩ Cls excl‘μ'). Ordinary quotation marks also occur in the prose ('“α s̄m̄ β” stands for ...', PDF 105) and must stay quotation marks."
+  - "Roman abbreviations for constants, set upright: NC, Nc, N₀c, Nr, NR, Cls, Rel, excl, Cls excl, Rel²excl, Cnv, sm, smor, s̄m̄ (sm with a bar over it, 'permutations', PDF 105), Prod, Ser, trans, connex, Ded, Infin ax, Mult ax, NC induct, Cls induct, Prog, sect, min, max, seq, prec, lt, ltd, Df, Dem, Prop, Hp. Subscripts and superscripts on them matter: N₀c, Nc with suffixes (N_1c, Nc^ι), ×_c (cardinal product), +_c (cardinal sum), Cls², Rel², 1→1, Cls→1."
+  - "Greek letters: α, β, γ, δ, κ, λ, μ, ν, ρ, σ, φ, ψ in italic Greek; μ, ν usually cardinals or relation-numbers, α, β, γ classes, κ, λ classes of classes. Latin capitals P, Q, R, S, T, M, N italic for relations; x, y, z, w italic individuals."
+  - "Dotted signs differ from undotted ones (catalog warning): ∩̇, ∪̇, −̇, Λ̇, V̇, 1̇, 2̇, +̇ with a dot over them (relational analogues), e.g. dotted Λ in *163·4·41 on PDF 396. Relation letters carry small marks that change the meaning: arrows over letters (→ and ← over B, P, R: e.g. →B‘(P^Q), PDF 483), a breve/converse sign over a letter (S̆), limited-domain hooks (R↾α, R↿β ...), and suffixes (P_df, P_cl, P_lt). Read each from the image."
+  - "Cardinal and relation-number signs: ℵ₀ (*123, PDF 296), 0_r, 2_r, 1_s (*153). Arithmetical signs carry type suffixes: +_c, ×_c, ↓, ↑ for 'with type raised/lowered'. Arrows: → in 1→1, Cls→1; ↓ and ↑ in x↓y (ordinal couple) and α↓“β."
+  - "Prose: English of 1927, British spelling, kept as printed ('Schröder-Bernstein', 'analogue', German titles such as Grundlagen der Arithmetik in italic); italic for emphasis and for 'i.e.', 'e.g.', 'Dem.'. Footnotes are marked *, †, ‡ and set at the foot of the page."
+  - "Running heads: left pages 'NNN  PART-TITLE  [PART n', right pages 'SECTION X]  TITLE OF THE NUMBER  NNN'. The signature marks at the foot ('R & W II', '30—2') are printer's marks, not text."
+
+conventions:
+  - glyphs: "printed numbers"
+    rule: "Keep the printed star numbers (*120·4501, with the raised point) as printed, in place of PreTeXt numbering (maintainer's decision in the catalog note)."
+    settled: true
+  - glyphs: "groups of dots"
+    rule: "Groups of dots (. : :. ::) are brackets as well as 'and'; keep the exact count and arrangement as printed (catalog warning)."
+    settled: true
+  - glyphs: "inverted commas as operators"
+    rule: "The single and double inverted commas in R‘y and R“β are operators, not quotation marks (catalog warning); transcribe them with one fixed macro each, never as LaTeX quotes."
+    settled: true
+  - glyphs: "dotted signs"
+    rule: "Dotted signs (∩, ∪, −, Λ, V, 1, 2, + with a dot over them) differ from the undotted ones (catalog warning); small marks on relation letters (breve, arrows, limited-domain hooks) and subscripts change the meaning."
+    settled: true
+  - glyphs: "ε (membership) / ∈"
+    rule: "Membership is printed as a small Greek-style epsilon ε, lower than a capital and without the long bar of ∈; no other epsilon was seen. Transcribe as \\in."
+    latex: '\in'
+    reference_pdf_pages: [105, 203]
+    settled: true
+    crops:
+      - {pdf_page: 105, box: [195, 395, 345, 24], shows: '\mu, \nu \in \mathrm{NC} . \kappa \in \nu \cap \mathrm{Cls\,excl}`\mu . \supset . s`\kappa \in \mu \times_c \nu'}
+  - glyphs: "ν / v (and ∨)"
+    rule: "ν (Greek nu, the usual cardinal variable) is italic, with a rounded, curling right stroke; disjunction is a heavier upright v set between dots ('. v .'), transcribed \\vee. A Latin italic v was not seen in formulas."
+    latex: '\nu, \vee'
+    reference_pdf_pages: [203, 105]
+    settled: true
+    crops:
+      - {pdf_page: 203, box: [155, 515, 345, 26], shows: '\mu \geqslant \nu . = : \mu > \nu . \vee . \mu, \nu \in \mathrm{N_0C} . \mu = \mathrm{sm}``\nu'}
+  - glyphs: "α / a"
+    rule: "α (italic Greek alpha, a class) is a round closed bowl with a short tail at the right; prose a is an upright roman a. A Latin italic a was not found in the formulas checked; treat every alpha-shaped letter in a formula as α."
+    latex: '\alpha'
+    reference_pdf_pages: [40]
+    settled: true
+    crops:
+      - {pdf_page: 40, box: [425, 578, 140, 24], shows: 'a class \alpha consis'}
+  - glyphs: "κ / k"
+    rule: "κ (italic Greek kappa, a class of classes) has a short, compact form with no ascender; a Latin k has a tall ascender and was not seen in formulas."
+    latex: '\kappa'
+    reference_pdf_pages: [105]
+    settled: true
+    crops:
+      - {pdf_page: 105, box: [195, 395, 345, 24], shows: '\kappa \in \nu \cap \mathrm{Cls\,excl}`\mu'}
+  - glyphs: "> / ⩾ / < / ⩽"
+    rule: "Greater and less (*117) are printed as > and <; greater-or-equal and less-or-equal as ⩾ and ⩽, with a slanted lower bar parallel to the lower stroke. Transcribe as > < \\geqslant \\leqslant."
+    latex: '>, <, \geqslant, \leqslant'
+    reference_pdf_pages: [203]
+    settled: true
+    crops:
+      - {pdf_page: 203, box: [155, 381, 180, 24], shows: '\mu > \nu . = . (\exists \alpha, \beta) . \mu ='}
+      - {pdf_page: 203, box: [155, 515, 345, 26], shows: '\mu \geqslant \nu . = : \mu > \nu'}
+  - glyphs: "∃ (reversed E)"
+    rule: "The existential sign is a rotated/reversed E (Ǝ), as in (∃α, β) and ∃ ! Cl‘α; transcribe as \\exists, and E! (roman E with !) as \\mathrm{E}!."
+    latex: '\exists'
+    reference_pdf_pages: [203]
+    settled: true
+    crops:
+      - {pdf_page: 203, box: [155, 381, 180, 24], shows: '(\exists \alpha, \beta)'}
+  - glyphs: "⊃ (implication) / ⊂ (inclusion)"
+    rule: "Implication is the heavy horseshoe opening left (⊃) set between dots; class inclusion is the opposite curve (⊂, often printed with a short base like 'C' in OCR). Transcribe \\supset and \\subset."
+    latex: '\supset, \subset'
+    reference_pdf_pages: [105, 396]
+    settled: true
+    crops:
+      - {pdf_page: 105, box: [195, 395, 345, 24], shows: '. \supset . s`\kappa'}
+  - glyphs: "Λ / Λ̇ (dotted)"
+    rule: "The null class is a plain capital Λ; the null relation is Λ with a dot over it. Transcribe \\Lambda and \\dot{\\Lambda}."
+    latex: '\Lambda, \dot{\Lambda}'
+    reference_pdf_pages: [396]
+    settled: true
+    crops:
+      - {pdf_page: 396, box: [146, 164, 180, 26], shows: '\vdash . \dot{\Lambda}, P \downarrow P \in \mathrm{Rel^2\,excl}'}
+  - glyphs: "sm / s̄m̄"
+    rule: "'sm' (similar) is roman; with a bar over both letters it is a different sign (the class of correlators, *73·01). Transcribe \\mathrm{sm} and \\overline{\\mathrm{sm}}."
+    latex: '\mathrm{sm}, \overline{\mathrm{sm}}'
+    reference_pdf_pages: [105]
+    settled: true
+    crops:
+      - {pdf_page: 105, box: [78, 1028, 70, 22], shows: '\alpha\,\overline{\mathrm{sm}}\,\beta'}
+  - glyphs: "ℵ₀"
+    rule: "Hebrew aleph with subscript 0, in the heading and text of *123."
+    latex: '\aleph_0'
+    reference_pdf_pages: [296]
+    settled: true
+  - glyphs: "≡ (equivalence) / = (identity, definition)"
+    rule: "Material equivalence in propositions and proofs is a three-bar ≡ set between dots ('. ≡ .', e.g. *101·17 on PDF 55, *117·1 on PDF 203); identity and the definitional sign of a 'Df' line are a two-bar = ('⊢ . 1 = Nc‘ι‘x', *101·2; 'μ > ν . = . (∃α, β) ...', *117·01). The OCR gives both as '='; read the number of bars from the image. Transcribe as given under latex."
+    latex: '\equiv, ='
+    reference_pdf_pages: [55, 203]
+    settled: true
+  - glyphs: "ι (unit class) / 1 / i, t"
+    rule: "The small dotless italic Greek iota ι (unit class: ι‘x, ι‘0, ι“α) differs from the numeral 1 (the cardinal one, 1 ∈ NC, 1→1) and from Latin i or t; it stands before the inverted comma operator, as in '⊢ . 1 = Nc‘ι‘x' (*101·2) and 'NC − ι‘0' (*101·16) on PDF 55. The OCR reads it as 't' or 'l'. Transcribe as given under latex."
+    latex: '\iota, 1'
+    reference_pdf_pages: [55]
+    settled: true
+
+html_chunking: {level: 1, section_list: "no", section_numbers: printed, reason: "Each starred number (2-26 pages) is one page; numbers have no titled sections, only numbered propositions; the book numbers them straight through (*100-*234) and cites them that way."}
+figures:
+  - {entry: part3-section-b, pdf_page: 105, label: "", caption: "No label or caption. Boxes for classes κ1-κ4 (left) and λ1-λ4 (right) correlated by S1-S4, with curved arrows S above and below (p. 69)."}
+  - {entry: star-116, pdf_page: 183, label: "", caption: "No label or caption. Array of dots in rows and columns, classes enclosed in ovals, with labels for R, M and the classes (p. 147, illustrating *116·41)."}
+  - {entry: star-121, pdf_page: 272, label: "", caption: "No label or caption. Circle of points with arrows, a cyclic relation R (p. 236)."}
+  - {entry: part4-section-a, pdf_page: 331, label: "", caption: "No label or caption. Square diagram of two series P and Q and the correlator S, with arrows (p. 295)."}
+  - {entry: part4-section-c, pdf_page: 429, label: "", caption: "No label or caption. Grid of dots in rows with arrows, illustrating series of classes ordered by first differences (p. 393)."}
+  - {entry: star-176, pdf_page: 480, label: "", caption: "No label or caption. Two rows of dots, a1-a5 with arrow P and b1-b4 with arrow Q (p. 444)."}
+
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1-4 are library leaves (Osmania University Library cover, label and date slip) and blanks; not part of the book."}
+  - {pdf_page: 630, problem: "Heading of *210 is incomplete on the scan: a blank band stands where its first line ('*210. ON SERIES OF CLASSES GENERATED BY THE') should be; only 'RELATION OF INCLUSION' and 'Summary of *210.' show."}
+  - {pdf_page: 483, problem: "Running head (SECTION C] EXPONENTIATION 447) is cut through horizontally; the text below is intact."}
+  - {pdf_page: 779, problem: "Printer's colophon (Cambridge: printed by W. Lewis), unnumbered; PDF 780-786 are blank leaves/covers with no text."}
+  - {pdf_page: 49, problem: "Throughout the symbolic pages the Tesseract text layer is very poor (mean confidence often 30-50): dots, inverted commas, arrows, dotted signs and star numbers are lost or garbled. Read all formulas from the page images."}
+
+uncertain:
+  - {pdf_page: 630, what: "Whether the missing first heading line of *210 is a scanning or a printing defect; the title used comes from the contents (PDF 10) and the running heads."}
+  - {pdf_page: 183, what: "The labels inside the *116 figure were read only on a contact sheet; the figures job should read them on the page."}
+  - {pdf_page: 9, what: "Kind for the Section A/B/C/D summaries: written as kind 'part' with number 'A' etc. and a note naming their Part, since there is no 'section' kind."}
+  - {pdf_page: 215, what: "'General note on cardinal correlators' recorded as kind 'appendix' (unnumbered, at the end of Section B of Part III); it is not an appendix in the book's own terms."}
+
+summary: "Principia Mathematica, vol. II (2nd ed., Cambridge 1927), Parts III-V (cardinal arithmetic, relation-arithmetic, series): 87 entries (the prefatory statement, 3 parts, 10 section summaries, 72 starred numbers and the general note on cardinal correlators). Printed p. n is PDF n+36 throughout (pp. 1-742 = PDF 37-778; front matter i-xxxii = PDF 5-36); the scan is clean and complete, with one damaged heading (*210, PDF 630) and a weak OCR text layer on the symbolic pages."
