@@ -1,0 +1,24 @@
+id: mathematische-annalen-1918-v79-1-2
+type: journal-volume
+title: "Mathematische Annalen"
+periodical:
+  title: Mathematische Annalen
+  volume: '79'
+  issue: 1-2
+published: {year: 1918, place: Leipzig, publisher: B. G. Teubner}
+language: de
+subjects: ["41", "30", "28"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1918 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: sim_mathematische-annalen_1918_79_1-2
+    sha256: 825b28da687d9ad67d81df53fbb3c95542ee433489775dd55baa3e45656499b3
+    pages: 213
+    note: Internet Archive copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

@@ -1,0 +1,21 @@
+id: richardson-weather-prediction-by-1922
+type: book
+title: "Weather prediction by numerical process"
+authors: [Lewis F. Richardson]
+published: {year: 1922, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["86", "65"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1922 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: weatherpredictio00richrich
+    sha256: 5814ae4590c4beddfd1e3e5dabf000e09cc51a80b78dfd84ebd5aa8ceea0baba
+    pages: 258
+    note: University of California Libraries copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
