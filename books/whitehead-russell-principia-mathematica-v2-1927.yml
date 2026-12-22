@@ -30,12 +30,16 @@ contents:
     kind: part
     number: "III"
     title: "Cardinal arithmetic"
-    pages: "1-3"
+    pages: "1"
+    status: wanted
+  - id: part3-summary
+    kind: chapter
+    title: "Summary of Part III"
+    pages: "3"
     status: wanted
   - id: part3-section-a
-    kind: part
-    number: "A"
-    title: "Definition and logical properties of cardinal numbers"
+    kind: chapter
+    title: "Section A: Definition and logical properties of cardinal numbers"
     pages: "4-12"
     status: wanted
   - id: star-100
@@ -81,9 +85,8 @@ contents:
     pages: "57-62"
     status: wanted
   - id: part3-section-b
-    kind: part
-    number: "B"
-    title: "Addition, multiplication and exponentiation"
+    kind: chapter
+    title: "Section B: Addition, multiplication and exponentiation"
     pages: "63-71"
     status: wanted
   - id: star-110
@@ -135,14 +138,13 @@ contents:
     pages: "165-178"
     status: wanted
   - id: note-cardinal-correlators
-    kind: appendix
+    kind: chapter
     title: "General note on cardinal correlators"
     pages: "179-180"
     status: wanted
   - id: part3-section-c
-    kind: part
-    number: "C"
-    title: "Finite and infinite"
+    kind: chapter
+    title: "Section C: Finite and infinite"
     pages: "181-186"
     status: wanted
   - id: star-118
@@ -203,12 +205,16 @@ contents:
     kind: part
     number: "IV"
     title: "Relation-arithmetic"
-    pages: "291-294"
+    pages: "291"
+    status: wanted
+  - id: part4-summary
+    kind: chapter
+    title: "Summary of Part IV"
+    pages: "293-294"
     status: wanted
   - id: part4-section-a
-    kind: part
-    number: "A"
-    title: "Ordinal similarity and relation-numbers"
+    kind: chapter
+    title: "Section A: Ordinal similarity and relation-numbers"
     pages: "295-297"
     status: wanted
   - id: star-150
@@ -248,9 +254,8 @@ contents:
     pages: "334-336"
     status: wanted
   - id: part4-section-b
-    kind: part
-    number: "B"
-    title: "Addition of relations, and the product of two relations"
+    kind: chapter
+    title: "Section B: Addition of relations, and the product of two relations"
     pages: "337-340"
     status: wanted
   - id: star-160
@@ -296,9 +301,8 @@ contents:
     pages: "384-390"
     status: wanted
   - id: part4-section-c
-    kind: part
-    number: "C"
-    title: "The principle of first differences, and the multiplication and exponentiation of relations"
+    kind: chapter
+    title: "Section C: The principle of first differences, and the multiplication and exponentiation of relations"
     pages: "391-398"
     status: wanted
   - id: star-170
@@ -344,9 +348,8 @@ contents:
     pages: "456-457"
     status: wanted
   - id: part4-section-d
-    kind: part
-    number: "D"
-    title: "Arithmetic of relation-numbers"
+    kind: chapter
+    title: "Section D: Arithmetic of relation-numbers"
     pages: "458-461"
     status: wanted
   - id: star-180
@@ -395,12 +398,16 @@ contents:
     kind: part
     number: "V"
     title: "Series"
-    pages: "495-499"
+    pages: "495"
+    status: wanted
+  - id: part5-summary
+    kind: chapter
+    title: "Summary of Part V"
+    pages: "497-499"
     status: wanted
   - id: part5-section-a
-    kind: part
-    number: "A"
-    title: "General theory of series"
+    kind: chapter
+    title: "Section A: General theory of series"
     pages: "500-501"
     status: wanted
   - id: star-200
@@ -452,9 +459,8 @@ contents:
     pages: "585-590"
     status: wanted
   - id: part5-section-b
-    kind: part
-    number: "B"
-    title: "On sections, segments, stretches, and derivatives"
+    kind: chapter
+    title: "Section B: On sections, segments, stretches, and derivatives"
     pages: "591-593"
     status: wanted
   - id: star-210
@@ -506,9 +512,8 @@ contents:
     pages: "683-686"
     status: wanted
   - id: part5-section-c
-    kind: part
-    number: "C"
-    title: "On convergence, and the limits of functions"
+    kind: chapter
+    title: "Section C: On convergence, and the limits of functions"
     pages: "687-691"
     status: wanted
   - id: star-230

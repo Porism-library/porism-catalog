@@ -156,9 +156,12 @@ contents:
   - id: introduction
     kind: part
     title: "Introduction"
+    pdf_pages: "53"
+  - id: intro-opening
+    kind: chapter
+    title: "Introduction"
     pages: "1-3"
     pdf_pages: "53-55"
-    note: "Opening pages of the Introduction to the first edition, before Chapter I; the Introduction's three chapters follow."
   - id: intro-ch1
     kind: chapter
     number: "I"
@@ -182,16 +185,19 @@ contents:
     kind: part
     number: "I"
     title: "Mathematical Logic"
-    pages: "85-89"
-    pdf_pages: "137-141"
-    note: "Part half-title (p. 85, PDF 137), blank verso (PDF 138), then 'Summary of Part I' (pp. 87-89)."
+    pages: "85"
+    pdf_pages: "137"
+  - id: part-1-summary
+    kind: chapter
+    title: "Summary of Part I"
+    pages: "87-89"
+    pdf_pages: "139-141"
   - id: part-1-section-a
-    kind: part
-    number: "A"
-    title: "The Theory of Deduction"
+    kind: chapter
+    title: "Section A: The Theory of Deduction"
     pages: "90"
     pdf_pages: "142"
-    note: "Section A heading and its introductory text, one page."
+    note: "Section A heading and its introductory text, one page. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-1, kind: chapter, number: "*1", title: "Primitive Ideas and Propositions", pages: "91-97", pdf_pages: "143-149"}
   - {id: star-2, kind: chapter, number: "*2", title: "Immediate Consequences of the Primitive Propositions", pages: "98-108", pdf_pages: "150-160"}
   - {id: star-3, kind: chapter, number: "*3", title: "The Logical Product of Two Propositions", pages: "109-114", pdf_pages: "161-166"}
@@ -203,7 +209,7 @@ contents:
     title: "Extension of the Theory of Deduction from Lower to Higher Types of Propositions"
     pages: "127-137"
     pdf_pages: "179-189"
-    note: "Begins under the heading 'Section B. Theory of Apparent Variables' (Part I), which has no pages of its own."
+    note: "Begins under the heading 'Section B. Theory of Apparent Variables' (Part I), which has no pages of its own. The first page opens with the heading of Section B, Theory of Apparent Variables, which has no text of its own: keep that heading as the chapter's first line."
   - {id: star-10, kind: chapter, number: "*10", title: "Theory of Propositions Containing One Apparent Variable", pages: "138-150", pdf_pages: "190-202"}
   - {id: star-11, kind: chapter, number: "*11", title: "Theory of Two Apparent Variables", pages: "151-160", pdf_pages: "203-212"}
   - {id: star-12, kind: chapter, number: "*12", title: "The Hierarchy of Types and the Axiom of Reducibility", pages: "161-167", pdf_pages: "213-219"}
@@ -215,13 +221,18 @@ contents:
     title: "General Theory of Classes"
     pages: "187-199"
     pdf_pages: "239-251"
-    note: "Begins under the heading 'Section C. Classes and Relations' (Part I), which has no pages of its own."
+    note: "Begins under the heading 'Section C. Classes and Relations' (Part I), which has no pages of its own. The first page opens with the heading of Section C, Classes and Relations, which has no text of its own: keep that heading as the chapter's first line."
   - {id: star-21, kind: chapter, number: "*21", title: "General Theory of Relations", pages: "200-204", pdf_pages: "252-256"}
   - {id: star-22, kind: chapter, number: "*22", title: "Calculus of Classes", pages: "205-212", pdf_pages: "257-264"}
   - {id: star-23, kind: chapter, number: "*23", title: "Calculus of Relations", pages: "213-215", pdf_pages: "265-267"}
   - {id: star-24, kind: chapter, number: "*24", title: "The Universal Class, the Null Class, and the Existence of Classes", pages: "216-227", pdf_pages: "268-279"}
   - {id: star-25, kind: chapter, number: "*25", title: "The Universal Relation, the Null Relation, and the Existence of Relations", pages: "228-230", pdf_pages: "280-282"}
-  - {id: part-1-section-d, kind: part, number: "D", title: "Logic of Relations", pages: "231", pdf_pages: "283", note: "Section D heading and introductory paragraph, one page."}
+  - id: part-1-section-d
+    kind: chapter
+    title: "Section D: Logic of Relations"
+    pages: "231"
+    pdf_pages: "283"
+    note: "Section D heading and introductory paragraph, one page. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-30, kind: chapter, number: "*30", title: "Descriptive Functions", pages: "232-237", pdf_pages: "284-289"}
   - {id: star-31, kind: chapter, number: "*31", title: "Converses of Relations", pages: "238-241", pdf_pages: "290-293"}
   - {id: star-32, kind: chapter, number: "*32", title: "Referents and Relata of a Given Term with Respect to a Given Relation", pages: "242-246", pdf_pages: "294-298"}
@@ -232,7 +243,12 @@ contents:
   - {id: star-37, kind: chapter, number: "*37", title: "Plural Descriptive Functions", pages: "279-295", pdf_pages: "331-347"}
   - {id: star-38, kind: chapter, number: "*38", title: "Relations and Classes Derived from a Double Descriptive Function", pages: "296-298", pdf_pages: "348-350"}
   - {id: note-section-d, kind: chapter, title: "Note to Section D", pages: "299-301", pdf_pages: "351-353", note: "Unnumbered note closing Section D of Part I."}
-  - {id: part-1-section-e, kind: part, number: "E", title: "Products and Sums of Classes", pages: "302-303", pdf_pages: "354-355", note: "Section E heading and its summary."}
+  - id: part-1-section-e
+    kind: chapter
+    title: "Section E: Products and Sums of Classes"
+    pages: "302-303"
+    pdf_pages: "354-355"
+    note: "Section E heading and its summary. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-40, kind: chapter, number: "*40", title: "Products and Sums of Classes of Classes", pages: "304-314", pdf_pages: "356-366"}
   - {id: star-41, kind: chapter, number: "*41", title: "The Product and Sum of a Class of Relations", pages: "315-319", pdf_pages: "367-371"}
   - {id: star-42, kind: chapter, number: "*42", title: "Miscellaneous Propositions", pages: "320-323", pdf_pages: "372-375"}
@@ -241,10 +257,19 @@ contents:
     kind: part
     number: "II"
     title: "Prolegomena to Cardinal Arithmetic"
-    pages: "327-330"
-    pdf_pages: "379-382"
-    note: "Part half-title (p. 327, PDF 379), blank verso (PDF 380), then 'Summary of Part II' (pp. 329-330)."
-  - {id: part-2-section-a, kind: part, number: "A", title: "Unit Classes and Couples", pages: "331-332", pdf_pages: "383-384", note: "Section A heading and 'Summary of Section A'."}
+    pages: "327"
+    pdf_pages: "379"
+  - id: part-2-summary
+    kind: chapter
+    title: "Summary of Part II"
+    pages: "329-330"
+    pdf_pages: "381-382"
+  - id: part-2-section-a
+    kind: chapter
+    title: "Section A: Unit Classes and Couples"
+    pages: "331-332"
+    pdf_pages: "383-384"
+    note: "Section A heading and 'Summary of Section A'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-50, kind: chapter, number: "*50", title: "Identity and Diversity as Relations", pages: "333-339", pdf_pages: "385-391"}
   - {id: star-51, kind: chapter, number: "*51", title: "Unit Classes", pages: "340-346", pdf_pages: "392-398"}
   - {id: star-52, kind: chapter, number: "*52", title: "The Cardinal Number 1", pages: "347-351", pdf_pages: "399-403"}
@@ -252,20 +277,35 @@ contents:
   - {id: star-54, kind: chapter, number: "*54", title: "Cardinal Couples", pages: "359-365", pdf_pages: "411-417"}
   - {id: star-55, kind: chapter, number: "*55", title: "Ordinal Couples", pages: "366-376", pdf_pages: "418-428"}
   - {id: star-56, kind: chapter, number: "*56", title: "The Ordinal Number 2r", pages: "377-385", pdf_pages: "429-437", note: "The title's number is 2 with subscript r (written 2_r)."}
-  - {id: part-2-section-b, kind: part, number: "B", title: "Sub-Classes, Sub-Relations, and Relative Types", pages: "386-387", pdf_pages: "438-439", note: "Section B heading and its summary."}
+  - id: part-2-section-b
+    kind: chapter
+    title: "Section B: Sub-Classes, Sub-Relations, and Relative Types"
+    pages: "386-387"
+    pdf_pages: "438-439"
+    note: "Section B heading and its summary. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-60, kind: chapter, number: "*60", title: "The Sub-Classes of a Given Class", pages: "388-392", pdf_pages: "440-444"}
   - {id: star-61, kind: chapter, number: "*61", title: "The Sub-Relations of a Given Relation", pages: "393-394", pdf_pages: "445-446"}
   - {id: star-62, kind: chapter, number: "*62", title: "The Relation of Membership of a Class", pages: "395-399", pdf_pages: "447-451"}
   - {id: star-63, kind: chapter, number: "*63", title: "Relative Types of Classes", pages: "400-409", pdf_pages: "452-461"}
   - {id: star-64, kind: chapter, number: "*64", title: "Relative Types of Relations", pages: "410-414", pdf_pages: "462-466"}
   - {id: star-65, kind: chapter, number: "*65", title: "On the Typical Definition of Ambiguous Symbols", pages: "415-417", pdf_pages: "467-469"}
-  - {id: part-2-section-c, kind: part, number: "C", title: "One-Many, Many-One, and One-One Relations", pages: "418-419", pdf_pages: "470-471", note: "Section C heading and its summary."}
+  - id: part-2-section-c
+    kind: chapter
+    title: "Section C: One-Many, Many-One, and One-One Relations"
+    pages: "418-419"
+    pdf_pages: "470-471"
+    note: "Section C heading and its summary. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-70, kind: chapter, number: "*70", title: "Relations whose Classes of Referents and of Relata Belong to Given Classes", pages: "420-425", pdf_pages: "472-477"}
   - {id: star-71, kind: chapter, number: "*71", title: "One-Many, Many-One, and One-One Relations", pages: "426-440", pdf_pages: "478-492"}
   - {id: star-72, kind: chapter, number: "*72", title: "Miscellaneous Propositions Concerning One-Many, Many-One, and One-One Relations", pages: "441-454", pdf_pages: "493-506"}
   - {id: star-73, kind: chapter, number: "*73", title: "Similarity of Classes", pages: "455-467", pdf_pages: "507-519"}
   - {id: star-74, kind: chapter, number: "*74", title: "On One-Many and Many-One Relations with Limited Fields", pages: "468-477", pdf_pages: "520-529"}
-  - {id: part-2-section-d, kind: part, number: "D", title: "Selections", pages: "478-482", pdf_pages: "530-534", note: "Section D heading and its summary."}
+  - id: part-2-section-d
+    kind: chapter
+    title: "Section D: Selections"
+    pages: "478-482"
+    pdf_pages: "530-534"
+    note: "Section D heading and its summary. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-80, kind: chapter, number: "*80", title: "Elementary Properties of Selections", pages: "483-495", pdf_pages: "535-547"}
   - {id: star-81, kind: chapter, number: "*81", title: "Selections from Many-One Relations", pages: "496-500", pdf_pages: "548-552"}
   - {id: star-82, kind: chapter, number: "*82", title: "Selections from Relative Products", pages: "501-507", pdf_pages: "553-559"}
@@ -273,7 +313,12 @@ contents:
   - {id: star-84, kind: chapter, number: "*84", title: "Classes of Mutually Exclusive Classes", pages: "517-524", pdf_pages: "569-576"}
   - {id: star-85, kind: chapter, number: "*85", title: "Miscellaneous Propositions", pages: "525-535", pdf_pages: "577-587"}
   - {id: star-88, kind: chapter, number: "*88", title: "Conditions for the Existence of Selections", pages: "536-542", pdf_pages: "588-594"}
-  - {id: part-2-section-e, kind: part, number: "E", title: "Inductive Relations", pages: "543-548", pdf_pages: "595-600", note: "Section E heading and its summary."}
+  - id: part-2-section-e
+    kind: chapter
+    title: "Section E: Inductive Relations"
+    pages: "543-548"
+    pdf_pages: "595-600"
+    note: "Section E heading and its summary. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-90, kind: chapter, number: "*90", title: "On the Ancestral Relation", pages: "549-557", pdf_pages: "601-609"}
   - {id: star-91, kind: chapter, number: "*91", title: "On Powers of a Relation", pages: "558-572", pdf_pages: "610-624"}
   - {id: star-92, kind: chapter, number: "*92", title: "Powers of One-Many and Many-One Relations", pages: "573-578", pdf_pages: "625-630"}
@@ -336,9 +381,9 @@ conventions:
   - {glyphs: "‘ and “ (inverted commas)", rule: "The single inverted comma in R‘y and the double in R“β are operators ('the R of y', 'the Rs of members of β'), not quotation marks; keep them as one fixed macro each, raised after the relation letter.", latex: 'R\text{‘}y, R\text{“}\beta', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [495, 797, 90, 62], shows: 'R`y;\ R`S`y'}, {pdf_page: 720, box: [850, 494, 80, 34], shows: 'R``\beta'}]}
   - {glyphs: "R̆ / R→ / R← (marks over relation letters)", rule: "A breve over a capital is the converse (31·02 P̆); a right arrow over R (32·01) and a left arrow (32·02) are the referents and relata functions; the arrows extend the width of the letter. Never omit or swap them.", latex: '\breve{P}, \overrightarrow{R}, \overleftarrow{R}', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [495, 895, 70, 105], shows: '\breve{P};\ \overrightarrow{R};\ \overleftarrow{R}'}]}
   - {glyphs: "↿ / ↾ (limited domains)", rule: "α↿R (35·01) has the barb on the left, pointing up, before R; R↾β (35·02) has it on the right, after R. They are half-arrows, not brackets.", latex: '\upharpoonleft, \upharpoonright', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [850, 212, 110, 100], shows: '\alpha\upharpoonleft R;\ R\upharpoonright\beta;\ \alpha\upharpoonleft R\upharpoonright\beta'}]}
-  - {glyphs: "field-limiting bracket (36·01 P⫡α)", rule: "A bracket-like sign, a square bracket with a hooked foot, between P and α (relation with limited field). No standard LaTeX sign has this shape; a book macro must be chosen.", reference_pdf_pages: [720], settled: false, crops: [{pdf_page: 720, box: [850, 462, 80, 32], shows: 'P \,[\text{field-limit}]\, \alpha'}]}
-  - {glyphs: "♀-shaped sign of *38", rule: "*38 uses a sign shaped like the astronomical/female sign ♀ between or beside letters (x♀, ♀y, α♀y with a double inverted comma below in 38·03). Write with one macro; its exact LaTeX form is for a reviewer.", latex: '\female', reference_pdf_pages: [720, 348], settled: false, crops: [{pdf_page: 720, box: [850, 650, 80, 115], shows: 'x\female;\ \female y;\ \alpha\female y'}]}
-  - {glyphs: "D / reversed D / C / F", rule: "Domain D is an upright roman capital D; converse domain is the same letter reversed (Ɑ, bowl on the left); C (field) and F are italic capitals. Each is followed by an inverted comma: D‘R.", latex: '\mathrm{D}, \reflectbox{D}, C, F', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [495, 1085, 70, 140], shows: '\mathrm{D};\ \reflectbox{D};\ C;\ F'}]}
+  - {glyphs: "field-limiting bracket (36·01 P⫡α)", rule: "An upright stroke with a barb to the right at the top and another at the foot, between P and α (relation with limited field). Distinct from ↾ (barb at the top only) and ↿ (barb to the left). Use the book macro, already defined in main.ptx.", latex: 'P\fieldlim\alpha', reference_pdf_pages: [720, 348], settled: true, crops: [{pdf_page: 720, box: [850, 462, 80, 32], shows: 'P \,[\text{field-limit}]\, \alpha'}]}
+  - {glyphs: "♀-shaped sign of *38", rule: "*38 uses a sign shaped like the astronomical/female sign ♀ between or beside letters (x♀, ♀y, α♀y with a double inverted comma below in 38·03). It stands for any functional sign. Use the book macro, already defined in main.ptx; MathJax has no \\female.", latex: 'x\fsign, \fsign y', reference_pdf_pages: [720, 348], settled: true, crops: [{pdf_page: 720, box: [850, 650, 80, 115], shows: 'x\female;\ \female y;\ \alpha\female y'}]}
+  - {glyphs: "D / reversed D / C / F", rule: "Domain D is an upright roman capital D; converse domain is the same letter reversed (Ɑ, bowl on the left); C (field) and F are italic capitals. Each is followed by an inverted comma: D‘R. For the reversed D use the book macro, already defined in main.ptx; MathJax has no \\reflectbox.", latex: '\mathrm{D}, \convdom, C, F', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [495, 1085, 70, 140], shows: '\mathrm{D};\ \reflectbox{D};\ C;\ F'}]}
   - {glyphs: "φ / ψ", rule: "φ is an upright closed loop with a vertical stroke through it; ψ is a trident-like open fork with a long stem. Both function letters; x̂ (circumflex over a variable) forms abstracts.", latex: '\phi, \psi, \hat{x}', reference_pdf_pages: [228, 719], settled: true, crops: [{pdf_page: 719, box: [500, 893, 150, 36], shows: 'f\{\hat{x}\hat{y}\,\psi(x,y)\}'}]}
 html_chunking: {level: 1, section_list: titled, section_numbers: printed, reason: "each star number is a 2-17 page unit of numbered propositions with no titled sections; the Introduction chapters have titled sections, which get a list; numbers *1-*97 run straight through the volume and are cited that way"}
 figures:
@@ -359,6 +404,6 @@ uncertain:
   - {pdf_page: 137, what: "Part entries (part-1, part-2) include the part half-title and its blank verso together with the Part's Summary; the Section entries hold only the section heading and summary. Sections B and C of Part I have no pages of their own and are noted on star-9 and star-20."}
   - {pdf_page: 179, what: "Ids use 'star-N' after the book's own numbers rather than ch1, ch2, ..., since the maintainer keeps the printed star numbers."}
   - {pdf_page: 228, what: "Greek χ was not located for an x/χ comparison, and Greek ν was not located for a v/ν comparison; a transcriber who meets either should compare with the crops of x and v given here."}
-  - {pdf_page: 462, what: "The field-limiting bracket of *36 and the ♀ sign of *38 need a reviewer's choice of LaTeX macro (conventions marked settled: false)."}
+  - {pdf_page: 462, what: "The field-limiting bracket of *36 and the ♀ sign of *38 have book macros, \\fieldlim and \\fsign, defined in main.ptx."}
   - {pdf_page: 641, what: "Figure labels on PDF 641-642 were read from the text layer only; check exact labels on the image in the figures job."}
 summary: "Principia Mathematica, Volume I, second edition (1925), in the 1935 photographic reprint: preface, the Introduction to the Second Edition, the three-chapter Introduction, Parts I and II (star numbers *1-*97 with Part and Section summaries), Appendices A-C, and the List of Definitions. 85 entries; the scan is complete and clean, with printed page n on PDF page n+52 throughout and no missing or doubled pages, plus the dust jacket, covers and flyleaves outside the book."
