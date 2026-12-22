@@ -102,7 +102,7 @@ contents:
     number: "XII"
     title: "Conditions of permanent civilization"
     pages: "256-265"
-    status: wanted
+    status: listed
   - id: works-cited
     kind: appendix
     title: "Works cited"
@@ -118,7 +118,7 @@ editions:
     html: https://porism-library.github.io/fisher-genetical-theory-natural-1930/
     pdf: https://porism-library.github.io/fisher-genetical-theory-natural-1930/fisher-genetical-theory-natural-1930.pdf
     made_with: worker
-    covers: [ch1, ch10, ch11]
+    covers: [ch1, ch10, ch11, ch12]
     review:
       tier: ai-reviewed
       release: "f648b4a"
