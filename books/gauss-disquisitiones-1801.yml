@@ -25,7 +25,7 @@ contents:
     kind: front-matter
     title: "Serenissimo principi ac domino Carolo Guilielmo Ferdinando Brunovicensium ac Luneburgensium duci"
     pages: "[iii]-[vi]"
-    status: wanted
+    status: listed
   - id: praefatio
     kind: front-matter
     title: "Praefatio"
@@ -35,7 +35,7 @@ contents:
     kind: front-matter
     title: "Contenta"
     pages: "xiii-xviii"
-    status: wanted
+    status: listed
   - id: sectio1
     kind: chapter
     number: "Sectio Prima"
@@ -82,7 +82,7 @@ contents:
     kind: appendix
     title: "Additamenta"
     pages: "666-668"
-    status: wanted
+    status: listed
   - id: tabulae
     kind: appendix
     title: "Tabulae"
@@ -98,10 +98,10 @@ editions:
     html: https://porism-library.github.io/gauss-disquisitiones-1801/
     pdf: https://porism-library.github.io/gauss-disquisitiones-1801/gauss-disquisitiones-1801.pdf
     made_with: worker
-    covers: [sectio1]
+    covers: [dedicatio, contenta, sectio1, additamenta]
     review:
       tier: ai-reviewed
-      release: "a2ed322"
+      release: "ba699ae"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-22"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/gauss-disquisitiones
