@@ -96,7 +96,7 @@ contents:
     number: "XI"
     title: "The social selection of fertility"
     pages: "228-255"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
@@ -118,9 +118,9 @@ editions:
     html: https://porism-library.github.io/fisher-genetical-theory-natural-1930/
     pdf: https://porism-library.github.io/fisher-genetical-theory-natural-1930/fisher-genetical-theory-natural-1930.pdf
     made_with: worker
-    covers: [ch1, ch10]
+    covers: [ch1, ch10, ch11]
     review:
       tier: ai-reviewed
-      release: "cc1970b"
+      release: "f648b4a"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-22"
