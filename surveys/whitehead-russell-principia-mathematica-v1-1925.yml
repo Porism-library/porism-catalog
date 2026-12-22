@@ -1,0 +1,364 @@
+book_id: whitehead-russell-principia-mathematica-v1-1925
+surveyed: '2026-12-22T19:43:40Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.355
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 4.56
+  tokens:
+  minutes: 10.7
+scan:
+  provider: internet-archive
+  provider_id: principia-mathematica_202509
+  file: Principia mathematica.pdf
+  sha256: b14db6053db68601a5bbe62b4795f046a0a5dc5cb74199c53c9ea59a4c2fb29a
+  bytes: 236737459
+  url: https://archive.org/download/principia-mathematica_202509/Principia%20mathematica.pdf
+ocr:
+  prose_pages: 535
+  median_prose_confidence: 95.0
+  weak_pages:
+    - 306
+    - 324
+    - 345
+    - 358
+    - 370
+    - 442
+    - 465
+    - 466
+    - 473
+    - 481
+    - 488
+    - 489
+    - 542
+    - 546
+    - 549
+    - 550
+    - 565
+    - 566
+    - 573
+    - 580
+    - 583
+    - 590
+    - 591
+    - 594
+    - 605
+    - 606
+    - 650
+    - 666
+    - 667
+    - 671
+    - 672
+    - 673
+    - 678
+    - 681
+    - 683
+    - 685
+    - 703
+    - 707
+    - 709
+    - 723
+checks:
+  facts:
+    page_numbers_found: 592 of 720
+    page_numbers_not_found:
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 14
+      - 15
+      - 16
+      - 17
+      - 18
+      - 19
+      - 24
+      - 27
+      - 29
+      - 31
+      - 32
+      - 34
+      - 38
+      - 39
+      - 41
+      - 43
+      - 44
+      - 46
+      - 47
+      - 48
+      - 49
+      - 56
+      - 63
+      - 69
+      - 89
+      - 93
+      - 118
+      - 123
+      - 137
+      - 138
+      - 139
+      - 142
+      - 143
+      - 150
+      - 161
+    conventions: 19
+    conventions_unsettled: 2
+    html_chunking: 1
+    section_list: titled
+    entries: 85
+    figures: 5
+    uncertain: 6
+  warnings:
+    - 'contents[39] (star-41): its title is not found near the top of PDF page 367 in the OCR text (match 0.49); check the start page'
+    - 'contents[61] (star-72): its title is not found near the top of PDF page 493 in the OCR text (match 0.57); check the start page'
+    - PDF pages 15-17 between preface and alphabetical-list belong to no entry
+    - PDF pages 53-55 between introduction-second-edition and intro-ch1 belong to no entry
+    - PDF pages 137-142 between intro-ch3 and star-1 belong to no entry
+    - PDF pages 283-283 between star-25 and star-30 belong to no entry
+    - PDF pages 354-355 between note-section-d and star-40 belong to no entry
+    - PDF pages 379-384 between star-43 and star-50 belong to no entry
+    - PDF pages 438-439 between star-56 and star-60 belong to no entry
+    - PDF pages 470-471 between star-65 and star-70 belong to no entry
+    - PDF pages 530-534 between star-74 and star-80 belong to no entry
+    - PDF pages 595-600 between star-88 and star-90 belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: printed numbers'
+pdf_pages: 733
+title_page: 9
+contents_pages: [15, 16, 17]
+page_map:
+  # PDF 1-6: dust jacket front (1935 reprint), inside cover with bookplate, flyleaves; no number.
+  # Roman i-iv (half-title, its verso, title, title verso) carry no folio but are implied by v ff.
+  - {pdf_first: 7, pdf_last: 52, printed_first: "i", style: roman}
+  - {pdf_first: 53, pdf_last: 726, printed_first: "1", style: arabic}
+  # PDF 727-733: blank endpapers, inside back cover, dust-jacket flap advertisement; no number.
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-viii"
+    pdf_pages: "11-14"
+    note: "Preface to the first edition, signed A. N. W., B. R., Cambridge, November 1910."
+  - id: alphabetical-list
+    kind: front-matter
+    title: "Alphabetical List of Propositions Referred to by Names"
+    pages: "xii"
+    pdf_pages: "18"
+    note: "A two-column table (name, star number, formula)."
+  - id: introduction-second-edition
+    kind: front-matter
+    title: "Introduction to the Second Edition"
+    pages: "xiii-xlvi"
+    pdf_pages: "19-52"
+    note: "Numbered sections I-VII with titles; ends with a list of recent literature (PDF 51-52)."
+  - id: introduction
+    kind: part
+    title: "Introduction"
+    pages: "1-3"
+    pdf_pages: "53-55"
+    note: "Opening pages of the Introduction to the first edition, before Chapter I; the Introduction's three chapters follow."
+  - id: intro-ch1
+    kind: chapter
+    number: "I"
+    title: "Preliminary Explanations of Ideas and Notations"
+    pages: "4-36"
+    pdf_pages: "56-88"
+  - id: intro-ch2
+    kind: chapter
+    number: "II"
+    title: "The Theory of Logical Types"
+    pages: "37-65"
+    pdf_pages: "89-117"
+    note: "Sections numbered I-VIII with titles (e.g. 'I. The Vicious-Circle Principle')."
+  - id: intro-ch3
+    kind: chapter
+    number: "III"
+    title: "Incomplete Symbols"
+    pages: "66-84"
+    pdf_pages: "118-136"
+  - id: part-1
+    kind: part
+    number: "I"
+    title: "Mathematical Logic"
+    pages: "85-89"
+    pdf_pages: "137-141"
+    note: "Part half-title (p. 85, PDF 137), blank verso (PDF 138), then 'Summary of Part I' (pp. 87-89)."
+  - id: part-1-section-a
+    kind: part
+    number: "A"
+    title: "The Theory of Deduction"
+    pages: "90"
+    pdf_pages: "142"
+    note: "Section A heading and its introductory text, one page."
+  - {id: star-1, kind: chapter, number: "*1", title: "Primitive Ideas and Propositions", pages: "91-97", pdf_pages: "143-149"}
+  - {id: star-2, kind: chapter, number: "*2", title: "Immediate Consequences of the Primitive Propositions", pages: "98-108", pdf_pages: "150-160"}
+  - {id: star-3, kind: chapter, number: "*3", title: "The Logical Product of Two Propositions", pages: "109-114", pdf_pages: "161-166"}
+  - {id: star-4, kind: chapter, number: "*4", title: "Equivalence and Formal Rules", pages: "115-122", pdf_pages: "167-174"}
+  - {id: star-5, kind: chapter, number: "*5", title: "Miscellaneous Propositions", pages: "123-126", pdf_pages: "175-178"}
+  - id: star-9
+    kind: chapter
+    number: "*9"
+    title: "Extension of the Theory of Deduction from Lower to Higher Types of Propositions"
+    pages: "127-137"
+    pdf_pages: "179-189"
+    note: "Begins under the heading 'Section B. Theory of Apparent Variables' (Part I), which has no pages of its own."
+  - {id: star-10, kind: chapter, number: "*10", title: "Theory of Propositions Containing One Apparent Variable", pages: "138-150", pdf_pages: "190-202"}
+  - {id: star-11, kind: chapter, number: "*11", title: "Theory of Two Apparent Variables", pages: "151-160", pdf_pages: "203-212"}
+  - {id: star-12, kind: chapter, number: "*12", title: "The Hierarchy of Types and the Axiom of Reducibility", pages: "161-167", pdf_pages: "213-219"}
+  - {id: star-13, kind: chapter, number: "*13", title: "Identity", pages: "168-172", pdf_pages: "220-224"}
+  - {id: star-14, kind: chapter, number: "*14", title: "Descriptions", pages: "173-186", pdf_pages: "225-238"}
+  - id: star-20
+    kind: chapter
+    number: "*20"
+    title: "General Theory of Classes"
+    pages: "187-199"
+    pdf_pages: "239-251"
+    note: "Begins under the heading 'Section C. Classes and Relations' (Part I), which has no pages of its own."
+  - {id: star-21, kind: chapter, number: "*21", title: "General Theory of Relations", pages: "200-204", pdf_pages: "252-256"}
+  - {id: star-22, kind: chapter, number: "*22", title: "Calculus of Classes", pages: "205-212", pdf_pages: "257-264"}
+  - {id: star-23, kind: chapter, number: "*23", title: "Calculus of Relations", pages: "213-215", pdf_pages: "265-267"}
+  - {id: star-24, kind: chapter, number: "*24", title: "The Universal Class, the Null Class, and the Existence of Classes", pages: "216-227", pdf_pages: "268-279"}
+  - {id: star-25, kind: chapter, number: "*25", title: "The Universal Relation, the Null Relation, and the Existence of Relations", pages: "228-230", pdf_pages: "280-282"}
+  - {id: part-1-section-d, kind: part, number: "D", title: "Logic of Relations", pages: "231", pdf_pages: "283", note: "Section D heading and introductory paragraph, one page."}
+  - {id: star-30, kind: chapter, number: "*30", title: "Descriptive Functions", pages: "232-237", pdf_pages: "284-289"}
+  - {id: star-31, kind: chapter, number: "*31", title: "Converses of Relations", pages: "238-241", pdf_pages: "290-293"}
+  - {id: star-32, kind: chapter, number: "*32", title: "Referents and Relata of a Given Term with Respect to a Given Relation", pages: "242-246", pdf_pages: "294-298"}
+  - {id: star-33, kind: chapter, number: "*33", title: "Domains, Converse Domains, and Fields of Relations", pages: "247-255", pdf_pages: "299-307"}
+  - {id: star-34, kind: chapter, number: "*34", title: "The Relative Product of Two Relations", pages: "256-264", pdf_pages: "308-316"}
+  - {id: star-35, kind: chapter, number: "*35", title: "Relations with Limited Domains and Converse Domains", pages: "265-276", pdf_pages: "317-328"}
+  - {id: star-36, kind: chapter, number: "*36", title: "Relations with Limited Fields", pages: "277-278", pdf_pages: "329-330"}
+  - {id: star-37, kind: chapter, number: "*37", title: "Plural Descriptive Functions", pages: "279-295", pdf_pages: "331-347"}
+  - {id: star-38, kind: chapter, number: "*38", title: "Relations and Classes Derived from a Double Descriptive Function", pages: "296-298", pdf_pages: "348-350"}
+  - {id: note-section-d, kind: chapter, title: "Note to Section D", pages: "299-301", pdf_pages: "351-353", note: "Unnumbered note closing Section D of Part I."}
+  - {id: part-1-section-e, kind: part, number: "E", title: "Products and Sums of Classes", pages: "302-303", pdf_pages: "354-355", note: "Section E heading and its summary."}
+  - {id: star-40, kind: chapter, number: "*40", title: "Products and Sums of Classes of Classes", pages: "304-314", pdf_pages: "356-366"}
+  - {id: star-41, kind: chapter, number: "*41", title: "The Product and Sum of a Class of Relations", pages: "315-319", pdf_pages: "367-371"}
+  - {id: star-42, kind: chapter, number: "*42", title: "Miscellaneous Propositions", pages: "320-323", pdf_pages: "372-375"}
+  - {id: star-43, kind: chapter, number: "*43", title: "The Relations of a Relative Product to its Factors", pages: "324-326", pdf_pages: "376-378"}
+  - id: part-2
+    kind: part
+    number: "II"
+    title: "Prolegomena to Cardinal Arithmetic"
+    pages: "327-330"
+    pdf_pages: "379-382"
+    note: "Part half-title (p. 327, PDF 379), blank verso (PDF 380), then 'Summary of Part II' (pp. 329-330)."
+  - {id: part-2-section-a, kind: part, number: "A", title: "Unit Classes and Couples", pages: "331-332", pdf_pages: "383-384", note: "Section A heading and 'Summary of Section A'."}
+  - {id: star-50, kind: chapter, number: "*50", title: "Identity and Diversity as Relations", pages: "333-339", pdf_pages: "385-391"}
+  - {id: star-51, kind: chapter, number: "*51", title: "Unit Classes", pages: "340-346", pdf_pages: "392-398"}
+  - {id: star-52, kind: chapter, number: "*52", title: "The Cardinal Number 1", pages: "347-351", pdf_pages: "399-403"}
+  - {id: star-53, kind: chapter, number: "*53", title: "Miscellaneous Propositions Involving Unit Classes", pages: "352-358", pdf_pages: "404-410"}
+  - {id: star-54, kind: chapter, number: "*54", title: "Cardinal Couples", pages: "359-365", pdf_pages: "411-417"}
+  - {id: star-55, kind: chapter, number: "*55", title: "Ordinal Couples", pages: "366-376", pdf_pages: "418-428"}
+  - {id: star-56, kind: chapter, number: "*56", title: "The Ordinal Number 2r", pages: "377-385", pdf_pages: "429-437", note: "The title's number is 2 with subscript r (written 2_r)."}
+  - {id: part-2-section-b, kind: part, number: "B", title: "Sub-Classes, Sub-Relations, and Relative Types", pages: "386-387", pdf_pages: "438-439", note: "Section B heading and its summary."}
+  - {id: star-60, kind: chapter, number: "*60", title: "The Sub-Classes of a Given Class", pages: "388-392", pdf_pages: "440-444"}
+  - {id: star-61, kind: chapter, number: "*61", title: "The Sub-Relations of a Given Relation", pages: "393-394", pdf_pages: "445-446"}
+  - {id: star-62, kind: chapter, number: "*62", title: "The Relation of Membership of a Class", pages: "395-399", pdf_pages: "447-451"}
+  - {id: star-63, kind: chapter, number: "*63", title: "Relative Types of Classes", pages: "400-409", pdf_pages: "452-461"}
+  - {id: star-64, kind: chapter, number: "*64", title: "Relative Types of Relations", pages: "410-414", pdf_pages: "462-466"}
+  - {id: star-65, kind: chapter, number: "*65", title: "On the Typical Definition of Ambiguous Symbols", pages: "415-417", pdf_pages: "467-469"}
+  - {id: part-2-section-c, kind: part, number: "C", title: "One-Many, Many-One, and One-One Relations", pages: "418-419", pdf_pages: "470-471", note: "Section C heading and its summary."}
+  - {id: star-70, kind: chapter, number: "*70", title: "Relations whose Classes of Referents and of Relata Belong to Given Classes", pages: "420-425", pdf_pages: "472-477"}
+  - {id: star-71, kind: chapter, number: "*71", title: "One-Many, Many-One, and One-One Relations", pages: "426-440", pdf_pages: "478-492"}
+  - {id: star-72, kind: chapter, number: "*72", title: "Miscellaneous Propositions Concerning One-Many, Many-One, and One-One Relations", pages: "441-454", pdf_pages: "493-506"}
+  - {id: star-73, kind: chapter, number: "*73", title: "Similarity of Classes", pages: "455-467", pdf_pages: "507-519"}
+  - {id: star-74, kind: chapter, number: "*74", title: "On One-Many and Many-One Relations with Limited Fields", pages: "468-477", pdf_pages: "520-529"}
+  - {id: part-2-section-d, kind: part, number: "D", title: "Selections", pages: "478-482", pdf_pages: "530-534", note: "Section D heading and its summary."}
+  - {id: star-80, kind: chapter, number: "*80", title: "Elementary Properties of Selections", pages: "483-495", pdf_pages: "535-547"}
+  - {id: star-81, kind: chapter, number: "*81", title: "Selections from Many-One Relations", pages: "496-500", pdf_pages: "548-552"}
+  - {id: star-82, kind: chapter, number: "*82", title: "Selections from Relative Products", pages: "501-507", pdf_pages: "553-559"}
+  - {id: star-83, kind: chapter, number: "*83", title: "Selections from Classes of Classes", pages: "508-516", pdf_pages: "560-568"}
+  - {id: star-84, kind: chapter, number: "*84", title: "Classes of Mutually Exclusive Classes", pages: "517-524", pdf_pages: "569-576"}
+  - {id: star-85, kind: chapter, number: "*85", title: "Miscellaneous Propositions", pages: "525-535", pdf_pages: "577-587"}
+  - {id: star-88, kind: chapter, number: "*88", title: "Conditions for the Existence of Selections", pages: "536-542", pdf_pages: "588-594"}
+  - {id: part-2-section-e, kind: part, number: "E", title: "Inductive Relations", pages: "543-548", pdf_pages: "595-600", note: "Section E heading and its summary."}
+  - {id: star-90, kind: chapter, number: "*90", title: "On the Ancestral Relation", pages: "549-557", pdf_pages: "601-609"}
+  - {id: star-91, kind: chapter, number: "*91", title: "On Powers of a Relation", pages: "558-572", pdf_pages: "610-624"}
+  - {id: star-92, kind: chapter, number: "*92", title: "Powers of One-Many and Many-One Relations", pages: "573-578", pdf_pages: "625-630"}
+  - {id: star-93, kind: chapter, number: "*93", title: "Inductive Analysis of the Field of a Relation", pages: "579-587", pdf_pages: "631-639"}
+  - {id: star-94, kind: chapter, number: "*94", title: "On Powers of Relative Products", pages: "588-595", pdf_pages: "640-647"}
+  - {id: star-95, kind: chapter, number: "*95", title: "On the Equi-factor Relation", pages: "596-606", pdf_pages: "648-658"}
+  - {id: star-96, kind: chapter, number: "*96", title: "On the Posterity of a Term", pages: "607-622", pdf_pages: "659-674"}
+  - {id: star-97, kind: chapter, number: "*97", title: "Analysis of the Field of a Relation into Families", pages: "623-634", pdf_pages: "675-686"}
+  - id: appendix-a
+    kind: appendix
+    number: "A"
+    title: "*8. The Theory of Deduction for Propositions Containing Apparent Variables"
+    pages: "635-649"
+    pdf_pages: "687-701"
+    note: "New in the second edition; replaces *9."
+  - id: appendix-b
+    kind: appendix
+    number: "B"
+    title: "*89. Mathematical Induction"
+    pages: "650-658"
+    pdf_pages: "702-710"
+    note: "New in the second edition."
+  - id: appendix-c
+    kind: appendix
+    number: "C"
+    title: "Truth-Functions and Others"
+    pages: "659-666"
+    pdf_pages: "711-718"
+    note: "New in the second edition."
+  - id: list-of-definitions
+    kind: appendix
+    title: "List of Definitions"
+    pages: "667-674"
+    pdf_pages: "719-726"
+    note: "Two-column table of definition numbers and the sign defined, covering all three volumes; ends with the printer's imprint (PDF 726)."
+notation:
+  - "The body is divided into 'numbers' headed by a star: *1, *2, ... *97 (asterisk-like star before the number). Propositions are numbered with a raised point: *2·01, *14·101, *120·4501. Keep the printed numbers (maintainer's decision); cite them as printed, e.g. '*4·2 . (*14·01)'."
+  - "Each number opens with an italic 'Summary of *N.' and continues with numbered propositions, each a display line '*2·01. ⊢ : p ⊃ ∼p . ⊃ . ∼p'; definitions end in 'Df', primitive propositions in 'Pp'. References to earlier propositions sit in square brackets at the right, e.g. [*4·2 . (*14·02)]."
+  - "Proofs start with italic 'Dem.' and are laid out as aligned lines, each beginning with ⊢ and often numbered (1), (2), ... at the right margin; the last line ends with '⊃⊢ . Prop'. Hint brackets at the left give the justification, e.g. '[Taut p/q]' as a fraction-like substitution, '[(1).(*1·01)]'."
+  - "Dots are brackets: . : :. :: (and groups of more) mark scope by their count, and a single dot also means 'and'. Keep the exact count and spacing of every dot group (see PDF 152, 228)."
+  - "Signs of Part I: ⊢ assertion; ∼ negation; v disjunction (an upright bold v, not ∨ shape of modern fonts); ⊃ implication (horseshoe opening left); ≡ equivalence; ⊃ₓ, ≡ₓ, ⊃_{x,y} with subscript variables; (x) universal quantifier in parentheses; (∃x) with a reversed (rotated) E; E! existence of a description; (℩x)(φx) description with an inverted iota; x̂, ŷ circumflexed variables for class and relation abstracts (φx̂, x̂ŷ ψ(x,y)); φ!x predicative functions with '!'."
+  - "Classes and relations: ε membership (small Greek epsilon); Cls, Rel, Cnv, sg, gs, D (domain), reversed D (converse domain), C (field), Nc, sm, Cl, 1→1, 1→Cls, Cls→1 in roman or as printed; α, β, γ classes, κ, λ, μ classes of classes, P, Q, R, S, T relations; R‘y (single inverted comma = 'the R of y') and R“β (double inverted comma) are operators, not quotation marks; R|S relative product; R² powers; R_* ancestral, R_ε, R_* with subscripts as printed."
+  - "Dotted signs are distinct from undotted ones: ∩̇ ∪̇ −̇ ⋐ (⊂ with dot) for relations, V̇ Λ̇ ∃̇!, ṗ ṡ (41·01-02), 2̇ (56·01). Marks over relation letters change the meaning: breve R̆ (converse), right arrow R→ and left arrow R← (32·01-02); limited domains α↿R, R↾β, α↾R↾β (*35), α↑β (35·04), x↓y (55·01), the field-limiting bracket P⫡α (36·01), the sign x♀, ♀y, α♀y of *38. See List of Definitions PDF 719-726 for every sign."
+  - "Fonts: italic Latin letters for variables (p, q, r propositions; x, y, z individuals; a, b, c constants); Greek for classes (α, β ...) and functions (φ, ψ, χ, θ, f, g); upright roman for defined constants (Cls, Rel, Cnv, Nc, Df, Pp, Prop, Dem.). Abbreviated proposition names (Taut, Add, Perm, Sum, Assoc, Syll, Comm, Transp, Imp, Exp, Fact, Comp, Abs, Id) are set in roman; their table is on PDF 18."
+  - "Prose: British spelling of the 1910s-20s ('symbolised', 'systematising' beside 'generalization'; 'premisses'; keep the spelling as printed), Latin abbreviations in italics (i.e., e.g., primâ facie, viz.); footnotes are marked with * † ‡ § per page."
+  - "Running heads: verso 'NN  MATHEMATICAL LOGIC  [PART I' or 'PROLEGOMENA TO CARDINAL ARITHMETIC  [PART II'; recto 'SECTION X]  short title of the number  NN'. In the Introduction, recto heads carry the chapter number '[CHAP.' / 'I]'. Do not transcribe running heads."
+conventions:
+  - {glyphs: "printed numbers", rule: "Keep the printed star numbers with the raised point (*120·4501) as printed, in place of PreTeXt numbering (maintainer's decision).", settled: true}
+  - {glyphs: "dot groups", rule: "Groups of dots (. : :. :: and longer) are brackets as well as 'and'; keep the exact count of each group and do not normalise them (maintainer's warning, confirmed on PDF 152 and 228).", latex: '\mathpunct{.}, :, :., ::', reference_pdf_pages: [152, 228], settled: true, crops: [{pdf_page: 152, box: [630, 350, 280, 40], shows: '\vdash : \sim p \vee \sim p \,.\supset.\, \sim p'}]}
+  - {glyphs: "a / α", rule: "Italic a has a closed bowl with a hooked top stroke and a tail at the right foot; α is a rounder open loop whose right stroke crosses and ends in a flick, with no top hook. a is a constant individual, α a class variable.", latex: 'a, \alpha', reference_pdf_pages: [719], settled: true, crops: [{pdf_page: 719, box: [500, 927, 150, 34], shows: 'a\{\phi!(\hat{x},\hat{y})\}b'}, {pdf_page: 719, box: [500, 724, 120, 32], shows: '(\alpha).f\alpha'}]}
+  - {glyphs: "ε (membership) / ∈", rule: "Membership is printed as a small lunate Greek epsilon ε, lower than x-height letters; the book has no separate ∈ sign and uses ε only for membership (also as a subscript in R_ε, 37·02). Write it as one fixed macro everywhere.", latex: '\in', reference_pdf_pages: [719, 720], settled: true, crops: [{pdf_page: 719, box: [500, 625, 100, 36], shows: 'x, y \in \alpha'}]}
+  - {glyphs: "ι / ℩", rule: "Upright small iota ι (51·01, unit class ι‘x) is a short stroke without a dot; the description sign is an inverted iota ℩, with its hook at the top, used only as (℩x)(φx).", latex: '\iota, \text{℩}', reference_pdf_pages: [719, 720, 228], settled: true, crops: [{pdf_page: 719, box: [500, 360, 140, 34], shows: '[(℩x)(\phi x)]\,.\,\psi'}, {pdf_page: 720, box: [840, 1016, 40, 28], shows: '\iota'}]}
+  - {glyphs: "I / ι / 1", rule: "Three look-alikes printed one above another in the List of Definitions: italic capital I (50·01, the identity relation) is slanted with serifs at both ends; small iota ι (51·01, unit class, ι‘x) is a short slanted stroke of x-height with a curled foot and no dot; the numeral 1 (52·01, the cardinal number 1) is upright, full figure height, with a flag at the top and a flat serifed foot. Read each by slant, height and serifs; they mean different things ('ι‘x ε 1').", latex: 'I, \iota, 1', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [840, 948, 40, 28], shows: 'I'}, {pdf_page: 720, box: [840, 1016, 40, 28], shows: '\iota'}, {pdf_page: 720, box: [840, 1046, 40, 30], shows: '1'}]}
+  - {glyphs: "| / ‖", rule: "A single vertical bar between relations is the relative product R|S (34·01); a double bar is R‖S (43·01), a different sign. Count the strokes; never merge ‖ into |.", latex: 'R|S, R\Vert S', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [492, 1232, 70, 32], shows: 'R|S'}, {pdf_page: 720, box: [840, 906, 70, 32], shows: 'R\Vert S'}]}
+  - {glyphs: "κ / k", rule: "κ (classes of classes, p‘κ, s‘κ, R‘‘‘κ) is a small Greek kappa without ascender; an italic k with ascender was not seen in formulas.", latex: '\kappa', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [850, 772, 70, 32], shows: 'p`\kappa'}]}
+  - {glyphs: "v (disjunction) / ν", rule: "Disjunction is a heavy upright roman v set between spaces (p v q); write it as \\vee. A Greek ν was not located in this volume for comparison.", latex: '\vee', reference_pdf_pages: [152, 719], settled: true, crops: [{pdf_page: 152, box: [630, 350, 280, 40], shows: '\vdash : \sim p \vee \sim p \,.\supset.\, \sim p'}]}
+  - {glyphs: "⊃ / ⊂", rule: "⊃ (implication, opening left) and ⊂ (inclusion of classes, opening right) are mirror horseshoes of the same weight; read by the side the opening faces.", latex: '\supset, \subset', reference_pdf_pages: [719], settled: true, crops: [{pdf_page: 719, box: [150, 340, 70, 32], shows: 'p \supset q'}, {pdf_page: 719, box: [500, 1240, 70, 32], shows: '\alpha \subset \beta'}]}
+  - {glyphs: "dotted ∩̇ ∪̇ ⊂̇ −̇ V̇ Λ̇ ∃̇! / undotted", rule: "Signs for relations carry a dot over (∩̇, ∪̇, −̇, V̇, Λ̇, ∃̇) or inside (⊂ with a dot, 23·01) the class sign; the dot is small but always present and changes the meaning. Never drop it.", latex: '\dot\cap, \dot\cup, \mathrel{\dot\subset}, \dot{-}, \dot{V}, \dot\Lambda, \dot\exists', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [495, 325, 130, 95], shows: '\alpha\cup\beta\cup\gamma;\ R \mathrel{\dot\subset} S;\ R \mathbin{\dot\cap} S'}, {pdf_page: 720, box: [495, 597, 90, 170], shows: 'V;\ \Lambda;\ \exists!\alpha;\ \dot V;\ \dot\Lambda'}, {pdf_page: 720, box: [495, 764, 90, 36], shows: '\dot\exists!R'}]}
+  - {glyphs: "∃ (reversed E)", rule: "The existential sign is a roman E turned round (∃), smaller than a capital; with ! it is ∃!α. E! (upright E with !) is the different sign 'exists' for descriptions (14·02).", latex: '\exists, E!', reference_pdf_pages: [228, 720], settled: true, crops: [{pdf_page: 228, box: [552, 210, 240, 34], shows: '\psi(℩x)(\phi x)\,.\equiv:(\exists b):\phi x\,.'}]}
+  - {glyphs: "‘ and “ (inverted commas)", rule: "The single inverted comma in R‘y and the double in R“β are operators ('the R of y', 'the Rs of members of β'), not quotation marks; keep them as one fixed macro each, raised after the relation letter.", latex: 'R\text{‘}y, R\text{“}\beta', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [495, 797, 90, 62], shows: 'R`y;\ R`S`y'}, {pdf_page: 720, box: [850, 494, 80, 34], shows: 'R``\beta'}]}
+  - {glyphs: "R̆ / R→ / R← (marks over relation letters)", rule: "A breve over a capital is the converse (31·02 P̆); a right arrow over R (32·01) and a left arrow (32·02) are the referents and relata functions; the arrows extend the width of the letter. Never omit or swap them.", latex: '\breve{P}, \overrightarrow{R}, \overleftarrow{R}', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [495, 895, 70, 105], shows: '\breve{P};\ \overrightarrow{R};\ \overleftarrow{R}'}]}
+  - {glyphs: "↿ / ↾ (limited domains)", rule: "α↿R (35·01) has the barb on the left, pointing up, before R; R↾β (35·02) has it on the right, after R. They are half-arrows, not brackets.", latex: '\upharpoonleft, \upharpoonright', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [850, 212, 110, 100], shows: '\alpha\upharpoonleft R;\ R\upharpoonright\beta;\ \alpha\upharpoonleft R\upharpoonright\beta'}]}
+  - {glyphs: "field-limiting bracket (36·01 P⫡α)", rule: "A bracket-like sign, a square bracket with a hooked foot, between P and α (relation with limited field). No standard LaTeX sign has this shape; a book macro must be chosen.", reference_pdf_pages: [720], settled: false, crops: [{pdf_page: 720, box: [850, 462, 80, 32], shows: 'P \,[\text{field-limit}]\, \alpha'}]}
+  - {glyphs: "♀-shaped sign of *38", rule: "*38 uses a sign shaped like the astronomical/female sign ♀ between or beside letters (x♀, ♀y, α♀y with a double inverted comma below in 38·03). Write with one macro; its exact LaTeX form is for a reviewer.", latex: '\female', reference_pdf_pages: [720, 348], settled: false, crops: [{pdf_page: 720, box: [850, 650, 80, 115], shows: 'x\female;\ \female y;\ \alpha\female y'}]}
+  - {glyphs: "D / reversed D / C / F", rule: "Domain D is an upright roman capital D; converse domain is the same letter reversed (Ɑ, bowl on the left); C (field) and F are italic capitals. Each is followed by an inverted comma: D‘R.", latex: '\mathrm{D}, \reflectbox{D}, C, F', reference_pdf_pages: [720], settled: true, crops: [{pdf_page: 720, box: [495, 1085, 70, 140], shows: '\mathrm{D};\ \reflectbox{D};\ C;\ F'}]}
+  - {glyphs: "φ / ψ", rule: "φ is an upright closed loop with a vertical stroke through it; ψ is a trident-like open fork with a long stem. Both function letters; x̂ (circumflex over a variable) forms abstracts.", latex: '\phi, \psi, \hat{x}', reference_pdf_pages: [228, 719], settled: true, crops: [{pdf_page: 719, box: [500, 893, 150, 36], shows: 'f\{\hat{x}\hat{y}\,\psi(x,y)\}'}]}
+html_chunking: {level: 1, section_list: titled, section_numbers: printed, reason: "each star number is a 2-17 page unit of numbered propositions with no titled sections; the Introduction chapters have titled sections, which get a list; numbers *1-*97 run straight through the volume and are cited that way"}
+figures:
+  - {entry: star-71, pdf_page: 479, label: "", caption: "Unlabelled figure: three ovals R‘x, R‘y, R‘z (points related to x, y, z) picturing a one-many relation; referred to as 'the accompanying figure' (p. 427)."}
+  - {entry: star-94, pdf_page: 641, label: "", caption: "Unlabelled figure for Zermelo's proof of the Schröder-Bernstein theorem: outer rectangle D‘R, inner rectangle, two ovals, shaded region; label D‘R above (p. 589)."}
+  - {entry: star-94, pdf_page: 642, label: "", caption: "Unlabelled figure for Bernstein's proof: two sets of nested rectangles D‘R and D‘S with labels D‘S, D‘R, D‘(R|S), D‘(S|R) (p. 590)."}
+  - {entry: star-96, pdf_page: 660, label: "", caption: "Small unlabelled figure: dots from x running into a circle, joined by R with an arrow, points x, y, z, w (posterity of a term under a many-one relation) (p. 608)."}
+  - {entry: star-97, pdf_page: 675, label: "", caption: "Unlabelled figure: rectangle of dots in rows and columns, with B‘R, x and R arrows, showing generations as rows and families as columns (p. 623)."}
+scan_problems:
+  - {pdf_page: 1, problem: "Front of the dust jacket of the 1935 reprint; not part of the book."}
+  - {pdf_page: 2, problem: "Inside front cover with Library of Congress Rare Book Collection bookplate; not part of the book."}
+  - {pdf_page: 3, problem: "Flyleaf with an owner's signature; PDF 3-6 are blank flyleaves, not part of the book."}
+  - {pdf_page: 727, problem: "PDF 727-730 blank endpapers; 731-732 inside back cover with handwritten owner and shelf notes; 733 back flap of the dust jacket (publisher's advertisement). None belong to the book."}
+  - {pdf_page: 15, problem: "Text layer scrambles column order and puts some lines in a '[set sideways on the page ...]' block on several pages (e.g. PDF 15-16, 49-50); read the page images, not the text layer, for order."}
+  - {pdf_page: 18, problem: "Low OCR confidence on symbol-heavy pages throughout (e.g. PDF 18 at 34%); formulas must be read from the images."}
+uncertain:
+  - {pdf_page: 53, what: "Whether the opening pages of the Introduction (pp. 1-3) should stand as their own entry (made here, kind part) or be joined to Chapter I."}
+  - {pdf_page: 137, what: "Part entries (part-1, part-2) include the part half-title and its blank verso together with the Part's Summary; the Section entries hold only the section heading and summary. Sections B and C of Part I have no pages of their own and are noted on star-9 and star-20."}
+  - {pdf_page: 179, what: "Ids use 'star-N' after the book's own numbers rather than ch1, ch2, ..., since the maintainer keeps the printed star numbers."}
+  - {pdf_page: 228, what: "Greek χ was not located for an x/χ comparison, and Greek ν was not located for a v/ν comparison; a transcriber who meets either should compare with the crops of x and v given here."}
+  - {pdf_page: 462, what: "The field-limiting bracket of *36 and the ♀ sign of *38 need a reviewer's choice of LaTeX macro (conventions marked settled: false)."}
+  - {pdf_page: 641, what: "Figure labels on PDF 641-642 were read from the text layer only; check exact labels on the image in the figures job."}
+summary: "Principia Mathematica, Volume I, second edition (1925), in the 1935 photographic reprint: preface, the Introduction to the Second Edition, the three-chapter Introduction, Parts I and II (star numbers *1-*97 with Part and Section summaries), Appendices A-C, and the List of Definitions. 85 entries; the scan is complete and clean, with printed page n on PDF page n+52 throughout and no missing or doubled pages, plus the dust jacket, covers and flyleaves outside the book."
