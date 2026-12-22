@@ -233,7 +233,8 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
   the base branch's commit, and the merge bots refuse any pull request that changes `.github/`, so a pull
   request cannot change its own rules and still be merged automatically: `.github/scripts/check_pr.py` (an `entry/<id>` or `fix/<id>` branch touches only that entry's
   files; ids carry the entry's prefix; `main.ptx` changes only by added macros, none defined twice;
-  no elements that run code or embed other sites), then a build of the web edition.
+  no elements that run code or embed other sites), then PreTeXt's validation of the whole book (`pretext validate`,
+  with jing; experimental markup is allowed), then a build of the web edition.
 - `.github/workflows/pages.yml` builds the web edition and the PDF on GitHub's servers and publishes both;
   the PDF is at `<pages url>/<book id>.pdf`, which is what an edition's `pdf` field should name.
 - `.github/workflows/release.yml` attaches the PDF to a GitHub Release when a tag `v*` is pushed. Tag the
