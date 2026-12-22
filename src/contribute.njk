@@ -10,11 +10,24 @@ permalink: /contribute/
 <p>You need <code>git</code>, the GitHub CLI <code>gh</code> (logged in), Claude Code (logged in), Tesseract and <a href="https://docs.astral.sh/uv/">uv</a>. <code>theon doctor</code> lists anything missing.</p>
 <ul>
   <li><strong>Mac:</strong> <code>brew install gh tesseract tesseract-lang uv jing-trang node librsvg</code></li>
-  <li><strong>Linux:</strong> <code>sudo apt install git gh tesseract-ocr tesseract-ocr-all bubblewrap socat jing nodejs npm librsvg2-bin</code>, then <a href="https://docs.astral.sh/uv/getting-started/installation/">install uv</a>.</li>
-  <li><strong>Windows:</strong> the worker runs inside WSL2, not on Windows itself. Run <code>wsl --install</code> in PowerShell to get Ubuntu, then follow the Linux steps inside it.</li>
+  <li><strong>Linux:</strong> <code>sudo apt install git gh tesseract-ocr tesseract-ocr-all bubblewrap socat jing nodejs npm librsvg2-bin python3-venv python3-dev libcairo2-dev pkg-config</code>, then <a href="https://docs.astral.sh/uv/getting-started/installation/">install uv</a>.</li>
+  <li><strong>Windows:</strong> set up Ubuntu first, as below. The worker runs inside it.</li>
 </ul>
-<p class="alert">Windows support is minimal and still needs testing. If you try it, please <a href="https://github.com/porism-library/porism-worker/issues/new?title=Windows%20(WSL2)%20report&amp;body=Windows%20version%3A%0AUbuntu%20version%20in%20WSL2%3A%0AOutput%20of%20%60theon%20doctor%60%3A%0A%0AWhat%20worked%20and%20what%20didn%27t%3A%0A">tell us how it went</a>.</p>
-<p>Then:</p>
+<h3 id="windows">On Windows</h3>
+<p>The worker needs WSL2, Microsoft's own way to run Linux inside Windows 10 or 11, in order to run the AI safely in a sandbox. You need administrator rights once, so a computer managed by your university may not allow it.</p>
+<ol>
+  <li>Open PowerShell as administrator, run <code>wsl --install</code>, and restart the computer.</li>
+  <li>Open <strong>Ubuntu</strong> from the Start menu and choose a user name and password. Do everything from here on in that window, not in PowerShell.</li>
+  <li>Install the tools. Ubuntu needs its own copies, even if Windows already has Claude Code or GitHub's tools:
+<pre><code>sudo apt update
+sudo apt install git gh tesseract-ocr tesseract-ocr-all bubblewrap socat jing nodejs npm librsvg2-bin python3-venv python3-dev libcairo2-dev pkg-config
+curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -fsSL https://claude.ai/install.sh | bash</code></pre></li>
+  <li>Close the Ubuntu window and open it again, so that it finds the new programs. Then log in: run <code>gh auth login</code>, and run <code>claude</code> once and follow its steps.</li>
+</ol>
+<p>These steps are tested on a Windows machine automatically, up to the logins, but nobody has told us yet of a whole job done this way. If you do one, please <a href="https://github.com/porism-library/porism-worker/issues/new?title=Windows%20(WSL2)%20report&amp;body=Windows%20version%3A%0AUbuntu%20version%20in%20WSL2%3A%0AOutput%20of%20%60theon%20doctor%60%3A%0A%0AWhat%20worked%20and%20what%20didn%27t%3A%0A">tell us how it went</a>.</p>
+<h3 id="run">Install and start the worker</h3>
+<p>On every system:</p>
 <pre><code>uv tool install git+https://github.com/porism-library/porism-worker
 theon doctor                 # checks your tools and logins
 theon setup                  # gets pdf-to-pretext and PreTeXt
