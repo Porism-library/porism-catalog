@@ -8,7 +8,9 @@ subjects: ["92", "60"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1930 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  evidence: Dated 1930 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: geneticaltheoryo00fishuoft
@@ -17,7 +19,7 @@ scans:
     note: Gerstein - University of Toronto copy.
     quality: {gate: pass}
 survey: {done: true, issue: 271}
-status: scan-ready
+status: listed
 contents:
   - id: preface
     kind: front-matter
@@ -34,13 +36,13 @@ contents:
     number: "I"
     title: "The nature of inheritance"
     pages: "1-21"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
     title: "The fundamental theorem of natural selection"
     pages: "22-47"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
@@ -88,19 +90,19 @@ contents:
     number: "X"
     title: "Reproduction in relation to social class"
     pages: "210-227"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
     title: "The social selection of fertility"
     pages: "228-255"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
     title: "Conditions of permanent civilization"
     pages: "256-265"
-    status: wanted
+    status: listed
   - id: works-cited
     kind: appendix
     title: "Works cited"
@@ -111,4 +113,14 @@ contents:
     title: "Index"
     pages: "269-272"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/fisher-genetical-theory-natural-1930
+    html: https://porism-library.github.io/fisher-genetical-theory-natural-1930/
+    pdf: https://porism-library.github.io/fisher-genetical-theory-natural-1930/fisher-genetical-theory-natural-1930.pdf
+    made_with: worker
+    covers: [ch1, ch2, ch10, ch11, ch12]
+    review:
+      tier: ai-reviewed
+      release: "3f81ed8"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-22"
