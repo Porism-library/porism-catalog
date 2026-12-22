@@ -167,12 +167,12 @@ comment if new examples keep arriving, which says whether the change worked.
 
 ## Who approves what
 
-People approve two steps for now: a scout pull request (merging it adds the proposed records),
-and a volume's first listing (a pull request that names the rights checker and lists the
-entries transcribed so far; merging it is the volume's rights sign-off). Entries are listed as
-they merge: the catalog's hourly sync (`scripts/listing.mjs`) opens that first pull request,
-assigned to `site.yml`'s `rights_checker`, and after the sign-off lists each newly merged entry
-itself. A volume with entries still to come shows as "Partially listed", and their jobs stay in the queue.
+A person signs off each volume's rights, once. For a scouted volume, `site.yml`'s `rights_checker`
+does it by merging the scout pull request that adds the record: check each proposal's title page
+and date before merging. Any other volume (a request, or a record added by hand) is signed off at
+its first listing, a pull request assigned to the checker that lists the entries transcribed so far.
+Entries are listed as they merge: the catalog's hourly sync (`scripts/listing.mjs`) opens the
+listing pull requests, and once the rights are signed off it merges them itself. A volume with entries still to come shows as "Partially listed", and their jobs stay in the queue.
 Everything between is done and merged by AI workers: the survey and
 its AI review, the book's first (pilot) entry and the conventions its review settles, every
 other entry, and the two AI reviews of each entry, whose fixes the worker checks on the page
@@ -185,13 +185,13 @@ Enforced by `scripts/validate.mjs`:
 
 - An entry is listed only when an edition covering it is at least `ai-reviewed`, with the release it applies to and
   the AI reviewer named.
-- A listed volume needs a rights checker's name (`rights.checked_by`). The sign-off is a pull request that adds the
-  checker's GitHub login and `checked_on` date and sets the volume to `listed`; merging it is the sign-off. A Wikidata
+- A listed volume needs a rights checker's name (`rights.checked_by`). The listing pull request writes the
+  checker's GitHub login and the `checked_on` date of the sign-off. A Wikidata
   id is recommended (it links the record to library metadata) but only warns when missing.
-- Before signing off, the checker looks at the volume's glyph sheet, `surveys/<id>-glyphs.png` (made by the worker
+- Worth a look at any time: the volume's glyph sheet, `surveys/<id>-glyphs.png` (made by the worker
   with the survey): each rule the transcription follows for look-alike glyphs (a and α, ≺ and <) beside the places
   in the scan it was read from. A rule read the wrong way round is wrong all through the book, and this picture
-  is where it shows. The listing pull request should link or show it. (Not enforced: volumes surveyed before the
+  is where it shows. Listing pull requests link it. (Volumes surveyed before the
   sheet existed have none.)
 - `us-public-domain-by-age` covers volumes published before the current year minus 95 (1931 in 2026, 1932 in
   2027). The cutoff is computed when the validator runs, so it moves each January 1 with no edits.

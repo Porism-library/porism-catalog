@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as yaml from "js-yaml";
-import { openListingPrs, listingAction, newlyListable, listedText, fileEntries, listingBody, PLACEHOLDER } from "../scripts/listing.mjs";
+import { scoutApproval, openListingPrs, listingAction, newlyListable, listedText, fileEntries, listingBody, PLACEHOLDER } from "../scripts/listing.mjs";
 import { enrich, buildQueue } from "../scripts/lib.mjs";
 
 const TEXT = `id: x-1900
@@ -122,4 +122,27 @@ test("a sign-off merged while the sync runs is seen: main's record is used, not 
   assert.match(opened.sent.title, /^List 1 more entry/);
   assert.ok(calls.some((c) => c.method === "PUT" && c.p.endsWith("/pulls/8/merge")));
   assert.ok(!calls.some((c) => c.p.endsWith("/assignees")));
+});
+
+test("merging the scout pull request is the rights sign-off, if the rights checker merged it", async () => {
+  const real = globalThis.fetch;
+  const scout = { ...record, rights: { evidence: "Dated 1900. Proposed by a scout (w); to be confirmed by a person." } };
+  const ask = async (rec, mergedBy) => {
+    globalThis.fetch = async (url) => {
+      const p = String(url);
+      const out = p.includes("/commits?") ? [{ sha: "new" }, { sha: "first" }]
+        : p.endsWith("/commits/first/pulls") ? [{ number: 70, merged_at: "2026-12-20T04:41:53Z" }]
+        : p.endsWith("/pulls/70") ? { merged_by: { login: mergedBy } } : assert.fail(p);
+      return { ok: true, status: 200, json: async () => out };
+    };
+    try { return await scoutApproval({ record: rec, file: "books/x.yml", catalog: { owner: "o", repo: "c" }, checker: "znorwood2", token: "t" }); }
+    finally { globalThis.fetch = real; }
+  };
+  assert.deepEqual(await ask(scout, "znorwood2"), { by: "znorwood2", on: "2026-12-20" });
+  assert.equal(await ask(scout, "someone"), null);
+  assert.equal(await ask(record, "znorwood2"), null);   // not scouted: its first listing asks
+  const text = TEXT.replace("Published 1900.", '"Dated 1900. Proposed by a scout (w); to be confirmed by a person."');
+  const r = yaml.load(listedText(text, yaml.load(text), { ...opts, ids: ["ch1"], checkedOn: "2026-12-20" }));
+  assert.equal(r.rights.checked_on, "2026-12-20");
+  assert.doesNotMatch(r.rights.evidence, /to be confirmed/);
 });
