@@ -90,6 +90,17 @@ pagefindFilters: false
   <p class="pretext-credit">Every edition is written in <a href="https://pretextbook.org">PreTeXt</a>, the free authoring system built by the PreTeXt community and used for hundreds of open textbooks. Figures are redrawn in <a href="https://prefigure.org">PreFigure</a>, its companion for accessible diagrams that screen readers can explore and that can also be made into tactile graphics. If you write in PreTeXt, we would love your help and your advice.</p>
 </section>
 
+<section aria-labelledby="worker-h">
+  <h2 id="worker-h">Just add AI</h2>
+  <figure class="theon">
+    <canvas id="theon-anim" role="img" aria-label="Animation. A row of robots labeled Theon, each with a serial number, sleeps at desks in an old library. A volunteer plugs a cartridge labeled Claude into the first robot's head, then one labeled ChatGPT into the second. Each wakes, picks up a quill and transcribes a dusty book, faster and faster, until the finished pages form tall piles."></canvas>
+    <figcaption>
+      <button type="button" class="button button-small button-quiet" id="theon-toggle" hidden>Play</button>
+      <span>Meet Theon, the Porism worker. Plug in your own Claude or ChatGPT plan and, after a one-time setup, it transcribes old books for the library with no more input from you. <a href="{{ '/contribute/#worker' | url }}">Lend your AI</a>.</span>
+    </figcaption>
+  </figure>
+</section>
+
 <section aria-labelledby="how-h">
   <h2 id="how-h">How a book gets here</h2>
   <ol class="steps">
@@ -111,6 +122,7 @@ pagefindFilters: false
 </section>
 
 <script src="{{ '/assets/logo.js' | url }}" defer></script>
+<script src="{{ '/assets/worker-anim.js' | url }}" defer></script>
 <script src="{{ fig.base }}_static/pretext/js/dist/diagcess/diagcess.js" defer></script>
 <script>
 addEventListener('DOMContentLoaded', () => {
