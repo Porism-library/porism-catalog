@@ -15,7 +15,7 @@ scans:
     provider_id: in.ernet.dli.2015.221192
     sha256: 353b6798f8290420f8e035f4826ba56d8d4af6f016eae092e76533abb9cb896f
     pages: 786
-    note: 'Osmania University Library copy (Digital Library of India), 600 dpi. Printed p. n is PDF p. n + 36. The signs are tabulated in vol. I, pp. 667-674. Notes on the symbolism are in the request, issue 557.'
+    note: 'Osmania University Library copy (Digital Library of India), 600 dpi. Printed p. n is PDF p. n + 36. The signs are tabulated in vol. I, pp. 667-674. Decided by the maintainer: keep the printed star numbers (∗120·4501, with the raised point) as printed, in place of PreTeXt numbering. Symbols: groups of dots (. : :. ::) are brackets as well as ''and'', so keep the exact count; the single and double inverted commas in R‘y and R“β are operators, not quotation marks; dotted signs (∩, ∪, −, Λ, V, 1, 2, + with a dot) differ from undotted ones; small marks on relation letters (breve, arrows, limited-domain hooks) and subscripts change the meaning. More in issue 557.'
 request: {issue: 557}
 survey: {done: false}
 status: scan-ready
