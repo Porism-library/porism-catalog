@@ -20,7 +20,7 @@ scans:
     provider_id: principia-mathematica_202509
     sha256: b14db6053db68601a5bbe62b4795f046a0a5dc5cb74199c53c9ea59a4c2fb29a
     pages: 733
-    note: 'Library of Congress Rare Book Collection copy, 1935 reprint, 300 dpi colour. Printed p. n is PDF p. n + 52. The List of Definitions, pp. 667-674 (PDF pp. 719-726), is a table of nearly every sign used in all three volumes: use it for the glyph census. Notes on the symbolism are in the request, issue 557.'
+    note: 'Library of Congress Rare Book Collection copy, 1935 reprint, 300 dpi colour. Printed p. n is PDF p. n + 52. The List of Definitions, pp. 667-674 (PDF pp. 719-726), is a table of nearly every sign used in all three volumes: use it for the glyph census. Decided by the maintainer: keep the printed star numbers (∗120·4501, with the raised point) as printed, in place of PreTeXt numbering. Symbols: groups of dots (. : :. ::) are brackets as well as ''and'', so keep the exact count; the single and double inverted commas in R‘y and R“β are operators, not quotation marks; dotted signs (∩, ∪, −, Λ, V, 1, 2, + with a dot) differ from undotted ones; small marks on relation letters (breve, arrows, limited-domain hooks) and subscripts change the meaning. More in issue 557.'
   - provider: internet-archive
     provider_id: dli.ernet.247278
     sha256: 6c3057f49ecf688994aeb09ffbd140de272ad56aefb60974b0f37913dc6b9a40
