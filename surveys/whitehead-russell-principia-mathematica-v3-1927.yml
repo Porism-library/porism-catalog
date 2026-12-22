@@ -123,13 +123,18 @@ contents:
     pages: "v-vi"
     pdf_pages: "11-12"
     note: "Signed A. N. W., B. R., dated 15 February 1913 (first-edition preface kept in the second edition). Page v carries no printed number."
-  - id: part-5-section-d
+  - id: part-5
     kind: part
-    number: "D"
-    title: "Well-ordered series"
+    number: "V"
+    title: "Series (continued)"
+    pdf_pages: "15"
+    note: "No title page in this volume; the heading is the one its table of contents gives."
+  - id: part-5-section-d
+    kind: chapter
+    title: "Section D: Well-ordered series"
     pages: "1-3"
     pdf_pages: "15-17"
-    note: "Part V, Series (continued from Vol. II). The volume has no Part V title page; the contents head 'PART V. SERIES (continued).' Entry holds the Summary of Section D."
+    note: "Part V, Series (continued from Vol. II). The volume has no Part V title page; the contents head 'PART V. SERIES (continued).' Entry holds the Summary of Section D. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-250, kind: chapter, number: "*250", title: "Elementary properties of well-ordered series", pages: "4-17", pdf_pages: "18-31"}
   - {id: star-251, kind: chapter, number: "*251", title: "Ordinal numbers", pages: "18-26", pdf_pages: "32-40"}
   - {id: star-252, kind: chapter, number: "*252", title: "Segments of well-ordered series", pages: "27-31", pdf_pages: "41-45"}
@@ -141,12 +146,11 @@ contents:
   - {id: star-258, kind: chapter, number: "*258", title: "Zermelo's theorem", pages: "96-101", pdf_pages: "110-115"}
   - {id: star-259, kind: chapter, number: "*259", title: "Inductively defined correlations", pages: "102-107", pdf_pages: "116-121"}
   - id: part-5-section-e
-    kind: part
-    number: "E"
-    title: "Finite and infinite series and ordinals"
+    kind: chapter
+    title: "Section E: Finite and infinite series and ordinals"
     pages: "108"
     pdf_pages: "122"
-    note: "Summary of Section E only."
+    note: "Summary of Section E only. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-260, kind: chapter, number: "*260", title: "On finite intervals in a series", pages: "109-117", pdf_pages: "123-131"}
   - {id: star-261, kind: chapter, number: "*261", title: "Finite and infinite series", pages: "118-130", pdf_pages: "132-144"}
   - {id: star-262, kind: chapter, number: "*262", title: "Finite ordinals", pages: "131-142", pdf_pages: "145-156"}
@@ -154,12 +158,11 @@ contents:
   - {id: star-264, kind: chapter, number: "*264", title: "Derivatives of well-ordered series", pages: "156-168", pdf_pages: "170-182"}
   - {id: star-265, kind: chapter, number: "*265", title: "The series of alephs", pages: "169-178", pdf_pages: "183-192"}
   - id: part-5-section-f
-    kind: part
-    number: "F"
-    title: "Compact series, rational series, and continuous series"
+    kind: chapter
+    title: "Section F: Compact series, rational series, and continuous series"
     pages: "179"
     pdf_pages: "193"
-    note: "Summary of Section F only."
+    note: "Summary of Section F only. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-270, kind: chapter, number: "*270", title: "Compact series", pages: "180-185", pdf_pages: "194-199"}
   - {id: star-271, kind: chapter, number: "*271", title: "Median classes in series", pages: "186-190", pdf_pages: "200-204"}
   - {id: star-272, kind: chapter, number: "*272", title: "Similarity of position", pages: "191-198", pdf_pages: "205-212"}
@@ -171,16 +174,19 @@ contents:
     kind: part
     number: "VI"
     title: "Quantity"
-    pages: "231-233"
-    pdf_pages: "245-247"
-    note: "Part title page (231, unnumbered), blank (232), then 'Summary of Part VI' (233)."
+    pages: "231"
+    pdf_pages: "245"
+  - id: part-6-summary
+    kind: chapter
+    title: "Summary of Part VI"
+    pages: "233"
+    pdf_pages: "247"
   - id: part-6-section-a
-    kind: part
-    number: "A"
-    title: "Generalization of number"
+    kind: chapter
+    title: "Section A: Generalization of number"
     pages: "234"
     pdf_pages: "248"
-    note: "Summary of Section A only."
+    note: "Summary of Section A only. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-300, kind: chapter, number: "*300", title: "Positive and negative integers, and numerical relations", pages: "235-243", pdf_pages: "249-257"}
   - {id: star-301, kind: chapter, number: "*301", title: "Numerically defined powers of relations", pages: "244-250", pdf_pages: "258-264"}
   - {id: star-302, kind: chapter, number: "*302", title: "On relative primes", pages: "251-259", pdf_pages: "265-273"}
@@ -203,12 +209,11 @@ contents:
   - {id: star-313, kind: chapter, number: "*313", title: "Multiplication of real numbers", pages: "333-335", pdf_pages: "347-349"}
   - {id: star-314, kind: chapter, number: "*314", title: "Real numbers as relations", pages: "336-338", pdf_pages: "350-352"}
   - id: part-6-section-b
-    kind: part
-    number: "B"
-    title: "Vector-families"
+    kind: chapter
+    title: "Section B: Vector-families"
     pages: "339-349"
     pdf_pages: "353-363"
-    note: "Summary of Section B (eleven pages of prose)."
+    note: "Summary of Section B (eleven pages of prose). A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-330, kind: chapter, number: "*330", title: "Elementary properties of vector-families", pages: "350-359", pdf_pages: "364-373"}
   - {id: star-331, kind: chapter, number: "*331", title: "Connected families", pages: "360-366", pdf_pages: "374-380"}
   - {id: star-332, kind: chapter, number: "*332", title: "On the representative of a relation in a family", pages: "367-375", pdf_pages: "381-389"}
@@ -218,12 +223,11 @@ contents:
   - {id: star-336, kind: chapter, number: "*336", title: "The series of vectors", pages: "393-402", pdf_pages: "407-416"}
   - {id: star-337, kind: chapter, number: "*337", title: "Multiples and sub-multiples of vectors", pages: "403-406", pdf_pages: "417-420"}
   - id: part-6-section-c
-    kind: part
-    number: "C"
-    title: "Measurement"
+    kind: chapter
+    title: "Section C: Measurement"
     pages: "407-411"
     pdf_pages: "421-425"
-    note: "Summary of Section C."
+    note: "Summary of Section C. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-350, kind: chapter, number: "*350", title: "Ratios of members of a family", pages: "412-417", pdf_pages: "426-431"}
   - {id: star-351, kind: chapter, number: "*351", title: "Submultipliable families", pages: "418-422", pdf_pages: "432-436"}
   - {id: star-352, kind: chapter, number: "*352", title: "Rational multiples of a given vector", pages: "423-430", pdf_pages: "437-444"}
@@ -232,12 +236,11 @@ contents:
   - {id: star-356, kind: chapter, number: "*356", title: "Measurement by real numbers", pages: "442-451", pdf_pages: "456-465"}
   - {id: star-359, kind: chapter, number: "*359", title: "Existence-theorems for vector-families", pages: "452-456", pdf_pages: "466-470"}
   - id: part-6-section-d
-    kind: part
-    number: "D"
-    title: "Cyclic families"
+    kind: chapter
+    title: "Section D: Cyclic families"
     pages: "457-461"
     pdf_pages: "471-475"
-    note: "Summary of Section D; holds the volume's only figure (p. 459, PDF 473)."
+    note: "Summary of Section D; holds the volume's only figure (p. 459, PDF 473). A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-370, kind: chapter, number: "*370", title: "Elementary properties of cyclic families", pages: "462-465", pdf_pages: "476-479"}
   - {id: star-371, kind: chapter, number: "*371", title: "The series of vectors", pages: "466-469", pdf_pages: "480-483"}
   - {id: star-372, kind: chapter, number: "*372", title: "Integral sections of the series of vectors", pages: "470-474", pdf_pages: "484-488"}
@@ -349,8 +352,8 @@ conventions:
     crops:
       - {pdf_page: 19, box: [150, 1088, 310, 30], shows: '\vdash : \alpha \in C``\Omega \,.\supset.\, \exists!\, \epsilon_\Delta`\mathrm{Cl\,ex}`\alpha'}
   - glyphs: "reversed D (converse domain)"
-    rule: "The converse domain is a reversed upright roman D (the bow on the left, the straight stem on the right), e.g. 'D‘+y ⊂ (reversed D)‘+y' on PDF 361; it is distinct from D (domain). No standard LaTeX glyph: use one macro (a reflected D) consistently."
-    latex: '\reflectbox{D}'
+    rule: "The converse domain is a reversed upright roman D (the bow on the left, the straight stem on the right), e.g. 'D‘+y ⊂ (reversed D)‘+y' on PDF 361; it is distinct from D (domain). Use the book macro, already defined in main.ptx; MathJax has no \\reflectbox."
+    latex: '\convdom'
     reference_pdf_pages: [361, 501]
     settled: true
     crops:

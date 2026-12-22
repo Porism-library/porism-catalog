@@ -26,10 +26,14 @@ contents:
     title: "Preface to Volume III"
     pages: "v-vi"
     status: wanted
-  - id: part-5-section-d
+  - id: part-5
     kind: part
-    number: "D"
-    title: "Well-ordered series"
+    number: "V"
+    title: "Series (continued)"
+    status: wanted
+  - id: part-5-section-d
+    kind: chapter
+    title: "Section D: Well-ordered series"
     pages: "1-3"
     status: wanted
   - id: star-250
@@ -93,9 +97,8 @@ contents:
     pages: "102-107"
     status: wanted
   - id: part-5-section-e
-    kind: part
-    number: "E"
-    title: "Finite and infinite series and ordinals"
+    kind: chapter
+    title: "Section E: Finite and infinite series and ordinals"
     pages: "108"
     status: wanted
   - id: star-260
@@ -135,9 +138,8 @@ contents:
     pages: "169-178"
     status: wanted
   - id: part-5-section-f
-    kind: part
-    number: "F"
-    title: "Compact series, rational series, and continuous series"
+    kind: chapter
+    title: "Section F: Compact series, rational series, and continuous series"
     pages: "179"
     status: wanted
   - id: star-270
@@ -186,12 +188,16 @@ contents:
     kind: part
     number: "VI"
     title: "Quantity"
-    pages: "231-233"
+    pages: "231"
+    status: wanted
+  - id: part-6-summary
+    kind: chapter
+    title: "Summary of Part VI"
+    pages: "233"
     status: wanted
   - id: part-6-section-a
-    kind: part
-    number: "A"
-    title: "Generalization of number"
+    kind: chapter
+    title: "Section A: Generalization of number"
     pages: "234"
     status: wanted
   - id: star-300
@@ -285,9 +291,8 @@ contents:
     pages: "336-338"
     status: wanted
   - id: part-6-section-b
-    kind: part
-    number: "B"
-    title: "Vector-families"
+    kind: chapter
+    title: "Section B: Vector-families"
     pages: "339-349"
     status: wanted
   - id: star-330
@@ -339,9 +344,8 @@ contents:
     pages: "403-406"
     status: wanted
   - id: part-6-section-c
-    kind: part
-    number: "C"
-    title: "Measurement"
+    kind: chapter
+    title: "Section C: Measurement"
     pages: "407-411"
     status: wanted
   - id: star-350
@@ -387,9 +391,8 @@ contents:
     pages: "452-456"
     status: wanted
   - id: part-6-section-d
-    kind: part
-    number: "D"
-    title: "Cyclic families"
+    kind: chapter
+    title: "Section D: Cyclic families"
     pages: "457-461"
     status: wanted
   - id: star-370

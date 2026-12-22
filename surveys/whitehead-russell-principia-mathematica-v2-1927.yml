@@ -180,16 +180,19 @@ contents:
     kind: part
     number: "III"
     title: "Cardinal arithmetic"
-    pages: "1-3"
-    pdf_pages: "37-39"
-    note: "Part-title leaf (p. 1, verso p. 2 blank) and the 'Summary of Part III' (p. 3)."
+    pages: "1"
+    pdf_pages: "37"
+  - id: part3-summary
+    kind: chapter
+    title: "Summary of Part III"
+    pages: "3"
+    pdf_pages: "39"
   - id: part3-section-a
-    kind: part
-    number: "A"
-    title: "Definition and logical properties of cardinal numbers"
+    kind: chapter
+    title: "Section A: Definition and logical properties of cardinal numbers"
     pages: "4-12"
     pdf_pages: "40-48"
-    note: "Section A of Part III: heading and 'Summary of Section A'."
+    note: "Section A of Part III: heading and 'Summary of Section A'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-100, kind: chapter, number: "*100", title: "Definition and elementary properties of cardinal numbers", pages: "13-17", pdf_pages: "49-53"}
   - {id: star-101, kind: chapter, number: "*101", title: "On 0 and 1 and 2", pages: "18-22", pdf_pages: "54-58"}
   - {id: star-102, kind: chapter, number: "*102", title: "On cardinal numbers of assigned types", pages: "23-34", pdf_pages: "59-70"}
@@ -198,12 +201,11 @@ contents:
   - {id: star-105, kind: chapter, number: "*105", title: "Descending cardinals", pages: "50-56", pdf_pages: "86-92"}
   - {id: star-106, kind: chapter, number: "*106", title: "Cardinals of relational types", pages: "57-62", pdf_pages: "93-98"}
   - id: part3-section-b
-    kind: part
-    number: "B"
-    title: "Addition, multiplication and exponentiation"
+    kind: chapter
+    title: "Section B: Addition, multiplication and exponentiation"
     pages: "63-71"
     pdf_pages: "99-107"
-    note: "Section B of Part III: heading and 'Summary of Section B'."
+    note: "Section B of Part III: heading and 'Summary of Section B'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-110, kind: chapter, number: "*110", title: "The arithmetical sum of two classes and of two cardinals", pages: "72-83", pdf_pages: "108-119"}
   - {id: star-111, kind: chapter, number: "*111", title: "Double similarity", pages: "84-92", pdf_pages: "120-128"}
   - {id: star-112, kind: chapter, number: "*112", title: "The arithmetical sum of a class of classes", pages: "93-100", pdf_pages: "129-136"}
@@ -213,18 +215,17 @@ contents:
   - {id: star-116, kind: chapter, number: "*116", title: "Exponentiation", pages: "138-164", pdf_pages: "174-200"}
   - {id: star-117, kind: chapter, number: "*117", title: "Greater and less", pages: "165-178", pdf_pages: "201-214"}
   - id: note-cardinal-correlators
-    kind: appendix
+    kind: chapter
     title: "General note on cardinal correlators"
     pages: "179-180"
     pdf_pages: "215-216"
-    note: "Unnumbered note closing Section B of Part III; listed in the contents under *117. Kind 'appendix' only because it is a separate unnumbered part."
+    note: "Unnumbered note closing Section B of Part III; listed in the contents under *117."
   - id: part3-section-c
-    kind: part
-    number: "C"
-    title: "Finite and infinite"
+    kind: chapter
+    title: "Section C: Finite and infinite"
     pages: "181-186"
     pdf_pages: "217-222"
-    note: "Section C of Part III: heading and 'Summary of Section C'."
+    note: "Section C of Part III: heading and 'Summary of Section C'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-118, kind: chapter, number: "*118", title: "Arithmetical substitution and uniform formal numbers", pages: "187-193", pdf_pages: "223-229"}
   - {id: star-119, kind: chapter, number: "*119", title: "Subtraction", pages: "194-199", pdf_pages: "230-235"}
   - {id: star-120, kind: chapter, number: "*120", title: "Inductive cardinals", pages: "200-225", pdf_pages: "236-261"}
@@ -240,16 +241,19 @@ contents:
     kind: part
     number: "IV"
     title: "Relation-arithmetic"
-    pages: "291-294"
-    pdf_pages: "327-330"
-    note: "Part-title leaf (p. 291, verso p. 292 blank) and 'Summary of Part IV' (pp. 293-294)."
+    pages: "291"
+    pdf_pages: "327"
+  - id: part4-summary
+    kind: chapter
+    title: "Summary of Part IV"
+    pages: "293-294"
+    pdf_pages: "329-330"
   - id: part4-section-a
-    kind: part
-    number: "A"
-    title: "Ordinal similarity and relation-numbers"
+    kind: chapter
+    title: "Section A: Ordinal similarity and relation-numbers"
     pages: "295-297"
     pdf_pages: "331-333"
-    note: "Section A of Part IV: heading and 'Summary of Section A'."
+    note: "Section A of Part IV: heading and 'Summary of Section A'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-150, kind: chapter, number: "*150", title: "Internal transformation of a relation", pages: "298-309", pdf_pages: "334-345"}
   - {id: star-151, kind: chapter, number: "*151", title: "Ordinal similarity", pages: "310-319", pdf_pages: "346-355"}
   - {id: star-152, kind: chapter, number: "*152", title: "Definition and elementary properties of relation-numbers", pages: "320-323", pdf_pages: "356-359"}
@@ -257,12 +261,11 @@ contents:
   - {id: star-154, kind: chapter, number: "*154", title: "Relation-numbers of assigned types", pages: "329-333", pdf_pages: "365-369"}
   - {id: star-155, kind: chapter, number: "*155", title: "Homogeneous relation-numbers", pages: "334-336", pdf_pages: "370-372"}
   - id: part4-section-b
-    kind: part
-    number: "B"
-    title: "Addition of relations, and the product of two relations"
+    kind: chapter
+    title: "Section B: Addition of relations, and the product of two relations"
     pages: "337-340"
     pdf_pages: "373-376"
-    note: "Section B of Part IV: heading and 'Summary of Section B'."
+    note: "Section B of Part IV: heading and 'Summary of Section B'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-160, kind: chapter, number: "*160", title: "The sum of two relations", pages: "341-346", pdf_pages: "377-382"}
   - {id: star-161, kind: chapter, number: "*161", title: "Addition of a term to a relation", pages: "347-351", pdf_pages: "383-387"}
   - {id: star-162, kind: chapter, number: "*162", title: "The sum of the relations of a field", pages: "352-357", pdf_pages: "388-393"}
@@ -271,12 +274,11 @@ contents:
   - {id: star-165, kind: chapter, number: "*165", title: "Relations of relations of couples", pages: "375-383", pdf_pages: "411-419"}
   - {id: star-166, kind: chapter, number: "*166", title: "The product of two relations", pages: "384-390", pdf_pages: "420-426"}
   - id: part4-section-c
-    kind: part
-    number: "C"
-    title: "The principle of first differences, and the multiplication and exponentiation of relations"
+    kind: chapter
+    title: "Section C: The principle of first differences, and the multiplication and exponentiation of relations"
     pages: "391-398"
     pdf_pages: "427-434"
-    note: "Section C of Part IV: heading and 'Summary of Section C'."
+    note: "Section C of Part IV: heading and 'Summary of Section C'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-170, kind: chapter, number: "*170", title: "On the relation of first differences among the sub-classes of a given class", pages: "399-410", pdf_pages: "435-446"}
   - {id: star-171, kind: chapter, number: "*171", title: "The principle of first differences (continued)", pages: "411-415", pdf_pages: "447-451"}
   - {id: star-172, kind: chapter, number: "*172", title: "The product of the relations of a field", pages: "416-429", pdf_pages: "452-465"}
@@ -285,12 +287,11 @@ contents:
   - {id: star-176, kind: chapter, number: "*176", title: "Exponentiation", pages: "444-455", pdf_pages: "480-491", note: "There is no *175; the book goes from *174 to *176."}
   - {id: star-177, kind: chapter, number: "*177", title: "Propositions connecting Pdf with products and powers", pages: "456-457", pdf_pages: "492-493", note: 'Title in LaTeX: Propositions connecting $P_{\mathrm{df}}$ with products and powers.'}
   - id: part4-section-d
-    kind: part
-    number: "D"
-    title: "Arithmetic of relation-numbers"
+    kind: chapter
+    title: "Section D: Arithmetic of relation-numbers"
     pages: "458-461"
     pdf_pages: "494-497"
-    note: "Section D of Part IV: heading and 'Summary of Section D'."
+    note: "Section D of Part IV: heading and 'Summary of Section D'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-180, kind: chapter, number: "*180", title: "The sum of two relation-numbers", pages: "462-466", pdf_pages: "498-502"}
   - {id: star-181, kind: chapter, number: "*181", title: "On the addition of unity to a relation-number", pages: "467-471", pdf_pages: "503-507"}
   - {id: star-182, kind: chapter, number: "*182", title: "On separated relations", pages: "472-480", pdf_pages: "508-516"}
@@ -304,16 +305,19 @@ contents:
     kind: part
     number: "V"
     title: "Series"
-    pages: "495-499"
-    pdf_pages: "531-535"
-    note: "Part-title leaf (p. 495, verso p. 496 blank) and 'Summary of Part V' (pp. 497-499)."
+    pages: "495"
+    pdf_pages: "531"
+  - id: part5-summary
+    kind: chapter
+    title: "Summary of Part V"
+    pages: "497-499"
+    pdf_pages: "533-535"
   - id: part5-section-a
-    kind: part
-    number: "A"
-    title: "General theory of series"
+    kind: chapter
+    title: "Section A: General theory of series"
     pages: "500-501"
     pdf_pages: "536-537"
-    note: "Section A of Part V: heading and 'Summary of Section A'."
+    note: "Section A of Part V: heading and 'Summary of Section A'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-200, kind: chapter, number: "*200", title: "Relations contained in diversity", pages: "502-507", pdf_pages: "538-543"}
   - {id: star-201, kind: chapter, number: "*201", title: "Transitive relations", pages: "508-515", pdf_pages: "544-551"}
   - {id: star-202, kind: chapter, number: "*202", title: "Connected relations", pages: "516-528", pdf_pages: "552-564"}
@@ -323,12 +327,11 @@ contents:
   - {id: star-207, kind: chapter, number: "*207", title: "Limits", pages: "575-584", pdf_pages: "611-620"}
   - {id: star-208, kind: chapter, number: "*208", title: "The correlation of series", pages: "585-590", pdf_pages: "621-626"}
   - id: part5-section-b
-    kind: part
-    number: "B"
-    title: "On sections, segments, stretches, and derivatives"
+    kind: chapter
+    title: "Section B: On sections, segments, stretches, and derivatives"
     pages: "591-593"
     pdf_pages: "627-629"
-    note: "Section B of Part V: heading and 'Summary of Section B'."
+    note: "Section B of Part V: heading and 'Summary of Section B'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-210, kind: chapter, number: "*210", title: "On series of classes generated by the relation of inclusion", pages: "594-602", pdf_pages: "630-638", note: "On the scan only the heading's last line, 'RELATION OF INCLUSION', shows; the first line is missing (see scan_problems). Title taken from the contents and running heads."}
   - {id: star-211, kind: chapter, number: "*211", title: "On sections and segments", pages: "603-627", pdf_pages: "639-663"}
   - {id: star-212, kind: chapter, number: "*212", title: "The series of segments", pages: "628-643", pdf_pages: "664-679"}
@@ -338,12 +341,11 @@ contents:
   - {id: star-216, kind: chapter, number: "*216", title: "Derivatives", pages: "674-682", pdf_pages: "710-718"}
   - {id: star-217, kind: chapter, number: "*217", title: "On segments of sums and converses", pages: "683-686", pdf_pages: "719-722"}
   - id: part5-section-c
-    kind: part
-    number: "C"
-    title: "On convergence, and the limits of functions"
+    kind: chapter
+    title: "Section C: On convergence, and the limits of functions"
     pages: "687-691"
     pdf_pages: "723-727"
-    note: "Section C of Part V: heading and 'Summary of Section C'."
+    note: "Section C of Part V: heading and 'Summary of Section C'. A chapter of its own, because PreTeXt has no text directly in a part and no parts within parts; the starred numbers that follow are the chapters of this section."
   - {id: star-230, kind: chapter, number: "*230", title: "On convergents", pages: "692-698", pdf_pages: "728-734"}
   - {id: star-231, kind: chapter, number: "*231", title: "Limiting sections and ultimate oscillation of a function", pages: "699-707", pdf_pages: "735-743"}
   - {id: star-232, kind: chapter, number: "*232", title: "On the oscillation of a function as the argument approaches a given limit", pages: "708-715", pdf_pages: "744-751"}
