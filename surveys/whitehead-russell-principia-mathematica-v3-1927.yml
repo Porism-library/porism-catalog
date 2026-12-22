@@ -1,0 +1,378 @@
+book_id: whitehead-russell-principia-mathematica-v3-1927
+surveyed: '2026-12-22T20:54:04Z'
+made_with:
+  worker: porism-worker 0.1.0
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.355
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.49
+  tokens:
+  minutes: 6.5
+scan:
+  provider: internet-archive
+  provider_id: in.ernet.dli.2015.220247
+  file: 2015.220247.Principia-Mathematica.pdf
+  sha256: 2efae5f54b927103975a0e17f6320e56b17aa1917527c8ba1ad124fbaebcbfdb
+  bytes: 30974372
+  url: https://archive.org/download/in.ernet.dli.2015.220247/2015.220247.Principia-Mathematica.pdf
+ocr:
+  prose_pages: 269
+  median_prose_confidence: 93.1
+  weak_pages:
+    - 21
+    - 39
+    - 42
+    - 69
+    - 109
+    - 135
+    - 136
+    - 138
+    - 139
+    - 141
+    - 142
+    - 160
+    - 211
+    - 226
+    - 227
+    - 229
+    - 238
+    - 240
+    - 241
+    - 263
+    - 348
+    - 373
+    - 401
+    - 405
+    - 452
+    - 463
+checks:
+  facts:
+    page_numbers_found: 414 of 499
+    page_numbers_not_found:
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 18
+      - 21
+      - 32
+      - 36
+      - 41
+      - 46
+      - 47
+      - 58
+      - 59
+      - 72
+      - 87
+      - 95
+      - 110
+      - 116
+      - 122
+      - 123
+      - 132
+      - 135
+      - 145
+      - 157
+      - 170
+      - 183
+      - 193
+      - 194
+      - 200
+      - 205
+      - 213
+      - 221
+      - 232
+      - 235
+      - 237
+    conventions: 16
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: "no"
+    entries: 68
+    figures: 1
+    uncertain: 4
+  warnings:
+    - PDF pages 13-17 between preface and star-250 belong to no entry
+    - PDF pages 122-122 between star-259 and star-260 belong to no entry
+    - PDF pages 193-193 between star-265 and star-270 belong to no entry
+    - PDF pages 245-248 between star-276 and star-300 belong to no entry
+    - PDF pages 353-363 between star-314 and star-330 belong to no entry
+    - PDF pages 421-425 between star-337 and star-350 belong to no entry
+    - PDF pages 471-475 between star-359 and star-370 belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: printed numbers; dot groups; inverted commas; dotted signs; marks on relation letters'
+pdf_pages: 511
+title_page: 9
+contents_pages: [13, 14]
+page_map:
+  # PDF 1-6: wrapper, library stamp and slip, blank leaves (not part of the book).
+  # Half-title (PDF 7) counted as i; vi and viii are printed, the rest carry no number.
+  - {pdf_first: 7, pdf_last: 14, printed_first: "i", style: roman}
+  # PDF p. = printed p. + 14 throughout; checked on every entry's first page.
+  - {pdf_first: 15, pdf_last: 505, printed_first: "1", style: arabic}
+  # PDF 506-511: blank leaves and back cover.
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface to Volume III"
+    pages: "v-vi"
+    pdf_pages: "11-12"
+    note: "Signed A. N. W., B. R., dated 15 February 1913 (first-edition preface kept in the second edition). Page v carries no printed number."
+  - id: part-5-section-d
+    kind: part
+    number: "D"
+    title: "Well-ordered series"
+    pages: "1-3"
+    pdf_pages: "15-17"
+    note: "Part V, Series (continued from Vol. II). The volume has no Part V title page; the contents head 'PART V. SERIES (continued).' Entry holds the Summary of Section D."
+  - {id: star-250, kind: chapter, number: "*250", title: "Elementary properties of well-ordered series", pages: "4-17", pdf_pages: "18-31"}
+  - {id: star-251, kind: chapter, number: "*251", title: "Ordinal numbers", pages: "18-26", pdf_pages: "32-40"}
+  - {id: star-252, kind: chapter, number: "*252", title: "Segments of well-ordered series", pages: "27-31", pdf_pages: "41-45"}
+  - {id: star-253, kind: chapter, number: "*253", title: "Sectional relations of well-ordered series", pages: "32-43", pdf_pages: "46-57"}
+  - {id: star-254, kind: chapter, number: "*254", title: "Greater and less among well-ordered series", pages: "44-57", pdf_pages: "58-71"}
+  - {id: star-255, kind: chapter, number: "*255", title: "Greater and less among ordinal numbers", pages: "58-72", pdf_pages: "72-86"}
+  - {id: star-256, kind: chapter, number: "*256", title: "The series of ordinals", pages: "73-80", pdf_pages: "87-94"}
+  - {id: star-257, kind: chapter, number: "*257", title: "The transfinite ancestral relation", pages: "81-95", pdf_pages: "95-109"}
+  - {id: star-258, kind: chapter, number: "*258", title: "Zermelo's theorem", pages: "96-101", pdf_pages: "110-115"}
+  - {id: star-259, kind: chapter, number: "*259", title: "Inductively defined correlations", pages: "102-107", pdf_pages: "116-121"}
+  - id: part-5-section-e
+    kind: part
+    number: "E"
+    title: "Finite and infinite series and ordinals"
+    pages: "108"
+    pdf_pages: "122"
+    note: "Summary of Section E only."
+  - {id: star-260, kind: chapter, number: "*260", title: "On finite intervals in a series", pages: "109-117", pdf_pages: "123-131"}
+  - {id: star-261, kind: chapter, number: "*261", title: "Finite and infinite series", pages: "118-130", pdf_pages: "132-144"}
+  - {id: star-262, kind: chapter, number: "*262", title: "Finite ordinals", pages: "131-142", pdf_pages: "145-156"}
+  - {id: star-263, kind: chapter, number: "*263", title: "Progressions", pages: "143-155", pdf_pages: "157-169"}
+  - {id: star-264, kind: chapter, number: "*264", title: "Derivatives of well-ordered series", pages: "156-168", pdf_pages: "170-182"}
+  - {id: star-265, kind: chapter, number: "*265", title: "The series of alephs", pages: "169-178", pdf_pages: "183-192"}
+  - id: part-5-section-f
+    kind: part
+    number: "F"
+    title: "Compact series, rational series, and continuous series"
+    pages: "179"
+    pdf_pages: "193"
+    note: "Summary of Section F only."
+  - {id: star-270, kind: chapter, number: "*270", title: "Compact series", pages: "180-185", pdf_pages: "194-199"}
+  - {id: star-271, kind: chapter, number: "*271", title: "Median classes in series", pages: "186-190", pdf_pages: "200-204"}
+  - {id: star-272, kind: chapter, number: "*272", title: "Similarity of position", pages: "191-198", pdf_pages: "205-212"}
+  - {id: star-273, kind: chapter, number: "*273", title: "Rational series", pages: "199-206", pdf_pages: "213-220"}
+  - {id: star-274, kind: chapter, number: "*274", title: "On series of finite sub-classes of a series", pages: "207-217", pdf_pages: "221-231"}
+  - {id: star-275, kind: chapter, number: "*275", title: "Continuous series", pages: "218-220", pdf_pages: "232-234"}
+  - {id: star-276, kind: chapter, number: "*276", title: "On series of infinite sub-classes of a series", pages: "221-230", pdf_pages: "235-244"}
+  - id: part-6
+    kind: part
+    number: "VI"
+    title: "Quantity"
+    pages: "231-233"
+    pdf_pages: "245-247"
+    note: "Part title page (231, unnumbered), blank (232), then 'Summary of Part VI' (233)."
+  - id: part-6-section-a
+    kind: part
+    number: "A"
+    title: "Generalization of number"
+    pages: "234"
+    pdf_pages: "248"
+    note: "Summary of Section A only."
+  - {id: star-300, kind: chapter, number: "*300", title: "Positive and negative integers, and numerical relations", pages: "235-243", pdf_pages: "249-257"}
+  - {id: star-301, kind: chapter, number: "*301", title: "Numerically defined powers of relations", pages: "244-250", pdf_pages: "258-264"}
+  - {id: star-302, kind: chapter, number: "*302", title: "On relative primes", pages: "251-259", pdf_pages: "265-273"}
+  - {id: star-303, kind: chapter, number: "*303", title: "Ratios", pages: "260-277", pdf_pages: "274-291"}
+  - {id: star-304, kind: chapter, number: "*304", title: "The series of ratios", pages: "278-282", pdf_pages: "292-296"}
+  - {id: star-305, kind: chapter, number: "*305", title: "Multiplication of simple ratios", pages: "283-288", pdf_pages: "297-302"}
+  - {id: star-306, kind: chapter, number: "*306", title: "Addition of simple ratios", pages: "289-295", pdf_pages: "303-309"}
+  - {id: star-307, kind: chapter, number: "*307", title: "Generalized ratios", pages: "296-298", pdf_pages: "310-312"}
+  - {id: star-308, kind: chapter, number: "*308", title: "Addition of generalized ratios", pages: "299-308", pdf_pages: "313-322"}
+  - {id: star-309, kind: chapter, number: "*309", title: "Multiplication of generalized ratios", pages: "309-315", pdf_pages: "323-329"}
+  - {id: star-310, kind: chapter, number: "*310", title: "The series of real numbers", pages: "316-319", pdf_pages: "330-333"}
+  - id: star-311
+    kind: chapter
+    number: "*311"
+    title: "Addition of concordant real numbers"
+    pages: "320-326"
+    pdf_pages: "334-340"
+    note: "Top of p. 323 (PDF 337) is blanked in the scan; see scan_problems."
+  - {id: star-312, kind: chapter, number: "*312", title: "Algebraic addition of real numbers", pages: "327-332", pdf_pages: "341-346"}
+  - {id: star-313, kind: chapter, number: "*313", title: "Multiplication of real numbers", pages: "333-335", pdf_pages: "347-349"}
+  - {id: star-314, kind: chapter, number: "*314", title: "Real numbers as relations", pages: "336-338", pdf_pages: "350-352"}
+  - id: part-6-section-b
+    kind: part
+    number: "B"
+    title: "Vector-families"
+    pages: "339-349"
+    pdf_pages: "353-363"
+    note: "Summary of Section B (eleven pages of prose)."
+  - {id: star-330, kind: chapter, number: "*330", title: "Elementary properties of vector-families", pages: "350-359", pdf_pages: "364-373"}
+  - {id: star-331, kind: chapter, number: "*331", title: "Connected families", pages: "360-366", pdf_pages: "374-380"}
+  - {id: star-332, kind: chapter, number: "*332", title: "On the representative of a relation in a family", pages: "367-375", pdf_pages: "381-389"}
+  - {id: star-333, kind: chapter, number: "*333", title: "Open families", pages: "376-382", pdf_pages: "390-396"}
+  - {id: star-334, kind: chapter, number: "*334", title: "Serial families", pages: "383-389", pdf_pages: "397-403"}
+  - {id: star-335, kind: chapter, number: "*335", title: "Initial families", pages: "390-392", pdf_pages: "404-406"}
+  - {id: star-336, kind: chapter, number: "*336", title: "The series of vectors", pages: "393-402", pdf_pages: "407-416"}
+  - {id: star-337, kind: chapter, number: "*337", title: "Multiples and sub-multiples of vectors", pages: "403-406", pdf_pages: "417-420"}
+  - id: part-6-section-c
+    kind: part
+    number: "C"
+    title: "Measurement"
+    pages: "407-411"
+    pdf_pages: "421-425"
+    note: "Summary of Section C."
+  - {id: star-350, kind: chapter, number: "*350", title: "Ratios of members of a family", pages: "412-417", pdf_pages: "426-431"}
+  - {id: star-351, kind: chapter, number: "*351", title: "Submultipliable families", pages: "418-422", pdf_pages: "432-436"}
+  - {id: star-352, kind: chapter, number: "*352", title: "Rational multiples of a given vector", pages: "423-430", pdf_pages: "437-444"}
+  - {id: star-353, kind: chapter, number: "*353", title: "Rational families", pages: "431-435", pdf_pages: "445-449"}
+  - {id: star-354, kind: chapter, number: "*354", title: "Rational nets", pages: "436-441", pdf_pages: "450-455"}
+  - {id: star-356, kind: chapter, number: "*356", title: "Measurement by real numbers", pages: "442-451", pdf_pages: "456-465"}
+  - {id: star-359, kind: chapter, number: "*359", title: "Existence-theorems for vector-families", pages: "452-456", pdf_pages: "466-470"}
+  - id: part-6-section-d
+    kind: part
+    number: "D"
+    title: "Cyclic families"
+    pages: "457-461"
+    pdf_pages: "471-475"
+    note: "Summary of Section D; holds the volume's only figure (p. 459, PDF 473)."
+  - {id: star-370, kind: chapter, number: "*370", title: "Elementary properties of cyclic families", pages: "462-465", pdf_pages: "476-479"}
+  - {id: star-371, kind: chapter, number: "*371", title: "The series of vectors", pages: "466-469", pdf_pages: "480-483"}
+  - {id: star-372, kind: chapter, number: "*372", title: "Integral sections of the series of vectors", pages: "470-474", pdf_pages: "484-488"}
+  - {id: star-373, kind: chapter, number: "*373", title: "Submultiples of identity", pages: "475-484", pdf_pages: "489-498"}
+  - {id: star-374, kind: chapter, number: "*374", title: "Principal submultiples", pages: "485-486", pdf_pages: "499-500"}
+  - id: star-375
+    kind: chapter
+    number: "*375"
+    title: "Principal ratios"
+    pages: "487-491"
+    pdf_pages: "501-505"
+    note: "p. 491 ends with the printer's colophon (Cambridge, printed by photographic process)."
+notation:
+  - "Each chapter is a 'number' headed '*250. TITLE.' (bold star number, title in capitals), then 'Summary of *250.' in italic prose, then the numbered propositions. Numbers run on from Vols. I-II (*250-*276 in Part V, *300-*375 in Part VI), with gaps (no *266-269, *315-329, *338-349, *355, *357-358, *360-369)."
+  - "Propositions and definitions are numbered *250·1, *250·101, *250·12 ...: star, number, a raised (centred) decimal point, then digits read as a decimal (so *250·101 lies between *250·1 and *250·11). Keep the printed star numbers (maintainer's decision); cite as printed, e.g. [*250·33], [*206·14 . *250·1]."
+  - "Each proposition begins with the assertion sign ⊢ (LaTeX vdash) followed by a group of dots; a definition ends with 'Df' at the right; a proof begins 'Dem.' and its lines are '⊢ . *ref . ⊃ ⊢ : ...' with the justifying references in square brackets at the left of continuation lines, numbered steps (1), (2) ... at the right, ending '⊃ ⊢ . Prop'. 'Hp' = hypothesis, 'Hp *250·41' = hypothesis of that proposition."
+  - "Dots are brackets: '.', ':', ':.', '::' (one to four dots) mark scope as well as conjunction; keep the exact count and placement. The dot also separates references in a citation list ('*301·504 . *372·28')."
+  - "Single and double inverted commas are operators: R‘y (the R of y, descriptive function) and R“β (the class of R's of members of β); transcribe as distinct signs, never as quotation marks. They are printed as turned commas (‘ “)."
+  - "Logic signs: ⊃ printed as a reversed C (LaTeX supset) for implication; ≡ for equivalence; v printed as a bold upright small v for 'or' (LaTeX vee), distinct from Greek ν; ~ for negation; ∃! printed with a rotated E (LaTeX exists!); E! for 'exists'; ε for membership (LaTeX in); Λ null class, V universal class; ι‘x unit class; ↾ (‘⌈’-shaped) for limited domain/converse domain (R ↾ α); ↓ for the couple x ↓ y; | for relative product; Cnv for converse; breve over a letter (Ř) for converse; arrows over relation letters (→P, ←P) for referential classes."
+  - "Upright abbreviations, set in roman: Cls, Cl, Cl ex, Rel, Ser, Bord, NC, NO, NR, Nc, No, Nr, Df, Prop, Hp, Dem, Induct, Transp, Infin ax, Mult ax, Prm, hcf, lcm, FM, conx, connex, cycl, subm, ap, rt, Abel, sgm, seq, min, max, limax, limin, Pot, Potid, num, rep, Rat, comp, med, trans, sym, fin, infin, induct, sect, Ded, Prog, Rl, Cnv, D, C, E."
+  - "Domain D‘R, converse domain printed as a reversed D (to be written with one project macro, e.g. a reflected D), field C‘R."
+  - "Arithmetic of cardinals and ratios carries subscripts on the sign: +_c, ×_c, −_c (cardinal), +_s (simple ratios), +_g, +_r, <_r, >_r, ×_s; keep the subscript letter exactly. Inequalities in ordinal/cardinal contexts are printed with slanted bars (⩾, ⩽); see conventions."
+  - "Greek: α, β, γ, δ, κ, λ, μ, ν, ξ, ρ, σ, τ, ω for classes and cardinals/ordinals; Ω (well-ordered relations), ω (smallest infinite ordinal), ℵ_0, ω_ν, ℵ_ν. ε_Δ (multiplicative class) uses the same ε as membership with subscript Δ. κ_ι, κ_∂, ν_κ etc. are subscripted family notations of Part VI."
+  - "Dotted signs differ from undotted: Λ̇, V̇, ∩̇, ∪̇, −̇, 1̇, 2̇, +̇, ×̇ (relational analogues); write with a dot accent over the sign. Example: Λ̇ in the footnote to *375 summary (PDF 501)."
+  - "Raised superscript and subscript families carry meaning: P_1, P_ν, R^ν, (μ/ν)_κ, I_κ, U_κ, W_κ, Ω, Ω_(ν), P^{(2)}; with κ subscript always the Greek kappa."
+  - "Language: British English of 1910-27 ('connexity', 'Dedekindian', 'compact'), kept as printed; 'e.g.', 'i.e.' in italic; references to earlier volumes as 'Vol. II', 'Part I, Section D'. Proper names: Cantor, Dedekind, Burali-Forti, Zermelo, Hausdorff, Peano."
+  - "Footnotes are marked with * (and †) at the foot of the page."
+  - "Running heads: left 'SERIES' or 'QUANTITY' with '[PART V]' / '[PART VI]'; right 'SECTION D]' with the chapter title. Not to be transcribed."
+conventions:
+  - glyphs: "printed numbers"
+    rule: "Keep the book's printed star numbers (*250, *250·101, with the raised point) as the numbering of chapters and propositions, in place of PreTeXt's own numbering."
+    settled: true
+  - glyphs: "dot groups"
+    rule: "Groups of dots (. : :. ::) are brackets as well as 'and': keep the exact number of dots and their position in every formula."
+    settled: true
+  - glyphs: "inverted commas"
+    rule: "The single and double inverted commas in R‘y and R“β are operators (descriptive function, plural descriptive function), not quotation marks; transcribe them consistently as distinct operator signs."
+    settled: true
+  - glyphs: "dotted signs"
+    rule: "Dotted signs (∩, ∪, −, Λ, V, 1, 2, +, × with a dot over; e.g. the ordinal α ×̇ β on PDF 147) differ from the undotted ones; keep the dot wherever printed (a dot accent over the sign)."
+    settled: true
+  - glyphs: "marks on relation letters"
+    rule: "Small marks on relation letters (breve for converse, arrows for referential classes, limited-domain hooks ↾) and all subscripts change the meaning; reproduce each exactly."
+    settled: true
+  - glyphs: "ν / v (∨)"
+    rule: "Greek ν is italic with a curved, rounded right arm (like a small italic u-top); disjunction 'or' is a bold upright roman v, set between dots ('. v .'). Write them as in the latex field."
+    latex: '\nu, \vee'
+    reference_pdf_pages: [501]
+    settled: true
+    crops:
+      - {pdf_page: 501, box: [362, 970, 190, 32], shows: '\mu \geqslant \nu \,.\vee.\, \sigma \geqslant \rho'}
+  - glyphs: "y / γ"
+    rule: "Italic y has a straight descender with a serif foot; γ is rounder with a looped, centred descender. In Section B y is a point and γ the class of points."
+    latex: 'y, \gamma'
+    reference_pdf_pages: [361]
+    settled: true
+    crops:
+      - {pdf_page: 361, box: [545, 873, 200, 26], shows: 'x, y \in \gamma,\ x + y'}
+  - glyphs: "a / α"
+    rule: "Italic a (a point in Part VI) is a narrow slanted letter with a hooked top; α is wider, rounder, with the open fish-tail on the right and no top hook. α denotes classes (Part V), a points (Part VI)."
+    latex: 'a, \alpha'
+    reference_pdf_pages: [19, 357]
+    settled: true
+    crops:
+      - {pdf_page: 19, box: [150, 1088, 310, 30], shows: '\vdash : \alpha \in C``\Omega \,.\supset.\, \exists!\, \epsilon_\Delta`\mathrm{Cl\,ex}`\alpha'}
+      - {pdf_page: 357, box: [272, 145, 300, 26], shows: 'R, S \in \kappa, \text{ then if } a'}
+  - glyphs: "ε (membership) / ε_Δ"
+    rule: "Membership is a small epsilon-shaped sign set on the line between terms (α ε C“Ω); the same ε with subscript Δ is the multiplicative-class operator ε_Δ. Write membership and the operator as in the latex field (in; epsilon with subscript Delta); the subscript Δ tells them apart."
+    latex: '\in, \epsilon_\Delta'
+    reference_pdf_pages: [19]
+    settled: true
+    crops:
+      - {pdf_page: 19, box: [150, 1088, 310, 30], shows: '\vdash : \alpha \in C``\Omega \,.\supset.\, \exists!\, \epsilon_\Delta`\mathrm{Cl\,ex}`\alpha'}
+  - glyphs: "κ / k"
+    rule: "The family letter is Greek κ, printed small-capital-like and bold-looking, x-height only; no italic k occurs in the formulae seen. Always kappa (also in subscripts I_κ, U_κ, W_κ, κ_ι, κ_∂)."
+    latex: '\kappa'
+    reference_pdf_pages: [357, 501]
+    settled: true
+    crops:
+      - {pdf_page: 357, box: [272, 145, 300, 26], shows: 'R, S \in \kappa, \text{ then if } a'}
+      - {pdf_page: 501, box: [520, 1203, 370, 34], shows: '(\mu/\nu) \restriction \kappa_\iota = \dot{\Lambda} \text{ but } (\mu/\nu)_\kappa = I_\kappa \downarrow I_\kappa'}
+  - glyphs: "σ / o"
+    rule: "σ is italic, round with a horizontal stroke running right from its top; roman o is upright and closed. In formulae only σ occurs."
+    latex: '\sigma'
+    reference_pdf_pages: [15, 501]
+    settled: true
+    crops:
+      - {pdf_page: 15, box: [330, 780, 230, 26], shows: '\text{contained in } \sigma'}
+      - {pdf_page: 501, box: [362, 970, 190, 32], shows: '\mu \geqslant \nu \,.\vee.\, \sigma \geqslant \rho'}
+  - glyphs: "⩾ / ≥"
+    rule: "The 'greater than or equal' among cardinals/ratios is printed with a slanted lower bar (⩾); write geqslant (and leqslant for the reverse) where it is so printed."
+    latex: '\geqslant, \leqslant'
+    reference_pdf_pages: [501]
+    settled: true
+    crops:
+      - {pdf_page: 501, box: [362, 970, 190, 32], shows: '\mu \geqslant \nu \,.\vee.\, \sigma \geqslant \rho'}
+  - glyphs: "Λ̇ / Λ, ↓, ↾"
+    rule: "Λ with a dot over it is the null relation, distinct from Λ (null class); ↓ between two terms is the couple; the hook ↾ (printed like a small ⌈ before a class) is limitation of the converse domain."
+    latex: '\dot{\Lambda}, \Lambda, \downarrow, \restriction'
+    reference_pdf_pages: [501, 15]
+    settled: true
+    crops:
+      - {pdf_page: 501, box: [520, 1203, 370, 34], shows: '(\mu/\nu) \restriction \kappa_\iota = \dot{\Lambda} \text{ but } (\mu/\nu)_\kappa = I_\kappa \downarrow I_\kappa'}
+  - glyphs: "∃ (rotated E)"
+    rule: "The existential sign is a rotated (upside-down) roman E followed by '!'; write exists!. E! (upright E) is a different sign, 'exists' for descriptions."
+    latex: '\exists!, \mathrm{E}!'
+    reference_pdf_pages: [19, 357]
+    settled: true
+    crops:
+      - {pdf_page: 19, box: [150, 1088, 310, 30], shows: '\vdash : \alpha \in C``\Omega \,.\supset.\, \exists!\, \epsilon_\Delta`\mathrm{Cl\,ex}`\alpha'}
+  - glyphs: "reversed D (converse domain)"
+    rule: "The converse domain is a reversed upright roman D (the bow on the left, the straight stem on the right), e.g. 'D‘+y ⊂ (reversed D)‘+y' on PDF 361; it is distinct from D (domain). No standard LaTeX glyph: use one macro (a reflected D) consistently."
+    latex: '\reflectbox{D}'
+    reference_pdf_pages: [361, 501]
+    settled: true
+    crops:
+      - {pdf_page: 361, box: [60, 868, 260, 34], shows: '\mathrm{D}`{+}y \subset \reflectbox{D}`{+}y'}
+  - glyphs: "C (field) / ⊂ (inclusion)"
+    rule: "Inclusion is a heavy C-shaped sign set between two terms (P‘x ⊂ σ, D‘+y ⊂ ...); write subset. The field is the letter C followed by an inverted comma (C‘P); write C. The two stand side by side, so decide by position: C directly before ‘ is the field, a C-shape between two terms is inclusion."
+    latex: '\subset, C'
+    reference_pdf_pages: [15, 361]
+    settled: true
+    crops:
+      - {pdf_page: 15, box: [160, 944, 700, 38], shows: '\overrightarrow{P}`x \subset \sigma, \text{ where } x \text{ is any member of } C`P'}
+      - {pdf_page: 361, box: [60, 868, 260, 34], shows: '\mathrm{D}`{+}y \subset \reflectbox{D}`{+}y'}
+html_chunking: {level: 1, section_list: "no", section_numbers: printed, reason: "Each number (*250 ...) is a 2-18-page chapter of numbered propositions with no titled subdivisions; one page per number, headed by its printed star number."}
+figures:
+  - {entry: part-6-section-d, pdf_page: 473, label: "(no label)", caption: "Unlabelled diagram in the Summary of Section D (p. 459): a circle with a horizontal diameter from K_κ (left) to I_κ (right), arrows round the circumference, labels κ_∂ (top), W_κ (arrow, upper right) and K_κ|“κ_∂ (bottom). Referred to as 'cf. figure, p. 459' in *370."}
+scan_problems:
+  - {pdf_page: 337, problem: "Top of p. 323 is blanked or masked: the running head reads only 'SEC' and the first proposition shows only '*31', with its statement missing above '⊢ . *311·13·1 . ⊃'. Text lost; the proposition must be restored from another copy or marked unreadable."}
+  - {pdf_page: 505, problem: "Text layer reports stray sideways text on pp. 490-491 (PDF 504-505) and others; probably show-through/margin noise, not content."}
+  - {pdf_page: 1, problem: "PDF 1-6 are a wrapper ('Tight binding book'), library label and slip and blank leaves; PDF 506-511 blank leaves and cover. Not part of the book."}
+uncertain:
+  - {pdf_page: 11, what: "The preface mentions Errata 'in this and in previous volumes'; no errata leaf is in this scan (second edition reprint). Not recorded as an entry."}
+  - {pdf_page: 245, what: "Part VI entry covers the title page, a blank (PDF 246) and the 'Summary of Part VI' (PDF 247); the summary could instead be a separate front entry of Section A."}
+  - {pdf_page: 15, what: "Section summaries are recorded as kind 'part' entries (Sections D-F of Part V; A-D of Part VI); Part V has no title page or entry of its own in this volume."}
+  - {pdf_page: 473, what: "Bottom label of the figure read as K_κ|“κ_∂ at scan resolution; confirm on the figure crop."}
+summary: "Principia Mathematica, Volume III (second edition, Cambridge 1927; preface of 1913): Part V Series continued (Sections D-F, *250-*276) and Part VI Quantity (Sections A-D, *300-*375). 68 entries: the preface, 8 section/part summaries and 59 star-numbered chapters; PDF page = printed page + 14 throughout. A clean 600-dpi Osmania copy with one masked passage at the head of p. 323 (PDF 337) and one figure (PDF 473)."
