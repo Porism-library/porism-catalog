@@ -9,7 +9,9 @@ subjects: ["01", "51"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1897 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  evidence: Dated 1897 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-20"
 scans:
   - provider: internet-archive
     provider_id: worksofarchimede00arch
@@ -18,105 +20,105 @@ scans:
     note: Wellesley College Library copy.
     quality: {gate: pass}
 survey: {done: true, issue: 95}
-status: scan-ready
+status: listed
 contents:
   - id: preface
     kind: front-matter
     title: "Preface"
     pages: "v-ix"
-    status: wanted
+    status: listed
   - id: works-consulted
     kind: front-matter
     title: "List of the principal works consulted"
     pages: "xi-xii"
-    status: wanted
+    status: listed
   - id: introduction
     kind: part
     title: "Introduction"
     pages: "xv"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
     title: "Archimedes"
     pages: "xv-xxii"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
     title: "Manuscripts and principal editions—order of composition—dialect—lost works"
     pages: "xxiii-xxxviii"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
     title: "The relation of Archimedes to his predecessors"
     pages: "xxxix-lxvii"
-    status: wanted
+    status: listed
   - id: ch4
     kind: chapter
     number: "IV"
     title: "Arithmetic in Archimedes"
     pages: "lxviii-xcix"
-    status: wanted
+    status: listed
   - id: ch5
     kind: chapter
     number: "V"
     title: "On the problems known as νεύσεις"
     pages: "c-cxxii"
-    status: wanted
+    status: listed
   - id: ch6
     kind: chapter
     number: "VI"
     title: "Cubic equations"
     pages: "cxxiii-cxli"
-    status: wanted
+    status: listed
   - id: ch7
     kind: chapter
     number: "VII"
     title: "Anticipations by Archimedes of the integral calculus"
     pages: "cxlii-cliv"
-    status: wanted
+    status: listed
   - id: ch8
     kind: chapter
     number: "VIII"
     title: "The terminology of Archimedes"
     pages: "clv-clxxxvi"
-    status: wanted
+    status: listed
   - id: works
     kind: part
     title: "The works of Archimedes"
-    status: wanted
+    status: listed
   - id: sphere-cylinder-1
     kind: chapter
     title: "On the sphere and cylinder, Book I"
     pages: "1-55"
-    status: wanted
+    status: listed
   - id: sphere-cylinder-2
     kind: chapter
     title: "On the sphere and cylinder, Book II"
     pages: "56-90"
-    status: wanted
+    status: listed
   - id: measurement-circle
     kind: chapter
     title: "Measurement of a circle"
     pages: "91-98"
-    status: wanted
+    status: listed
   - id: conoids-spheroids
     kind: chapter
     title: "On conoids and spheroids"
     pages: "99-150"
-    status: wanted
+    status: listed
   - id: spirals
     kind: chapter
     title: "On spirals"
     pages: "151-188"
-    status: wanted
+    status: listed
   - id: equilibrium-planes-1
     kind: chapter
     title: "On the equilibrium of planes or the centres of gravity of planes, Book I"
     pages: "189-202"
-    status: wanted
+    status: listed
   - id: equilibrium-planes-2
     kind: chapter
     title: "On the equilibrium of planes, Book II"
@@ -126,30 +128,40 @@ contents:
     kind: chapter
     title: "The Sand-reckoner"
     pages: "221-232"
-    status: wanted
+    status: listed
   - id: quadrature-parabola
     kind: chapter
     title: "Quadrature of the parabola"
     pages: "233-252"
-    status: wanted
+    status: listed
   - id: floating-bodies-1
     kind: chapter
     title: "On floating bodies, Book I"
     pages: "253-262"
-    status: wanted
+    status: listed
   - id: floating-bodies-2
     kind: chapter
     title: "On floating bodies, Book II"
     pages: "263-300"
-    status: wanted
+    status: listed
   - id: book-of-lemmas
     kind: chapter
     title: "Book of lemmas"
     pages: "301-318"
-    status: wanted
+    status: listed
   - id: cattle-problem
     kind: chapter
     title: "The Cattle-problem"
     pages: "319-326"
-    status: wanted
-editions: []
+    status: listed
+editions:
+  - repo: https://github.com/porism-library/archimedes-works-archimedes-1897
+    html: https://porism-library.github.io/archimedes-works-archimedes-1897/
+    pdf: https://porism-library.github.io/archimedes-works-archimedes-1897/archimedes-works-archimedes-1897.pdf
+    made_with: worker
+    covers: [preface, works-consulted, introduction, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, works, sphere-cylinder-1, sphere-cylinder-2, measurement-circle, conoids-spheroids, spirals, equilibrium-planes-1, sand-reckoner, quadrature-parabola, floating-bodies-1, floating-bodies-2, book-of-lemmas, cattle-problem]
+    review:
+      tier: ai-reviewed
+      release: "20197fd"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-22"
