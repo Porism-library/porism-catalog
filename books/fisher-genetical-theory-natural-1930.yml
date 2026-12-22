@@ -54,7 +54,7 @@ contents:
     number: "IV"
     title: "Variation as determined by mutation and selection"
     pages: "70-96"
-    status: wanted
+    status: listed
   - id: ch5
     kind: chapter
     number: "V"
@@ -118,9 +118,9 @@ editions:
     html: https://porism-library.github.io/fisher-genetical-theory-natural-1930/
     pdf: https://porism-library.github.io/fisher-genetical-theory-natural-1930/fisher-genetical-theory-natural-1930.pdf
     made_with: worker
-    covers: [ch1, ch2, ch3, ch10, ch11, ch12]
+    covers: [ch1, ch2, ch3, ch4, ch10, ch11, ch12]
     review:
       tier: ai-reviewed
-      release: "b97ef9a"
+      release: "24251d3"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-22"
