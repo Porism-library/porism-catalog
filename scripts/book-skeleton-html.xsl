@@ -255,4 +255,34 @@
     </xsl:if>
 </xsl:template>
 
+<!-- ================================================================== -->
+<!-- Uncertain readings.  A footnote whose xml:id holds "-reading-" is    -->
+<!-- ours, not the author's: the scan leaves a doubt that could change    -->
+<!-- the mathematics, and the note says so and links to the question.     -->
+<!-- It shows as [?] and takes no number, so the author's own footnotes   -->
+<!-- keep theirs.                                                         -->
+<!-- ================================================================== -->
+<xsl:template match="fn[contains(@xml:id, '-reading-')]">
+    <details class="ptx-footnote porism-reading" aria-live="polite">
+        <xsl:apply-templates select="." mode="html-id-attribute"/>
+        <summary class="ptx-footnote__number" title="Uncertain reading: a note from Porism, not in the original" style="color: #b35900;">
+            <sup>&#x2009;[?]&#x2009;</sup>
+        </summary>
+        <xsl:apply-templates select="." mode="body"/>
+    </details>
+</xsl:template>
+
+<xsl:template match="fn[contains(@xml:id, '-reading-')]" mode="wrapped-content">
+    <strong>Uncertain reading (Porism note, not in the original). </strong>
+    <xsl:apply-imports/>
+</xsl:template>
+
+<xsl:template match="fn[contains(@xml:id, '-reading-')]" mode="serial-number">
+    <xsl:text>?</xsl:text>
+</xsl:template>
+
+<xsl:template match="fn[not(contains(@xml:id, '-reading-'))]" mode="serial-number">
+    <xsl:value-of select="@pi:serial - count(preceding::fn[contains(@xml:id, '-reading-')])"/>
+</xsl:template>
+
 </xsl:stylesheet>

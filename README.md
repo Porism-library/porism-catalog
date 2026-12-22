@@ -177,7 +177,11 @@ Everything between is done and merged by AI workers: the survey and
 its AI review, the book's first (pilot) entry and the conventions its review settles, every
 other entry, and the two AI reviews of each entry, whose fixes the worker checks on the page
 image before it merges. What an AI cannot settle becomes an issue labelled `question` in the
-book's repository, for a person to answer while the work goes on.
+book's repository, for a person to answer while the work goes on. The entry is listed meanwhile with
+the likeliest reading; where the doubt could change the meaning, the page carries a note marked
+**[?]** that says so and links to the question. (In the source it is a footnote whose `xml:id` holds
+`-reading-`; `xsl/porism-html.xsl` and `porism-latex.xsl` show it as ours, without a number.) The sync
+keeps one catalog issue listing every open question, assigned to the maintainer (`scripts/questions.mjs`).
 
 ## Listing rules
 
