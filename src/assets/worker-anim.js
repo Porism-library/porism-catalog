@@ -13,7 +13,7 @@ const main = cv.getContext('2d');
 let c = main;                                   // current drawing target
 
 const VW = 1700, VH = 480, FLOOR = 452;         // the scene, in scene units
-const SERIALS = ['TK-421', '001138', '196883', '001729', '024601'];
+const SERIALS = ['001729', '001138', '196883', 'TK-421', '024601'];
 const ROW = [265, 665, 1065, 1347, 1629];       // where each robot sits
 const BRANDS = [
   {name: 'Claude', size: 25, color: '#d97757', glow: '#ffb585'},
@@ -22,13 +22,13 @@ const BRANDS = [
 
 const SINK = 20, LIFT = 68;                      // how deep a cartridge sits, how high it is held
 // timeline, seconds: the volunteer and the two robots that wake
-const V = {walk: 0.4, leave1: 4.9, leave2: 10.0, gone: 13.9};
+const V = {walk: 0.15, leave1: 3.8, leave2: 8.9, gone: 12.8};
 const WAKING = [
-  {arrive: 2.0, insert: 3.1, click: 3.75, boot: 4.1, up: 5.5, write: 6.0, top: 12.4, stop: 17.2},
-  {arrive: 6.9, insert: 7.8, click: 8.45, boot: 8.8, up: 10.0, write: 10.4, top: 14.8, stop: 17.9}
+  {arrive: 1.75, insert: 2, click: 2.65, boot: 3, up: 4.4, write: 4.9, top: 11.3, stop: 16.1},
+  {arrive: 5.8, insert: 6.7, click: 7.35, boot: 7.7, up: 8.9, write: 9.3, top: 13.7, stop: 16.8}
 ].map((s, i) => ({...s, i, x: ROW[i], serial: SERIALS[i], brand: BRANDS[i]}));
-const END = 20.2;
-const STILL = 13.2;
+const END = 19.1;
+const STILL = 12.1;
 const RATE0 = 1.3, RATE1 = 48, STROKES = 3;     // pen strokes per second; strokes per page
 
 const TAU = Math.PI * 2;
@@ -519,7 +519,7 @@ function draw(t) {
 // --- playback
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let playing = false, last = 0;
-function label() { if (btn) btn.textContent = playing ? 'Pause' : now >= END ? 'Play again' : 'Play'; }
+function label() { if (!btn) return; btn.hidden = false; btn.textContent = playing ? 'Pause' : now >= END ? 'Play again' : 'Play'; }
 function tick(ts) {
   if (!playing) return;
   now = Math.min(END, now + Math.min(0.1, (ts - last) / 1000)); last = ts; draw(now);

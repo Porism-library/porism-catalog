@@ -316,3 +316,13 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .cacc-message { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* The diagram sits on white in both modes, so its MathJax labels (currentColor) stay black. */
 .compare-figure .ChemAccess-element { color: #000; }
+
+/* Worker animation (assets/worker-anim.js). A narrow screen shows one robot at a time. */
+.theon { margin: 0; }
+.theon canvas { display: block; width: 100%; aspect-ratio: 1700 / 480; border-radius: 6px; background: #3b2a24; }
+@media (max-width: 600px) { .theon canvas { aspect-ratio: 640 / 480; } }
+.theon figcaption { display: flex; align-items: flex-start; gap: 1rem; margin-top: 0.7rem; }
+.theon figcaption span { max-width: 46rem; }
+.theon .button { flex: none; min-width: 7rem; margin-top: 0; font-family: inherit; cursor: pointer; }
+.theon .button[hidden] { display: none; }
+@media (max-width: 600px) { .theon figcaption { flex-direction: column; gap: 0.6rem; } }
