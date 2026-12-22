@@ -91,12 +91,19 @@ export function scanLink(sources, scan) {
   return src.item_url.replace("{id}", scan.provider_id);
 }
 
+// A record a scout proposed is matched to its cited.yml entry by the scan, so nobody has to add
+// `record` to cited.yml by hand.
+const citedIndex = (record, cited) => {
+  const scans = new Set((record.scans || []).filter((s) => s.provider === "internet-archive").map((s) => s.provider_id));
+  return cited.findIndex((c) => c.record === record.id || (c.scans || []).some((id) => scans.has(id)));
+};
+
 // Priority bands, highest first: the maintainers' most-wanted list (curated.yml), then
 // works still cited today (cited.yml), then votes on the request.
 export function priorityOf(record, curated, cited = []) {
   const rank = curated.indexOf(record.id);
   if (rank >= 0) return 1000 - rank;           // curated picks first
-  const citedRank = cited.findIndex((c) => c.record === record.id);
+  const citedRank = citedIndex(record, cited);
   if (citedRank >= 0) return 500 - citedRank;  // then still-cited works, in cited.yml order
   return record.request?.votes ?? 0;           // then votes
 }
@@ -149,7 +156,7 @@ export function enrich(record, raw) {
     listedEntries: contents.filter((e) => e.status === "listed").length,
     priority: priorityOf(record, curated, cited),
     curated: curated.includes(record.id),
-    stillCited: cited.find((c) => c.record === record.id) || null,
+    stillCited: cited[citedIndex(record, cited)] || null,
     // The "Report a problem" form of the volume's published edition in the book organization.
     reportForm: (() => {
       const repo = reportRepo(record, raw.site?.book_org);
@@ -185,18 +192,20 @@ export function jobBase(b) {
 // bookOrg: the organization holding one repository per surveyed volume (site.yml book_org);
 // entry and review jobs name theirs as `repo`, where the worker opens its pull request.
 // figures: { [book id]: { count, settled } }, where each book's figures stand (scripts/figures.mjs).
-export function buildQueue(books, { bookOrg, figures = {} } = {}) {
+// transcribed: { [book id]: [entry ids] }, entries already merged in their book repository and
+// waiting only to be listed; they get no entry job.
+export function buildQueue(books, { bookOrg, figures = {}, transcribed = {} } = {}) {
   const jobs = [];
   const active = ["scan-ready", "in-progress", "in-review"];
   for (const b of books) {
     if (!active.includes(b.status) && b.status !== "listed") continue;
     const base = jobBase(b);
     if (!base) continue;
-    // A listed book has nothing left but its figures.
     const fig = figuresJob(b, base, { bookOrg, state: figures[b.id] });
     if (fig) jobs.push(fig);
-    if (!active.includes(b.status)) continue;
+    // A volume is listed from its first entries on, so a listed one may have entries left to do.
     if (!b.survey?.done) {
+      if (!active.includes(b.status)) continue;
       jobs.push({ job_id: `${b.id}/survey`, kind: "survey", issue: b.survey?.issue ?? b.request?.issue ?? null, depends_on: [], ...base });
       continue; // entry jobs wait for the survey
     }
@@ -206,7 +215,7 @@ export function buildQueue(books, { bookOrg, figures = {} } = {}) {
       const el = entryElement(e);
       if (!el || el === "part") continue;
       const entryBase = { ...base, ...(bookOrg ? { repo: `${bookOrg}/${b.id}` } : {}), entry_id: e.id, entry_type: e.kind, entry_title: e.title, page_range: e.pages || null, issue: e.issue ?? null };
-      if (e.status === "wanted") jobs.push({ job_id: `${b.id}/${e.id}`, kind: "entry", depends_on: [], ...entryBase });
+      if (e.status === "wanted" && !(transcribed[b.id] || []).includes(e.id)) jobs.push({ job_id: `${b.id}/${e.id}`, kind: "entry", depends_on: [], ...entryBase });
       if (e.status === "in-review") jobs.push({ job_id: `${b.id}/${e.id}/review`, kind: "review", depends_on: [], ...entryBase });
     }
   }

@@ -10,7 +10,7 @@ import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
 import { reviewJobs, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
-import { openListingPrs } from "./listing.mjs";
+import { openListingPrs, readAllEntries, newlyListable } from "./listing.mjs";
 import { skillJobs, LESSON_LABEL, ACCEPTED_LABEL } from "./lessons.mjs";
 import * as yaml from "js-yaml";
 
@@ -66,7 +66,13 @@ const figureStatuses = Object.fromEntries(Object.entries(texts)
   .map(([id, t]) => [id, figureStatus(t.text, t.survey)])
   .filter(([, s]) => s));
 
-const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figureStates() }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
+// Entries already merged in their book repository: they need listing (below), not a job.
+const entryFiles = !dryRun && process.env.BOOK_TOKEN
+  ? await readAllEntries({ records: raw.records, org: raw.site?.book_org, token: process.env.BOOK_TOKEN }) : {};
+const transcribed = Object.fromEntries(raw.records.filter(({ data }) => entryFiles[data.id])
+  .map(({ data }) => [data.id, newlyListable(data, entryFiles[data.id])]));
+
+const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figureStates(), transcribed }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
   .sort((a, b) => b.priority - a.priority);
 const r = dryRun ? null : repoFromEnv();
 
@@ -275,7 +281,7 @@ console.log(`${queue.length} jobs (${reportQueue.length} from readers' reports, 
 if (!dryRun && process.env.BOOK_TOKEN) {
   try {
     await openListingPrs({
-      records: raw.records.map((x) => ({ ...x, text: fs.readFileSync(path.join(ROOT, x.file), "utf8") })),
+      records: raw.records, entries: entryFiles,
       org: raw.site?.book_org, catalog: r, checker: raw.site?.rights_checker, token: process.env.BOOK_TOKEN,
     });
   } catch (e) {

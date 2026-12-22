@@ -14,7 +14,7 @@ test("csv round trip keeps commas, quotes and newlines", () => {
 test("scout jobs take new rows in order, skip known scans, and open at most three", () => {
   const backlog = [row("x0", "rejected", { note: "n" }), ...Array.from({ length: 45 }, (_, i) => row(`i${i}`))];
   const records = [{ id: "r", scans: [{ provider: "internet-archive", provider_id: "i1" }] }];
-  const jobs = buildScoutJobs(backlog, records, { batch: 10, open: 3 });
+  const jobs = buildScoutJobs(backlog, records, { batch: 10, open: 3, lowWater: 0 });
   assert.equal(jobs.length, 3);
   assert.equal(jobs[0].job_id, "scout/i0");
   assert.deepEqual(jobs[0].items, ["i0", "i2", "i3", "i4", "i5", "i6", "i7", "i8", "i9", "i10"]);
@@ -36,7 +36,7 @@ test("validation", () => {
 test("still-cited items get their own batches first, in cited.yml order", () => {
   const backlog = Array.from({ length: 30 }, (_, i) => row(`i${i}`));
   const cited = [{ id: "b", scans: ["i25"] }, { id: "a", scans: ["i3", "i99"] }];
-  const jobs = buildScoutJobs(backlog, [], { batch: 10, open: 3, cited });
+  const jobs = buildScoutJobs(backlog, [], { batch: 10, open: 3, cited, lowWater: 0 });
   assert.equal(jobs[0].job_id, "scout/i25");
   assert.deepEqual(jobs[0].items, ["i25", "i3"]);      // i99 is not in the backlog
   assert.equal(jobs[0].cited, true);
@@ -52,4 +52,14 @@ test("cited.yml validation", () => {
   assert.deepEqual(validateCited([ok], backlog, [], new Set(), 1931), []);
   const errs = validateCited([{ ...ok, year: 1931, scans: ["y"] }, { ...ok, kind: "article" }], backlog, [], new Set(), 1931);
   assert.equal(errs.length, 4); // year, unknown scan, missing `in`, listed twice
+});
+
+test("when few books wait for a survey, one scout batch is raised", () => {
+  const backlog = Array.from({ length: 30 }, (_, i) => row(`i${i}`));
+  const ready = (n) => Array.from({ length: n }, (_, i) => ({ id: `b${i}`, status: "scan-ready", survey: { done: false } }));
+  const priorities = (recs) => buildScoutJobs(backlog, recs, { batch: 10, open: 3, lowWater: 10 }).map((j) => j.priority);
+  assert.deepEqual(priorities(ready(9)), [600, -1, -1]);
+  assert.deepEqual(priorities(ready(10)), [-1, -1, -1]);
+  // Surveyed books are no longer stock.
+  assert.deepEqual(priorities(ready(10).map((r) => ({ ...r, survey: { done: true } }))), [600, -1, -1]);
 });

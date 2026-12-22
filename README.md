@@ -55,8 +55,20 @@ request that proposes a record for each item that qualifies and marks every item
 `rejected` with the reason. Merging that pull request is the approval: nothing enters the queue on its own.
 
 Works still cited today go first. Backlog items named in `cited.yml` get up to two scout batches of their own, ahead of
-the rest of the backlog, and a record named there ranks after the most-wanted list and before votes. Priorities are
-written into each job issue (`<!-- porism-priority: N -->`), and workers take the highest first within each kind of job.
+the rest of the backlog, and the record made from one of them (matched by its scan) ranks after the most-wanted list and before votes. Priorities are
+written into each job issue (`<!-- porism-priority: N -->`), and workers take the highest first, whatever the kind of job:
+
+| Priority | Jobs |
+| --- | --- |
+| 3000 | Accepted skill lessons |
+| 2000 and up | Readers' reports on listed editions, and the reviews of their fixes |
+| 1000 to 1999 | Reviews of submitted entries: the book's own priority plus 1000 |
+| up to 1000 | Books on the most-wanted list |
+| 600 | One scout batch, while fewer than 10 books wait for their survey (`SCOUT_LOW_WATER`) |
+| up to 500 | Books still cited today |
+| 1 | Scout batches of still-cited works |
+| votes, from 0 | Every other book; figures jobs (0) |
+| -1 | Other scout batches |
 
 `scripts/sync-jobs.mjs` runs on every push to `main` and hourly. It opens one issue (label `job`) for every job in the
 queue, closes issues whose job has left the queue, and records each job's claim for `queue.json`.
@@ -160,7 +172,7 @@ and a volume's first listing (a pull request that names the rights checker and l
 entries transcribed so far; merging it is the volume's rights sign-off). Entries are listed as
 they merge: the catalog's hourly sync (`scripts/listing.mjs`) opens that first pull request,
 assigned to `site.yml`'s `rights_checker`, and after the sign-off lists each newly merged entry
-itself. A volume with entries still to come shows as "Partially listed".
+itself. A volume with entries still to come shows as "Partially listed", and their jobs stay in the queue.
 Everything between is done and merged by AI workers: the survey and
 its AI review, the book's first (pilot) entry and the conventions its review settles, every
 other entry, and the two AI reviews of each entry, whose fixes the worker checks on the page

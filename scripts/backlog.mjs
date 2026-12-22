@@ -14,6 +14,10 @@ export const COLUMNS = ["ia_id", "title", "creator", "year", "language", "downlo
 export const STATUSES = ["new", "proposed", "rejected", "duplicate"];
 export const SCOUT_BATCH = 10;
 export const SCOUT_OPEN = 3;
+// When fewer books than this wait for their survey, one scout batch goes ahead of all but the
+// most-wanted books, so that the queue is refilled before it runs dry.
+export const SCOUT_LOW_WATER = 10;
+export const SCOUT_REFILL_PRIORITY = 600; // above the still-cited band (500), below curated (1000)
 export const CITED_OPEN = 2; // still-cited scout batches open at once, on top of SCOUT_OPEN
 
 export function parseCsv(text) {
@@ -63,7 +67,7 @@ export function citedScans(cited = []) {
 // in cited.yml (works still cited today) get batches of their own, in cited.yml order, ahead of
 // the rest and at a higher priority; the rest go in backlog order.  A job's id names its first
 // item, so it stays the same until that batch is done.
-export function buildScoutJobs(backlog, records, { batch = SCOUT_BATCH, open = SCOUT_OPEN, cited = [], citedOpen = CITED_OPEN } = {}) {
+export function buildScoutJobs(backlog, records, { batch = SCOUT_BATCH, open = SCOUT_OPEN, cited = [], citedOpen = CITED_OPEN, lowWater = SCOUT_LOW_WATER } = {}) {
   const known = knownScans(records);
   const todo = backlog.filter((b) => b.status === "new" && !known.has(b.ia_id));
   const todoIds = new Set(todo.map((b) => b.ia_id));
@@ -88,6 +92,10 @@ export function buildScoutJobs(backlog, records, { batch = SCOUT_BATCH, open = S
   };
   batches(citedTodo, citedOpen, (items) => ({ title: `${items.length} still-cited works`, priority: 1, cited: true }));
   batches(rest, open, (items) => ({ title: `${items.length} Internet Archive items`, priority: -1 }));
+  // Only the first batch is raised: once it is handed in, the next waits until its proposals are
+  // merged, so scouting never runs ahead of the person who approves it.
+  const stock = records.filter((r) => r.status === "scan-ready" && !r.survey?.done).length;
+  if (jobs.length && stock < lowWater) jobs[0].priority = SCOUT_REFILL_PRIORITY;
   return jobs;
 }
 

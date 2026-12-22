@@ -7,6 +7,7 @@
 // opens the pull request, so the catalog's own checks run on it.
 import { entryElement } from "./book-skeleton.mjs";
 import { gh } from "./github.mjs";
+import * as yaml from "js-yaml";
 
 export const PLACEHOLDER = "Not yet transcribed";
 export const LISTING_BRANCH = (id) => `listing/${id}`;
@@ -90,40 +91,77 @@ export function listingBody(record, { ids, org, release, checker, signed }) {
   ].join("\n");
 }
 
+// What a run does with a volume, from its record as it is on main now (not as it was when the
+// run began: a sign-off merged meanwhile must not be asked for again).
+//   wait   an open sign-off, or nothing to list
+//   close  close the open pull request: the volume is signed off and it lists nothing new
+//   open   open one, after closing the stale open one if there is any
+export function listingAction({ ids, signed, open }) {
+  if (open && !signed) return "wait";
+  if (!ids.length) return open ? "close" : "wait";
+  return "open";
+}
+
+// The entry files of every surveyed volume: { [id]: files }.  A fully listed volume has nothing
+// to read, but is still looked at, so that a pull request left open for it is closed.
+export async function readAllEntries({ records, org, token }) {
+  const out = {};
+  if (!org) return out;
+  await Promise.all(records.map(async ({ data: r }) => {
+    if (!r.survey?.done || ["withdrawn", "wanted"].includes(r.status)) return;
+    if (fileEntries(r).every((id) => r.contents.find((e) => e.id === id).status === "listed")) { out[r.id] = {}; return; }
+    const files = await readEntries(org, r, token);
+    if (files) out[r.id] = files;
+  }));
+  return out;
+}
+
 // Read the volume's entry files from its book repository; null when it has no repository yet.
 // A missing entry file is left out (that entry is not ready).
 async function readEntries(org, record, token) {
-  try { await gh("GET", `/repos/${org}/${record.id}`, undefined, token); } catch { return null; }
+  // Only a 404 means "not there": any other failure stops the run, so that a hiccup on GitHub's
+  // side never reads as an entry still to be transcribed and reopens its job.
+  const missing = (e) => { if (!String(e.message).includes(": 404 ")) throw e; };
+  try { await gh("GET", `/repos/${org}/${record.id}`, undefined, token); } catch (e) { missing(e); return null; }
   const files = {};
   for (const id of fileEntries(record)) {
     try {
       const f = await gh("GET", `/repos/${org}/${record.id}/contents/source/entries/${id}.ptx`, undefined, token);
       files[id] = Buffer.from(f.content, "base64").toString("utf8");
-    } catch { /* not there */ }
+    } catch (e) { missing(e); }
   }
   return files;
 }
 
 // Open a listing pull request for every volume with entries ready to list and none open yet.
 // A volume whose rights are already signed off gets its pull request merged by the sync.
-export async function openListingPrs({ records, org, catalog, checker, token, dryRun, log = console.log }) {
+// entries: what readAllEntries returned.
+export async function openListingPrs({ records, entries, org, catalog, checker, token, dryRun, log = console.log }) {
   if (!org) return [];
   const opened = [];
-  for (const { data: record, text, file } of records) {
-    if (!record.survey?.done || ["withdrawn", "wanted"].includes(record.status)) continue;
-    const files = dryRun ? null : await readEntries(org, record, token);
+  for (const { data: { id }, file } of records) {
+    const files = dryRun ? null : entries[id];
     if (!files) continue;
+    // The checkout may be minutes old, and its text would also undo any later edit of the record.
+    const base = await gh("GET", `/repos/${catalog.owner}/${catalog.repo}/git/ref/heads/main`, undefined, token);
+    const now = await gh("GET", `/repos/${catalog.owner}/${catalog.repo}/contents/${file}?ref=${base.object.sha}`, undefined, token);
+    const text = Buffer.from(now.content, "base64").toString("utf8");
+    const record = yaml.load(text);
     const ids = newlyListable(record, files);
-    if (!ids.length) continue;
     const branch = LISTING_BRANCH(record.id);
     const open = await gh("GET", `/repos/${catalog.owner}/${catalog.repo}/pulls?state=open&head=${catalog.owner}:${encodeURIComponent(branch)}`, undefined, token);
-    if (open.length) continue;   // the last one waits for its sign-off
     const signed = Boolean(record.rights?.checked_by?.length);
+    const action = listingAction({ ids, signed, open: open.length > 0 });
+    if (action === "wait") continue;
+    for (const old of open) {
+      await gh("PATCH", `/repos/${catalog.owner}/${catalog.repo}/pulls/${old.number}`, { state: "closed" }, token);
+      log(`closed ${old.html_url}: the volume's rights are already signed off`);
+    }
+    if (action === "close") continue;
     const head = await gh("GET", `/repos/${org}/${record.id}/commits/main`, undefined, token);
     const release = head.sha.slice(0, 7);
     const date = new Date().toISOString().slice(0, 10);
     const newText = listedText(text, record, { ids, org, release, date, checker });
-    const base = await gh("GET", `/repos/${catalog.owner}/${catalog.repo}/git/ref/heads/main`, undefined, token);
     try {
       await gh("POST", `/repos/${catalog.owner}/${catalog.repo}/git/refs`, { ref: `refs/heads/${branch}`, sha: base.object.sha }, token);
     } catch {

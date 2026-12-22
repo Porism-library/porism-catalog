@@ -135,3 +135,13 @@ test("pull request links compare owner and repository without case", async () =>
   const { parsePr } = await import("../scripts/reviews.mjs");
   assert.deepEqual(parsePr("https://github.com/Porism-library/Annals-X/pull/43"), { owner: "porism-library", repo: "annals-x", number: 43 });
 });
+
+test("reviews go before new transcription and after readers' reports", async () => {
+  const { reviewJobs, reviewPriority } = await import("../scripts/reviews.mjs");
+  assert.equal(reviewPriority(0), 1000);
+  assert.equal(reviewPriority(1000), 1999);
+  assert.equal(reviewPriority(2003), 2003);
+  const [job] = reviewJobs([{ job_id: "b/ch1", kind: "entry", priority: 5 }],
+    { "b/ch1": { claim: { status: "submitted", by: "v", pr: "https://github.com/o/b/pull/1" } } });
+  assert.equal(job.priority, 1005);
+});
