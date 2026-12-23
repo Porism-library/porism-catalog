@@ -102,8 +102,6 @@ main { padding-bottom: 3rem; }
 @media (max-width: 600px) { .logo.logo-on canvas { margin-left: -0.4rem; } }
 .logo.logo-on .logo-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lede { font-size: 1.15rem; max-width: 46rem; }
-.stats { list-style: none; padding: 0; margin: 1.25rem 0; display: flex; gap: 2rem; flex-wrap: wrap; }
-.stats strong { font-family: var(--serif); font-size: 1.6rem; margin-right: 0.3rem; }
 .search-box { margin: 1.25rem 0 0.5rem; }
 
 .book-list, .wanted { padding: 0; margin: 0; }
@@ -198,7 +196,7 @@ thead th { border-bottom: 2px solid var(--rule); font-weight: 600; }
 .button-quiet:hover { background: var(--info-bg); filter: none; }
 .button-small { padding: 0.2rem 0.75rem; font-size: 0.9rem; }
 
-/* The bookshelf: listed volumes as spines on a wooden shelf, newest volumes still pale. */
+/* The bookshelf: listed volumes as spines on a wooden shelf, with a ribbon on the ones still being added. */
 :root { --wood: #8a5a35; --wood-dark: #6b4226; --wood-back: #efe5d3; --gilt: #f4e4b4; }
 :root[data-theme="dark"] { --wood: #6d4a2f; --wood-dark: #4d321e; --wood-back: #2a241e; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wood: #6d4a2f; --wood-dark: #4d321e; --wood-back: #2a241e; } }
@@ -245,15 +243,7 @@ thead th { border-bottom: 2px solid var(--rule); font-weight: 600; }
   margin-top: 1.2rem; max-height: calc(100% - 4rem); overflow: hidden;
   text-align: center;
 }
-.spine-by { font-weight: 400; font-size: 0.8em; opacity: 0.85; }
 .spine-foot { font-family: var(--serif); font-size: 0.72rem; letter-spacing: 0.03em; }
-.spine-coming a {
-  background: repeating-linear-gradient(to bottom, var(--paper) 0 0.5rem, var(--panel) 0.5rem 1rem);
-  border: 1.5px dashed var(--rule);
-  color: var(--muted);
-  opacity: 0.85;
-}
-.spine-coming .spine-title { font-weight: 400; font-size: 0.75rem; margin-top: 0.3rem; max-height: calc(100% - 1rem); }
 .bookend { width: 1.2rem; height: 55%; background: var(--wood-dark); border-radius: 3px 10px 0 0; margin-left: 0.4rem; flex: none; }
 .stacks { margin-bottom: 1.5rem; }
 @media (max-width: 600px) {
@@ -263,19 +253,8 @@ thead th { border-bottom: 2px solid var(--rule); font-weight: 600; }
   .spine-by { display: none; }
   .spine-foot { font-size: 0.62rem; }
   .stacks { padding-left: 0.5rem; padding-right: 0.5rem; }
-  .spine-coming { display: none; }
 }
 
-.cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
-.card { border: 1px solid var(--rule); border-left: 6px solid var(--spine); border-radius: 6px; padding: 0.85rem 1rem; background: var(--paper); display: flex; flex-direction: column; }
-.card h3 { font-size: 1.1rem; margin: 0 0 0.25rem; }
-.card h3 a { text-decoration: none; color: var(--ink); }
-.card h3 a:hover { text-decoration: underline; }
-.card p { margin: 0.2rem 0; }
-.card-by { color: var(--muted); font-size: 0.92rem; }
-.card-note { font-size: 0.9rem; }
-.card-status { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem !important; }
-.card-links { margin-top: auto !important; padding-top: 0.6rem; display: flex; gap: 1rem; align-items: center; }
 
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
 .compare figure { margin: 0; }
@@ -284,10 +263,6 @@ thead th { border-bottom: 2px solid var(--rule); font-weight: 600; }
 @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
 .pretext-credit { max-width: 46rem; margin-top: 1.25rem; }
 
-.steps { counter-reset: step; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
-.steps li { counter-increment: step; background: var(--panel); border-radius: 8px; padding: 0.9rem 1rem; font-size: 0.95rem; }
-.steps li::before { content: counter(step); display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-bottom: 0.4rem; }
-.steps strong { display: block; font-family: var(--serif); font-size: 1.05rem; }
 
 /* Contribute page: the process diagram (src/_includes/process.svg.njk). */
 .process { margin: 1rem 0 2rem; overflow-x: auto; }
@@ -327,6 +302,7 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .theon .button[hidden] { display: none; }
 @media (max-width: 600px) { .theon figcaption { flex-direction: column; gap: 0.6rem; } }
 
+/* A spine: the title on up to two lines, the author on its own line, a ribbon if partial. */
 .spine a { position: relative; }
 .spine-text { writing-mode: vertical-rl; margin-top: 1.4rem; height: calc(100% - 4rem); display: flex; flex-direction: column; justify-content: center; line-height: 1.2; font-family: var(--serif); }
 .spine-text .spine-title, .spine-text .spine-by { margin: 0; max-height: 100%; text-align: center; }
@@ -336,9 +312,11 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .ribbon { position: absolute; top: 0; right: 0.45rem; width: 0.5rem; height: 1.3rem; background: #d8432f; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%); }
 .ribbon-key { display: inline-block; width: 0.5rem; height: 1rem; background: #d8432f; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%); vertical-align: -0.15rem; margin-right: 0.3rem; }
 .shelf-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; font-size: 0.92rem; color: var(--muted); margin-top: -0.6rem; }
+/* Browse page: status filters and sortable headings. */
 .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
 .filters button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 0.25rem 0.9rem; cursor: pointer; }
 .filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.filters[hidden] { display: none; }
 .browse th button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
 .browse th button::after { content: " ↕"; color: var(--muted); }
 .browse th[aria-sort="ascending"] button::after { content: " ↑"; color: var(--accent); }

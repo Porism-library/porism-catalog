@@ -4,35 +4,62 @@ title: Browse
 permalink: /browse/
 ---
 <h1>Browse the catalog</h1>
-<p>All {{ catalog.counts.total }} volumes, listed or not, in title order. <a href="{{ '/search/' | url }}">Search</a> to filter by subject, language, decade or status.</p>
-<div class="filters" role="group" aria-label="Show">
-  <button aria-pressed="true" data-s="">All {{ catalog.counts.total }}</button>
-  <button aria-pressed="false" data-s="listed">{{ catalog.counts.listed }} listed</button>
-  <button aria-pressed="false" data-s="working">{{ catalog.counts.working }} in progress</button>
-  <button aria-pressed="false" data-s="wanted">{{ catalog.counts.wanted }} wanted</button>
+<p>All {{ catalog.counts.total }} volumes, listed or not, in title order to start with. Click a heading to sort by it, or <a href="{{ '/search/' | url }}">search</a> to filter by subject, language, decade or status.</p>
+<div class="filters" role="group" aria-label="Show volumes by status" hidden>
+  <button type="button" aria-pressed="true" data-s="">All {{ catalog.counts.total }}</button>
+  <button type="button" aria-pressed="false" data-s="listed">{{ catalog.counts.listed }} listed</button>
+  <button type="button" aria-pressed="false" data-s="working">{{ catalog.counts.working }} in progress</button>
+  <button type="button" aria-pressed="false" data-s="wanted">{{ catalog.counts.wanted }} wanted</button>
 </div>
 <p><strong>Up next:</strong> {% for b in catalog.upNext %}<a href="{{ b.url | url }}"><cite lang="{{ b.language }}">{{ b.title }}</cite></a>{% if not loop.last %} · {% endif %}{% endfor %} · <a href="{{ '/queue/' | url }}">Work queue</a></p>
 <div class="table-scroll">
 <table class="browse">
-  <thead><tr><th scope="col"><button>Title</button></th><th scope="col"><button>Authors</button></th><th scope="col"><button>Year</button></th><th scope="col"><button>Language</button></th><th scope="col"><button>Subjects</button></th><th scope="col"><button>Status</button></th></tr></thead>
+  <thead><tr><th scope="col" aria-sort="ascending">Title</th><th scope="col">Authors</th><th scope="col">Year</th><th scope="col">Language</th><th scope="col">Subjects</th><th scope="col">Status</th></tr></thead>
   <tbody>
   {% for b in catalog.books %}
     <tr data-s="{% if b.status == 'listed' or b.status == 'wanted' %}{{ b.status }}{% else %}working{% endif %}">
-      <td><a href="{{ b.url | url }}"><cite lang="{{ b.language }}">{{ b.title }}</cite></a>{% if b.type == "journal-volume" %} <span class="muted">(journal volume)</span>{% endif %}</td>
-      <td>{% if b.type == "journal-volume" %}<span class="muted">Articles by {{ b.articleAuthors | authorList }}</span>{% else %}{{ b.authors | authorList }}{% endif %}</td>
+      <td data-key="{{ b.sort.title }}"><a href="{{ b.url | url }}"><cite lang="{{ b.language }}">{{ b.title }}</cite></a>{% if b.type == "journal-volume" %} <span class="muted">(journal volume)</span>{% endif %}</td>
+      <td data-key="{{ b.sort.author }}">{% if b.type == "journal-volume" %}{% if b.articleAuthors.length %}<span class="muted">Articles by {{ b.articleAuthors | authorList }}</span>{% endif %}{% else %}{{ b.authors | authorList }}{% endif %}</td>
       <td>{{ b.published.year }}</td>
       <td>{{ b.languageLabel }}</td>
       <td>{% for s in b.subjectLabels %}{{ s.name }}{% if not loop.last %}; {% endif %}{% endfor %}</td>
-      <td><span class="badge status-{{ b.status }}">{{ b.statusLabel }}</span></td>
+      <td data-key="{{ b.sort.status }}"><span class="badge status-{{ b.status }}">{{ b.statusLabel }}</span></td>
     </tr>
   {% endfor %}
   </tbody>
 </table>
 </div>
 <script>
-const tb=document.querySelector('.browse tbody'),rows=[...tb.rows],ths=[...document.querySelectorAll('.browse th')];
-ths.forEach((th,i)=>th.firstChild.addEventListener('click',()=>{const d=th.getAttribute('aria-sort')==='ascending'?-1:1;
-ths.forEach(x=>x.removeAttribute('aria-sort'));th.setAttribute('aria-sort',d>0?'ascending':'descending');
-const k=r=>r.cells[i].textContent.trim();tb.append(...[...rows].sort((a,b)=>d*k(a).localeCompare(k(b),undefined,{numeric:true})));}));
-document.querySelectorAll('.filters button').forEach((b,_,all)=>b.addEventListener('click',()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));rows.forEach(r=>r.hidden=!!b.dataset.s&&r.dataset.s!==b.dataset.s);}));
+/* Sortable headings and status filters. Without scripts the table is complete, in title order. */
+(() => {
+  const table = document.querySelector("table.browse");
+  const body = table.tBodies[0];
+  const rows = [...body.rows];
+  const heads = [...table.tHead.rows[0].cells];
+  const key = (row, i) => (row.cells[i].dataset.key ?? row.cells[i].textContent).trim();
+  heads.forEach((th, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.append(...th.childNodes);
+    th.append(button);
+    button.addEventListener("click", () => {
+      const dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
+      heads.forEach((h) => h.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending");
+      rows.sort((a, b) => {
+        const x = key(a, i), y = key(b, i);
+        if (!x || !y) return !x - !y; // blanks last, either way
+        return dir * x.localeCompare(y, undefined, { numeric: true });
+      });
+      body.append(...rows);
+    });
+  });
+  const filters = document.querySelector(".filters");
+  const buttons = [...filters.querySelectorAll("button")];
+  filters.hidden = false;
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    rows.forEach((row) => { row.hidden = button.dataset.s !== "" && row.dataset.s !== button.dataset.s; });
+  }));
+})();
 </script>
