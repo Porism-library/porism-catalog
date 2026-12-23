@@ -9,8 +9,17 @@ subjects: ["26"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: First edition, 1908.
-scans: []
-status: wanted
+  evidence: First edition. The title page (PDF p. 7) is dated 1908 and its back (PDF p. 8) names only the printer; the preface is dated September 1908 (PDF p. 14); no later printing or edition is mentioned.
+scans:
+  - provider: internet-archive
+    provider_id: acoursepuremath00hardgoog
+    sha256: 4dfe71825c97c39d72bf127bf1875b76a2889946c91d4473cb7693de05ed0c82
+    pages: 446
+    note: >-
+      University of Michigan copy, scanned by Google from black-and-white film. Printed page n is PDF page n + 20.
+      The text is complete, but the scan stops at printed p. 425 in the index: index pp. 426-428 (after Leibniz's
+      theorem) are missing and must come from another copy.
+survey: {done: false}
+status: scan-ready
 contents: []
 editions: []
