@@ -78,8 +78,9 @@ const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figu
 const r = dryRun ? null : repoFromEnv();
 
 // Readers' reports on published editions (scripts/reports.mjs): open issues labelled `report`
-// in each book repository become fix and figure jobs.  BOOK_TOKEN reads private repositories;
-// a published edition's repository is public, so the workflow's own token reads it too.
+// in each book repository become fix and figure jobs.  They are read with the workflow's own
+// token, since a published edition's repository is public.  Not with BOOK_TOKEN: the App has no
+// Issues permission, and GitHub then answers with the pull requests only, not with an error.
 async function readReports() {
   const jobs = [];
   for (const b of books) {
@@ -87,7 +88,7 @@ async function readReports() {
     if (!repo || dryRun) continue;
     let issues;
     try {
-      issues = await ghAll(`/repos/${repo}/issues?state=open&labels=${REPORT_LABEL}`, process.env.BOOK_TOKEN || undefined);
+      issues = await ghAll(`/repos/${repo}/issues?state=open&labels=${REPORT_LABEL}`);
     } catch (e) {
       console.log(`::warning::could not read the reports in ${repo}: ${String(e.message).slice(0, 120)}`);
       continue;
@@ -293,7 +294,7 @@ if (!dryRun && process.env.BOOK_TOKEN) {
 // The questions AI reviews left in the book repositories, as one list for the maintainer.
 if (!dryRun && process.env.BOOK_TOKEN) {
   try {
-    await syncQuestions({ records: raw.records, org: raw.site?.book_org, catalog: r, person: raw.site?.rights_checker, token: process.env.BOOK_TOKEN });
+    await syncQuestions({ records: raw.records, org: raw.site?.book_org, catalog: r, person: raw.site?.rights_checker });
   } catch (e) {
     console.log(`::warning::list of open questions: ${String(e.message).slice(0, 200)}`);
   }

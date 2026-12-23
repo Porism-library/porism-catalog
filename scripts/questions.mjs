@@ -70,16 +70,18 @@ export function planList(books, current, today) {
   return { action: "update", body, comment };
 }
 
-// records: loadRaw().records.  token reads the book repositories; the list itself is written
-// with the workflow's own token, so it comes from the bot.
-export async function syncQuestions({ records, org, catalog, person, token, today = new Date().toISOString().slice(0, 10), log = console.log }) {
+// records: loadRaw().records.  Everything goes through the workflow's own token: the book
+// repositories are public, and the list then comes from the bot.  The organization App's token
+// must not read the questions: it has no Issues permission, and GitHub then leaves the issues
+// out of the answer without an error, so every question would look answered.
+export async function syncQuestions({ records, org, catalog, person, today = new Date().toISOString().slice(0, 10), log = console.log }) {
   if (!org) return;
   const books = [];
   for (const { data: r } of records) {
     if (!r.survey?.done || r.status === "withdrawn") continue;
     let issues;
     try {
-      issues = await ghAll(`/repos/${org}/${r.id}/issues?state=open&labels=${QUESTION_LABEL}`, token);
+      issues = await ghAll(`/repos/${org}/${r.id}/issues?state=open&labels=${QUESTION_LABEL}`);
     } catch (e) {
       if (String(e.message).includes(": 404 ")) continue;   // no repository yet
       throw e;   // an unread repository would look like answered questions
