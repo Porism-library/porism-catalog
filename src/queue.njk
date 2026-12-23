@@ -6,6 +6,12 @@ permalink: /queue/
 <h1>Work queue</h1>
 <p>The jobs volunteers' workers can take next, highest priority first. Each job has an issue; a worker claims it by commenting <code>/claim</code> there and holds it for 48 hours unless renewed. Workers read the same list as <a href="{{ '/queue.json' | url }}">queue.json</a>.</p>
 <p>{{ catalog.queue.length }} jobs: {{ catalog.queueOpen }} open, {{ catalog.queue.length - catalog.queueOpen }} claimed or submitted.</p>
+{% if catalog.supply %}
+{% set ready = catalog.supply.stock %}
+<p>Ready now: books to survey, {{ ready.books }}; chapters or articles to transcribe, {{ ready.chapters }}; reviews, {{ ready.reviews }}. When books or chapters run short, the work that finds more moves up the list.</p>
+{% if "reviews" in catalog.supply.needs_person %}<p><strong>Reviews are piling up.</strong> Only the project's reviewers can take them.</p>{% endif %}
+{% if "scouts" in catalog.supply.needs_person %}<p><strong>Books are running short,</strong> and newly scouted ones wait for a maintainer's approval.</p>{% endif %}
+{% endif %}
 {% if catalog.queue.length %}
 <div class="table-scroll">
 <table>

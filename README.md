@@ -15,7 +15,8 @@ a few pages; two are wanted books with no scan yet. Nothing is listed, because n
 | `books/<id>.yml` | One record per volume: a book or one journal volume. Chapters or articles are entries in `contents`. |
 | `schema/book.schema.json` | The record format, with a description of every field. |
 | `sources.yml` | The scan providers workers may use, each `fetch: auto` or `fetch: manual`. |
-| `curated.yml` | The maintainers' most-wanted list, highest priority first. |
+| `curated.yml` | The maintainers' most-wanted list, highest first. |
+| `priority.yml` | How much work to keep ready at each stage, which orders the queue. |
 | `cited.yml` | Works before the cutoff that are still cited today, most cited first, with what each is cited for. |
 | `msc.yml` | Names of the top-level MSC2020 subjects, for browsing. |
 | `site.yml` | Site name, URL, repository and contact address. |
@@ -55,20 +56,33 @@ request that proposes a record for each item that qualifies and marks every item
 `rejected` with the reason. Merging that pull request is the approval: nothing enters the queue on its own.
 
 Works still cited today go first. Backlog items named in `cited.yml` get up to two scout batches of their own, ahead of
-the rest of the backlog, and the record made from one of them (matched by its scan) ranks after the most-wanted list and before votes. Priorities are
-written into each job issue (`<!-- porism-priority: N -->`), and workers take the highest first, whatever the kind of job:
+the rest of the backlog, and the record made from one of them (matched by its scan) ranks after the most-wanted list and before votes.
+
+### Priority
+
+Each stage keeps the next one supplied: scouting finds books to survey, and a survey finds chapters to transcribe. At
+every sync the catalog counts what is ready, compares it with the targets in `priority.yml`, and moves just enough work
+up to fill a gap (`scripts/priority.mjs`). The number goes into each job issue (`<!-- porism-priority: N -->`), and
+workers take the highest first, whatever the kind of job:
 
 | Priority | Jobs |
 | --- | --- |
-| 3000 | Accepted skill lessons |
-| 2000 and up | Readers' reports on listed editions, and the reviews of their fixes |
-| 1000 to 1999 | Reviews of submitted entries: the book's own priority plus 1000 |
-| up to 1000 | Books on the most-wanted list |
-| 600 | One scout batch, while fewer than 10 books wait for their survey (`SCOUT_LOW_WATER`) |
-| up to 500 | Books still cited today |
-| 1 | Scout batches of still-cited works |
-| votes, from 0 | Every other book; figures jobs (0) |
-| -1 | Other scout batches |
+| 5000 | Accepted skill lessons |
+| 4000 to 4999 | Readers' reports on listed editions, answered questions, and the reviews of their fixes |
+| 3000 to 3999 | Reviews of submitted entries |
+| 2000 to 2999 | Surveys, as many as it takes to fill the gap, while fewer than `chapters_to_transcribe` chapters are ready |
+| 1000 to 1999 | Scout batches, as many as it takes to fill the gap, while fewer than `books_to_survey` books are ready |
+| 0 to 999 | Transcription |
+| -2000 to -1001 | Other surveys |
+| -3000 to -2001 | Figures |
+| -4000 to -3001 | Other scout batches |
+
+Within a step, the book's rank decides: the most-wanted list, then books still cited today, then votes. "Ready" means not
+claimed. Books in open scout pull requests count as ready to survey, since more scouting would not help while they wait
+for a person.
+
+What no worker can clear is said in one issue, "Needs a person", assigned to the maintainer (`scripts/attention.mjs`): when
+`warn_when_reviews_waiting` reviews wait, or when books run short while scout pull requests are open. It closes itself.
 
 `scripts/sync-jobs.mjs` runs on every push to `main` and hourly. It opens one issue (label `job`) for every job in the
 queue, closes issues whose job has left the queue, and records each job's claim for `queue.json`.
@@ -116,7 +130,7 @@ At each sync, `scripts/reports.mjs` turns the open reports of every edition in t
 - a transcription error: a **fix job** per entry, `<book>/<entry>/fix-<n>`;
 - a figure: a **figure job** per entry, `<book>/<entry>/figures-<n>`;
 
-where `n` is the oldest open report in the job. They come before every other job (priority 2000 and up), since
+where `n` is the oldest open report in the job. They come before all but skill jobs, since
 the text is already listed. A display problem, a report of "something else", one whose entry cannot be told, or one labelled
 `needs-person` waits for a maintainer, on the list of open questions; `not-planned`, `duplicate`, `invalid`, `wontfix` and `spam` are ignored.
 
@@ -140,8 +154,8 @@ Entries keep each figure as a crop of the scan. Once every entry of a book is li
 **figures job** for the book (`<book>/figures`, `scripts/figures.mjs`) until each figure is settled: redrawn in
 PreFigure, or left as the crop after two tries or because it is no line drawing. The book repository's
 `figures.yml`, written by the worker, says where they stand (read by `sync-jobs.mjs` with the App's token);
-before it exists, the survey's figures, tables left out, give the count. Figures jobs have priority 0, so a ranked
-book's transcription comes first, and the worker takes entries before figures at equal priority. Figures never
+before it exists, the survey's figures, tables left out, give the count. Figures jobs come after
+all transcription. Figures never
 hold back an entry or a listing.
 
 The review is inside the job: a fresh agent compares each redraw with the crop, and the result is recorded in
@@ -164,7 +178,7 @@ A pattern seen in at least three entries (or figures) becomes an issue labelled 
 its examples and the files a change would go in; it is kept up to date each week, at most five new ones a run.
 Records written before decisions named a cause are grouped by a few phrases of their notes, and the issue says so.
 
-A maintainer labels a lesson `accepted` to queue a **skill job** (`skill/lesson-<n>`, priority 3000). Like review
+A maintainer labels a lesson `accepted` to queue a **skill job** (`skill/lesson-<n>`, ahead of everything else). Like review
 jobs, only accounts in `reviewers.yml` may claim it. The worker reads the examples, drafts the smallest change to
 the skill (the pdf-to-pretext skill, the worker's prompts, or its figure-redraw skill) and opens a pull request
 that closes the lesson. A person always merges it: no bot merges a skill change, because a wrong rule would

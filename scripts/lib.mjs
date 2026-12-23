@@ -61,6 +61,7 @@ export function loadRaw() {
     cited: readYaml("cited.yml") || [],
     msc: readYaml("msc.yml"),
     site: readYaml("site.yml"),
+    priority: fs.existsSync(path.join(ROOT, "priority.yml")) ? readYaml("priority.yml") : null,
     reviewers: fs.existsSync(path.join(ROOT, "reviewers.yml")) ? (readYaml("reviewers.yml")?.reviewers || []).map(String) : [],
   };
 }
@@ -98,8 +99,9 @@ const citedIndex = (record, cited) => {
   return cited.findIndex((c) => c.record === record.id || (c.scans || []).some((id) => scans.has(id)));
 };
 
-// Priority bands, highest first: the maintainers' most-wanted list (curated.yml), then
-// works still cited today (cited.yml), then votes on the request.
+// A book's rank, highest first: the maintainers' most-wanted list (curated.yml), then
+// works still cited today (cited.yml), then votes on the request.  It orders the jobs within one
+// step of the queue (scripts/priority.mjs).
 export function priorityOf(record, curated, cited = []) {
   const rank = curated.indexOf(record.id);
   if (rank >= 0) return 1000 - rank;           // curated picks first
@@ -175,7 +177,7 @@ export function jobBase(b) {
     title: b.title,
     language: b.language,
     rights_basis: b.rights.basis,
-    priority: b.priority,
+    rank: b.priority,
     scan: {
       provider: scan.provider,
       provider_id: scan.provider_id,
@@ -219,7 +221,7 @@ export function buildQueue(books, { bookOrg, figures = {}, transcribed = {} } = 
       if (e.status === "in-review") jobs.push({ job_id: `${b.id}/${e.id}/review`, kind: "review", depends_on: [], ...entryBase });
     }
   }
-  return jobs.sort((a, b) => b.priority - a.priority || a.job_id.localeCompare(b.job_id));
+  return jobs.sort((a, b) => b.rank - a.rank || a.job_id.localeCompare(b.job_id));
 }
 
 // The landing page has one shelf. When the listed volumes no longer fit, it keeps the newest

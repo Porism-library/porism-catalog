@@ -19,8 +19,6 @@
 // A job leaves the queue when its reports are closed, which the fix's pull request does on merge
 // ("Fixes #n" for a correction, "Closes #n" for a report found to match the original).
 
-// Reports on published text go first: a reader is waiting, and the text is already listed.
-export const REPORT_PRIORITY = 2000;
 export const REPORT_LABEL = "report";
 export const NEEDS_PERSON = "needs-person";
 export const DROPPED = new Set(["not-planned", "duplicate", "invalid", "wontfix", "spam"]);
@@ -117,7 +115,6 @@ export function reportJobs(book, reports, base, openJobs = new Set()) {
       entry_type: entry.kind,
       entry_title: entry.title,
       page_range: entry.pages || null,
-      priority: REPORT_PRIORITY + (base.priority || 0),
       reports: g.reports.sort((a, b) => a.number - b.number).map(({ number, url, title, where }) => ({ number, url, title, where })),
     });
   }

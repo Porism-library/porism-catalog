@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   issues: write
+  pull-requests: read   # the open scout pull requests, which count as books on the way
   pages: write
   id-token: write
 concurrency:

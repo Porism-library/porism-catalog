@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff, newestThatFit, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
 import { buildScoutJobs, loadBacklog } from "../../scripts/backlog.mjs";
+import { prioritize, readTargets, entriesPerSurvey } from "../../scripts/priority.mjs";
 import { figurePhrase, figureLine } from "../../scripts/figures.mjs";
 
 // claims.json is written by scripts/sync-jobs.mjs in CI; a local build has none.
@@ -20,6 +21,12 @@ function loadExtraJobs() {
 function loadFigures() {
   const p = path.join(ROOT, "figures.json");
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
+}
+
+// supply.json: how much work is ready at each stage, written by sync-jobs.mjs.
+function loadSupply() {
+  const p = path.join(ROOT, "supply.json");
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : null;
 }
 
 const WHY = { waiting: "still the scan image; a figures job will redraw it", redrawn: "redrawn in PreFigure, AI-checked against the scan",
@@ -90,11 +97,14 @@ export default function () {
     .sort((a, b) => a.sort.title.localeCompare(b.sort.title));
   const count = (s) => books.filter((b) => b.status === s).length;
   const backlog = loadBacklog();
-  const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...loadExtraJobs(), ...buildScoutJobs(backlog, raw.records.map((r) => r.data), { cited: raw.cited })]
+  const jobs = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...loadExtraJobs(), ...buildScoutJobs(backlog, raw.records.map((r) => r.data), { cited: raw.cited })]
     // The sync knows which entries are merged and only wait to be listed: they have no job.
-    .filter((j) => !Object.keys(claims).length || j.job_id in claims)
-    .sort((a, b) => b.priority - a.priority) // stable: equal priorities keep their order
-    .map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }));
+    .filter((j) => !Object.keys(claims).length || j.job_id in claims);
+  // The sync's own order is in claims.json; a local build works it out from the records.
+  prioritize(jobs, { claims, targets: readTargets(raw.priority).targets, perSurvey: entriesPerSurvey(books) });
+  const queue = jobs
+    .map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }))
+    .sort((a, b) => b.priority - a.priority); // stable: equal priorities keep their order
   const shelf = newestThatFit(books
     .filter((b) => b.status === "listed")
     .map((b) => ({ ...b, spine: spineOf(b) })));
@@ -111,6 +121,7 @@ export default function () {
     books,
     records: raw.records.map(({ data }) => data),
     queue,
+    supply: loadSupply(),
     queueOpen: queue.filter((j) => !j.claim).length,
     backlogCounts: Object.fromEntries(["new", "proposed", "rejected", "duplicate"].map((s) => [s, backlog.filter((b) => b.status === s).length])),
     wanted: books

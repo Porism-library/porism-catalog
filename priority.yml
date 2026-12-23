@@ -1,0 +1,7 @@
+# How much work to keep ready.  The catalog counts what is waiting at every sync and moves the
+# stage that is running short up the queue (scripts/priority.mjs; the order is in the README).
+# A change here takes effect a few minutes after it reaches main; jobs already claimed carry on.
+keep_ready:
+  books_to_survey: 10         # fewer than this, counting books in open scout pull requests: scouting moves up
+  chapters_to_transcribe: 30  # fewer than this: surveys move up
+warn_when_reviews_waiting: 10 # open an issue for the maintainer at this many; 0 for never
