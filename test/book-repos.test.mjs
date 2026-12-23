@@ -19,6 +19,11 @@ test("a book repository is named after its record and seeded with where it came 
   assert.match(files["README.md"], /archive\.org\/details\/cu31924001523426/);
 });
 
+test("a book repository made from a HathiTrust scan links to HathiTrust", () => {
+  const files = seedFiles({ ...record, scans: [{ provider: "hathitrust", provider_id: "uc1.b123" }] }, null, site);
+  assert.match(files["README.md"], /\(https:\/\/babel\.hathitrust\.org\/cgi\/pt\?id=uc1\.b123\)/);
+});
+
 test("entry jobs name the book repository", () => {
   const book = { ...record, type: "book", language: "en", rights: { basis: "us-public-domain-by-age" }, priority: 0,
     status: "in-progress", survey: { done: true }, editions: [],

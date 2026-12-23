@@ -45,7 +45,7 @@ body:
     id: scan
     attributes:
       label: Open scan, if you know one
-      description: A link at the Internet Archive, HathiTrust, Google Books, GDZ, Gallica, or another library. If you have your own scan, upload it to the Internet Archive first and link it here.
+      description: A link at the Internet Archive, HathiTrust, Google Books, GDZ, Gallica, or another library. If you scanned the book yourself, upload your scan to the Internet Archive first and link it here. A HathiTrust copy can be linked where it is; please do not re-upload one marked Google-digitized.
   - type: dropdown
     id: rights
     attributes:
