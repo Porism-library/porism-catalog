@@ -1,0 +1,23 @@
+id: casey-treatise-analytical-geometry-1893
+type: book
+title: "A treatise on the analytical geometry of the point, line, circle, and conic sections"
+subtitle: Containing an account of its most recent extensions, with numerous examples
+edition: Second edition, revised and enlarged
+authors: [John Casey]
+series: Dublin University Press Series
+published: {year: 1893, place: Dublin; London, publisher: 'Hodges, Figgis, & Co.; Longmans, Green, & Co.'}
+language: en
+subjects: ["51"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1893 in the scan (date printed on PDF p. 1; title page on PDF p. 1); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: ATreatiseOnTheAnalyticalGeometry
+    sha256: c01fe46f35e9b55dcac0b0b97b5017828f9c33f9f97638c56671b5234c2f2124
+    pages: 594
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
