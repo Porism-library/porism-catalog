@@ -9,8 +9,18 @@ subjects: ["55"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Published 1930, so in the US public domain from 1 January 2026. Still in copyright in life-plus-70 countries (Lefschetz died 1972).
-scans: []
-status: wanted
+  evidence: >-
+    The title page (PDF p. 7) is dated 1930 and its back (PDF p. 8) names only the printer, so in the US public domain
+    from 1 January 2026. Still in copyright in life-plus-70 countries (Lefschetz died 1972).
+scans:
+  - provider: hathitrust
+    provider_id: uc1.b4319248
+    sha256: da1bd69bc78ac603000756bf59fa7a4400ad99d41ae723ef51e0de0461969082
+    pages: 430
+    note: >-
+      University of California copy, digitized by Google; do not re-host its page images. PDF pages are HathiTrust's page
+      images (seq), without the cover page of the download. Printed page n is PDF page n + 16 up to p. 317 and n + 14
+      from p. 320: printed pp. 318-319, in chapter VII, are missing and must come from another copy.
+status: scan-ready
 contents: []
 editions: []
