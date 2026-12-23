@@ -2,16 +2,20 @@ name: Template sync
 # Keeps every book repository's template files (workflows, the PR check, the issue form, the
 # XSL, project.ptx, publication.ptx, .gitignore) up to date with scripts/book-template and
 # book-skeleton.mjs.  For each repository that is behind, opens or refreshes one "Update
-# template files from the catalog" pull request, which a person merges.  Book content and
-# conventions are never touched.  Runs as the organization's GitHub App, which needs Contents,
-# Pull requests and Workflows write on the book repositories.
+# template files from the catalog" pull request, then merges the ones it can prove are exactly
+# the template's output: each template version in one canary book first (site.yml
+# template_canary), in the rest after the canary's Pages build has passed.  A failed canary
+# stops every merge and opens a catalog issue.  Book content and conventions are never touched.
+# Runs as the organization's GitHub App, which needs Contents, Pull requests and Workflows write
+# and Checks read on the book repositories.  Repository variable TEMPLATE_SYNC_AUTOMERGE=off
+# turns merging off.
 on:
   push:
     branches: [main]
     paths: ["scripts/book-template/**", "scripts/book-skeleton.mjs", "scripts/book-skeleton-*.xsl",
             "scripts/template.mjs", "scripts/template-sync.mjs", ".github/workflows/template-sync.yml"]
   schedule:
-    - cron: "17 6 * * 1"   # weekly, to catch repositories edited by hand
+    - cron: "17 * * * *"   # hourly: merges the next stage once checks and the canary's build are done
   workflow_dispatch:
     inputs:
       only:
@@ -23,6 +27,7 @@ on:
         default: false
 permissions:
   contents: read
+  issues: write   # the catalog issue opened when a canary build fails
 concurrency:
   group: template-sync
   cancel-in-progress: false
@@ -48,7 +53,7 @@ jobs:
           app-id: ${{ vars.PORISM_APP_ID }}
           private-key: ${{ secrets.PORISM_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
-      - name: Open or refresh template pull requests
+      - name: Open, refresh and merge template pull requests
         if: vars.PORISM_APP_ID != ''
         run: node scripts/template-sync.mjs ${DRY_RUN:+--dry-run} ${ONLY:+--only "$ONLY"}
         env:
@@ -56,3 +61,6 @@ jobs:
           ONLY: ${{ inputs.only }}
           GITHUB_TOKEN: ${{ steps.app.outputs.token }}
           TEMPLATE_SYNC_REVIEWERS: ${{ vars.TEMPLATE_SYNC_REVIEWERS }}
+          TEMPLATE_SYNC_BOT: ${{ steps.app.outputs.app-slug }}[bot]
+          TEMPLATE_SYNC_AUTOMERGE: ${{ vars.TEMPLATE_SYNC_AUTOMERGE }}
+          CATALOG_TOKEN: ${{ github.token }}

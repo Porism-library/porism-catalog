@@ -68,13 +68,53 @@ test("a new repository is seeded with a template record that matches its files",
   assert.ok(planSync(want, blobs, m).every((p) => p.status === "current"));
 });
 
-test("the pull request says what changes and that a person merges it", () => {
+test("the pull request says what changes and how it gets merged", () => {
   const body = prBody({ site, version: "0123456789abcdef", manifest: null,
     plan: [{ file: "xsl/porism-html.xsl", status: "updated" }, { file: ".gitignore", status: "current" }],
     settings: { chunking: 1, sectionList: "titled", numbering: "book", sectionNumbers: "pretext" } });
   assert.match(body, /`xsl\/porism-html\.xsl` \| updated/);
   assert.doesNotMatch(body, /\.gitignore/);
   assert.match(body, /first sync/);
-  assert.match(body, /Merge by hand/);
+  assert.match(body, /merges this itself once it has checked/);
   assert.match(body, /commit\/0123456789abcdef\)/);
+});
+
+test("the template version changes only with the template's own files", async () => {
+  const { templateHash } = await import("../scripts/template.mjs");
+  assert.match(templateHash(), /^[0-9a-f]{12}$/);
+  assert.equal(templateHash(), templateHash());
+  const m = parseManifest(manifestText(site.repo, "abc", { a: "a\n" }, "0123456789ab"));
+  assert.equal(m.template, "0123456789ab");
+});
+
+test("sync merges are recognised, squashed or merged", async () => {
+  const { isSyncCommit, runsState } = await import("../scripts/template-sync.mjs");
+  assert.ok(isSyncCommit("Update template files from the catalog (#4)"));
+  assert.ok(isSyncCommit("Merge pull request #3 from Porism-library/template-sync\n\nUpdate template files"));
+  assert.ok(!isSyncCommit("Merge pull request #9 from Porism-library/entry/ch2"));
+  assert.equal(runsState([]), "pending");
+  assert.equal(runsState([{ status: "completed", conclusion: "success" }, { status: "in_progress" }]), "pending");
+  assert.equal(runsState([{ status: "completed", conclusion: "success" }, { status: "completed", conclusion: "skipped" }]), "passed");
+  assert.equal(runsState([{ status: "completed", conclusion: "success" }, { status: "completed", conclusion: "failure" }]), "failed");
+});
+
+test("a template version goes to the canary first, then everywhere once proven", async () => {
+  const { stagePlan } = await import("../scripts/template-sync.mjs");
+  const b = (id, evidence, pr) => ({ id, evidence, pr });
+  // Nothing proven yet: only the canary is merged.
+  assert.deepEqual(stagePlan([b("a", null, "ok"), b("hardy", null, "ok"), b("z", null, "ok")], "hardy").merge, ["hardy"]);
+  // The canary is still being checked: wait for it rather than pick another.
+  assert.deepEqual(stagePlan([b("a", null, "ok"), b("hardy", null, "wait")], "hardy").merge, []);
+  // The canary needs no change (or is left for a person): the first ready book stands in.
+  assert.deepEqual(stagePlan([b("z", null, "ok"), b("a", null, "ok"), b("hardy", null, "left")], "hardy").merge, ["a"]);
+  assert.deepEqual(stagePlan([b("z", null, "ok"), b("a", null, "ok")], "hardy").merge, ["a"]);
+  // The canary's build is running: nothing more.
+  assert.deepEqual(stagePlan([b("hardy", "pending", null), b("a", null, "ok")], "hardy").merge, []);
+  // Proven: every verified pull request, and only those.
+  assert.deepEqual(stagePlan([b("hardy", "proven", null), b("a", null, "ok"), b("c", null, "left"), b("d", null, "wait")], "hardy").merge, ["a"]);
+  // A failed build stops everything, even with another book proven.
+  const halt = stagePlan([b("hardy", "failed", null), b("w", "proven", null), b("a", null, "ok")], "hardy");
+  assert.deepEqual(halt.merge, []);
+  assert.deepEqual(halt.halt, ["hardy"]);
+  assert.deepEqual(stagePlan([b("a", null, "left")], "hardy").merge, []);
 });
