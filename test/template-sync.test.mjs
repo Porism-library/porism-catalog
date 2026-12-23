@@ -12,6 +12,9 @@ const record = {
   contents: [{ id: "ch1", kind: "chapter", number: "I", title: "Introduction", pages: "1-7" }],
 };
 
+// Only a journal volume has its own web stylesheet.
+const BOOK_FILES = MANAGED_FILES.filter((f) => f !== "xsl/porism-volume.xsl");
+
 test("blob ids are git's own", () => {
   const text = "héllo\nworld\n";
   assert.equal(blobSha(text), execFileSync("git", ["hash-object", "--stdin"], { input: text }).toString().trim());
@@ -45,11 +48,20 @@ test("the book's own web settings are read from its files and kept", () => {
     "publication/publication.ptx": '<chunking level="1"/>',
   };
   const { files, settings } = wantedFiles(record, "html_chunking: {level: 2}\n", site, current);
-  assert.deepEqual(Object.keys(files).sort(), [...MANAGED_FILES].sort());
+  assert.deepEqual(Object.keys(files).sort(), [...BOOK_FILES].sort());
   assert.deepEqual(settings, { chunking: 1, sectionList: "titled", numbering: "book", sectionNumbers: "pretext" });
   assert.match(files["publication/publication.ptx"], /<chunking level="1"\/>/);
   assert.match(files["project.ptx"], /porism\.chapter-toc="titled" porism\.numbering="book"/);
   assert.match(files["publication/publication.ptx"], /hardy-orders-infinity-1910\/issues\/new\?template=report\.yml/);
+});
+
+test("a journal volume's sync brings its own stylesheet and keeps its settings", () => {
+  const volume = { ...record, type: "journal-volume" };
+  const { files } = wantedFiles(volume, null, site, {});
+  assert.deepEqual(Object.keys(files).sort(), [...MANAGED_FILES].sort());
+  const again = wantedFiles(volume, null, site, files);
+  assert.deepEqual(again.files, files);
+  assert.equal(bookSettings('<target name="web" format="html" xsl="porism-volume.xsl">', "").sectionList, "no");
 });
 
 test("without settings in the repository, the survey's are used", () => {
@@ -60,8 +72,8 @@ test("without settings in the repository, the survey's are used", () => {
 test("a new repository is seeded with a template record that matches its files", () => {
   const files = seedFiles(record, null, site);
   const m = parseManifest(files[MANIFEST]);
-  assert.deepEqual(Object.keys(m.files).sort(), [...MANAGED_FILES].sort());
-  for (const f of MANAGED_FILES) assert.equal(m.files[f], blobSha(files[f]), f);
+  assert.deepEqual(Object.keys(m.files).sort(), [...BOOK_FILES].sort());
+  for (const f of BOOK_FILES) assert.equal(m.files[f], blobSha(files[f]), f);
   // A just-seeded repository is up to date.
   const blobs = Object.fromEntries(Object.entries(files).map(([f, t]) => [f, blobSha(t)]));
   const { files: want } = wantedFiles(record, null, site, files);

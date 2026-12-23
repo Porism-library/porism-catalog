@@ -97,6 +97,49 @@ export function hasParts(record) {
   return (record.contents || []).some((e) => entryElement(e) === "part");
 }
 
+// A journal volume's web stylesheet: porism-html.xsl, with each article's authors under its title
+// on the contents page.  The names are the catalog record's, so an article shows its authors
+// before it is transcribed.  It is a file of its own so that only journal volumes carry it.
+export function volumeXsl(record) {
+  const names = (record.contents || []).filter((e) => entryElement(e) === "chapter" && e.authors?.length)
+    .map((e) => `            <xsl:when test="@xml:id = '${xmlId(e.id)}'">${esc(e.authors.join(", "))}</xsl:when>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Porism house style for the web edition of a journal volume: everything in    -->
+<!-- porism-html.xsl, and the authors of each article on the contents page.       -->
+<!-- Made from the catalog record (books/${record.id}.yml); do not edit by hand. -->
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+<xsl:import href="./porism-html.xsl"/>
+
+<xsl:template match="chapter" mode="summary-nav">
+    <xsl:variable name="url">
+        <xsl:apply-templates select="." mode="url"/>
+    </xsl:variable>
+    <xsl:variable name="authors">
+        <xsl:choose>
+${names.join("\n")}
+            <xsl:when test="false()"/>
+        </xsl:choose>
+    </xsl:variable>
+    <li>
+        <a href="{$url}" class="internal">
+            <span class="title">
+                <xsl:apply-templates select="." mode="title-short"/>
+            </span>
+            <xsl:if test="not($authors = '')">
+                <xsl:text> </xsl:text>
+                <span class="porism-authors" style="display: block; font-size: 0.75em; line-height: 1.4;">
+                    <xsl:value-of select="$authors"/>
+                </span>
+            </xsl:if>
+        </a>
+    </li>
+</xsl:template>
+
+</xsl:stylesheet>
+`;
+}
+
 export function skeleton(record, { chunking = 2, sectionList = "titled", sectionNumbers = "pretext", reportUrl = null } = {}) {
   const files = {};
   const lv = levelsFor(chunking, hasParts(record));
@@ -200,7 +243,7 @@ ${html.length ? `    <html>\n${html.join("\n")}\n    </html>\n` : ""}    <latex>
 <!-- defaults: source/main.ptx, publication/publication.ptx, output in output/<target>.                -->
 <project ptx-version="2">
     <targets>
-        <target name="web" format="html" xsl="porism-html.xsl">
+        <target name="web" format="html" xsl="${record.type === "journal-volume" ? "porism-volume.xsl" : "porism-html.xsl"}">
             <!-- A linked list of sections under each chapter heading: no, titled or all (see xsl/porism-html.xsl). -->
             <stringparams porism.chapter-toc="${chunking === 1 && ["titled", "all"].includes(sectionList) ? sectionList : "no"}"${numbering}${sectionNumbering}/>
         </target>
@@ -213,6 +256,7 @@ ${html.length ? `    <html>\n${html.join("\n")}\n    </html>\n` : ""}    <latex>
 `;
   files["xsl/porism-latex.xsl"] = LATEX_XSL;
   files["xsl/porism-html.xsl"] = HTML_XSL;
+  if (record.type === "journal-volume") files["xsl/porism-volume.xsl"] = volumeXsl(record);
   // docinfo names ../assets, and PreTeXt refuses to build when it is missing; git keeps no empty folder.
   files["assets/README.md"] = "Figures cropped from the scan, named <entry id>-figure-<n>.pdf and .svg, and any other file the source names.\n";
   files[".gitignore"] = `# builds

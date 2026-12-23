@@ -10,7 +10,7 @@ export const MANIFEST = ".github/porism-template.yml";
 
 // project.ptx and publication.ptx also hold the book's own settings (web chunking, chapter
 // section lists); the sync reads those from the repository and writes them back unchanged.
-export const MANAGED_FILES = [...TEMPLATE_FILES, "xsl/porism-latex.xsl", "xsl/porism-html.xsl",
+export const MANAGED_FILES = [...TEMPLATE_FILES, "xsl/porism-latex.xsl", "xsl/porism-html.xsl", "xsl/porism-volume.xsl",
   "project.ptx", "publication/publication.ptx", ".gitignore"];
 
 // Git's object id for a file with this text, as a tree listing gives it, so a repository's files
@@ -69,7 +69,7 @@ export function planSync(want, repoBlobs, manifest) {
 
 // The book's own settings, as its project.ptx and publication.ptx say them; null where a file
 // does not say (the survey's choice is used then).  A web target that already uses
-// porism-html.xsl without porism.chapter-toc has the stylesheet's default, "no".
+// porism-html.xsl or porism-volume.xsl without porism.chapter-toc has the stylesheet's default, "no".
 // In a book with parts every PreTeXt level is one higher (levelsFor in book-skeleton.mjs); a
 // publication.ptx written that way says divisions level 3.  Older ones in books with parts said
 // divisions 2 and meant the chunking level as if there were no parts, so it is read as is.
@@ -81,6 +81,6 @@ export function bookSettings(projectPtx, publicationPtx) {
   return {
     chunking: level === "1" ? 1 : level ? 2 : null,
     sectionNumbers: /porism\.section-number="printed"/.test(projectPtx || "") ? "printed" : null,
-    sectionList: ["titled", "all", "no"].includes(toc) ? toc : /xsl="porism-html\.xsl"/.test(projectPtx || "") ? "no" : null,
+    sectionList: ["titled", "all", "no"].includes(toc) ? toc : /xsl="porism-(html|volume)\.xsl"/.test(projectPtx || "") ? "no" : null,
   };
 }
