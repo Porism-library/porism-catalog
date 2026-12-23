@@ -61,17 +61,25 @@ export function entryElement(entry) {
 export const RESERVED_XML_IDS = { index: "book-index" };
 export const xmlId = (id) => RESERVED_XML_IDS[id] || id;
 
+// An article names its authors before it is transcribed, so the contents page can show them.
 export function placeholder(entry, element) {
+  const authors = (entry.authors || []).map((a) => `    <author>${esc(a)}</author>\n`).join("");
   const pages = entry.pages ? ` (printed pages ${esc(entry.pages)})` : "";
   const number = entry.number ? `<!-- Original: ${esc(entry.number)}. ${esc(entry.title)} -->\n` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
 ${number}<${element} xml:id="${xmlId(entry.id)}" xmlns:xi="http://www.w3.org/2001/XInclude">
     <title>${inline(entry.title)}</title>
-    <p>
+${authors}    <p>
         Not yet transcribed${pages}.
     </p>
 </${element}>
 `;
+}
+
+// Every text the catalog has seeded an untranscribed entry with: repositories made before
+// 2026-12-23 have placeholders without authors.
+export function placeholders(entry, element) {
+  return [placeholder(entry, element), placeholder({ ...entry, authors: [] }, element)];
 }
 
 // The book repository's "Report a problem" form, which every web page links to.
@@ -155,6 +163,15 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
     </book>
 </pretext>
 `;
+  // PreTeXt opens a site at its front matter.  A journal volume has only a bare title page there,
+  // so it opens at the root page instead, which PreTeXt makes a linked list of the articles.
+  const html = [];
+  if (record.type === "journal-volume") html.push(
+    "        <!-- Open the site at the list of articles, not at the title page. -->",
+    `        <index-page ref="book-${record.id}"/>`);
+  if (reportUrl) html.push(
+    "        <!-- A link at the foot of every page; xsl/porism-html.xsl adds the page and its entry to it. -->",
+    `        <feedback href="${esc(reportUrl)}">Report a problem</feedback>`);
   files["publication/publication.ptx"] = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Publication file.  The numbering mimics the original's levels where PreTeXt allows it. -->
 <publication>
@@ -173,11 +190,7 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
         <figures level="${lv.figures}" distinct="yes"/>
         <footnotes level="0"/>
     </numbering>
-${reportUrl ? `    <html>
-        <!-- A link at the foot of every page; xsl/porism-html.xsl adds the page and its entry to it. -->
-        <feedback href="${esc(reportUrl)}">Report a problem</feedback>
-    </html>
-` : ""}    <latex>
+${html.length ? `    <html>\n${html.join("\n")}\n    </html>\n` : ""}    <latex>
         <page>
             <!-- Count the running head inside the 9in text block, so it sits a full inch below the page edge. -->
             <geometry>includehead, top=1in, bottom=1in</geometry>

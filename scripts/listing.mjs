@@ -6,7 +6,7 @@
 // as "Partially listed" on the site (scripts/lib.mjs enrich).
 // Runs from sync-jobs.mjs.  BOOK_TOKEN (the organization App) reads the book repositories and
 // opens the pull request, so the catalog's own checks run on it.
-import { entryElement, placeholder } from "./book-skeleton.mjs";
+import { entryElement, placeholders } from "./book-skeleton.mjs";
 import { blobSha } from "./template.mjs";
 import { gh, ghAll, repoFiles } from "./github.mjs";
 import * as yaml from "js-yaml";
@@ -155,7 +155,7 @@ async function readEntries(org, record, token) {
   const files = {};
   for (const id of fileEntries(record)) {
     const sha = shas[`source/entries/${id}.ptx`];
-    if (byId[id].status === "listed" || !sha || sha === blobSha(placeholder(byId[id], entryElement(byId[id])))) continue;
+    if (byId[id].status === "listed" || !sha || placeholders(byId[id], entryElement(byId[id])).some((t) => sha === blobSha(t))) continue;
     const f = await gh("GET", `/repos/${org}/${record.id}/git/blobs/${sha}`, undefined, token);
     files[id] = Buffer.from(f.content, "base64").toString("utf8");
   }

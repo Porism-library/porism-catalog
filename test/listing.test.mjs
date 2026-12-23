@@ -157,12 +157,17 @@ test("reading a book's entries asks only for the file list and the entries that 
     { id: "ch2", kind: "chapter", title: "Two", status: "queued" },
     { id: "ch3", kind: "chapter", title: "Three", status: "queued" },
     { id: "ch4", kind: "chapter", title: "Four", status: "queued" },
+    { id: "a5", kind: "article", title: "Five", authors: ["A. B"], status: "queued" },
+    { id: "a6", kind: "article", title: "Six", authors: ["A. B"], status: "queued" },
   ] };
   const e = (id) => `source/entries/${id}.ptx`;
   const tree = [
     { type: "blob", path: e("ch1"), sha: "one" },
     { type: "blob", path: e("ch2"), sha: "two" },
     { type: "blob", path: e("ch3"), sha: blobSha(placeholder(record.contents[2], entryElement(record.contents[2]))) },
+    { type: "blob", path: e("a5"), sha: blobSha(placeholder(record.contents[4], "chapter")) },
+    // Seeded before placeholders named the authors.
+    { type: "blob", path: e("a6"), sha: blobSha(placeholder({ ...record.contents[5], authors: [] }, "chapter")) },
   ];
   const asked = [];
   const real = globalThis.fetch;
