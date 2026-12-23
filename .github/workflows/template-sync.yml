@@ -15,7 +15,7 @@ on:
     paths: ["scripts/book-template/**", "scripts/book-skeleton.mjs", "scripts/book-skeleton-*.xsl",
             "scripts/template.mjs", "scripts/template-sync.mjs", ".github/workflows/template-sync.yml"]
   schedule:
-    - cron: "17 * * * *"   # hourly: merges the next stage once checks and the canary's build are done
+    - cron: "17 * * * *"   # hourly (GitHub runs it every few hours): carries on a rollout one run could not finish
   workflow_dispatch:
     inputs:
       only:
@@ -34,6 +34,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 70   # a run waits up to 45 minutes for a rollout's next stage (template-sync.mjs)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

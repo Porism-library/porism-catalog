@@ -236,16 +236,18 @@ async function verifyPr(st, V, bot) {
 // else once some book has proven it; a failed build stops every merge.
 export function stagePlan(books, canary) {
   const failed = books.filter((b) => b.evidence === "failed").map((b) => b.id);
-  if (failed.length) return { halt: failed, merge: [], note: `halted: ${failed.join(", ")} failed to build after the template merged` };
+  const waiting = books.filter((b) => b.pr === "wait").map((b) => b.id);
+  if (failed.length) return { halt: failed, merge: [], waitingOn: [], note: `halted: ${failed.join(", ")} failed to build after the template merged` };
   const ready = books.filter((b) => b.pr === "ok").map((b) => b.id);
   const proven = books.filter((b) => b.evidence === "proven").map((b) => b.id);
-  if (proven.length) return { merge: ready, note: `template proven on ${proven[0]}` };
+  if (proven.length) return { merge: ready, waitingOn: waiting, note: `template proven on ${proven[0]}` };
   const pending = books.filter((b) => b.evidence === "pending").map((b) => b.id);
-  if (pending.length) return { merge: [], note: `waiting for ${pending[0]}'s build` };
+  if (pending.length) return { merge: [], waitingOn: pending, note: `waiting for ${pending[0]}'s build` };
   const preferred = books.find((b) => b.id === canary && b.pr);
-  if (preferred && preferred.pr === "wait") return { merge: [], note: `waiting for the canary ${canary}` };
+  if (preferred && preferred.pr === "wait") return { merge: [], waitingOn: [canary], note: `waiting for the canary ${canary}` };
   const pick = preferred?.pr === "ok" ? canary : [...ready].sort()[0];
-  return pick ? { merge: [pick], canary: pick, note: `canary: ${pick}` } : { merge: [], note: "nothing to merge" };
+  if (pick) return { merge: [pick], canary: pick, waitingOn: [pick], note: `canary: ${pick}` };
+  return { merge: [], waitingOn: waiting.slice(0, 1), note: waiting.length ? `waiting for ${waiting[0]}'s checks` : "nothing to merge" };
 }
 
 async function leaveForPerson(st, reason) {
@@ -272,10 +274,12 @@ async function haltIssue(site, failed, V) {
   }, token);
 }
 
-async function autoMerge({ states, site, bot, dryRun }) {
+// cache: what an earlier pass of this run found for books that have not changed since.
+async function autoMerge({ states, site, bot, dryRun, cache = {} }) {
   const V = templateHash();
   const books = [];
   for (const st of states) {
+    if (cache[st.id]) { books.push(cache[st.id]); continue; }
     const b = { id: st.id, st, evidence: null, pr: null, why: "" };
     try {
       b.evidence = await evidence(st, V);
@@ -292,7 +296,10 @@ async function autoMerge({ states, site, bot, dryRun }) {
   const unreadable = books.filter((b) => b.error).map((b) => b.id);
   const plan = unreadable.length ? { merge: [], note: `nothing merged: could not check ${unreadable.join(", ")}` } : stagePlan(books, site.template_canary);
   console.log(`Auto-merge (template ${V}): ${plan.note}`);
-  if (dryRun) return console.log(plan.merge.length ? `would merge: ${plan.merge.join(", ")}` : "would merge nothing");
+  if (dryRun) {
+    console.log(plan.merge.length ? `would merge: ${plan.merge.join(", ")}` : "would merge nothing");
+    return { plan: { ...plan, waitingOn: [] }, books };
+  }
   if (plan.halt) {
     console.log(`::error::Template sync halted: ${plan.halt.join(", ")} failed to build after template ${V}`);
     await haltIssue(site, plan.halt, V);
@@ -307,6 +314,33 @@ async function autoMerge({ states, site, bot, dryRun }) {
     await maybe("DELETE", `${st.base}/git/refs/heads/${BRANCH}`);
     console.log(`merged ${site.book_org}/${id}#${st.pr}${plan.canary ? " (canary)" : ""}`);
   }
+  return { plan, books };
+}
+
+// GitHub runs hourly schedules only every few hours, so one run sees a rollout through: it
+// keeps checking the books it is waiting on (the canary's checks, then its build, then the
+// rest's checks) until nothing is left to wait for or its time is up (the App's token lasts an
+// hour).  Whatever is left, the next run picks up.
+const WAIT_MINUTES = Number(process.env.TEMPLATE_SYNC_WAIT_MINUTES ?? 45);
+const POLL_SECONDS = Number(process.env.TEMPLATE_SYNC_POLL_SECONDS ?? 120);
+
+async function rollout({ states, inputs, site, bot, sync }) {
+  const deadline = Date.now() + WAIT_MINUTES * 60e3;
+  let { plan, books } = await autoMerge({ states, site, bot });
+  while (plan.waitingOn?.length && Date.now() + POLL_SECONDS * 1e3 < deadline) {
+    await new Promise((r) => setTimeout(r, POLL_SECONDS * 1e3));
+    const again = new Set([...plan.waitingOn, ...plan.merge]);
+    console.log(`Checking again: ${[...again].join(", ")}`);
+    for (const id of again) {
+      const i = states.findIndex((st) => st.id === id);
+      const { msg, state } = await sync(inputs[id]);
+      if (msg && !/already up to date/.test(msg)) console.log(`${site.book_org}/${id}: ${msg}`);
+      if (state && i >= 0) states[i] = state;
+    }
+    const cache = Object.fromEntries(books.filter((b) => !again.has(b.id)).map((b) => [b.id, b]));
+    ({ plan, books } = await autoMerge({ states, site, bot, cache }));
+  }
+  if (plan.waitingOn?.length) console.log(`Still waiting on ${plan.waitingOn.join(", ")}; the next run carries on.`);
 }
 
 async function main() {
@@ -321,11 +355,14 @@ async function main() {
   const wanted = records.map((r) => r.data).filter((r) => r.survey?.done && (!only || r.id === only));
   let failed = 0;
   const states = [];
+  const inputs = {};
+  const sync = (input) => syncRepo({ org, site, version, template, dryRun, ...input });
   for (const record of wanted) {
     const surveyFile = path.join(ROOT, "surveys", `${record.id}.yml`);
     const survey = fs.existsSync(surveyFile) ? fs.readFileSync(surveyFile, "utf8") : null;
+    inputs[record.id] = { record, survey };
     try {
-      const { msg, state } = await syncRepo({ org, record, survey, site, version, template, dryRun });
+      const { msg, state } = await sync(inputs[record.id]);
       if (state) states.push(state);
       console.log(`${org}/${record.id}: ${msg}`);
     } catch (e) {
@@ -341,7 +378,8 @@ async function main() {
   if (args.includes("--no-merge") || process.env.TEMPLATE_SYNC_AUTOMERGE === "off") console.log("Auto-merge is off.");
   else if (!bot && !dryRun) console.log("::notice::TEMPLATE_SYNC_BOT is not set; nothing is merged.");
   else if (only || failed) console.log(`Auto-merge skipped (${only ? "--only" : "a book could not be read"}).`);
-  else await autoMerge({ states, site, bot, dryRun });
+  else if (dryRun) await autoMerge({ states, site, bot, dryRun });
+  else await rollout({ states, inputs, site, bot, sync });
   if (failed) process.exit(1);
 }
 
