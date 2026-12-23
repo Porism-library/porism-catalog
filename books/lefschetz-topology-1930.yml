@@ -15,12 +15,13 @@ rights:
 scans:
   - provider: hathitrust
     provider_id: uc1.b4319248
-    sha256: da1bd69bc78ac603000756bf59fa7a4400ad99d41ae723ef51e0de0461969082
-    pages: 430
+    sha256: 8398fd1c55999a53da9a6115a124f2057f8c7bc76a537514f294da4d2355f4d8
+    pages: 432
+    inserted: [334, 335]
     note: >-
-      University of California copy, digitized by Google; do not re-host its page images. PDF pages are HathiTrust's page
-      images (seq), without the cover page of the download. Printed page n is PDF page n + 16 up to p. 317 and n + 14
-      from p. 320: printed pp. 318-319, in chapter VII, are missing and must come from another copy.
+      University of California copy, digitized by Google; do not re-host its page images. It lacks printed pp. 318-319,
+      which were put in from the University of Nebraska-Lincoln copy as PDF pages 334-335. Printed page n is PDF page
+      n + 16. HathiTrust's page image (seq) is the PDF page up to 333, and the PDF page less 2 from 336.
 status: scan-ready
 contents: []
 editions: []

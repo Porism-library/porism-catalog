@@ -89,6 +89,11 @@
               "report": { "type": "string", "format": "uri" }
             }
           },
+          "inserted": {
+            "description": "PDF pages put in from another copy of the book, which the provider's scan lacks.",
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1 }
+          },
           "note": { "type": "string" }
         }
       }
