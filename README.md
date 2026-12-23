@@ -113,12 +113,18 @@ catalog's book page has one per listed entry. Reports are issues labelled `repor
 anyone with a GitHub account can file one, and the edition's repository must be public (it is, for Pages).
 At each sync, `scripts/reports.mjs` turns the open reports of every edition in the book organization into jobs:
 
-- a transcription error or a display problem: a **fix job** per entry, `<book>/<entry>/fix-<n>`;
+- a transcription error: a **fix job** per entry, `<book>/<entry>/fix-<n>`;
 - a figure: a **figure job** per entry, `<book>/<entry>/figures-<n>`;
 
 where `n` is the oldest open report in the job. They come before every other job (priority 2000 and up), since
-the text is already listed. A report of "something else", one whose entry cannot be told, or one labelled
-`needs-person` waits for a maintainer; `not-planned`, `duplicate`, `invalid`, `wontfix` and `spam` are ignored.
+the text is already listed. A display problem, a report of "something else", one whose entry cannot be told, or one labelled
+`needs-person` waits for a maintainer, on the list of open questions; `not-planned`, `duplicate`, `invalid`, `wontfix` and `spam` are ignored.
+
+An AI review's question (an issue labelled `question`) joins the entry's fix job once an account in
+`reviewers.yml` has answered it in a comment. A fix job only settles whether the text says what the scan prints:
+the worker leaves any other report or answer (layout, structure, figures, a rule for the whole book) for a person,
+says so on the issue and labels it `needs-person`. Only reviewers can claim fix jobs, since they change text that
+is already published.
 
 A fix job's worker checks every report against the scan, and opens one pull request from `fix/<entry>` that
 says `Fixes #n` for each report it corrected and `Closes #n` for each it found matches the original (the

@@ -11,7 +11,7 @@ import { reviewJobs, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
 import { openListingPrs, readAllEntries, newlyListable } from "./listing.mjs";
-import { syncQuestions } from "./questions.mjs";
+import { syncQuestions, answeredQuestions } from "./questions.mjs";
 import { skillJobs, LESSON_LABEL, ACCEPTED_LABEL } from "./lessons.mjs";
 import * as yaml from "js-yaml";
 
@@ -77,29 +77,43 @@ const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figu
   .sort((a, b) => b.priority - a.priority);
 const r = dryRun ? null : repoFromEnv();
 
+const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);
+const byJob = new Map();
+for (const i of issues) {
+  const m = JOB_MARKER.exec(i.body || "");
+  if (m) byJob.set(m[1], i);
+}
+
 // Readers' reports on published editions (scripts/reports.mjs): open issues labelled `report`
 // in each book repository become fix and figure jobs.  They are read with the workflow's own
 // token, since a published edition's repository is public.  Not with BOOK_TOKEN: the App has no
 // Issues permission, and GitHub then answers with the pull requests only, not with an error.
+// The questions of an AI review that a reviewer has answered (scripts/questions.mjs) join them, for
+// every surveyed volume.  Reports no job can settle go on the list of open questions.
+const leftForPerson = {};
 async function readReports() {
   const jobs = [];
   for (const b of books) {
-    const repo = reportRepo(b, raw.site?.book_org);
+    const org = raw.site?.book_org;
+    const published = reportRepo(b, org);
+    const repo = published || (org && b.survey?.done && b.status !== "withdrawn" ? `${org}/${b.id}` : null);
     if (!repo || dryRun) continue;
-    let issues;
+    const ids = b.contents.map((e) => e.id);
+    let found = [], questions = [];
     try {
-      issues = await ghAll(`/repos/${repo}/issues?state=open&labels=${REPORT_LABEL}`);
+      if (published) found = await ghAll(`/repos/${repo}/issues?state=open&labels=${REPORT_LABEL}`);
+      questions = await answeredQuestions({ repo, entryIds: ids, reviewers: raw.reviewers });
     } catch (e) {
-      console.log(`::warning::could not read the reports in ${repo}: ${String(e.message).slice(0, 120)}`);
+      if (published || !String(e.message).includes(": 404 ")) console.log(`::warning::could not read the reports in ${repo}: ${String(e.message).slice(0, 120)}`);
       continue;
     }
-    const ids = b.contents.map((e) => e.id);
     const base = jobBase(b);
     if (!base) continue;
     base.repo = repo;
-    const { jobs: mine, forPerson } = reportJobs(b, issues.map((i) => parseReport(i, ids)), base);
+    const { jobs: mine, forPerson } = reportJobs(b, [...found.map((i) => parseReport(i, ids)), ...questions], base, new Set(byJob.keys()));
     jobs.push(...mine);
-    for (const rep of forPerson) console.log(`${repo}#${rep.number}: left for a person (${rep.kind ? "entry not known" : "not a fix or figure report"})`);
+    leftForPerson[b.id] = forPerson;
+    for (const rep of forPerson) console.log(`${repo}#${rep.number}: left for a person (${rep.kind ? "entry not known" : "not for a fix or figure job"})`);
   }
   return jobs;
 }
@@ -111,13 +125,6 @@ queue.push(...reportQueue);
 const skillQueue = dryRun ? [] : skillJobs(await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=${LESSON_LABEL},${ACCEPTED_LABEL}`));
 queue.push(...skillQueue);
 queue.sort((a, b) => b.priority - a.priority);
-
-const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);
-const byJob = new Map();
-for (const i of issues) {
-  const m = JOB_MARKER.exec(i.body || "");
-  if (m) byJob.set(m[1], i);
-}
 
 function scoutBody(job) {
   return [
@@ -190,7 +197,7 @@ function issueBody(job) {
       `<!-- porism-pr: ${job.pr} -->`,
       `<!-- porism-transcriber: ${job.transcribed_by} -->`,
       job.of_fix
-        ? `Review ${job.pr} (by ${who(job.transcribed_by)}, answering readers' reports) against the scan and the reports, correct what you find, and push`
+        ? `Review ${job.pr} (by ${who(job.transcribed_by)}, correcting published text): check each correction against the scan, and push`
         : `Review ${job.pr} (transcribed by ${who(job.transcribed_by)}) against the scan, correct what you find, and push`,
       "the corrections and the record of the review to that pull request. When you `/submit` it here, the",
       "project's bot merges it if its checks pass and the review record is there. You need no right to merge.",
@@ -294,7 +301,7 @@ if (!dryRun && process.env.BOOK_TOKEN) {
 // The questions AI reviews left in the book repositories, as one list for the maintainer.
 if (!dryRun && process.env.BOOK_TOKEN) {
   try {
-    await syncQuestions({ records: raw.records, org: raw.site?.book_org, catalog: r, person: raw.site?.rights_checker });
+    await syncQuestions({ records: raw.records, org: raw.site?.book_org, catalog: r, person: raw.site?.rights_checker, reports: leftForPerson });
   } catch (e) {
     console.log(`::warning::list of open questions: ${String(e.message).slice(0, 200)}`);
   }
