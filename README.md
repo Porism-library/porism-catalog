@@ -247,17 +247,30 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
 
 A seed never overwrites a file. To bring existing books up to date, the **template sync**
 (`.github/workflows/template-sync.yml`, `scripts/template-sync.mjs`) runs whenever the template changes on
-`main`, weekly, and by hand (Actions → Template sync → Run workflow, optionally for one book or as a dry
+`main`, hourly, and by hand (Actions → Template sync → Run workflow, optionally for one book or as a dry
 run). It renders the template files for each book (the files above, `xsl/porism-*.xsl`, `project.ptx`,
 `publication/publication.ptx`, `.gitignore`; see `MANAGED_FILES` in `scripts/template.mjs`) and, for
-each repository that differs, opens or refreshes one pull request from the branch `template-sync`. A
-person merges it, since it changes `.github/`. The book's own web settings (chunking level, chapter
+each repository that differs, opens or refreshes one pull request from the branch `template-sync`. The book's own web settings (chunking level, chapter
 section lists) are read from its `project.ptx` and `publication.ptx` and kept; entries, `main.ptx`,
 conventions, the survey and the README are never touched. Each repository records the template version
-its files came from in `.github/porism-template.yml` (catalog commit and git blob ids), so the next pull
-request can say which files the template changed and which were edited in the book repository and would
-be replaced. Set the repository variable `TEMPLATE_SYNC_REVIEWERS` (comma-separated logins) to have those
-people assigned and asked to review. A template change that alters book content (numbering, transcription
+its files came from in `.github/porism-template.yml` (catalog commit, template version and git blob ids),
+so the next pull request can say which files the template changed and which were edited in the book
+repository and would be replaced.
+
+The template change itself is reviewed once, when it is merged into the catalog; the sync then **merges
+its pull requests itself**, in stages. It merges only a pull request it can prove carries nothing else:
+opened by the App, one commit by the App on the book's latest `main`, only template files changed, every
+file exactly what the template renders for that book, the record present, no file edited in the book
+repository since the last sync, and its checks passed. The pull request's check builds with the base
+branch's XSL, so a new template version (`templateHash` in `scripts/template.mjs`) is first merged into
+one canary book (`template_canary` in `site.yml`, else the first ready book), and into the rest only once
+the canary's build on `main` has passed. If the build after a sync merge fails where it had passed just
+before, every merge stops and the catalog gets an issue "Template sync halted", assigned to the
+`rights_checker`; merging resumes once that build passes or a new template version replaces it. A pull
+request the sync cannot prove gets a comment saying why and waits for a person. Set the repository
+variable `TEMPLATE_SYNC_AUTOMERGE` to `off` to stop merging (pull requests are still opened), and
+`TEMPLATE_SYNC_REVIEWERS` (comma-separated logins) to have people assigned and asked to review. The App
+needs Checks read for this, besides Contents, Pull requests and Workflows write. A template change that alters book content (numbering, transcription
 rules) cannot be copied this way; it becomes re-review work for the workers.
 
 The workflow runs as an organization-owned GitHub App, because an Action's own token cannot create

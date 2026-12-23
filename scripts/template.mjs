@@ -3,6 +3,9 @@
 // The template sync (template-sync.mjs) keeps these files up to date in every book repository;
 // every other file (entries, main.ptx, conventions, survey, README) belongs to the book.
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
 import { TEMPLATE_FILES } from "./book-skeleton.mjs";
 
@@ -24,14 +27,36 @@ export function pickManaged(files) {
   return Object.fromEntries(MANAGED_FILES.filter((f) => f in files).map((f) => [f, files[f]]));
 }
 
-// version: the catalog commit the files were rendered from.  The blob ids let the next sync tell
-// a file the template changed from one somebody edited in the book repository.
-export function manifestText(catalogRepo, version, managed) {
+// The template's own version: a hash of the catalog files every book's template files are
+// rendered from.  Unlike the catalog commit, it changes only when the template does, so book
+// repositories synced from different catalog commits of the same template agree on it.  The
+// staged auto-merge (template-sync.mjs) proves each template version on one book first.
+const SCRIPTS = path.dirname(fileURLToPath(import.meta.url));
+export function templateHash(dir = SCRIPTS) {
+  const files = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else files.push(p);
+    }
+  };
+  walk(path.join(dir, "book-template"));
+  files.push(...["book-skeleton.mjs", "book-skeleton-html.xsl", "book-skeleton-latex.xsl", "template.mjs"].map((f) => path.join(dir, f)));
+  const h = crypto.createHash("sha1");
+  for (const f of files) h.update(path.relative(dir, f)).update("\0").update(fs.readFileSync(f)).update("\0");
+  return h.digest("hex").slice(0, 12);
+}
+
+// version: the catalog commit the files were rendered from; template: templateHash().  The blob
+// ids let the next sync tell a file the template changed from one somebody edited here.
+export function manifestText(catalogRepo, version, managed, template = templateHash()) {
   return [
     "# Which version of the catalog's book template this repository's template files come from.",
     "# Written by the catalog (scripts/template-sync.mjs); do not edit by hand.",
     `catalog: ${catalogRepo}`,
     `version: ${version || "unknown"}`,
+    `template: ${template}`,
     "files:",
     ...Object.keys(managed).sort().map((f) => `  ${f}: ${blobSha(managed[f])}`),
     "",
@@ -42,7 +67,7 @@ export function parseManifest(text) {
   if (!text) return null;
   try {
     const m = yaml.load(text);
-    return m && typeof m === "object" ? { version: m.version ? String(m.version) : null, files: m.files || {} } : null;
+    return m && typeof m === "object" ? { version: m.version ? String(m.version) : null, template: m.template ? String(m.template) : null, files: m.files || {} } : null;
   } catch {
     return null;
   }
