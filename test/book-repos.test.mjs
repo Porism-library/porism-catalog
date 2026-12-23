@@ -196,17 +196,12 @@ test("a journal volume's site opens at its list of articles, a book's at its fro
   assert.ok(!files("book")["publication/publication.ptx"].includes("<index-page"));
 });
 
-test("a journal volume's contents page names each article's authors, from the catalog record", async () => {
-  const { skeleton } = await import("../scripts/book-skeleton.mjs");
-  const contents = [{ id: "a-1900", kind: "article", title: "A", authors: ["O. Veblen", "J. W. Alexander, II"] },
-    { id: "b-1900", kind: "article", title: "B" }];
-  const files = (type) => skeleton({ id: "some-volume-1900", type, title: "X", contents }, { chunking: 1 });
-  const volume = files("journal-volume");
-  assert.ok(volume["project.ptx"].includes('xsl="porism-volume.xsl"'));
-  assert.ok(volume["xsl/porism-volume.xsl"].includes(`<xsl:when test="@xml:id = 'a-1900'">O. Veblen, J. W. Alexander, II</xsl:when>`));
-  assert.ok(!volume["xsl/porism-volume.xsl"].includes("b-1900"));
-  assert.ok(!("xsl/porism-volume.xsl" in files("book")));
-  assert.ok(files("book")["project.ptx"].includes('xsl="porism-html.xsl"'));
+test("an article's placeholder names its authors, and the contents page shows a chapter's authors", async () => {
+  const { placeholder, skeleton } = await import("../scripts/book-skeleton.mjs");
+  const text = placeholder({ id: "a-1900", title: "A", authors: ["O. Veblen", "J. W. Alexander, II"] }, "chapter");
+  assert.ok(text.includes("<title>A</title>\n    <author>O. Veblen</author>\n    <author>J. W. Alexander, II</author>\n    <p>"));
+  assert.ok(!placeholder({ id: "b", title: "B" }, "chapter").includes("<author>"));
+  assert.ok(skeleton({ id: "x", title: "X", contents: [] })["xsl/porism-html.xsl"].includes('match="chapter[author]" mode="summary-nav"'));
 });
 
 test("check_pr.py lets a figures pull request change only the figures", async () => {

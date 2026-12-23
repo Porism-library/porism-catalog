@@ -285,4 +285,39 @@
     <xsl:value-of select="@pi:serial - count(preceding::fn[contains(@xml:id, '-reading-')])"/>
 </xsl:template>
 
+<!-- ================================================================== -->
+<!-- Authors on the contents page.  PreTeXt prints a chapter's "author"    -->
+<!-- as a byline on the chapter's own page, but its page of links to the   -->
+<!-- chapters gives only their titles.  A chapter with an "author" (an     -->
+<!-- article of a journal volume) names its authors there too.  This is    -->
+<!-- PreTeXt's own template (pretext-html.xsl, mode "summary-nav") with    -->
+<!-- the byline added, so compare the two when PreTeXt is upgraded.        -->
+<!-- ================================================================== -->
+<xsl:template match="chapter[author]" mode="summary-nav">
+    <xsl:variable name="num">
+        <xsl:apply-templates select="." mode="number"/>
+    </xsl:variable>
+    <xsl:variable name="url">
+        <xsl:apply-templates select="." mode="url"/>
+    </xsl:variable>
+    <li>
+        <a href="{$url}" class="internal">
+            <xsl:if test="not($num = '')">
+                <span class="codenumber">
+                    <xsl:value-of select="$num"/>
+                    <xsl:apply-templates select="." mode="division-number-separator"/>
+                </span>
+                <xsl:text> </xsl:text>
+            </xsl:if>
+            <span class="title">
+                <xsl:apply-templates select="." mode="title-short"/>
+            </span>
+            <!-- The one addition to PreTeXt's own template. -->
+            <span class="byline" style="display: block; font-size: 0.75em;">
+                <xsl:apply-templates select="author" mode="name-list"/>
+            </span>
+        </a>
+    </li>
+</xsl:template>
+
 </xsl:stylesheet>
