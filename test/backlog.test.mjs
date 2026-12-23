@@ -40,8 +40,8 @@ test("still-cited items get their own batches first, in cited.yml order", () => 
   assert.equal(jobs[0].job_id, "scout/i25");
   assert.deepEqual(jobs[0].items, ["i25", "i3"]);      // i99 is not in the backlog
   assert.equal(jobs[0].cited, true);
-  assert.equal(jobs[0].priority, 1);
-  assert.equal(jobs[1].priority, -1);
+  assert.equal(jobs[0].rank, 1);
+  assert.equal(jobs[1].rank, 0);
   assert.ok(!jobs.slice(1).some((j) => j.items.includes("i3") || j.items.includes("i25")));
   assert.equal(jobs.length, 1 + 3);
 });

@@ -1,0 +1,23 @@
+id: mathematische-annalen-1907-v64
+type: journal-volume
+title: "Mathematische Annalen"
+periodical:
+  title: Mathematische Annalen
+  volume: '64'
+published: {year: 1907, place: Leipzig, publisher: B. G. Teubner}
+language: de
+subjects: ["11", "30", "45"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1907 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: sim_mathematische-annalen_1907_64
+    sha256: 1f23deca2cd33a76363a4387a6d7e2eba5a6ac7242cfae08a68f648d11d94bc2
+    pages: 581
+    note: Internet Archive copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

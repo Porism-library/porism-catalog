@@ -1,0 +1,21 @@
+id: forsyth-treatise-differential-equations-1888
+type: book
+title: "A treatise on differential equations"
+edition: Second edition
+authors: [Andrew Russell Forsyth]
+published: {year: 1888, place: London, publisher: Macmillan and Co.}
+language: en
+subjects: ["34", "35"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1888 in the scan (date printed on PDF p. 1; title page on PDF p. 1); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: ATreatiseOnDifferentialEquations
+    sha256: f60c7cd1b71b38f2f569b65a62d23e2c92e1cc082b9a5217bb4ea917e926ff16
+    pages: 434
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

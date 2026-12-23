@@ -15,7 +15,8 @@ a few pages; two are wanted books with no scan yet. Nothing is listed, because n
 | `books/<id>.yml` | One record per volume: a book or one journal volume. Chapters or articles are entries in `contents`. |
 | `schema/book.schema.json` | The record format, with a description of every field. |
 | `sources.yml` | The scan providers workers may use, each `fetch: auto` or `fetch: manual`. |
-| `curated.yml` | The maintainers' most-wanted list, highest priority first. |
+| `curated.yml` | The maintainers' most-wanted list, highest first. |
+| `priority.yml` | How much work to keep ready at each stage, which orders the queue. |
 | `cited.yml` | Works before the cutoff that are still cited today, most cited first, with what each is cited for. |
 | `msc.yml` | Names of the top-level MSC2020 subjects, for browsing. |
 | `site.yml` | Site name, URL, repository and contact address. |
@@ -55,8 +56,33 @@ request that proposes a record for each item that qualifies and marks every item
 `rejected` with the reason. Merging that pull request is the approval: nothing enters the queue on its own.
 
 Works still cited today go first. Backlog items named in `cited.yml` get up to two scout batches of their own, ahead of
-the rest of the backlog, and a record named there ranks after the most-wanted list and before votes. Priorities are
-written into each job issue (`<!-- porism-priority: N -->`), and workers take the highest first within each kind of job.
+the rest of the backlog, and the record made from one of them (matched by its scan) ranks after the most-wanted list and before votes.
+
+### Priority
+
+Each stage keeps the next one supplied: scouting finds books to survey, and a survey finds chapters to transcribe. At
+every sync the catalog counts what is ready, compares it with the targets in `priority.yml`, and moves just enough work
+up to fill a gap (`scripts/priority.mjs`). The number goes into each job issue (`<!-- porism-priority: N -->`), and
+workers take the highest first, whatever the kind of job:
+
+| Priority | Jobs |
+| --- | --- |
+| 5000 | Accepted skill lessons |
+| 4000 to 4999 | Readers' reports on listed editions, answered questions, and the reviews of their fixes |
+| 3000 to 3999 | Reviews of submitted entries |
+| 2000 to 2999 | Surveys, as many as it takes to fill the gap, while fewer than `chapters_to_transcribe` chapters are ready |
+| 1000 to 1999 | Scout batches, as many as it takes to fill the gap, while fewer than `books_to_survey` books are ready |
+| 0 to 999 | Transcription |
+| -2000 to -1001 | Other surveys |
+| -3000 to -2001 | Figures |
+| -4000 to -3001 | Other scout batches |
+
+Within a step, the book's rank decides: the most-wanted list, then books still cited today, then votes. "Ready" means not
+claimed. Books in open scout pull requests count as ready to survey, since more scouting would not help while they wait
+for a person.
+
+What no worker can clear is said in one issue, "Needs a person", assigned to the maintainer (`scripts/attention.mjs`): when
+`warn_when_reviews_waiting` reviews wait, or when books run short while scout pull requests are open. It closes itself.
 
 `scripts/sync-jobs.mjs` runs on every push to `main` and hourly. It opens one issue (label `job`) for every job in the
 queue, closes issues whose job has left the queue, and records each job's claim for `queue.json`.
@@ -101,12 +127,18 @@ catalog's book page has one per listed entry. Reports are issues labelled `repor
 anyone with a GitHub account can file one, and the edition's repository must be public (it is, for Pages).
 At each sync, `scripts/reports.mjs` turns the open reports of every edition in the book organization into jobs:
 
-- a transcription error or a display problem: a **fix job** per entry, `<book>/<entry>/fix-<n>`;
+- a transcription error: a **fix job** per entry, `<book>/<entry>/fix-<n>`;
 - a figure: a **figure job** per entry, `<book>/<entry>/figures-<n>`;
 
-where `n` is the oldest open report in the job. They come before every other job (priority 2000 and up), since
-the text is already listed. A report of "something else", one whose entry cannot be told, or one labelled
-`needs-person` waits for a maintainer; `not-planned`, `duplicate`, `invalid`, `wontfix` and `spam` are ignored.
+where `n` is the oldest open report in the job. They come before all but skill jobs, since
+the text is already listed. A display problem, a report of "something else", one whose entry cannot be told, or one labelled
+`needs-person` waits for a maintainer, on the list of open questions; `not-planned`, `duplicate`, `invalid`, `wontfix` and `spam` are ignored.
+
+An AI review's question (an issue labelled `question`) joins the entry's fix job once an account in
+`reviewers.yml` has answered it in a comment. A fix job only settles whether the text says what the scan prints:
+the worker leaves any other report or answer (layout, structure, figures, a rule for the whole book) for a person,
+says so on the issue and labels it `needs-person`. Only reviewers can claim fix jobs, since they change text that
+is already published.
 
 A fix job's worker checks every report against the scan, and opens one pull request from `fix/<entry>` that
 says `Fixes #n` for each report it corrected and `Closes #n` for each it found matches the original (the
@@ -122,8 +154,8 @@ Entries keep each figure as a crop of the scan. Once every entry of a book is li
 **figures job** for the book (`<book>/figures`, `scripts/figures.mjs`) until each figure is settled: redrawn in
 PreFigure, or left as the crop after two tries or because it is no line drawing. The book repository's
 `figures.yml`, written by the worker, says where they stand (read by `sync-jobs.mjs` with the App's token);
-before it exists, the survey's figures, tables left out, give the count. Figures jobs have priority 0, so a ranked
-book's transcription comes first, and the worker takes entries before figures at equal priority. Figures never
+before it exists, the survey's figures, tables left out, give the count. Figures jobs come after
+all transcription. Figures never
 hold back an entry or a listing.
 
 The review is inside the job: a fresh agent compares each redraw with the crop, and the result is recorded in
@@ -146,7 +178,7 @@ A pattern seen in at least three entries (or figures) becomes an issue labelled 
 its examples and the files a change would go in; it is kept up to date each week, at most five new ones a run.
 Records written before decisions named a cause are grouped by a few phrases of their notes, and the issue says so.
 
-A maintainer labels a lesson `accepted` to queue a **skill job** (`skill/lesson-<n>`, priority 3000). Like review
+A maintainer labels a lesson `accepted` to queue a **skill job** (`skill/lesson-<n>`, ahead of everything else). Like review
 jobs, only accounts in `reviewers.yml` may claim it. The worker reads the examples, drafts the smallest change to
 the skill (the pdf-to-pretext skill, the worker's prompts, or its figure-redraw skill) and opens a pull request
 that closes the lesson. A person always merges it: no bot merges a skill change, because a wrong rule would
@@ -155,17 +187,21 @@ comment if new examples keep arriving, which says whether the change worked.
 
 ## Who approves what
 
-People approve two steps for now: a scout pull request (merging it adds the proposed records),
-and a volume's first listing (a pull request that names the rights checker and lists the
-entries transcribed so far; merging it is the volume's rights sign-off). Entries are listed as
-they merge: the catalog's hourly sync (`scripts/listing.mjs`) opens that first pull request,
-assigned to `site.yml`'s `rights_checker`, and after the sign-off lists each newly merged entry
-itself. A volume with entries still to come shows as "Partially listed".
+A person signs off each volume's rights, once. For a scouted volume, `site.yml`'s `rights_checker`
+does it by merging the scout pull request that adds the record: check each proposal's title page
+and date before merging. Any other volume (a request, or a record added by hand) is signed off at
+its first listing, a pull request assigned to the checker that lists the entries transcribed so far.
+Entries are listed as they merge: the catalog's hourly sync (`scripts/listing.mjs`) opens the
+listing pull requests, and once the rights are signed off it merges them itself. A volume with entries still to come shows as "Partially listed", and their jobs stay in the queue.
 Everything between is done and merged by AI workers: the survey and
 its AI review, the book's first (pilot) entry and the conventions its review settles, every
 other entry, and the two AI reviews of each entry, whose fixes the worker checks on the page
 image before it merges. What an AI cannot settle becomes an issue labelled `question` in the
-book's repository, for a person to answer while the work goes on.
+book's repository, for a person to answer while the work goes on. The entry is listed meanwhile with
+the likeliest reading; where the doubt could change the meaning, the page carries a note marked
+**[?]** that says so and links to the question. (In the source it is a footnote whose `xml:id` holds
+`-reading-`; `xsl/porism-html.xsl` and `porism-latex.xsl` show it as ours, without a number.) The sync
+keeps one catalog issue listing every open question, assigned to the maintainer (`scripts/questions.mjs`).
 
 ## Listing rules
 
@@ -173,13 +209,13 @@ Enforced by `scripts/validate.mjs`:
 
 - An entry is listed only when an edition covering it is at least `ai-reviewed`, with the release it applies to and
   the AI reviewer named.
-- A listed volume needs a rights checker's name (`rights.checked_by`). The sign-off is a pull request that adds the
-  checker's GitHub login and `checked_on` date and sets the volume to `listed`; merging it is the sign-off. A Wikidata
+- A listed volume needs a rights checker's name (`rights.checked_by`). The listing pull request writes the
+  checker's GitHub login and the `checked_on` date of the sign-off. A Wikidata
   id is recommended (it links the record to library metadata) but only warns when missing.
-- Before signing off, the checker looks at the volume's glyph sheet, `surveys/<id>-glyphs.png` (made by the worker
+- Worth a look at any time: the volume's glyph sheet, `surveys/<id>-glyphs.png` (made by the worker
   with the survey): each rule the transcription follows for look-alike glyphs (a and α, ≺ and <) beside the places
   in the scan it was read from. A rule read the wrong way round is wrong all through the book, and this picture
-  is where it shows. The listing pull request should link or show it. (Not enforced: volumes surveyed before the
+  is where it shows. Listing pull requests link it. (Volumes surveyed before the
   sheet existed have none.)
 - `us-public-domain-by-age` covers volumes published before the current year minus 95 (1931 in 2026, 1932 in
   2027). The cutoff is computed when the validator runs, so it moves each January 1 with no edits.
@@ -221,7 +257,8 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
   the base branch's commit, and the merge bots refuse any pull request that changes `.github/`, so a pull
   request cannot change its own rules and still be merged automatically: `.github/scripts/check_pr.py` (an `entry/<id>` or `fix/<id>` branch touches only that entry's
   files; ids carry the entry's prefix; `main.ptx` changes only by added macros, none defined twice;
-  no elements that run code or embed other sites), then a build of the web edition.
+  no elements that run code or embed other sites), then PreTeXt's validation of the whole book (`pretext validate`,
+  with jing; experimental markup is allowed), then a build of the web edition.
 - `.github/workflows/pages.yml` builds the web edition and the PDF on GitHub's servers and publishes both;
   the PDF is at `<pages url>/<book id>.pdf`, which is what an edition's `pdf` field should name.
 - `.github/workflows/release.yml` attaches the PDF to a GitHub Release when a tag `v*` is pushed. Tag the
@@ -230,17 +267,30 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
 
 A seed never overwrites a file. To bring existing books up to date, the **template sync**
 (`.github/workflows/template-sync.yml`, `scripts/template-sync.mjs`) runs whenever the template changes on
-`main`, weekly, and by hand (Actions → Template sync → Run workflow, optionally for one book or as a dry
+`main`, hourly, and by hand (Actions → Template sync → Run workflow, optionally for one book or as a dry
 run). It renders the template files for each book (the files above, `xsl/porism-*.xsl`, `project.ptx`,
 `publication/publication.ptx`, `.gitignore`; see `MANAGED_FILES` in `scripts/template.mjs`) and, for
-each repository that differs, opens or refreshes one pull request from the branch `template-sync`. A
-person merges it, since it changes `.github/`. The book's own web settings (chunking level, chapter
+each repository that differs, opens or refreshes one pull request from the branch `template-sync`. The book's own web settings (chunking level, chapter
 section lists) are read from its `project.ptx` and `publication.ptx` and kept; entries, `main.ptx`,
 conventions, the survey and the README are never touched. Each repository records the template version
-its files came from in `.github/porism-template.yml` (catalog commit and git blob ids), so the next pull
-request can say which files the template changed and which were edited in the book repository and would
-be replaced. Set the repository variable `TEMPLATE_SYNC_REVIEWERS` (comma-separated logins) to have those
-people assigned and asked to review. A template change that alters book content (numbering, transcription
+its files came from in `.github/porism-template.yml` (catalog commit, template version and git blob ids),
+so the next pull request can say which files the template changed and which were edited in the book
+repository and would be replaced.
+
+The template change itself is reviewed once, when it is merged into the catalog; the sync then **merges
+its pull requests itself**, in stages. It merges only a pull request it can prove carries nothing else:
+opened by the App, one commit by the App on the book's latest `main`, only template files changed, every
+file exactly what the template renders for that book, the record present, no file edited in the book
+repository since the last sync, and its checks passed. The pull request's check builds with the base
+branch's XSL, so a new template version (`templateHash` in `scripts/template.mjs`) is first merged into
+one canary book (`template_canary` in `site.yml`, else the first ready book), and into the rest only once
+the canary's build on `main` has passed. If the build after a sync merge fails where it had passed just
+before, every merge stops and the catalog gets an issue "Template sync halted", assigned to the
+`rights_checker`; merging resumes once that build passes or a new template version replaces it. A pull
+request the sync cannot prove gets a comment saying why and waits for a person. Set the repository
+variable `TEMPLATE_SYNC_AUTOMERGE` to `off` to stop merging (pull requests are still opened), and
+`TEMPLATE_SYNC_REVIEWERS` (comma-separated logins) to have people assigned and asked to review. The App
+needs Checks read for this, besides Contents, Pull requests and Workflows write. A template change that alters book content (numbering, transcription
 rules) cannot be copied this way; it becomes re-review work for the workers.
 
 The workflow runs as an organization-owned GitHub App, because an Action's own token cannot create

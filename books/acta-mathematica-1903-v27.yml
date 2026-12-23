@@ -1,0 +1,23 @@
+id: acta-mathematica-1903-v27
+type: journal-volume
+title: "Acta mathematica"
+periodical:
+  title: Acta Mathematica
+  volume: '27'
+published: {year: 1903, place: Stockholm, publisher: Beijers Bokförlagsaktiebolag}
+language: fr
+subjects: ["30", "14", "34"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1903 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: actamathematica27upps
+    sha256: 849b0a63f4991a721acf0006caa5bfb800b6cbef6da661689375e5885fcc8575
+    pages: 814
+    note: Mathematical Sciences - University of Toronto copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

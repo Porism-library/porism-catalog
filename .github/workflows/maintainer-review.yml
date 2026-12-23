@@ -6,30 +6,30 @@ name: Maintainer review
 # itself, figure and record updates.  The bots ask for the maintainer only where a person must
 # act: a volume's first listing pull request (the rights sign-off) assigns the rights checker.
 # Nothing here gates a merge; reviewers.yml and the merge bots do that.
+#
+# It looks at the open pull requests every hour instead of running on each one: on pull_request
+# a fork's run gets a read-only token, which cannot ask for a review, and GitHub blocks
+# pull_request_target in public repositories by default (December 2026), so such a run fails
+# at startup.  Only the main branch's code runs here, never a pull request's.
 on:
-  pull_request_target:
-    types: [opened, reopened, ready_for_review]
-    paths: ["books/**", "sources.yml", "curated.yml", "schema/**", "reviewers.yml"]
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
 permissions:
   contents: read
   pull-requests: write
+concurrency:
+  group: maintainer-review
+  cancel-in-progress: false
 jobs:
   ask:
-    if: github.event.pull_request.user.type != 'Bot' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
-      # The base branch only: this workflow never runs the pull request's code.
       - uses: actions/checkout@v4
-        with: { sparse-checkout: site.yml, sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
       - name: Ask the maintainer for a review
+        run: node scripts/maintainer-review.mjs
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          maintainer=$(sed -n 's/^rights_checker:[[:space:]]*\([A-Za-z0-9-]*\).*/\1/p' site.yml)
-          if [ -z "$maintainer" ] || [ "${AUTHOR,,}" = "${maintainer,,}" ]; then
-            echo "No review to ask for (author $AUTHOR, maintainer ${maintainer:-none})."; exit 0
-          fi
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR/requested_reviewers" -f "reviewers[]=$maintainer" \
-            || echo "::warning::could not ask $maintainer for a review"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

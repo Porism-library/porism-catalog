@@ -14,7 +14,6 @@ test("a book gets its figures job once every entry is listed", () => {
   const job = figuresJob(book(), base, { bookOrg: "porism-library", state: { count: 5, settled: 1 } });
   assert.equal(job.job_id, "hardy/figures");
   assert.equal(job.repo, "porism-library/hardy");
-  assert.equal(job.priority, 0);                       // behind every ranked book's text
   assert.deepEqual(job.figures, { count: 5, settled: 1 });
   assert.equal(figuresJob(book(), base, { bookOrg: "porism-library", state: { count: 5, settled: 5 } }), null);
   assert.equal(figuresJob(book(), base, { bookOrg: "porism-library", state: { count: 0, settled: 0 } }), null);

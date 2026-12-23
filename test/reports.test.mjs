@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formFields, parseReport, reportJobs, reportRepo, reportJobLines, REPORT_PRIORITY } from "../scripts/reports.mjs";
+import { formFields, parseReport, reportJobs, reportRepo, reportJobLines } from "../scripts/reports.mjs";
 import { reviewJobs, reviewTarget, mergeDecision } from "../scripts/reviews.mjs";
 
 const form = (kind, entry, page = "_No response_") => [
@@ -17,7 +17,7 @@ const issue = (number, kind, entry, extra = {}) => ({
 const ids = ["preface", "ch1", "ch2"];
 const book = { id: "b", contents: [{ id: "ch1", kind: "chapter", title: "One", pages: "1-7" }, { id: "ch2", kind: "chapter", title: "Two" }],
   editions: [{ repo: "https://github.com/porism-library/b" }] };
-const base = { book_id: "b", title: "B", priority: 7, repo: "porism-library/b", scan: {}, claim: null };
+const base = { book_id: "b", title: "B", rank: 7, repo: "porism-library/b", scan: {}, claim: null };
 
 test("the issue form's fields are read back", () => {
   const f = formFields(form("Figure (missing, wrong, or should be redrawn)", "ch2"));
@@ -39,13 +39,13 @@ test("reports become one fix job and one figure job per entry", () => {
   ].map((i) => parseReport(i, ids));
   const { jobs, forPerson } = reportJobs(book, reports, base);
   assert.deepEqual(jobs.map((j) => [j.job_id, j.kind, j.reports.map((r) => r.number)]),
-    [["b/ch1/fix-4", "fix", [4, 9]], ["b/ch2/figures-5", "figures", [5]]]);
-  assert.equal(jobs[0].priority, REPORT_PRIORITY + 7);
+    [["b/ch1/fix-4", "fix", [4]], ["b/ch2/figures-5", "figures", [5]]]);
+  assert.equal(jobs[0].rank, 7);
   assert.equal(jobs[0].entry_title, "One");
   assert.equal(jobs[0].repo, "porism-library/b");
-  assert.deepEqual(forPerson.map((r) => r.number).sort(), [6, 7, 8]);
+  assert.deepEqual(forPerson.map((r) => r.number).sort(), [6, 7, 9]);
   const text = reportJobLines(jobs[0]).join("\n");
-  assert.ok(text.includes("<!-- porism-reports: 4 9 -->") && text.includes("porism-library/b#9") && text.includes("fix/ch1"));
+  assert.ok(text.includes("<!-- porism-reports: 4 -->") && text.includes("porism-library/b#4") && text.includes("fix/ch1"));
   assert.ok(reportJobLines(jobs[1]).join("\n").includes("`figures/ch2`"));
 });
 
@@ -82,4 +82,13 @@ test("a submitted fix gets a review job, and the bot merges it from fix/<entry>"
   const wrong = mergeDecision({ ...args, pr: { ...args.pr, head: { ref: "entry/ch1", sha: "a" } }, record: null });
   assert.ok(wrong.reasons.some((r) => r.includes("not fix/ch1")));
   assert.ok(wrong.reasons.some((r) => r.includes("transcription/review/ch1-fix-4.yml")));
+});
+
+test("a job keeps its id while its report is open, whatever older question is answered", () => {
+  const rep = (number) => ({ number, url: "u", title: "t", kind: "fix", entry: "ch1", where: "" });
+  const id = (numbers, open) => reportJobs(book, numbers.map(rep), base, new Set(open)).jobs[0].job_id;
+  assert.equal(id([9, 2], []), "b/ch1/fix-2");
+  assert.equal(id([9, 2], ["b/ch1/fix-9"]), "b/ch1/fix-9");
+  // Its report closed: what is left starts a new job.
+  assert.equal(id([12, 11], ["b/ch1/fix-9"]), "b/ch1/fix-11");
 });

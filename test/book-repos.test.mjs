@@ -136,6 +136,8 @@ test("a book starts with its checks and builds, filled in for that book", async 
   assert.ok(files[".github/workflows/check.yml"].includes(`pretext==${PRETEXT_VERSION}`));
   assert.ok(/^on:\n  pull_request:/m.test(files[".github/workflows/check.yml"]));
   assert.ok(files[".github/workflows/check.yml"].includes("prefig init"));
+  // the build only warns about schema errors, so the check validates first
+  assert.match(files[".github/workflows/check.yml"], /pretext validate web[\s\S]*pretext build web/);
   for (const f of Object.keys(files).filter((f) => f.startsWith(".github/"))) assert.ok(!/__(PRETEXT_VERSION|BOOK_ID)__/.test(files[f]), f);
 });
 
@@ -183,6 +185,23 @@ test("every web page links to the book's report form, and a fix branch is held t
   assert.ok(!skeleton(rec)["publication/publication.ptx"].includes("<feedback"));
   const check = files[".github/scripts/check_pr.py"];
   assert.ok(check.includes("(?:entry|fix)/"));
+});
+
+test("a journal volume's site opens at its list of articles, a book's at its front matter", async () => {
+  const { skeleton } = await import("../scripts/book-skeleton.mjs");
+  const files = (type) => skeleton({ id: "some-volume-1900", type, title: "X", contents: [] }, { chunking: 1 });
+  const volume = files("journal-volume");
+  assert.ok(volume["publication/publication.ptx"].includes('<index-page ref="book-some-volume-1900"/>'));
+  assert.ok(volume["source/main.ptx"].includes('<book xml:id="book-some-volume-1900">'));
+  assert.ok(!files("book")["publication/publication.ptx"].includes("<index-page"));
+});
+
+test("an article's placeholder names its authors, and the contents page shows a chapter's authors", async () => {
+  const { placeholder, skeleton } = await import("../scripts/book-skeleton.mjs");
+  const text = placeholder({ id: "a-1900", title: "A", authors: ["O. Veblen", "J. W. Alexander, II"] }, "chapter");
+  assert.ok(text.includes("<title>A</title>\n    <author>O. Veblen</author>\n    <author>J. W. Alexander, II</author>\n    <p>"));
+  assert.ok(!placeholder({ id: "b", title: "B" }, "chapter").includes("<author>"));
+  assert.ok(skeleton({ id: "x", title: "X", contents: [] })["xsl/porism-html.xsl"].includes('match="chapter[author]" mode="summary-nav"'));
 });
 
 test("check_pr.py lets a figures pull request change only the figures", async () => {

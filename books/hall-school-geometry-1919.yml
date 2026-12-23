@@ -1,0 +1,22 @@
+id: hall-school-geometry-1919
+type: book
+title: "A school geometry"
+authors: [H. S. Hall, F. H. Stevens]
+series: The Western Canada Series
+published: {year: 1919, place: Toronto, publisher: 'The Macmillan Company of Canada, Limited'}
+language: en
+subjects: ["51"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1919 in the scan (date printed on PDF p. 5; title page on PDF p. 5, its back on PDF p. 6); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: schoolgeometry00hall
+    sha256: 40a1335232597dff654eb407b22a329dc02b00c363b80af47307ed6b4bea0aff
+    pages: 296
+    note: University of British Columbia Library copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

@@ -61,7 +61,7 @@ export function citedScans(cited = []) {
 
 // Scout jobs over the rows still `new`, skipping scans the catalog already has.  Items named
 // in cited.yml (works still cited today) get batches of their own, in cited.yml order, ahead of
-// the rest and at a higher priority; the rest go in backlog order.  A job's id names its first
+// the rest and a higher rank; the rest go in backlog order.  A job's id names its first
 // item, so it stays the same until that batch is done.
 export function buildScoutJobs(backlog, records, { batch = SCOUT_BATCH, open = SCOUT_OPEN, cited = [], citedOpen = CITED_OPEN } = {}) {
   const known = knownScans(records);
@@ -86,8 +86,8 @@ export function buildScoutJobs(backlog, records, { batch = SCOUT_BATCH, open = S
       });
     }
   };
-  batches(citedTodo, citedOpen, (items) => ({ title: `${items.length} still-cited works`, priority: 1, cited: true }));
-  batches(rest, open, (items) => ({ title: `${items.length} Internet Archive items`, priority: -1 }));
+  batches(citedTodo, citedOpen, (items) => ({ title: `${items.length} still-cited works`, rank: 1, cited: true }));
+  batches(rest, open, (items) => ({ title: `${items.length} Internet Archive items`, rank: 0 }));
   return jobs;
 }
 

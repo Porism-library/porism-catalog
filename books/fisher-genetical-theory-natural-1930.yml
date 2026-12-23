@@ -8,14 +8,120 @@ subjects: ["92", "60"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1930 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  evidence: Dated 1930 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: geneticaltheoryo00fishuoft
     sha256: f7a59da6b19fd0981a806a8c988d4f56ab9473e93364b69217b6c46c2a4ce3ed
     pages: 302
     note: Gerstein - University of Toronto copy.
-survey: {done: false}
-status: scan-ready
-contents: []
-editions: []
+    quality: {gate: pass}
+survey: {done: true, issue: 271}
+status: listed
+listed_on: "2026-12-22"
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "[vii]-x"
+    status: wanted
+  - id: plates-description
+    kind: front-matter
+    title: "Description of coloured plates"
+    pages: "xiii-xiv"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "The nature of inheritance"
+    pages: "1-21"
+    status: listed
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "The fundamental theorem of natural selection"
+    pages: "22-47"
+    status: listed
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The evolution of dominance"
+    pages: "48-69"
+    status: listed
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Variation as determined by mutation and selection"
+    pages: "70-96"
+    status: listed
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Variation as determined by mutation and selection (continued)"
+    pages: "97-120"
+    status: listed
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Sexual reproduction and sexual selection"
+    pages: "121-145"
+    status: listed
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Mimicry"
+    pages: "146-169"
+    status: listed
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Man and society"
+    pages: "170-187"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "The inheritance of human fertility"
+    pages: "188-209"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Reproduction in relation to social class"
+    pages: "210-227"
+    status: listed
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "The social selection of fertility"
+    pages: "228-255"
+    status: listed
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Conditions of permanent civilization"
+    pages: "256-265"
+    status: listed
+  - id: works-cited
+    kind: appendix
+    title: "Works cited"
+    pages: "266-268"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "269-272"
+    status: wanted
+editions:
+  - repo: https://github.com/porism-library/fisher-genetical-theory-natural-1930
+    html: https://porism-library.github.io/fisher-genetical-theory-natural-1930/
+    pdf: https://porism-library.github.io/fisher-genetical-theory-natural-1930/fisher-genetical-theory-natural-1930.pdf
+    made_with: worker
+    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch10, ch11, ch12]
+    review:
+      tier: ai-reviewed
+      release: "7ff376d"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-23"

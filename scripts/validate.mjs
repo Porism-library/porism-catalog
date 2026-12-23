@@ -5,6 +5,8 @@ import path from "node:path";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import { ROOT, loadRaw, tierAtLeast, publicDomainCutoff } from "./lib.mjs";
+import { scouted } from "./listing.mjs";
+import { readTargets } from "./priority.mjs";
 import { loadBacklog, validateBacklog, validateCited } from "./backlog.mjs";
 
 const schema = JSON.parse(fs.readFileSync(path.join(ROOT, "schema/book.schema.json"), "utf8"));
@@ -77,7 +79,7 @@ for (const { file, data: r } of raw.records) {
       warn(file, "no publicly fetchable scan; reviewers may not be able to see the pages");
     }
   }
-  if (!r.rights.checked_by?.length && r.status !== "wanted") warn(file, "rights not yet confirmed by a rights checker");
+  if (!r.rights.checked_by?.length && r.status !== "wanted" && !scouted(r)) warn(file, "rights not yet confirmed by a rights checker");
   const cutoff = publicDomainCutoff();
   if (r.rights.basis === "us-public-domain-by-age" && r.published.year >= cutoff) {
     err(file, `published ${r.published.year}; us-public-domain-by-age covers works published before ${cutoff}`);
@@ -92,6 +94,7 @@ for (const { file, data: r } of raw.records) {
 const backlog = loadBacklog();
 errors.push(...validateBacklog(backlog, raw.records.map((r) => r.data)));
 
+errors.push(...readTargets(raw.priority).errors);
 for (const id of raw.curated) if (!ids.has(id)) errors.push(`curated.yml: unknown record "${id}"`);
 errors.push(...validateCited(raw.cited, backlog, raw.records.map((r) => r.data), ids, publicDomainCutoff()));
 for (const [key, s] of Object.entries(raw.sources)) {

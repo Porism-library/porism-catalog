@@ -5,21 +5,23 @@
 // with the page and its entry filled in.  The form makes an issue labelled `report` in the
 // book repository.  At each sync, the open reports of every volume that has an edition become
 // jobs:
-//   - a transcription error or a display problem: one fix job per entry, `<book>/<entry>/fix-<n>`,
-//     holding every open report on that entry;
+//   - a transcription error: one fix job per entry, `<book>/<entry>/fix-<n>`, holding every open
+//     report on that entry, and every question of an AI review that a reviewer has answered
+//     (scripts/questions.mjs).  A fix job only settles whether the text says what the scan prints;
 //   - a figure: one figure job per entry, `<book>/<entry>/figures-<n>`.
 // n is the entry's oldest open report of that kind.  A report that comes in after the job was
 // handed in, and so is not answered by its pull request, starts a new job once the first one's
 // reports are closed.
-// A report of "something else", or one whose entry cannot be told, waits for a person, as does
-// one labelled `needs-person`; one labelled `not-planned` or `duplicate` is left alone.
+// A display problem, a report of "something else", or one whose entry cannot be told, waits for a
+// person, as does one labelled `needs-person` (the worker's word for a report that is not about
+// what the scan prints): these go on the list of open questions.  One labelled `not-planned` or
+// `duplicate` is left alone.
 // A job leaves the queue when its reports are closed, which the fix's pull request does on merge
 // ("Fixes #n" for a correction, "Closes #n" for a report found to match the original).
 
-// Reports on published text go first: a reader is waiting, and the text is already listed.
-export const REPORT_PRIORITY = 2000;
 export const REPORT_LABEL = "report";
-const SKIP_LABELS = new Set(["needs-person", "not-planned", "duplicate", "invalid", "wontfix", "spam"]);
+export const NEEDS_PERSON = "needs-person";
+export const DROPPED = new Set(["not-planned", "duplicate", "invalid", "wontfix", "spam"]);
 
 // The issue form's body, as GitHub writes it: "### <label>\n\n<value>" per field, with
 // "_No response_" for an empty one.  Returns { label: value }.
@@ -38,7 +40,7 @@ export function formFields(body) {
 // What a report asks for: "fix", "figures", or null (a person looks at it).
 export function reportKind(kindText) {
   const t = String(kindText || "").toLowerCase();
-  if (t.startsWith("transcription") || t.startsWith("display")) return "fix";
+  if (t.startsWith("transcription")) return "fix";
   if (t.startsWith("figure")) return "figures";
   return null;
 }
@@ -63,7 +65,8 @@ export function parseReport(issue, entryIds) {
   const labels = (issue.labels || []).map((l) => (typeof l === "string" ? l : l.name));
   if (!labels.includes(REPORT_LABEL)) return null;
   const fields = formFields(issue.body);
-  const skip = labels.some((l) => SKIP_LABELS.has(l));
+  if (labels.some((l) => DROPPED.has(l))) return null;
+  const skip = labels.includes(NEEDS_PERSON);
   return {
     number: issue.number,
     url: issue.html_url,
@@ -83,8 +86,10 @@ export function reportRepo(book, bookOrg) {
 
 // book: an enriched record (lib.mjs enrich); reports: parsed reports from its repository.
 // base: the fields every job of this volume carries (scan, rights and so on), as buildQueue
-// makes them.  Returns the volume's report jobs, and the reports left for a person.
-export function reportJobs(book, reports, base) {
+// makes them.  openJobs: the ids of the jobs that have an open issue now.  A job keeps its id
+// while the report it is named after is open, also when an older question is answered meanwhile:
+// a worker may be holding it.  Returns the volume's report jobs, and the reports left for a person.
+export function reportJobs(book, reports, base, openJobs = new Set()) {
   const groups = new Map();
   const forPerson = [];
   for (const rep of reports) {
@@ -96,7 +101,9 @@ export function reportJobs(book, reports, base) {
   }
   const jobs = [];
   for (const g of groups.values()) {
-    const id = `${book.id}/${g.entry}/${g.kind}-${Math.min(...g.reports.map((r) => r.number))}`;
+    const numbers = g.reports.map((r) => r.number).sort((a, b) => a - b);
+    const name = (n) => `${book.id}/${g.entry}/${g.kind}-${n}`;
+    const id = name(numbers.find((n) => openJobs.has(name(n))) ?? numbers[0]);
     const entry = (book.contents || []).find((e) => e.id === g.entry) || {};
     jobs.push({
       ...base,
@@ -108,7 +115,6 @@ export function reportJobs(book, reports, base) {
       entry_type: entry.kind,
       entry_title: entry.title,
       page_range: entry.pages || null,
-      priority: REPORT_PRIORITY + (base.priority || 0),
       reports: g.reports.sort((a, b) => a.number - b.number).map(({ number, url, title, where }) => ({ number, url, title, where })),
     });
   }
@@ -122,7 +128,7 @@ export function reportJobLines(job) {
   const repo = job.repo;
   const branch = `${job.kind === "fix" ? "fix" : "figures"}/${job.entry_id}`;
   const what = job.kind === "fix"
-    ? "Readers reported these problems in the published text"
+    ? "Readers reported these places in the published text, or a reviewer answered a question about them,"
     : "Readers asked for these figures to be fixed or redrawn";
   return [
     REPORTS_MARKER(job),
@@ -136,6 +142,8 @@ export function reportJobLines(job) {
     "`Fixes #n` for each report you corrected and `Closes #n` for each you found matches the original, and",
     "say why on that report. Merging the pull request closes the reports, and the job leaves the queue.",
     ...(job.kind === "fix" ? [
+      "Settle only whether the text says what the scan prints. Leave anything else (layout, structure, figures,",
+      "a rule for the whole book) for a person: say so on the issue and label it `needs-person`.",
       "When you `/submit` the pull request here, it gets a review job like any entry, and the project's bot",
       "merges it once reviewed.",
     ] : [

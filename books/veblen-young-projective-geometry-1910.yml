@@ -20,12 +20,13 @@ scans:
     quality: {gate: pass}
 survey: {done: true, issue: 9}
 status: listed
+listed_on: "2026-12-21"
 contents:
   - id: preface
     kind: front-matter
     title: "Preface"
     pages: "iii-vi"
-    status: wanted
+    status: listed
   - id: introduction
     kind: chapter
     title: "Introduction"
@@ -36,86 +37,86 @@ contents:
     number: "I"
     title: Theorems of Alignment and the Principle of Duality
     pages: "15-33"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
     title: "Projection, section, perspectivity. Elementary configurations"
     pages: "34-54"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
     title: "Projectivities of the primitive geometric forms of one, two, and three dimensions"
     pages: "55-78"
-    status: wanted
+    status: listed
   - id: ch4
     kind: chapter
     number: "IV"
     title: "Harmonic constructions and the fundamental theorem of projective geometry"
     pages: "79-108"
-    status: wanted
+    status: listed
   - id: ch5
     kind: chapter
     number: "V"
     title: "Conic sections"
     pages: "109-140"
-    status: wanted
+    status: listed
   - id: ch6
     kind: chapter
     number: "VI"
     title: "Algebra of points and one-dimensional coördinate systems"
     pages: "141-168"
-    status: wanted
+    status: listed
   - id: ch7
     kind: chapter
     number: "VII"
     title: "Coördinate systems in two- and three-dimensional forms"
     pages: "169-204"
-    status: wanted
+    status: listed
   - id: ch8
     kind: chapter
     number: "VIII"
     title: "Projectivities in one-dimensional forms"
     pages: "205-235"
-    status: wanted
+    status: listed
   - id: ch9
     kind: chapter
     number: "IX"
     title: "Geometric constructions. Invariants"
     pages: "236-261"
-    status: wanted
+    status: listed
   - id: ch10
     kind: chapter
     number: "X"
     title: "Projective transformations of two-dimensional forms"
     pages: "262-297"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
     title: "Families of lines"
     pages: "298-334"
-    status: wanted
+    status: listed
   - id: index
     kind: appendix
     title: "Index"
     pages: "335-342"
-    status: wanted
+    status: listed
   - id: notes-and-corrections
     kind: appendix
     title: "Notes and corrections"
     pages: "343-345"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/veblen-young-projective-geometry-1910
     html: https://porism-library.github.io/veblen-young-projective-geometry-1910/
     pdf: https://porism-library.github.io/veblen-young-projective-geometry-1910/veblen-young-projective-geometry-1910.pdf
     made_with: worker
-    covers: [introduction]
+    covers: [preface, introduction, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, index, notes-and-corrections]
     review:
       tier: ai-reviewed
-      release: "9df0ddc"
+      release: "55c361d"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-21"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/veblen-young-projective-geometry

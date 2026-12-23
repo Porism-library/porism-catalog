@@ -1,0 +1,21 @@
+id: fourier-theorie-analytique-chaleur-1822
+type: book
+title: "Théorie analytique de la chaleur"
+authors: [Joseph Fourier]
+published: {year: 1822, place: Paris, publisher: 'Firmin Didot, père et fils'}
+language: fr
+subjects: ["80", "35", "42"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1822 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: thorieanalytiq00four
+    sha256: 0b14e040101e2fcc47400440527e92b816c41edc007bda8c6bc5587dbd12d81d
+    pages: 680
+    note: Fisher - University of Toronto copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

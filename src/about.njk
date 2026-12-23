@@ -7,12 +7,40 @@ permalink: /about/
 <p>{{ catalog.site.name }} makes classic mathematics accessible. It converts public-domain books and journal volumes to <a href="https://pretextbook.org">PreTeXt</a>, the authoring system behind many open textbooks. Unlike a plain scan, a PreTeXt edition can be parsed by screen readers, reflows on any screen, and can be searched, quoted, and corrected. Figures are redrawn as accessible <a href="https://prefigure.org">PreFigure</a> diagrams.</p>
 <p>This catalog only links to the PreTeXt editions. Each edition lives in its own repository with its source, web version, and PDF. We do not host the original scans; those stay with the libraries that made them.</p>
 
+<h2 id="why">Why convert old math texts that are already scanned?</h2>
+<p>A scan preserves how a page looks, but not what its formulas and figures say. The text that usually comes with a scan is produced by OCR, which garbles mathematics. For example, here are three lines from Hardy's <cite>Orders of Infinity</cite>, followed by the Internet Archive's OCR text for them and by our edition:</p>
+<div class="ocr-example">
+  <figure>
+    <figcaption><a href="https://archive.org/details/cu31924001523426/page/n35">Scan, p. 22</a></figcaption>
+    <img src="{{ '/assets/img/hardy-p22-scan.png' | url }}" width="1010" height="158" alt="Three printed lines of formulas, each a chain of inequalities between powers of iterated exponentials and logarithms.">
+  </figure>
+  <figure>
+    <figcaption>OCR text</figcaption>
+    <pre><code>... e^hxfS ■&lt; 4,&amp;*)»E(i*)» -&lt; «, (W 1+{ &lt; e 2 (^) 1+s &lt; ...
+... &lt; ezihx) 1 -* &lt; ei(W S -&lt; eo{to*) y = * y &lt; «i(W"*-&lt; -
+... •&lt; ^(W"* -&lt; e 2 (W _S -&lt; «i(Ws«fl- ■&lt; e 2 (?^) 1+s ■&lt; ...</code></pre>
+  </figure>
+  <figure>
+    <figcaption><a href="https://porism-library.github.io/hardy-orders-infinity-1910/ch4.html#ch4-art-1-8">Porism edition</a></figcaption>
+    <div class="typeset">
+      {% include "hardy-p22.svg.njk" %}
+      <div class="visually-hidden">
+    <math display="block"><mrow><mo>…</mo><msub><mi>e</mi><mn>1</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>2</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow></msup><mo>≺</mo><msub><mi>e</mi><mn>0</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>1</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>γ</mi></msup><mo>≡</mo><msup><mrow><mo stretchy="false">(</mo><mi>l</mi><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>γ</mi></msup><mo>≺</mo><msub><mi>e</mi><mn>1</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>2</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>δ</mi></mrow></msup><mo>≺</mo><msub><mi>e</mi><mn>2</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>3</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>δ</mi></mrow></msup><mo>≺</mo><mo>…</mo></mrow></math>
+    <math display="block"><mrow><mo>…</mo><mo>≺</mo><msub><mi>e</mi><mn>2</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>2</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow></msup><mo>≺</mo><msub><mi>e</mi><mn>1</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>1</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow></msup><mo>≺</mo><msub><mi>e</mi><mn>0</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>0</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>γ</mi></msup><mo>≡</mo><msup><mi>x</mi><mi>γ</mi></msup><mo>≺</mo><msub><mi>e</mi><mn>1</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>1</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>δ</mi></mrow></msup><mo>≺</mo><mo>…</mo></mrow></math>
+    <math display="block"><mrow><mo>…</mo><mo>≺</mo><msub><mi>e</mi><mn>3</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>2</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow></msup><mo>≺</mo><msub><mi>e</mi><mn>2</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>1</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow></msup><mo>≺</mo><msub><mi>e</mi><mn>1</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>0</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>γ</mi></msup><mo>≡</mo><mi>e</mi><msup><mi>x</mi><mi>γ</mi></msup><mo>≺</mo><msub><mi>e</mi><mn>2</mn></msub><msup><mrow><mo stretchy="false">(</mo><msub><mi>l</mi><mn>1</mn></msub><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>δ</mi></mrow></msup><mo>≺</mo><mo>…</mo></mrow></math>
+      </div>
+    </div>
+  </figure>
+</div>
+<p>Our main goal is to preserve the mathematics itself, in a form that every reader can use (including those who rely on a screen reader).</p>
+<p>We also hope to give something back to PreTeXt and PreFigure. Each volume is a new real-world example of what they can do, and may introduce them to new readers. The conversion tools we are building should also be useful well beyond this project.</p>
+
 <h2 id="name">Why "Porism"</h2>
 <p>A <a href="https://en.wikipedia.org/wiki/Porism">porism</a> is an old word in Greek geometry. Euclid wrote three books of <i>Porisms</i> that are now lost: we know them only from a summary by Pappus of Alexandria. Later mathematicians, including Robert Simson and Michel Chasles, tried to reconstruct them. In editions of Euclid's <i>Elements</i> the same word names a corollary, a result that comes almost for free from what was just proved.</p>
 <p>Both senses fit. The project recovers classic mathematics that is hard to read today, and it does so as a by-product of tools and libraries that already exist.</p>
 
 <h2 id="listing">What gets listed</h2>
-<p>A volume is a printed book or one journal volume. Its chapters or articles are listed one at a time, as each is ready, and a volume's first listing waits for a maintainer to sign off on its rights. The <a href="{{ '/contribute/' | url }}#process">Contribute page</a> shows every step. Each listed chapter carries a badge:</p>
+<p>A volume is a printed book or one journal volume. Its chapters or articles are listed one at a time, as each is ready, and a maintainer signs off on every volume's rights before anything in it is listed. The <a href="{{ '/contribute/' | url }}#process">Contribute page</a> shows every step. Each listed chapter carries a badge:</p>
 <dl class="facts">
   <dt><span class="badge tier-ai-reviewed">{{ "AI-checked" | tierBadge | safe }}</span></dt><dd>An AI reviewer that did not make the transcription compared every page with the scan, and each difference was fixed or marked.</dd>
   <dt><span class="badge tier-proofread">Proofread</span></dt><dd>A person other than the transcriber compared every page with the scan.</dd>

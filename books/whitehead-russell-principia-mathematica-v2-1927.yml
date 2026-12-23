@@ -1,0 +1,549 @@
+id: whitehead-russell-principia-mathematica-v2-1927
+type: book
+title: "Principia Mathematica, Volume II"
+edition: Second edition
+authors: [Alfred North Whitehead, Bertrand Russell]
+published: {year: 1927, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["03"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1927 in the scan (title page on PDF p. 7; its back on PDF p. 8 gives no edition dates); no later printing, edition or copyright date on either page.
+scans:
+  - provider: internet-archive
+    provider_id: in.ernet.dli.2015.221192
+    sha256: 353b6798f8290420f8e035f4826ba56d8d4af6f016eae092e76533abb9cb896f
+    pages: 786
+    note: 'Osmania University Library copy (Digital Library of India), 600 dpi. Printed p. n is PDF p. n + 36. The signs are tabulated in vol. I, pp. 667-674. Decided by the maintainer: keep the printed star numbers (∗120·4501, with the raised point) as printed, in place of PreTeXt numbering. Symbols: groups of dots (. : :. ::) are brackets as well as ''and'', so keep the exact count; the single and double inverted commas in R‘y and R“β are operators, not quotation marks; dotted signs (∩, ∪, −, Λ, V, 1, 2, + with a dot) differ from undotted ones; small marks on relation letters (breve, arrows, limited-domain hooks) and subscripts change the meaning. More in issue 557.'
+    quality: {gate: pass}
+request: {issue: 557}
+survey: {done: true, issue: 561}
+status: scan-ready
+contents:
+  - id: prefatory-statement
+    kind: front-matter
+    title: "Prefatory statement of symbolic conventions"
+    pages: "vii-xxxi"
+    status: wanted
+  - id: part3
+    kind: part
+    number: "III"
+    title: "Cardinal arithmetic"
+    pages: "1"
+    status: wanted
+  - id: part3-summary
+    kind: chapter
+    title: "Summary of Part III"
+    pages: "3"
+    status: wanted
+  - id: part3-section-a
+    kind: chapter
+    title: "Section A: Definition and logical properties of cardinal numbers"
+    pages: "4-12"
+    status: wanted
+  - id: star-100
+    kind: chapter
+    number: "*100"
+    title: "Definition and elementary properties of cardinal numbers"
+    pages: "13-17"
+    status: wanted
+  - id: star-101
+    kind: chapter
+    number: "*101"
+    title: "On 0 and 1 and 2"
+    pages: "18-22"
+    status: wanted
+  - id: star-102
+    kind: chapter
+    number: "*102"
+    title: "On cardinal numbers of assigned types"
+    pages: "23-34"
+    status: wanted
+  - id: star-103
+    kind: chapter
+    number: "*103"
+    title: "Homogeneous cardinals"
+    pages: "35-40"
+    status: wanted
+  - id: star-104
+    kind: chapter
+    number: "*104"
+    title: "Ascending cardinals"
+    pages: "41-49"
+    status: wanted
+  - id: star-105
+    kind: chapter
+    number: "*105"
+    title: "Descending cardinals"
+    pages: "50-56"
+    status: wanted
+  - id: star-106
+    kind: chapter
+    number: "*106"
+    title: "Cardinals of relational types"
+    pages: "57-62"
+    status: wanted
+  - id: part3-section-b
+    kind: chapter
+    title: "Section B: Addition, multiplication and exponentiation"
+    pages: "63-71"
+    status: wanted
+  - id: star-110
+    kind: chapter
+    number: "*110"
+    title: "The arithmetical sum of two classes and of two cardinals"
+    pages: "72-83"
+    status: wanted
+  - id: star-111
+    kind: chapter
+    number: "*111"
+    title: "Double similarity"
+    pages: "84-92"
+    status: wanted
+  - id: star-112
+    kind: chapter
+    number: "*112"
+    title: "The arithmetical sum of a class of classes"
+    pages: "93-100"
+    status: wanted
+  - id: star-113
+    kind: chapter
+    number: "*113"
+    title: "On the arithmetical product of two classes or of two cardinals"
+    pages: "101-118"
+    status: wanted
+  - id: star-114
+    kind: chapter
+    number: "*114"
+    title: "The arithmetical product of a class of classes"
+    pages: "119-129"
+    status: wanted
+  - id: star-115
+    kind: chapter
+    number: "*115"
+    title: "Multiplicative classes and arithmetical classes"
+    pages: "130-137"
+    status: wanted
+  - id: star-116
+    kind: chapter
+    number: "*116"
+    title: "Exponentiation"
+    pages: "138-164"
+    status: wanted
+  - id: star-117
+    kind: chapter
+    number: "*117"
+    title: "Greater and less"
+    pages: "165-178"
+    status: wanted
+  - id: note-cardinal-correlators
+    kind: chapter
+    title: "General note on cardinal correlators"
+    pages: "179-180"
+    status: wanted
+  - id: part3-section-c
+    kind: chapter
+    title: "Section C: Finite and infinite"
+    pages: "181-186"
+    status: wanted
+  - id: star-118
+    kind: chapter
+    number: "*118"
+    title: "Arithmetical substitution and uniform formal numbers"
+    pages: "187-193"
+    status: wanted
+  - id: star-119
+    kind: chapter
+    number: "*119"
+    title: "Subtraction"
+    pages: "194-199"
+    status: wanted
+  - id: star-120
+    kind: chapter
+    number: "*120"
+    title: "Inductive cardinals"
+    pages: "200-225"
+    status: wanted
+  - id: star-121
+    kind: chapter
+    number: "*121"
+    title: "Intervals"
+    pages: "226-244"
+    status: wanted
+  - id: star-122
+    kind: chapter
+    number: "*122"
+    title: "Progressions"
+    pages: "245-259"
+    status: wanted
+  - id: star-123
+    kind: chapter
+    number: "*123"
+    title: "ℵ₀"
+    pages: "260-269"
+    status: wanted
+  - id: star-124
+    kind: chapter
+    number: "*124"
+    title: "Reflexive classes and cardinals"
+    pages: "270-280"
+    status: wanted
+  - id: star-125
+    kind: chapter
+    number: "*125"
+    title: "The axiom of infinity"
+    pages: "281-284"
+    status: wanted
+  - id: star-126
+    kind: chapter
+    number: "*126"
+    title: "On typically indefinite inductive cardinals"
+    pages: "285-290"
+    status: wanted
+  - id: part4
+    kind: part
+    number: "IV"
+    title: "Relation-arithmetic"
+    pages: "291"
+    status: wanted
+  - id: part4-summary
+    kind: chapter
+    title: "Summary of Part IV"
+    pages: "293-294"
+    status: wanted
+  - id: part4-section-a
+    kind: chapter
+    title: "Section A: Ordinal similarity and relation-numbers"
+    pages: "295-297"
+    status: wanted
+  - id: star-150
+    kind: chapter
+    number: "*150"
+    title: "Internal transformation of a relation"
+    pages: "298-309"
+    status: wanted
+  - id: star-151
+    kind: chapter
+    number: "*151"
+    title: "Ordinal similarity"
+    pages: "310-319"
+    status: wanted
+  - id: star-152
+    kind: chapter
+    number: "*152"
+    title: "Definition and elementary properties of relation-numbers"
+    pages: "320-323"
+    status: wanted
+  - id: star-153
+    kind: chapter
+    number: "*153"
+    title: "The relation-numbers 0r, 2r, and 1s"
+    pages: "324-328"
+    status: wanted
+  - id: star-154
+    kind: chapter
+    number: "*154"
+    title: "Relation-numbers of assigned types"
+    pages: "329-333"
+    status: wanted
+  - id: star-155
+    kind: chapter
+    number: "*155"
+    title: "Homogeneous relation-numbers"
+    pages: "334-336"
+    status: wanted
+  - id: part4-section-b
+    kind: chapter
+    title: "Section B: Addition of relations, and the product of two relations"
+    pages: "337-340"
+    status: wanted
+  - id: star-160
+    kind: chapter
+    number: "*160"
+    title: "The sum of two relations"
+    pages: "341-346"
+    status: wanted
+  - id: star-161
+    kind: chapter
+    number: "*161"
+    title: "Addition of a term to a relation"
+    pages: "347-351"
+    status: wanted
+  - id: star-162
+    kind: chapter
+    number: "*162"
+    title: "The sum of the relations of a field"
+    pages: "352-357"
+    status: wanted
+  - id: star-163
+    kind: chapter
+    number: "*163"
+    title: "Relations of mutually exclusive relations"
+    pages: "358-364"
+    status: wanted
+  - id: star-164
+    kind: chapter
+    number: "*164"
+    title: "Double likeness"
+    pages: "365-374"
+    status: wanted
+  - id: star-165
+    kind: chapter
+    number: "*165"
+    title: "Relations of relations of couples"
+    pages: "375-383"
+    status: wanted
+  - id: star-166
+    kind: chapter
+    number: "*166"
+    title: "The product of two relations"
+    pages: "384-390"
+    status: wanted
+  - id: part4-section-c
+    kind: chapter
+    title: "Section C: The principle of first differences, and the multiplication and exponentiation of relations"
+    pages: "391-398"
+    status: wanted
+  - id: star-170
+    kind: chapter
+    number: "*170"
+    title: "On the relation of first differences among the sub-classes of a given class"
+    pages: "399-410"
+    status: wanted
+  - id: star-171
+    kind: chapter
+    number: "*171"
+    title: "The principle of first differences (continued)"
+    pages: "411-415"
+    status: wanted
+  - id: star-172
+    kind: chapter
+    number: "*172"
+    title: "The product of the relations of a field"
+    pages: "416-429"
+    status: wanted
+  - id: star-173
+    kind: chapter
+    number: "*173"
+    title: "The product of the relations of a field (continued)"
+    pages: "430-433"
+    status: wanted
+  - id: star-174
+    kind: chapter
+    number: "*174"
+    title: "The associative law of relational multiplication"
+    pages: "434-443"
+    status: wanted
+  - id: star-176
+    kind: chapter
+    number: "*176"
+    title: "Exponentiation"
+    pages: "444-455"
+    status: wanted
+  - id: star-177
+    kind: chapter
+    number: "*177"
+    title: "Propositions connecting Pdf with products and powers"
+    pages: "456-457"
+    status: wanted
+  - id: part4-section-d
+    kind: chapter
+    title: "Section D: Arithmetic of relation-numbers"
+    pages: "458-461"
+    status: wanted
+  - id: star-180
+    kind: chapter
+    number: "*180"
+    title: "The sum of two relation-numbers"
+    pages: "462-466"
+    status: wanted
+  - id: star-181
+    kind: chapter
+    number: "*181"
+    title: "On the addition of unity to a relation-number"
+    pages: "467-471"
+    status: wanted
+  - id: star-182
+    kind: chapter
+    number: "*182"
+    title: "On separated relations"
+    pages: "472-480"
+    status: wanted
+  - id: star-183
+    kind: chapter
+    number: "*183"
+    title: "The sum of the relation-numbers of a field"
+    pages: "481-485"
+    status: wanted
+  - id: star-184
+    kind: chapter
+    number: "*184"
+    title: "The product of two relation-numbers"
+    pages: "486-489"
+    status: wanted
+  - id: star-185
+    kind: chapter
+    number: "*185"
+    title: "The product of the relation-numbers of a field"
+    pages: "490-491"
+    status: wanted
+  - id: star-186
+    kind: chapter
+    number: "*186"
+    title: "Powers of relation-numbers"
+    pages: "492-494"
+    status: wanted
+  - id: part5
+    kind: part
+    number: "V"
+    title: "Series"
+    pages: "495"
+    status: wanted
+  - id: part5-summary
+    kind: chapter
+    title: "Summary of Part V"
+    pages: "497-499"
+    status: wanted
+  - id: part5-section-a
+    kind: chapter
+    title: "Section A: General theory of series"
+    pages: "500-501"
+    status: wanted
+  - id: star-200
+    kind: chapter
+    number: "*200"
+    title: "Relations contained in diversity"
+    pages: "502-507"
+    status: wanted
+  - id: star-201
+    kind: chapter
+    number: "*201"
+    title: "Transitive relations"
+    pages: "508-515"
+    status: wanted
+  - id: star-202
+    kind: chapter
+    number: "*202"
+    title: "Connected relations"
+    pages: "516-528"
+    status: wanted
+  - id: star-204
+    kind: chapter
+    number: "*204"
+    title: "Elementary properties of series"
+    pages: "529-540"
+    status: wanted
+  - id: star-205
+    kind: chapter
+    number: "*205"
+    title: "Maximum and minimum points"
+    pages: "541-558"
+    status: wanted
+  - id: star-206
+    kind: chapter
+    number: "*206"
+    title: "Sequent points"
+    pages: "559-574"
+    status: wanted
+  - id: star-207
+    kind: chapter
+    number: "*207"
+    title: "Limits"
+    pages: "575-584"
+    status: wanted
+  - id: star-208
+    kind: chapter
+    number: "*208"
+    title: "The correlation of series"
+    pages: "585-590"
+    status: wanted
+  - id: part5-section-b
+    kind: chapter
+    title: "Section B: On sections, segments, stretches, and derivatives"
+    pages: "591-593"
+    status: wanted
+  - id: star-210
+    kind: chapter
+    number: "*210"
+    title: "On series of classes generated by the relation of inclusion"
+    pages: "594-602"
+    status: wanted
+  - id: star-211
+    kind: chapter
+    number: "*211"
+    title: "On sections and segments"
+    pages: "603-627"
+    status: wanted
+  - id: star-212
+    kind: chapter
+    number: "*212"
+    title: "The series of segments"
+    pages: "628-643"
+    status: wanted
+  - id: star-213
+    kind: chapter
+    number: "*213"
+    title: "Sectional relations"
+    pages: "644-658"
+    status: wanted
+  - id: star-214
+    kind: chapter
+    number: "*214"
+    title: "Dedekindian relations"
+    pages: "659-664"
+    status: wanted
+  - id: star-215
+    kind: chapter
+    number: "*215"
+    title: "Stretches"
+    pages: "665-673"
+    status: wanted
+  - id: star-216
+    kind: chapter
+    number: "*216"
+    title: "Derivatives"
+    pages: "674-682"
+    status: wanted
+  - id: star-217
+    kind: chapter
+    number: "*217"
+    title: "On segments of sums and converses"
+    pages: "683-686"
+    status: wanted
+  - id: part5-section-c
+    kind: chapter
+    title: "Section C: On convergence, and the limits of functions"
+    pages: "687-691"
+    status: wanted
+  - id: star-230
+    kind: chapter
+    number: "*230"
+    title: "On convergents"
+    pages: "692-698"
+    status: wanted
+  - id: star-231
+    kind: chapter
+    number: "*231"
+    title: "Limiting sections and ultimate oscillation of a function"
+    pages: "699-707"
+    status: wanted
+  - id: star-232
+    kind: chapter
+    number: "*232"
+    title: "On the oscillation of a function as the argument approaches a given limit"
+    pages: "708-715"
+    status: wanted
+  - id: star-233
+    kind: chapter
+    number: "*233"
+    title: "On the limits of functions"
+    pages: "716-723"
+    status: wanted
+  - id: star-234
+    kind: chapter
+    number: "*234"
+    title: "Continuity of functions"
+    pages: "724-742"
+    status: wanted
+editions: []

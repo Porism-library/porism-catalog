@@ -1,0 +1,434 @@
+id: whitehead-russell-principia-mathematica-v3-1927
+type: book
+title: "Principia Mathematica, Volume III"
+edition: Second edition
+authors: [Alfred North Whitehead, Bertrand Russell]
+published: {year: 1927, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["03"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1927 in the scan (title page on PDF p. 9; its back on PDF p. 10 gives First Edition 1913, Second Edition 1927); no later printing, edition or copyright date on either page.
+scans:
+  - provider: internet-archive
+    provider_id: in.ernet.dli.2015.220247
+    sha256: 2efae5f54b927103975a0e17f6320e56b17aa1917527c8ba1ad124fbaebcbfdb
+    pages: 511
+    note: 'Osmania University Library copy (Digital Library of India), 600 dpi. Printed p. n is PDF p. n + 14. The signs are tabulated in vol. I, pp. 667-674. Decided by the maintainer: keep the printed star numbers (∗120·4501, with the raised point) as printed, in place of PreTeXt numbering. Symbols: groups of dots (. : :. ::) are brackets as well as ''and'', so keep the exact count; the single and double inverted commas in R‘y and R“β are operators, not quotation marks; dotted signs (∩, ∪, −, Λ, V, 1, 2, + with a dot) differ from undotted ones; small marks on relation letters (breve, arrows, limited-domain hooks) and subscripts change the meaning. More in issue 557.'
+    quality: {gate: pass}
+request: {issue: 557}
+survey: {done: true, issue: 562}
+status: scan-ready
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface to Volume III"
+    pages: "v-vi"
+    status: wanted
+  - id: part-5
+    kind: part
+    number: "V"
+    title: "Series (continued)"
+    status: wanted
+  - id: part-5-section-d
+    kind: chapter
+    title: "Section D: Well-ordered series"
+    pages: "1-3"
+    status: wanted
+  - id: star-250
+    kind: chapter
+    number: "*250"
+    title: "Elementary properties of well-ordered series"
+    pages: "4-17"
+    status: wanted
+  - id: star-251
+    kind: chapter
+    number: "*251"
+    title: "Ordinal numbers"
+    pages: "18-26"
+    status: wanted
+  - id: star-252
+    kind: chapter
+    number: "*252"
+    title: "Segments of well-ordered series"
+    pages: "27-31"
+    status: wanted
+  - id: star-253
+    kind: chapter
+    number: "*253"
+    title: "Sectional relations of well-ordered series"
+    pages: "32-43"
+    status: wanted
+  - id: star-254
+    kind: chapter
+    number: "*254"
+    title: "Greater and less among well-ordered series"
+    pages: "44-57"
+    status: wanted
+  - id: star-255
+    kind: chapter
+    number: "*255"
+    title: "Greater and less among ordinal numbers"
+    pages: "58-72"
+    status: wanted
+  - id: star-256
+    kind: chapter
+    number: "*256"
+    title: "The series of ordinals"
+    pages: "73-80"
+    status: wanted
+  - id: star-257
+    kind: chapter
+    number: "*257"
+    title: "The transfinite ancestral relation"
+    pages: "81-95"
+    status: wanted
+  - id: star-258
+    kind: chapter
+    number: "*258"
+    title: "Zermelo's theorem"
+    pages: "96-101"
+    status: wanted
+  - id: star-259
+    kind: chapter
+    number: "*259"
+    title: "Inductively defined correlations"
+    pages: "102-107"
+    status: wanted
+  - id: part-5-section-e
+    kind: chapter
+    title: "Section E: Finite and infinite series and ordinals"
+    pages: "108"
+    status: wanted
+  - id: star-260
+    kind: chapter
+    number: "*260"
+    title: "On finite intervals in a series"
+    pages: "109-117"
+    status: wanted
+  - id: star-261
+    kind: chapter
+    number: "*261"
+    title: "Finite and infinite series"
+    pages: "118-130"
+    status: wanted
+  - id: star-262
+    kind: chapter
+    number: "*262"
+    title: "Finite ordinals"
+    pages: "131-142"
+    status: wanted
+  - id: star-263
+    kind: chapter
+    number: "*263"
+    title: "Progressions"
+    pages: "143-155"
+    status: wanted
+  - id: star-264
+    kind: chapter
+    number: "*264"
+    title: "Derivatives of well-ordered series"
+    pages: "156-168"
+    status: wanted
+  - id: star-265
+    kind: chapter
+    number: "*265"
+    title: "The series of alephs"
+    pages: "169-178"
+    status: wanted
+  - id: part-5-section-f
+    kind: chapter
+    title: "Section F: Compact series, rational series, and continuous series"
+    pages: "179"
+    status: wanted
+  - id: star-270
+    kind: chapter
+    number: "*270"
+    title: "Compact series"
+    pages: "180-185"
+    status: wanted
+  - id: star-271
+    kind: chapter
+    number: "*271"
+    title: "Median classes in series"
+    pages: "186-190"
+    status: wanted
+  - id: star-272
+    kind: chapter
+    number: "*272"
+    title: "Similarity of position"
+    pages: "191-198"
+    status: wanted
+  - id: star-273
+    kind: chapter
+    number: "*273"
+    title: "Rational series"
+    pages: "199-206"
+    status: wanted
+  - id: star-274
+    kind: chapter
+    number: "*274"
+    title: "On series of finite sub-classes of a series"
+    pages: "207-217"
+    status: wanted
+  - id: star-275
+    kind: chapter
+    number: "*275"
+    title: "Continuous series"
+    pages: "218-220"
+    status: wanted
+  - id: star-276
+    kind: chapter
+    number: "*276"
+    title: "On series of infinite sub-classes of a series"
+    pages: "221-230"
+    status: wanted
+  - id: part-6
+    kind: part
+    number: "VI"
+    title: "Quantity"
+    pages: "231"
+    status: wanted
+  - id: part-6-summary
+    kind: chapter
+    title: "Summary of Part VI"
+    pages: "233"
+    status: wanted
+  - id: part-6-section-a
+    kind: chapter
+    title: "Section A: Generalization of number"
+    pages: "234"
+    status: wanted
+  - id: star-300
+    kind: chapter
+    number: "*300"
+    title: "Positive and negative integers, and numerical relations"
+    pages: "235-243"
+    status: wanted
+  - id: star-301
+    kind: chapter
+    number: "*301"
+    title: "Numerically defined powers of relations"
+    pages: "244-250"
+    status: wanted
+  - id: star-302
+    kind: chapter
+    number: "*302"
+    title: "On relative primes"
+    pages: "251-259"
+    status: wanted
+  - id: star-303
+    kind: chapter
+    number: "*303"
+    title: "Ratios"
+    pages: "260-277"
+    status: wanted
+  - id: star-304
+    kind: chapter
+    number: "*304"
+    title: "The series of ratios"
+    pages: "278-282"
+    status: wanted
+  - id: star-305
+    kind: chapter
+    number: "*305"
+    title: "Multiplication of simple ratios"
+    pages: "283-288"
+    status: wanted
+  - id: star-306
+    kind: chapter
+    number: "*306"
+    title: "Addition of simple ratios"
+    pages: "289-295"
+    status: wanted
+  - id: star-307
+    kind: chapter
+    number: "*307"
+    title: "Generalized ratios"
+    pages: "296-298"
+    status: wanted
+  - id: star-308
+    kind: chapter
+    number: "*308"
+    title: "Addition of generalized ratios"
+    pages: "299-308"
+    status: wanted
+  - id: star-309
+    kind: chapter
+    number: "*309"
+    title: "Multiplication of generalized ratios"
+    pages: "309-315"
+    status: wanted
+  - id: star-310
+    kind: chapter
+    number: "*310"
+    title: "The series of real numbers"
+    pages: "316-319"
+    status: wanted
+  - id: star-311
+    kind: chapter
+    number: "*311"
+    title: "Addition of concordant real numbers"
+    pages: "320-326"
+    status: wanted
+  - id: star-312
+    kind: chapter
+    number: "*312"
+    title: "Algebraic addition of real numbers"
+    pages: "327-332"
+    status: wanted
+  - id: star-313
+    kind: chapter
+    number: "*313"
+    title: "Multiplication of real numbers"
+    pages: "333-335"
+    status: wanted
+  - id: star-314
+    kind: chapter
+    number: "*314"
+    title: "Real numbers as relations"
+    pages: "336-338"
+    status: wanted
+  - id: part-6-section-b
+    kind: chapter
+    title: "Section B: Vector-families"
+    pages: "339-349"
+    status: wanted
+  - id: star-330
+    kind: chapter
+    number: "*330"
+    title: "Elementary properties of vector-families"
+    pages: "350-359"
+    status: wanted
+  - id: star-331
+    kind: chapter
+    number: "*331"
+    title: "Connected families"
+    pages: "360-366"
+    status: wanted
+  - id: star-332
+    kind: chapter
+    number: "*332"
+    title: "On the representative of a relation in a family"
+    pages: "367-375"
+    status: wanted
+  - id: star-333
+    kind: chapter
+    number: "*333"
+    title: "Open families"
+    pages: "376-382"
+    status: wanted
+  - id: star-334
+    kind: chapter
+    number: "*334"
+    title: "Serial families"
+    pages: "383-389"
+    status: wanted
+  - id: star-335
+    kind: chapter
+    number: "*335"
+    title: "Initial families"
+    pages: "390-392"
+    status: wanted
+  - id: star-336
+    kind: chapter
+    number: "*336"
+    title: "The series of vectors"
+    pages: "393-402"
+    status: wanted
+  - id: star-337
+    kind: chapter
+    number: "*337"
+    title: "Multiples and sub-multiples of vectors"
+    pages: "403-406"
+    status: wanted
+  - id: part-6-section-c
+    kind: chapter
+    title: "Section C: Measurement"
+    pages: "407-411"
+    status: wanted
+  - id: star-350
+    kind: chapter
+    number: "*350"
+    title: "Ratios of members of a family"
+    pages: "412-417"
+    status: wanted
+  - id: star-351
+    kind: chapter
+    number: "*351"
+    title: "Submultipliable families"
+    pages: "418-422"
+    status: wanted
+  - id: star-352
+    kind: chapter
+    number: "*352"
+    title: "Rational multiples of a given vector"
+    pages: "423-430"
+    status: wanted
+  - id: star-353
+    kind: chapter
+    number: "*353"
+    title: "Rational families"
+    pages: "431-435"
+    status: wanted
+  - id: star-354
+    kind: chapter
+    number: "*354"
+    title: "Rational nets"
+    pages: "436-441"
+    status: wanted
+  - id: star-356
+    kind: chapter
+    number: "*356"
+    title: "Measurement by real numbers"
+    pages: "442-451"
+    status: wanted
+  - id: star-359
+    kind: chapter
+    number: "*359"
+    title: "Existence-theorems for vector-families"
+    pages: "452-456"
+    status: wanted
+  - id: part-6-section-d
+    kind: chapter
+    title: "Section D: Cyclic families"
+    pages: "457-461"
+    status: wanted
+  - id: star-370
+    kind: chapter
+    number: "*370"
+    title: "Elementary properties of cyclic families"
+    pages: "462-465"
+    status: wanted
+  - id: star-371
+    kind: chapter
+    number: "*371"
+    title: "The series of vectors"
+    pages: "466-469"
+    status: wanted
+  - id: star-372
+    kind: chapter
+    number: "*372"
+    title: "Integral sections of the series of vectors"
+    pages: "470-474"
+    status: wanted
+  - id: star-373
+    kind: chapter
+    number: "*373"
+    title: "Submultiples of identity"
+    pages: "475-484"
+    status: wanted
+  - id: star-374
+    kind: chapter
+    number: "*374"
+    title: "Principal submultiples"
+    pages: "485-486"
+    status: wanted
+  - id: star-375
+    kind: chapter
+    number: "*375"
+    title: "Principal ratios"
+    pages: "487-491"
+    status: wanted
+editions: []

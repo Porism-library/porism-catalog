@@ -1,5 +1,6 @@
 # Checks every pull request before anything is merged: the catalog's rules for a book
-# repository (.github/scripts/check_pr.py) and a build of the web edition.
+# repository (.github/scripts/check_pr.py), PreTeXt's validation of the whole book, and a build
+# of the web edition.  The build alone is not enough: it only warns about schema errors.
 #
 # It runs on pull_request, not pull_request_target: GitHub blocks pull_request_target in public
 # repositories by default (December 2026), and actions/checkout refuses a fork's code under it.
@@ -47,9 +48,24 @@ jobs:
         run: |
           pip install "pretext==__PRETEXT_VERSION__" "prefig==0.8.0"
           prefig init
-      - name: Build the web edition from the pull request's source and assets
+      - name: Put the pull request's source and assets in the base branch's project
         run: |
           rm -rf base/source base/assets
           cp -r pr/source base/source
           cp -r pr/assets base/assets
-          cd base && pretext build web
+      # PreTeXt's schemas come with the pinned version above.  Experimental markup is allowed;
+      # anything else in the report fails the check.
+      - name: Validate the whole book against the PreTeXt schema
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq jing > /dev/null
+          cd base
+          pretext validate web --report-form terse || {
+            status=$?
+            echo "::error::The book does not validate against the PreTeXt schema. The messages are at the end of this step's log."
+            echo "Source file, place, line in the assembled book, check, message:"
+            cat logs/main-validation.txt || true
+            exit "$status"
+          }
+      - name: Build the web edition
+        run: cd base && pretext build web

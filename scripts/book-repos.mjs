@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw } from "./lib.mjs";
-import { gh } from "./github.mjs";
+import { gh, repoFiles } from "./github.mjs";
 import * as yaml from "js-yaml";
 import { skeleton, reportFormUrl } from "./book-skeleton.mjs";
 import { MANIFEST, manifestText, pickManaged } from "./template.mjs";
@@ -137,16 +137,6 @@ async function exists(org, name) {
   }
 }
 
-async function hasFile(org, name, file) {
-  try {
-    await gh("GET", `/repos/${org}/${name}/contents/${file}`);
-    return true;
-  } catch (e) {
-    if (String(e.message).includes(": 404 ")) return false;
-    throw e;
-  }
-}
-
 // The book repository's main-branch ruleset: the same rules as the catalog's own "Protect main"
 // (no deleting main, no force pushes, changes only through pull requests) and the same people
 // may bypass it, plus the App itself, which seeds files a repository lacks straight onto main.
@@ -249,12 +239,13 @@ async function main() {
     }
     // Add whatever the repository does not have yet; never overwrite a file, since after the
     // seed the repository's files belong to the people and workers editing them.
+    const have = new Set(Object.keys((await repoFiles(`${org}/${name}`)) || {}));
     const added = [];
     for (const [file, text] of Object.entries(seedFiles(r, survey, site))) {
       // The template record is true only of files this run wrote; an older repository gets it
       // from its first template sync pull request instead.
       if (file === MANIFEST && !created) continue;
-      if (await hasFile(org, name, file)) continue;
+      if (have.has(file)) continue;
       try {
         await gh("PUT", `/repos/${org}/${name}/contents/${file}`, {
           message: `Seed ${file} from the catalog`,
@@ -275,7 +266,7 @@ async function main() {
     if (repo.visibility === "public" || (created && visibility === "public")) {
       const pagesNow = await ensurePages(org, name);
       await ensureRuleset(org, name, ruleset);
-      if (pagesNow && (await hasFile(org, name, ".github/workflows/pages.yml"))) await deploy(org, name, repo.default_branch);
+      if (pagesNow && (have.has(".github/workflows/pages.yml") || added.includes(".github/workflows/pages.yml"))) await deploy(org, name, repo.default_branch);
     }
   }
   console.log(`${wanted.length} surveyed volume(s); ${made} repository(ies) seeded now`);

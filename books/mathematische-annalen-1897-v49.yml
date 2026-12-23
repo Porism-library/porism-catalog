@@ -1,0 +1,23 @@
+id: mathematische-annalen-1897-v49
+type: journal-volume
+title: "Mathematische Annalen"
+periodical:
+  title: Mathematische Annalen
+  volume: '49'
+published: {year: 1897, place: Leipzig, publisher: B. G. Teubner}
+language: de
+subjects: ["20", "14", "35"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1897 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: sim_mathematische-annalen_1897_49
+    sha256: feec8e83c0f4cdb3f25917c1ec1a1a3500f782c193a9f875bceb2ea6f50af95a
+    pages: 605
+    note: Internet Archive copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

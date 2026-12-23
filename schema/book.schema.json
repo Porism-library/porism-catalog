@@ -112,6 +112,7 @@
       }
     },
     "status": { "$ref": "#/definitions/status" },
+    "listed_on": { "description": "The day the volume was first listed. The landing page's shelf shows the newest ones.", "type": "string", "format": "date" },
     "contents": {
       "type": "array",
       "items": {

@@ -1,0 +1,21 @@
+id: kellogg-foundations-potential-theory-1929
+type: book
+title: "Foundations of potential theory"
+authors: [Oliver Dimon Kellogg]
+published: {year: 1929, place: Berlin, publisher: Julius Springer}
+language: en
+subjects: ["31"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1929 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: foundationsofpot033485mbp
+    sha256: 768d900d95132a5308f31acbd688a29b99beb2f4cf3cc7ce843943c9f521db87
+    pages: 406
+    note: Osmania University copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

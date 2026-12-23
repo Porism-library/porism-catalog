@@ -1,0 +1,544 @@
+id: whitehead-russell-principia-mathematica-v1-1925
+type: book
+title: "Principia Mathematica, Volume I"
+edition: Second edition
+authors: [Alfred North Whitehead, Bertrand Russell]
+published: {year: 1925, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["03"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: >-
+    Second edition, published 1925: the 1925 printing is in the second scan below (title page on PDF p. 4 dated 1925; its
+    back on PDF p. 5 gives First Edition 1910, Second Edition 1925). The first scan, used for transcription because it is
+    far sharper, is the 1935 reprint of that edition (title page on PDF p. 9; its back on PDF p. 10 gives Second Edition
+    1925, Reprinted 1935). Their text layers line up page for page on all 424 pages with enough prose to compare, and no
+    new matter was seen in the reprint. Its dust jacket is not part of the 1925 book and is not transcribed.
+scans:
+  - provider: internet-archive
+    provider_id: principia-mathematica_202509
+    sha256: b14db6053db68601a5bbe62b4795f046a0a5dc5cb74199c53c9ea59a4c2fb29a
+    pages: 733
+    note: 'Library of Congress Rare Book Collection copy, 1935 reprint, 300 dpi colour. Printed p. n is PDF p. n + 52. The List of Definitions, pp. 667-674 (PDF pp. 719-726), is a table of nearly every sign used in all three volumes: use it for the glyph census. Decided by the maintainer: keep the printed star numbers (∗120·4501, with the raised point) as printed, in place of PreTeXt numbering. Symbols: groups of dots (. : :. ::) are brackets as well as ''and'', so keep the exact count; the single and double inverted commas in R‘y and R“β are operators, not quotation marks; dotted signs (∩, ∪, −, Λ, V, 1, 2, + with a dot) differ from undotted ones; small marks on relation letters (breve, arrows, limited-domain hooks) and subscripts change the meaning. More in issue 557.'
+    quality: {gate: pass}
+  - provider: internet-archive
+    provider_id: dli.ernet.247278
+    sha256: 6c3057f49ecf688994aeb09ffbd140de272ad56aefb60974b0f37913dc6b9a40
+    pages: 722
+    note: 'Amar Singh College, Srinagar copy (Digital Library of India), 1925 printing. Only 708 x 1000 pixels a page: evidence of the date, too coarse to transcribe from. Printed p. n is PDF p. n + 47.'
+request: {issue: 557}
+survey: {done: true, issue: 560}
+status: scan-ready
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-viii"
+    status: wanted
+  - id: alphabetical-list
+    kind: front-matter
+    title: "Alphabetical List of Propositions Referred to by Names"
+    pages: "xii"
+    status: wanted
+  - id: introduction-second-edition
+    kind: front-matter
+    title: "Introduction to the Second Edition"
+    pages: "xiii-xlvi"
+    status: wanted
+  - id: introduction
+    kind: part
+    title: "Introduction"
+    status: wanted
+  - id: intro-opening
+    kind: chapter
+    title: "Introduction"
+    pages: "1-3"
+    status: wanted
+  - id: intro-ch1
+    kind: chapter
+    number: "I"
+    title: "Preliminary Explanations of Ideas and Notations"
+    pages: "4-36"
+    status: wanted
+  - id: intro-ch2
+    kind: chapter
+    number: "II"
+    title: "The Theory of Logical Types"
+    pages: "37-65"
+    status: wanted
+  - id: intro-ch3
+    kind: chapter
+    number: "III"
+    title: "Incomplete Symbols"
+    pages: "66-84"
+    status: wanted
+  - id: part-1
+    kind: part
+    number: "I"
+    title: "Mathematical Logic"
+    pages: "85"
+    status: wanted
+  - id: part-1-summary
+    kind: chapter
+    title: "Summary of Part I"
+    pages: "87-89"
+    status: wanted
+  - id: part-1-section-a
+    kind: chapter
+    title: "Section A: The Theory of Deduction"
+    pages: "90"
+    status: wanted
+  - id: star-1
+    kind: chapter
+    number: "*1"
+    title: "Primitive Ideas and Propositions"
+    pages: "91-97"
+    status: wanted
+  - id: star-2
+    kind: chapter
+    number: "*2"
+    title: "Immediate Consequences of the Primitive Propositions"
+    pages: "98-108"
+    status: wanted
+  - id: star-3
+    kind: chapter
+    number: "*3"
+    title: "The Logical Product of Two Propositions"
+    pages: "109-114"
+    status: wanted
+  - id: star-4
+    kind: chapter
+    number: "*4"
+    title: "Equivalence and Formal Rules"
+    pages: "115-122"
+    status: wanted
+  - id: star-5
+    kind: chapter
+    number: "*5"
+    title: "Miscellaneous Propositions"
+    pages: "123-126"
+    status: wanted
+  - id: star-9
+    kind: chapter
+    number: "*9"
+    title: "Extension of the Theory of Deduction from Lower to Higher Types of Propositions"
+    pages: "127-137"
+    status: wanted
+  - id: star-10
+    kind: chapter
+    number: "*10"
+    title: "Theory of Propositions Containing One Apparent Variable"
+    pages: "138-150"
+    status: wanted
+  - id: star-11
+    kind: chapter
+    number: "*11"
+    title: "Theory of Two Apparent Variables"
+    pages: "151-160"
+    status: wanted
+  - id: star-12
+    kind: chapter
+    number: "*12"
+    title: "The Hierarchy of Types and the Axiom of Reducibility"
+    pages: "161-167"
+    status: wanted
+  - id: star-13
+    kind: chapter
+    number: "*13"
+    title: "Identity"
+    pages: "168-172"
+    status: wanted
+  - id: star-14
+    kind: chapter
+    number: "*14"
+    title: "Descriptions"
+    pages: "173-186"
+    status: wanted
+  - id: star-20
+    kind: chapter
+    number: "*20"
+    title: "General Theory of Classes"
+    pages: "187-199"
+    status: wanted
+  - id: star-21
+    kind: chapter
+    number: "*21"
+    title: "General Theory of Relations"
+    pages: "200-204"
+    status: wanted
+  - id: star-22
+    kind: chapter
+    number: "*22"
+    title: "Calculus of Classes"
+    pages: "205-212"
+    status: wanted
+  - id: star-23
+    kind: chapter
+    number: "*23"
+    title: "Calculus of Relations"
+    pages: "213-215"
+    status: wanted
+  - id: star-24
+    kind: chapter
+    number: "*24"
+    title: "The Universal Class, the Null Class, and the Existence of Classes"
+    pages: "216-227"
+    status: wanted
+  - id: star-25
+    kind: chapter
+    number: "*25"
+    title: "The Universal Relation, the Null Relation, and the Existence of Relations"
+    pages: "228-230"
+    status: wanted
+  - id: part-1-section-d
+    kind: chapter
+    title: "Section D: Logic of Relations"
+    pages: "231"
+    status: wanted
+  - id: star-30
+    kind: chapter
+    number: "*30"
+    title: "Descriptive Functions"
+    pages: "232-237"
+    status: wanted
+  - id: star-31
+    kind: chapter
+    number: "*31"
+    title: "Converses of Relations"
+    pages: "238-241"
+    status: wanted
+  - id: star-32
+    kind: chapter
+    number: "*32"
+    title: "Referents and Relata of a Given Term with Respect to a Given Relation"
+    pages: "242-246"
+    status: wanted
+  - id: star-33
+    kind: chapter
+    number: "*33"
+    title: "Domains, Converse Domains, and Fields of Relations"
+    pages: "247-255"
+    status: wanted
+  - id: star-34
+    kind: chapter
+    number: "*34"
+    title: "The Relative Product of Two Relations"
+    pages: "256-264"
+    status: wanted
+  - id: star-35
+    kind: chapter
+    number: "*35"
+    title: "Relations with Limited Domains and Converse Domains"
+    pages: "265-276"
+    status: wanted
+  - id: star-36
+    kind: chapter
+    number: "*36"
+    title: "Relations with Limited Fields"
+    pages: "277-278"
+    status: wanted
+  - id: star-37
+    kind: chapter
+    number: "*37"
+    title: "Plural Descriptive Functions"
+    pages: "279-295"
+    status: wanted
+  - id: star-38
+    kind: chapter
+    number: "*38"
+    title: "Relations and Classes Derived from a Double Descriptive Function"
+    pages: "296-298"
+    status: wanted
+  - id: note-section-d
+    kind: chapter
+    title: "Note to Section D"
+    pages: "299-301"
+    status: wanted
+  - id: part-1-section-e
+    kind: chapter
+    title: "Section E: Products and Sums of Classes"
+    pages: "302-303"
+    status: wanted
+  - id: star-40
+    kind: chapter
+    number: "*40"
+    title: "Products and Sums of Classes of Classes"
+    pages: "304-314"
+    status: wanted
+  - id: star-41
+    kind: chapter
+    number: "*41"
+    title: "The Product and Sum of a Class of Relations"
+    pages: "315-319"
+    status: wanted
+  - id: star-42
+    kind: chapter
+    number: "*42"
+    title: "Miscellaneous Propositions"
+    pages: "320-323"
+    status: wanted
+  - id: star-43
+    kind: chapter
+    number: "*43"
+    title: "The Relations of a Relative Product to its Factors"
+    pages: "324-326"
+    status: wanted
+  - id: part-2
+    kind: part
+    number: "II"
+    title: "Prolegomena to Cardinal Arithmetic"
+    pages: "327"
+    status: wanted
+  - id: part-2-summary
+    kind: chapter
+    title: "Summary of Part II"
+    pages: "329-330"
+    status: wanted
+  - id: part-2-section-a
+    kind: chapter
+    title: "Section A: Unit Classes and Couples"
+    pages: "331-332"
+    status: wanted
+  - id: star-50
+    kind: chapter
+    number: "*50"
+    title: "Identity and Diversity as Relations"
+    pages: "333-339"
+    status: wanted
+  - id: star-51
+    kind: chapter
+    number: "*51"
+    title: "Unit Classes"
+    pages: "340-346"
+    status: wanted
+  - id: star-52
+    kind: chapter
+    number: "*52"
+    title: "The Cardinal Number 1"
+    pages: "347-351"
+    status: wanted
+  - id: star-53
+    kind: chapter
+    number: "*53"
+    title: "Miscellaneous Propositions Involving Unit Classes"
+    pages: "352-358"
+    status: wanted
+  - id: star-54
+    kind: chapter
+    number: "*54"
+    title: "Cardinal Couples"
+    pages: "359-365"
+    status: wanted
+  - id: star-55
+    kind: chapter
+    number: "*55"
+    title: "Ordinal Couples"
+    pages: "366-376"
+    status: wanted
+  - id: star-56
+    kind: chapter
+    number: "*56"
+    title: "The Ordinal Number 2r"
+    pages: "377-385"
+    status: wanted
+  - id: part-2-section-b
+    kind: chapter
+    title: "Section B: Sub-Classes, Sub-Relations, and Relative Types"
+    pages: "386-387"
+    status: wanted
+  - id: star-60
+    kind: chapter
+    number: "*60"
+    title: "The Sub-Classes of a Given Class"
+    pages: "388-392"
+    status: wanted
+  - id: star-61
+    kind: chapter
+    number: "*61"
+    title: "The Sub-Relations of a Given Relation"
+    pages: "393-394"
+    status: wanted
+  - id: star-62
+    kind: chapter
+    number: "*62"
+    title: "The Relation of Membership of a Class"
+    pages: "395-399"
+    status: wanted
+  - id: star-63
+    kind: chapter
+    number: "*63"
+    title: "Relative Types of Classes"
+    pages: "400-409"
+    status: wanted
+  - id: star-64
+    kind: chapter
+    number: "*64"
+    title: "Relative Types of Relations"
+    pages: "410-414"
+    status: wanted
+  - id: star-65
+    kind: chapter
+    number: "*65"
+    title: "On the Typical Definition of Ambiguous Symbols"
+    pages: "415-417"
+    status: wanted
+  - id: part-2-section-c
+    kind: chapter
+    title: "Section C: One-Many, Many-One, and One-One Relations"
+    pages: "418-419"
+    status: wanted
+  - id: star-70
+    kind: chapter
+    number: "*70"
+    title: "Relations whose Classes of Referents and of Relata Belong to Given Classes"
+    pages: "420-425"
+    status: wanted
+  - id: star-71
+    kind: chapter
+    number: "*71"
+    title: "One-Many, Many-One, and One-One Relations"
+    pages: "426-440"
+    status: wanted
+  - id: star-72
+    kind: chapter
+    number: "*72"
+    title: "Miscellaneous Propositions Concerning One-Many, Many-One, and One-One Relations"
+    pages: "441-454"
+    status: wanted
+  - id: star-73
+    kind: chapter
+    number: "*73"
+    title: "Similarity of Classes"
+    pages: "455-467"
+    status: wanted
+  - id: star-74
+    kind: chapter
+    number: "*74"
+    title: "On One-Many and Many-One Relations with Limited Fields"
+    pages: "468-477"
+    status: wanted
+  - id: part-2-section-d
+    kind: chapter
+    title: "Section D: Selections"
+    pages: "478-482"
+    status: wanted
+  - id: star-80
+    kind: chapter
+    number: "*80"
+    title: "Elementary Properties of Selections"
+    pages: "483-495"
+    status: wanted
+  - id: star-81
+    kind: chapter
+    number: "*81"
+    title: "Selections from Many-One Relations"
+    pages: "496-500"
+    status: wanted
+  - id: star-82
+    kind: chapter
+    number: "*82"
+    title: "Selections from Relative Products"
+    pages: "501-507"
+    status: wanted
+  - id: star-83
+    kind: chapter
+    number: "*83"
+    title: "Selections from Classes of Classes"
+    pages: "508-516"
+    status: wanted
+  - id: star-84
+    kind: chapter
+    number: "*84"
+    title: "Classes of Mutually Exclusive Classes"
+    pages: "517-524"
+    status: wanted
+  - id: star-85
+    kind: chapter
+    number: "*85"
+    title: "Miscellaneous Propositions"
+    pages: "525-535"
+    status: wanted
+  - id: star-88
+    kind: chapter
+    number: "*88"
+    title: "Conditions for the Existence of Selections"
+    pages: "536-542"
+    status: wanted
+  - id: part-2-section-e
+    kind: chapter
+    title: "Section E: Inductive Relations"
+    pages: "543-548"
+    status: wanted
+  - id: star-90
+    kind: chapter
+    number: "*90"
+    title: "On the Ancestral Relation"
+    pages: "549-557"
+    status: wanted
+  - id: star-91
+    kind: chapter
+    number: "*91"
+    title: "On Powers of a Relation"
+    pages: "558-572"
+    status: wanted
+  - id: star-92
+    kind: chapter
+    number: "*92"
+    title: "Powers of One-Many and Many-One Relations"
+    pages: "573-578"
+    status: wanted
+  - id: star-93
+    kind: chapter
+    number: "*93"
+    title: "Inductive Analysis of the Field of a Relation"
+    pages: "579-587"
+    status: wanted
+  - id: star-94
+    kind: chapter
+    number: "*94"
+    title: "On Powers of Relative Products"
+    pages: "588-595"
+    status: wanted
+  - id: star-95
+    kind: chapter
+    number: "*95"
+    title: "On the Equi-factor Relation"
+    pages: "596-606"
+    status: wanted
+  - id: star-96
+    kind: chapter
+    number: "*96"
+    title: "On the Posterity of a Term"
+    pages: "607-622"
+    status: wanted
+  - id: star-97
+    kind: chapter
+    number: "*97"
+    title: "Analysis of the Field of a Relation into Families"
+    pages: "623-634"
+    status: wanted
+  - id: appendix-a
+    kind: appendix
+    number: "A"
+    title: "*8. The Theory of Deduction for Propositions Containing Apparent Variables"
+    pages: "635-649"
+    status: wanted
+  - id: appendix-b
+    kind: appendix
+    number: "B"
+    title: "*89. Mathematical Induction"
+    pages: "650-658"
+    status: wanted
+  - id: appendix-c
+    kind: appendix
+    number: "C"
+    title: "Truth-Functions and Others"
+    pages: "659-666"
+    status: wanted
+  - id: list-of-definitions
+    kind: appendix
+    title: "List of Definitions"
+    pages: "667-674"
+    status: wanted
+editions: []

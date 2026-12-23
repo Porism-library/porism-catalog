@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Published 1910.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: integralstable00peirrich
@@ -17,49 +19,50 @@ scans:
     pages: 162
     quality: {gate: pass}
 survey: {done: true, issue: 0}
-status: in-progress
+status: listed
+listed_on: "2026-12-21"
 contents:
   - id: front-matter
     kind: front-matter
     title: "A Short Table of Integrals"
     pages: "[1]-[2]"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
     title: "Fundamental forms"
     pages: "3-4"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
     title: "Rational algebraic functions"
     pages: "5-15"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
     title: "Irrational algebraic functions"
     pages: "16-30"
-    status: wanted
+    status: listed
   - id: ch4
     kind: chapter
     number: "IV"
     title: "Miscellaneous algebraic expressions"
     pages: "31-34"
-    status: wanted
+    status: listed
   - id: ch5
     kind: chapter
     number: "V"
     title: "Transcendental functions"
     pages: "35-61"
-    status: wanted
+    status: listed
   - id: ch6
     kind: chapter
     number: "VI"
     title: "Miscellaneous definite integrals"
     pages: "62-65"
-    status: wanted
+    status: listed
   - id: ch7
     kind: chapter
     number: "VII"
@@ -71,18 +74,28 @@ contents:
     number: "VIII"
     title: "Auxiliary formulas"
     pages: "73-114"
-    status: wanted
+    status: listed
   - id: tables
     kind: chapter
     title: Tables
     pages: "121"
-    status: wanted
+    status: listed
   - id: index
     kind: appendix
     title: "Page index"
     pages: "152"
-    status: wanted
+    status: listed
 editions:
+  - repo: https://github.com/porism-library/peirce-table-of-integrals-1910
+    html: https://porism-library.github.io/peirce-table-of-integrals-1910/
+    pdf: https://porism-library.github.io/peirce-table-of-integrals-1910/peirce-table-of-integrals-1910.pdf
+    made_with: worker
+    covers: [front-matter, ch1, ch2, ch3, ch4, ch5, ch6, ch8, tables, index]
+    review:
+      tier: ai-reviewed
+      release: "9eb81d3"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-22"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/peirce-table-of-integrals
     made_with: pdf-to-pretext
     covers: [tables]
