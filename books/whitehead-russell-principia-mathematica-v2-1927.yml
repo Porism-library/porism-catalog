@@ -144,7 +144,7 @@ contents:
     kind: chapter
     title: "General note on cardinal correlators"
     pages: "179-180"
-    status: wanted
+    status: listed
   - id: part3-section-c
     kind: chapter
     title: "Section C: Finite and infinite"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [part3, part3-summary, part4, part5]
+    covers: [part3, part3-summary, note-cardinal-correlators, part4, part5]
     review:
       tier: ai-reviewed
-      release: "0bb85f5"
+      release: "018bc02"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-23"
