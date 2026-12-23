@@ -22,6 +22,7 @@ scans:
     quality: {gate: pass}
 survey: {done: true, issue: 1}
 status: listed
+listed_on: "2026-12-20"
 contents:
   - id: preface
     kind: front-matter

@@ -46,6 +46,8 @@ export function listedText(text, record, { ids, org, release, date, checker, che
     s = s.replace("; to be confirmed by a person.", "; confirmed by the rights checker named here.");
   }
   s = s.replace(/^status: .*$/m, "status: listed");
+  // The day the volume was first listed; later entries leave it alone.
+  if (!/^listed_on:/m.test(s)) s = s.replace(/^status: listed$/m, `status: listed\nlisted_on: "${date}"`);
   let inContents = false, current = null;
   s = s.split("\n").map((line) => {
     if (/^\S/.test(line)) { inContents = line.startsWith("contents:"); current = null; return line; }

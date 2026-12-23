@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
+import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff, newestThatFit, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
 import { buildScoutJobs, loadBacklog } from "../../scripts/backlog.mjs";
 import { figurePhrase, figureLine } from "../../scripts/figures.mjs";
 
@@ -55,7 +55,8 @@ function browseSort(b) {
   };
 }
 
-// The landing page's bookshelf: one spine per listed volume, with the link to read it.
+// The landing page's bookshelf: a spine for each of the newest listed volumes, as many
+// as fit on one shelf (newestThatFit), with the link to read it.
 // Colors and heights come from the record id, so a spine keeps its look between builds.
 const SPINES = ["#7b2d26", "#1f4e5f", "#2f5d3a", "#5b3a6b", "#8a5a1c", "#28406e", "#6b2f45", "#3d5a4c"];
 function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
@@ -94,10 +95,9 @@ export default function () {
     .filter((j) => !Object.keys(claims).length || j.job_id in claims)
     .sort((a, b) => b.priority - a.priority) // stable: equal priorities keep their order
     .map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }));
-  const shelf = books
+  const shelf = newestThatFit(books
     .filter((b) => b.status === "listed")
-    .map((b) => ({ ...b, spine: spineOf(b) }))
-    .sort((a, b) => a.published.year - b.published.year);
+    .map((b) => ({ ...b, spine: spineOf(b) })));
   const working = (s) => ["in-progress", "in-review"].includes(s) ? 0 : 1;
   const upNext = books
     .filter((b) => ["scan-ready", "in-progress", "in-review"].includes(b.status))
