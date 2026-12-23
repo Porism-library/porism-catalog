@@ -155,6 +155,15 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
     </book>
 </pretext>
 `;
+  // PreTeXt opens a site at its front matter.  A journal volume has only a bare title page there,
+  // so it opens at the root page instead, which PreTeXt makes a linked list of the articles.
+  const html = [];
+  if (record.type === "journal-volume") html.push(
+    "        <!-- Open the site at the list of articles, not at the title page. -->",
+    `        <index-page ref="book-${record.id}"/>`);
+  if (reportUrl) html.push(
+    "        <!-- A link at the foot of every page; xsl/porism-html.xsl adds the page and its entry to it. -->",
+    `        <feedback href="${esc(reportUrl)}">Report a problem</feedback>`);
   files["publication/publication.ptx"] = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Publication file.  The numbering mimics the original's levels where PreTeXt allows it. -->
 <publication>
@@ -173,11 +182,7 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
         <figures level="${lv.figures}" distinct="yes"/>
         <footnotes level="0"/>
     </numbering>
-${reportUrl ? `    <html>
-        <!-- A link at the foot of every page; xsl/porism-html.xsl adds the page and its entry to it. -->
-        <feedback href="${esc(reportUrl)}">Report a problem</feedback>
-    </html>
-` : ""}    <latex>
+${html.length ? `    <html>\n${html.join("\n")}\n    </html>\n` : ""}    <latex>
         <page>
             <!-- Count the running head inside the 9in text block, so it sits a full inch below the page edge. -->
             <geometry>includehead, top=1in, bottom=1in</geometry>

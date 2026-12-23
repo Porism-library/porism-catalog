@@ -187,6 +187,15 @@ test("every web page links to the book's report form, and a fix branch is held t
   assert.ok(check.includes("(?:entry|fix)/"));
 });
 
+test("a journal volume's site opens at its list of articles, a book's at its front matter", async () => {
+  const { skeleton } = await import("../scripts/book-skeleton.mjs");
+  const files = (type) => skeleton({ id: "some-volume-1900", type, title: "X", contents: [] }, { chunking: 1 });
+  const volume = files("journal-volume");
+  assert.ok(volume["publication/publication.ptx"].includes('<index-page ref="book-some-volume-1900"/>'));
+  assert.ok(volume["source/main.ptx"].includes('<book xml:id="book-some-volume-1900">'));
+  assert.ok(!files("book")["publication/publication.ptx"].includes("<index-page"));
+});
+
 test("check_pr.py lets a figures pull request change only the figures", async () => {
   const fs = await import("node:fs");
   const os = await import("node:os");
