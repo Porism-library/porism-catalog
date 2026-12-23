@@ -42,7 +42,8 @@ export function listedText(text, record, { ids, org, release, date, checker, che
   for (const e of record.contents || []) if (!withFile.has(e.id) && e.status !== "withdrawn") list.add(e.id);
   let s = text;
   if (checker && !/^  checked_by:/m.test(s)) {
-    s = s.replace(/^(rights:\n(?:  .*\n)*?  evidence:.*\n)/m, `$1  checked_by: [${checker}]\n  checked_on: "${checkedOn}"\n`);
+    // The evidence may run over several, deeper-indented lines: go after the last of them.
+    s = s.replace(/^(rights:\n(?:  .*\n)*?  evidence:.*\n(?:\n*    .*\n)*)/m, `$1  checked_by: [${checker}]\n  checked_on: "${checkedOn}"\n`);
     s = s.replace("; to be confirmed by a person.", "; confirmed by the rights checker named here.");
   }
   s = s.replace(/^status: .*$/m, "status: listed");
