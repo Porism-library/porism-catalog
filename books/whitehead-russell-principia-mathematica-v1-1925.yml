@@ -38,17 +38,17 @@ contents:
     kind: front-matter
     title: "Preface"
     pages: "v-viii"
-    status: wanted
+    status: listed
   - id: alphabetical-list
     kind: front-matter
     title: "Alphabetical List of Propositions Referred to by Names"
     pages: "xii"
-    status: wanted
+    status: listed
   - id: introduction-second-edition
     kind: front-matter
     title: "Introduction to the Second Edition"
     pages: "xiii-xlvi"
-    status: wanted
+    status: listed
   - id: introduction
     kind: part
     title: "Introduction"
@@ -63,19 +63,19 @@ contents:
     number: "I"
     title: "Preliminary Explanations of Ideas and Notations"
     pages: "4-36"
-    status: wanted
+    status: listed
   - id: intro-ch2
     kind: chapter
     number: "II"
     title: "The Theory of Logical Types"
     pages: "37-65"
-    status: wanted
+    status: listed
   - id: intro-ch3
     kind: chapter
     number: "III"
     title: "Incomplete Symbols"
     pages: "66-84"
-    status: wanted
+    status: listed
   - id: part-1
     kind: part
     number: "I"
@@ -97,19 +97,19 @@ contents:
     number: "*1"
     title: "Primitive Ideas and Propositions"
     pages: "91-97"
-    status: wanted
+    status: listed
   - id: star-2
     kind: chapter
     number: "*2"
     title: "Immediate Consequences of the Primitive Propositions"
     pages: "98-108"
-    status: wanted
+    status: listed
   - id: star-3
     kind: chapter
     number: "*3"
     title: "The Logical Product of Two Propositions"
     pages: "109-114"
-    status: wanted
+    status: listed
   - id: star-4
     kind: chapter
     number: "*4"
@@ -133,67 +133,67 @@ contents:
     number: "*10"
     title: "Theory of Propositions Containing One Apparent Variable"
     pages: "138-150"
-    status: wanted
+    status: listed
   - id: star-11
     kind: chapter
     number: "*11"
     title: "Theory of Two Apparent Variables"
     pages: "151-160"
-    status: wanted
+    status: listed
   - id: star-12
     kind: chapter
     number: "*12"
     title: "The Hierarchy of Types and the Axiom of Reducibility"
     pages: "161-167"
-    status: wanted
+    status: listed
   - id: star-13
     kind: chapter
     number: "*13"
     title: "Identity"
     pages: "168-172"
-    status: wanted
+    status: listed
   - id: star-14
     kind: chapter
     number: "*14"
     title: "Descriptions"
     pages: "173-186"
-    status: wanted
+    status: listed
   - id: star-20
     kind: chapter
     number: "*20"
     title: "General Theory of Classes"
     pages: "187-199"
-    status: wanted
+    status: listed
   - id: star-21
     kind: chapter
     number: "*21"
     title: "General Theory of Relations"
     pages: "200-204"
-    status: wanted
+    status: listed
   - id: star-22
     kind: chapter
     number: "*22"
     title: "Calculus of Classes"
     pages: "205-212"
-    status: wanted
+    status: listed
   - id: star-23
     kind: chapter
     number: "*23"
     title: "Calculus of Relations"
     pages: "213-215"
-    status: wanted
+    status: listed
   - id: star-24
     kind: chapter
     number: "*24"
     title: "The Universal Class, the Null Class, and the Existence of Classes"
     pages: "216-227"
-    status: wanted
+    status: listed
   - id: star-25
     kind: chapter
     number: "*25"
     title: "The Universal Relation, the Null Relation, and the Existence of Relations"
     pages: "228-230"
-    status: wanted
+    status: listed
   - id: part-1-section-d
     kind: chapter
     title: "Section D: Logic of Relations"
@@ -257,7 +257,7 @@ contents:
     kind: chapter
     title: "Note to Section D"
     pages: "299-301"
-    status: wanted
+    status: listed
   - id: part-1-section-e
     kind: chapter
     title: "Section E: Products and Sums of Classes"
@@ -526,32 +526,32 @@ contents:
     number: "A"
     title: "*8. The Theory of Deduction for Propositions Containing Apparent Variables"
     pages: "635-649"
-    status: wanted
+    status: listed
   - id: appendix-b
     kind: appendix
     number: "B"
     title: "*89. Mathematical Induction"
     pages: "650-658"
-    status: wanted
+    status: listed
   - id: appendix-c
     kind: appendix
     number: "C"
     title: "Truth-Functions and Others"
     pages: "659-666"
-    status: wanted
+    status: listed
   - id: list-of-definitions
     kind: appendix
     title: "List of Definitions"
     pages: "667-674"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/whitehead-russell-principia-mathematica-v1-1925
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v1-1925/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v1-1925/whitehead-russell-principia-mathematica-v1-1925.pdf
     made_with: worker
-    covers: [introduction, intro-opening, part-1, part-2]
+    covers: [preface, alphabetical-list, introduction-second-edition, introduction, intro-opening, intro-ch1, intro-ch2, intro-ch3, part-1, star-1, star-2, star-3, star-10, star-11, star-12, star-13, star-14, star-20, star-21, star-22, star-23, star-24, star-25, note-section-d, part-2, appendix-a, appendix-b, appendix-c, list-of-definitions]
     review:
       tier: ai-reviewed
-      release: "599f5aa"
+      release: "d10a32b"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-23"
