@@ -330,13 +330,12 @@ export function recurredComment(fresh) {
 }
 
 // Skill-update jobs: one per open lesson labelled accepted.
-export const SKILL_PRIORITY = 3000;
 export function skillJobs(lessonIssues) {
   return lessonIssues
     .map((i) => ({ issue: i, l: parseLesson(i) }))
     .filter(({ issue, l }) => l && issue.state === "open" && l.accepted && !issue.pull_request)
     .map(({ issue, l }) => ({
       job_id: `skill/lesson-${issue.number}`, kind: "skill", lesson: issue.number, lesson_key: l.key,
-      title: issue.title.replace(/^\[skill lesson\]\s*/, ""), priority: SKILL_PRIORITY,
+      title: issue.title.replace(/^\[skill lesson\]\s*/, ""),
     }));
 }

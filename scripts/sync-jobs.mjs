@@ -7,6 +7,8 @@ import { ROOT, loadRaw, enrich, buildQueue, jobBase, publicDomainCutoff } from "
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
 import { replay, claimRule, LEASE_HOURS, who } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
+import { prioritize, readTargets, entriesPerSurvey } from "./priority.mjs";
+import { openScoutPrs, currentAttention, attentionReasons, toldReasons, syncAttention } from "./attention.mjs";
 import { reviewJobs, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
@@ -73,8 +75,7 @@ const entryFiles = !dryRun && process.env.BOOK_TOKEN
 const transcribed = Object.fromEntries(raw.records.filter(({ data }) => entryFiles[data.id])
   .map(({ data }) => [data.id, newlyListable(data, entryFiles[data.id])]));
 
-const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figureStates(), transcribed }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })]
-  .sort((a, b) => b.priority - a.priority);
+const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figureStates(), transcribed }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })];
 const r = dryRun ? null : repoFromEnv();
 
 const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);
@@ -124,7 +125,6 @@ queue.push(...reportQueue);
 // reviewers' workers only, until its lesson issue is closed.
 const skillQueue = dryRun ? [] : skillJobs(await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=${LESSON_LABEL},${ACCEPTED_LABEL}`));
 queue.push(...skillQueue);
-queue.sort((a, b) => b.priority - a.priority);
 
 function scoutBody(job) {
   return [
@@ -226,8 +226,51 @@ async function prOpen(url) {
   }
 }
 
+// Reads a job's claim from its issue.
 const claims = {};
-const wanted = new Set(queue.map((j) => j.job_id));
+async function readClaim(job) {
+  const issue = byJob.get(job.job_id);
+  // An issue nobody has commented on is open: no request needed.  (The bot's status comment
+  // only appears after a first command, so unclaimed jobs, which are most of them, cost nothing.)
+  const comments = !issue || issue.comments === 0 ? [] : await issueComments(r, issue.number);
+  const { state } = replay(comments.filter((c) => !c.isBot), new Date(), LEASE_HOURS, claimRule(job.kind, raw.reviewers));
+  claims[job.job_id] = {
+    issue: issue?.number ?? null,
+    claim: state.status === "open" ? null : { by: state.by, status: state.status, lease_expires: state.expires, pr: state.pr },
+  };
+}
+for (const job of queue) await readClaim(job);
+
+// A submitted entry gets a review job for its pull request, until that pull request is
+// merged or closed.
+const reviews = [];
+for (const job of reviewJobs(queue, claims)) {
+  if (!(await prOpen(job.pr))) continue;
+  reviews.push(job);
+  await readClaim(job);
+}
+
+// The order of the queue (scripts/priority.mjs) depends on what is waiting, so it comes after
+// the claims.
+let scoutPrs = [];
+if (!dryRun) {
+  try {
+    scoutPrs = await openScoutPrs(r);
+  } catch (e) {
+    console.log(`::warning::could not read the open scout pull requests: ${String(e.message).slice(0, 120)}`);
+  }
+}
+const all = [...queue, ...reviews];
+const supply = prioritize(all, {
+  claims, targets: readTargets(raw.priority).targets, perSurvey: entriesPerSurvey(books),
+  proposed: scoutPrs.reduce((n, p) => n + p.books, 0),
+});
+all.sort((a, b) => b.priority - a.priority);
+console.log(`ready: ${supply.stock.books} book(s) to survey (and ${supply.stock.proposed} proposed), ${supply.stock.chapters} to transcribe, ${supply.stock.reviews} to review; `
+  + `moved up: ${supply.raised.surveys} survey(s), ${supply.raised.scouts} scout batch(es)`);
+
+// Opens a job's issue, or keeps its text and priority current.
+const wanted = new Set(all.map((j) => j.job_id));
 async function ensure(job) {
   let issue = byJob.get(job.job_id);
   if (!issue && !dryRun) {
@@ -240,33 +283,16 @@ async function ensure(job) {
     });
     console.log(`opened #${issue.number} for ${job.job_id}`);
   }
-  if (!issue) { claims[job.job_id] = { issue: null, claim: null }; return; }
+  claims[job.job_id] = { ...claims[job.job_id], issue: issue?.number ?? null, step: job.step, priority: job.priority };
+  if (!issue) return;
   // Keep the body current, so workers see the job's present priority.
   const body = issueBody(job);
   if (!dryRun && issue.body !== body) {
     await gh("PATCH", `/repos/${r.owner}/${r.repo}/issues/${issue.number}`, { body });
     console.log(`updated #${issue.number} (${job.job_id})`);
   }
-  // An issue nobody has commented on is open: no request needed.  (The bot's status comment
-  // only appears after a first command, so unclaimed jobs, which are most of them, cost nothing.)
-  const comments = issue.comments === 0 ? [] : await issueComments(r, issue.number);
-  const { state } = replay(comments.filter((c) => !c.isBot), new Date(), LEASE_HOURS, claimRule(job.kind, raw.reviewers));
-  claims[job.job_id] = {
-    issue: issue.number,
-    claim: state.status === "open" ? null : { by: state.by, status: state.status, lease_expires: state.expires, pr: state.pr },
-  };
 }
-for (const job of queue) await ensure(job);
-
-// A submitted entry gets a review job for its pull request, until that pull request is
-// merged or closed.
-const reviews = [];
-for (const job of reviewJobs(queue, claims)) {
-  if (!(await prOpen(job.pr))) continue;
-  reviews.push(job);
-  wanted.add(job.job_id);
-  await ensure(job);
-}
+for (const job of all) await ensure(job);
 
 // Jobs that left the queue (their entry moved on) are closed with a note.
 for (const [jobId, issue] of byJob) {
@@ -276,7 +302,21 @@ for (const [jobId, issue] of byJob) {
   console.log(`closed #${issue.number} (${jobId})`);
 }
 
+// Work that piles up where only a person can clear it (scripts/attention.mjs).
+let needsPerson = attentionReasons(supply, scoutPrs);
+if (!dryRun) {
+  try {
+    const current = await currentAttention(r);
+    needsPerson = attentionReasons(supply, scoutPrs, toldReasons(current));
+    await syncAttention({ catalog: r, person: raw.site?.rights_checker, reasons: needsPerson, current });
+  } catch (e) {
+    console.log(`::warning::issue for what needs a person: ${String(e.message).slice(0, 200)}`);
+  }
+}
+
 fs.writeFileSync(path.join(ROOT, "claims.json"), JSON.stringify(claims, null, 2));
+// What is ready, for the queue page.
+fs.writeFileSync(path.join(ROOT, "supply.json"), JSON.stringify({ ...supply, needs_person: needsPerson.map((x) => x.key) }, null, 2));
 // The jobs the records alone do not give (readers' reports, reviews), so the site's queue.json
 // lists them too.
 fs.writeFileSync(path.join(ROOT, "figures.json"), JSON.stringify(figureStatuses, null, 2));

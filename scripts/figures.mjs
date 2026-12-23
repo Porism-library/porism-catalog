@@ -5,12 +5,9 @@
 // redrawn and reviewed, or left as the crop after the worker's tries (see porism-worker,
 // theon/jobs/figures.py).  The book repository's `figures.yml`, written by the worker,
 // says where they stand; before it exists, the survey's list of figures (tables left out)
-// gives the count.  Figures never hold back an entry or a listing, and they rank behind
-// transcription: priority 0, so a ranked book's text comes first, and at equal priority
-// the worker takes entries before figures.
+// gives the count.  Figures never hold back an entry or a listing, and they come after
+// all transcription (scripts/priority.mjs).
 import * as yaml from "js-yaml";
-
-export const FIGURES_PRIORITY = 0;
 
 // The survey's figures that are drawings (its tables are transcribed, not redrawn).
 export function surveyFigureCount(survey) {
@@ -62,7 +59,6 @@ export function figuresJob(book, base, { bookOrg, state } = {}) {
     issue: null,
     depends_on: [],
     repo: bookOrg ? `${bookOrg}/${book.id}` : ed.repo,
-    priority: FIGURES_PRIORITY,
     figures: { count: s.count, settled: s.settled },
   };
 }
