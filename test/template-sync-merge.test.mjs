@@ -112,7 +112,8 @@ function run(port, env = {}) {
     execFile("node", ["scripts/template-sync.mjs"], {
       cwd: ROOT,
       env: { ...process.env, GITHUB_API_URL: `http://127.0.0.1:${port}`, GITHUB_TOKEN: "x", CATALOG_TOKEN: "y",
-        GITHUB_REPOSITORY: "porism-library/porism-catalog", GITHUB_SHA: "abc", TEMPLATE_SYNC_BOT: BOT, NO_PROXY: "127.0.0.1", ...env },
+        GITHUB_REPOSITORY: "porism-library/porism-catalog", GITHUB_SHA: "abc", TEMPLATE_SYNC_BOT: BOT, NO_PROXY: "127.0.0.1",
+        TEMPLATE_SYNC_WAIT_MINUTES: "0", ...env },
     }, (err, stdout, stderr) => resolve({ code: err?.code ?? 0, out: stdout + stderr }));
   });
 }
@@ -183,6 +184,22 @@ test("a pull request with someone else's commit is left for a person", async () 
     assert.match(r.out, /canary: annals-of-mathematics-1912-v14/);
     assert.deepEqual(merged(state), ["annals-of-mathematics-1912-v14"]);
     assert.match(lamb.pulls[0].comments.join("\n"), /will not merge this by itself: has commits not made by the template sync/);
+  } finally {
+    server.close();
+  }
+});
+
+test("one run sees a whole rollout through when it may wait", async () => {
+  const { server, state } = fakeGitHub();
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const port = server.address().port;
+  try {
+    const r = await run(port, { TEMPLATE_SYNC_WAIT_MINUTES: "1", TEMPLATE_SYNC_POLL_SECONDS: "0.2" });
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /canary: hardy-orders-infinity-1910/);
+    assert.match(r.out, /template proven on hardy-orders-infinity-1910/);
+    assert.deepEqual(merged(state).sort(), [...BOOKS].sort());
+    assert.doesNotMatch(r.out, /Still waiting/);
   } finally {
     server.close();
   }

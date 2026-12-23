@@ -284,7 +284,9 @@ file exactly what the template renders for that book, the record present, no fil
 repository since the last sync, and its checks passed. The pull request's check builds with the base
 branch's XSL, so a new template version (`templateHash` in `scripts/template.mjs`) is first merged into
 one canary book (`template_canary` in `site.yml`, else the first ready book), and into the rest only once
-the canary's build on `main` has passed. If the build after a sync merge fails where it had passed just
+the canary's build on `main` has passed. GitHub runs the hourly schedule only every few hours, so each
+run keeps checking the books it is waiting on (up to 45 minutes) and normally carries a whole rollout
+through; what is left, the next run picks up. If the build after a sync merge fails where it had passed just
 before, every merge stops and the catalog gets an issue "Template sync halted", assigned to the
 `rights_checker`; merging resumes once that build passes or a new template version replaces it. A pull
 request the sync cannot prove gets a comment saying why and waits for a person. Set the repository
