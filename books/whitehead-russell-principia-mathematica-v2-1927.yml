@@ -10,6 +10,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Dated 1927 in the scan (title page on PDF p. 7; its back on PDF p. 8 gives no edition dates); no later printing, edition or copyright date on either page.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-23"
 scans:
   - provider: internet-archive
     provider_id: in.ernet.dli.2015.221192
@@ -19,7 +21,8 @@ scans:
     quality: {gate: pass}
 request: {issue: 557}
 survey: {done: true, issue: 561}
-status: scan-ready
+status: listed
+listed_on: "2026-12-23"
 contents:
   - id: prefatory-statement
     kind: front-matter
@@ -31,12 +34,12 @@ contents:
     number: "III"
     title: "Cardinal arithmetic"
     pages: "1"
-    status: wanted
+    status: listed
   - id: part3-summary
     kind: chapter
     title: "Summary of Part III"
     pages: "3"
-    status: wanted
+    status: listed
   - id: part3-section-a
     kind: chapter
     title: "Section A: Definition and logical properties of cardinal numbers"
@@ -206,7 +209,7 @@ contents:
     number: "IV"
     title: "Relation-arithmetic"
     pages: "291"
-    status: wanted
+    status: listed
   - id: part4-summary
     kind: chapter
     title: "Summary of Part IV"
@@ -399,7 +402,7 @@ contents:
     number: "V"
     title: "Series"
     pages: "495"
-    status: wanted
+    status: listed
   - id: part5-summary
     kind: chapter
     title: "Summary of Part V"
@@ -546,4 +549,14 @@ contents:
     title: "Continuity of functions"
     pages: "724-742"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/whitehead-russell-principia-mathematica-v2-1927
+    html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
+    pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
+    made_with: worker
+    covers: [part3, part3-summary, part4, part5]
+    review:
+      tier: ai-reviewed
+      release: "0bb85f5"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-23"
