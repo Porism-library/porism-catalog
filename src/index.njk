@@ -28,7 +28,7 @@ pagefindFilters: false
   <h2 id="shelf-h">On the shelf</h2>
   {% if catalog.shelf.length %}
   <div class="stacks">
-    <ul class="shelf" aria-label="Listed editions">
+    <ul class="shelf" aria-label="{% if catalog.shelf.length < catalog.counts.listed %}Newest editions{% else %}Listed editions{% endif %}">
       {% for b in catalog.shelf %}
       <li class="spine" style="--spine: {{ b.spine.color }}; --h: {{ b.spine.height }}%; --w: {{ b.spine.width }}rem;">
         <a href="{{ b.spine.readUrl or (b.url | url) }}" title="{{ b.title }}{% if b.listedNote %} ({{ b.listedNote }}){% endif %}">
@@ -41,7 +41,7 @@ pagefindFilters: false
     </ul>
   </div>
 
-  <p class="shelf-key"><span><span class="ribbon-key" aria-hidden="true"></span> A ribbon marks a volume still being added, chapter by chapter.</span> <a href="{{ '/browse/' | url }}">Browse all {{ catalog.counts.total }} volumes</a></p>
+  <p class="shelf-key"><span><span class="ribbon-key" aria-hidden="true"></span> A ribbon marks a volume still being added, chapter by chapter.{% if catalog.shelf.length < catalog.counts.listed %} The shelf holds the {{ catalog.shelf.length }} newest of {{ catalog.counts.listed }} listed volumes.{% endif %}</span> <a href="{{ '/browse/' | url }}">Browse all {{ catalog.counts.total }} volumes</a></p>
   {% else %}
   <p class="empty">Nothing is listed yet. An edition is listed once an independent AI reviewer has checked every page against the scan.</p>
   {% endif %}

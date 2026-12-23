@@ -54,6 +54,7 @@ test("the first listing lists those entries, the volume and the edition, and nam
   const out = listedText(TEXT, record, { ...opts, ids: ["ch1"] });
   const r = yaml.load(out);
   assert.equal(r.status, "listed");
+  assert.equal(r.listed_on, opts.date);
   assert.deepEqual(r.rights.checked_by, ["znorwood2"]);
   assert.deepEqual(r.contents.map((e) => e.status), ["listed", "listed", "wanted", "withdrawn"]);
   assert.equal(r.editions.length, 2);
@@ -65,8 +66,9 @@ test("the first listing lists those entries, the volume and the edition, and nam
   assert.equal(b.statusLabel, "Partially listed");
   assert.equal(b.listedNote, "2 of 3 entries listed");
   // A later listing adds the next entry; the edition is replaced, not doubled; the checker stays.
-  const again = yaml.load(listedText(out, r, { ...opts, release: "def5678", checker: "someone-else", ids: ["ch2"] }));
+  const again = yaml.load(listedText(out, r, { ...opts, date: "2099-01-01", release: "def5678", checker: "someone-else", ids: ["ch2"] }));
   assert.deepEqual(again.contents.map((e) => e.status), ["listed", "listed", "listed", "withdrawn"]);
+  assert.equal(again.listed_on, opts.date);
   assert.equal(again.editions.length, 2);
   assert.deepEqual(again.editions[0].covers, ["toc", "ch1", "ch2"]);
   assert.equal(again.editions[0].review.release, "def5678");

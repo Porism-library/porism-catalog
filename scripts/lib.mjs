@@ -221,3 +221,20 @@ export function buildQueue(books, { bookOrg, figures = {}, transcribed = {} } = 
   }
   return jobs.sort((a, b) => b.priority - a.priority || a.job_id.localeCompare(b.job_id));
 }
+
+// The landing page has one shelf. When the listed volumes no longer fit, it keeps the newest
+// ones: by the day each was first listed, complete volumes first within a day.  `width` and
+// `gap` are in rem; each volume carries its spine's width.  The shelf stands in order of year.
+export const SHELF = { width: 53, gap: 0.2 };
+export function newestThatFit(volumes, { width, gap } = SHELF) {
+  const added = (b) => b.listed_on || "";
+  const newest = [...volumes].sort((a, b) => added(b).localeCompare(added(a)) || !!a.partial - !!b.partial || a.id.localeCompare(b.id));
+  const kept = [];
+  let used = 0;
+  for (const b of newest) {
+    used += b.spine.width + gap;
+    if (used > width) break;
+    kept.push(b);
+  }
+  return kept.sort((a, b) => a.published.year - b.published.year);
+}
