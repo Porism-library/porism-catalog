@@ -10,13 +10,13 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: >-
-  checked_by: [znorwood2]
-  checked_on: "2026-12-23"
     Second edition, published 1925: the 1925 printing is in the second scan below (title page on PDF p. 4 dated 1925; its
     back on PDF p. 5 gives First Edition 1910, Second Edition 1925). The first scan, used for transcription because it is
     far sharper, is the 1935 reprint of that edition (title page on PDF p. 9; its back on PDF p. 10 gives Second Edition
     1925, Reprinted 1935). Their text layers line up page for page on all 424 pages with enough prose to compare, and no
     new matter was seen in the reprint. Its dust jacket is not part of the 1925 book and is not transcribed.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-23"
 scans:
   - provider: internet-archive
     provider_id: principia-mathematica_202509
