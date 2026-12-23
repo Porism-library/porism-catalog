@@ -264,6 +264,15 @@ thead th { border-bottom: 2px solid var(--rule); font-weight: 600; }
 .pretext-credit { max-width: 46rem; margin-top: 1.25rem; }
 
 
+/* About page: one formula as scan, OCR text and edition. */
+.ocr-example { margin: 1.25rem 0; max-width: 46rem; }
+.ocr-example figure { margin: 0 0 1rem; }
+.ocr-example figcaption { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+.ocr-example img { display: block; width: 100%; height: auto; padding: 0.75rem 1rem; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+.ocr-example pre { margin: 0; }
+.ocr-example .typeset { padding: 0.75rem 1rem; border: 1px solid var(--rule); border-radius: 6px; }
+.ocr-example .typeset-svg { display: block; width: 100%; height: auto; }
+
 /* Contribute page: what each program in the install steps is. */
 .software { margin: 1.5rem 0; }
 .software summary { cursor: pointer; font-weight: 600; }
