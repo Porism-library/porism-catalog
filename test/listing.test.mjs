@@ -76,6 +76,20 @@ test("the first listing lists those entries, the volume and the edition, and nam
   assert.equal(enrich(again, raw).partial, false);
 });
 
+test("the sign-off goes after evidence that runs over several lines", () => {
+  for (const evidence of [
+    "evidence: >-\n    Second edition, 1925.\n    Reprinted 1935.",
+    "evidence: >-\n    Second edition, 1925.\n\n    Reprinted 1935.",
+    "evidence: Second edition, 1925.\n    Reprinted 1935.",
+  ]) {
+    const text = TEXT.replace(/evidence:.*/, evidence), before = yaml.load(text);
+    const r = yaml.load(listedText(text, before, { ...opts, ids: ["ch1"] }));
+    assert.equal(r.rights.evidence, before.rights.evidence);
+    assert.deepEqual(r.rights.checked_by, ["znorwood2"]);
+    assert.equal(r.rights.checked_on, opts.date);
+  }
+});
+
 test("the pull request says whether it is the sign-off", () => {
   assert.match(listingBody(record, { ...opts, ids: ["ch1"], signed: false }), /rights sign-off\*\* by @znorwood2/);
   assert.match(listingBody(record, { ...opts, ids: ["ch1"], signed: true }), /merges this itself/);
