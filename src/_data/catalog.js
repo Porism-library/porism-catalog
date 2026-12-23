@@ -46,6 +46,11 @@ const sortKey = (t) => t.replace(/^(?:(?:a|an|the|der|die|das|le|la|les)\s+|l')/
 // Colors and heights come from the record id, so a spine keeps its look between builds.
 const SPINES = ["#7b2d26", "#1f4e5f", "#2f5d3a", "#5b3a6b", "#8a5a1c", "#28406e", "#6b2f45", "#3d5a4c"];
 function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+// Long titles are cut at a word so they fit two lines of a spine.
+function shorten(t, max = 32) {
+  if (t.length <= max) return t;
+  return t.slice(0, max + 1).replace(/\s+\S*$/, "").replace(/(\s+(of|the|and|et|la|de|der|und))+$/i, "") + "…";
+}
 function spineOf(b) {
   const h = hash(b.id);
   const journal = b.type === "journal-volume";
@@ -53,10 +58,10 @@ function spineOf(b) {
   const edition = b.editions.find((ed) => ed.html && ed.review.tier !== "draft" && !ed.superseded);
   const listedArticles = journal ? b.contents.filter((e) => e.status === "listed") : [];
   return {
-    label: journal ? b.title.split(",")[0] : b.title.replace(/,\s*Volume\s+\w+$/i, ""),
+    label: shorten(journal ? b.title.split(",")[0] : b.title.replace(/,\s*Volume\s+\w+$/i, "")),
     by: journal ? "" : (b.authors[0] || "").split(" ").at(-1),
     color: SPINES[h % SPINES.length],
-    height: 82 + (h >> 4) % 18,              // percent of the shelf height
+    height: 86 + (h >> 4) % 14,              // percent of the shelf height
     width: Math.max(2.6, Math.min(4, 2.4 + total / 12)), // rem; thicker volumes have more entries
     readUrl: edition?.html || null,
     complete: !b.partial,

@@ -326,3 +326,20 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .theon .button { flex: none; min-width: 7rem; margin-top: 0; font-family: inherit; cursor: pointer; }
 .theon .button[hidden] { display: none; }
 @media (max-width: 600px) { .theon figcaption { flex-direction: column; gap: 0.6rem; } }
+
+.spine a { position: relative; }
+.spine-text { writing-mode: vertical-rl; margin-top: 1.4rem; height: calc(100% - 4rem); display: flex; flex-direction: column; justify-content: center; line-height: 1.2; font-family: var(--serif); }
+.spine-text .spine-title, .spine-text .spine-by { margin: 0; max-height: 100%; text-align: center; }
+.spine-text .spine-title { font-size: 0.85rem; line-height: 1.1; }
+.spine-text .spine-by { font-size: 0.7rem; }
+@media (max-width: 600px) { .spine-text .spine-title { font-size: 0.66rem; line-height: 1.05; } .spine-text .spine-by { display: none; } }
+.ribbon { position: absolute; top: 0; right: 0.45rem; width: 0.5rem; height: 1.3rem; background: #d8432f; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%); }
+.ribbon-key { display: inline-block; width: 0.5rem; height: 1rem; background: #d8432f; clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%); vertical-align: -0.15rem; margin-right: 0.3rem; }
+.shelf-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; font-size: 0.92rem; color: var(--muted); margin-top: -0.6rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+.filters button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 999px; padding: 0.25rem 0.9rem; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.browse th button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+.browse th button::after { content: " ↕"; color: var(--muted); }
+.browse th[aria-sort="ascending"] button::after { content: " ↑"; color: var(--accent); }
+.browse th[aria-sort="descending"] button::after { content: " ↓"; color: var(--accent); }

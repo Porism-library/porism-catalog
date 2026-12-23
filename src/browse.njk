@@ -5,12 +5,19 @@ permalink: /browse/
 ---
 <h1>Browse the catalog</h1>
 <p>All {{ catalog.counts.total }} volumes, listed or not, in title order. <a href="{{ '/search/' | url }}">Search</a> to filter by subject, language, decade or status.</p>
+<div class="filters" role="group" aria-label="Show">
+  <button aria-pressed="true" data-s="">All {{ catalog.counts.total }}</button>
+  <button aria-pressed="false" data-s="listed">{{ catalog.counts.listed }} listed</button>
+  <button aria-pressed="false" data-s="working">{{ catalog.counts.working }} in progress</button>
+  <button aria-pressed="false" data-s="wanted">{{ catalog.counts.wanted }} wanted</button>
+</div>
+<p><strong>Up next:</strong> {% for b in catalog.upNext %}<a href="{{ b.url | url }}"><cite lang="{{ b.language }}">{{ b.title }}</cite></a>{% if not loop.last %} · {% endif %}{% endfor %} · <a href="{{ '/queue/' | url }}">Work queue</a></p>
 <div class="table-scroll">
 <table class="browse">
-  <thead><tr><th scope="col">Title</th><th scope="col">Authors</th><th scope="col">Year</th><th scope="col">Language</th><th scope="col">Subjects</th><th scope="col">Status</th></tr></thead>
+  <thead><tr><th scope="col"><button>Title</button></th><th scope="col"><button>Authors</button></th><th scope="col"><button>Year</button></th><th scope="col"><button>Language</button></th><th scope="col"><button>Subjects</button></th><th scope="col"><button>Status</button></th></tr></thead>
   <tbody>
   {% for b in catalog.books %}
-    <tr>
+    <tr data-s="{% if b.status == 'listed' or b.status == 'wanted' %}{{ b.status }}{% else %}working{% endif %}">
       <td><a href="{{ b.url | url }}"><cite lang="{{ b.language }}">{{ b.title }}</cite></a>{% if b.type == "journal-volume" %} <span class="muted">(journal volume)</span>{% endif %}</td>
       <td>{% if b.type == "journal-volume" %}<span class="muted">Articles by {{ b.articleAuthors | authorList }}</span>{% else %}{{ b.authors | authorList }}{% endif %}</td>
       <td>{{ b.published.year }}</td>
@@ -22,3 +29,10 @@ permalink: /browse/
   </tbody>
 </table>
 </div>
+<script>
+const tb=document.querySelector('.browse tbody'),rows=[...tb.rows],ths=[...document.querySelectorAll('.browse th')];
+ths.forEach((th,i)=>th.firstChild.addEventListener('click',()=>{const d=th.getAttribute('aria-sort')==='ascending'?-1:1;
+ths.forEach(x=>x.removeAttribute('aria-sort'));th.setAttribute('aria-sort',d>0?'ascending':'descending');
+const k=r=>r.cells[i].textContent.trim();tb.append(...[...rows].sort((a,b)=>d*k(a).localeCompare(k(b),undefined,{numeric:true})));}));
+document.querySelectorAll('.filters button').forEach((b,_,all)=>b.addEventListener('click',()=>{all.forEach(x=>x.setAttribute('aria-pressed',x===b));rows.forEach(r=>r.hidden=!!b.dataset.s&&r.dataset.s!==b.dataset.s);}));
+</script>

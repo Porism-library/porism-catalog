@@ -10,12 +10,18 @@ pagefindFilters: false
     <a class="button" href="#shelf-h">Start reading</a>
     <a class="button button-quiet" href="{{ '/contribute/' | url }}">Help convert a book</a>
   </p>
-  <ul class="stats" aria-label="Catalog at a glance">
-    <li><strong>{{ catalog.counts.listed }}</strong> listed</li>
-    <li><strong>{{ catalog.counts.working }}</strong> in progress</li>
-    <li><strong>{{ catalog.counts.wanted }}</strong> wanted</li>
-  </ul>
   <div id="search" class="search-box"></div>
+</section>
+
+<section aria-labelledby="worker-h">
+  <h2 id="worker-h">Just add AI</h2>
+  <figure class="theon">
+    <canvas id="theon-anim" role="img" aria-label="Animation. A row of robots labeled Theon, each with a serial number, sleeps at desks in an old library. A volunteer plugs a cartridge labeled Claude into the first robot's head, then one labeled ChatGPT into the second. Each wakes, picks up a quill and transcribes a dusty book, faster and faster, until the finished pages form tall piles."></canvas>
+    <figcaption>
+      <button type="button" class="button button-small button-quiet" id="theon-toggle" hidden>Play</button>
+      <span>Meet Theon, the Porism worker. Plug in your own Claude or ChatGPT plan and, after a one-time setup, it transcribes old books for the library with no more input from you. <a href="{{ '/contribute/#worker' | url }}">Lend your AI</a>.</span>
+    </figcaption>
+  </figure>
 </section>
 
 <section aria-labelledby="shelf-h">
@@ -26,16 +32,8 @@ pagefindFilters: false
       {% for b in catalog.shelf %}
       <li class="spine" style="--spine: {{ b.spine.color }}; --h: {{ b.spine.height }}%; --w: {{ b.spine.width }}rem;">
         <a href="{{ b.spine.readUrl or (b.url | url) }}" title="{{ b.title }}{% if b.listedNote %} ({{ b.listedNote }}){% endif %}">
-          <span class="spine-title" lang="{{ b.language }}">{{ b.spine.label }}{% if b.spine.by %}<span class="spine-by"> · {{ b.spine.by }}</span>{% endif %}</span>
+          {% if b.partial %}<span class="ribbon"></span>{% endif %}<span class="spine-text"><span class="spine-title" lang="{{ b.language }}">{{ b.spine.label }}</span>{% if b.spine.by %}<span class="spine-by">{{ b.spine.by }}</span>{% endif %}</span>
           <span class="spine-foot">{{ b.published.year }}</span>
-        </a>
-      </li>
-      {% endfor %}
-      {% for b in catalog.upNext %}
-      <li class="spine spine-coming" style="--h: {{ 78 + loop.index * 3 }}%; --w: 2.5rem;">
-        <a href="{{ b.url | url }}" title="{{ b.title }}: {{ b.statusLabel | lower }}">
-          <span class="spine-title" lang="{{ b.language }}">{{ b.title }}</span>
-          <span class="visually-hidden">({{ b.statusLabel | lower }})</span>
         </a>
       </li>
       {% endfor %}
@@ -43,20 +41,7 @@ pagefindFilters: false
     </ul>
   </div>
 
-  <ul class="cards">
-    {% for b in catalog.featured %}
-    <li class="card" style="--spine: {{ b.spine.color }};">
-      <h3><a href="{{ b.url | url }}"><cite lang="{{ b.language }}">{{ b.title }}</cite></a></h3>
-      <p class="card-by">{% if b.type == "journal-volume" %}Journal volume{% else %}{{ b.authors | authorList }}{% endif %}, {{ b.published.year }}</p>
-      {% if b.spine.highlight %}<p class="card-note">{{ b.spine.highlight }}</p>{% endif %}
-      <p class="card-status">
-        {% if b.spine.complete %}<span class="badge status-listed">Complete</span>{% else %}<span class="badge status-listed status-partial">{{ b.listedNote }}</span>{% endif %}
-        {% if b.bestTier and b.bestTier != "draft" %}<span class="badge tier-{{ b.bestTier }}">{{ b.bestTierLabel | tierBadge | safe }}</span>{% endif %}
-      </p>
-      <p class="card-links">{% if b.spine.readUrl %}<a class="button button-small" href="{{ b.spine.readUrl }}">Read</a>{% endif %}<a href="{{ b.url | url }}">Details</a></p>
-    </li>
-    {% endfor %}
-  </ul>
+  <p class="shelf-key"><span><span class="ribbon-key" aria-hidden="true"></span> A ribbon marks a volume still being added, chapter by chapter.</span> <a href="{{ '/browse/' | url }}">Browse all {{ catalog.counts.total }} volumes</a></p>
   {% else %}
   <p class="empty">Nothing is listed yet. An edition is listed once an independent AI reviewer has checked every page against the scan.</p>
   {% endif %}
@@ -88,32 +73,6 @@ pagefindFilters: false
     </figure>
   </div>
   <p class="pretext-credit">Every edition is written in <a href="https://pretextbook.org">PreTeXt</a>, the free authoring system built by the PreTeXt community and used for hundreds of open textbooks. Figures are redrawn in <a href="https://prefigure.org">PreFigure</a>, its companion for accessible diagrams that screen readers can explore and that can also be made into tactile graphics. If you write in PreTeXt, we would love your help and your advice.</p>
-</section>
-
-<section aria-labelledby="worker-h">
-  <h2 id="worker-h">Just add AI</h2>
-  <figure class="theon">
-    <canvas id="theon-anim" role="img" aria-label="Animation. A row of robots labeled Theon, each with a serial number, sleeps at desks in an old library. A volunteer plugs a cartridge labeled Claude into the first robot's head, then one labeled ChatGPT into the second. Each wakes, picks up a quill and transcribes a dusty book, faster and faster, until the finished pages form tall piles."></canvas>
-    <figcaption>
-      <button type="button" class="button button-small button-quiet" id="theon-toggle" hidden>Play</button>
-      <span>Meet Theon, the Porism worker. Plug in your own Claude or ChatGPT plan and, after a one-time setup, it transcribes old books for the library with no more input from you. <a href="{{ '/contribute/#worker' | url }}">Lend your AI</a>.</span>
-    </figcaption>
-  </figure>
-</section>
-
-<section aria-labelledby="how-h">
-  <h2 id="how-h">How a book gets here</h2>
-  <ol class="steps">
-    <li><strong>Find a scan.</strong> Anyone can request a volume. A maintainer checks that it is in the public domain or openly licensed, and finds a good scan at an open library.</li>
-    <li><strong>Convert and review.</strong> Volunteers' AI assistants transcribe it chapter by chapter into PreTeXt. A separate AI review compares every page with the scan, and each difference is fixed or marked.</li>
-    <li><strong>List and improve.</strong> Once a maintainer has signed off on the rights, the edition is listed. Readers' reports and human proofreading keep improving it after that.</li>
-  </ol>
-</section>
-
-<section aria-labelledby="next-h">
-  <h2 id="next-h">Up next</h2>
-  <ul class="book-list">{% for b in catalog.upNext %}{% include "book-row.njk" %}{% endfor %}</ul>
-  <p><a href="{{ '/browse/' | url }}">Browse all {{ catalog.counts.total }} volumes</a> · <a href="{{ '/wanted/' | url }}">Most wanted</a> · <a href="{{ '/queue/' | url }}">Work queue</a></p>
 </section>
 
 <section aria-labelledby="help-h" class="callout">
