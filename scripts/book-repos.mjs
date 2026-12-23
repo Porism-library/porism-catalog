@@ -9,7 +9,7 @@
 // Pages and the ruleset are also made sure of for every existing public book repository.
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw } from "./lib.mjs";
+import { ROOT, loadRaw, scanLink } from "./lib.mjs";
 import { gh, repoFiles } from "./github.mjs";
 import * as yaml from "js-yaml";
 import { skeleton, reportFormUrl } from "./book-skeleton.mjs";
@@ -27,10 +27,10 @@ export function bookRepoName(record) {
 
 // The files a new book repository starts with.  The first entry job lays out the PreTeXt
 // project itself; these say what the repository is and where its scan and survey are.
-export function seedFiles(record, survey, site) {
+export function seedFiles(record, survey, site, sources = loadRaw().sources) {
   const scan = record.scans?.[0] || {};
   const catalogUrl = `https://github.com/${site.repo}/blob/main/books/${record.id}.yml`;
-  const scanUrl = scan.provider === "internet-archive" ? `https://archive.org/details/${scan.provider_id}` : scan.link || "";
+  const scanUrl = scanLink(sources, scan) || "";
   const authors = (record.authors || []).join(", ");
   const readme = [
     `# ${record.title}`,
@@ -208,7 +208,7 @@ async function deploy(org, name, branch) {
 }
 
 async function main() {
-  const { records, site } = loadRaw();
+  const { records, site, sources } = loadRaw();
   const org = site.book_org;
   if (!org) throw new Error("site.yml has no book_org");
   const wanted = records.map((r) => r.data).filter((r) => r.survey?.done && (!only || r.id === only));
@@ -220,7 +220,7 @@ async function main() {
     const surveyFile = path.join(ROOT, "surveys", `${r.id}.yml`);
     const survey = fs.existsSync(surveyFile) ? fs.readFileSync(surveyFile, "utf8") : null;
     if (dryRun) {
-      console.log(`would ensure ${org}/${name} (${visibility}) with ${Object.keys(seedFiles(r, survey, site)).join(", ")}`);
+      console.log(`would ensure ${org}/${name} (${visibility}) with ${Object.keys(seedFiles(r, survey, site, sources)).join(", ")}`);
       continue;
     }
     let repo = await exists(org, name);
@@ -241,7 +241,7 @@ async function main() {
     // seed the repository's files belong to the people and workers editing them.
     const have = new Set(Object.keys((await repoFiles(`${org}/${name}`)) || {}));
     const added = [];
-    for (const [file, text] of Object.entries(seedFiles(r, survey, site))) {
+    for (const [file, text] of Object.entries(seedFiles(r, survey, site, sources))) {
       // The template record is true only of files this run wrote; an older repository gets it
       // from its first template sync pull request instead.
       if (file === MANIFEST && !created) continue;

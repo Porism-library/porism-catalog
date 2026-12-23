@@ -2,6 +2,7 @@
 # fetch: auto   = a worker may download through the provider's API.
 # fetch: manual = a volunteer downloads in a browser and gives the worker the file;
 #                 the worker checks it against the sha256 in the record.
+#                 For hathitrust that is the sha256 of the page images, since HathiTrust stamps each download.
 # Change this list by pull request; a maintainer reviews it (workflow Maintainer review).
 internet-archive:
   name: Internet Archive
@@ -12,7 +13,9 @@ hathitrust:
   name: HathiTrust
   fetch: manual
   item_url: "https://babel.hathitrust.org/cgi/pt?id={id}"
-  notes: Its acceptable-use policy forbids automated downloads of page images. Use it for rights codes and finding copies.
+  notes: >-
+    Its acceptable-use policy forbids automated downloads of page images. Use it when the Internet Archive has no
+    usable scan. Whole-volume PDFs can need a member library's login. Do not re-host volumes marked Google-digitized.
 google-books:
   name: Google Books
   fetch: manual
@@ -31,6 +34,7 @@ cornell-math:
   name: Cornell Historical Math Monographs
   fetch: manual
   item_url: "https://ecommons.cornell.edu/handle/{id}"
+  notes: Served through HathiTrust since March 2019. Record those copies under hathitrust.
 michigan-hmc:
   name: University of Michigan Historical Math Collection
   fetch: manual

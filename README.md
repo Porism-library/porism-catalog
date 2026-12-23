@@ -229,7 +229,14 @@ Future ideas, small and large, are collected in [ROADMAP.md](ROADMAP.md). Sugges
 From the catalog plan, all marked decided except licenses: the record unit is the volume; version 1 accepts works
 in the US public domain by age (before 1931 in 2026) plus CC0, CC BY and CC BY-SA; listing follows one adversarial AI review, with human proofreading
 and verification as later badges; editions live in a shared organization; YAML records plus issues are the source of
-truth; user-provided scans go to the Internet Archive first.
+truth; scans that volunteers make themselves go to the Internet Archive first.
+
+A scan does not have to be on the Internet Archive. When the only usable scan is at HathiTrust, the record names it
+there (`provider: hathitrust`), and links go to HathiTrust. Anyone can read a public-domain volume there page by page, but
+downloading the whole PDF can need a login at a member library, so a volunteer who has access downloads it and gives it to
+their own worker (`theon add-scan`). HathiTrust passes on Google's request that page images Google digitized not be
+re-hosted or redistributed: do not upload those to the Internet Archive or commit them to a repository. The request does
+not cover text transcribed from them.
 
 Things to settle before launch: the takedown contact in `site.yml`, the organization that will hold editions, and the
 licenses (code here is MIT; catalog data is intended to be CC0).
