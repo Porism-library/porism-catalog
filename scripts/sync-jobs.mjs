@@ -317,10 +317,10 @@ if (!dryRun) {
 fs.writeFileSync(path.join(ROOT, "claims.json"), JSON.stringify(claims, null, 2));
 // What is ready, for the queue page.
 fs.writeFileSync(path.join(ROOT, "supply.json"), JSON.stringify({ ...supply, needs_person: needsPerson.map((x) => x.key) }, null, 2));
-// The jobs the records alone do not give (readers' reports, reviews), so the site's queue.json
-// lists them too.
+// The jobs the records alone do not give (readers' reports, reviews, and figures jobs, which depend
+// on each book's figures.yml), so the site's queue.json lists them too.
 fs.writeFileSync(path.join(ROOT, "figures.json"), JSON.stringify(figureStatuses, null, 2));
-fs.writeFileSync(path.join(ROOT, "extra-jobs.json"), JSON.stringify([...reportQueue, ...skillQueue, ...reviews], null, 2));
+fs.writeFileSync(path.join(ROOT, "extra-jobs.json"), JSON.stringify([...reportQueue, ...skillQueue, ...reviews, ...queue.filter((j) => j.kind === "figures" && !j.reports)], null, 2));
 console.log(`${queue.length} jobs (${reportQueue.length} from readers' reports, ${skillQueue.length} skill update(s)) and ${reviews.length} review job(s); claims.json written`);
 
 // Entries transcribed and merged in their book repository get a listing pull request

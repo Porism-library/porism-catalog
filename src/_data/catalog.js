@@ -10,7 +10,7 @@ function loadClaims() {
   const p = path.join(ROOT, "claims.json");
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
 }
-// extra-jobs.json: the jobs sync-jobs.mjs found beyond the records (readers' reports, reviews).
+// extra-jobs.json: the jobs sync-jobs.mjs found beyond the records (readers' reports, reviews, figures).
 function loadExtraJobs() {
   const p = path.join(ROOT, "extra-jobs.json");
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : [];
@@ -98,6 +98,8 @@ export default function () {
   const count = (s) => books.filter((b) => b.status === s).length;
   const backlog = loadBacklog();
   const jobs = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...loadExtraJobs(), ...buildScoutJobs(backlog, raw.records.map((r) => r.data), { cited: raw.cited })]
+    // A figures job can come from both the records and the sync: keep the first.
+    .filter((j, i, all) => all.findIndex((k) => k.job_id === j.job_id) === i)
     // The sync knows which entries are merged and only wait to be listed: they have no job.
     .filter((j) => !Object.keys(claims).length || j.job_id in claims);
   // The sync's own order is in claims.json; a local build works it out from the records.
