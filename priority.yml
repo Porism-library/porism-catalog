@@ -4,4 +4,5 @@
 keep_ready:
   books_to_survey: 10         # fewer than this, counting books in open scout pull requests: scouting moves up
   chapters_to_transcribe: 30  # fewer than this: surveys move up
+finish_partial_books_until: 2027-01-01 # before this day, entries of partly listed volumes go before new surveys; remove the line for never
 warn_when_reviews_waiting: 10 # open an issue for the maintainer at this many; 0 for never

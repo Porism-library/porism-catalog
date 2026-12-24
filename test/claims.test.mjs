@@ -73,3 +73,33 @@ test("only listed reviewers can claim a review job", async () => {
   assert.equal(claimRule(["job", "job:entry"], ["reviewer"]), null);
   assert.equal(replay(comments, new Date(at(2)), LEASE_HOURS, claimRule("entry", [])).state.by, "stranger");
 });
+
+test("a claim over the account's limit is turned down, and then nobody's replay counts it", async () => {
+  const { overLimit, turnedDown, claimLimits, CLAIM_LIMITS, LIMIT_MARKER } = await import("../scripts/claims.mjs");
+  const mine = c("ann", "Taking this.\n/claim", at(0));
+  const { state } = replay([mine], new Date(at(1)));
+  assert.equal(overLimit({ comment: mine, state, held: [1, 2] }), null);
+  const why = overLimit({ comment: mine, state, held: [1, 2, 3] });
+  assert.match(why, /#1, #2, #3/);
+  assert.equal(overLimit({ comment: mine, state, held: [1, 2, 3], reviewer: true }), null);
+  assert.equal(overLimit({ comment: c("bob", "/claim", at(0.5)), state, held: [1, 2, 3] }), null);   // refused already
+  const edited = { ...mine, body: turnedDown(mine.body, why), updated_at: at(0.1) };
+  assert.ok(edited.body.includes(LIMIT_MARKER));
+  assert.equal(replay([edited], new Date(at(1))).state.status, "open");
+  assert.equal(replay([edited, c("bob", "/claim", at(0.5))], new Date(at(1))).state.by, "bob");
+  assert.deepEqual(claimLimits({ claims: { jobs_per_account: 5, renew_for_days: "x" } }), { ...CLAIM_LIMITS, jobs_per_account: 5 });
+});
+
+test("a claim cannot be renewed after a week with nothing handed in", async () => {
+  const { overLimit, turnedDown } = await import("../scripts/claims.mjs");
+  const history = [c("ann", "/claim", at(0))];
+  for (let h = 40; h <= 200; h += 40) {
+    const next = c("ann", "/renew", at(h));
+    const { state } = replay([...history, next], new Date(at(h)));
+    const why = overLimit({ comment: next, state });
+    assert.equal(why === null, h <= 168);
+    history.push(why ? { ...next, body: turnedDown(next.body, why) } : next);
+  }
+  assert.equal(replay(history, new Date(at(207))).state.status, "claimed");
+  assert.equal(replay(history, new Date(at(209))).state.status, "open");
+});
