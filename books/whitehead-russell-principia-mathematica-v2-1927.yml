@@ -28,7 +28,7 @@ contents:
     kind: front-matter
     title: "Prefatory statement of symbolic conventions"
     pages: "vii-xxxi"
-    status: wanted
+    status: listed
   - id: part3
     kind: part
     number: "III"
@@ -50,25 +50,25 @@ contents:
     number: "*100"
     title: "Definition and elementary properties of cardinal numbers"
     pages: "13-17"
-    status: wanted
+    status: listed
   - id: star-101
     kind: chapter
     number: "*101"
     title: "On 0 and 1 and 2"
     pages: "18-22"
-    status: wanted
+    status: listed
   - id: star-102
     kind: chapter
     number: "*102"
     title: "On cardinal numbers of assigned types"
     pages: "23-34"
-    status: wanted
+    status: listed
   - id: star-103
     kind: chapter
     number: "*103"
     title: "Homogeneous cardinals"
     pages: "35-40"
-    status: wanted
+    status: listed
   - id: star-104
     kind: chapter
     number: "*104"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [part3, part3-summary, note-cardinal-correlators, part4, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, note-cardinal-correlators, part4, part5]
     review:
       tier: ai-reviewed
-      release: "018bc02"
+      release: "ea952c4"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-23"
+      date: "2026-12-24"
