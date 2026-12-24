@@ -16,6 +16,13 @@ test("a finished volume gets a review on its scan, with both links and the AI di
   for (const s of ["https://example.org/b/", "https://example.org/b/b.pdf", "https://example.org/catalog/", "AI transcribed"]) assert.ok(r.body.includes(s), s);
 });
 
+test("the main link is a bare address, first, within the part of a review the Archive shows at first", () => {
+  const { body } = reviewFor(book(), site);
+  const url = "https://example.org/b/";
+  assert.equal(body.indexOf("http"), body.indexOf(`${url}\n`));
+  assert.ok(body.indexOf(url) + url.length < 100);
+});
+
 test("no review for unfinished, draft-only or superseded editions", () => {
   assert.equal(reviewFor(book({ partial: true }), site), null);
   assert.equal(reviewFor(book({ status: "in-review" }), site), null);
@@ -33,6 +40,7 @@ test("no review on an Archive scan the edition was not made from", () => {
 test("a review already up is left alone, however the Archive wraps it", () => {
   const r = reviewFor(book(), site);
   assert.ok(upToDate(r, { reviewtitle: r.title, reviewbody: r.body.replace(/\n/g, "\r\n") + "\n" }));
+  assert.ok(upToDate(r, { reviewtitle: r.title, reviewbody: r.body.replaceAll('">', '" rel="ugc nofollow">') }));
   assert.ok(!upToDate(r, { reviewtitle: r.title, reviewbody: "older text" }));
   assert.ok(!upToDate(r, null));
 });

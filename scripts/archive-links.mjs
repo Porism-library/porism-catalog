@@ -33,18 +33,24 @@ export function reviewFor(book, site) {
   // The first scan is the one transcribed; any other is only supporting evidence.
   if (!edition || !scan || scan !== book.scans[0]) return null;
   const what = book.type === "journal-volume" ? "volume" : "book";
+  // The Archive's page shows about the first 150 characters, tags included, until a reader opens
+  // the rest, so the main link comes first.  The page turns the first address it finds into a
+  // link, even one inside an HTML link, which it breaks: so the first is a bare address, and the
+  // others are HTML.
+  const link = (url, text) => `<a href="${url}">${text}</a>`;
   const body = [
-    `There is now a free digital edition of this ${what}, made from this scan. The text is searchable, and the formulas are real math rather than pictures, so they can be enlarged, copied and read by a screen reader.`,
-    [`Read online: ${edition.html}`, ...(edition.pdf ? [`PDF: ${edition.pdf}`] : [])].join("\n"),
+    `Read it free online: ${edition.html}`,
+    `This new digital edition of the ${what} was made from this scan. The text is searchable, and the formulas are real math rather than pictures, so they can be enlarged, copied and read by a screen reader.${edition.pdf ? ` There is also a ${link(edition.pdf, "PDF")}.` : ""}`,
     `${CHECKED[edition.review.tier]}, and the edition has a "Report a problem" link for them.`,
-    `It comes from ${site.name}, a volunteer project making open editions of public-domain mathematics: ${site.url}/`,
+    `It comes from ${link(`${site.url}/`, site.name)}, a volunteer project making open editions of public-domain mathematics.`,
   ].join("\n\n");
   return { id: book.id, item: scan.provider_id, title: "Free digital edition made from this scan", body };
 }
 
-// current: our review as the Archive returns it, or null.  The Archive may trim or re-wrap text.
+// current: our review as the Archive returns it, or null.  The Archive may trim or
+// re-wrap text and add attributes to links.
 export function upToDate(review, current) {
-  const flat = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const flat = (s) => String(s || "").replace(/<a [^>]*?(href="[^"]*")[^>]*>/g, "<a $1>").replace(/\s+/g, " ").trim();
   return Boolean(current) && flat(current.reviewtitle) === flat(review.title) && flat(current.reviewbody) === flat(review.body);
 }
 
