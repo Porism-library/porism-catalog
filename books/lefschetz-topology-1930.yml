@@ -22,6 +22,76 @@ scans:
       University of California copy, digitized by Google; do not re-host its page images. It lacks printed pp. 318-319,
       which were put in from the University of Nebraska-Lincoln copy as PDF pages 334-335. Printed page n is PDF page
       n + 16. HathiTrust's page image (seq) is the PDF page up to 333, and the PDF page less 2 from 336.
+    quality: {gate: pass}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-vi"
+    status: wanted
+  - id: introduction
+    kind: chapter
+    title: "Introduction"
+    pages: "1-6"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Elementary combinatorial theory of complexes"
+    pages: "7-71"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Topological invariance of the homology characters. Generalized complexes"
+    pages: "72-114"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Manifolds and their duality theorems"
+    pages: "115-160"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Intersections of chains on a manifold"
+    pages: "161-219"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Product complexes"
+    pages: "220-243"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Transformations of manifolds, their coincidences and fixed points"
+    pages: "244-290"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Infinite complexes and their applications"
+    pages: "291-360"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Applications to analytical and algebraic varieties"
+    pages: "361-392"
+    status: wanted
+  - id: bibliography
+    kind: appendix
+    title: "Bibliography"
+    pages: "393-407"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "408-410"
+    status: wanted
 editions: []
+survey: {done: true, issue: 906}

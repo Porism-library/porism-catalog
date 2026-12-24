@@ -1,0 +1,187 @@
+book_id: lefschetz-topology-1930
+surveyed: '2026-12-24T04:25:33Z'
+made_with:
+  worker: porism-worker 2026.12.23.2322+g6e1331f
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 4.74
+  tokens:
+  minutes: 13.0
+scan:
+  provider: hathitrust
+  provider_id: uc1.b4319248
+  file: scan.pdf
+  sha256: 8398fd1c55999a53da9a6115a124f2057f8c7bc76a537514f294da4d2355f4d8
+  bytes: 32658441
+  url:
+ocr:
+  prose_pages: 417
+  median_prose_confidence: 95.0
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 416 of 420
+    page_numbers_not_found:
+      - 7
+      - 8
+      - 16
+      - 335
+    conventions: 11
+    conventions_unsettled: 0
+    html_chunking: 2
+    entries: 12
+    figures: 16
+    uncertain: 3
+  warnings:
+    - PDF pages 13-16 between preface and introduction belong to no entry
+pdf_pages: 432
+title_page: 7
+contents_pages: [13, 14, 15]
+page_map:
+  # PDF 1-6: front cover, endpapers and blank leaves (no segment).
+  # PDF 7 (title, i) and 8 (verso, ii) carry no printed number; PDF 9 prints iii; PDF 16 (x) is blank.
+  - {pdf_first: 7, pdf_last: 16, printed_first: "i", style: roman}
+  # Printed page n = PDF page n + 16 throughout, including the two inserted pages (PDF 334-335 = pp. 318-319).
+  - {pdf_first: 17, pdf_last: 426, printed_first: "1", style: arabic}
+  # PDF 427-428: blank leaves; PDF 429-432: endpaper, library date slip, back cover (no segment).
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-vi"
+    pdf_pages: "9-12"
+    note: "Signed Princeton, N. J., April 1930. Table of contents (pp. vii-ix, PDF 13-15) follows and is not an entry; p. x (PDF 16) is blank."
+  - id: introduction
+    kind: chapter
+    title: "Introduction"
+    pages: "1-6"
+    pdf_pages: "17-22"
+    note: "Unnumbered chapter; articles numbered 1-8, no sections."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Elementary combinatorial theory of complexes"
+    pages: "7-71"
+    pdf_pages: "23-87"
+    note: "Sections § 1-§ 7."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Topological invariance of the homology characters. Generalized complexes"
+    pages: "72-114"
+    pdf_pages: "88-130"
+    note: "The contents gives the title as 'Topological invariance of the homology characters'; the heading adds 'Generalized complexes'. Sections § 1-§ 8."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Manifolds and their duality theorems"
+    pages: "115-160"
+    pdf_pages: "131-176"
+    note: "Chapter heading and introduction on p. 115; the contents lists § 1 at p. 116. Sections § 1-§ 4."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Intersections of chains on a manifold"
+    pages: "161-219"
+    pdf_pages: "177-235"
+    note: "Chapter heading and introduction on p. 161; the contents lists § 1 at p. 162. Sections § 1-§ 7."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Product complexes"
+    pages: "220-243"
+    pdf_pages: "236-259"
+    note: "Sections § 1-§ 3."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Transformations of manifolds, their coincidences and fixed points"
+    pages: "244-290"
+    pdf_pages: "260-306"
+    note: "Chapter heading and introduction on p. 244; the contents lists § 1 at p. 245. Sections § 1-§ 7."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Infinite complexes and their applications"
+    pages: "291-360"
+    pdf_pages: "307-376"
+    note: "Chapter heading and introduction on p. 291; the contents lists § 1 at p. 292. Sections § 1-§ 6. Pp. 318-319 (PDF 334-335) come from another copy."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Applications to analytical and algebraic varieties"
+    pages: "361-392"
+    pdf_pages: "377-408"
+    note: "Chapter heading and introduction on p. 361; the contents lists § 1 at p. 362. Sections § 1-§ 4."
+  - id: bibliography
+    kind: appendix
+    title: "Bibliography"
+    pages: "393-407"
+    pdf_pages: "409-423"
+    note: "Alphabetical by author; each author's works numbered 1, 2, ...; cited in the text as Author [n]."
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "408-410"
+    pdf_pages: "424-426"
+    note: "Two columns."
+notation:
+  - "Each chapter is divided into sections headed '§ 1. Title' (§ 1, § 2, ... restarting in each chapter), with titles in capitals and small capitals. Inside a chapter the paragraphs (articles) are numbered 1., 2., ... straight through all its sections and restart in each chapter; the Introduction has articles 1-8."
+  - "Cross-references: 'No. 6' or '(No. 6)' for an article of the same chapter; 'Ch. II, No. 50' for another chapter; sections as '§ 3', 'Ch. VII § 4', '§§ 1-3'."
+  - "Displayed equations are numbered (1), (2), ... at the left margin, restarting in each chapter; variants carry letters or primes: (18a), (25'), (36'). Cited as '(7)' or 'formula (22)'."
+  - "Bibliography citations: author's name followed by a number in square brackets, Veblen [5], Alexandroff [6, 7, 8, 10], Lefschetz [12, 14]; own papers as 'our paper [8]'."
+  - "Enunciations: THEOREM, LEMMA, COROLLARY, REMARK, DEFINITION, ASSUMPTIONS, EXAMPLE in capitals and small capitals, often numbered with roman numerals (Theorem I, Lemma II); statements of theorems in italics. Bold run-in headings for some articles ('35. Definition of circuits.')."
+  - "Footnotes are marked with an asterisk (*), e.g. PDF 17, 23."
+  - "Dimension is shown by a subscript throughout: K_n, E_p, \\sigma_n, S_n, C_p, \\Gamma_p; cells are indexed by superscripts, E_p^i, A^0 A^1 ... A^n."
+  - "Set notation (footnote p. 1, PDF 17): A + B sum (union), A - B complement, A \\cdot B intersection; A \\supset B, B \\subset A for subset, and the same \\subset sign is used for membership of a point (x \\subset A, PDF 18). Negation by a stroke through the sign (\\not\\subset, \\neq)."
+  - "Boundary relations use Alexander's arrow: \\sigma_n \\to \\sum \\eta_i \\sigma_{n-1}^i (PDF 31). Homology \\sim, homology with division \\approx (PDF 49); 'mod L', 'mod m', 'mod (L, m)', 'on K'."
+  - "Minus signs are printed as long dashes (p+q—n, PDF 177); transcribe as an ordinary minus."
+  - "Fraktur for moduli of chains and spaces (\\mathfrak{M}, \\mathfrak{M}^0, \\mathfrak{R}); script \\mathcal{A} in Ch. V-VI; bold italic letters (Latin and Greek) for matrices: \\boldsymbol{a}, \\boldsymbol{\\alpha}, \\boldsymbol{\\eta}, \\boldsymbol{g}; bold 0 for zero blocks. Matrices are set between double bars \\| \\|, determinants between single bars."
+  - "Steinitz product sign \\times (X \\times Y, Ch. V); Kronecker index written (C_p \\cdot C_{n-p}); intersection of chains C_p \\cdot C_q."
+  - "Language: American English of 1930. Keep 'coördinates' (diaeresis), 'practise', 'metrisable', 'analysis situs', 'imbedded' as printed."
+  - "Tables: small tables on PDF 154, 285, 286 and block-matrix schemes on PDF 164, 165, 194; transcribe as tables, not figures."
+conventions:
+  - {glyphs: "⊂ (subset and membership)", rule: "The text sets ⊂ with its lower horn drawn out to the right, a single stroke with no separate bar; the footnote on PDF 17 has a plain ⊂. Both are the one sign \\subset, used for inclusion and for membership of a point (x ⊂ A). Not \\subseteq, not \\in.", latex: '\subset', reference_pdf_pages: [17, 18], settled: true, crops: [{pdf_page: 18, box: [460, 422, 100, 40], shows: 'N^x \subset A'}, {pdf_page: 17, box: [160, 1093, 140, 30], shows: 'A \supset B, or B \subset A'}]}
+  - {glyphs: "o / σ", rule: "σ (simplex) is a bold-looking italic with a flat stroke to the right at the top and always carries a dimension subscript; the roman o of the prose is round with no stroke.", latex: 'o, \sigma', reference_pdf_pages: [31], settled: true, crops: [{pdf_page: 31, box: [505, 552, 80, 26], shows: 'of \sigma_n'}]}
+  - {glyphs: "ε (rounded)", rule: "The book's epsilon is the rounded, open ε (like a reversed 3), for ε = ±1 and for small distances; write \\varepsilon. The book uses ⊂, not ∈, for membership, so no ∈ occurs.", latex: '\varepsilon', reference_pdf_pages: [31], settled: true, crops: [{pdf_page: 31, box: [560, 640, 125, 40], shows: '\varepsilon = \pm 1'}]}
+  - {glyphs: "∼ / ≈", rule: "∼ is a single wave (homology); ≈ is two waves stacked (homology with division, 'x ≈ 0' = x is a zero-divisor or ∼ 0, defined Ch. I No. 25).", latex: '\sim, \approx', reference_pdf_pages: [49], settled: true, crops: [{pdf_page: 49, box: [392, 788, 56, 26], shows: 'x \sim 0'}, {pdf_page: 49, box: [482, 763, 62, 26], shows: 'x \approx 0'}]}
+  - {glyphs: "Fraktur M, R", rule: "Fraktur capitals for moduli of chains (𝔐, 𝔐^0) and for the space (ℜ); write \\mathfrak.", latex: '\mathfrak{M}, \mathfrak{R}', reference_pdf_pages: [18, 50], settled: true, crops: [{pdf_page: 50, box: [185, 156, 170, 34], shows: 'R(\mathfrak{M}) \bmod \mathfrak{M}^0'}, {pdf_page: 18, box: [446, 402, 36, 32], shows: '\mathfrak{R}'}]}
+  - {glyphs: "Fraktur H (Hilbert parallelotope)", rule: "The letter for the Hilbert parallelotope (Ch. VII § 4) has a curl at the top left and its right stroke descends below the line, the shape of Fraktur H rather than Fraktur P (whose left stem descends).", latex: '\mathfrak{H}', reference_pdf_pages: [339, 340], settled: true, crops: [{pdf_page: 340, box: [395, 398, 80, 40], shows: '\mathfrak{H}'}]}
+  - {glyphs: "bold matrix letters / italic letters", rule: "Matrices are set in heavy bold slanted letters, sans-serif in look (x a y, b, α, η, g), clearly heavier than the ordinary italic of chains and cycles (a_{n-p}, b_p). Write \\boldsymbol{...}. The bold y of Ch. I § 3 has a straight descender and is Latin y, not γ.", latex: '\boldsymbol{a}, \boldsymbol{\alpha}', reference_pdf_pages: [42, 283], settled: true, crops: [{pdf_page: 42, box: [358, 222, 60, 34], shows: '\boldsymbol{x}\boldsymbol{a}\boldsymbol{y}'}, {pdf_page: 42, box: [575, 378, 150, 32], shows: '\boldsymbol{\beta} = \boldsymbol{y}^{-1}\boldsymbol{b}'}, {pdf_page: 283, box: [298, 468, 275, 30], shows: '(-1)^{(n+1)p}\boldsymbol{\alpha}^p\boldsymbol{\eta}^{n-p} = \boldsymbol{g}^p'}, {pdf_page: 283, box: [660, 184, 110, 30], shows: 'a_{n-p}\times b''_p'}]}
+  - {glyphs: "script A", rule: "A slanted, open-topped capital like a Λ with a hook (𝒜, 𝒜^1, 𝒜^2) for subsets of the product complex in Ch. V-VI; write \\mathcal{A}, distinct from italic A.", latex: '\mathcal{A}', reference_pdf_pages: [264], settled: true, crops: [{pdf_page: 264, box: [282, 458, 70, 30], shows: '\mathcal{A} ='}]}
+  - {glyphs: "long minus", rule: "Minus is printed as a long rule (as long as an em dash) in formulas and in subscripts; it is an ordinary minus.", latex: '-', reference_pdf_pages: [177], settled: true, crops: [{pdf_page: 177, box: [470, 523, 120, 28], shows: '(p+q-n)'}]}
+  - {glyphs: "≠ (vertical stroke) / ± / ‡", rule: 'The not-equal sign is an equals sign crossed by a vertical stroke, so it looks like ‡ or like + with two bars. It is \neq, never \pm or \ddagger.', latex: '\neq', reference_pdf_pages: [333], settled: true, crops: [{pdf_page: 333, box: [380, 160, 160, 50], shows: 't \neq 0'}]}
+  - {glyphs: "≦ (double bar)", rule: 'Less-or-equal is printed with a double bar under the <, as ≦ (e.g. the display defining the Hilbert parallelotope, PDF 339). Transcribe as \leq, not \leqq.', latex: '\leq', reference_pdf_pages: [339], settled: true, crops: [{pdf_page: 339, box: [280, 1040, 190, 70], shows: '0 \leq x_i \leq \frac{1}{i}'}]}
+html_chunking: {level: 2, reason: "chapters of 24-70 pages divided into titled sections of 5-20 pages"}
+figures:
+  - {entry: ch1, pdf_page: 28, label: "Fig. 1", caption: "Hemisphere with points P, Q and arcs (no caption beyond label)"}
+  - {entry: ch1, pdf_page: 29, label: "Fig. 2", caption: "Circle divided by arcs and circles (no caption beyond label)"}
+  - {entry: ch1, pdf_page: 62, label: "Fig. 3", caption: "Annulus (no caption beyond label)"}
+  - {entry: ch1, pdf_page: 67, label: "Fig. 4", caption: "Lettered band figures (no caption beyond label)"}
+  - {entry: ch1, pdf_page: 69, label: "Fig. 5", caption: "Star of six segments with lettered ends (no caption beyond label)"}
+  - {entry: ch1, pdf_page: 69, label: "Fig. 6", caption: "Triangulated circular disk: the projective plane, diametrically opposite boundary points identified (no caption beyond label)"}
+  - {entry: ch1, pdf_page: 75, label: "Fig. 7", caption: "Two subdivided triangles (no caption beyond label)"}
+  - {entry: ch1, pdf_page: 81, label: "Fig. 8", caption: "Star of a cell (no caption beyond label)"}
+  - {entry: ch1, pdf_page: 82, label: "Fig. 9", caption: "Elementary subdivisions of a polygon, three panels (no caption beyond label)"}
+  - {entry: ch2, pdf_page: 96, label: "Fig. 10", caption: "Deformation chain (no caption beyond label)"}
+  - {entry: ch2, pdf_page: 98, label: "Fig. 11", caption: "Two loops at a point (no caption beyond label)"}
+  - {entry: ch2, pdf_page: 100, label: "Fig. 12", caption: "Subdivided complex K_1, K_2 (no caption beyond label)"}
+  - {entry: ch3, pdf_page: 148, label: "Fig. 13", caption: "Complex and its dual (no caption beyond label)"}
+  - {entry: ch4, pdf_page: 186, label: "Fig. 14", caption: "Region with shaded band and arc AB (no caption beyond label)"}
+  - {entry: ch6, pdf_page: 265, label: "Fig. 15", caption: "Three squares with representative arcs, cases A, B, C (no caption beyond label)"}
+  - {entry: ch6, pdf_page: 281, label: "Fig. 16", caption: "Cell and projections (no caption beyond label)"}
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1-6 are the front cover, endpapers and blank leaves; PDF 427-432 blank leaves, endpaper, library date slip and back cover. Not part of the book."}
+  - {pdf_page: 9, problem: "Library call-number stamp at the top right and accession number 'M775846' under the folio iii."}
+  - {pdf_page: 117, problem: "A dark diagonal streak crosses several lines of text in mid-page; the same flaw recurs at PDF 217, 317 and 417. Read the covered symbols with care (zoom)."}
+  - {pdf_page: 217, problem: "Diagonal streak across the text, left of centre (see PDF 117)."}
+  - {pdf_page: 317, problem: "Diagonal streak across the text (see PDF 117)."}
+  - {pdf_page: 417, problem: "Diagonal streak across bibliography entries (see PDF 117)."}
+  - {pdf_page: 334, problem: "Pp. 318-319 (PDF 334-335) are missing from the scanned copy and were inserted from another copy; grey background, slightly different scale. Numbering is continuous."}
+uncertain:
+  - {pdf_page: 13, what: "The table of contents (pp. vii-ix) is not made an entry; the Introduction is entered as an unnumbered chapter rather than front matter, since it is paginated with the text and has numbered articles."}
+  - {pdf_page: 427, what: "PDF 427-428 are blank leaves after the index (would be pp. 411-412); left outside the page map."}
+  - {pdf_page: 28, what: "Figure descriptions were read from contact sheets; the figures carry only the label 'Fig. n', with no printed caption."}
+summary: "Lefschetz, Topology (AMS Colloquium Publications XII, 1930): preface, introduction, eight chapters, bibliography and index, 12 entries in all, with 16 numbered figures. The scan is clean and complete, with pp. 318-319 put in from another copy (PDF 334-335) and a recurring diagonal streak on PDF 117, 217, 317, 417; printed page n is PDF n + 16."
