@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { prioritize, readTargets, entriesPerSurvey, DEFAULTS } from "../scripts/priority.mjs";
-import { attentionReasons, planAttention, toldReasons } from "../scripts/attention.mjs";
+import { prioritize, readTargets, entriesPerSurvey, toFinish, DEFAULTS } from "../scripts/priority.mjs";
+import { attentionReasons, planAttention, toldReasons, stuckJobs, firstLine } from "../scripts/attention.mjs";
 
 const make = (kind, n, rank = 0, extra = {}) => Array.from({ length: n }, (_, i) => ({ job_id: `${kind}${rank}-${i}`, kind, rank, ...extra }));
 const order = (jobs, o) => { const s = prioritize(jobs, o); return [s, [...jobs].sort((a, b) => b.priority - a.priority).map((j) => j.step)]; };
@@ -53,7 +53,12 @@ test("scouting moves up when books run short, and proposed books count as supply
 
 test("priority.yml: bad values are named and the defaults stand in", () => {
   assert.deepEqual(readTargets({ keep_ready: { books_to_survey: 0, chapters_to_transcribe: 5 }, warn_when_reviews_waiting: 3 }),
-    { targets: { books_to_survey: 0, chapters_to_transcribe: 5, warn_when_reviews_waiting: 3 }, errors: [] });
+    { targets: { books_to_survey: 0, chapters_to_transcribe: 5, warn_when_reviews_waiting: 3 }, finishUntil: null, errors: [] });
+  const until = (day) => readTargets({ keep_ready: { books_to_survey: 1, chapters_to_transcribe: 1 }, warn_when_reviews_waiting: 3, finish_partial_books_until: day });
+  assert.equal(until("2027-01-01").finishUntil, "2027-01-01");
+  assert.equal(until(new Date("2027-01-01")).finishUntil, "2027-01-01");
+  assert.equal(until("January").finishUntil, null);
+  assert.equal(until("January").errors.length, 1);
   const bad = readTargets({ keep_ready: { books_to_survey: "ten", chapters: 5 }, warn_when_reviews_waiting: 3 });
   assert.deepEqual(bad.targets, { ...DEFAULTS, warn_when_reviews_waiting: 3 });
   assert.equal(bad.errors.length, 3);   // not a number, unknown, missing
@@ -78,4 +83,45 @@ test("one issue says what needs a person, and closes itself", () => {
   assert.match(more.comment, /#7 \(4 books\)/);
   assert.doesNotMatch(more.comment, /review\b.*wait for a review/);
   assert.deepEqual(attentionReasons({ stock: { reviews: 50, books: 20 }, targets: { ...DEFAULTS, warn_when_reviews_waiting: 0 } }, []), []);
+});
+
+test("until the date in priority.yml, partly listed volumes come before surveys and other transcription", () => {
+  const finish = toFinish([{ id: "half", partial: true }, { id: "new", partial: false }], "2027-01-01", Date.parse("2026-12-31T23:00:00Z"));
+  assert.deepEqual([...finish], ["half"]);
+  assert.equal(toFinish([{ id: "half", partial: true }], "2027-01-01", Date.parse("2027-01-01T00:00:00Z")).size, 0);
+  assert.equal(toFinish([{ id: "half", partial: true }], null).size, 0);
+  // Chapters are short here, so a survey moves up too, but not past the partial book.
+  const jobs = [...make("entry", 2, 900, { book_id: "new" }), ...make("survey", 1, 999), ...make("entry", 2, 1, { book_id: "half" }), ...make("review", 1)];
+  assert.deepEqual(order(jobs, { finish })[1], ["review", "entry-partial", "entry-partial", "survey-short", "entry", "entry"]);
+});
+
+test("a job that stays first for more than a day is reported, and so is the one behind it later", () => {
+  const start = Date.parse("2026-12-22T00:00:00Z"), hour = 3600e3;
+  const jobs = [["a", 9], ["b", 5], ["c", 5]].map(([job_id, priority]) => ({ job_id, priority, kind: "review", title: "T" }));
+  const claims = { a: { issue: 1 }, b: { issue: 3 }, c: { issue: 2 } };
+  let text = {};
+  // One sync: read the issues' notes, then write them again.
+  const sync = (h) => {
+    for (const j of jobs) delete j.first_since;
+    const out = stuckJobs(jobs, { claims, bodies: (j) => text[j.job_id], now: start + h * hour });
+    text = Object.fromEntries(jobs.map((j) => [j.job_id, firstLine(j)]));
+    return out.map((s) => s.issue);
+  };
+  assert.deepEqual(sync(0), []);
+  assert.deepEqual(sync(24), []);
+  assert.deepEqual(sync(25), [1]);
+  assert.ok(text.c && !text.b);                  // equal priority: the lower issue number is next
+  assert.deepEqual(sync(50), [1, 2]);
+  claims.a.claim = { by: "x" };                  // taken: no longer stuck, and its clock starts over
+  assert.deepEqual(sync(51), [2]);
+  assert.equal(text.a, null);
+  delete claims.a.claim;
+  assert.deepEqual(sync(52), []);
+});
+
+test("the maintainer's issue names the stuck job", () => {
+  const calm = { stock: { reviews: 1, books: 20 }, targets: DEFAULTS };
+  const [reason] = attentionReasons(calm, [], [], [{ issue: 384, since: "2026-12-22T03:35:24.000Z", title: "review job, *T*" }]);
+  assert.equal(reason.key, "stuck");
+  assert.match(reason.text, /taken it:\*\* #384 \(review job, \*T\*, first since 2026-12-22\)/);
 });

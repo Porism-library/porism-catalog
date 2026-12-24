@@ -1,16 +1,38 @@
 // One catalog issue for what no worker can do: reviews that pile up (only the accounts in
-// reviewers.yml may review) and scout pull requests that wait while books run short (only a
-// person merges them).  The sync opens it, assigned to the maintainer, when either happens, and
-// closes it when neither does.  priority.yml sets the thresholds.
+// reviewers.yml may review), scout pull requests that wait while books run short (only a
+// person merges them), and a job that stays first in the queue though every worker should take
+// it first.  The sync opens it, assigned to the maintainer, when any of these happens, and
+// closes it when none does.  priority.yml sets the thresholds of the first two.
 import { gh, ghAll } from "./github.mjs";
 
 export const ATTENTION_LABEL = "needs-attention";
 const STATE = /<!-- porism-attention: ([^>]*?) -->/;
 
-// supply: what prioritize (priority.mjs) returns.  scoutPrs: [{ number, books }].  told: the
-// reasons the open issue already gives.  The reviews reason, once given, stays until the pile is
+// The jobs that have been first in the queue, unclaimed, for more than a day.  Since when a job
+// has been first is kept in its own issue (firstLine), which the sync reads anyway.  A job found
+// stuck is then passed over, so that one behind it is noticed too.
+//   jobs: every job; claims: { job_id: { issue, claim } }; bodies: job_id => its issue's text
+// Sets `first_since` on the first job and on each stuck one.
+export const STUCK_MS = 24 * 3600 * 1000;
+const FIRST_SINCE = /<!-- porism-first-since: (\S+) -->/;
+export const firstLine = (job) => (job.first_since ? `<!-- porism-first-since: ${job.first_since} -->` : null);
+export function stuckJobs(jobs, { claims, bodies, now = Date.now() }) {
+  const issue = (j) => claims[j.job_id]?.issue ?? Infinity;
+  const stuck = [];
+  // Workers take the lowest issue number among jobs of equal priority.
+  for (const j of jobs.filter((x) => !claims[x.job_id]?.claim).sort((a, b) => b.priority - a.priority || (issue(a) - issue(b) || 0))) {
+    const since = Date.parse(FIRST_SINCE.exec(bodies(j) || "")?.[1]);
+    j.first_since = new Date(since || now).toISOString();
+    if (now - Date.parse(j.first_since) <= STUCK_MS) break;
+    stuck.push({ issue: claims[j.job_id].issue, since: j.first_since, title: `${j.kind} job, *${j.title}*${j.entry_title ? `: ${j.entry_title}` : ""}` });
+  }
+  return stuck;
+}
+
+// supply: what prioritize (priority.mjs) returns.  scoutPrs: [{ number, books }].  stuck: what
+// stuckJobs returns.  told: the reasons the open issue already gives.  The reviews reason, once given, stays until the pile is
 // down to half, so that a pile around the threshold does not open an issue every few hours.
-export function attentionReasons({ stock, targets }, scoutPrs, told = []) {
+export function attentionReasons({ stock, targets }, scoutPrs, told = [], stuck = []) {
   const out = [];
   const limit = targets.warn_when_reviews_waiting;
   if (limit > 0 && stock.reviews >= (told.includes("reviews") ? limit / 2 : limit)) {
@@ -19,6 +41,10 @@ export function attentionReasons({ stock, targets }, scoutPrs, told = []) {
   if (scoutPrs.length && stock.books < targets.books_to_survey) {
     const prs = scoutPrs.map((p) => `#${p.number} (${p.books} book${p.books === 1 ? "" : "s"})`).join(", ");
     out.push({ key: "scouts", text: `**Only ${stock.books} book${stock.books === 1 ? " is" : "s are"} left to survey, and scout pull requests wait for you:** ${prs}. Merging one is the rights sign-off for its books.` });
+  }
+  if (stuck.length) {
+    const list = stuck.map((s) => `#${s.issue} (${s.title}, first since ${s.since.slice(0, 10)})`).join("; ");
+    out.push({ key: "stuck", text: `**First in the queue for more than a day, and no worker has taken ${stuck.length === 1 ? "it" : "them"}:** ${list}. A worker's log says why it skips a job.` });
   }
   return out;
 }

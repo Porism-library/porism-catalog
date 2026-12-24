@@ -135,3 +135,16 @@ test("pull request links compare owner and repository without case", async () =>
   const { parsePr } = await import("../scripts/reviews.mjs");
   assert.deepEqual(parsePr("https://github.com/Porism-library/Annals-X/pull/43"), { owner: "porism-library", repo: "annals-x", number: 43 });
 });
+
+test("a submission that can never be merged sends its job back to the queue", async () => {
+  const { submission } = await import("../scripts/reviews.mjs");
+  const url = "https://github.com/Porism-library/some-book/pull/2", repo = "porism-library/some-book";
+  const now = Date.parse("2026-12-24T12:00:00Z");
+  const at = (o, u = url) => submission({ url: u, repo, now, pr: o }).state;
+  assert.equal(at({ state: "open" }), "open");
+  assert.equal(at({ state: "closed", merged: true, closed_at: "2026-12-20T00:00:00Z" }), "wait");
+  assert.equal(at({ state: "closed", merged: false, closed_at: "2026-12-24T11:30:00Z" }), "wait");
+  assert.equal(at({ state: "closed", merged: false, closed_at: "2026-12-24T10:00:00Z" }), "reopen");
+  assert.equal(at(null), "reopen");
+  assert.equal(at({ state: "open" }, "https://github.com/ann/some-book/pull/2"), "reopen");
+});

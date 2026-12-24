@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff, newestThatFit, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
 import { buildScoutJobs, loadBacklog } from "../../scripts/backlog.mjs";
-import { prioritize, readTargets, entriesPerSurvey } from "../../scripts/priority.mjs";
+import { prioritize, readTargets, entriesPerSurvey, toFinish } from "../../scripts/priority.mjs";
+import { claimLimits } from "../../scripts/claims.mjs";
 import { figurePhrase, figureLine } from "../../scripts/figures.mjs";
 
 // claims.json is written by scripts/sync-jobs.mjs in CI; a local build has none.
@@ -103,7 +104,8 @@ export default function () {
     // The sync knows which entries are merged and only wait to be listed: they have no job.
     .filter((j) => !Object.keys(claims).length || j.job_id in claims);
   // The sync's own order is in claims.json; a local build works it out from the records.
-  prioritize(jobs, { claims, targets: readTargets(raw.priority).targets, perSurvey: entriesPerSurvey(books) });
+  const { targets, finishUntil } = readTargets(raw.priority);
+  prioritize(jobs, { claims, targets, perSurvey: entriesPerSurvey(books), finish: toFinish(books, finishUntil) });
   const queue = jobs
     .map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }))
     .sort((a, b) => b.priority - a.priority); // stable: equal priorities keep their order
@@ -124,6 +126,7 @@ export default function () {
     records: raw.records.map(({ data }) => data),
     queue,
     supply: loadSupply(),
+    claimLimits: claimLimits(raw.site),
     queueOpen: queue.filter((j) => !j.claim).length,
     backlogCounts: Object.fromEntries(["new", "proposed", "rejected", "duplicate"].map((s) => [s, backlog.filter((b) => b.status === s).length])),
     wanted: books
