@@ -28,7 +28,7 @@ contents:
     kind: front-matter
     title: "Prefatory statement of symbolic conventions"
     pages: "vii-xxxi"
-    status: wanted
+    status: listed
   - id: part3
     kind: part
     number: "III"
@@ -56,7 +56,7 @@ contents:
     number: "*101"
     title: "On 0 and 1 and 2"
     pages: "18-22"
-    status: wanted
+    status: listed
   - id: star-102
     kind: chapter
     number: "*102"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [part3, part3-summary, star-100, note-cardinal-correlators, part4, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, note-cardinal-correlators, part4, part5]
     review:
       tier: ai-reviewed
-      release: "1d234b1"
+      release: "ffbf86c"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-24"
