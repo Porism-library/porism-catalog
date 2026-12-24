@@ -3,8 +3,8 @@ name: Link references
 # they point to are transcribed: one pull request per book, refreshed every day
 # (scripts/link-references.mjs, with the worker's `theon xrefs`).  Runs as the organization's
 # GitHub App, which needs Contents and Pull requests write and Checks read on the book
-# repositories.  Repository variable LINK_REFERENCES_AUTOMERGE=on also merges each one when
-# its checks pass; without it a person does.
+# repositories.  It merges each one when its checks pass; repository variable
+# LINK_REFERENCES_AUTOMERGE=off leaves that to a person.
 on:
   schedule:
     - cron: "23 5 * * *"

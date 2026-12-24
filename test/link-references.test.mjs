@@ -1,6 +1,6 @@
 // The link-references run against a local git repository, a small fake GitHub API and a
 // stand-in for `theon xrefs`: opens a pull request, leaves it alone when nothing changed or a
-// person has worked on it, merges it only when asked and its checks pass, and closes it when done.
+// person has worked on it, merges it when its checks pass unless told not to, and closes it when done.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -21,7 +21,7 @@ function setup() {
   const git = (dir, ...a) => execFileSync("git", ["-C", dir, "-c", "user.name=Ann", "-c", "user.email=a@x", ...a], { encoding: "utf8" }).trim();
   const origin = path.join(tmp, "porism-library", BOOK);
   fs.mkdirSync(path.join(origin, "source/entries"), { recursive: true });
-  fs.writeFileSync(path.join(origin, ENTRY), "see TODO\n");
+  fs.writeFileSync(path.join(origin, ENTRY), "see 5<!-- XREF: ch2 -->\n");
   git(origin, "init", "-q", "-b", "main");
   git(origin, "add", ".");
   git(origin, "commit", "-q", "-m", "seed");
@@ -30,9 +30,9 @@ function setup() {
 const [, , , dir, , , report] = process.argv;
 if (process.env.GITHUB_TOKEN) throw new Error("the token leaked");
 const f = dir + "/${ENTRY}", t = fs.readFileSync(f, "utf8");
-fs.writeFileSync(f, t.replace("TODO", "LINK"));
+fs.writeFileSync(f, t.replace("5<!-- XREF: ch2 -->", process.env.BAD ? "6" : '<xref ref="ch2" text="custom">5</xref>'));
 fs.writeFileSync(report, "a report");
-console.log((t.includes("TODO") ? 1 : 0) + " link(s) made; 0 reference(s) stay as comments");
+console.log((t.includes("XREF") ? 1 : 0) + " link(s) made; 0 reference(s) stay as comments");
 `);
   const api = { pulls: [], merged: [], comments: [], checks: "success" };
   const server = http.createServer((req, res) => {
@@ -57,28 +57,30 @@ console.log((t.includes("TODO") ? 1 : 0) + " link(s) made; 0 reference(s) stay a
   const run = (extra = {}, args = []) => new Promise((resolve) => {
     execFile("node", ["scripts/link-references.mjs", "--only", BOOK, ...args], {
       cwd: ROOT, env: { ...process.env, GITHUB_API_URL: `http://127.0.0.1:${server.address().port}`, GITHUB_TOKEN: "secret", LINK_REFERENCES_GIT: tmp,
-        LINK_REFERENCES_BOT: BOT, THEON: `node ${theon}`, LINK_REFERENCES_AUTOMERGE: "", ...extra } }, (err, out, errout) => resolve(out + errout));
+        LINK_REFERENCES_BOT: BOT, THEON: `node ${theon}`, LINK_REFERENCES_AUTOMERGE: "off", ...extra } }, (err, out, errout) => resolve(out + errout));
   });
   return { tmp, origin, git, api, server, run };
 }
 
-test("one pull request per book, refreshed, merged on request, closed when done", async () => {
+test("one pull request per book, refreshed, merged when its checks pass, closed when done", async () => {
   const { tmp, origin, git, api, server, run } = setup();
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   try {
     assert.match(await run({}, ["--dry-run"]), /1 link\(s\) made/);
     assert.equal(api.pulls.length, 0);
+    assert.match(await run({ BAD: "1" }), /more than its links/);
+    assert.equal(api.pulls.length, 0);
     assert.match(await run(), /opened #7/);
-    assert.equal(git(origin, "show", `link-references:${ENTRY}`), "see LINK");
+    assert.equal(git(origin, "show", `link-references:${ENTRY}`), 'see <xref ref="ch2" text="custom">5</xref>');
     assert.match(api.pulls[0].body, /^a report/);
-    assert.equal(api.merged.length, 0);                       // merging is off unless asked for
+    assert.equal(api.merged.length, 0);                       // turned off for this run
 
     assert.match(await run(), /#7 already up to date/);
     api.checks = "failure";
-    assert.match(await run({ LINK_REFERENCES_AUTOMERGE: "on" }), /its checks failed/);
+    assert.match(await run({ LINK_REFERENCES_AUTOMERGE: "" }), /its checks failed/);
     assert.equal(api.merged.length, 0);
     api.checks = "success";
-    assert.match(await run({ LINK_REFERENCES_AUTOMERGE: "on" }), /merged porism-library/);
+    assert.match(await run({ LINK_REFERENCES_AUTOMERGE: "" }), /merged porism-library/);
     assert.deepEqual(api.merged, [git(origin, "rev-parse", "link-references")]);
 
     // Main moves on: the same pull request is refreshed on top of it.
@@ -90,7 +92,8 @@ test("one pull request per book, refreshed, merged on request, closed when done"
     // A person's commit on the branch is never overwritten.
     git(origin, "checkout", "-q", "link-references"); fs.writeFileSync(path.join(origin, ENTRY), "see THAT\n");
     git(origin, "commit", "-qam", "by hand"); git(origin, "checkout", "-q", "main");
-    assert.match(await run(), /made by a person; left alone/);
+    assert.match(await run({ LINK_REFERENCES_AUTOMERGE: "" }), /made by a person; left alone/);
+    assert.equal(api.merged.length, 1);
     assert.equal(git(origin, "show", `link-references:${ENTRY}`), "see THAT");
 
     // Merged: nothing is left to link.

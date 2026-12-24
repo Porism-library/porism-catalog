@@ -7,13 +7,15 @@
 // Needs git and `theon` (THEON: another command).  Without --dry-run also GITHUB_TOKEN, an
 // installation token of the organization App with Contents and Pull requests write and Checks
 // read on the book repositories, and LINK_REFERENCES_BOT, the App's bot login.
-// LINK_REFERENCES_AUTOMERGE=on also merges each pull request once its checks have passed.
+// Each pull request is merged once its checks have passed; LINK_REFERENCES_AUTOMERGE=off leaves
+// that to a person.  An entry that would change in more than its links stops that book.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { loadRaw } from "./lib.mjs";
 import { gh } from "./github.mjs";
+import { onlyLinksDiffer } from "./links.mjs";
 import { runsState } from "./template-sync.mjs";
 
 export const BRANCH = "link-references";
@@ -41,7 +43,7 @@ function git(dir, args, { token = false, ok = false } = {}) {
 export function prBody(report) {
   const cut = report.length > MAX_REPORT ? `${report.slice(0, MAX_REPORT)}\n\n(cut short)\n` : report;
   return `${cut}\nOpened by the catalog's *Link references* workflow (\`scripts/link-references.mjs\`), which runs the worker's \`theon xrefs\`. ` +
-    "It runs again every day: this pull request is refreshed as more entries are transcribed.\n";
+    "It has checked that nothing but links differs. The workflow merges this pull request once its checks pass, unless a person has committed to it.\n";
 }
 
 // Clones the book, links what can be linked and commits it.  null when there is nothing to do.
@@ -56,6 +58,9 @@ export function prepare(org, id, dir, bot) {
   if (!changed.length) return { msg: summary, changed: false };
   const stray = changed.filter((f) => !/^source\/entries\/[a-z0-9-]+\.ptx$/.test(f));
   if (stray.length) throw new Error(`changed files other than entries: ${stray.join(", ")}`);
+  for (const f of changed) {
+    if (!onlyLinksDiffer(git(dir, ["show", `HEAD:${f}`]), fs.readFileSync(path.join(dir, f), "utf8").trim())) throw new Error(`${f} would change in more than its links`);
+  }
   const who = bot || "porism-catalog";
   git(dir, ["add", "source/entries"]);
   git(dir, ["-c", `user.name=${who}`, "-c", `user.email=${who}@users.noreply.github.com`, "commit", "-q", "-m",
@@ -151,7 +156,7 @@ async function main() {
     }
   }
   fs.rmSync(tmp, { recursive: true, force: true });
-  if (!dryRun && process.env.LINK_REFERENCES_AUTOMERGE === "on") await mergePassing(org, prs);
+  if (!dryRun && process.env.LINK_REFERENCES_AUTOMERGE !== "off") await mergePassing(org, prs);
   if (failed) process.exit(1);
 }
 
