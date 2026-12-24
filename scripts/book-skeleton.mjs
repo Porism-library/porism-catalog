@@ -111,6 +111,14 @@ const OPEN_LICENSES = {
   "cc-by": ["CC BY", "https://creativecommons.org/licenses/by/4.0/"],
   "cc-by-sa": ["CC BY-SA", "https://creativecommons.org/licenses/by-sa/4.0/"],
 };
+// Why the original is in the public domain in the United States, by the record's rights basis.
+// Every basis the schema allows needs wording here or in OPEN_LICENSES (a test checks), and a
+// book with any other basis stops with an error rather than getting the wrong wording.
+// us-not-renewed is not in the schema yet; its wording is ready for when it is.
+const PUBLIC_DOMAIN = {
+  "us-public-domain-by-age": "because its copyright there has expired",
+  "us-not-renewed": "because we found no renewal of its copyright, which United States law then required",
+};
 const SCAN_HOSTS = {
   "internet-archive": ["Internet Archive", (id) => `https://archive.org/details/${id}`],
   "hathitrust": ["HathiTrust", (id) => `https://hdl.handle.net/2027/${id}`],
@@ -139,7 +147,9 @@ export function bibinfo(record, { catalogUrl = null, webUrl = null, reportUrl = 
   });
   const checked = catalogUrl ? ` The ${link(`${catalogUrl}/books/${record.id}/`, "Porism catalog")} says how each part was checked.` : "";
   const report = reportUrl ? ` Mistakes may remain; please ${link(reportUrl, "report")} any you find.` : " Mistakes may remain.";
-  const license = OPEN_LICENSES[record.rights?.basis];
+  const basis = record.rights?.basis ?? "us-public-domain-by-age";
+  const license = OPEN_LICENSES[basis];
+  if (!license && !PUBLIC_DOMAIN[basis]) throw new Error(`${record.id}: the colophon has no wording for the rights basis ${basis}`);
   const dedication = `To the extent possible under law, the contributors to this edition dedicate whatever they added to the original to the public domain, under ${link(CC0_URL, "CC0 1.0")}.`;
   const rows = [
     ["Original", original],
@@ -148,9 +158,9 @@ export function bibinfo(record, { catalogUrl = null, webUrl = null, reportUrl = 
       + `${checked}${report} This copy was made on <today/>.`],
     ["Copyright", license
       ? `The original is available under ${link(license[1], license[0])}, and this edition is an adaptation of it.`
-      : `The original was published in ${esc(year)}. We believe that it is in the public domain in the United States, because its copyright there has expired. `
+      : `The original was published in ${esc(year)}. We believe that it is in the public domain in the United States, ${PUBLIC_DOMAIN[basis]}. `
         + "It may still be under copyright in other countries. If you are not in the United States, check the law where you are before you use or share this edition."],
-    ["Reuse", license && record.rights.basis !== "cc0"
+    ["Reuse", license && basis !== "cc0"
       ? `Whatever the contributors to this edition added is under the same license, ${link(license[1], license[0])}.`
       : `${dedication} You may copy, change and share this edition, even commercially, without asking. Credit to Porism is encouraged but not required.`],
     ["No warranty", "This edition is provided as is, without warranties of any kind. The original's authors and publisher, and the library that scanned it, have not reviewed or endorsed it."],

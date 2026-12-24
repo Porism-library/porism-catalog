@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { seedFiles, bookRepoName } from "../scripts/book-repos.mjs";
@@ -290,4 +291,14 @@ test("every book has a colophon, made from its record", async () => {
   const open = skeleton({ ...rec, rights: { basis: "cc-by-sa" } }, siteLinks(site, rec))["source/bibinfo.ptx"];
   assert.ok(open.includes("licenses/by-sa/4.0/"));
   assert.ok(!open.includes("has expired") && !open.includes("CC0"));
+});
+
+test("the colophon has wording for every rights basis, and refuses one it does not know", async () => {
+  const { bibinfo } = await import("../scripts/book-skeleton.mjs");
+  const schema = JSON.parse(fs.readFileSync(new URL("../schema/book.schema.json", import.meta.url), "utf8"));
+  const text = (basis) => bibinfo({ id: "x", title: "X", published: { year: 1940 }, rights: { basis } });
+  for (const basis of schema.properties.rights.properties.basis.enum) assert.ok(text(basis).includes("<role>Copyright</role>"), basis);
+  assert.match(text("us-not-renewed"), /we found no renewal of its copyright/);
+  assert.doesNotMatch(text("us-not-renewed"), /has expired/);
+  assert.throws(() => text("us-no-notice"), /no wording for the rights basis/);
 });
