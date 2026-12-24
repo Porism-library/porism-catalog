@@ -50,7 +50,7 @@ contents:
     number: "*100"
     title: "Definition and elementary properties of cardinal numbers"
     pages: "13-17"
-    status: wanted
+    status: listed
   - id: star-101
     kind: chapter
     number: "*101"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [part3, part3-summary, note-cardinal-correlators, part4, part5]
+    covers: [part3, part3-summary, star-100, note-cardinal-correlators, part4, part5]
     review:
       tier: ai-reviewed
-      release: "018bc02"
+      release: "1d234b1"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-23"
+      date: "2026-12-24"
