@@ -13,7 +13,8 @@ import { reviewJobs, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
 import { openListingPrs, readAllEntries, newlyListable } from "./listing.mjs";
-import { syncQuestions, answeredQuestions } from "./questions.mjs";
+import { syncQuestions, answeredQuestions, QUESTION_LABEL } from "./questions.mjs";
+import { bookIssueReader } from "./book-issues.mjs";
 import { skillJobs, LESSON_LABEL, ACCEPTED_LABEL } from "./lessons.mjs";
 import * as yaml from "js-yaml";
 
@@ -92,6 +93,10 @@ for (const i of issues) {
 // The questions of an AI review that a reviewer has answered (scripts/questions.mjs) join them, for
 // every surveyed volume.  Reports no job can settle go on the list of open questions.
 const leftForPerson = {};
+const readIssues = dryRun || !raw.site?.book_org ? undefined : await bookIssueReader({
+  org: raw.site.book_org, labels: [REPORT_LABEL, QUESTION_LABEL],
+  ids: books.filter((b) => reportRepo(b, raw.site.book_org) || (b.survey?.done && b.status !== "withdrawn")).map((b) => b.id),
+});
 async function readReports() {
   const jobs = [];
   for (const b of books) {
@@ -102,8 +107,8 @@ async function readReports() {
     const ids = b.contents.map((e) => e.id);
     let found = [], questions = [];
     try {
-      if (published) found = await ghAll(`/repos/${repo}/issues?state=open&labels=${REPORT_LABEL}`);
-      questions = await answeredQuestions({ repo, entryIds: ids, reviewers: raw.reviewers });
+      if (published) found = await readIssues(repo, REPORT_LABEL);
+      questions = await answeredQuestions({ repo, entryIds: ids, reviewers: raw.reviewers, read: readIssues });
     } catch (e) {
       if (published || !String(e.message).includes(": 404 ")) console.log(`::warning::could not read the reports in ${repo}: ${String(e.message).slice(0, 120)}`);
       continue;
@@ -341,7 +346,7 @@ if (!dryRun && process.env.BOOK_TOKEN) {
 // The questions AI reviews left in the book repositories, as one list for the maintainer.
 if (!dryRun && process.env.BOOK_TOKEN) {
   try {
-    await syncQuestions({ records: raw.records, org: raw.site?.book_org, catalog: r, person: raw.site?.rights_checker, reports: leftForPerson });
+    await syncQuestions({ records: raw.records, org: raw.site?.book_org, catalog: r, person: raw.site?.rights_checker, reports: leftForPerson, read: readIssues });
   } catch (e) {
     console.log(`::warning::list of open questions: ${String(e.message).slice(0, 200)}`);
   }

@@ -52,10 +52,13 @@ export function questionEntry(issue, entryIds) {
 }
 
 // The answered questions of one book, in the form of parsed reports (reports.mjs), for reportJobs.
-export async function answeredQuestions({ repo, entryIds, reviewers }) {
+// read: a reader of labelled issues (book-issues.mjs); without one, the repository is asked by itself.
+const restIssues = (repo, label) => ghAll(`/repos/${repo}/issues?state=open&labels=${label}`);
+
+export async function answeredQuestions({ repo, entryIds, reviewers, read = restIssues }) {
   const [owner, name] = repo.split("/");
   const out = [];
-  for (const i of await ghAll(`/repos/${repo}/issues?state=open&labels=${QUESTION_LABEL}`)) {
+  for (const i of await read(repo, QUESTION_LABEL)) {
     const entry = questionEntry(i, entryIds);
     const labels = (i.labels || []).map((l) => l.name);
     if (i.pull_request || !entry || !i.comments || labels.some((l) => l === NEEDS_PERSON || DROPPED.has(l))) continue;
@@ -111,14 +114,14 @@ export function planList(books, current, today) {
 // repositories are public, and the list then comes from the bot.  The organization App's token
 // must not read the questions: it has no Issues permission, and GitHub then leaves the issues
 // out of the answer without an error, so every question would look answered.
-export async function syncQuestions({ records, org, catalog, person, reports = {}, today = new Date().toISOString().slice(0, 10), log = console.log }) {
+export async function syncQuestions({ records, org, catalog, person, reports = {}, read = restIssues, today = new Date().toISOString().slice(0, 10), log = console.log }) {
   if (!org) return;
   const books = [];
   for (const { data: r } of records) {
     if (!r.survey?.done || r.status === "withdrawn") continue;
     let issues;
     try {
-      issues = await ghAll(`/repos/${org}/${r.id}/issues?state=open&labels=${QUESTION_LABEL}`);
+      issues = await read(`${org}/${r.id}`, QUESTION_LABEL);
     } catch (e) {
       if (String(e.message).includes(": 404 ")) continue;   // no repository yet
       throw e;   // an unread repository would look like answered questions
