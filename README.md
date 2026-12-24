@@ -49,8 +49,12 @@ not the files.
 People request volumes with the issue form. A maintainer checks the rights and adds a record.
 
 New volumes also come from the backlog, `backlog.csv`: Internet Archive texts on mathematics dated before the cutoff,
-most downloaded first, seeded by `node scripts/seed-backlog.mjs` (lending-library items are left out). The queue
-keeps up to three **scout** jobs of ten backlog items each. A worker checks each item (a free, downloadable scan;
+seeded by `node scripts/seed-backlog.mjs` (lending-library items are left out). It searches for the subject
+"mathematics", for topics such as "calculus" or "number theory", and for German, French and Italian titles and subjects,
+since many scans are not filed under "mathematics". Scouts take the first scan of each work before school books, and
+both before further copies of a work already proposed or waiting; within each step the most downloaded comes first
+(`scoutOrder` in `scripts/backlog.mjs`). The queue keeps up to three **scout** jobs of ten backlog items each.
+A worker checks each item (a free, downloadable scan;
 title page and imprint dated before the cutoff; not a later reprint, revised edition or translation), then opens one pull
 request that proposes a record for each item that qualifies and marks every item in the batch `proposed` or
 `rejected` with the reason. Merging that pull request is the approval: nothing enters the queue on its own.

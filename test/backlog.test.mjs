@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildScoutJobs, parseCsv, toCsv, validateBacklog, validateCited } from "../scripts/backlog.mjs";
+import { buildScoutJobs, isSchoolBook, parseCsv, scoutOrder, toCsv, validateBacklog, validateCited } from "../scripts/backlog.mjs";
 
 const row = (ia_id, status = "new", extra = {}) => ({ ia_id, title: "T", creator: "", year: "1900", language: "en",
   downloads: "1", status, record: "", note: "", ...extra });
@@ -52,4 +52,34 @@ test("cited.yml validation", () => {
   assert.deepEqual(validateCited([ok], backlog, [], new Set(), 1931), []);
   const errs = validateCited([{ ...ok, year: 1931, scans: ["y"] }, { ...ok, kind: "article" }], backlog, [], new Set(), 1931);
   assert.equal(errs.length, 4); // year, unknown scan, missing `in`, listed twice
+});
+
+const book = (ia_id, title, downloads, extra = {}) => row(ia_id, extra.status || "new", { title, creator: "Weber, Heinrich", downloads: String(downloads), ...extra });
+const order = (backlog, opts) => scoutOrder(backlog, opts).map((b) => b.ia_id);
+
+test("scouts take the most downloaded scan of each work first, then school books, then other copies", () => {
+  const backlog = [book("low", "Lehrbuch der Algebra", 5), book("school", "Elementary algebra for schools", 900),
+    book("high", "Lehrbuch der Algebra : kleine Ausgabe", 50), book("other", "Integral equations", 9)];
+  assert.deepEqual(order(backlog), ["high", "other", "school", "low"]);
+});
+
+test("another copy comes up only when the ones before it were turned back", () => {
+  const copies = (status) => [book("a", "Zahlentheorie", 50, { status }), book("b", "Zahlentheorie", 5), book("c", "Zahlentheorie", 4), book("d", "Mengenlehre", 1)];
+  assert.deepEqual(order(copies("rejected")), ["d", "b", "c"]);
+  assert.deepEqual(order(copies("proposed")), ["d", "b", "c"]);
+  const school = book("s", "Practical arithmetic", 99);
+  assert.deepEqual(order([...copies("rejected"), school]), ["d", "b", "s", "c"]);
+  assert.deepEqual(order([...copies("proposed"), school]), ["d", "s", "b", "c"]);
+  assert.deepEqual(order([...copies("new"), school], { known: new Set(["a"]) }), ["d", "s", "b", "c"]);
+});
+
+test("volumes of a set, other years and journals are not copies of each other", () => {
+  const backlog = [book("v1", "Lehrbuch der Algebra, vol. 1", 9), book("v2", "Lehrbuch der Algebra, vol. 2", 8), book("y", "Lehrbuch der Algebra, vol. 1", 7, { year: "1912" }),
+    book("j1", "Acta mathematica", 6), book("j2", "Acta mathematica", 5), book("s", "Practical arithmetic", 99)];
+  assert.deepEqual(order(backlog), ["v1", "v2", "y", "j1", "j2", "s"]);
+});
+
+test("school books are told by their titles", () => {
+  for (const title of ["Mental arithmetic", "Algebra for beginners", "Rechenbuch für Volksschulen", "First-year mathematics for secondary schools"]) assert.ok(isSchoolBook(row("x", "new", { title })), title);
+  for (const title of ["Grundgesetze der Arithmetik", "Theory of numbers", "Cours d'analyse de l'École polytechnique", "A course of pure mathematics"]) assert.ok(!isSchoolBook(row("x", "new", { title })), title);
 });
