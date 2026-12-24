@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read         # when the last sync began (scripts/sync-pace.mjs)
   issues: write
   pull-requests: read   # the open scout pull requests, which count as books on the way
   pages: write
@@ -15,10 +16,20 @@ concurrency:
   group: deploy
   cancel-in-progress: false
 jobs:
-  build:
+  # A sync a program asked for starts at least 10 minutes after the last one.
+  pace:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node scripts/sync-pace.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  build:
+    needs: pace
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref }}" }   # as it is now, not as it was before the wait
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
