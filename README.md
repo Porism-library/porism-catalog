@@ -327,6 +327,15 @@ variable `TEMPLATE_SYNC_AUTOMERGE` to `off` to stop merging (pull requests are s
 needs Checks read for this, besides Contents, Pull requests and Workflows write. A template change that alters book content (numbering, transcription
 rules) cannot be copied this way; it becomes re-review work for the workers.
 
+**Links between entries.** An entry is written before the entries it refers to may exist, so such a
+reference stays printed words with an `XREF` comment beside it. Every day `.github/workflows/link-references.yml`
+(`scripts/link-references.mjs`) runs the worker's `theon xrefs` on each surveyed book and opens, or refreshes,
+one pull request from the branch `link-references` that turns the comments whose target now exists into links.
+It uses no AI, changes no printed word, and leaves anything ambiguous as a comment, with the reason in the
+pull request. A person merges it; set the repository variable `LINK_REFERENCES_AUTOMERGE` to `on` to have each
+one merged once its checks pass. The workflow never overwrites a branch that a person has committed to. The
+App needs Contents and Pull requests write, and Checks read.
+
 The workflow runs as an organization-owned GitHub App, because an Action's own token cannot create
 repositories. Until the App is set up it only prints what it would do. To set it up (an organization owner,
 once):

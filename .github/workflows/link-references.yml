@@ -1,0 +1,59 @@
+name: Link references
+# Turns the references that entries could only leave as comments into links, once the entries
+# they point to are transcribed: one pull request per book, refreshed every day
+# (scripts/link-references.mjs, with the worker's `theon xrefs`).  Runs as the organization's
+# GitHub App, which needs Contents and Pull requests write and Checks read on the book
+# repositories.  Repository variable LINK_REFERENCES_AUTOMERGE=on also merges each one when
+# its checks pass; without it a person does.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only this book (record id); empty for all"
+        required: false
+      dry_run:
+        description: "Only say what could be linked"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: link-references
+  cancel-in-progress: false
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: The worker, for theon xrefs
+        run: |
+          python3 -m venv "$RUNNER_TEMP/theon"
+          "$RUNNER_TEMP/theon/bin/pip" install -q "git+https://github.com/porism-library/porism-worker"
+      - name: Only say what could be linked
+        if: vars.PORISM_APP_ID == '' || inputs.dry_run
+        run: node scripts/link-references.mjs --dry-run ${ONLY:+--only "$ONLY"}
+        env:
+          ONLY: ${{ inputs.only }}
+          THEON: ${{ runner.temp }}/theon/bin/theon
+      - id: app
+        if: vars.PORISM_APP_ID != '' && !inputs.dry_run
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
+        with:
+          app-id: ${{ vars.PORISM_APP_ID }}
+          private-key: ${{ secrets.PORISM_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+      - name: Open and refresh the pull requests
+        if: vars.PORISM_APP_ID != '' && !inputs.dry_run
+        run: node scripts/link-references.mjs ${ONLY:+--only "$ONLY"}
+        env:
+          ONLY: ${{ inputs.only }}
+          THEON: ${{ runner.temp }}/theon/bin/theon
+          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          LINK_REFERENCES_BOT: ${{ steps.app.outputs.app-slug }}[bot]
+          LINK_REFERENCES_AUTOMERGE: ${{ vars.LINK_REFERENCES_AUTOMERGE }}
