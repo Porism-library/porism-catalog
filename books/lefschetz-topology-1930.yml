@@ -32,7 +32,7 @@ contents:
     kind: front-matter
     title: "Preface"
     pages: "iii-vi"
-    status: wanted
+    status: listed
   - id: introduction
     kind: chapter
     title: "Introduction"
@@ -43,68 +43,67 @@ contents:
     number: "I"
     title: "Elementary combinatorial theory of complexes"
     pages: "7-71"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
     title: "Topological invariance of the homology characters. Generalized complexes"
     pages: "72-114"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
     title: "Manifolds and their duality theorems"
     pages: "115-160"
-    status: wanted
+    status: listed
   - id: ch4
     kind: chapter
     number: "IV"
     title: "Intersections of chains on a manifold"
     pages: "161-219"
-    status: wanted
+    status: listed
   - id: ch5
     kind: chapter
     number: "V"
     title: "Product complexes"
     pages: "220-243"
-    status: wanted
+    status: listed
   - id: ch6
     kind: chapter
     number: "VI"
     title: "Transformations of manifolds, their coincidences and fixed points"
     pages: "244-290"
-    status: wanted
+    status: listed
   - id: ch7
     kind: chapter
     number: "VII"
     title: "Infinite complexes and their applications"
     pages: "291-360"
-    status: wanted
+    status: listed
   - id: ch8
     kind: chapter
     number: "VIII"
     title: "Applications to analytical and algebraic varieties"
     pages: "361-392"
-    status: wanted
+    status: listed
   - id: bibliography
     kind: appendix
     title: "Bibliography"
     pages: "393-407"
-    status: wanted
+    status: listed
   - id: index
     kind: appendix
     title: "Index"
     pages: "408-410"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/lefschetz-topology-1930
     html: https://porism-library.github.io/lefschetz-topology-1930/
     pdf: https://porism-library.github.io/lefschetz-topology-1930/lefschetz-topology-1930.pdf
     made_with: worker
-    covers: [introduction]
+    covers: [preface, introduction, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, bibliography, index]
     review:
       tier: ai-reviewed
-      release: "e6c2d1c"
+      release: "c8f3eeb"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-24"
-survey: {done: true, issue: 906}
