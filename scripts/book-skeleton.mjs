@@ -152,7 +152,7 @@ export function bibinfo(record, { catalogUrl = null, webUrl = null, reportUrl = 
         + "It may still be under copyright in other countries. If you are not in the United States, check the law where you are before you use or share this edition."],
     ["Reuse", license && record.rights.basis !== "cc0"
       ? `Whatever the contributors to this edition added is under the same license, ${link(license[1], license[0])}.`
-      : `${dedication} You may copy, change and share this edition, even commercially, without asking. Credit to Porism is welcome but not required.`],
+      : `${dedication} You may copy, change and share this edition, even commercially, without asking. Credit to Porism is encouraged but not required.`],
     ["No warranty", "This edition is provided as is, without warranties of any kind. The original's authors and publisher, and the library that scanned it, have not reviewed or endorsed it."],
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
