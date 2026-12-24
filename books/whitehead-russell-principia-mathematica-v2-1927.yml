@@ -62,7 +62,7 @@ contents:
     number: "*102"
     title: "On cardinal numbers of assigned types"
     pages: "23-34"
-    status: wanted
+    status: listed
   - id: star-103
     kind: chapter
     number: "*103"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-103, note-cardinal-correlators, part4, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, note-cardinal-correlators, part4, part5]
     review:
       tier: ai-reviewed
-      release: "7700097"
+      release: "ea952c4"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-24"
