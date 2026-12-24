@@ -48,8 +48,9 @@ eleventyComputed:
       <li>
         <span class="badge tier-{{ ed.review.tier }}">{{ ed.tierLabel | tierBadge | safe }}</span>
         {% if ed.html %}<a href="{{ ed.html }}">Read online</a> · {% endif %}<a href="{{ ed.repo }}">Source</a>{% if ed.pdf %} · <a href="{{ ed.pdf }}">Download PDF</a>{% endif %}{% if b.reportForm and b.reportForm.startsWith(ed.repo) %} · <a href="{{ b.reportForm }}">Report a problem</a>{% endif %}
-        <span class="muted">Made with {{ ed.made_with }}{% if ed.review.release %}; review covers release {{ ed.review.release }}{% endif %}{% if ed.figures and not (b.figures and ed.made_with == "worker") %}; {{ ed.figures.redrawn }} of {{ ed.figures.count }} figures redrawn{% endif %}.</span>
-        {% if b.figures and ed.made_with == "worker" %}<br><span class="figures-line">Figures: {{ b.figures.line }}.</span>{% endif %}
+        <span class="muted">Made with {{ ed.made_with }}{% if ed.review.release and not (b.release and ed.made_with == "worker") %}; review covers release {{ ed.review.release }}{% endif %}{% if ed.figures and not (b.figures and ed.made_with == "worker") %}; {{ ed.figures.redrawn }} of {{ ed.figures.count }} figures redrawn{% endif %}.</span>
+        {% if b.release and ed.made_with == "worker" %}<span class="release-line">Reviewed release: <a href="{{ b.release.url }}">{{ b.release.tag }}</a>{% if ed.review.date %}, {{ ed.review.date }}{% endif %}{% if b.release.pdf %} (<a href="{{ b.release.pdf }}">PDF of {{ b.release.tag }}</a>, a fixed copy to cite){% endif %}. {% if b.release.changed.length %}Changed since review: {{ b.release.changed.length }} of {{ b.listedCount }} listed {{ "articles" if b.type == "journal-volume" else "entries" }} (<a href="{{ b.release.compare }}">see the changes</a>).{% else %}No listed {{ "article" if b.type == "journal-volume" else "entry" }} has changed since.{% endif %}</span>{% endif %}
+        {% if b.figures and ed.made_with == "worker" %}<span class="figures-line">Figures: {{ b.figures.line }}.</span>{% endif %}
       </li>
     {% endfor %}
     </ul>
@@ -68,7 +69,7 @@ eleventyComputed:
           <td>{% if e.number %}{{ e.number }}. {% endif %}<span lang="{{ b.language }}">{{ e.title }}</span>{% if e.authors %}<br><span data-pagefind-filter="Author">{{ e.authors | authorList }}</span>{% endif %}{% if e.note %}<br><span class="muted">{{ e.note }}</span>{% endif %}</td>
           <td>{{ e.pages }}</td>
           <td><span class="badge status-{{ e.status }}">{{ e.statusLabel }}</span></td>
-          <td>{% if e.tier %}<span class="badge tier-{{ e.tier }}">{{ catalog.tierLabel[e.tier] | tierBadge | safe }}</span>{% else %}None{% endif %}{% if b.reportForm and e.status == "listed" %}<br><a class="muted" href="{{ b.reportForm }}&amp;entry={{ e.id | urlencode }}">Report a problem</a>{% endif %}</td>
+          <td>{% if e.tier %}<span class="badge tier-{{ e.tier }}">{{ catalog.tierLabel[e.tier] | tierBadge | safe }}</span>{% else %}None{% endif %}{% if e.changed %}<br><a class="muted" href="{{ b.release.repo }}/commits/main/source/entries/{{ e.id }}.ptx">Changed since review</a>{% endif %}{% if b.reportForm and e.status == "listed" %}<br><a class="muted" href="{{ b.reportForm }}&amp;entry={{ e.id | urlencode }}">Report a problem</a>{% endif %}</td>
           {% if b.figures %}<td>{% if e.figures %}<span title="{{ e.figures.note }}" class="figures-cell{% if e.figures.waiting + e.figures.kept %} has-scans{% endif %}">{{ e.figures.phrase }}</span>{% else %}<span class="muted">None</span>{% endif %}</td>{% endif %}
         </tr>
       {% endfor %}

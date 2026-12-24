@@ -24,6 +24,13 @@ function loadFigures() {
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
 }
 
+// releases.json: each listed volume's release and what has changed since, written by sync-jobs.mjs
+// (scripts/releases.mjs).  A local build has none and shows the reviewed commit only.
+function loadReleases() {
+  const p = path.join(ROOT, "releases.json");
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
+}
+
 // supply.json: how much work is ready at each stage, written by sync-jobs.mjs.
 function loadSupply() {
   const p = path.join(ROOT, "supply.json");
@@ -45,6 +52,12 @@ function withFigures(book, status) {
     return { ...e, figures: { ...t, phrase: figurePhrase(t), note } };
   });
   return { ...book, figures, contents };
+}
+
+function withRelease(book, release) {
+  if (!release) return book;
+  const contents = book.contents.map((e) => ({ ...e, changed: release.changed.includes(e.id) }));
+  return { ...book, release: { ...release, repo: release.compare.split("/compare/")[0] }, contents };
 }
 
 // Sort titles without a leading article, as a library catalog does.
@@ -92,8 +105,9 @@ export default function () {
   const raw = loadRaw();
   const claims = loadClaims();
   const figures = loadFigures();
+  const releases = loadReleases();
   const books = raw.records
-    .map(({ data }) => withFigures(enrich(data, raw), figures[data.id]))
+    .map(({ data }) => withRelease(withFigures(enrich(data, raw), figures[data.id]), releases[data.id]))
     .map((b) => ({ ...b, sort: browseSort(b) }))
     .sort((a, b) => a.sort.title.localeCompare(b.sort.title));
   const count = (s) => books.filter((b) => b.status === s).length;

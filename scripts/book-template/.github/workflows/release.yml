@@ -1,11 +1,18 @@
-# When a version tag is pushed (v1, v1.1, ...: the catalog's listing names it as the reviewed
-# release), build the PDF and attach it to a GitHub Release of that tag.  That file never
-# changes, so it is the one to cite.
+# When a version tag is made (v1, v2, ...: the catalog tags the reviewed commit at each listing),
+# build the PDF and attach it to a GitHub Release of that tag.  That file never changes, so it
+# is the one to cite.  Run by hand, or by the catalog, it builds an existing tag that has no PDF
+# yet with the tools named here, which may be newer than the tag's own.
 name: Release
+run-name: Release ${{ inputs.tag || github.ref_name }}
 
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "An existing tag, such as v1"
+        required: true
 
 permissions:
   contents: write
@@ -13,8 +20,12 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,8 +40,13 @@ jobs:
       - name: Build the PDF
         run: |
           pretext build print
-          cp output/print/main.pdf "__BOOK_ID__-${GITHUB_REF_NAME}.pdf"
+          cp output/print/main.pdf "__BOOK_ID__-${TAG}.pdf"
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "__BOOK_ID__-${GITHUB_REF_NAME}.pdf" --title "$GITHUB_REF_NAME" --notes "Reviewed release $GITHUB_REF_NAME. The catalog record says what review it has had." --verify-tag
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "__BOOK_ID__-${TAG}.pdf"
+          else
+            gh release create "$TAG" "__BOOK_ID__-${TAG}.pdf" --title "$TAG" --notes "Reviewed release $TAG. The catalog record says what review it has had." --verify-tag
+          fi

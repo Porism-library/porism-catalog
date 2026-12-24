@@ -13,6 +13,7 @@ import { reviewJobs, reviewTarget, submission, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
 import { openListingPrs, readAllEntries, newlyListable } from "./listing.mjs";
+import { syncReleases } from "./releases.mjs";
 import { syncQuestions, answeredQuestions, QUESTION_LABEL } from "./questions.mjs";
 import { bookIssueReader } from "./book-issues.mjs";
 import { skillJobs, LESSON_LABEL, ACCEPTED_LABEL } from "./lessons.mjs";
@@ -373,6 +374,13 @@ if (!dryRun && process.env.BOOK_TOKEN) {
   } catch (e) {
     console.log(`::warning::listing pull requests: ${String(e.message).slice(0, 200)}`);
   }
+}
+
+// Each listed volume's reviewed commit is tagged and released with its PDF (scripts/releases.mjs);
+// releases.json tells the site which release that is and what has changed since.
+if (!dryRun && process.env.BOOK_TOKEN) {
+  const releases = await syncReleases({ records: raw.records, org: raw.site?.book_org, token: process.env.BOOK_TOKEN });
+  fs.writeFileSync(path.join(ROOT, "releases.json"), JSON.stringify(releases, null, 2));
 }
 
 // The questions AI reviews left in the book repositories, as one list for the maintainer.

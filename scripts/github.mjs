@@ -36,13 +36,13 @@ export async function ghAll(path, token) {
   }
 }
 
-// Every file on a repository's default branch, { path: blob sha }, in one request.  null when
+// Every file on a repository's default branch (or at ref: a tag or commit), { path: blob sha }, in one request.  null when
 // there is no such repository; {} when it has no commit yet.  Asking for files one by one used
 // up the App's hourly limit once the books had hundreds of entries.
-export async function repoFiles(repo, token) {
+export async function repoFiles(repo, token, ref = "HEAD") {
   let t;
   try {
-    t = await gh("GET", `/repos/${repo}/git/trees/HEAD?recursive=1`, undefined, token);
+    t = await gh("GET", `/repos/${repo}/git/trees/${ref}?recursive=1`, undefined, token);
   } catch (e) {
     if (String(e.message).includes(": 409 ")) return {};
     if (String(e.message).includes(": 404 ")) return null;
