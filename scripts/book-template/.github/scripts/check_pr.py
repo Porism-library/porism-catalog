@@ -176,8 +176,8 @@ def check(head, base=None, branch=None):
     if os.path.exists(main_path):
         main = read(main_path)
         for href in re.findall(r"<xi:include\b[^>]*\bhref=\"([^\"]*)\"", main):
-            if not re.fullmatch(r"entries/[a-z0-9-]+\.ptx", href):
-                errors.append(f"source/main.ptx: include of {href!r}; only entries/<id>.ptx may be included")
+            if href != "bibinfo.ptx" and not re.fullmatch(r"entries/[a-z0-9-]+\.ptx", href):
+                errors.append(f"source/main.ptx: include of {href!r}; only bibinfo.ptx and entries/<id>.ptx may be included")
         clashes = macro_clashes(macro_lines(main))
         if clashes:
             errors.append("source/main.ptx: macros defined twice with different bodies: "

@@ -1,5 +1,5 @@
 // Keeps every book repository's template files (workflows, the PR check, the issue form, the
-// XSL, project.ptx, publication.ptx, .gitignore: template.mjs MANAGED_FILES) up to date with
+// XSL, bibinfo.ptx, project.ptx, publication.ptx, .gitignore: template.mjs MANAGED_FILES) up to date with
 // the catalog's book template.  For each repository that is behind, it opens (or refreshes)
 // one pull request from the branch `template-sync`.  The book's own files are never touched, and
 // the book's settings in project.ptx and publication.ptx (web chunking, chapter section lists)
@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw } from "./lib.mjs";
 import { gh, ghAll, repoFromEnv } from "./github.mjs";
-import { skeleton, reportFormUrl } from "./book-skeleton.mjs";
+import { skeleton, siteLinks } from "./book-skeleton.mjs";
 import { chunkingLevel, sectionList, sectionNumbers } from "./book-repos.mjs";
 import { MANIFEST, MANAGED_FILES, manifestText, parseManifest, planSync, bookSettings, blobSha, pickManaged, templateHash } from "./template.mjs";
 
@@ -37,7 +37,7 @@ export function wantedFiles(record, surveyText, site, current = {}) {
   const chunking = s.chunking ?? chunkingLevel(surveyText);
   const list = s.sectionList ?? sectionList(surveyText);
   const numbers = s.sectionNumbers ?? sectionNumbers(surveyText);
-  const files = skeleton(record, { chunking, sectionList: list, sectionNumbers: numbers, reportUrl: site.book_org ? reportFormUrl(site.book_org, record) : null });
+  const files = skeleton(record, { chunking, sectionList: list, sectionNumbers: numbers, ...siteLinks(site, record) });
   return { files: pickManaged(files), settings: { chunking, sectionList: chunking === 1 ? list : "no", numbering: record.type === "journal-volume" ? "article" : "book", sectionNumbers: numbers } };
 }
 
