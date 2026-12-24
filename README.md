@@ -203,6 +203,23 @@ the likeliest reading; where the doubt could change the meaning, the page carrie
 `-reading-`; `xsl/porism-html.xsl` and `porism-latex.xsl` show it as ours, without a number.) The sync
 keeps one catalog issue listing every open question, assigned to the maintainer (`scripts/questions.mjs`).
 
+## Links from the Internet Archive
+
+`node scripts/archive-links.mjs` shows the review it would post on the Internet Archive scan behind each finished
+volume (every entry listed), linking to our edition. With `--post` it posts them, one per scan, from the project's own
+Archive account; add record ids to post only those. Running it again skips reviews that are already up and updates
+ones whose text has changed.
+
+A maintainer runs it by hand. Workers and workflows never do, so the account's keys stay on one computer. To set up:
+
+```sh
+uv tool install internetarchive
+mkdir -p ~/.config/porism && touch ~/.config/porism/ia.ini
+ia --config-file ~/.config/porism/ia.ini configure   # asks for the Porism account's email and password
+```
+
+That file holds the account's keys, readable only by you. A personal Archive sign-in, kept elsewhere, is not touched.
+
 ## Listing rules
 
 Enforced by `scripts/validate.mjs`:
