@@ -68,7 +68,7 @@ contents:
     number: "*103"
     title: "Homogeneous cardinals"
     pages: "35-40"
-    status: wanted
+    status: listed
   - id: star-104
     kind: chapter
     number: "*104"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, note-cardinal-correlators, part4, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-103, note-cardinal-correlators, part4, part5]
     review:
       tier: ai-reviewed
-      release: "ffbf86c"
+      release: "7700097"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-24"
