@@ -76,6 +76,16 @@ test("the first listing lists those entries, the volume and the edition, and nam
   assert.equal(enrich(again, raw).partial, false);
 });
 
+test("what follows the editions in a record stays, on the first listing and on later ones", () => {
+  for (const editions of ["editions: []\n", TEXT.slice(TEXT.indexOf("editions:"))]) {
+    const text = TEXT.slice(0, TEXT.indexOf("editions:")).replace(/^survey:.*\n/m, "") + editions + "survey: {done: true, issue: 906}\n";
+    const first = listedText(text, yaml.load(text), { ...opts, ids: ["ch1"] });
+    const later = listedText(first, yaml.load(first), { ...opts, release: "def5678", ids: ["ch2"] });
+    for (const out of [first, later]) assert.deepEqual(yaml.load(out).survey, { done: true, issue: 906 });
+    assert.equal(yaml.load(later).editions.length, yaml.load(first).editions.length);
+  }
+});
+
 test("the sign-off goes after evidence that runs over several lines", () => {
   for (const evidence of [
     "evidence: >-\n    Second edition, 1925.\n    Reprinted 1935.",

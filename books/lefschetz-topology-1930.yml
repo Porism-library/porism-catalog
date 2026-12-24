@@ -25,6 +25,7 @@ scans:
       which were put in from the University of Nebraska-Lincoln copy as PDF pages 334-335. Printed page n is PDF page
       n + 16. HathiTrust's page image (seq) is the PDF page up to 333, and the PDF page less 2 from 336.
     quality: {gate: pass}
+survey: {done: true, issue: 906}
 status: listed
 listed_on: "2026-12-24"
 contents:
