@@ -7,12 +7,13 @@ import { ROOT, loadRaw, enrich, buildQueue, jobBase, publicDomainCutoff } from "
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
 import { replay, claimRule, LEASE_HOURS, who } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
-import { prioritize, readTargets, entriesPerSurvey } from "./priority.mjs";
-import { openScoutPrs, currentAttention, attentionReasons, toldReasons, syncAttention } from "./attention.mjs";
-import { reviewJobs, parsePr } from "./reviews.mjs";
+import { prioritize, readTargets, entriesPerSurvey, toFinish } from "./priority.mjs";
+import { openScoutPrs, currentAttention, attentionReasons, toldReasons, syncAttention, stuckJobs, firstLine } from "./attention.mjs";
+import { reviewJobs, reviewTarget, submission, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
 import { openListingPrs, readAllEntries, newlyListable } from "./listing.mjs";
+import { syncReleases } from "./releases.mjs";
 import { syncQuestions, answeredQuestions, QUESTION_LABEL } from "./questions.mjs";
 import { bookIssueReader } from "./book-issues.mjs";
 import { skillJobs, LESSON_LABEL, ACCEPTED_LABEL } from "./lessons.mjs";
@@ -174,6 +175,10 @@ function skillBody(job) {
 }
 
 function issueBody(job) {
+  return [firstLine(job), jobBody(job)].filter(Boolean).join("\n");
+}
+
+function jobBody(job) {
   if (job.kind === "scout") return scoutBody(job);
   if (job.kind === "skill") return skillBody(job);
   const lines = [
@@ -215,20 +220,41 @@ function issueBody(job) {
   return lines.filter((l) => l !== null).join("\n");
 }
 
-// Whether a review job's pull request is still open.  BOOK_TOKEN (the organization App's
-// token) reads private book repositories.  A pull request the Action cannot read gets no
-// review job: the bot could not merge it either.
-async function prOpen(url) {
+// Where a review job's pull request stands (reviews.mjs submission).  BOOK_TOKEN (the
+// organization App's token) reads private book repositories.  A pull request the Action cannot
+// read gets no review job: the bot could not merge it either.
+async function submitted({ pr: url, repo }) {
+  if (dryRun) return { state: "open" };
+  const elsewhere = submission({ url, repo, pr: { state: "open" } });
+  if (elsewhere.state === "reopen") return elsewhere;
   const p = parsePr(url);
-  if (!p) return false;
-  if (dryRun) return true;
+  const token = process.env.BOOK_TOKEN || undefined;
   try {
-    const pr = await gh("GET", `/repos/${p.owner}/${p.repo}/pulls/${p.number}`, undefined, process.env.BOOK_TOKEN || undefined);
-    return pr.state === "open";
+    let pr = null;
+    try {
+      pr = await gh("GET", `/repos/${p.owner}/${p.repo}/pulls/${p.number}`, undefined, token);
+    } catch (e) {
+      if (!String(e.message).includes(": 404 ")) throw e;
+      await gh("GET", `/repos/${p.owner}/${p.repo}`, undefined, token);   // throws if it is the repository that cannot be read
+    }
+    return submission({ url, repo, pr });
   } catch (e) {
     console.log(`::warning::no review job for ${url}: it cannot be read (${String(e.message).slice(0, 100)})`);
-    return false;
+    return { state: "wait" };
   }
+}
+
+// Puts a job whose pull request can never be merged back in the queue.  Its issue is closed and
+// ensure() opens a new one: a submitted claim has no way back in the old one's comments, which
+// every worker replays.
+async function reopen(jobId, why) {
+  const issue = byJob.get(jobId);
+  await gh("POST", `/repos/${r.owner}/${r.repo}/issues/${issue.number}/comments`,
+    { body: `This job goes back to the queue on a new issue, because ${why}.` });
+  await gh("PATCH", `/repos/${r.owner}/${r.repo}/issues/${issue.number}`, { state: "closed", state_reason: "not_planned" });
+  byJob.delete(jobId);
+  claims[jobId] = { issue: null, claim: null };
+  console.log(`closed #${issue.number} (${jobId}), to start over: ${why}`);
 }
 
 // Reads a job's claim from its issue.
@@ -250,7 +276,11 @@ for (const job of queue) await readClaim(job);
 // merged or closed.
 const reviews = [];
 for (const job of reviewJobs(queue, claims)) {
-  if (!(await prOpen(job.pr))) continue;
+  const { state, why } = await submitted(job);
+  // Only while the sync can see which entries are merged: without the App's token, a merged
+  // entry would still look like a job to do.
+  if (state === "reopen" && process.env.BOOK_TOKEN) await reopen(reviewTarget(job.job_id).jobId, why);
+  if (state !== "open") continue;
   reviews.push(job);
   await readClaim(job);
 }
@@ -266,13 +296,16 @@ if (!dryRun) {
   }
 }
 const all = [...queue, ...reviews];
+const { targets, finishUntil } = readTargets(raw.priority);
 const supply = prioritize(all, {
-  claims, targets: readTargets(raw.priority).targets, perSurvey: entriesPerSurvey(books),
+  claims, targets, perSurvey: entriesPerSurvey(books), finish: toFinish(books, finishUntil),
   proposed: scoutPrs.reduce((n, p) => n + p.books, 0),
 });
 all.sort((a, b) => b.priority - a.priority);
 console.log(`ready: ${supply.stock.books} book(s) to survey (and ${supply.stock.proposed} proposed), ${supply.stock.chapters} to transcribe, ${supply.stock.reviews} to review; `
   + `moved up: ${supply.raised.surveys} survey(s), ${supply.raised.scouts} scout batch(es)`);
+
+const stuck = dryRun ? [] : stuckJobs(all, { claims, bodies: (j) => byJob.get(j.job_id)?.body });
 
 // Opens a job's issue, or keeps its text and priority current.
 const wanted = new Set(all.map((j) => j.job_id));
@@ -308,11 +341,11 @@ for (const [jobId, issue] of byJob) {
 }
 
 // Work that piles up where only a person can clear it (scripts/attention.mjs).
-let needsPerson = attentionReasons(supply, scoutPrs);
+let needsPerson = attentionReasons(supply, scoutPrs, [], stuck);
 if (!dryRun) {
   try {
     const current = await currentAttention(r);
-    needsPerson = attentionReasons(supply, scoutPrs, toldReasons(current));
+    needsPerson = attentionReasons(supply, scoutPrs, toldReasons(current), stuck);
     await syncAttention({ catalog: r, person: raw.site?.rights_checker, reasons: needsPerson, current });
   } catch (e) {
     console.log(`::warning::issue for what needs a person: ${String(e.message).slice(0, 200)}`);
@@ -341,6 +374,13 @@ if (!dryRun && process.env.BOOK_TOKEN) {
   } catch (e) {
     console.log(`::warning::listing pull requests: ${String(e.message).slice(0, 200)}`);
   }
+}
+
+// Each listed volume's reviewed commit is tagged and released with its PDF (scripts/releases.mjs);
+// releases.json tells the site which release that is and what has changed since.
+if (!dryRun && process.env.BOOK_TOKEN) {
+  const releases = await syncReleases({ records: raw.records, org: raw.site?.book_org, token: process.env.BOOK_TOKEN });
+  fs.writeFileSync(path.join(ROOT, "releases.json"), JSON.stringify(releases, null, 2));
 }
 
 // The questions AI reviews left in the book repositories, as one list for the maintainer.

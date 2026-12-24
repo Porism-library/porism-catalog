@@ -102,6 +102,43 @@ export function replay(comments, now = new Date(), leaseHours = LEASE_HOURS, can
   return { state, log };
 }
 
+// How many jobs one account may hold at once, and for how long it may renew a claim without
+// handing anything in.  site.yml `claims` sets them; a missing or unusable number falls back to these.
+export const CLAIM_LIMITS = { jobs_per_account: 3, jobs_per_reviewer: 10, renew_for_days: 7 };
+
+export function claimLimits(site) {
+  const out = { ...CLAIM_LIMITS };
+  for (const k of Object.keys(out)) if (Number.isInteger(site?.claims?.[k]) && site.claims[k] > 0) out[k] = site.claims[k];
+  return out;
+}
+
+// Whether a command that replay() accepted goes over a limit: the reason to turn it down, or null.
+//   comment   the comment that gave the command
+//   state     the job's claim state, that comment included
+//   held      the issue numbers of the account's other live claims made before this one (a /claim only)
+export function overLimit({ comment, state, held = [], limits = CLAIM_LIMITS, reviewer = false }) {
+  const verb = parseCommand(comment.body)?.verb;
+  if (state.status !== "claimed" || state.by !== comment.user) return null;
+  const at = commandTime(comment);
+  if (verb === "claim" && state.since === at) {
+    const most = reviewer ? limits.jobs_per_reviewer : limits.jobs_per_account;
+    if (held.length < most) return null;
+    return `This account already holds ${held.length} jobs (${held.map((n) => `#${n}`).join(", ")}), and ${most} is the most `
+      + "it may hold at once. Hand one in or `/release` it, then claim this one again.";
+  }
+  if (verb === "renew" && Date.parse(at) - Date.parse(state.since) > limits.renew_for_days * 24 * HOUR) {
+    return `This job was claimed more than ${limits.renew_for_days} days ago with nothing handed in, so the claim can no longer be renewed. `
+      + `It ends at ${state.expires}, unless the work is handed in with \`/submit\` before then.`;
+  }
+  return null;
+}
+
+// A turned-down command stays in its comment, quoted, with the reason below it.  The quote no
+// longer reads as a command, so every replay of the comments, a worker's included, passes over
+// it, and the comments remain the only record of who holds what.  Workers look for the marker.
+export const LIMIT_MARKER = "<!-- porism-claim-limit -->";
+export const turnedDown = (body, why) => [...body.trim().split("\n").map((l) => `> ${l}`), "", LIMIT_MARKER, `**Not counted.** ${why}`].join("\n");
+
 // A GitHub login as a profile link, not an @-mention: the bot's routine comments (claim status,
 // review job bodies, "Merged") must not email the people they name.  Comments that need someone
 // to act still @-mention them.

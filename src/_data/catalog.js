@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff, newestThatFit, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
 import { buildScoutJobs, loadBacklog } from "../../scripts/backlog.mjs";
-import { prioritize, readTargets, entriesPerSurvey } from "../../scripts/priority.mjs";
+import { prioritize, readTargets, entriesPerSurvey, toFinish } from "../../scripts/priority.mjs";
+import { claimLimits } from "../../scripts/claims.mjs";
 import { figurePhrase, figureLine } from "../../scripts/figures.mjs";
 
 // claims.json is written by scripts/sync-jobs.mjs in CI; a local build has none.
@@ -20,6 +21,13 @@ function loadExtraJobs() {
 // (scripts/figures.mjs figureStatus).  A local build has none and shows no figure status.
 function loadFigures() {
   const p = path.join(ROOT, "figures.json");
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
+}
+
+// releases.json: each listed volume's release and what has changed since, written by sync-jobs.mjs
+// (scripts/releases.mjs).  A local build has none and shows the reviewed commit only.
+function loadReleases() {
+  const p = path.join(ROOT, "releases.json");
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
 }
 
@@ -44,6 +52,12 @@ function withFigures(book, status) {
     return { ...e, figures: { ...t, phrase: figurePhrase(t), note } };
   });
   return { ...book, figures, contents };
+}
+
+function withRelease(book, release) {
+  if (!release) return book;
+  const contents = book.contents.map((e) => ({ ...e, changed: release.changed.includes(e.id) }));
+  return { ...book, release: { ...release, repo: release.compare.split("/compare/")[0] }, contents };
 }
 
 // Sort titles without a leading article, as a library catalog does.
@@ -91,8 +105,9 @@ export default function () {
   const raw = loadRaw();
   const claims = loadClaims();
   const figures = loadFigures();
+  const releases = loadReleases();
   const books = raw.records
-    .map(({ data }) => withFigures(enrich(data, raw), figures[data.id]))
+    .map(({ data }) => withRelease(withFigures(enrich(data, raw), figures[data.id]), releases[data.id]))
     .map((b) => ({ ...b, sort: browseSort(b) }))
     .sort((a, b) => a.sort.title.localeCompare(b.sort.title));
   const count = (s) => books.filter((b) => b.status === s).length;
@@ -103,7 +118,8 @@ export default function () {
     // The sync knows which entries are merged and only wait to be listed: they have no job.
     .filter((j) => !Object.keys(claims).length || j.job_id in claims);
   // The sync's own order is in claims.json; a local build works it out from the records.
-  prioritize(jobs, { claims, targets: readTargets(raw.priority).targets, perSurvey: entriesPerSurvey(books) });
+  const { targets, finishUntil } = readTargets(raw.priority);
+  prioritize(jobs, { claims, targets, perSurvey: entriesPerSurvey(books), finish: toFinish(books, finishUntil) });
   const queue = jobs
     .map((j) => ({ claim: null, issue: null, ...j, ...(claims[j.job_id] || {}) }))
     .sort((a, b) => b.priority - a.priority); // stable: equal priorities keep their order
@@ -124,6 +140,7 @@ export default function () {
     records: raw.records.map(({ data }) => data),
     queue,
     supply: loadSupply(),
+    claimLimits: claimLimits(raw.site),
     queueOpen: queue.filter((j) => !j.claim).length,
     backlogCounts: Object.fromEntries(["new", "proposed", "rejected", "duplicate"].map((s) => [s, backlog.filter((b) => b.status === s).length])),
     wanted: books

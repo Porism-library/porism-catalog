@@ -14,7 +14,7 @@ permalink: /contribute/
   <li><strong>Windows:</strong> set up Ubuntu first, as below. The worker runs inside it.</li>
 </ul>
 <h3 id="windows">On Windows</h3>
-<p>The worker needs WSL2, Microsoft's own way to run Linux inside Windows 10 or 11, in order to run the AI safely in a sandbox. You need administrator rights once, so a computer managed by your university may not allow it.</p>
+<p>The worker needs WSL2, Microsoft's own way to run Linux inside Windows 10 or 11, because the <a href="#safety">sandbox</a> for the AI's commands doesn't work on Windows itself. You need administrator rights once, so a computer managed by your university may not allow it.</p>
 <ol>
   <li>Open PowerShell as administrator, run <code>wsl --install -d Ubuntu</code>, and restart the computer.</li>
   <li>Open <strong>Ubuntu</strong> from the Start menu and choose a user name and password. If it isn't in the Start menu, open PowerShell and run <code>wsl -d Ubuntu --cd ~</code>, which opens the same thing. If that says there is no such distribution, the first step only got as far as WSL itself: run <code>wsl --install -d Ubuntu</code> once more. Do everything from here on in the Ubuntu window, not at the PowerShell prompt.</li>
@@ -28,12 +28,17 @@ curl -fsSL https://claude.ai/install.sh | bash</code></pre></li>
 <p>These steps are tested on a Windows machine automatically, up to the logins, but nobody has told us yet of a whole job done this way. If you do one, please <a href="https://github.com/porism-library/porism-worker/issues/new?title=Windows%20(WSL2)%20report&amp;body=Windows%20version%3A%0AUbuntu%20version%20in%20WSL2%3A%0AOutput%20of%20%60theon%20doctor%60%3A%0A%0AWhat%20worked%20and%20what%20didn%27t%3A%0A">tell us how it went</a>.</p>
 <h3 id="run">Install and start the worker</h3>
 <p>On every system:</p>
-<pre><code>uv tool install git+https://github.com/porism-library/porism-worker
+<pre><code>uv tool install git+{{ worker.repo }}{% if worker.tag %}@{{ worker.tag }}{% endif %}
 theon doctor                 # checks your tools and logins
 theon setup                  # gets pdf-to-pretext and PreTeXt
 theon work --once --dry-run  # a trial run: no claim, no pull request
 theon work --loop            # keep taking jobs until you stop it</code></pre>
-<p>Scans are downloaded by the worker, not the AI, and only from approved libraries. The AI runs sandboxed, with no network and no GitHub access. Details, options and limits are in the <a href="https://github.com/porism-library/porism-worker#readme">worker's README</a>.</p>
+<p>Transcribing needs a strong model: Claude Opus 5.5 or later, or GPT-6.1 Sol or later with Codex. If your plan starts Claude Code on a lighter one, the worker says so before it takes a job; add <code>--model opus</code> to both <code>theon work</code> lines.</p>
+<p>When a new <a href="{{ worker.repo }}/releases">release</a> of the worker is out, it tells you, with the command that installs it.</p>
+<p>Options and details are in the <a href="https://github.com/porism-library/porism-worker#readme">worker's README</a>.</p>
+<h3 id="safety">What the AI can do on your computer</h3>
+<p>The worker, not the AI, downloads the scans, only from approved libraries, and does everything on GitHub. The AI gets no web tools and is not given your GitHub login. The commands it runs are sandboxed: they can't use the network or change your files outside the job's folder.</p>
+<p><strong>These limits guard against mistakes. They are not a hard security boundary.</strong> The AI runs under your own account on your computer, not in a container or a virtual machine, and it may be able to read files outside the job's folder. A scan or other file written to trick the AI could get around the limits. If that worries you, run the worker on a computer or in a virtual machine that holds nothing private. We plan to run the AI in a container later.</p>
 
 <details class="software" id="software">
 <summary>What is this software I'm installing?</summary>
@@ -50,7 +55,7 @@ theon work --loop            # keep taking jobs until you stop it</code></pre>
 <tr><th scope="row"><a href="https://github.com/relaxng/jing-trang"><code>jing</code></a></th><td>Checks that a transcription is valid PreTeXt. On a Mac it is part of <code>jing-trang</code>.</td></tr>
 <tr><th scope="row"><a href="https://nodejs.org/"><code>node</code></a></th><td>Node.js runs JavaScript outside a browser. It typesets the mathematical labels in redrawn figures. Linux lists its installer, <code>npm</code>, separately.</td></tr>
 <tr><th scope="row"><a href="https://gitlab.gnome.org/GNOME/librsvg"><code>librsvg</code></a></th><td>Turns a redrawn figure into an image, so the AI can compare it with the scan. On Linux it is <code>librsvg2-bin</code>.</td></tr>
-<tr><th scope="row"><a href="https://github.com/containers/bubblewrap"><code>bubblewrap</code></a>, <code>socat</code></th><td><strong>[Linux and Windows]</strong> Build the sandbox the AI works in, which blocks the network and changes to files outside its job. macOS has its own.</td></tr>
+<tr><th scope="row"><a href="https://github.com/containers/bubblewrap"><code>bubblewrap</code></a>, <code>socat</code></th><td><strong>[Linux and Windows]</strong> Build the sandbox for the commands the AI runs, which blocks the network and changes to your files outside the job's folder. macOS has its own. It has <a href="#safety">limits</a>.</td></tr>
 <tr><th scope="row"><code>python3-venv</code>, <code>python3-dev</code>, <code>libcairo2-dev</code>, <code>pkg-config</code></th><td><strong>[Linux and Windows]</strong> Standard Ubuntu packages that <code>theon setup</code> needs to install its Python tools.</td></tr>
 <tr><th scope="row"><a href="https://github.com/porism-library/porism-worker"><code>theon</code></a></th><td>The Porism worker. <code>theon setup</code> also downloads <a href="https://pretextbook.org/">PreTeXt</a> and the <a href="#skills">skills</a> the AI follows.</td></tr>
 </tbody>

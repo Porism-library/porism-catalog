@@ -71,12 +71,13 @@ workers take the highest first, whatever the kind of job:
 
 | Priority | Jobs |
 | --- | --- |
-| 5000 | Accepted skill lessons |
-| 4000 to 4999 | Readers' reports on listed editions, answered questions, and the reviews of their fixes |
-| 3000 to 3999 | Reviews of submitted entries |
+| 6000 | Accepted skill lessons |
+| 5000 to 5999 | Readers' reports on listed editions, answered questions, and the reviews of their fixes |
+| 4000 to 4999 | Reviews of submitted entries |
+| 3000 to 3999 | Transcription of partly listed volumes, before the day set by `finish_partial_books_until` |
 | 2000 to 2999 | Surveys, as many as it takes to fill the gap, while fewer than `chapters_to_transcribe` chapters are ready |
 | 1000 to 1999 | Scout batches, as many as it takes to fill the gap, while fewer than `books_to_survey` books are ready |
-| 0 to 999 | Transcription |
+| 0 to 999 | Other transcription |
 | -2000 to -1001 | Other surveys |
 | -3000 to -2001 | Figures |
 | -4000 to -3001 | Other scout batches |
@@ -86,7 +87,9 @@ claimed. Books in open scout pull requests count as ready to survey, since more 
 for a person.
 
 What no worker can clear is said in one issue, "Needs a person", assigned to the maintainer (`scripts/attention.mjs`): when
-`warn_when_reviews_waiting` reviews wait, or when books run short while scout pull requests are open. It closes itself.
+`warn_when_reviews_waiting` reviews wait, when books run short while scout pull requests are open, or when a job stays
+first in the queue, unclaimed, for more than a day. It closes itself. (Each sync notes in the first job's issue since when
+it has been first: `<!-- porism-first-since: ... -->`.)
 
 `scripts/sync-jobs.mjs` runs on every push to `main` and hourly. It opens one issue (label `job`) for every job in the
 queue, closes issues whose job has left the queue, and records each job's claim for `queue.json`.
@@ -95,11 +98,18 @@ Workers claim jobs by commenting on the job's issue: `/claim`, `/renew` (at leas
 `/submit <pull request link>`. `scripts/claim-bot.mjs` replays the whole comment history on every comment, so the
 first claim in comment order always wins, and keeps one status comment naming the holder. A lease lasts 48 hours.
 
+One account may hold 3 jobs at once (10 for the accounts in `reviewers.yml`), not counting those handed in, and may renew
+a claim for 7 days; `claims` in `site.yml` sets the numbers. The bot turns down a command over a limit by quoting it in
+its own comment with the reason, so that it no longer reads as a command to anyone who replays the history. Several
+claims made in the same few seconds can slip past the limit, since each is checked by a run of its own.
+
 ### Review jobs and the merge
 
 An entry job ends when its worker comments `/submit` with the entry's pull request. From then on the queue holds a
 **review job** for that pull request (`<book>/<entry>/review`, made by `sync-jobs.mjs`, which runs at once after a
-submission), until the pull request is merged or closed. Only the accounts listed in `reviewers.yml` may claim it
+submission), until the pull request is merged or closed. If the pull request was closed without being merged (more than an
+hour ago), does not exist, or is not in the volume's repository, the sync closes the entry's issue and opens a new one, so
+the job can be claimed again. Fix jobs work the same way. Only the accounts listed in `reviewers.yml` may claim it
 (anyone else's `/claim` is refused, so nobody can sit on a review job either): it reviews the transcription
 against the scan with a fresh session, corrects what it finds, pushes the corrections and the record of the review
 (`transcription/review/<entry>.yml`), and comments `/submit` with the pull request on the review job. A reviewer who
@@ -224,6 +234,16 @@ ia --config-file ~/.config/porism/ia.ini configure   # asks for the Porism accou
 
 That file holds the account's keys, readable only by you. A personal Archive sign-in, kept elsewhere, is not touched.
 
+## Releases
+
+Each listing names the commit of the book's repository that its review covers (`review.release`). The sync tags that
+commit there, `v1` for the first listing it sees and one more for each later one, and the tag makes the book's `release.yml`
+build the PDF and attach it to a GitHub Release (`scripts/releases.mjs`). If that fails, the sync tries once more with the
+workflow as it is on the book's `main`; after that the tag stays without a PDF until someone runs Actions → Release by hand.
+The web edition and its PDF follow `main`, which also takes corrections, redrawn figures and template updates, so the book page
+links the release and marks each listed entry whose text or images differ from it as "Changed since review". The next
+listing makes a new release, and the marks start again from there.
+
 ## Listing rules
 
 Enforced by `scripts/validate.mjs`:
@@ -293,8 +313,8 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
   with jing; experimental markup is allowed), then a build of the web edition.
 - `.github/workflows/pages.yml` builds the web edition and the PDF on GitHub's servers and publishes both;
   the PDF is at `<pages url>/<book id>.pdf`, which is what an edition's `pdf` field should name.
-- `.github/workflows/release.yml` attaches the PDF to a GitHub Release when a tag `v*` is pushed. Tag the
-  commit a listing names as its reviewed release.
+- `.github/workflows/release.yml` attaches the PDF to a GitHub Release when a tag `v*` is made (see "Releases"), or,
+  run by hand, for an existing tag that has no PDF yet.
 - `.github/ISSUE_TEMPLATE/report.yml` is the readers' report form (see "Readers' reports").
 
 A seed never overwrites a file. To bring existing books up to date, the **template sync**

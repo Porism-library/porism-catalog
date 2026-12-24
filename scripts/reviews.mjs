@@ -62,6 +62,22 @@ export function reviewJobs(queue, claims) {
   return out;
 }
 
+// Where the pull request handed in for a job stands, and so what the sync does with the job:
+//   { state: "open" }           it gets a review job
+//   { state: "reopen", why }    it can never be merged: the job goes back to the queue
+//   { state: "wait" }           merged, or closed within the hour (it may be reopened, or the
+//                               reviewer's own pull request was just merged in its place)
+// pr: from the API, or null when the repository has no such pull request.
+export const CLOSED_FOR_MS = 3600 * 1000;
+export function submission({ url, repo, pr, now = Date.now() }) {
+  const at = parsePr(url);
+  if (repo && at && `${at.owner}/${at.repo}` !== repo.toLowerCase()) return { state: "reopen", why: `${url} is not in the volume's repository, ${repo}` };
+  if (!pr) return { state: "reopen", why: `there is no pull request at ${url}` };
+  if (pr.state === "open") return { state: "open" };
+  if (!pr.merged && now - Date.parse(pr.closed_at) > CLOSED_FOR_MS) return { state: "reopen", why: `${url} was closed without being merged` };
+  return { state: "wait" };
+}
+
 // Whether the bot merges, and if not, why.  Everything it looks at is passed in:
 //   job           { book_id, entry_id } of the review job; for a fix's review also branch and record
 //                 (reviewTarget), which default to an entry's
