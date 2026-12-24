@@ -34,12 +34,13 @@ export function reviewFor(book, site) {
   if (!edition || !scan || scan !== book.scans[0]) return null;
   const what = book.type === "journal-volume" ? "volume" : "book";
   // The Archive's page shows about the first 150 characters, tags included, until a reader opens
-  // the rest, and makes a link of only the first bare address: so the main link comes first, and
-  // links are written out as HTML.
+  // the rest, so the main link comes first.  The page turns the first address it finds into a
+  // link, even one inside an HTML link, which it breaks: so the first is a bare address, and the
+  // others are HTML.
   const link = (url, text) => `<a href="${url}">${text}</a>`;
   const body = [
-    `${link(edition.html, `Read the free digital edition of this ${what}`)}, made from this scan.`,
-    `The text is searchable, and the formulas are real math rather than pictures, so they can be enlarged, copied and read by a screen reader.${edition.pdf ? ` There is also a ${link(edition.pdf, "PDF")}.` : ""}`,
+    `Read it free online: ${edition.html}`,
+    `This new digital edition of the ${what} was made from this scan. The text is searchable, and the formulas are real math rather than pictures, so they can be enlarged, copied and read by a screen reader.${edition.pdf ? ` There is also a ${link(edition.pdf, "PDF")}.` : ""}`,
     `${CHECKED[edition.review.tier]}, and the edition has a "Report a problem" link for them.`,
     `It comes from ${link(`${site.url}/`, site.name)}, a volunteer project making open editions of public-domain mathematics.`,
   ].join("\n\n");
