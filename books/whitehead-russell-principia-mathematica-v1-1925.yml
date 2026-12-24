@@ -338,7 +338,7 @@ contents:
     number: "*55"
     title: "Ordinal Couples"
     pages: "366-376"
-    status: wanted
+    status: listed
   - id: star-56
     kind: chapter
     number: "*56"
@@ -549,9 +549,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v1-1925/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v1-1925/whitehead-russell-principia-mathematica-v1-1925.pdf
     made_with: worker
-    covers: [preface, alphabetical-list, introduction-second-edition, introduction, intro-opening, intro-ch1, intro-ch2, intro-ch3, part-1, star-1, star-2, star-3, star-4, star-5, star-10, star-11, star-12, star-13, star-14, star-20, star-21, star-22, star-23, star-24, star-25, star-30, star-31, star-32, star-33, star-34, star-35, star-36, star-37, star-38, note-section-d, star-40, star-41, star-42, star-43, part-2, star-50, star-51, star-52, star-53, star-54, appendix-a, appendix-b, appendix-c, list-of-definitions]
+    covers: [preface, alphabetical-list, introduction-second-edition, introduction, intro-opening, intro-ch1, intro-ch2, intro-ch3, part-1, star-1, star-2, star-3, star-4, star-5, star-10, star-11, star-12, star-13, star-14, star-20, star-21, star-22, star-23, star-24, star-25, star-30, star-31, star-32, star-33, star-34, star-35, star-36, star-37, star-38, note-section-d, star-40, star-41, star-42, star-43, part-2, star-50, star-51, star-52, star-53, star-54, star-55, appendix-a, appendix-b, appendix-c, list-of-definitions]
     review:
       tier: ai-reviewed
-      release: "e696f99"
+      release: "649bb54"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-24"
