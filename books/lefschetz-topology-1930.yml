@@ -12,6 +12,8 @@ rights:
   evidence: >-
     The title page (PDF p. 7) is dated 1930 and its back (PDF p. 8) names only the printer, so in the US public domain
     from 1 January 2026. Still in copyright in life-plus-70 countries (Lefschetz died 1972).
+  checked_by: [znorwood2]
+  checked_on: "2026-12-24"
 scans:
   - provider: hathitrust
     provider_id: uc1.b4319248
@@ -23,7 +25,8 @@ scans:
       which were put in from the University of Nebraska-Lincoln copy as PDF pages 334-335. Printed page n is PDF page
       n + 16. HathiTrust's page image (seq) is the PDF page up to 333, and the PDF page less 2 from 336.
     quality: {gate: pass}
-status: scan-ready
+status: listed
+listed_on: "2026-12-24"
 contents:
   - id: preface
     kind: front-matter
@@ -34,7 +37,7 @@ contents:
     kind: chapter
     title: "Introduction"
     pages: "1-6"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
@@ -93,5 +96,15 @@ contents:
     title: "Index"
     pages: "408-410"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/lefschetz-topology-1930
+    html: https://porism-library.github.io/lefschetz-topology-1930/
+    pdf: https://porism-library.github.io/lefschetz-topology-1930/lefschetz-topology-1930.pdf
+    made_with: worker
+    covers: [introduction]
+    review:
+      tier: ai-reviewed
+      release: "e6c2d1c"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-24"
 survey: {done: true, issue: 906}
