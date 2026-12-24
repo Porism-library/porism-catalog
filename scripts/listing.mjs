@@ -77,11 +77,14 @@ export function listedText(text, record, { ids, org, release, date, checker, che
   const start = lines.findIndex((l) => l === "editions:" || l.startsWith("editions: "));
   if (start < 0) return s.replace(/\n*$/, "\n") + "editions:\n" + edition;
   const head = lines.slice(0, start).join("\n") + "\n";
-  let body = lines.slice(start + 1).join("\n");
+  // The editions end at the next top-level key; whatever follows them stays.
+  const next = lines.findIndex((l, i) => i > start && /^[^\s#-]/.test(l));
+  const tail = next < 0 ? "" : lines.slice(next).join("\n");
+  let body = lines.slice(start + 1, next < 0 ? undefined : next).join("\n");
   if (lines[start] === "editions: []") body = body.replace(/^\n*/, "");
   const items = body.split(/\n(?=  - )/).filter((x) => x.trim());
   const rest = items.filter((it) => !it.startsWith(`  - repo: ${repo}\n`));
-  return head + "editions:\n" + edition + rest.map((it) => it.replace(/\n*$/, "\n")).join("");
+  return head + "editions:\n" + edition + rest.map((it) => it.replace(/\n*$/, "\n")).join("") + tail;
 }
 
 export function listingBody(record, { ids, org, release, checker, signed, glyphs }) {
