@@ -224,6 +224,16 @@ ia --config-file ~/.config/porism/ia.ini configure   # asks for the Porism accou
 
 That file holds the account's keys, readable only by you. A personal Archive sign-in, kept elsewhere, is not touched.
 
+## Releases
+
+Each listing names the commit of the book's repository that its review covers (`review.release`). The sync tags that
+commit there, `v1` for the first listing it sees and one more for each later one, and the tag makes the book's `release.yml`
+build the PDF and attach it to a GitHub Release (`scripts/releases.mjs`). If that fails, the sync tries once more with the
+workflow as it is on the book's `main`; after that the tag stays without a PDF until someone runs Actions → Release by hand.
+The web edition and its PDF follow `main`, which also takes corrections, redrawn figures and template updates, so the book page
+links the release and marks each listed entry whose text or images differ from it as "Changed since review". The next
+listing makes a new release, and the marks start again from there.
+
 ## Listing rules
 
 Enforced by `scripts/validate.mjs`:
@@ -293,8 +303,8 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
   with jing; experimental markup is allowed), then a build of the web edition.
 - `.github/workflows/pages.yml` builds the web edition and the PDF on GitHub's servers and publishes both;
   the PDF is at `<pages url>/<book id>.pdf`, which is what an edition's `pdf` field should name.
-- `.github/workflows/release.yml` attaches the PDF to a GitHub Release when a tag `v*` is pushed. Tag the
-  commit a listing names as its reviewed release.
+- `.github/workflows/release.yml` attaches the PDF to a GitHub Release when a tag `v*` is made (see "Releases"), or,
+  run by hand, for an existing tag that has no PDF yet.
 - `.github/ISSUE_TEMPLATE/report.yml` is the readers' report form (see "Readers' reports").
 
 A seed never overwrites a file. To bring existing books up to date, the **template sync**

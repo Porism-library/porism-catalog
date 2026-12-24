@@ -175,7 +175,7 @@
             "required": ["tier"],
             "properties": {
               "tier": { "enum": ["draft", "ai-reviewed", "proofread", "verified"] },
-              "release": { "description": "The git tag the review applies to.", "type": "string" },
+              "release": { "description": "The commit of the edition's repository that the review applies to. The sync tags it as a release (scripts/releases.mjs).", "type": "string" },
               "pages_checked_by_people": { "type": "string" },
               "ai_reviewer": { "description": "Model and session or run that did the AI review.", "type": "string" },
               "reviewers": { "type": "array", "items": { "type": "string" } },
