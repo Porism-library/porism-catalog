@@ -8,6 +8,8 @@
 // made with a workflow's own token would not start release.yml.
 import { gh, ghAll, repoFiles } from "./github.mjs";
 import { workerEdition } from "./figures.mjs";
+import { onlyLinksDiffer } from "./links.mjs";
+import { blobSha } from "./template.mjs";
 
 const missing = (e) => String(e.message).includes(": 404 ");
 
@@ -37,6 +39,32 @@ export function changedEntries(record, before, now) {
     else if (image) changed.add(ids.filter((id) => image.startsWith(`${id}-`)).sort((a, b) => b.length - a.length)[0]);
   }
   return (record.contents || []).filter((e) => e.status === "listed" && changed.has(e.id)).map((e) => e.id);
+}
+
+const RAW = "https://raw.githubusercontent.com";
+
+// { path: sha } of now, with the reviewed version's sha put back for each entry file whose only
+// change since is links between entries (scripts/link-references.mjs): the reviewed words stand.
+// Read from the public raw files, which do not count against the App's hourly limit.  A file
+// that cannot be read, or is not the version the list names, counts as changed.
+export async function withoutLinkEdits(repo, tag, before, now, token) {
+  const files = Object.keys(now).filter((f) => /^source\/entries\/.+\.ptx$/.test(f) && before[f] && before[f] !== now[f]);
+  if (!files.length) return now;
+  const sha = await gh("GET", `/repos/${repo}/commits/HEAD`, undefined, token).then((c) => c.sha, () => null);
+  if (!sha) return now;
+  const read = async (ref, f, blob) => {
+    const res = await fetch(`${RAW}/${repo}/${ref}/${f}`);
+    const text = res.ok ? await res.text() : null;
+    return text !== null && blobSha(text) === blob ? text : null;
+  };
+  const out = { ...now };
+  for (const f of files) {
+    try {
+      const [a, b] = await Promise.all([read(tag, f, before[f]), read(sha, f, now[f])]);
+      if (a !== null && b !== null && onlyLinksDiffer(a, b)) out[f] = before[f];
+    } catch { /* counts as changed */ }
+  }
+  return out;
 }
 
 // What to do about a tag that has no PDF yet, from the runs of the book's release.yml:
@@ -98,7 +126,7 @@ export async function syncReleases({ records, org, token, log = console.log }) {
       const [before, now] = await Promise.all([repoFiles(repo, token, tag), repoFiles(repo, token)]);
       out[r.id] = {
         tag, url: release?.html_url || `${web}/tree/${tag}`, pdf, compare: `${web}/compare/${tag}...main`,
-        changed: changedEntries(r, before, now),
+        changed: changedEntries(r, before, await withoutLinkEdits(repo, tag, before, now, token)),
       };
       // A tag made just now has started its own run.
       if (!pdf && tagOf(tags, commit)) await buildPdf(repo, tag, token, log);

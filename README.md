@@ -241,7 +241,8 @@ commit there, `v1` for the first listing it sees and one more for each later one
 build the PDF and attach it to a GitHub Release (`scripts/releases.mjs`). If that fails, the sync tries once more with the
 workflow as it is on the book's `main`; after that the tag stays without a PDF until someone runs Actions → Release by hand.
 The web edition and its PDF follow `main`, which also takes corrections, redrawn figures and template updates, so the book page
-links the release and marks each listed entry whose text or images differ from it as "Changed since review". The next
+links the release and marks each listed entry whose text or images differ from it as "Changed since review" (links
+added between entries do not count: `scripts/links.mjs`). The next
 listing makes a new release, and the marks start again from there.
 
 ## Listing rules
@@ -346,6 +347,15 @@ variable `TEMPLATE_SYNC_AUTOMERGE` to `off` to stop merging (pull requests are s
 `TEMPLATE_SYNC_REVIEWERS` (comma-separated logins) to have people assigned and asked to review. The App
 needs Checks read for this, besides Contents, Pull requests and Workflows write. A template change that alters book content (numbering, transcription
 rules) cannot be copied this way; it becomes re-review work for the workers.
+
+**Links between entries.** An entry is written before the entries it refers to may exist, so such a
+reference stays printed words with an `XREF` comment beside it. Every day `.github/workflows/link-references.yml`
+(`scripts/link-references.mjs`) runs the worker's `theon xrefs` on each surveyed book and opens, or refreshes,
+one pull request from the branch `link-references` that turns the comments whose target now exists into links.
+It uses no AI, changes no printed word, and leaves anything ambiguous as a comment, with the reason in the
+pull request. It checks that nothing but links differs and merges each pull request once its checks pass; set the
+repository variable `LINK_REFERENCES_AUTOMERGE` to `off` to merge them by hand. The workflow never overwrites or
+merges a branch that a person has committed to. The App needs Contents and Pull requests write, and Checks read.
 
 The workflow runs as an organization-owned GitHub App, because an Action's own token cannot create
 repositories. Until the App is set up it only prints what it would do. To set it up (an organization owner,

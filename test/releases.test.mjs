@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { tagOf, nextTag, changedEntries, pdfAction, syncReleases } from "../scripts/releases.mjs";
+import { tagOf, nextTag, changedEntries, pdfAction, syncReleases, withoutLinkEdits } from "../scripts/releases.mjs";
+import { onlyLinksDiffer } from "../scripts/links.mjs";
+import { blobSha } from "../scripts/template.mjs";
 
 const SHA = "d6d133c" + "0".repeat(33), OTHER = "f".repeat(40);
 const record = {
@@ -78,4 +80,27 @@ test("volumes not listed are left alone, and one that cannot be read does not st
   const { out, log } = await run([{ ...record, editions: [{ ...record.editions[0], review: { release: "gone" } }] }], { tags: [] });
   assert.deepEqual(out, {});
   assert.match(log[0], /warning.*404/);
+});
+
+test("links between entries are not a change since review", async () => {
+  const was = '<p>by § 5\n  <!-- XREF: ch2, § 5 -->and <me>x=1</me></p>';
+  const linked = '<p>by <xref ref="ch2-s5" text="custom">§ 5</xref>\n  and <me xml:id="ch1-eq-1">x=1</me></p>';
+  assert.ok(onlyLinksDiffer(was, linked));
+  assert.ok(!onlyLinksDiffer(was, linked.replace("§ 5<", "§ 6<")));
+  assert.ok(!onlyLinksDiffer(was, linked.replace("x=1", "x=2")));
+  assert.ok(!onlyLinksDiffer(was, linked.replace("and", 'and <xref ref="ch3"/>')));       // PreTeXt writes words there
+
+  const f = (n) => `source/entries/ch${n}.ptx`;
+  const texts = { [`v1/${f(1)}`]: was, [`HEADSHA/${f(1)}`]: linked, [`v1/${f(2)}`]: was, [`HEADSHA/${f(2)}`]: linked.replace("x=1", "x=2"), [`v1/${f(3)}`]: was };
+  const before = { [f(1)]: blobSha(was), [f(2)]: blobSha(was), [f(3)]: blobSha(was) };
+  const now = { [f(1)]: blobSha(linked), [f(2)]: blobSha(texts[`HEADSHA/${f(2)}`]), [f(3)]: "unreadable" };
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    if (String(url).endsWith("/commits/HEAD")) return new Response(JSON.stringify({ sha: "HEADSHA" }));
+    const text = texts[String(url).replace("https://raw.githubusercontent.com/o/x-1900/", "")];
+    return new Response(text ?? "no", { status: text === undefined ? 404 : 200 });
+  };
+  try {
+    assert.deepEqual(await withoutLinkEdits("o/x-1900", "v1", before, now, "t"), { ...now, [f(1)]: before[f(1)] });
+  } finally { globalThis.fetch = real; }
 });
