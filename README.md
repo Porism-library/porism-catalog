@@ -262,6 +262,10 @@ not cover text transcribed from them.
 Things to settle before launch: the takedown contact in `site.yml`, the organization that will hold editions, and the
 licenses (code here is MIT; catalog data is intended to be CC0).
 
+What contributors add to an edition is CC0, which its colophon says. The colophon's text is `bibinfo()` in
+`scripts/book-skeleton.mjs`; it becomes each book's `source/bibinfo.ptx`, so a change of wording reaches every
+book through the template sync. No lawyer has reviewed the wording yet.
+
 ## Book repositories
 
 Each surveyed volume gets its own repository in the `book_org` of `site.yml` (porism-library), named after
@@ -297,7 +301,7 @@ A seed never overwrites a file. To bring existing books up to date, the **templa
 (`.github/workflows/template-sync.yml`, `scripts/template-sync.mjs`) runs whenever the template changes on
 `main`, hourly, and by hand (Actions → Template sync → Run workflow, optionally for one book or as a dry
 run). It renders the template files for each book (the files above, `xsl/porism-*.xsl`, `project.ptx`,
-`publication/publication.ptx`, `.gitignore`; see `MANAGED_FILES` in `scripts/template.mjs`) and, for
+`publication/publication.ptx`, `source/bibinfo.ptx`, `.gitignore`; see `MANAGED_FILES` in `scripts/template.mjs`) and, for
 each repository that differs, opens or refreshes one pull request from the branch `template-sync`. The book's own web settings (chunking level, chapter
 section lists) are read from its `project.ptx` and `publication.ptx` and kept; entries, `main.ptx`,
 conventions, the survey and the README are never touched. Each repository records the template version

@@ -268,3 +268,26 @@ test("a book repository's main is protected like the catalog's, and the App may 
   // Without the catalog's ruleset to copy, the same three rules.
   assert.deepEqual(bookRuleset(null, null).rules.map((x) => x.type), ["deletion", "non_fast_forward", "pull_request"]);
 });
+
+test("every book has a colophon, made from its record", async () => {
+  const { skeleton, siteLinks } = await import("../scripts/book-skeleton.mjs");
+  const site = { url: "https://porism-library.github.io/porism-catalog", book_org: "porism-library" };
+  const rec = { id: "some-book-1900", type: "book", title: "Curves & Surfaces", edition: "2nd ed.", authors: ["A. One", "B. Two"],
+    published: { year: 1900, place: "London", publisher: "Macmillan & Co." }, rights: { basis: "us-public-domain-by-age" },
+    scans: [{ provider: "internet-archive", provider_id: "curves00one" }], contents: [] };
+  const files = skeleton(rec, siteLinks(site, rec));
+  const main = files["source/main.ptx"], info = files["source/bibinfo.ptx"];
+  assert.ok(main.indexOf('<xi:include href="bibinfo.ptx"/>') < main.indexOf("<colophon-items/>"));
+  assert.ok(!main.includes("<bibinfo>"));
+  assert.ok(info.includes("<author><personname>A. One</personname></author>"));
+  assert.ok(info.includes("A. One and B. Two. <pubtitle>Curves &amp; Surfaces</pubtitle>. 2nd ed. London: Macmillan &amp; Co., 1900."));
+  assert.ok(info.includes("https://archive.org/details/curves00one"));
+  assert.ok(info.includes("/porism-catalog/books/some-book-1900/"));
+  assert.match(info, /published in 1900\. We believe that it is in the public domain in the United States/);
+  assert.ok(info.includes("publicdomain/zero/1.0/"));
+  assert.ok(!info.includes("<copyright>"));
+  // An openly licensed original is never called public domain by age.
+  const open = skeleton({ ...rec, rights: { basis: "cc-by-sa" } }, siteLinks(site, rec))["source/bibinfo.ptx"];
+  assert.ok(open.includes("licenses/by-sa/4.0/"));
+  assert.ok(!open.includes("has expired") && !open.includes("CC0"));
+});

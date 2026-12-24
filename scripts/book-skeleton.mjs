@@ -105,7 +105,74 @@ export function hasParts(record) {
   return (record.contents || []).some((e) => entryElement(e) === "part");
 }
 
-export function skeleton(record, { chunking = 2, sectionList = "titled", sectionNumbers = "pretext", reportUrl = null } = {}) {
+const CC0_URL = "https://creativecommons.org/publicdomain/zero/1.0/";
+const OPEN_LICENSES = {
+  "cc0": ["CC0 1.0", CC0_URL],
+  "cc-by": ["CC BY", "https://creativecommons.org/licenses/by/4.0/"],
+  "cc-by-sa": ["CC BY-SA", "https://creativecommons.org/licenses/by-sa/4.0/"],
+};
+const SCAN_HOSTS = {
+  "internet-archive": ["Internet Archive", (id) => `https://archive.org/details/${id}`],
+  "hathitrust": ["HathiTrust", (id) => `https://hdl.handle.net/2027/${id}`],
+};
+const link = (href, text) => `<url href="${esc(href)}">${text}</url>`;
+
+// source/bibinfo.ptx: the book's authors for the title page, and the colophon (the back of the
+// title page in the PDF, a "Colophon" page on the web).  It uses only PreTeXt's own markup for a
+// front colophon, a list of labelled credits, so no stylesheet is involved.  It is a template
+// file: the wording is changed here, once, and the template sync carries it to every book.
+//
+// The wording follows the notices of Project Gutenberg, Standard Ebooks and HathiTrust.  No
+// lawyer has reviewed it.  There is no <copyright> element on purpose: PreTeXt would print a
+// "\u00A9 year holder" line, and Porism claims no copyright in a public-domain book.
+export function bibinfo(record, { catalogUrl = null, webUrl = null, reportUrl = null } = {}) {
+  const { place, publisher, year } = record.published || {};
+  const names = record.authors || [];
+  const by = names.length > 2 ? `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}` : names.join(" and ");
+  const imprint = [[place, publisher].filter(Boolean).join(": "), year].filter(Boolean).join(", ");
+  // The authors, title and imprint are three sentences; "2nd ed." brings its own full stop.
+  const original = [by && inline(by), `<pubtitle>${inline(record.title)}</pubtitle>`, record.edition && inline(record.edition), imprint && inline(imprint)]
+    .filter(Boolean).map((s) => (s.endsWith(".") ? s : `${s}.`)).join(" ");
+  const scans = (record.scans || []).filter((s) => SCAN_HOSTS[s.provider] && s.provider_id).slice(0, 1).map((s) => {
+    const [host, url] = SCAN_HOSTS[s.provider];
+    return ` It was transcribed from ${link(url(s.provider_id), "a scan")} at ${s.provider === "internet-archive" ? "the " : ""}${host}.`;
+  });
+  const checked = catalogUrl ? ` The ${link(`${catalogUrl}/books/${record.id}/`, "Porism catalog")} says how each part was checked.` : "";
+  const report = reportUrl ? ` Mistakes may remain; please ${link(reportUrl, "report")} any you find.` : " Mistakes may remain.";
+  const license = OPEN_LICENSES[record.rights?.basis];
+  const dedication = `To the extent possible under law, the contributors to this edition dedicate whatever they added to the original to the public domain, under ${link(CC0_URL, "CC0 1.0")}.`;
+  const rows = [
+    ["Original", original],
+    ["This edition", `Made by Porism, a volunteer project that turns classic mathematics into free, accessible editions.${scans.join("")} `
+      + "AI tools did much of the transcribing and checking. The edition aims to keep the original's words and mathematics, including its errors, but its layout, numbering and figures may differ."
+      + `${checked}${report} This copy was made on <today/>.`],
+    ["Copyright", license
+      ? `The original is available under ${link(license[1], license[0])}, and this edition is an adaptation of it.`
+      : `The original was published in ${esc(year)}. We believe that it is in the public domain in the United States, because its copyright there has expired. `
+        + "It may still be under copyright in other countries. If you are not in the United States, check the law where you are before you use or share this edition."],
+    ["Reuse", license && record.rights.basis !== "cc0"
+      ? `Whatever the contributors to this edition added is under the same license, ${link(license[1], license[0])}.`
+      : `${dedication} You may copy, change and share this edition, even commercially, without asking. Credit to Porism is welcome but not required.`],
+    ["No warranty", "This edition is provided as is, without warranties of any kind. The original's authors and publisher, and the library that scanned it, have not reviewed or endorsed it."],
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Title page and colophon.  Written by the catalog (scripts/book-skeleton.mjs) from the book's -->
+<!-- record and kept up to date by its template sync: change it there, not here.                 -->
+<bibinfo>
+${names.map((a) => `    <author><personname>${esc(a)}</personname></author>\n`).join("")}${rows.map(([role, text]) => `    <credit>
+        <role>${role}</role>
+        <entity>${text}</entity>
+    </credit>\n`).join("")}${webUrl ? `    <website><url href="${esc(webUrl)}" visual="${esc(webUrl.replace(/^https?:\/\//, ""))}">${esc(webUrl.replace(/^https?:\/\//, ""))}</url></website>\n` : ""}</bibinfo>
+`;
+}
+
+// Where the template's links lead, from site.yml.
+export function siteLinks(site, record) {
+  if (!site.book_org) return { catalogUrl: site.url || null };
+  return { catalogUrl: site.url || null, webUrl: `https://${site.book_org.toLowerCase()}.github.io/${record.id}/`, reportUrl: reportFormUrl(site.book_org, record) };
+}
+
+export function skeleton(record, { chunking = 2, sectionList = "titled", sectionNumbers = "pretext", reportUrl = null, catalogUrl = null, webUrl = null } = {}) {
   const files = {};
   const lv = levelsFor(chunking, hasParts(record));
   const front = [], body = [], back = [];
@@ -130,7 +197,6 @@ export function skeleton(record, { chunking = 2, sectionList = "titled", section
     else body.push(include(openPart ? "            " : "        "));
   }
   if (openPart) body.push("        </part>");
-  const authors = (record.authors || []).map((a) => `                <author><personname>${esc(a)}</personname></author>`).join("\n");
   const imprint = [record.published?.place, record.published?.publisher, record.published?.year].filter(Boolean).join(", ");
   files["source/main.ptx"] = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Transcribed from: ${esc([...(record.authors || []), record.title].join(", "))}${imprint ? `, ${esc(imprint)}` : ""}. -->
@@ -149,12 +215,14 @@ export function skeleton(record, { chunking = 2, sectionList = "titled", section
         <title>${inline(record.title)}</title>${record.subtitle ? `\n        <subtitle>${inline(record.subtitle)}</subtitle>` : ""}
 
         <frontmatter>
-            <bibinfo>
-${authors}
-            </bibinfo>
+            <!-- The authors and the colophon's text, kept up to date by the catalog. -->
+            <xi:include href="bibinfo.ptx"/>
             <titlepage>
                 <titlepage-items/>
             </titlepage>
+            <colophon xml:id="porism-colophon">
+                <colophon-items/>
+            </colophon>
 ${front.join("\n")}
         </frontmatter>
 
@@ -163,6 +231,7 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
     </book>
 </pretext>
 `;
+  files["source/bibinfo.ptx"] = bibinfo(record, { catalogUrl, webUrl, reportUrl });
   // PreTeXt opens a site at its front matter.  A journal volume has only a bare title page there,
   // so it opens at the root page instead, which PreTeXt makes a linked list of the articles.
   const html = [];

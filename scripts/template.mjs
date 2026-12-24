@@ -14,7 +14,7 @@ export const MANIFEST = ".github/porism-template.yml";
 // project.ptx and publication.ptx also hold the book's own settings (web chunking, chapter
 // section lists); the sync reads those from the repository and writes them back unchanged.
 export const MANAGED_FILES = [...TEMPLATE_FILES, "xsl/porism-latex.xsl", "xsl/porism-html.xsl",
-  "project.ptx", "publication/publication.ptx", ".gitignore"];
+  "source/bibinfo.ptx", "project.ptx", "publication/publication.ptx", ".gitignore"];
 
 // Git's object id for a file with this text, as a tree listing gives it, so a repository's files
 // can be compared with the template's without downloading them.

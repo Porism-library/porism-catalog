@@ -12,7 +12,7 @@ import path from "node:path";
 import { ROOT, loadRaw, scanLink } from "./lib.mjs";
 import { gh, repoFiles } from "./github.mjs";
 import * as yaml from "js-yaml";
-import { skeleton, reportFormUrl } from "./book-skeleton.mjs";
+import { skeleton, siteLinks } from "./book-skeleton.mjs";
 import { MANIFEST, manifestText, pickManaged } from "./template.mjs";
 
 const args = process.argv.slice(2);
@@ -51,7 +51,7 @@ export function seedFiles(record, survey, site, sources = loadRaw().sources) {
     `scan: {provider: ${scan.provider}, provider_id: ${JSON.stringify(scan.provider_id || "")}, sha256: ${scan.sha256 || "null"}}`,
     "",
   ].join("\n");
-  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record, { chunking: chunkingLevel(survey), sectionList: sectionList(survey), sectionNumbers: sectionNumbers(survey), reportUrl: site.book_org ? reportFormUrl(site.book_org, record) : null }) };
+  const files = { "README.md": readme, "porism.yml": porism, ...skeleton(record, { chunking: chunkingLevel(survey), sectionList: sectionList(survey), sectionNumbers: sectionNumbers(survey), ...siteLinks(site, record) }) };
   // The record of which template version the template files came from (template-sync.mjs).
   files[MANIFEST] = manifestText(site.repo, process.env.GITHUB_SHA, pickManaged(files));
   if (survey) {
