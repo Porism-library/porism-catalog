@@ -56,6 +56,9 @@ jobs:
       - name: Say so if the PDF lacks characters
         if: steps.pdf.outcome == 'success'
         run: |
+          for font in "CMU Serif" "STIX Two Text" "STIX Two Math"; do
+            fc-list -q "$font" || echo "::warning title=Fallback font not installed::xsl/porism-latex.xsl looks for the font $font, and it is not here."
+          done
           missing=$(grep -aoP 'Missing character: There is no \K.+?(?= in font)' "$RUNNER_TEMP/print.log" | sort -u | paste -sd ',' | sed 's/,/, /g' || true)
           if [ -n "$missing" ]; then
             echo "::warning title=Characters missing from the PDF::No font has these, so the PDF leaves them blank: $missing"
