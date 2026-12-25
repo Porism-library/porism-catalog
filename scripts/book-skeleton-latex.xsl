@@ -70,6 +70,47 @@
 <!-- lose the chapter prefix too, and a block numbered by its printed     -->
 <!-- numeral shows the numeral and gives its step of the counter back.    -->
 <xsl:param name="latex.preamble.late">
+    <!-- Every PDF: Latin Modern, PreTeXt's text font, has no Greek or Cyrillic letters, -->
+    <!-- primes or symbols outside math, and LaTeX leaves a character blank when the    -->
+    <!-- font lacks it.  XeLaTeX has no fallback fonts of its own, so these lines take  -->
+    <!-- each such character from CMU Serif (Computer Modern with Greek and Cyrillic)   -->
+    <!-- or STIX (symbols).  pages.yml installs both, and warns if one is still missing. -->
+    <xsl:text>%% Porism: fallback fonts for characters the text font lacks&#xa;</xsl:text>
+    <xsl:text>\makeatletter&#xa;</xsl:text>
+    <xsl:text>\ifdefined\XeTeXversion&#xa;</xsl:text>
+    <xsl:text>\IfFontExistsTF{CMU Serif}{\newfontfamily\porism@letters{CMU Serif}}{\let\porism@letters\relax}&#xa;</xsl:text>
+    <xsl:text>\IfFontExistsTF{STIX}{\newfontfamily\porism@symbols{STIX}}{\let\porism@symbols\relax}&#xa;</xsl:text>
+    <xsl:text>%% Try the current font, then each fallback in the current shape, then each upright;&#xa;</xsl:text>
+    <xsl:text>%% if none has the character, print it as it is, so LaTeX reports it as missing&#xa;</xsl:text>
+    <xsl:text>\protected\def\porism@try#1#2#3{#1\iffontchar\font`#2 #2\else#3\fi}&#xa;</xsl:text>
+    <xsl:text>\protected\def\porism@draw#1{\iffontchar\font`#1 #1\else{%&#xa;</xsl:text>
+    <xsl:text>  \porism@try\porism@letters#1{\porism@try\porism@symbols#1{\upshape\mdseries&#xa;</xsl:text>
+    <xsl:text>  \porism@try\porism@letters#1{\porism@try\porism@symbols#1{\normalfont#1}}}}}\fi}&#xa;</xsl:text>
+    <xsl:text>\protected\def\porism@char#1{\ifmmode\text{\porism@draw#1}\else\porism@draw#1\fi}&#xa;</xsl:text>
+    <xsl:text>{\normalfont\expandafter\global\expandafter\let\expandafter\porism@main\the\font}&#xa;</xsl:text>
+    <xsl:text>{\normalfont\scshape\expandafter\global\expandafter\let\expandafter\porism@caps\the\font}&#xa;</xsl:text>
+    <xsl:text>%% A character that is already active was defined by the book itself, in source/main.ptx&#xa;</xsl:text>
+    <xsl:text>\def\porism@fallback#1{\ifnum\catcode#1=13 \else&#xa;</xsl:text>
+    <xsl:text>  \@tempswafalse&#xa;</xsl:text>
+    <xsl:text>  \iffontchar\porism@main#1 \else\@tempswatrue\fi&#xa;</xsl:text>
+    <xsl:text>  \iffontchar\porism@caps#1 \else\@tempswatrue\fi&#xa;</xsl:text>
+    <xsl:text>  \if@tempswa&#xa;</xsl:text>
+    <xsl:text>    \edef\porism@c{\Ucharcat#1 12 }\catcode#1=13&#xa;</xsl:text>
+    <xsl:text>    \begingroup\lccode`\~=#1 \lowercase{\endgroup\protected\edef~}{%&#xa;</xsl:text>
+    <xsl:text>      \noexpand\texorpdfstring{\noexpand\porism@char\porism@c}{\porism@c}}%&#xa;</xsl:text>
+    <xsl:text>  \fi\fi}&#xa;</xsl:text>
+    <xsl:text>\def\porism@range#1#2{\@tempcnta=#1 \loop\porism@fallback\@tempcnta&#xa;</xsl:text>
+    <xsl:text>  \ifnum\@tempcnta&lt;#2 \advance\@tempcnta\@ne\repeat}&#xa;</xsl:text>
+    <xsl:text>%% Latin; Greek and Cyrillic; phonetic letters, more Latin and Greek; punctuation, primes;&#xa;</xsl:text>
+    <xsl:text>%% superscripts, subscripts, currency; letterlike signs, arrows, operators, symbols.&#xa;</xsl:text>
+    <xsl:text>%% Left out: combining accents, special spaces and right-to-left scripts.&#xa;</xsl:text>
+    <xsl:text>\porism@range{"A1}{"AC}\porism@range{"AE}{"2FF}&#xa;</xsl:text>
+    <xsl:text>\porism@range{"370}{"482}\porism@range{"48A}{"52F}&#xa;</xsl:text>
+    <xsl:text>\porism@range{"1D00}{"1DBF}\porism@range{"1E00}{"1FFF}&#xa;</xsl:text>
+    <xsl:text>\porism@range{"2010}{"2027}\porism@range{"2030}{"205E}&#xa;</xsl:text>
+    <xsl:text>\porism@range{"2070}{"20CF}\porism@range{"2100}{"2BFF}&#xa;</xsl:text>
+    <xsl:text>\fi&#xa;</xsl:text>
+    <xsl:text>\makeatother&#xa;</xsl:text>
     <xsl:if test="$porism.numbering = 'article'">
         <xsl:text>%% Porism: a journal volume, numbered as printed (porism.numbering = article)&#xa;</xsl:text>
         <xsl:text>\makeatletter&#xa;</xsl:text>
