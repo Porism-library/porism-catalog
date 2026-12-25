@@ -11,6 +11,7 @@
   <meta name="description" content="{{ description or catalog.site.description }}">
   <link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
   <link rel="alternate" type="application/atom+xml" title="Newly listed editions" href="{{ '/feed.xml' | url }}">
+  {% if collections.posts.length %}<link rel="alternate" type="application/atom+xml" title="Blog" href="{{ '/blog/feed.xml' | url }}">{% endif %}
   {% if pagefind %}<link rel="stylesheet" href="{{ '/pagefind/pagefind-ui.css' | url }}">{% endif %}
 </head>
 <body>
@@ -24,6 +25,7 @@
           <li><a href="{{ '/search/' | url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>Search</a></li>
           <li><a href="{{ '/wanted/' | url }}"{% if page.url == '/wanted/' %} aria-current="page"{% endif %}>Wanted</a></li>
           <li><a href="{{ '/contribute/' | url }}"{% if page.url == '/contribute/' %} aria-current="page"{% endif %}>Contribute</a></li>
+          {% if collections.posts.length %}<li><a href="{{ '/blog/' | url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a></li>{% endif %}
           <li><a href="{{ '/about/' | url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
           <li><button type="button" class="theme-toggle" id="theme-toggle" aria-live="polite">Theme: Auto</button></li>
         </ul>
@@ -36,7 +38,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>{{ catalog.site.name }} lists editions hosted elsewhere and hosts no scans. Catalog data is <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: download it as <a href="{{ '/catalog.json' | url }}">JSON</a> or <a href="{{ '/catalog.csv' | url }}">CSV</a>.</p>
-      <p><a href="https://github.com/{{ catalog.site.repo }}">Source on GitHub</a> · <a href="{{ '/queue/' | url }}">Work queue</a> · <a href="{{ '/feed.xml' | url }}">Feed</a> · <a href="{{ '/about/' | url }}#takedown">Rights and takedown</a></p>
+      <p><a href="https://github.com/{{ catalog.site.repo }}">Source on GitHub</a> · <a href="{{ '/queue/' | url }}">Work queue</a> · <a href="{{ '/feed.xml' | url }}">Feed of new editions</a>{% if collections.posts.length %} · <a href="{{ '/blog/feed.xml' | url }}">Blog feed</a>{% endif %} · <a href="{{ '/about/' | url }}#takedown">Rights and takedown</a></p>
     </div>
   </footer>
   <script>

@@ -1,0 +1,26 @@
+---
+permalink: /blog/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+{#- Each id is made of the post's date and address and never of the site's, so that a move to
+    another domain does not show every old post as new.  Do not change its form. #}
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ catalog.site.name }} blog</title>
+  <link href="{{ catalog.site.url }}/blog/feed.xml" rel="self"/>
+  <link href="{{ catalog.site.url }}/blog/"/>
+  <id>tag:porism-library.github.io,2026:blog</id>
+  <updated>{% if collections.posts.length %}{{ (collections.posts | last).date | isoDate }}{% else %}2026-12-25T00:00:00.000Z{% endif %}</updated>
+  {%- for post in collections.posts | reverse %}
+  <entry>
+    <title>{{ post.data.title }}</title>
+    <link href="{{ catalog.site.url }}{{ post.url }}"/>
+    <id>tag:porism-library.github.io,{{ post.date | day }}:blog/{{ post.fileSlug }}</id>
+    <published>{{ post.date | isoDate }}</published>
+    <updated>{{ post.date | isoDate }}</updated>
+    <author><name>{{ post.data.author }}</name></author>
+    <summary>{{ post.data.summary }}</summary>
+    <content type="html">{{ post.content | postLinks(catalog.site.url, post.url) | escape }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

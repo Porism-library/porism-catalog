@@ -11,6 +11,9 @@ pagefindFilters: false
     <a class="button button-quiet" href="{{ '/contribute/' | url }}">Help convert a book</a>
   </p>
   <div id="search" class="search-box"></div>
+  {% if collections.posts.length %}{% set post = collections.posts | last %}
+  <p class="latest-post">From the blog: <a href="{{ post.url | url }}">{{ post.data.title }}</a> <span class="muted">{{ post.date | longDate }}</span></p>
+  {% endif %}
 </section>
 
 <section aria-labelledby="worker-h">

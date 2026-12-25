@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+{% set html = content | postLinks %}
+<article class="post">
+  <p class="crumbs"><a href="{{ '/blog/' | url }}">Blog</a></p>
+  <h1>{{ title }}</h1>
+  <p class="post-meta">{{ author }} · <time datetime="{{ page.date | day }}">{{ page.date | longDate }}</time>{% if draft %} · <strong>Draft</strong>{% endif %}</p>
+  {{ html | safe }}
+</article>
+{% if html | hasMath %}<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>{% endif %}
