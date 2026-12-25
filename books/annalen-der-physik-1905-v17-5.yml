@@ -102,7 +102,7 @@ contents:
     authors:
       - "K. Olszewski"
     pages: "994-998"
-    status: wanted
+    status: listed
   - id: wiersch-1905
     kind: article
     number: "11"
@@ -150,9 +150,9 @@ editions:
     html: https://porism-library.github.io/annalen-der-physik-1905-v17-5/
     pdf: https://porism-library.github.io/annalen-der-physik-1905-v17-5/annalen-der-physik-1905-v17-5.pdf
     made_with: worker
-    covers: [madelung-1905, einstein-1905, greinacher-1905, aschkinass-1905, olszewski-1905, himstedt-1905, kahlbaum-1905, forch-1905, nernst-1905]
+    covers: [madelung-1905, einstein-1905, greinacher-1905, aschkinass-1905, olszewski-1905, olszewski-1905-2, himstedt-1905, kahlbaum-1905, forch-1905, nernst-1905]
     review:
       tier: ai-reviewed
-      release: "9956454"
+      release: "cd3fa5e"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
