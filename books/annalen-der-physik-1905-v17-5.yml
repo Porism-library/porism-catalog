@@ -119,7 +119,7 @@ contents:
       - "F. Himstedt"
       - "G. Meyer"
     pages: "1005-1008"
-    status: wanted
+    status: listed
   - id: kahlbaum-1905
     kind: article
     number: "13"
@@ -127,7 +127,7 @@ contents:
     authors:
       - "Georg W. A. Kahlbaum"
     pages: "1009-1011"
-    status: wanted
+    status: listed
   - id: forch-1905
     kind: article
     number: "14"
@@ -150,9 +150,9 @@ editions:
     html: https://porism-library.github.io/annalen-der-physik-1905-v17-5/
     pdf: https://porism-library.github.io/annalen-der-physik-1905-v17-5/annalen-der-physik-1905-v17-5.pdf
     made_with: worker
-    covers: [einstein-1905, greinacher-1905, aschkinass-1905, forch-1905]
+    covers: [einstein-1905, greinacher-1905, aschkinass-1905, himstedt-1905, kahlbaum-1905, forch-1905]
     review:
       tier: ai-reviewed
-      release: "e354ccd"
+      release: "d16d583"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
