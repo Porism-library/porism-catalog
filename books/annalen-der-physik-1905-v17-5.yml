@@ -29,7 +29,7 @@ contents:
     authors:
       - "P. Ewers"
     pages: "781-860"
-    status: wanted
+    status: listed
   - id: madelung-1905
     kind: article
     number: "2"
@@ -150,9 +150,9 @@ editions:
     html: https://porism-library.github.io/annalen-der-physik-1905-v17-5/
     pdf: https://porism-library.github.io/annalen-der-physik-1905-v17-5/annalen-der-physik-1905-v17-5.pdf
     made_with: worker
-    covers: [madelung-1905, einstein-1905, greinacher-1905, reiger-1905, reiger-1905-2, aschkinass-1905, warburg-1905, olszewski-1905, olszewski-1905-2, wiersch-1905, himstedt-1905, kahlbaum-1905, forch-1905, nernst-1905]
+    covers: [ewers-1905, madelung-1905, einstein-1905, greinacher-1905, reiger-1905, reiger-1905-2, aschkinass-1905, warburg-1905, olszewski-1905, olszewski-1905-2, wiersch-1905, himstedt-1905, kahlbaum-1905, forch-1905, nernst-1905]
     review:
       tier: ai-reviewed
-      release: "715134d"
+      release: "7d1d236"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
