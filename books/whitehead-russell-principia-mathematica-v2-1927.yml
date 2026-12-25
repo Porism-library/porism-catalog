@@ -296,7 +296,7 @@ contents:
     number: "*165"
     title: "Relations of relations of couples"
     pages: "375-383"
-    status: wanted
+    status: listed
   - id: star-166
     kind: chapter
     number: "*166"
@@ -313,7 +313,7 @@ contents:
     number: "*170"
     title: "On the relation of first differences among the sub-classes of a given class"
     pages: "399-410"
-    status: wanted
+    status: listed
   - id: star-171
     kind: chapter
     number: "*171"
@@ -331,7 +331,7 @@ contents:
     number: "*173"
     title: "The product of the relations of a field (continued)"
     pages: "430-433"
-    status: wanted
+    status: listed
   - id: star-174
     kind: chapter
     number: "*174"
@@ -349,7 +349,7 @@ contents:
     number: "*177"
     title: "Propositions connecting Pdf with products and powers"
     pages: "456-457"
-    status: wanted
+    status: listed
   - id: part4-section-d
     kind: chapter
     title: "Section D: Arithmetic of relation-numbers"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-166, star-171, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-165, star-166, star-170, star-171, star-173, star-177, part5]
     review:
       tier: ai-reviewed
-      release: "d3231b4"
+      release: "fd96cbd"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
