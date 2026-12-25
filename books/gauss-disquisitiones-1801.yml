@@ -31,7 +31,7 @@ contents:
     kind: front-matter
     title: "Praefatio"
     pages: "vii-xii"
-    status: wanted
+    status: listed
   - id: contenta
     kind: front-matter
     title: "Contenta"
@@ -99,12 +99,12 @@ editions:
     html: https://porism-library.github.io/gauss-disquisitiones-1801/
     pdf: https://porism-library.github.io/gauss-disquisitiones-1801/gauss-disquisitiones-1801.pdf
     made_with: worker
-    covers: [dedicatio, contenta, sectio1, additamenta, errata]
+    covers: [dedicatio, praefatio, contenta, sectio1, additamenta, errata]
     review:
       tier: ai-reviewed
-      release: "3331b33"
+      release: "c2ff197"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-22"
+      date: "2026-12-25"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/gauss-disquisitiones
     made_with: pdf-to-pretext
     covers: [sectio1]
