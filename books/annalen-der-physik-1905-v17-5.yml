@@ -54,7 +54,7 @@ contents:
       - "H. Greinacher"
       - "K. Herrmann"
     pages: "922-934"
-    status: wanted
+    status: listed
   - id: reiger-1905
     kind: article
     number: "5"
@@ -150,9 +150,9 @@ editions:
     html: https://porism-library.github.io/annalen-der-physik-1905-v17-5/
     pdf: https://porism-library.github.io/annalen-der-physik-1905-v17-5/annalen-der-physik-1905-v17-5.pdf
     made_with: worker
-    covers: [einstein-1905, aschkinass-1905, forch-1905]
+    covers: [einstein-1905, greinacher-1905, aschkinass-1905, forch-1905]
     review:
       tier: ai-reviewed
-      release: "7c71737"
+      release: "e354ccd"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
