@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: Blog
+description: News from Porism, and notes on turning old mathematics books into accessible editions.
+permalink: /blog/
+---
+<h1>Blog</h1>
+<p class="lede">News from {{ catalog.site.name }}, and notes on turning old mathematics books into accessible editions. To hear of new posts, add the <a href="{{ '/blog/feed.xml' | url }}">blog feed</a> to a feed reader.</p>
+{% if collections.posts.length %}
+<ul class="post-list">
+  {% for post in collections.posts | reverse %}
+  <li>
+    <h2><a href="{{ post.url | url }}">{{ post.data.title }}</a></h2>
+    <p class="post-meta">{{ post.data.author }} · <time datetime="{{ post.date | day }}">{{ post.date | longDate }}</time>{% if post.data.draft %} · <strong>Draft</strong>{% endif %}</p>
+    <p>{{ post.data.summary }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No posts yet.</p>
+{% endif %}

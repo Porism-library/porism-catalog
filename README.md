@@ -21,6 +21,7 @@ The site is live at [porism-library.github.io/porism-catalog](https://porism-lib
 | `site.yml` | Site name, URL, repository and contact address. |
 | `scripts/` | Validation, the work queue, and the claim bot. |
 | `src/` | Site templates (Eleventy, Nunjucks) and the stylesheet. |
+| `src/posts/` | Blog posts, one Markdown file each (see "Blog"). |
 | `.github/` | Request form and the workflows (Maintainer review asks for a review on rights-bearing files). |
 
 ## Work locally
@@ -41,7 +42,19 @@ not the files.
   ([Pagefind](https://pagefind.app)).
 - `queue.json`: the open jobs for workers, with each job's issue number and current claim.
 - `catalog.json` and `catalog.csv`: every record, CC0.
-- `feed.xml`: an Atom feed of newly listed volumes.
+- `feed.xml`: an Atom feed of newly listed volumes, each dated the day it was first listed.
+- `/blog/` and its own Atom feed, `/blog/feed.xml`.
+
+## Blog
+
+A post is one Markdown file in `src/posts/`, named `YYYY-MM-DD-short-title.md`: the name gives its date and its address,
+`/blog/short-title/`. It starts with a `title` and a one-sentence `summary`, and may name an `author` (otherwise "Porism",
+set in `src/posts/posts.11tydata.js`). `src/posts/2026-12-25-sample-post.md` shows how to write links, math (LaTeX between
+dollar signs, shown by MathJax) and images, which go in `src/posts/images/` and need alt text.
+
+Merging a post publishes it. A post with `draft: true` stays off the site, and one dated ahead appears at the first site
+build on or after its day (UTC); both can be read in this public repository meanwhile. `npm run serve` shows them. The Blog
+link in the navigation appears with the first published post. `npm run validate` checks every post (`scripts/blog.mjs`).
 
 ## Requests, jobs and claims
 

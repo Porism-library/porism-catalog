@@ -8,14 +8,16 @@
     "validate": "node scripts/validate.mjs",
     "test": "node --test test/*.test.mjs",
     "build": "node scripts/validate.mjs && eleventy && pagefind --site _site",
-    "serve": "npm run build && cd _site && python3 -m http.server 8080"
+    "serve": "PORISM_DRAFTS=1 npm run build && cd _site && python3 -m http.server 8080"
   },
   "license": "MIT",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
+    "@mdit/plugin-tex": "~1.0.0",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "js-yaml": "^5.6.0",
+    "markdown-it": "^14.4.0",
     "pagefind": "^1.6.0"
   }
 }

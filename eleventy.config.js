@@ -1,5 +1,8 @@
+import { useMath, hasMath, postLinks, published } from "./scripts/blog.mjs";
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addPassthroughCopy({ "src/posts/images": "blog/images" });
   eleventyConfig.addWatchTarget("books/");
   eleventyConfig.addWatchTarget("sources.yml");
   eleventyConfig.addWatchTarget("curated.yml");
@@ -19,7 +22,19 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("tierBadge", (label) =>
     String(label ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/^AI-/, '<span aria-hidden="true">🤖</span><span class="visually-hidden">AI</span>-'));
+  eleventyConfig.addFilter("newestListed", (books) => [...books].sort((a, b) => (b.listed_on || "").localeCompare(a.listed_on || "")));
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString());
+  eleventyConfig.addFilter("day", (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("longDate", (d) => new Date(d).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" }));
+
+  // The blog (scripts/blog.mjs).  `npm run serve` sets PORISM_DRAFTS, which also shows drafts and posts dated ahead.
+  eleventyConfig.amendLibrary("md", useMath);
+  eleventyConfig.addFilter("hasMath", hasMath);
+  eleventyConfig.addFilter("postLinks", (html, site, page) => postLinks(html, { prefix: eleventyConfig.pathPrefix, site, page }));
+  eleventyConfig.addPreprocessor("drafts", "md", (data) => {
+    if (!published({ draft: data.draft, date: data.page.date }, { drafts: !!process.env.PORISM_DRAFTS })) return false;
+  });
+  eleventyConfig.addCollection("posts", (api) => api.getFilteredByGlob("src/posts/*.md"));
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
