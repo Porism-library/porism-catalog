@@ -78,7 +78,7 @@ contents:
     number: "Sectio septima"
     title: "De aequationibus circuli sectiones definientibus"
     pages: "592-665"
-    status: wanted
+    status: listed
   - id: additamenta
     kind: appendix
     title: "Additamenta"
@@ -99,10 +99,10 @@ editions:
     html: https://porism-library.github.io/gauss-disquisitiones-1801/
     pdf: https://porism-library.github.io/gauss-disquisitiones-1801/gauss-disquisitiones-1801.pdf
     made_with: worker
-    covers: [dedicatio, praefatio, contenta, sectio1, sectio2, sectio3, sectio4, sectio6, additamenta, tabulae, errata]
+    covers: [dedicatio, praefatio, contenta, sectio1, sectio2, sectio3, sectio4, sectio6, sectio7, additamenta, tabulae, errata]
     review:
       tier: ai-reviewed
-      release: "544716e"
+      release: "52f06bf"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/gauss-disquisitiones
