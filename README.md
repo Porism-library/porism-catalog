@@ -318,6 +318,11 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
   run by hand, for an existing tag that has no PDF yet.
 - `.github/ISSUE_TEMPLATE/report.yml` is the readers' report form (see "Readers' reports").
 
+LaTeX leaves a character blank when the PDF's font lacks it. `xsl/porism-latex.xsl` therefore takes such
+characters from CMU Serif (Greek, Cyrillic) or STIX (symbols), and the book's build shows a warning listing any
+that neither has. A book can draw one of those itself with `\newunicodechar` in `<latex-image-preamble>`, in
+`source/main.ptx`; its own definition wins.
+
 A seed never overwrites a file. To bring existing books up to date, the **template sync**
 (`.github/workflows/template-sync.yml`, `scripts/template-sync.mjs`) runs whenever the template changes on
 `main`, hourly, and by hand (Actions → Template sync → Run workflow, optionally for one book or as a dry

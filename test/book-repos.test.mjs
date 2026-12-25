@@ -135,6 +135,22 @@ test("a journal volume is numbered as printed, a book by PreTeXt's chapters", ()
   assert.ok(files["xsl/porism-latex.xsl"].includes("\\sethead{\\pagefont\\scshape\\chaptertitle}"));
 });
 
+test("a PDF gets fallback fonts, and says so when a character is still missing", () => {
+  const files = seedFiles({ id: "b", type: "book", title: "T", scans: [], contents: [] }, null, { repo: "o/c", name: "P" });
+  const xsl = files["xsl/porism-latex.xsl"];
+  const late = xsl.slice(xsl.indexOf('name="latex.preamble.late"'));
+  // for every book, so before the lines that only journal volumes get
+  assert.ok(late.indexOf("\\porism@range{\"370}") > 0 && late.indexOf("\\porism@range{\"370}") < late.indexOf("<xsl:if"));
+  // a character the book draws itself, with \newunicodechar, is left alone
+  assert.ok(late.includes("\\ifnum\\catcode#1=13 \\else"));
+  // both workflows that build the PDF install the fonts it falls back to
+  for (const [font, pkg] of [["CMU Serif", "fonts-cmu"], ["STIX", "fonts-stix"]]) {
+    assert.ok(late.includes(`\\IfFontExistsTF{${font}}`));
+    for (const w of ["pages", "release"]) assert.ok(files[`.github/workflows/${w}.yml`].includes(pkg), `${w} ${pkg}`);
+  }
+  assert.ok(files[".github/workflows/pages.yml"].includes("Missing character: There is no"));
+});
+
 test("a book starts with its checks and builds, filled in for that book", async () => {
   const { skeleton, PRETEXT_VERSION } = await import("../scripts/book-skeleton.mjs");
   const files = skeleton({ id: "hardy-orders-infinity-1910", title: "X", contents: [] });

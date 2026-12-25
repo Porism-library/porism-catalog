@@ -39,16 +39,28 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends texlive-xetex texlive-latex-extra \
             texlive-latex-recommended texlive-fonts-recommended texlive-science texlive-pictures lmodern fonts-lmodern \
-            fonts-cmu librsvg2-bin
+            fonts-cmu fonts-stix librsvg2-bin
       - name: Build the PDF
         id: pdf
         continue-on-error: true
         run: |
-          pretext build print
+          set -o pipefail
+          pretext build print 2>&1 | tee "$RUNNER_TEMP/print.log"
           cp output/print/main.pdf "output/web/__BOOK_ID__.pdf"
       - name: Say so if there is no PDF
         if: steps.pdf.outcome != 'success'
         run: echo "::warning::The PDF did not build; the web edition is published without it."
+      # LaTeX leaves a character blank when no font has it, and only its log says so.
+      # xsl/porism-latex.xsl supplies fallback fonts; a book can draw a character itself with
+      # \newunicodechar in <latex-image-preamble>, in source/main.ptx.
+      - name: Say so if the PDF lacks characters
+        if: steps.pdf.outcome == 'success'
+        run: |
+          missing=$(grep -aoP 'Missing character: There is no \K.+?(?= in font)' "$RUNNER_TEMP/print.log" | sort -u | paste -sd ',' | sed 's/,/, /g' || true)
+          if [ -n "$missing" ]; then
+            echo "::warning title=Characters missing from the PDF::No font has these, so the PDF leaves them blank: $missing"
+            echo "**Characters missing from the PDF:** $missing" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output/web
