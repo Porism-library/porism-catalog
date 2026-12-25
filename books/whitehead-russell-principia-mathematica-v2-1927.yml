@@ -115,7 +115,7 @@ contents:
     number: "*113"
     title: "On the arithmetical product of two classes or of two cardinals"
     pages: "101-118"
-    status: wanted
+    status: listed
   - id: star-114
     kind: chapter
     number: "*114"
@@ -155,13 +155,13 @@ contents:
     number: "*118"
     title: "Arithmetical substitution and uniform formal numbers"
     pages: "187-193"
-    status: wanted
+    status: listed
   - id: star-119
     kind: chapter
     number: "*119"
     title: "Subtraction"
     pages: "194-199"
-    status: wanted
+    status: listed
   - id: star-120
     kind: chapter
     number: "*120"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-114, star-115, note-cardinal-correlators, part4, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, note-cardinal-correlators, star-118, star-119, part4, part5]
     review:
       tier: ai-reviewed
-      release: "9ed9e8b"
+      release: "e677ae7"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
