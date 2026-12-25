@@ -424,7 +424,7 @@ contents:
     number: "*201"
     title: "Transitive relations"
     pages: "508-515"
-    status: wanted
+    status: listed
   - id: star-202
     kind: chapter
     number: "*202"
@@ -436,7 +436,7 @@ contents:
     number: "*204"
     title: "Elementary properties of series"
     pages: "529-540"
-    status: wanted
+    status: listed
   - id: star-205
     kind: chapter
     number: "*205"
@@ -460,7 +460,7 @@ contents:
     number: "*208"
     title: "The correlation of series"
     pages: "585-590"
-    status: wanted
+    status: listed
   - id: part5-section-b
     kind: chapter
     title: "Section B: On sections, segments, stretches, and derivatives"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-165, star-166, star-170, star-171, star-172, star-173, star-174, star-176, star-177, star-180, star-181, star-182, star-183, star-184, star-186, part5, star-200]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-165, star-166, star-170, star-171, star-172, star-173, star-174, star-176, star-177, star-180, star-181, star-182, star-183, star-184, star-186, part5, star-200, star-201, star-204, star-208]
     review:
       tier: ai-reviewed
-      release: "8b93dbf"
+      release: "62bf7b3"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
