@@ -372,7 +372,7 @@ contents:
     number: "*182"
     title: "On separated relations"
     pages: "472-480"
-    status: wanted
+    status: listed
   - id: star-183
     kind: chapter
     number: "*183"
@@ -396,7 +396,7 @@ contents:
     number: "*186"
     title: "Powers of relation-numbers"
     pages: "492-494"
-    status: wanted
+    status: listed
   - id: part5
     kind: part
     number: "V"
@@ -418,7 +418,7 @@ contents:
     number: "*200"
     title: "Relations contained in diversity"
     pages: "502-507"
-    status: wanted
+    status: listed
   - id: star-201
     kind: chapter
     number: "*201"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-165, star-166, star-170, star-171, star-172, star-173, star-174, star-176, star-177, star-180, star-181, star-183, star-184, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-165, star-166, star-170, star-171, star-172, star-173, star-174, star-176, star-177, star-180, star-181, star-182, star-183, star-184, star-186, part5, star-200]
     review:
       tier: ai-reviewed
-      release: "0b87e75"
+      release: "8b93dbf"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
