@@ -284,7 +284,7 @@ contents:
     number: "*163"
     title: "Relations of mutually exclusive relations"
     pages: "358-364"
-    status: wanted
+    status: listed
   - id: star-164
     kind: chapter
     number: "*164"
@@ -302,7 +302,7 @@ contents:
     number: "*166"
     title: "The product of two relations"
     pages: "384-390"
-    status: wanted
+    status: listed
   - id: part4-section-c
     kind: chapter
     title: "Section C: The principle of first differences, and the multiplication and exponentiation of relations"
@@ -319,7 +319,7 @@ contents:
     number: "*171"
     title: "The principle of first differences (continued)"
     pages: "411-415"
-    status: wanted
+    status: listed
   - id: star-172
     kind: chapter
     number: "*172"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-166, star-171, part5]
     review:
       tier: ai-reviewed
-      release: "5866b86"
+      release: "d3231b4"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
