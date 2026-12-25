@@ -10,16 +10,10 @@ Plans: [project plan](https://claude.ai/artifact/Tp4s8va6k3Dw7ZPheGqaVD) ·
 
 ## Before launch
 
-- [ ] Take one volume through the whole pipeline by hand (Hardy, *Orders of Infinity*, is the pilot), to measure the
-      real cost per page and find what the records are missing.
-- [ ] Decide the licenses: catalog data CC0 and code MIT are proposed; edition markup is still open. Ask the PreTeXt
-      maintainers first.
 - [ ] Set the takedown and rights contact address in `site.yml`.
-- [ ] Make the repository public and turn on GitHub Pages.
 - [ ] Name at least one rights checker besides Zach.
 - [ ] Add Wikidata ids to the records, creating items where they are missing.
-- [ ] Introduce the project to the PreTeXt community (pretext-dev and pretext-support), and propose a scanned-books
-      mode for pdf-to-pretext upstream.
+- [ ] Propose a scanned-books mode for pdf-to-pretext upstream.
 - [ ] Ask a librarian to read the rights rules once.
 
 ## Catalog
@@ -29,7 +23,6 @@ Plans: [project plan](https://claude.ai/artifact/Tp4s8va6k3Dw7ZPheGqaVD) ·
 - Add "full work available at URL" to each listed edition's Wikidata item, and offer links to zbMATH Open.
 - A request form that needs no GitHub account.
 - A proofreading view: scan page beside built page, with a checkbox per page, so proofreading can be shared.
-- Show "changed since review" when an edition has commits after its reviewed release.
 - Bring 1931 to 1963 works into scope, with renewal checks (NYPL records) and care for foreign works whose US
   copyright was restored.
   - First candidates, with the date each enters the US public domain under the 95-year term. US-published items
@@ -54,7 +47,6 @@ Plans: [project plan](https://claude.ai/artifact/Tp4s8va6k3Dw7ZPheGqaVD) ·
 
 - Toggleable margin notes in PreTeXt editions: known typos, mathematical errors, and links to later work. PreTeXt's
   `aside` already shows as a margin note in HTML; the show/hide toggle could be proposed upstream.
-- Redraw figures as PreFigure diagrams, keeping the crop from the scan beside each one.
 - A second home for listed editions, such as Runestone Academy, which hosts PreTeXt books.
 - Outputs PreTeXt can already produce beyond HTML and PDF, such as braille and EPUB, listed on each book page.
 

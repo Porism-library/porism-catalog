@@ -4,9 +4,8 @@ The catalog of [Porism](https://github.com/porism-library/porism-catalog): revie
 and openly licensed mathematics, and the queue of volumes waiting to be converted. The site is static, built by
 GitHub Actions and served by GitHub Pages. It links to editions hosted elsewhere and hosts no scans.
 
-**Status: prototype.** The 12 records are real volumes. Ten are the worked examples on the `ocr-for-scans` branch of
-[porism-library/pdf-to-pretext](https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples), each a draft of
-a few pages; two are wanted books with no scan yet. Nothing is listed, because nothing has had its AI review.
+The site is live at [porism-library.github.io/porism-catalog](https://porism-library.github.io/porism-catalog/). Its
+[Browse page](https://porism-library.github.io/porism-catalog/browse/) shows every volume and how far along it is.
 
 ## How it is organized
 
@@ -266,9 +265,9 @@ Enforced by `scripts/validate.mjs`:
 
 Future ideas, small and large, are collected in [ROADMAP.md](ROADMAP.md). Suggest new ones with the Idea issue form.
 
-## Decisions this prototype follows
+## Decisions the catalog follows
 
-From the catalog plan, all marked decided except licenses: the record unit is the volume; version 1 accepts works
+From the catalog plan: the record unit is the volume; version 1 accepts works
 in the US public domain by age (before 1931 in 2026) plus CC0, CC BY and CC BY-SA; listing follows one adversarial AI review, with human proofreading
 and verification as later badges; editions live in a shared organization; YAML records plus issues are the source of
 truth; scans that volunteers make themselves go to the Internet Archive first.
@@ -280,8 +279,7 @@ their own worker (`theon add-scan`). HathiTrust passes on Google's request that 
 re-hosted or redistributed: do not upload those to the Internet Archive or commit them to a repository. The request does
 not cover text transcribed from them.
 
-Things to settle before launch: the takedown contact in `site.yml`, the organization that will hold editions, and the
-licenses (code here is MIT; catalog data is intended to be CC0).
+The code here is MIT (see `LICENSE`) and the catalog data is CC0. Still to settle: the takedown contact in `site.yml`.
 
 What contributors add to an edition is CC0, which its colophon says. The colophon's text is `bibinfo()` in
 `scripts/book-skeleton.mjs`; it becomes each book's `source/bibinfo.ptx`, so a change of wording reaches every
@@ -386,6 +384,5 @@ once):
    contents of the `.pem` file. Then delete the `.pem` from your computer.
 9. **Actions → Book repositories → Run workflow** creates the repositories for volumes already surveyed.
 
-Later jobs (merging reviewed pull requests in book repositories) will need more permissions; GitHub then asks
-an owner to approve the change.
+If a later feature needs more permissions, GitHub asks an owner to approve the change.
 
