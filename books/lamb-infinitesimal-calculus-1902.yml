@@ -62,7 +62,7 @@ contents:
     number: "VI"
     title: "Definite integrals"
     pages: "208-240"
-    status: wanted
+    status: listed
   - id: ch7
     kind: chapter
     number: "VII"
@@ -126,10 +126,10 @@ editions:
     html: https://porism-library.github.io/lamb-infinitesimal-calculus-1902/
     pdf: https://porism-library.github.io/lamb-infinitesimal-calculus-1902/lamb-infinitesimal-calculus-1902.pdf
     made_with: worker
-    covers: [ch2, ch3, ch4, ch5, ch10, ch11, ch13, ch14, appendix]
+    covers: [ch2, ch3, ch4, ch5, ch6, ch10, ch11, ch13, ch14, appendix]
     review:
       tier: ai-reviewed
-      release: "4a8b71a"
+      release: "9afb4e4"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/lamb-infinitesimal-calculus
