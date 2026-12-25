@@ -109,7 +109,7 @@ contents:
     number: "*112"
     title: "The arithmetical sum of a class of classes"
     pages: "93-100"
-    status: wanted
+    status: listed
   - id: star-113
     kind: chapter
     number: "*113"
@@ -121,7 +121,7 @@ contents:
     number: "*114"
     title: "The arithmetical product of a class of classes"
     pages: "119-129"
-    status: wanted
+    status: listed
   - id: star-115
     kind: chapter
     number: "*115"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-115, note-cardinal-correlators, part4, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-114, star-115, note-cardinal-correlators, part4, part5]
     review:
       tier: ai-reviewed
-      release: "68ba5a1"
+      release: "9ed9e8b"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
