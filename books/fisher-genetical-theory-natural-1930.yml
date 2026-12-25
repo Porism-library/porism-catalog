@@ -26,12 +26,12 @@ contents:
     kind: front-matter
     title: "Preface"
     pages: "[vii]-x"
-    status: wanted
+    status: listed
   - id: plates-description
     kind: front-matter
     title: "Description of coloured plates"
     pages: "xiii-xiv"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
@@ -79,13 +79,13 @@ contents:
     number: "VIII"
     title: "Man and society"
     pages: "170-187"
-    status: wanted
+    status: listed
   - id: ch9
     kind: chapter
     number: "IX"
     title: "The inheritance of human fertility"
     pages: "188-209"
-    status: wanted
+    status: listed
   - id: ch10
     kind: chapter
     number: "X"
@@ -113,15 +113,15 @@ contents:
     kind: appendix
     title: "Index"
     pages: "269-272"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/fisher-genetical-theory-natural-1930
     html: https://porism-library.github.io/fisher-genetical-theory-natural-1930/
     pdf: https://porism-library.github.io/fisher-genetical-theory-natural-1930/fisher-genetical-theory-natural-1930.pdf
     made_with: worker
-    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch10, ch11, ch12]
+    covers: [preface, plates-description, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, index]
     review:
       tier: ai-reviewed
-      release: "7ff376d"
+      release: "8d6e73b"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-23"
+      date: "2026-12-25"
