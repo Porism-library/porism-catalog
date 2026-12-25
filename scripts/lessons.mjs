@@ -193,14 +193,14 @@ export function describe(key) {
       return {
         title: `transcriptions write ${was} where the page prints ${now}`,
         what: `The transcriber wrote \`${was}\` where the page prints \`${now}\`; reviewers caught it and the fixing agent corrected it.`,
-        targets: ["porism-library/pdf-to-pretext: skill/pdf-to-pretext/references/pitfalls.md",
+        targets: ["porism-library/scan-to-pretext: skill/scan-to-pretext/references/pitfalls.md",
           "porism-library/porism-worker: theon/prompts/entry.md"],
       };
     }
     return {
       title: `transcriptions: ${FIXED_CAUSES[a] || a}`,
       what: `Fixes made after review where the transcription had ${FIXED_CAUSES[a] || a}.`,
-      targets: ["porism-library/pdf-to-pretext: skill/pdf-to-pretext/references/pitfalls.md (or another file of the skill)",
+      targets: ["porism-library/scan-to-pretext: skill/scan-to-pretext/references/pitfalls.md (or another file of the skill)",
         "porism-library/porism-worker: theon/prompts/entry.md (Porism's own rules)"],
     };
   }

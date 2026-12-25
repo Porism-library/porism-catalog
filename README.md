@@ -206,7 +206,7 @@ Records written before decisions named a cause are grouped by a few phrases of t
 
 A maintainer labels a lesson `accepted` to queue a **skill job** (`skill/lesson-<n>`, ahead of everything else). Like review
 jobs, only accounts in `reviewers.yml` may claim it. The worker reads the examples, drafts the smallest change to
-the skill (the pdf-to-pretext skill, the worker's prompts, or its figure-redraw skill) and opens a pull request
+the skill (the scan-to-pretext skill, the worker's prompts, or its figure-redraw skill) and opens a pull request
 that closes the lesson. A person always merges it: no bot merges a skill change, because a wrong rule would
 quietly affect every later job. Closing a lesson as not planned drops it for good; one closed as done gets a
 comment if new examples keep arriving, which says whether the change worked.
