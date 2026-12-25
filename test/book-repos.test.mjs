@@ -144,8 +144,10 @@ test("a PDF gets fallback fonts, and says so when a character is still missing",
   // a character the book draws itself, with \newunicodechar, is left alone
   assert.ok(late.includes("\\ifnum\\catcode#1=13 \\else"));
   // both workflows that build the PDF install the fonts it falls back to
-  for (const [font, pkg] of [["CMU Serif", "fonts-cmu"], ["STIX", "fonts-stix"]]) {
+  for (const [font, pkg] of [["CMU Serif", "fonts-cmu"], ["STIX Two Text", "fonts-stix"], ["STIX Two Math", "fonts-stix"]]) {
     assert.ok(late.includes(`\\IfFontExistsTF{${font}}`));
+    // Ubuntu has renamed a font before: the build must say so if the name no longer matches
+    assert.ok(files[".github/workflows/pages.yml"].includes(`"${font}"`), font);
     for (const w of ["pages", "release"]) assert.ok(files[`.github/workflows/${w}.yml`].includes(pkg), `${w} ${pkg}`);
   }
   assert.ok(files[".github/workflows/pages.yml"].includes("Missing character: There is no"));

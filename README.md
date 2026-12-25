@@ -319,7 +319,7 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
 - `.github/ISSUE_TEMPLATE/report.yml` is the readers' report form (see "Readers' reports").
 
 LaTeX leaves a character blank when the PDF's font lacks it. `xsl/porism-latex.xsl` therefore takes such
-characters from CMU Serif (Greek, Cyrillic) or STIX (symbols), and the book's build shows a warning listing any
+characters from CMU Serif (Greek, Cyrillic) or STIX Two (symbols), and the book's build shows a warning listing any
 that neither has. A book can draw one of those itself with `\newunicodechar` in `<latex-image-preamble>`, in
 `source/main.ptx`; its own definition wins.
 
