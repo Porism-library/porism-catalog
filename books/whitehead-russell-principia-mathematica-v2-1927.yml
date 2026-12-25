@@ -133,7 +133,7 @@ contents:
     number: "*116"
     title: "Exponentiation"
     pages: "138-164"
-    status: wanted
+    status: listed
   - id: star-117
     kind: chapter
     number: "*117"
@@ -167,7 +167,7 @@ contents:
     number: "*120"
     title: "Inductive cardinals"
     pages: "200-225"
-    status: wanted
+    status: listed
   - id: star-121
     kind: chapter
     number: "*121"
@@ -179,13 +179,13 @@ contents:
     number: "*122"
     title: "Progressions"
     pages: "245-259"
-    status: wanted
+    status: listed
   - id: star-123
     kind: chapter
     number: "*123"
     title: "ℵ₀"
     pages: "260-269"
-    status: wanted
+    status: listed
   - id: star-124
     kind: chapter
     number: "*124"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-117, note-cardinal-correlators, star-118, star-119, part4, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-122, star-123, part4, part5]
     review:
       tier: ai-reviewed
-      release: "59b38b8"
+      release: "3d5f227"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
