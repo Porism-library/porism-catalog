@@ -102,7 +102,7 @@ editions:
     covers: [dedicatio, praefatio, contenta, sectio1, sectio2, sectio3, sectio4, sectio5, sectio6, sectio7, additamenta, tabulae, errata]
     review:
       tier: ai-reviewed
-      release: "afdb131"
+      release: "bdd4d3a"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/gauss-disquisitiones
