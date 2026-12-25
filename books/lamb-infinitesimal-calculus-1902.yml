@@ -92,7 +92,7 @@ contents:
     number: "XI"
     title: "Differential equations of the first order"
     pages: "456-489"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
@@ -126,12 +126,12 @@ editions:
     html: https://porism-library.github.io/lamb-infinitesimal-calculus-1902/
     pdf: https://porism-library.github.io/lamb-infinitesimal-calculus-1902/lamb-infinitesimal-calculus-1902.pdf
     made_with: worker
-    covers: [ch2, ch10, appendix]
+    covers: [ch2, ch10, ch11, appendix]
     review:
       tier: ai-reviewed
-      release: 4dcae56
+      release: "dafc1df"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-21"
+      date: "2026-12-25"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/lamb-infinitesimal-calculus
     made_with: pdf-to-pretext
     covers: [ch1]
