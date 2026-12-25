@@ -278,7 +278,7 @@ contents:
     number: "*162"
     title: "The sum of the relations of a field"
     pages: "352-357"
-    status: wanted
+    status: listed
   - id: star-163
     kind: chapter
     number: "*163"
@@ -290,7 +290,7 @@ contents:
     number: "*164"
     title: "Double likeness"
     pages: "365-374"
-    status: wanted
+    status: listed
   - id: star-165
     kind: chapter
     number: "*165"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, part3-section-a, star-100, star-101, star-102, star-103, star-104, star-105, star-106, part3-section-b, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, part3-section-c, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, part4-summary, part4-section-a, star-150, star-151, star-152, star-153, star-154, star-155, part4-section-b, star-160, star-161, star-163, star-165, star-166, part4-section-c, star-170, star-171, star-172, star-173, star-174, star-176, star-177, part4-section-d, star-180, star-181, star-182, star-183, star-184, star-186, part5, part5-summary, part5-section-a, star-200, star-201, star-202, star-204, star-205, star-206, star-207, star-208, part5-section-b, star-210, star-211, star-212, star-213, star-214, star-215, star-216, star-217, part5-section-c, star-230, star-231, star-232, star-233, star-234]
+    covers: [prefatory-statement, part3, part3-summary, part3-section-a, star-100, star-101, star-102, star-103, star-104, star-105, star-106, part3-section-b, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, part3-section-c, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, part4-summary, part4-section-a, star-150, star-151, star-152, star-153, star-154, star-155, part4-section-b, star-160, star-161, star-162, star-163, star-164, star-165, star-166, part4-section-c, star-170, star-171, star-172, star-173, star-174, star-176, star-177, part4-section-d, star-180, star-181, star-182, star-183, star-184, star-186, part5, part5-summary, part5-section-a, star-200, star-201, star-202, star-204, star-205, star-206, star-207, star-208, part5-section-b, star-210, star-211, star-212, star-213, star-214, star-215, star-216, star-217, part5-section-c, star-230, star-231, star-232, star-233, star-234]
     review:
       tier: ai-reviewed
-      release: "5d76d60"
+      release: "1b82277"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
