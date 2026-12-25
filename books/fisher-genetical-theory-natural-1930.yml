@@ -108,7 +108,7 @@ contents:
     kind: appendix
     title: "Works cited"
     pages: "266-268"
-    status: wanted
+    status: listed
   - id: index
     kind: appendix
     title: "Index"
@@ -119,9 +119,9 @@ editions:
     html: https://porism-library.github.io/fisher-genetical-theory-natural-1930/
     pdf: https://porism-library.github.io/fisher-genetical-theory-natural-1930/fisher-genetical-theory-natural-1930.pdf
     made_with: worker
-    covers: [preface, plates-description, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, index]
+    covers: [preface, plates-description, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, works-cited, index]
     review:
       tier: ai-reviewed
-      release: "8d6e73b"
+      release: "df87e15"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
