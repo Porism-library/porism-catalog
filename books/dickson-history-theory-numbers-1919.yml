@@ -118,7 +118,7 @@ contents:
     number: "XV"
     title: "Fermat numbers F_n = 2^(2^n) + 1"
     pages: "375-380"
-    status: wanted
+    status: listed
   - id: ch16
     kind: chapter
     number: "XVI"
@@ -164,7 +164,7 @@ editions:
     html: https://porism-library.github.io/dickson-history-theory-numbers-1919/
     pdf: https://porism-library.github.io/dickson-history-theory-numbers-1919/dickson-history-theory-numbers-1919.pdf
     made_with: worker
-    covers: [ch1, ch10, ch11, ch12, ch13, ch14, author-index]
+    covers: [ch1, ch10, ch11, ch12, ch13, ch14, ch15, author-index]
     review:
       tier: ai-reviewed
       release: "7a7a80f"
