@@ -104,7 +104,7 @@ contents:
     number: "XIII"
     title: "Differentiation and integration of infinite series"
     pages: "541-571"
-    status: wanted
+    status: listed
   - id: ch14
     kind: chapter
     number: "XIV"
@@ -126,10 +126,10 @@ editions:
     html: https://porism-library.github.io/lamb-infinitesimal-calculus-1902/
     pdf: https://porism-library.github.io/lamb-infinitesimal-calculus-1902/lamb-infinitesimal-calculus-1902.pdf
     made_with: worker
-    covers: [ch2, ch10, ch11, appendix]
+    covers: [ch2, ch10, ch11, ch13, appendix]
     review:
       tier: ai-reviewed
-      release: "dafc1df"
+      release: "4467363"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/lamb-infinitesimal-calculus
