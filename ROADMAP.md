@@ -13,7 +13,6 @@ Plans: [project plan](https://claude.ai/artifact/Tp4s8va6k3Dw7ZPheGqaVD) ·
 - [ ] Set the takedown and rights contact address in `site.yml`.
 - [ ] Name at least one rights checker besides Zach.
 - [ ] Add Wikidata ids to the records, creating items where they are missing.
-- [ ] Propose a scanned-books mode for pdf-to-pretext upstream.
 - [ ] Ask a librarian to read the rights rules once.
 
 ## Catalog

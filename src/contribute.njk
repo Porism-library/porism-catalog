@@ -30,7 +30,7 @@ curl -fsSL https://claude.ai/install.sh | bash</code></pre></li>
 <p>On every system:</p>
 <pre><code>uv tool install git+{{ worker.repo }}{% if worker.tag %}@{{ worker.tag }}{% endif %}
 theon doctor                 # checks your tools and logins
-theon setup                  # gets pdf-to-pretext and PreTeXt
+theon setup                  # gets scan-to-pretext and PreTeXt
 theon work --once --dry-run  # a trial run: no claim, no pull request
 theon work --loop            # keep taking jobs until you stop it</code></pre>
 <p>Transcribing needs a strong model: Claude Opus 5.5 or later, or GPT-6.1 Sol or later with Codex. If your plan starts Claude Code on a lighter one, the worker says so before it takes a job; add <code>--model opus</code> to both <code>theon work</code> lines.</p>
@@ -78,7 +78,7 @@ theon work --loop            # keep taking jobs until you stop it</code></pre>
 <h2 id="skills">Improve the skills</h2>
 <p>The AI follows written instructions, called skills, and they get better when someone carries a lesson back. If a transcription or a figure redraw went wrong in a way that would trip other books too, or you have a rule to propose, use a form:</p>
 <ul>
-  <li><strong>Transcribing text and mathematics</strong> (the <a href="https://github.com/porism-library/pdf-to-pretext">pdf-to-pretext</a> skill): <a href="https://github.com/porism-library/pdf-to-pretext/issues/new?template=something-went-wrong.yml">something went wrong</a> or <a href="https://github.com/porism-library/pdf-to-pretext/issues/new?template=proposed-rule.yml">propose a rule</a>.</li>
+  <li><strong>Transcribing text and mathematics</strong> (the <a href="https://github.com/porism-library/scan-to-pretext">scan-to-pretext</a> skill): <a href="https://github.com/porism-library/scan-to-pretext/issues/new?template=something-went-wrong.yml">something went wrong</a> or <a href="https://github.com/porism-library/scan-to-pretext/issues/new?template=proposed-rule.yml">propose a rule</a>.</li>
   <li><strong>Redrawing figures in PreFigure</strong> (the <a href="https://github.com/porism-library/prefigure-redraw">prefigure-redraw</a> skill): <a href="https://github.com/porism-library/prefigure-redraw/issues/new?template=problem.yml">something went wrong</a> or <a href="https://github.com/porism-library/prefigure-redraw/issues/new?template=rule.yml">propose a rule</a>.</li>
 </ul>
 <p>To get one mistake in one book fixed, use the book's <a href="#report">Report a problem</a> link instead.</p>

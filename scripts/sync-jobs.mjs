@@ -161,7 +161,7 @@ function skillBody(job) {
     `<!-- porism-priority: ${job.priority} -->`,
     `**skill job**: turn the skill lesson in #${job.lesson} into a change to the skill.`,
     "",
-    `Read the lesson's examples in their book repositories, find what the skill (pdf-to-pretext, or the worker's`,
+    `Read the lesson's examples in their book repositories, find what the skill (scan-to-pretext, or the worker's`,
     "prompts and figure-redraw skill) says or fails to say that let the mistake happen, and open a pull request with",
     `the smallest change that would have prevented it. The pull request closes porism-library/porism-catalog#${job.lesson}.`,
     "A person reviews and merges it: no bot merges a skill change, because a wrong rule would affect every later job.",

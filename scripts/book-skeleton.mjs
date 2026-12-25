@@ -1,7 +1,7 @@
 // The PreTeXt skeleton a book repository starts with: a book whose every entry (chapter,
 // article, appendix, preface) is its own file, source/entries/<entry id>.ptx, holding a
 // placeholder until a worker transcribes it.  One file per entry lets entry pull requests
-// land in any order without touching each other.  The layout is pdf-to-pretext's
+// land in any order without touching each other.  The layout is scan-to-pretext's
 // (references/project-layout.md), with a book in place of an article.
 
 import fs from "node:fs";
