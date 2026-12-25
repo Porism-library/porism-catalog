@@ -91,7 +91,7 @@ contents:
     kind: chapter
     title: "Section B: Addition, multiplication and exponentiation"
     pages: "63-71"
-    status: wanted
+    status: listed
   - id: star-110
     kind: chapter
     number: "*110"
@@ -149,7 +149,7 @@ contents:
     kind: chapter
     title: "Section C: Finite and infinite"
     pages: "181-186"
-    status: wanted
+    status: listed
   - id: star-118
     kind: chapter
     number: "*118"
@@ -219,7 +219,7 @@ contents:
     kind: chapter
     title: "Section A: Ordinal similarity and relation-numbers"
     pages: "295-297"
-    status: wanted
+    status: listed
   - id: star-150
     kind: chapter
     number: "*150"
@@ -542,21 +542,21 @@ contents:
     number: "*233"
     title: "On the limits of functions"
     pages: "716-723"
-    status: wanted
+    status: listed
   - id: star-234
     kind: chapter
     number: "*234"
     title: "Continuity of functions"
     pages: "724-742"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/whitehead-russell-principia-mathematica-v2-1927
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-165, star-166, star-170, star-171, star-172, star-173, star-174, star-176, star-177, star-180, star-181, star-182, star-183, star-184, star-186, part5, star-200, star-201, star-202, star-204, star-205, star-206, star-207, star-208, star-210, star-211, star-212, star-213, star-214, star-215, star-216, star-217, star-230, star-231, star-232]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, part3-section-b, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, part3-section-c, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, part4-section-a, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-165, star-166, star-170, star-171, star-172, star-173, star-174, star-176, star-177, star-180, star-181, star-182, star-183, star-184, star-186, part5, star-200, star-201, star-202, star-204, star-205, star-206, star-207, star-208, star-210, star-211, star-212, star-213, star-214, star-215, star-216, star-217, star-230, star-231, star-232, star-233, star-234]
     review:
       tier: ai-reviewed
-      release: "63bdeb8"
+      release: "3ebcbbf"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
