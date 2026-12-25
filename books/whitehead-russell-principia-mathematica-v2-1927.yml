@@ -325,7 +325,7 @@ contents:
     number: "*172"
     title: "The product of the relations of a field"
     pages: "416-429"
-    status: wanted
+    status: listed
   - id: star-173
     kind: chapter
     number: "*173"
@@ -337,7 +337,7 @@ contents:
     number: "*174"
     title: "The associative law of relational multiplication"
     pages: "434-443"
-    status: wanted
+    status: listed
   - id: star-176
     kind: chapter
     number: "*176"
@@ -360,13 +360,13 @@ contents:
     number: "*180"
     title: "The sum of two relation-numbers"
     pages: "462-466"
-    status: wanted
+    status: listed
   - id: star-181
     kind: chapter
     number: "*181"
     title: "On the addition of unity to a relation-number"
     pages: "467-471"
-    status: wanted
+    status: listed
   - id: star-182
     kind: chapter
     number: "*182"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-165, star-166, star-170, star-171, star-173, star-177, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-151, star-152, star-153, star-154, star-155, star-161, star-163, star-165, star-166, star-170, star-171, star-172, star-173, star-174, star-177, star-180, star-181, part5]
     review:
       tier: ai-reviewed
-      release: "fd96cbd"
+      release: "0ca3dfa"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
