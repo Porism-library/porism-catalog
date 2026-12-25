@@ -86,12 +86,12 @@ contents:
     kind: chapter
     title: "Summary of Part I"
     pages: "87-89"
-    status: wanted
+    status: listed
   - id: part-1-section-a
     kind: chapter
     title: "Section A: The Theory of Deduction"
     pages: "90"
-    status: wanted
+    status: listed
   - id: star-1
     kind: chapter
     number: "*1"
@@ -198,7 +198,7 @@ contents:
     kind: chapter
     title: "Section D: Logic of Relations"
     pages: "231"
-    status: wanted
+    status: listed
   - id: star-30
     kind: chapter
     number: "*30"
@@ -262,7 +262,7 @@ contents:
     kind: chapter
     title: "Section E: Products and Sums of Classes"
     pages: "302-303"
-    status: wanted
+    status: listed
   - id: star-40
     kind: chapter
     number: "*40"
@@ -302,7 +302,7 @@ contents:
     kind: chapter
     title: "Section A: Unit Classes and Couples"
     pages: "331-332"
-    status: wanted
+    status: listed
   - id: star-50
     kind: chapter
     number: "*50"
@@ -549,9 +549,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v1-1925/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v1-1925/whitehead-russell-principia-mathematica-v1-1925.pdf
     made_with: worker
-    covers: [preface, alphabetical-list, introduction-second-edition, introduction, intro-opening, intro-ch1, intro-ch2, intro-ch3, part-1, star-1, star-2, star-3, star-4, star-5, star-9, star-10, star-11, star-12, star-13, star-14, star-20, star-21, star-22, star-23, star-24, star-25, star-30, star-31, star-32, star-33, star-34, star-35, star-36, star-37, star-38, note-section-d, star-40, star-41, star-42, star-43, part-2, star-50, star-51, star-52, star-53, star-54, star-55, star-56, star-60, star-61, star-62, star-63, star-64, star-65, star-70, star-71, star-72, star-73, star-74, star-80, star-81, star-82, star-83, star-84, star-85, star-88, star-90, star-91, star-92, star-93, star-94, star-95, star-96, star-97, appendix-a, appendix-b, appendix-c, list-of-definitions]
+    covers: [preface, alphabetical-list, introduction-second-edition, introduction, intro-opening, intro-ch1, intro-ch2, intro-ch3, part-1, part-1-summary, part-1-section-a, star-1, star-2, star-3, star-4, star-5, star-9, star-10, star-11, star-12, star-13, star-14, star-20, star-21, star-22, star-23, star-24, star-25, part-1-section-d, star-30, star-31, star-32, star-33, star-34, star-35, star-36, star-37, star-38, note-section-d, part-1-section-e, star-40, star-41, star-42, star-43, part-2, part-2-section-a, star-50, star-51, star-52, star-53, star-54, star-55, star-56, star-60, star-61, star-62, star-63, star-64, star-65, star-70, star-71, star-72, star-73, star-74, star-80, star-81, star-82, star-83, star-84, star-85, star-88, star-90, star-91, star-92, star-93, star-94, star-95, star-96, star-97, appendix-a, appendix-b, appendix-c, list-of-definitions]
     review:
       tier: ai-reviewed
-      release: "03fa3ae"
+      release: "227d49f"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
