@@ -94,13 +94,13 @@ contents:
     number: "XI"
     title: "Miscellaneous theorems on divisibility, greatest common divisor, least common multiple"
     pages: "327-336"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
     title: "Criteria for divisibility by a given number"
     pages: "337-346"
-    status: wanted
+    status: listed
   - id: ch13
     kind: chapter
     number: "XIII"
@@ -164,9 +164,9 @@ editions:
     html: https://porism-library.github.io/dickson-history-theory-numbers-1919/
     pdf: https://porism-library.github.io/dickson-history-theory-numbers-1919/dickson-history-theory-numbers-1919.pdf
     made_with: worker
-    covers: [ch1, ch10, author-index]
+    covers: [ch1, ch10, ch11, ch12, author-index]
     review:
       tier: ai-reviewed
-      release: "9ef1625"
+      release: "edd14a5"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-22"
+      date: "2026-12-25"
