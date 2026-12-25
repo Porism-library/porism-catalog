@@ -133,7 +133,7 @@ contents:
     number: "*116"
     title: "Exponentiation"
     pages: "138-164"
-    status: wanted
+    status: listed
   - id: star-117
     kind: chapter
     number: "*117"
@@ -167,43 +167,43 @@ contents:
     number: "*120"
     title: "Inductive cardinals"
     pages: "200-225"
-    status: wanted
+    status: listed
   - id: star-121
     kind: chapter
     number: "*121"
     title: "Intervals"
     pages: "226-244"
-    status: wanted
+    status: listed
   - id: star-122
     kind: chapter
     number: "*122"
     title: "Progressions"
     pages: "245-259"
-    status: wanted
+    status: listed
   - id: star-123
     kind: chapter
     number: "*123"
     title: "ℵ₀"
     pages: "260-269"
-    status: wanted
+    status: listed
   - id: star-124
     kind: chapter
     number: "*124"
     title: "Reflexive classes and cardinals"
     pages: "270-280"
-    status: wanted
+    status: listed
   - id: star-125
     kind: chapter
     number: "*125"
     title: "The axiom of infinity"
     pages: "281-284"
-    status: wanted
+    status: listed
   - id: star-126
     kind: chapter
     number: "*126"
     title: "On typically indefinite inductive cardinals"
     pages: "285-290"
-    status: wanted
+    status: listed
   - id: part4
     kind: part
     number: "IV"
@@ -237,7 +237,7 @@ contents:
     number: "*152"
     title: "Definition and elementary properties of relation-numbers"
     pages: "320-323"
-    status: wanted
+    status: listed
   - id: star-153
     kind: chapter
     number: "*153"
@@ -554,9 +554,9 @@ editions:
     html: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/
     pdf: https://porism-library.github.io/whitehead-russell-principia-mathematica-v2-1927/whitehead-russell-principia-mathematica-v2-1927.pdf
     made_with: worker
-    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-117, note-cardinal-correlators, star-118, star-119, part4, part5]
+    covers: [prefatory-statement, part3, part3-summary, star-100, star-101, star-102, star-103, star-104, star-105, star-106, star-110, star-111, star-112, star-113, star-114, star-115, star-116, star-117, note-cardinal-correlators, star-118, star-119, star-120, star-121, star-122, star-123, star-124, star-125, star-126, part4, star-152, part5]
     review:
       tier: ai-reviewed
-      release: "59b38b8"
+      release: "e675012"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-25"
