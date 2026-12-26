@@ -1,6 +1,7 @@
 # Checks every pull request before anything is merged: the catalog's rules for a book
-# repository (.github/scripts/check_pr.py), PreTeXt's validation of the whole book, and a build
-# of the web edition.  The build alone is not enough: it only warns about schema errors.
+# repository (.github/scripts/check_pr.py), PreTeXt's validation of the whole book, and builds
+# of the web edition and the PDF.  The web build alone is not enough: it only warns about schema
+# errors, and it passes formulas that LaTeX stops at, which would leave the book without a PDF.
 #
 # It runs on pull_request, not pull_request_target: GitHub blocks pull_request_target in public
 # repositories by default (December 2026), and actions/checkout refuses a fork's code under it.
@@ -69,3 +70,47 @@ jobs:
           }
       - name: Build the web edition
         run: cd base && pretext build web
+
+  # Its own job, beside the web build, so that it adds no waiting.  The merge bots and the worker
+  # merge only when every job here has passed.
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: The base branch (build settings)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: The pull request (data only)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the PreTeXt CLI, PreFigure and TeX Live
+        run: |
+          pip install "pretext==__PRETEXT_VERSION__" "prefig==0.8.0"
+          prefig init
+          sudo apt-get -o Acquire::Retries=3 update -q
+          sudo apt-get -o Acquire::Retries=3 install -y -q --no-install-recommends texlive-xetex texlive-latex-extra \
+            texlive-latex-recommended texlive-fonts-recommended texlive-science texlive-pictures lmodern fonts-lmodern \
+            fonts-cmu fonts-stix librsvg2-bin
+      - name: Put the pull request's source and assets in the base branch's project
+        run: |
+          rm -rf base/source base/assets
+          cp -r pr/source base/source
+          cp -r pr/assets base/assets
+      # LaTeX stops at the first error, so a book with several shows them one at a time.
+      - name: Build the PDF
+        run: |
+          set -o pipefail
+          cd base
+          pretext build print 2>&1 | tee "$RUNNER_TEMP/print.log" || {
+            echo "::error::The PDF does not build. LaTeX stopped at:"
+            grep -a -A 6 '^! ' "$RUNNER_TEMP/print.log" || echo "(no LaTeX error; see the log above)"
+            exit 1
+          }
