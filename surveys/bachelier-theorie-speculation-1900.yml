@@ -1,0 +1,145 @@
+book_id: bachelier-theorie-speculation-1900
+surveyed: '2026-12-26T07:58:22Z'
+made_with:
+  worker: porism-worker 2026.12.25.1500+gc4c380f
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.24
+  tokens:
+  minutes: 7.5
+scan:
+  provider: internet-archive
+  provider_id: bachelier-theorie-de-la-speculation
+  file: Bachelier_Theorie_de_la_speculation.pdf
+  sha256: 0bc8ceded20a5864d8ef696b774895aec318c077195cb20abc8026716a1f5acd
+  bytes: 2726130
+  url: https://archive.org/download/bachelier-theorie-de-la-speculation/Bachelier_Theorie_de_la_speculation.pdf
+ocr:
+  prose_pages: 67
+  median_prose_confidence: 94.2
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 50 of 65
+    page_numbers_not_found:
+      - 16
+      - 18
+      - 34
+      - 43
+      - 44
+      - 48
+      - 52
+      - 58
+      - 59
+      - 60
+      - 62
+      - 69
+      - 73
+      - 76
+      - 77
+    conventions: 8
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: titled
+    entries: 7
+    figures: 11
+    uncertain: 3
+  warnings:
+    - 'contents[6] (ch7): its title is not found near the top of PDF page 62 in the OCR text (match 0.44); check the start page'
+pdf_pages: 86
+title_page: 11
+contents_pages: []
+page_map:
+  - {pdf_first: 9, pdf_last: 13, printed_first: "1", style: arabic, inferred: true}
+  - {pdf_first: 14, pdf_last: 78, printed_first: "6", style: arabic}
+contents:
+  - id: ch1
+    kind: chapter
+    title: "Introduction"
+    pages: "[5]-6"
+    pdf_pages: "13-14"
+    note: "Opens under the head title 'Théorie de la spéculation.' on the first page of text (no printed number; the 'B. 1' at its foot is a signature mark). Ends a third of the way down p. 6, where ch2 begins."
+  - id: ch2
+    kind: chapter
+    title: "Les opérations de bourse"
+    pages: "6-15"
+    pdf_pages: "14-23"
+    note: "Begins mid-page on p. 6 and ends half-way down p. 15, where ch3 begins. Divided only by run-in bold paragraph heads ('Opérations fermes. —', 'Reports. —', ...)."
+  - id: ch3
+    kind: chapter
+    title: "Les probabilités dans les opérations de bourse"
+    pages: "15-41"
+    pdf_pages: "23-49"
+    note: "Begins mid-page on p. 15; ends two-thirds down p. 41, where ch4 begins. The theoretical core (law of probability, 'Rayonnement de la probabilité', 'Loi des écarts de primes', options), all under run-in heads."
+  - id: ch4
+    kind: chapter
+    title: "Opérations fermes"
+    pages: "41-45"
+    pdf_pages: "49-53"
+    note: "Begins two-thirds down p. 41; ends near the foot of p. 45, where ch5 begins."
+  - id: ch5
+    kind: chapter
+    title: "Opérations à prime"
+    pages: "45-49"
+    pdf_pages: "53-57"
+    note: "Heading printed 'OPÉRATIONS A PRIME' (capital A without accent, as usual in capitals). Begins near the foot of p. 45; ends mid-page on p. 49."
+  - id: ch6
+    kind: chapter
+    title: "Opérations complexes"
+    pages: "49-54"
+    pdf_pages: "57-62"
+    note: "Begins mid-page on p. 49; ends two-thirds down p. 54, where ch7 begins."
+  - id: ch7
+    kind: chapter
+    title: "Probabilité pour qu'un cours soit atteint dans un intervalle de temps donné"
+    pages: "54-70"
+    pdf_pages: "62-78"
+    note: "Begins two-thirds down p. 54 and runs to the end of the thesis (p. 70, which carries the printer's imprint at its foot)."
+notation:
+  - "French of 1900, Bourse vocabulary (ferme, prime, report, déport, écart, liquidation, réponse des primes, stellage, option du double). Keep the period's spelling and the printer's usage: capitals unaccented where printed ('A PRIME'), 'différentions'."
+  - "No numbered chapters, sections, articles or equations. Each of the seven divisions has a centred all-caps heading; inside them the text is divided only by run-in bold paragraph heads ending in a full stop and an em dash ('Opérations fermes. —', 'Écart probable. —'). Cross-references are verbal ('la formule antéprécédente', 'comme nous l'avons vu') and to figures as '(fig. 1)' in italic 'fig.'."
+  - "Figures are numbered Fig. 1 to Fig. 11 straight through the thesis, with a label above and no caption."
+  - "Principles and results are stated in italic as separate paragraphs ('L'espérance mathématique du spéculateur est nulle.'); keep them as emphasised paragraphs."
+  - "Footnotes are marked (1) and restart on each page (e.g. PDF 14, 16, 19, 25, 50)."
+  - "Old-style (hanging) numerals throughout, in text and formulas: 0 looks like a small letter o, 1 like a small-capital ı. Always transcribe them as digits (0,42; 1,688). Decimal comma: write 1{,}688 in maths, 0,42 in prose."
+  - "Money and quantities: francs and centimes as superscripts after the number, '104^{fr},15', '50^{c}', '0^{fr},25' (PDF 15, 19); percent written '3 °/₀' (PDF 19, 50), kept as printed. Premiums are written with a slash: '/50', '/25', '/10', and '104,15/50' means a deal at 104fr,15 'dont 50c' (footnote PDF 19)."
+  - "Ordinals '1°', '2°', '3°' (superscript o) introduce enumerated cases (PDF 21, 41)."
+  - "Mathematics in italic: x (a rounded, curly italic x), y, p (probability density, often subscripted p_{x,t}), t (time, an italic t with a very short cross-bar that looks like ι), k (coefficient d'instabilité), a = k√t (the 'prime simple'), b (daily rise of the true price), c, h, m, n, r. Upright capitals: P (probability that a price is reached within time t, ch7), H, K, A, B, T. Bold upright Θ for the error-function integral Θ(y) = (2/√π)∫₀^y e^{-y²}dy (PDF 35). Script capital 𝒫 for the probability that a price is reached or passed at time t (PDF 36, 37, 67)."
+  - "Greek: α (écart probable, continued-fraction variable), β, ε, λ (integration variable dλ), π, ϖ (varpi, a probability density over Δt, PDF 39), upright Δ in Δx, Δt."
+  - "e is italic in exponentials; 'log' upright; the root sign often has a short vinculum (√t); tables of 'calculé / observé' values with dot leaders (PDF 54-57, 62)."
+  - "Running heads: verso 'L. BACHELIER.', recto 'THÉORIE DE LA SPÉCULATION.'; signature marks 'B. n' at the foot of some pages are not text."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a is a narrow slanted a with a stem and a tail at the right foot; α is rounder and wider, an open loop with the two strokes crossing into a fish-tail at the right, no stem. Both stand in the same line on PDF 44.", latex: 'a, \alpha', reference_pdf_pages: [44, 34, 37], settled: true, crops: [{pdf_page: 44, box: [595, 450, 250, 40], shows: '\alpha = 1{,}688\,k\sqrt{t} = 1{,}688\,a'}, {pdf_page: 34, box: [505, 1226, 120, 64], shows: '\alpha = \frac{1}{2c^2x^2}'}]}
+  - {glyphs: "π / ϖ", rule: "π has a flat top bar and two straight legs (PDF 53, and in every Gaussian density); ϖ (varpi) has a bar over a rounded, double-bowled omega-like body (PDF 39, the density over Δt). ϖ occurs only on PDF 39-40.", latex: '\pi, \varpi', reference_pdf_pages: [53, 39], settled: true, crops: [{pdf_page: 53, box: [400, 1240, 480, 50], shows: 'm = \pi a \pm \sqrt{\pi^2 a^2 - 4\pi a(a-h)}'}, {pdf_page: 39, box: [500, 442, 170, 80], shows: '\int_{-\varepsilon}^{+\varepsilon} \varpi\,dx = 1'}]}
+  - {glyphs: "ε", rule: "Small open ε with two bowls (not the set sign ∈), used for the bound of a small price variation on PDF 39-40.", latex: '\varepsilon', reference_pdf_pages: [39], settled: true, crops: [{pdf_page: 39, box: [500, 442, 170, 80], shows: '\int_{-\varepsilon}^{+\varepsilon} \varpi\,dx = 1'}]}
+  - {glyphs: "𝒫 / P", rule: "Two different probabilities: an ornate script capital with a looped stem (probability that the price is reached or passed AT time t) and a plain upright roman P (probability that it is reached WITHIN time t). They are compared in one sentence on PDF 67. The script letter is a capital P, not the Weierstrass ℘.", latex: '\mathcal{P}, \mathrm{P}', reference_pdf_pages: [67, 36], settled: true, crops: [{pdf_page: 67, box: [362, 526, 310, 42], shows: '\mathcal{P} = \frac{1}{2} - \frac{1}{2}\frac{2}{\sqrt{\pi}}\int_0 e'}, {pdf_page: 67, box: [362, 580, 310, 45], shows: '\mathcal{P}\ \text{est la moitié de}\ \mathrm{P}'}]}
+  - {glyphs: "Θ", rule: "Bold upright capital theta for the tabulated error-function integral; write it as a plain upright \\Theta (the bold is the printer's).", latex: '\Theta', reference_pdf_pages: [35, 36, 67, 77], settled: true, crops: [{pdf_page: 35, box: [480, 1210, 400, 60], shows: '\Theta(y) = \frac{2}{\sqrt{\pi}}\int_0^y e^{-y^2}\,dy'}]}
+  - {glyphs: "0 / o, 1 / ı (old-style numerals)", rule: "The book sets hanging numerals: zero is a small round o at x-height, one a short ı like a small capital I. In formulas and tables they are digits (0,4769; 1,688; b = 0), never the letters o, i or I.", latex: '0, 1', reference_pdf_pages: [37, 62], settled: true, crops: [{pdf_page: 37, box: [400, 262, 540, 42], shows: '\alpha = 2 \times 0{,}4769\,k\sqrt{\pi}\sqrt{t} = 1{,}688\,k\sqrt{t}'}, {pdf_page: 62, box: [740, 520, 280, 40], shows: 'b = \frac{25}{30} \quad b = 0{,}26 \quad b = 0'}]}
+  - {glyphs: "t / ι", rule: "The italic t has a very short cross-bar and can look like ι; there is no ι in the book. Always t (time).", latex: 't', reference_pdf_pages: [37, 44], settled: true, crops: [{pdf_page: 44, box: [595, 450, 250, 40], shows: '\alpha = 1{,}688\,k\sqrt{t} = 1{,}688\,a'}]}
+  - {glyphs: "x / χ", rule: "The italic x is a rounded, curly form (two back-to-back c-shapes); there is no χ in the book. Always x.", latex: 'x', reference_pdf_pages: [34, 39], settled: true, crops: [{pdf_page: 34, box: [505, 1226, 120, 64], shows: '\alpha = \frac{1}{2c^2x^2}'}]}
+html_chunking: {level: 1, section_list: titled, reason: "a 66-page memoir in seven unnumbered divisions of 2 to 27 pages, subdivided only by short run-in paragraph heads; one page per division"}
+figures:
+  - {entry: ch2, pdf_page: 16, label: "Fig. 1", caption: "(no caption) Equivalent prices over a month between two settlements: time axis OA, lines OBE, CB, FB, GE, point N."}
+  - {entry: ch2, pdf_page: 17, label: "Fig. 2", caption: "(no caption) True price: segments NA, AB, NF and line FB."}
+  - {entry: ch2, pdf_page: 18, label: "Fig. 3", caption: "(no caption) Firm purchase: line OB at 45° to the price axis, AB = OA."}
+  - {entry: ch2, pdf_page: 22, label: "Fig. 4", caption: "(no caption) Purchase of a premium: broken line DCF."}
+  - {entry: ch3, pdf_page: 41, label: "Fig. 5", caption: "(no caption) Premium spread law, origin at the true price of the firm stock, points m and m + h."}
+  - {entry: ch3, pdf_page: 43, label: "Fig. 6", caption: "(no caption) As Fig. 5 with the foot of the premium on the negative side."}
+  - {entry: ch6, pdf_page: 58, label: "Fig. 7", caption: "(no caption) Achat ferme contre vente à prime: lines AMB, CDE, HNKL."}
+  - {entry: ch6, pdf_page: 59, label: "Fig. 8", caption: "(no caption) Achat ferme contre vente du double à prime."}
+  - {entry: ch6, pdf_page: 60, label: "Fig. 9", caption: "(no caption) Achat d'une grosse prime contre vente d'une petite."}
+  - {entry: ch6, pdf_page: 61, label: "Fig. 10", caption: "(no caption) Achat d'une grosse prime contre vente d'une petite en quantité double; solid and dashed broken lines about O."}
+  - {entry: ch7, pdf_page: 74, label: "Fig. 11", caption: "(no caption) Probability curve when the price c has not been reached: Gaussian ABCEG (dashed), reflected G'E'C', resulting curve DKM; points O, D, H, H'."}
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1-2 are Google Books notice pages, not part of the book."}
+  - {pdf_page: 3, problem: "PDF 3 and 86 are the library binding (marbled boards); PDF 4-6 are library leaves (Cornell bookplate, date-due slip, blank); PDF 83-85 blank endleaves. None belongs to the book."}
+  - {pdf_page: 7, problem: "PDF 7-8 are the original printed paper wrapper (front cover repeating the title page, and its blank inside), photographed grey; PDF 80-82 are the inside and outside of the back wrapper (publisher's device on PDF 82). Not counted in the page map."}
+  - {pdf_page: 13, problem: "Handwritten pencil mark at top right of the first page of text; the 'B. 1' at the foot is a signature mark, not a page number (signature marks also on PDF 17, 25, 33, 49, 57, 65, 73)."}
+  - {pdf_page: 28, problem: "Text layer is unreliable on formula-heavy pages (mean OCR confidence 75-80 on PDF 28-29 and similar); OCR also misreads several page numbers (PDF 34 '20', 44 '30', 55 '45', 59 ')I'), though the printed numbers on the images run 6-70 without gap, repeat or disorder."}
+uncertain:
+  - {pdf_page: 13, what: "The thesis prints no table of contents; the seven entries are the centred all-caps headings found in the text. ch4-ch6 ('Opérations fermes', 'Opérations à prime', 'Opérations complexes') are announced at the start of ch4 as applications of the general theory but are printed as headings of the same rank as the others, so they are entered as chapters, not grouped under a part."}
+  - {pdf_page: 9, what: "Pages 1-5 carry no printed number; they are inferred backwards from p. 6 on PDF 14 (half-title p. [1], printer's notice [2], title [3], verso [4], first page of text [5])."}
+  - {pdf_page: 36, what: "The script P is entered as \\mathcal{P}; \\mathscr{P} would be closer to the ornate printed shape. A reviewer may prefer it; either way it must differ from the upright P of ch7."}
+summary: "Louis Bachelier's doctoral thesis Théorie de la spéculation (Gauthier-Villars, 1900), 70 printed pages without a table of contents, surveyed as 7 unnumbered chapters (Introduction and six divisions) with 11 figures. The Google scan of the Cornell copy is complete and clean (pp. 1-70 on PDF 9-78), wrapped in library leaves, the paper covers and the binding."

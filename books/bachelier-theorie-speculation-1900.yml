@@ -14,7 +14,43 @@ scans:
     provider_id: bachelier-theorie-de-la-speculation
     sha256: 0bc8ceded20a5864d8ef696b774895aec318c077195cb20abc8026716a1f5acd
     pages: 86
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 269}
 status: scan-ready
-contents: []
+contents:
+  - id: ch1
+    kind: chapter
+    title: "Introduction"
+    pages: "[5]-6"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    title: "Les opérations de bourse"
+    pages: "6-15"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    title: "Les probabilités dans les opérations de bourse"
+    pages: "15-41"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    title: "Opérations fermes"
+    pages: "41-45"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    title: "Opérations à prime"
+    pages: "45-49"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    title: "Opérations complexes"
+    pages: "49-54"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    title: "Probabilité pour qu'un cours soit atteint dans un intervalle de temps donné"
+    pages: "54-70"
+    status: wanted
 editions: []
