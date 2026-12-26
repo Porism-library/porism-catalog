@@ -174,6 +174,7 @@ test("a book starts with its checks and builds, filled in for that book", async 
   assert.ok(files[".github/workflows/check.yml"].includes("prefig init"));
   // the build only warns about schema errors, so the check validates first
   assert.match(files[".github/workflows/check.yml"], /pretext validate web[\s\S]*pretext build web/);
+  assert.match(files[".github/workflows/check.yml"], /\n  pdf:\n[\s\S]*pretext build print/);
   for (const f of Object.keys(files).filter((f) => f.startsWith(".github/"))) assert.ok(!/__(PRETEXT_VERSION|BOOK_ID)__/.test(files[f]), f);
 });
 
