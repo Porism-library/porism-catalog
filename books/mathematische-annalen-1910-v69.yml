@@ -47,7 +47,7 @@ contents:
     authors:
       - "Serge Bernstein"
     pages: "82-136"
-    status: wanted
+    status: listed
   - id: dehn-1910
     kind: article
     title: "Über die Topologie des dreidimensionalen Raumes."
@@ -236,9 +236,9 @@ editions:
     html: https://porism-library.github.io/mathematische-annalen-1910-v69/
     pdf: https://porism-library.github.io/mathematische-annalen-1910-v69/mathematische-annalen-1910-v69.pdf
     made_with: worker
-    covers: [koebe-1910, blaschke-1910, brill-1910, bilimowitsch-1910]
+    covers: [koebe-1910, bernstein-1910, blaschke-1910, brill-1910, bilimowitsch-1910]
     review:
       tier: ai-reviewed
-      release: "f7ed966"
+      release: "0f1311b"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
