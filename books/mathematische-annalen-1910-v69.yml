@@ -26,7 +26,7 @@ contents:
     kind: front-matter
     title: "Inhalt des neunundsechzigsten Bandes"
     pages: "III-IV"
-    status: wanted
+    status: listed
   - id: koebe-1910
     kind: article
     title: "Über die Uniformisierung der algebraischen Kurven. II."
@@ -230,15 +230,15 @@ contents:
     authors:
       - "L. E. J. Brouwer"
     pages: "592"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/mathematische-annalen-1910-v69
     html: https://porism-library.org/mathematische-annalen-1910-v69/
     pdf: https://porism-library.org/mathematische-annalen-1910-v69/mathematische-annalen-1910-v69.pdf
     made_with: worker
-    covers: [koebe-1910, bernstein-1910, brouwer-1910, brouwer-1910-2, brouwer-1910-3, blaschke-1910, brill-1910, bilimowitsch-1910]
+    covers: [contents, koebe-1910, bernstein-1910, brouwer-1910, brouwer-1910-2, brouwer-1910-3, blaschke-1910, brill-1910, bilimowitsch-1910, brouwer-1910-5]
     review:
       tier: ai-reviewed
-      release: "76c8f7e"
+      release: "44317f8"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
