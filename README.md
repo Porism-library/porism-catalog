@@ -64,7 +64,8 @@ entry, and opens a pull request assigned to the rights checker. Merging it, afte
 rights sign-off, and the survey joins the queue at the next sync. If the form lacks something the record needs, or the
 catalog already has the scan, a comment on the request says so; edit the request, then take the label off and put it back. A
 request for one article adds its whole journal volume. No AI looks at the scan before the survey. The thumbs-ups a request
-has when it is accepted become its votes in the queue. To turn a request down, close the issue with a word on why.
+has when it is accepted become its votes in the queue. Merging closes the request, unless it still lacks a scan. To turn a
+request down, close the issue with a word on why. Each new request gets a comment that tells reviewers all this in short.
 
 New volumes also come from the backlog, `backlog.csv`: Internet Archive texts on mathematics dated before the cutoff,
 seeded by `node scripts/seed-backlog.mjs` (lending-library items are left out). It searches for the subject

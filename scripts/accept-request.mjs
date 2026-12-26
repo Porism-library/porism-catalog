@@ -264,6 +264,8 @@ export function pullBody({ issue, records, notes, meta, sources }) {
         "",
       ];
     }),
+    // One without a scan stays open: people can still offer a scan there.
+    ...(records.every((r) => r.scans?.length) ? [`Merging this also closes the request. Closes #${issue.number}.`, ""] : []),
     ...(notes.length ? ["**Look at these:**", "", ...notes.map((n) => `- ${n.replace(/@/g, "@\u200b")}`), ""] : []),
     "The record's name becomes the name of the book's repository and web address. To change it, or anything else, edit the files here before merging. To turn the request down, close this pull request and the issue.",
     "",
