@@ -55,15 +55,15 @@ contents:
     kind: chapter
     title: "Probabilité pour qu'un cours soit atteint dans un intervalle de temps donné"
     pages: "54-70"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/bachelier-theorie-speculation-1900
     html: https://porism-library.github.io/bachelier-theorie-speculation-1900/
     pdf: https://porism-library.github.io/bachelier-theorie-speculation-1900/bachelier-theorie-speculation-1900.pdf
     made_with: worker
-    covers: [ch1, ch2, ch3, ch4, ch5, ch6]
+    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch7]
     review:
       tier: ai-reviewed
-      release: "202dad2"
+      release: "70e7879"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
