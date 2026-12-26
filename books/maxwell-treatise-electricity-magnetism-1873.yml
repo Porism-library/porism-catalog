@@ -71,25 +71,25 @@ contents:
     number: "IV"
     title: "General theorems"
     pages: "98-118"
-    status: wanted
+    status: listed
   - id: part1-ch5
     kind: chapter
     number: "V"
     title: "Mechanical action between electrified bodies"
     pages: "119-134"
-    status: wanted
+    status: listed
   - id: part1-ch6
     kind: chapter
     number: "VI"
     title: "On points and lines of equilibrium"
     pages: "135-141"
-    status: wanted
+    status: listed
   - id: part1-ch7
     kind: chapter
     number: "VII"
     title: "Forms of the equipotential surfaces and lines of induction in simple cases"
     pages: "142-149"
-    status: wanted
+    status: listed
   - id: part1-ch8
     kind: chapter
     number: "VIII"
@@ -213,9 +213,9 @@ editions:
     html: https://porism-library.github.io/maxwell-treatise-electricity-magnetism-1873/
     pdf: https://porism-library.github.io/maxwell-treatise-electricity-magnetism-1873/maxwell-treatise-electricity-magnetism-1873.pdf
     made_with: worker
-    covers: [errata, preliminary, preliminary-measurement, part1, part1-ch1, part1-ch2, part1-ch3, part1-ch10, part1-ch11, part1-ch12, part1-ch13, part2]
+    covers: [errata, preliminary, preliminary-measurement, part1, part1-ch1, part1-ch2, part1-ch3, part1-ch4, part1-ch5, part1-ch6, part1-ch7, part1-ch10, part1-ch11, part1-ch12, part1-ch13, part2]
     review:
       tier: ai-reviewed
-      release: "dc7cde8"
+      release: "1a5fc1b"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
