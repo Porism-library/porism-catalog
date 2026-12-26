@@ -1,0 +1,389 @@
+book_id: mathematische-annalen-1928-v100
+surveyed: '2026-12-26T07:41:52Z'
+made_with:
+  worker: porism-worker 2026.12.25.1500+gc4c380f
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 5.03
+  tokens:
+  minutes: 11.9
+scan:
+  provider: internet-archive
+  provider_id: sim_mathematische-annalen_1928_100
+  file: sim_mathematische-annalen_1928_100.pdf
+  sha256: 3cb58372c40b2a9d65619fd94403f686bacf986ab057920c9297148c678fa6ed
+  bytes: 109532202
+  url: https://archive.org/download/sim_mathematische-annalen_1928_100/sim_mathematische-annalen_1928_100.pdf
+ocr:
+  prose_pages: 755
+  median_prose_confidence: 93.8
+  weak_pages:
+    - 1
+    - 3
+checks:
+  facts:
+    page_numbers_found: 694 of 756
+    page_numbers_not_found:
+      - 3
+      - 4
+      - 5
+      - 12
+      - 38
+      - 59
+      - 81
+      - 97
+      - 99
+      - 145
+      - 169
+      - 170
+      - 185
+      - 194
+      - 209
+      - 218
+      - 239
+      - 270
+      - 284
+      - 291
+      - 294
+      - 297
+      - 301
+      - 327
+      - 340
+      - 350
+      - 361
+      - 363
+      - 373
+      - 390
+      - 405
+      - 409
+      - 417
+      - 440
+      - 441
+      - 444
+      - 451
+      - 486
+      - 487
+      - 509
+    conventions: 12
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 37
+    figures: 31
+    uncertain: 7
+  warnings: []
+pdf_pages: 761
+title_page: 3
+contents_pages: [5, 6]
+page_map:
+  # PDF 1-2: front paper wrapper (cover with the title, and its blank inside); not part of the volume.
+  # PDF 3-6: title leaf and the list of contents; only PDF 6 prints its number ("IV").
+  - {pdf_first: 3, pdf_last: 6, printed_first: "I", style: roman}
+  # PDF 7-758 = printed 1-752 throughout (offset +6), checked at every article opening and on
+  # contact sheets of the whole volume; no missing, doubled or misplaced page found.
+  - {pdf_first: 7, pdf_last: 758, printed_first: "1", style: arabic}
+  # PDF 759-761: back paper wrapper; not part of the volume.
+contents:
+  - id: gruss-1928
+    kind: article
+    title: "Über Gewebe auf Flächen in dreidimensionalen allgemeinen metrischen Räumen"
+    authors: ["Gerhard Grüß"]
+    pages: "1-31"
+    pdf_pages: "7-37"
+  - id: courant-1928
+    kind: article
+    title: "Über die partiellen Differenzengleichungen der mathematischen Physik"
+    authors: ["R. Courant", "K. Friedrichs", "H. Lewy"]
+    pages: "32-74"
+    pdf_pages: "38-80"
+  - id: menger-1928
+    kind: article
+    title: "Untersuchungen über allgemeine Metrik"
+    authors: ["Karl Menger"]
+    pages: "75-163"
+    pdf_pages: "81-169"
+    note: "Long article with its own Inhaltsübersicht (Einleitung; Erste, Zweite, Dritte Untersuchung, each in numbered sections) on PDF 81."
+  - id: nagy-1928
+    kind: article
+    title: "Über die charakteristischen Zahlen einer Kurve vom Maximal-Klassenindex"
+    authors: ["Julius v. Sz. Nagy"]
+    pages: "164-178"
+    pdf_pages: "170-184"
+  - id: nagy-1928-2
+    kind: article
+    title: "Über die Züge der ebenen Kurven vom Maximal-Klassenindex"
+    authors: ["Julius v. Sz. Nagy"]
+    pages: "179-187"
+    pdf_pages: "185-193"
+  - id: szego-1928
+    kind: article
+    title: "Zur Theorie der schlichten Abbildungen"
+    authors: ["G. Szegö"]
+    pages: "188-211"
+    pdf_pages: "194-217"
+  - id: hartogs-1928
+    kind: article
+    title: "Über Folgen analytischer Funktionen"
+    authors: ["F. Hartogs", "A. Rosenthal"]
+    pages: "212-263"
+    pdf_pages: "218-269"
+  - id: alexits-1928
+    kind: article
+    title: "Über die Annäherung einer stetigen Funktion durch die Cesàroschen Mittel ihrer Fourierreihe"
+    authors: ["Georg v. Alexits"]
+    pages: "264-277"
+    pdf_pages: "270-283"
+  - id: jacob-1928
+    kind: article
+    title: "Über den Eindeutigkeitssatz in der Theorie der verallgemeinerten trigonometrischen Integrale"
+    authors: ["M. Jacob"]
+    pages: "278-294"
+    pdf_pages: "284-300"
+  - id: neumann-1928
+    kind: article
+    title: "Zur Theorie der Gesellschaftsspiele"
+    authors: ["J. v. Neumann"]
+    pages: "295-320"
+    pdf_pages: "301-326"
+    note: "The heading says 'in Berlin'; the list of contents says 'in Göttingen'."
+  - id: baldus-1928
+    kind: article
+    title: "Zur Axiomatik der Geometrie. I. Über Hilberts Vollständigkeitsaxiom"
+    authors: ["Richard Baldus"]
+    pages: "321-333"
+    pdf_pages: "327-339"
+  - id: schmidt-1928
+    kind: article
+    title: "Die trigonometrische Approximation für eine Klasse von verallgemeinerten fastperiodischen Funktionen"
+    authors: ["Robert Schmidt"]
+    pages: "334-356"
+    pdf_pages: "340-362"
+  - id: bohr-1928
+    kind: article
+    title: "Über die Verallgemeinerungen fastperiodischer Funktionen"
+    authors: ["Harald Bohr"]
+    pages: "357-366"
+    pdf_pages: "363-372"
+  - id: csillag-1928
+    kind: article
+    title: "Untersuchungen über die Borelschen Verallgemeinerungen des Picardschen Satzes"
+    authors: ["Paul Csillag"]
+    pages: "367-383"
+    pdf_pages: "373-389"
+  - id: mahler-1928
+    kind: article
+    title: "Über einen Satz von Mellin"
+    authors: ["Kurt Mahler"]
+    pages: "384-398"
+    pdf_pages: "390-404"
+  - id: bergmann-1928
+    kind: article
+    title: "Zwei Sätze über Funktionen von zwei komplexen Veränderlichen"
+    authors: ["Stefan Bergmann"]
+    pages: "399-410"
+    pdf_pages: "405-416"
+  - id: gotzky-1928
+    kind: article
+    title: "Über eine zahlentheoretische Anwendung von Modulfunktionen zweier Veränderlicher"
+    authors: ["Fritz Götzky"]
+    pages: "411-437"
+    pdf_pages: "417-443"
+  - id: holder-1928
+    kind: article
+    title: "Der zweite Mittelwertssatz der Integralrechnung für komplexe Größen"
+    authors: ["Otto Hölder"]
+    pages: "438-444"
+    pdf_pages: "444-450"
+  - id: rado-1928
+    kind: article
+    title: "Über das Flächenmaß rektifizierbarer Flächen"
+    authors: ["Tibor Radó"]
+    pages: "445-479"
+    pdf_pages: "451-485"
+  - id: van-der-corput-1928
+    kind: article
+    title: "Berichtigung zu den Arbeiten: J. G. van der Corput, „Zum Teilerproblem“, Math. Annalen 98, S. 697–716, und L. W. Nieland, „Zum Kreisproblem“, in demselben Band, S. 717–736"
+    authors: ["J. G. van der Corput", "L. W. Nieland"]
+    pages: "480"
+    pdf_pages: "486"
+    note: "One-page correction (list of errata with formulas), signed at the foot by both authors; the page prints no number (480 from the list of contents)."
+  - id: haar-1928
+    kind: article
+    title: "Über adjungierte Variationsprobleme und adjungierte Extremalflächen"
+    authors: ["Alfred Haar"]
+    pages: "481-502"
+    pdf_pages: "487-508"
+  - id: trefftz-1928
+    kind: article
+    title: "Konvergenz und Fehlerschätzung beim Ritzschen Verfahren"
+    authors: ["E. Trefftz"]
+    pages: "503-521"
+    pdf_pages: "509-527"
+  - id: franklin-1928
+    kind: article
+    title: "A Set of Continuous Orthogonal Functions"
+    authors: ["Philip Franklin"]
+    pages: "522-529"
+    pdf_pages: "528-535"
+    note: "In English."
+  - id: szasz-1928
+    kind: article
+    title: "Über die Fourierschen Reihen gewisser Funktionenklassen"
+    authors: ["Otto Szász"]
+    pages: "530-536"
+    pdf_pages: "536-542"
+  - id: segre-1928
+    kind: article
+    title: "Sui moduli delle curve poligonali, e sopra un complemento al teorema di esistenza di Riemann"
+    authors: ["Beniamino Segre"]
+    pages: "537-551"
+    pdf_pages: "543-557"
+    note: "In Italian (the byline keeps the German 'Von ... in Rom')."
+  - id: wilson-1928
+    kind: article
+    title: "Representation of Manifolds"
+    authors: ["Wilfrid Wilson"]
+    pages: "552-578"
+    pdf_pages: "558-584"
+    note: "In English; divided into Introduction, Part I and Part II, with § numbers running through."
+  - id: hopf-1928
+    kind: article
+    title: "Zur Topologie der Abbildungen von Mannigfaltigkeiten. Erster Teil. Neue Darstellung der Theorie des Abbildungsgrades für topologische Mannigfaltigkeiten"
+    authors: ["Heinz Hopf"]
+    pages: "579-608"
+    pdf_pages: "585-614"
+  - id: kneser-1928
+    kind: article
+    title: "Glättung von Flächenabbildungen"
+    authors: ["Hellmuth Kneser"]
+    pages: "609-617"
+    pdf_pages: "615-623"
+  - id: hurewicz-1928
+    kind: article
+    title: "Dimension und Zusammenhangsstufe"
+    authors: ["W. Hurewicz", "K. Menger"]
+    pages: "618-633"
+    pdf_pages: "624-639"
+    note: "Ends with an 'Anhang' by Witold Hurewicz alone (printed p. 627, PDF 633, to the end); keep it inside this entry."
+  - id: brunn-1928
+    kind: article
+    title: "Fundamentalsatz von den Stützen eines Eigebietes"
+    authors: ["Hermann Brunn"]
+    pages: "634-637"
+    pdf_pages: "640-643"
+  - id: ackermann-1928
+    kind: article
+    title: "Über die Erfüllbarkeit gewisser Zählausdrücke"
+    authors: ["Wilhelm Ackermann"]
+    pages: "638-649"
+    pdf_pages: "644-655"
+  - id: ore-1928
+    kind: article
+    title: "Abriß einer arithmetischen Theorie der Galoisschen Körper. (Erste Mitteilung.)"
+    authors: ["Öystein Ore"]
+    pages: "650-673"
+    pdf_pages: "656-679"
+  - id: shoda-1928
+    kind: article
+    title: "Über die Automorphismen einer endlichen Abelschen Gruppe"
+    authors: ["Kenjiro Shoda"]
+    pages: "674-686"
+    pdf_pages: "680-692"
+  - id: krull-1928
+    kind: article
+    title: "Galoissche Theorie der unendlichen algebraischen Erweiterungen"
+    authors: ["Wolfgang Krull"]
+    pages: "687-698"
+    pdf_pages: "693-704"
+  - id: jarnik-1928
+    kind: article
+    title: "Über Gitterpunkte in mehrdimensionalen Ellipsoiden"
+    authors: ["Vojtěch Jarník"]
+    pages: "699-721"
+    pdf_pages: "705-727"
+  - id: behr-1928
+    kind: article
+    title: "Mendelismus"
+    authors: ["J. v. Behr"]
+    pages: "722-751"
+    pdf_pages: "728-757"
+  - id: van-der-waerden-1928
+    kind: article
+    title: "Berichtigung zu der Arbeit von Bartel L. van der Waerden, „Eine Verallgemeinerung des Bézoutschen Theorems“, Math. Annalen 99 (1928), S. 497–541"
+    authors: ["B. L. van der Waerden"]
+    pages: "752"
+    pdf_pages: "758"
+    note: "One-page correction, unsigned; written in the first person by the author of the corrected paper, hence the attribution. The page prints no number (752 from the list of contents)."
+notation:
+  - "A journal volume of 37 separately authored pieces; each starts on a new page with title, 'Von', author 'in' city. Running heads give an abbreviated title or the author; the article's first page carries 'Mathematische Annalen. 100.' and the printed page number at the foot. Most articles end with '(Eingegangen am ...)' and sometimes the place and date; keep both."
+  - "Languages: German in old orthography (daß, muß, Funktionentheorie, 'S.' for Seite, 'vgl.', 'a. a. O.', 'w. z. b. w.'); English in franklin-1928 and wilson-1928; Italian in segre-1928. Keep the spelling as printed."
+  - "Sectioning differs per article: '§ 1.', '§ 2.' (often with a title line below), or numbered headings '1. Einleitung.', or roman 'I.', 'II.'; some have 'Kapitel I'/'Teil' levels (hartogs-1928, mahler-1928, rado-1928, ore-1928), Menger has 'Erste/Zweite/Dritte Untersuchung'. Numbering restarts in each article; cite as printed ('§ 2', 'Nr. 8')."
+  - "Displayed equations are numbered at the left margin, '(1)', '(2)', with variants '(5a)', '(14.2)', '(3*)', '(†)', '(††)'; numbering is per article. Unnumbered displays are common."
+  - "Footnotes are numbered '¹)', '²)' with a closing parenthesis, and restart on each page; a few are starred. Some articles end with a numbered bibliography ('Literatur', 'Literaturverzeichnis') cited as 'Szász, 1' or 'H. Hahn 1, 2'."
+  - "Theorem-like heads: 'Satz 1.', 'Hilfssatz', 'Definition', 'Beweis.', 'Zusatz', 'Korollar', 'Bemerkung', set in letter-spaced (gesperrt) or bold type; the statements of theorems are in italic. Letter-spacing is used for emphasis in the text: render as emphasis."
+  - "Mathematics in italic Antiqua; Greek lower case italic; Greek capitals sloped (Φ, Ψ in ackermann-1928). Fraktur capitals and lower case are frequent: point sets and domains (𝔅 bergmann-1928, 𝔊, 𝔉 hartogs-1928), formulas and relations in logic (𝔄 ackermann-1928), ideals (𝔭, 𝔓 ore-1928, van-der-waerden-1928), fields and groups (krull-1928, shoda-1928), mean value 𝔐 (schmidt-1928). Real part is a Fraktur ℜ (szego-1928, PDF 203)."
+  - "Relation signs: ≦ and ≧ (two horizontal bars) are the normal 'less/greater or equal' (see conventions for the LaTeX); '∼' for 'has the Fourier series' (alexits-1928, szasz-1928) and for asymptotic equality; '≡' both for identity/definition (bergmann-1928, PDF 405) and for congruence ('(mod 𝔓)', ore-1928)."
+  - "Landau's remainder notation P_Q(x) uses an upright sans-serif capital P (jarnik-1928, PDF 705), distinct from italic P; O and Ω as order symbols."
+  - "Old-style binomial coefficients and determinants are set in round brackets with tall parentheses; 'Max', 'Min', 'lim', 'sign', 'dim' upright."
+conventions:
+  - {glyphs: "a / α", rule: "italic a has a closed, round bowl with an upright right stem ending in a short tail; α is wider and lower, open on the right, its two strokes crossing into small horns at the right", latex: 'a, \alpha', reference_pdf_pages: [651], settled: true, crops: [{pdf_page: 651, box: [145, 968, 330, 40], shows: '\Phi_i^{\prime}[(a_1\dots a_m),(b_1\dots b_k)] \sim \Phi_i(\alpha_{a_m}'}, {pdf_page: 651, box: [240, 262, 365, 38], shows: '(x)(\mathfrak{A}^{\prime}(x,\alpha_1(x),\alpha_2(x),\dots,\alpha_l(x))'}]}
+  - {glyphs: "u / μ", rule: "italic u is open at the top with a right stem; μ has a long descender on the left (as subscripts in a double sum the descender is still visible)", latex: 'u, \mu', reference_pdf_pages: [705], settled: true, crops: [{pdf_page: 705, box: [230, 490, 330, 70], shows: '= \sum_{\mu,\nu=1}^{r} a_{\mu,\nu} u_\mu u_\nu \; (r \geqq 4)'}]}
+  - {glyphs: "v / ν", rule: "italic v (a coordinate, with u) has a rounded bottom and a curl at the top right; ν (a summation index) comes to a point at the bottom, its left arm curved and heavier", latex: 'v, \nu', reference_pdf_pages: [451, 536, 705], settled: true, crops: [{pdf_page: 451, box: [175, 730, 360, 35], shows: 'x = x(u,v),\quad y = y(u,v),\quad z = z(u,v)'}, {pdf_page: 536, box: [430, 535, 230, 50], shows: '(a_\nu \cos \nu x + b_\nu \sin \nu x)'}]}
+  - {glyphs: "s / σ / o", rule: "σ is a round bowl with a horizontal flick at the top right; italic s is an open S-curve; o is a plain closed oval with no flick", latex: 's, \sigma, o', reference_pdf_pages: [536], settled: true, crops: [{pdf_page: 536, box: [355, 660, 210, 50], shows: '\sigma_n = \frac{s_0 + s_1 + \dots + s_{n-1}}{n}'}]}
+  - {glyphs: "ε / ϑ / τ", rule: "epsilon is the open two-bowl form (ɛ), never the set-membership sign (no ∈ seen in the volume); theta is the looped script form ϑ; τ has a curled stem and no left foot", latex: '\varepsilon, \vartheta, \tau', reference_pdf_pages: [340], settled: true, crops: [{pdf_page: 340, box: [345, 645, 195, 35], shows: '\tau(\varepsilon,\vartheta)'}]}
+  - {glyphs: "ξ η ζ τ", rule: "Greek coordinates as defined in words in bergmann-1928: ξ with three stacked curves, η with long right descender, ζ a single curve with tail, τ", latex: '\xi, \eta, \zeta, \tau', reference_pdf_pages: [405], settled: true, crops: [{pdf_page: 405, box: [288, 888, 272, 32], shows: 'X \equiv \xi + i\eta,\ Z \equiv \zeta + i\tau'}]}
+  - {glyphs: "≦ / ≤ / ⩽", rule: "the less/greater-or-equal signs have two horizontal bars under the angle (≦, ≧); no single-bar or slanted-bar form was seen", latex: '\leqq, \geqq', reference_pdf_pages: [270, 705], settled: true, crops: [{pdf_page: 270, box: [586, 505, 132, 32], shows: '0 \leqq x \leqq 2\pi'}]}
+  - {glyphs: "ℜ (real part)", rule: "real part is a Fraktur R, not an italic R and not the abbreviation Re", latex: '\Re', reference_pdf_pages: [203], settled: true, crops: [{pdf_page: 203, box: [315, 980, 175, 45], shows: '\Re\, z \frac{f^{\prime}(z)}{f(z)} > 0'}]}
+  - {glyphs: "Fraktur letters", rule: "Fraktur capitals and lower case (𝔄, 𝔅, 𝔉, 𝔊, 𝔐, 𝔓, 𝔭, ...) are distinct symbols from the italic ones and must be kept", latex: '\mathfrak{A}, \mathfrak{B}, \mathfrak{F}, \mathfrak{p}', reference_pdf_pages: [230, 405, 651, 758], settled: true, crops: [{pdf_page: 230, box: [270, 840, 90, 32], shows: '\text{Figur } \mathfrak{F}_1'}]}
+  - {glyphs: "𝔊 / 𝔖", rule: "Fraktur G and Fraktur S are much alike in this type (hartogs-1928 uses the domain 𝔊, 𝔊_ν and the strips 𝔖_1, 𝔖_2 a line apart); 𝔊 has a closed lower bowl with a stroke into it at the right, 𝔖 is an open S-curve. Settle each from the text where the letter is introduced ('Gebiet 𝔊', 'Streifen 𝔖')", latex: '\mathfrak{G}, \mathfrak{S}', reference_pdf_pages: [223], settled: true, crops: [{pdf_page: 223, box: [120, 776, 350, 46], shows: '\text{Streifen } \mathfrak{S}_1, \mathfrak{S}_2, \dots \text{ / Gebiet } \mathfrak{G}'}]}
+  - {glyphs: "upright sans-serif P", rule: "Jarník writes Landau's lattice-point remainder as an upright sans-serif P (P_Q(x)), unlike the italic A_Q, J_Q beside it", latex: '\mathsf{P}', reference_pdf_pages: [705], settled: true, crops: [{pdf_page: 705, box: [258, 603, 245, 35], shows: '\mathsf{P}_Q(x) = A_Q(x) - J_Q(x)'}]}
+  - {glyphs: "sloped Greek capitals", rule: "Greek capitals in formulas are printed sloped (Φ_i in ackermann-1928); whether to write the slanted (var) form or the plain upright capital is a house decision", latex: '\Phi (or \varPhi)', reference_pdf_pages: [651], settled: false, crops: [{pdf_page: 651, box: [145, 968, 330, 40], shows: '\Phi_i^{\prime}[(a_1\dots a_m),(b_1\dots b_k)] \sim \Phi_i(\alpha_{a_m}'}]}
+html_chunking: {level: 1, section_list: titled, reason: "journal volume: one page per article"}
+figures:
+  - {entry: gruss-1928, pdf_page: 11, label: "Fig. 1", caption: "no printed caption; indicatrix with the angle between two directions, set inside a footnote ('s. Figur')"}
+  - {entry: gruss-1928, pdf_page: 17, label: "Fig. 2", caption: "no printed caption; curves of a net crossed by transversals"}
+  - {entry: gruss-1928, pdf_page: 17, label: "Fig. 3", caption: "no printed caption; net curves and transversals"}
+  - {entry: gruss-1928, pdf_page: 21, label: "Fig. 4", caption: "no printed caption; net curves"}
+  - {entry: gruss-1928, pdf_page: 26, label: "Fig. 5", caption: "no printed caption; net curves"}
+  - {entry: courant-1928, pdf_page: 56, label: "Fig. 1", caption: "no printed caption; small diagram of squares (lattice)"}
+  - {entry: courant-1928, pdf_page: 57, label: "Fig. 2", caption: "no printed caption; lattice diagram"}
+  - {entry: courant-1928, pdf_page: 59, label: "Fig. 3", caption: "no printed caption; closed curve (region)"}
+  - {entry: courant-1928, pdf_page: 59, label: "Fig. 4", caption: "no printed caption; region near its boundary with lattice lines"}
+  - {entry: courant-1928, pdf_page: 65, label: "Fig. 5", caption: "no printed caption; lattice split into two sublattices (circles and crosses), points numbered 1-4"}
+  - {entry: courant-1928, pdf_page: 65, label: "Fig. 6", caption: "no printed caption; triangular domain of dependence of a lattice point"}
+  - {entry: courant-1928, pdf_page: 67, label: "Fig. 7", caption: "no printed caption; triangle of lattice points"}
+  - {entry: courant-1928, pdf_page: 68, label: "Fig. 8", caption: "no printed caption; elementary rhombus P_0 ... P_4"}
+  - {entry: courant-1928, pdf_page: 68, label: "Fig. 9", caption: "no printed caption; triangle of lattice points (rectangular lattice)"}
+  - {entry: courant-1928, pdf_page: 72, label: "Fig. 10", caption: "no printed caption; three-dimensional drawing (octahedron/pyramid of lattice points)"}
+  - {entry: courant-1928, pdf_page: 79, label: "Fig. 11", caption: "no printed caption; lattice diagram"}
+  - {entry: nagy-1928, pdf_page: 174, label: "Fig. 1", caption: "no printed caption; curve with tangents"}
+  - {entry: nagy-1928, pdf_page: 182, label: "Fig. 2", caption: "no printed caption; curve with tangents"}
+  - {entry: hartogs-1928, pdf_page: 230, label: "Figur 𝔉₁", caption: "Central circle K₁ with stalked 'planet' circles inside the circle C"}
+  - {entry: holder-1928, pdf_page: 450, label: "Fig. 1", caption: "Unit circle with vectors"}
+  - {entry: holder-1928, pdf_page: 450, label: "Fig. 2", caption: "Shaded circle within the square"}
+  - {entry: kneser-1928, pdf_page: 618, label: "Fig. 1a, 1b, 1c", caption: "Three panels: changing the map on a chain of the second kind"}
+  - {entry: kneser-1928, pdf_page: 619, label: "Fig. 2", caption: "Paired triangles"}
+  - {entry: kneser-1928, pdf_page: 620, label: "Fig. 3a, 3b, 3c", caption: "Three panels: the star of p and its subdivision"}
+  - {entry: kneser-1928, pdf_page: 620, label: "Fig. 4a, 4b, 4c", caption: "Three panels: treatment of side triangles"}
+  - {entry: kneser-1928, pdf_page: 621, label: "Fig. 5a, 5b, 5c", caption: "Three panels: cutting off triangles at the bundle b*"}
+  - {entry: kneser-1928, pdf_page: 622, label: "Fig. 6a, 6b", caption: "Two panels: strip of triangles"}
+  - {entry: kneser-1928, pdf_page: 622, label: "Fig. 7", caption: "Division of the full and side triangles"}
+  - {entry: kneser-1928, pdf_page: 622, label: "Fig. 8", caption: "Division of the triangle Δ"}
+  - {entry: ackermann-1928, pdf_page: 651, label: "(unlabelled)", caption: "Two tree schemata of the elements α_i(x_0), α_k α_i(x_0), ... and of the elements (1), (11), ..."}
+  - {entry: ackermann-1928, pdf_page: 654, label: "(unlabelled)", caption: "Tree schema of elements 0′, (1)′, (11)′, ..."}
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1-2 are the front paper wrapper (title printed on the cover, blank inside); not part of the volume."}
+  - {pdf_page: 759, problem: "PDF 759-761 are the back paper wrapper; no text."}
+  - {pdf_page: 758, problem: "Show-through from the other side of the leaf is visible in the lower half of the page; the text is still legible."}
+  - {pdf_page: 5, problem: "The text layer of the list of contents is badly garbled (titles and page numbers lost); read it on the image."}
+uncertain:
+  - {pdf_page: 758, what: "The van der Waerden correction is unsigned; the author is inferred from its first-person wording ('machte mich ... aufmerksam')."}
+  - {pdf_page: 486, what: "The van der Corput/Nieland correction page and PDF 758 print no page number; 480 and 752 are taken from the list of contents and agree with the +6 offset."}
+  - {pdf_page: 651, what: "Ackermann's tree schemata (also PDF 654) may be typeset rather than drawn; a figures job should decide whether to treat them as images."}
+  - {pdf_page: 87, what: "Menger prints small arrays of dots and points in braces (PDF 87); taken as typeset schemata, not figures."}
+  - {pdf_page: 732, what: "v. Behr prints boxed tables (PDF 732, 737, 741); taken as tables, not figures."}
+  - {pdf_page: 56, what: "Figures carry labels only, no printed captions; the 'caption' fields describe the drawings as seen on contact sheets (Grüß, Courant, Nagy, Hölder only at small size) and should be checked by the figures job."}
+  - {pdf_page: 6, what: "Glyph pairs k/κ, x/χ, w/ω were not checked one by one; no κ, χ or ω was noticed in the places zoomed."}
+summary: "Mathematische Annalen, Band 100 (Berlin, Julius Springer, 1928): 37 entries, 35 research articles and 2 one-page corrections (Berichtigungen), mostly in German, with two in English and one in Italian. The scan is complete and clean: title leaf and contents (PDF 3-6, roman I-IV), printed pp. 1-752 on PDF 7-758 with a constant offset of 6, and paper wrappers at both ends (PDF 1-2, 759-761)."
