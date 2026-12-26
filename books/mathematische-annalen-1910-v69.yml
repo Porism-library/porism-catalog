@@ -40,7 +40,7 @@ contents:
     authors:
       - "Paul Koebe"
     pages: "81"
-    status: wanted
+    status: listed
   - id: bernstein-1910
     kind: article
     title: "Sur la généralisation du problème de Dirichlet. (Deuxième partie.)"
@@ -124,7 +124,7 @@ contents:
     authors:
       - "Konrad Knopp"
     pages: "284-288"
-    status: wanted
+    status: listed
   - id: hellinger-1910
     kind: article
     title: "Grundlagen für eine Theorie der unendlichen Matrizen."
@@ -132,7 +132,7 @@ contents:
       - "Ernst Hellinger"
       - "Otto Toeplitz"
     pages: "289-330"
-    status: wanted
+    status: listed
   - id: haar-1910
     kind: article
     title: "Zur Theorie der orthogonalen Funktionensysteme. (Erste Mitteilung.)"
@@ -174,7 +174,7 @@ contents:
     authors:
       - "E. Holmgren"
     pages: "498-513"
-    status: wanted
+    status: listed
   - id: lichtenstein-1910
     kind: article
     title: "Über das Verschwinden der ersten Variation bei zweidimensionalen Variationsproblemen."
@@ -236,9 +236,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1910-v69/
     pdf: https://porism-library.org/mathematische-annalen-1910-v69/mathematische-annalen-1910-v69.pdf
     made_with: worker
-    covers: [contents, koebe-1910, bernstein-1910, dehn-1910, brouwer-1910, brouwer-1910-2, brouwer-1910-3, brouwer-1910-4, blaschke-1910, field-1910, haar-1910, faber-1910, klein-1910, hafen-1910, brill-1910, bilimowitsch-1910, brouwer-1910-5]
+    covers: [contents, koebe-1910, koebe-1910-2, bernstein-1910, dehn-1910, brouwer-1910, brouwer-1910-2, brouwer-1910-3, brouwer-1910-4, blaschke-1910, field-1910, knopp-1910, hellinger-1910, haar-1910, faber-1910, klein-1910, holmgren-1910, hafen-1910, brill-1910, bilimowitsch-1910, brouwer-1910-5]
     review:
       tier: ai-reviewed
-      release: "21acde9"
+      release: "1a485eb"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
