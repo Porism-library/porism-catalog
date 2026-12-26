@@ -31,7 +31,7 @@ contents:
   - id: errata
     kind: front-matter
     title: "Errata. Vol. I."
-    status: wanted
+    status: listed
   - id: preliminary
     kind: part
     title: "Preliminary"
@@ -213,9 +213,9 @@ editions:
     html: https://porism-library.github.io/maxwell-treatise-electricity-magnetism-1873/
     pdf: https://porism-library.github.io/maxwell-treatise-electricity-magnetism-1873/maxwell-treatise-electricity-magnetism-1873.pdf
     made_with: worker
-    covers: [preliminary, preliminary-measurement, part1, part2]
+    covers: [errata, preliminary, preliminary-measurement, part1, part2]
     review:
       tier: ai-reviewed
-      release: "72068f0"
+      release: "1f35750"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
