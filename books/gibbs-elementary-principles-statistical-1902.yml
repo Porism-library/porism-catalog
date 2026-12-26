@@ -93,19 +93,19 @@ contents:
     number: "X"
     title: "On a distribution in phase called microcanonical in which all the systems have the same energy"
     pages: "115-128"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
     title: "Maximum and minimum properties of various distributions in phase"
     pages: "129-138"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
     title: "On the motion of systems and ensembles of systems through long periods of time"
     pages: "139-151"
-    status: wanted
+    status: listed
   - id: ch13
     kind: chapter
     number: "XIII"
@@ -129,9 +129,9 @@ editions:
     html: https://porism-library.org/gibbs-elementary-principles-statistical-1902/
     pdf: https://porism-library.org/gibbs-elementary-principles-statistical-1902/gibbs-elementary-principles-statistical-1902.pdf
     made_with: worker
-    covers: [contents, ch1]
+    covers: [contents, ch1, ch10, ch11, ch12]
     review:
       tier: ai-reviewed
-      release: "1fe6d6c"
+      release: "4b42288"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
