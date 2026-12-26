@@ -153,7 +153,7 @@ contents:
     authors:
       - "Felix Klein"
     pages: "444-445"
-    status: wanted
+    status: listed
   - id: zindler-1910
     kind: article
     title: "Bemerkungen zum Berichte des Herrn Sannia über seine Arbeiten zur differentiellen Liniengeometrie."
@@ -236,9 +236,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1910-v69/
     pdf: https://porism-library.org/mathematische-annalen-1910-v69/mathematische-annalen-1910-v69.pdf
     made_with: worker
-    covers: [contents, koebe-1910, bernstein-1910, dehn-1910, brouwer-1910, brouwer-1910-2, brouwer-1910-3, brouwer-1910-4, blaschke-1910, field-1910, haar-1910, faber-1910, hafen-1910, brill-1910, bilimowitsch-1910, brouwer-1910-5]
+    covers: [contents, koebe-1910, bernstein-1910, dehn-1910, brouwer-1910, brouwer-1910-2, brouwer-1910-3, brouwer-1910-4, blaschke-1910, field-1910, haar-1910, faber-1910, klein-1910, hafen-1910, brill-1910, bilimowitsch-1910, brouwer-1910-5]
     review:
       tier: ai-reviewed
-      release: "afdd653"
+      release: "21acde9"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
