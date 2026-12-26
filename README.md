@@ -304,6 +304,15 @@ What contributors add to an edition is CC0, which its colophon says. The colopho
 `scripts/book-skeleton.mjs`; it becomes each book's `source/bibinfo.ptx`, so a change of wording reaches every
 book through the template sync. No lawyer has reviewed the wording yet.
 
+## The site's address
+
+GitHub serves this repository's Pages site under `/porism-catalog/`. The top of the organization's address
+belongs to a repository named after it, `org_site` in `site.yml`. Each deploy also builds the site for that
+address and puts it there (`scripts/publish-org-site.sh`), as a single commit that replaces the last one;
+that repository's own workflow then publishes it. Its Pages source must be **GitHub Actions**. A custom domain
+set in its Pages settings also covers every book's site, at `<domain>/<book id>/`. Until the repository
+exists, the step does nothing.
+
 ## Book repositories
 
 Each surveyed volume gets its own repository in the `book_org` of `site.yml` (porism-library), named after
