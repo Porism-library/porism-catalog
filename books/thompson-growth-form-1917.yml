@@ -15,7 +15,125 @@ scans:
     sha256: f450e2e4428c6c8a9a557887b7c477b891bd6a0118d7099ef38f8a2a10fe754b
     pages: 820
     note: MBLWHOI Library copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 278}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Prefatory note"
+    pages: "v-vi"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Introductory"
+    pages: "1-15"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "On magnitude"
+    pages: "16-49"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The rate of growth"
+    pages: "50-155"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "On the internal form and structure of the cell"
+    pages: "156-200"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "The forms of cells"
+    pages: "201-276"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "A note on adsorption"
+    pages: "277-292"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "The forms of tissues or cell-aggregates"
+    pages: "293-345"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "The forms of tissues or cell-aggregates (continued)"
+    pages: "346-410"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "On concretions, spicules, and spicular skeletons"
+    pages: "411-487"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "A parenthetic note on geodetics"
+    pages: "488-492"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "The logarithmic spiral"
+    pages: "493-586"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "The spiral shells of the Foraminifera"
+    pages: "587-611"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "The shapes of horns, and of teeth or tusks: with a note on torsion"
+    pages: "612-634"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "On leaf-arrangement, or phyllotaxis"
+    pages: "635-651"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "On the shapes of eggs, and of certain other hollow structures"
+    pages: "652-669"
+    status: wanted
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "On form and mechanical efficiency"
+    pages: "670-718"
+    status: wanted
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "On the theory of transformations, or the comparison of related forms"
+    pages: "719-777"
+    status: wanted
+  - id: epilogue
+    kind: chapter
+    title: "Epilogue"
+    pages: "778-779"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "780-793"
+    status: wanted
 editions: []
