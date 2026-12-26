@@ -19,7 +19,90 @@ scans:
       University of Michigan copy, scanned by Google from black-and-white film. Printed page n is PDF page n + 20.
       The text is complete, but the scan stops at printed p. 425 in the index: index pp. 426-428 (after Leibniz's
       theorem) are missing and must come from another copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 898}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-x"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Real variables"
+    pages: "1-24"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Functions of real variables"
+    pages: "25-65"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Complex numbers"
+    pages: "66-107"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Limits of functions of a positive integral variable"
+    pages: "108-158"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Limits of functions of a continuous variable. Continuous and discontinuous functions"
+    pages: "159-184"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Derivatives and integrals (A first chapter in the differential and integral calculus)"
+    pages: "185-250"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Additional theorems in the differential and integral calculus"
+    pages: "251-295"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "The convergence of infinite series and infinite integrals"
+    pages: "296-340"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "The logarithmic and exponential functions of a real variable"
+    pages: "341-375"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "The general theory of the logarithmic, exponential, and circular functions"
+    pages: "376-414"
+    status: wanted
+  - id: appendix-1
+    kind: appendix
+    number: "I"
+    title: "The proof that every equation has a root"
+    pages: "415-419"
+    status: wanted
+  - id: appendix-2
+    kind: appendix
+    number: "II"
+    title: "A note on double limit problems"
+    pages: "420-422"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "423-425"
+    status: wanted
 editions: []
