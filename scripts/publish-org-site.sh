@@ -16,17 +16,19 @@ if [ -n "${GH_TOKEN:-}" ]; then
 fi
 export GIT_TERMINAL_PROMPT=0
 [ -s "$site/index.html" ] || { echo "::error::$site has no index.html; not publishing it"; exit 1; }
-if ! git ls-remote "$remote" >/dev/null 2>&1; then
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+# Every git command runs in the new repository, not in this one: there actions/checkout has set its
+# own Authorization header, and GitHub refuses a request that carries two.
+git -C "$work" init -q -b main
+if ! git -C "$work" ls-remote "$remote" >/dev/null; then
   echo "::error::$repo does not exist, or the App cannot read it; the site was not published."
   exit 1
 fi
-work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/.github/workflows"
 cp "$here/org-site/README.md" "$work/"
 cp "$here/org-site/pages.yml" "$work/.github/workflows/"
 cp -R "$site" "$work/site"
-git -C "$work" init -q -b main
 git -C "$work" add -A
 git -C "$work" -c user.name="porism-library-bot" -c user.email="porism-library-bot@users.noreply.github.com" \
   commit -q -m "Publish the site from porism-catalog${GITHUB_SHA:+@${GITHUB_SHA:0:7}}"
