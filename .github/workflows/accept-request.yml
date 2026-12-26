@@ -4,18 +4,31 @@ name: Accept a request
 # here.  Merging that pull request is the rights sign-off.  Only people with triage access or more
 # can label an issue.  The pull request is opened by the organization's GitHub App, so the
 # catalog's checks run on it.
+# A new request also gets a comment that tells reviewers what to do with it.
 on:
   issues:
-    types: [labeled]
+    types: [opened, labeled]
 permissions:
   contents: read
   issues: write
 concurrency:
-  group: accept-request-${{ github.event.issue.number }}-${{ github.event.label.name }}
+  group: accept-request-${{ github.event.issue.number }}-${{ github.event.label.name || github.event.action }}
   cancel-in-progress: false
 jobs:
+  note:
+    if: github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'request')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tell reviewers how to handle the request
+        run: |
+          cutoff=$(( $(date -u +%Y) - 95 ))
+          gh api "repos/$REPO/issues/$ISSUE/comments" --silent -f body="**Note to reviewers:** if this is mathematics published before $cutoff, and the linked scan opens and shows that book or volume, all you need to do is add the \`accepted\` label. That drafts the catalog record as a pull request, where the rights get their final check. If something is missing or wrong, edit the request or ask about it here before you add the label. Otherwise, close the request with a comment saying why."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
   draft:
-    if: github.event.label.name == 'accepted' && contains(github.event.issue.labels.*.name, 'request')
+    if: github.event.action == 'labeled' && github.event.label.name == 'accepted' && contains(github.event.issue.labels.*.name, 'request')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

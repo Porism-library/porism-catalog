@@ -130,4 +130,7 @@ test("text from strangers cannot notify anyone or add YAML", () => {
   assert.equal(records[0].status, "scan-ready");
   const body = pullBody({ issue: { number: 7 }, records, notes, meta: { "euler-x": { title: "By @other <!-- x" } }, sources: { "internet-archive": { item_url: "https://archive.org/details/{id}" } } });
   assert.doesNotMatch(body, /@\w|<!--/);
+  assert.match(body, /Closes #7\./);
+  const wanted = ask({ "Open scan, if you know one": "_No response_" });
+  assert.doesNotMatch(pullBody({ issue: { number: 7 }, ...wanted, meta: {}, sources: {} }), /Closes #7/);
 });
