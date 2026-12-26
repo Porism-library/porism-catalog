@@ -104,7 +104,7 @@ contents:
     number: "XIII"
     title: "The shapes of horns, and of teeth or tusks: with a note on torsion"
     pages: "612-634"
-    status: wanted
+    status: listed
   - id: ch14
     kind: chapter
     number: "XIV"
@@ -144,9 +144,9 @@ editions:
     html: https://porism-library.github.io/thompson-growth-form-1917/
     pdf: https://porism-library.github.io/thompson-growth-form-1917/thompson-growth-form-1917.pdf
     made_with: worker
-    covers: [ch1, ch10, ch12]
+    covers: [ch1, ch10, ch12, ch13]
     review:
       tier: ai-reviewed
-      release: "4d64239"
+      release: "1b9c02d"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
