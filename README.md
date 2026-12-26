@@ -299,7 +299,8 @@ their own worker (`theon add-scan`). HathiTrust passes on Google's request that 
 re-hosted or redistributed: do not upload those to the Internet Archive or commit them to a repository. The request does
 not cover text transcribed from them.
 
-The code here is MIT (see `LICENSE`) and the catalog data is CC0. Still to settle: the takedown contact in `site.yml`.
+The code here is MIT (see `LICENSE`) and the catalog data is CC0. Takedown requests and rights questions
+go to the `contact` address in `site.yml`.
 
 What contributors add to an edition is CC0, which its colophon says. The colophon's text is `bibinfo()` in
 `scripts/book-skeleton.mjs`; it becomes each book's `source/bibinfo.ptx`, so a change of wording reaches every

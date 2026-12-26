@@ -13,4 +13,4 @@ claims:                   # how much one account may hold (scripts/claims.mjs)
   jobs_per_account: 3     # jobs claimed at once, not counting those handed in
   jobs_per_reviewer: 10   # the same, for the accounts in reviewers.yml
   renew_for_days: 7       # a claim this old with nothing handed in can no longer be renewed
-contact: ""   # takedown and rights contact address, to be set before launch
+contact: contact@porism-library.org   # takedown and rights contact address, shown on the About page

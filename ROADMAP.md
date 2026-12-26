@@ -10,7 +10,7 @@ Plans: [project plan](https://claude.ai/artifact/Tp4s8va6k3Dw7ZPheGqaVD) ·
 
 ## Before launch
 
-- [ ] Set the takedown and rights contact address in `site.yml`.
+- [x] Set the takedown and rights contact address in `site.yml`.
 - [ ] Name at least one rights checker besides Zach.
 - [ ] Add Wikidata ids to the records, creating items where they are missing.
 - [ ] Ask a librarian to read the rights rules once.
