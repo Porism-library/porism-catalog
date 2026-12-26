@@ -223,7 +223,7 @@ contents:
     authors:
       - "A. Bilimowitsch"
     pages: "586-591"
-    status: wanted
+    status: listed
   - id: brouwer-1910-5
     kind: article
     title: "Berichtigung zu dem Aufsatz von L. E. J. Brouwer: „Über eineindeutige, stetige Transformationen von Flächen in sich“, S. 176-180 dieses Bandes"
@@ -236,9 +236,9 @@ editions:
     html: https://porism-library.github.io/mathematische-annalen-1910-v69/
     pdf: https://porism-library.github.io/mathematische-annalen-1910-v69/mathematische-annalen-1910-v69.pdf
     made_with: worker
-    covers: [koebe-1910]
+    covers: [koebe-1910, bilimowitsch-1910]
     review:
       tier: ai-reviewed
-      release: "7620616"
+      release: "089cc96"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
