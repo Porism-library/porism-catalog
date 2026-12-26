@@ -56,7 +56,8 @@ jobs:
       # site's address").
       - name: Publish the site
         if: steps.app.outputs.token != ''
-        run: scripts/publish-org-site.sh "$(sed -n 's/^org_site: *\([^ ]*\).*/\1/p' site.yml)" _site
+        run: |
+          scripts/publish-org-site.sh "$(sed -n 's/^org_site: *\([^ ]*\).*/\1/p' site.yml)" _site
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
       - run: node scripts/old-address.mjs _site _old
