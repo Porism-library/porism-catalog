@@ -15,7 +15,272 @@ scans:
     sha256: 3cb58372c40b2a9d65619fd94403f686bacf986ab057920c9297148c678fa6ed
     pages: 761
     note: Internet Archive copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 276}
 status: scan-ready
-contents: []
+contents:
+  - id: gruss-1928
+    kind: article
+    title: "Über Gewebe auf Flächen in dreidimensionalen allgemeinen metrischen Räumen"
+    authors:
+      - "Gerhard Grüß"
+    pages: "1-31"
+    status: wanted
+  - id: courant-1928
+    kind: article
+    title: "Über die partiellen Differenzengleichungen der mathematischen Physik"
+    authors:
+      - "R. Courant"
+      - "K. Friedrichs"
+      - "H. Lewy"
+    pages: "32-74"
+    status: wanted
+  - id: menger-1928
+    kind: article
+    title: "Untersuchungen über allgemeine Metrik"
+    authors:
+      - "Karl Menger"
+    pages: "75-163"
+    status: wanted
+  - id: nagy-1928
+    kind: article
+    title: "Über die charakteristischen Zahlen einer Kurve vom Maximal-Klassenindex"
+    authors:
+      - "Julius v. Sz. Nagy"
+    pages: "164-178"
+    status: wanted
+  - id: nagy-1928-2
+    kind: article
+    title: "Über die Züge der ebenen Kurven vom Maximal-Klassenindex"
+    authors:
+      - "Julius v. Sz. Nagy"
+    pages: "179-187"
+    status: wanted
+  - id: szego-1928
+    kind: article
+    title: "Zur Theorie der schlichten Abbildungen"
+    authors:
+      - "G. Szegö"
+    pages: "188-211"
+    status: wanted
+  - id: hartogs-1928
+    kind: article
+    title: "Über Folgen analytischer Funktionen"
+    authors:
+      - "F. Hartogs"
+      - "A. Rosenthal"
+    pages: "212-263"
+    status: wanted
+  - id: alexits-1928
+    kind: article
+    title: "Über die Annäherung einer stetigen Funktion durch die Cesàroschen Mittel ihrer Fourierreihe"
+    authors:
+      - "Georg v. Alexits"
+    pages: "264-277"
+    status: wanted
+  - id: jacob-1928
+    kind: article
+    title: "Über den Eindeutigkeitssatz in der Theorie der verallgemeinerten trigonometrischen Integrale"
+    authors:
+      - "M. Jacob"
+    pages: "278-294"
+    status: wanted
+  - id: neumann-1928
+    kind: article
+    title: "Zur Theorie der Gesellschaftsspiele"
+    authors:
+      - "J. v. Neumann"
+    pages: "295-320"
+    status: wanted
+  - id: baldus-1928
+    kind: article
+    title: "Zur Axiomatik der Geometrie. I. Über Hilberts Vollständigkeitsaxiom"
+    authors:
+      - "Richard Baldus"
+    pages: "321-333"
+    status: wanted
+  - id: schmidt-1928
+    kind: article
+    title: "Die trigonometrische Approximation für eine Klasse von verallgemeinerten fastperiodischen Funktionen"
+    authors:
+      - "Robert Schmidt"
+    pages: "334-356"
+    status: wanted
+  - id: bohr-1928
+    kind: article
+    title: "Über die Verallgemeinerungen fastperiodischer Funktionen"
+    authors:
+      - "Harald Bohr"
+    pages: "357-366"
+    status: wanted
+  - id: csillag-1928
+    kind: article
+    title: "Untersuchungen über die Borelschen Verallgemeinerungen des Picardschen Satzes"
+    authors:
+      - "Paul Csillag"
+    pages: "367-383"
+    status: wanted
+  - id: mahler-1928
+    kind: article
+    title: "Über einen Satz von Mellin"
+    authors:
+      - "Kurt Mahler"
+    pages: "384-398"
+    status: wanted
+  - id: bergmann-1928
+    kind: article
+    title: "Zwei Sätze über Funktionen von zwei komplexen Veränderlichen"
+    authors:
+      - "Stefan Bergmann"
+    pages: "399-410"
+    status: wanted
+  - id: gotzky-1928
+    kind: article
+    title: "Über eine zahlentheoretische Anwendung von Modulfunktionen zweier Veränderlicher"
+    authors:
+      - "Fritz Götzky"
+    pages: "411-437"
+    status: wanted
+  - id: holder-1928
+    kind: article
+    title: "Der zweite Mittelwertssatz der Integralrechnung für komplexe Größen"
+    authors:
+      - "Otto Hölder"
+    pages: "438-444"
+    status: wanted
+  - id: rado-1928
+    kind: article
+    title: "Über das Flächenmaß rektifizierbarer Flächen"
+    authors:
+      - "Tibor Radó"
+    pages: "445-479"
+    status: wanted
+  - id: van-der-corput-1928
+    kind: article
+    title: "Berichtigung zu den Arbeiten: J. G. van der Corput, „Zum Teilerproblem“, Math. Annalen 98, S. 697–716, und L. W. Nieland, „Zum Kreisproblem“, in demselben Band, S. 717–736"
+    authors:
+      - "J. G. van der Corput"
+      - "L. W. Nieland"
+    pages: "480"
+    status: wanted
+  - id: haar-1928
+    kind: article
+    title: "Über adjungierte Variationsprobleme und adjungierte Extremalflächen"
+    authors:
+      - "Alfred Haar"
+    pages: "481-502"
+    status: wanted
+  - id: trefftz-1928
+    kind: article
+    title: "Konvergenz und Fehlerschätzung beim Ritzschen Verfahren"
+    authors:
+      - "E. Trefftz"
+    pages: "503-521"
+    status: wanted
+  - id: franklin-1928
+    kind: article
+    title: "A Set of Continuous Orthogonal Functions"
+    authors:
+      - "Philip Franklin"
+    pages: "522-529"
+    status: wanted
+  - id: szasz-1928
+    kind: article
+    title: "Über die Fourierschen Reihen gewisser Funktionenklassen"
+    authors:
+      - "Otto Szász"
+    pages: "530-536"
+    status: wanted
+  - id: segre-1928
+    kind: article
+    title: "Sui moduli delle curve poligonali, e sopra un complemento al teorema di esistenza di Riemann"
+    authors:
+      - "Beniamino Segre"
+    pages: "537-551"
+    status: wanted
+  - id: wilson-1928
+    kind: article
+    title: "Representation of Manifolds"
+    authors:
+      - "Wilfrid Wilson"
+    pages: "552-578"
+    status: wanted
+  - id: hopf-1928
+    kind: article
+    title: "Zur Topologie der Abbildungen von Mannigfaltigkeiten. Erster Teil. Neue Darstellung der Theorie des Abbildungsgrades für topologische Mannigfaltigkeiten"
+    authors:
+      - "Heinz Hopf"
+    pages: "579-608"
+    status: wanted
+  - id: kneser-1928
+    kind: article
+    title: "Glättung von Flächenabbildungen"
+    authors:
+      - "Hellmuth Kneser"
+    pages: "609-617"
+    status: wanted
+  - id: hurewicz-1928
+    kind: article
+    title: "Dimension und Zusammenhangsstufe"
+    authors:
+      - "W. Hurewicz"
+      - "K. Menger"
+    pages: "618-633"
+    status: wanted
+  - id: brunn-1928
+    kind: article
+    title: "Fundamentalsatz von den Stützen eines Eigebietes"
+    authors:
+      - "Hermann Brunn"
+    pages: "634-637"
+    status: wanted
+  - id: ackermann-1928
+    kind: article
+    title: "Über die Erfüllbarkeit gewisser Zählausdrücke"
+    authors:
+      - "Wilhelm Ackermann"
+    pages: "638-649"
+    status: wanted
+  - id: ore-1928
+    kind: article
+    title: "Abriß einer arithmetischen Theorie der Galoisschen Körper. (Erste Mitteilung.)"
+    authors:
+      - "Öystein Ore"
+    pages: "650-673"
+    status: wanted
+  - id: shoda-1928
+    kind: article
+    title: "Über die Automorphismen einer endlichen Abelschen Gruppe"
+    authors:
+      - "Kenjiro Shoda"
+    pages: "674-686"
+    status: wanted
+  - id: krull-1928
+    kind: article
+    title: "Galoissche Theorie der unendlichen algebraischen Erweiterungen"
+    authors:
+      - "Wolfgang Krull"
+    pages: "687-698"
+    status: wanted
+  - id: jarnik-1928
+    kind: article
+    title: "Über Gitterpunkte in mehrdimensionalen Ellipsoiden"
+    authors:
+      - "Vojtěch Jarník"
+    pages: "699-721"
+    status: wanted
+  - id: behr-1928
+    kind: article
+    title: "Mendelismus"
+    authors:
+      - "J. v. Behr"
+    pages: "722-751"
+    status: wanted
+  - id: van-der-waerden-1928
+    kind: article
+    title: "Berichtigung zu der Arbeit von Bartel L. van der Waerden, „Eine Verallgemeinerung des Bézoutschen Theorems“, Math. Annalen 99 (1928), S. 497–541"
+    authors:
+      - "B. L. van der Waerden"
+    pages: "752"
+    status: wanted
 editions: []
