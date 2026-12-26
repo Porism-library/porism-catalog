@@ -42,6 +42,18 @@ test("seeded titles use PreTeXt dashes", async () => {
   assert.equal(inline("Axiome I\u2014V, pp. 1\u20133"), "Axiome I<mdash/>V, pp. 1<ndash/>3");
 });
 
+test("seeded titles have no curly marks, and titles seeded with them are still placeholders", async () => {
+  const { inline, placeholder, placeholders } = await import("../scripts/book-skeleton.mjs");
+  assert.equal(inline("\u201EZum Teilerproblem\u201C, und \u201EZum Kreisproblem\u201C, S. 717\u2013736"),
+    "<q>Zum Teilerproblem</q>, und <q>Zum Kreisproblem</q>, S. 717<ndash/>736");
+  assert.equal(inline("Gau\u00DF\u2019 Werke, Grassmann\u2019s \u2018Algebra\u2019, \u201CX\u201D"),
+    "Gau\u00DF' Werke, Grassmann's <sq>Algebra</sq>, <q>X</q>");
+  const entry = { id: "a", title: "Gau\u00DF\u2019 Werke", authors: ["F. Klein"], pages: "1" };
+  const now = placeholder(entry, "chapter");
+  assert.ok(placeholders(entry, "chapter").includes(now));
+  assert.ok(placeholders(entry, "chapter").includes(now.replace("Gau\u00DF' Werke", "Gau\u00DF\u2019 Werke")));
+});
+
 test("the skeleton has one file per entry, in the right part of the book", async () => {
   const { skeleton } = await import("../scripts/book-skeleton.mjs");
   const files = skeleton({ ...record, language: "en", contents: [

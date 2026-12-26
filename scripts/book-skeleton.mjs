@@ -30,7 +30,16 @@ const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").
 // A title as PreTeXt markup: quotation marks become <q> (double) and <sq> (single), which
 // PreTeXt typesets as proper opening and closing marks in every output.
 export function inline(s) {
-  return esc(s)
+  // German marks first, then whatever curly apostrophes are left as the keyboard one: PreTeXt's
+  // checks warn on both, and one seeded title fails the validation of every entry in the book.
+  return seededInline(esc(s)
+    .replace(/\u201E([^\u201C\u201D\u201E]+)[\u201C\u201D]/g, "<q>$1</q>")
+    .replace(/\u201A([^\u2018\u2019\u201A]+)[\u2018\u2019](?=$|[\s),.;:!?])/g, "<sq>$1</sq>"))
+    .replace(/\u2019/g, "'");
+}
+// Titles as they were seeded before 2026-12-26, without the two rules above.
+function seededInline(escaped) {
+  return escaped
     .replace(/["\u201C]([^"\u201C\u201D]+)["\u201D]/g, "<q>$1</q>")
     .replace(/(^|[\s(])['\u2018]([^'\u2018\u2019]+)['\u2019](?=$|[\s),.;:!?])/g, "$1<sq>$2</sq>")
     // PreTeXt's checks warn on Unicode dashes in text ("Axiome I\u2014V"), failing a book's validation.
@@ -62,13 +71,13 @@ export const RESERVED_XML_IDS = { index: "book-index" };
 export const xmlId = (id) => RESERVED_XML_IDS[id] || id;
 
 // An article names its authors before it is transcribed, so the contents page can show them.
-export function placeholder(entry, element) {
+export function placeholder(entry, element, title = inline) {
   const authors = (entry.authors || []).map((a) => `    <author>${esc(a)}</author>\n`).join("");
   const pages = entry.pages ? ` (printed pages ${esc(entry.pages)})` : "";
   const number = entry.number ? `<!-- Original: ${esc(entry.number)}. ${esc(entry.title)} -->\n` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
 ${number}<${element} xml:id="${xmlId(entry.id)}" xmlns:xi="http://www.w3.org/2001/XInclude">
-    <title>${inline(entry.title)}</title>
+    <title>${title(entry.title)}</title>
 ${authors}    <p>
         Not yet transcribed${pages}.
     </p>
@@ -77,9 +86,11 @@ ${authors}    <p>
 }
 
 // Every text the catalog has seeded an untranscribed entry with: repositories made before
-// 2026-12-23 have placeholders without authors.
+// 2026-12-23 have placeholders without authors, and before 2026-12-26 with German quotation
+// marks and curly apostrophes left in their titles.
 export function placeholders(entry, element) {
-  return [placeholder(entry, element), placeholder({ ...entry, authors: [] }, element)];
+  const old = (s) => seededInline(esc(s));
+  return [entry, { ...entry, authors: [] }].flatMap((e) => [placeholder(e, element), placeholder(e, element, old)]);
 }
 
 // The book repository's "Report a problem" form, which every web page links to.
