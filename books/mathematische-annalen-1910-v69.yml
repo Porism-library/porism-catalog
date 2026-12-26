@@ -89,7 +89,7 @@ contents:
     authors:
       - "Wilhelm Blaschke"
     pages: "204-217"
-    status: wanted
+    status: listed
   - id: field-1910
     kind: article
     title: "On the Circuits of a plane Curve, II."
@@ -195,7 +195,7 @@ contents:
     authors:
       - "A. Brill"
     pages: "538-549"
-    status: wanted
+    status: listed
   - id: reye-1910
     kind: article
     title: "Über die Kongruenz der Hauptachsen eines Komplexbündels."
@@ -236,9 +236,9 @@ editions:
     html: https://porism-library.github.io/mathematische-annalen-1910-v69/
     pdf: https://porism-library.github.io/mathematische-annalen-1910-v69/mathematische-annalen-1910-v69.pdf
     made_with: worker
-    covers: [koebe-1910, bilimowitsch-1910]
+    covers: [koebe-1910, blaschke-1910, brill-1910, bilimowitsch-1910]
     review:
       tier: ai-reviewed
-      release: "089cc96"
+      release: "f7ed966"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
