@@ -16,7 +16,157 @@ scans:
     sha256: 671a7a4b3516464d31ec3c14bd22a85ee3f822f9f31194e5ff1e28282234d8ce
     pages: 525
     note: University of Michigan copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 100}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Vorrede"
+    pages: "VII-XIV"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "1"
+    title: "Voraussetzungen und Hülfsmittel; Proportionen und geometrische Algebra"
+    pages: "1-38"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "2"
+    title: "Planimetrische Definition der Kegelschnitte; Form dieser Definition bei Archimedes"
+    pages: "39-63"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "3"
+    title: "Apollonius' erstes Buch über die Kegelschnitte"
+    pages: "63-85"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "4"
+    title: "Umformung der Gleichungen der Kegelschnitte; Transformation der Koordinaten"
+    pages: "86-104"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "5"
+    title: "Apollonius' zweites Buch"
+    pages: "104-114"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "6"
+    title: "Apollonius' drittes Buch, 1—40, 44 und 53—56"
+    pages: "114-126"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "7"
+    title: "„Der Ort zu drei oder vier Geraden“"
+    pages: "126-150"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "8"
+    title: "Der Ort zu vier Geraden (Fortsetzung); Zusammenhang mit Euklids Porismen"
+    pages: "150-184"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "9"
+    title: "Bestimmung von Kegelschnitten durch fünf Punkte; Apollonius' viertes Buch über die Kegelschnitte; seine „sectio determinata“"
+    pages: "184-202"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "10"
+    title: "Über die Bestimmung körperlicher Örter"
+    pages: "202-226"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "11"
+    title: "„Körperliche Aufgaben“"
+    pages: "226-257"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "12"
+    title: "Körperliche Aufgaben (Fortsetzung); Einschiebungen (νεύσεις)"
+    pages: "258-283"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "13"
+    title: "Körperliche Aufgaben (Fortsetzung); Apollonius' fünftes Buch"
+    pages: "284-309"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "14"
+    title: "Über verlorene Untersuchungen; eine Vermutung über Eratosthenes' Schrift über Mittelgrößen"
+    pages: "309-343"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    number: "15"
+    title: "Erzeugung der Kegelschnitte durch eine bewegte Gerade (durch Tangenten); Apollonius' Kegelschnitte, 3tes Buch, 41—43; die Bücher über den Verhältnisschnitt und den Flächenschnitt"
+    pages: "343-365"
+    status: wanted
+  - id: ch16
+    kind: chapter
+    number: "16"
+    title: "Brennpunktseigenschaften; Apollonius' drittes Buch 45—52; Apollonius' zwei Bücher über Berührungen"
+    pages: "365-383"
+    status: wanted
+  - id: ch17
+    kind: chapter
+    number: "17"
+    title: "Ähnliche Kegelschnitte; Apollonius' sechstes Buch"
+    pages: "384-393"
+    status: wanted
+  - id: ch18
+    kind: chapter
+    number: "18"
+    title: "Apollonius' siebentes und achtes Buch; die Längen konjugierter Durchmesser"
+    pages: "393-407"
+    status: wanted
+  - id: ch19
+    kind: chapter
+    number: "19"
+    title: "Kegelflächen und Umdrehungsflächen zweiter Ordnung; Archimedes' Buch über Konoide und Sphäroide; Euklids beide Bücher über Oberflächenörter"
+    pages: "408-432"
+    status: wanted
+  - id: ch20
+    kind: chapter
+    number: "20"
+    title: "Archimedes' Bestimmungen von Flächen, Rauminhalten und Schwerpunkten"
+    pages: "432-455"
+    status: wanted
+  - id: ch21
+    kind: chapter
+    number: "21"
+    title: "Erster Ursprung der Lehre von den Kegelschnitten"
+    pages: "455-469"
+    status: wanted
+  - id: ch22
+    kind: chapter
+    number: "22"
+    title: "Verfall der griechischen Geometrie; Ausblick auf die spätere Entwickelung und Bedeutung der Lehre von den Kegelschnitten"
+    pages: "469-498"
+    status: wanted
+  - id: appendix-1
+    kind: appendix
+    number: "I"
+    title: "Apollonius' Vorreden zur Schrift über die Kegelschnitte"
+    pages: "499-506"
+    status: wanted
+  - id: appendix-2
+    kind: appendix
+    number: "II"
+    title: "Pappus' Mitteilungen über Apollonius' acht Bücher über die Kegelschnitte"
+    pages: "506-507"
+    status: wanted
 editions: []

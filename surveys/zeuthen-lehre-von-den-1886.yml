@@ -1,0 +1,395 @@
+book_id: zeuthen-lehre-von-den-1886
+surveyed: '2026-12-26T14:26:37Z'
+made_with:
+  worker: porism-worker 2026.12.26.1342+g4a575d7
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 2
+  cost_usd: 5.33
+  tokens:
+  minutes: 13.4
+scan:
+  provider: internet-archive
+  provider_id: dielehrevondenk01zeutgoog
+  file: dielehrevondenk01zeutgoog.pdf
+  sha256: 671a7a4b3516464d31ec3c14bd22a85ee3f822f9f31194e5ff1e28282234d8ce
+  bytes: 26330154
+  url: https://archive.org/download/dielehrevondenk01zeutgoog/dielehrevondenk01zeutgoog.pdf
+ocr:
+  prose_pages: 521
+  median_prose_confidence: 93.6
+  weak_pages:
+    - 516
+    - 517
+    - 518
+    - 519
+    - 520
+    - 521
+    - 524
+checks:
+  facts:
+    page_numbers_found: 277 of 521
+    page_numbers_not_found:
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 10
+      - 11
+      - 15
+      - 18
+      - 19
+      - 25
+      - 26
+      - 28
+      - 30
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 49
+      - 56
+      - 57
+      - 59
+      - 60
+      - 61
+      - 64
+      - 68
+      - 70
+      - 71
+      - 72
+      - 77
+      - 82
+      - 84
+      - 86
+      - 89
+      - 90
+    conventions: 6
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: "no"
+    entries: 25
+    figures: 90
+    uncertain: 5
+  warnings:
+    - 'contents[8] (ch8): its title is not found near the top of PDF page 167 in the OCR text (match 0.41); check the start page'
+    - 'contents[9] (ch9): its title is not found near the top of PDF page 201 in the OCR text (match 0.42); check the start page'
+    - 'contents[21] (ch21): its title is not found near the top of PDF page 472 in the OCR text (match 0.46); check the start page'
+    - the page map's numbers were read on only 277 of 521 pages, and no shifted map fits better; check a few against the page images
+    - "glyph rules with no crops, so the glyph sheet cannot show them: prime ' (turned-comma form)"
+    - 'html_chunking level 1 differs from what the entry lengths suggest (2); check the reason: 22 chapters of 10-35 pages with no numbered or titled sections inside them; one page per chapter'
+pdf_pages: 525
+title_page: 6
+contents_pages: [8, 9]
+page_map:
+  # PDF 1-3: Google notice and University of Michigan target leaves (no segment).
+  # PDF 4 half-title (= I), 5 its blank verso, 6 title, 7 imprint verso, 8-9 Inhalt (V-VI), 10-17 Vorrede (VII-XIV).
+  - {pdf_first: 4, pdf_last: 17, printed_first: "I", style: roman}
+  - {pdf_first: 18, pdf_last: 524, printed_first: "1", style: arabic}
+  # PDF 525: Google back leaf (no segment).
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Vorrede"
+    pages: "VII-XIV"
+    pdf_pages: "10-17"
+    note: "Signed Kjøbenhavn, 28 May 1886, H. G. Zeuthen."
+  - id: ch1
+    kind: chapter
+    number: "1"
+    title: "Voraussetzungen und Hülfsmittel; Proportionen und geometrische Algebra"
+    pages: "1-38"
+    pdf_pages: "18-55"
+    note: "Heading 'Erster Abschnitt.' (the contents misprints 'geometriche')."
+  - id: ch2
+    kind: chapter
+    number: "2"
+    title: "Planimetrische Definition der Kegelschnitte; Form dieser Definition bei Archimedes"
+    pages: "39-63"
+    pdf_pages: "56-80"
+    note: "Heading 'Zweiter Abschnitt.' Ends partway down p. 63, where ch3 begins."
+  - id: ch3
+    kind: chapter
+    number: "3"
+    title: "Apollonius' erstes Buch über die Kegelschnitte"
+    pages: "63-85"
+    pdf_pages: "80-102"
+    note: "Heading 'Dritter Abschnitt.', partway down p. 63."
+  - id: ch4
+    kind: chapter
+    number: "4"
+    title: "Umformung der Gleichungen der Kegelschnitte; Transformation der Koordinaten"
+    pages: "86-104"
+    pdf_pages: "103-121"
+    note: "Heading 'Vierter Abschnitt.' Ends partway down p. 104."
+  - id: ch5
+    kind: chapter
+    number: "5"
+    title: "Apollonius' zweites Buch"
+    pages: "104-114"
+    pdf_pages: "121-131"
+    note: "Heading 'Fünfter Abschnitt.', partway down p. 104; ends partway down p. 114."
+  - id: ch6
+    kind: chapter
+    number: "6"
+    title: "Apollonius' drittes Buch, 1—40, 44 und 53—56"
+    pages: "114-126"
+    pdf_pages: "131-143"
+    note: "Heading 'Sechster Abschnitt.', partway down p. 114; ends partway down p. 126."
+  - id: ch7
+    kind: chapter
+    number: "7"
+    title: "„Der Ort zu drei oder vier Geraden“"
+    pages: "126-150"
+    pdf_pages: "143-167"
+    note: "Heading 'Siebenter Abschnitt.', partway down p. 126; ends partway down p. 150."
+  - id: ch8
+    kind: chapter
+    number: "8"
+    title: "Der Ort zu vier Geraden (Fortsetzung); Zusammenhang mit Euklids Porismen"
+    pages: "150-184"
+    pdf_pages: "167-201"
+    note: "Heading 'Achter Abschnitt.', partway down p. 150; ends partway down p. 184."
+  - id: ch9
+    kind: chapter
+    number: "9"
+    title: "Bestimmung von Kegelschnitten durch fünf Punkte; Apollonius' viertes Buch über die Kegelschnitte; seine „sectio determinata“"
+    pages: "184-202"
+    pdf_pages: "201-219"
+    note: "Heading 'Neunter Abschnitt.', partway down p. 184; ends partway down p. 202."
+  - id: ch10
+    kind: chapter
+    number: "10"
+    title: "Über die Bestimmung körperlicher Örter"
+    pages: "202-226"
+    pdf_pages: "219-243"
+    note: "Heading 'Zehnter Abschnitt.', partway down p. 202; ends partway down p. 226."
+  - id: ch11
+    kind: chapter
+    number: "11"
+    title: "„Körperliche Aufgaben“"
+    pages: "226-257"
+    pdf_pages: "243-274"
+    note: "Heading 'Elfter Abschnitt.', partway down p. 226."
+  - id: ch12
+    kind: chapter
+    number: "12"
+    title: "Körperliche Aufgaben (Fortsetzung); Einschiebungen (νεύσεις)"
+    pages: "258-283"
+    pdf_pages: "275-300"
+    note: "Heading 'Zwölfter Abschnitt.'"
+  - id: ch13
+    kind: chapter
+    number: "13"
+    title: "Körperliche Aufgaben (Fortsetzung); Apollonius' fünftes Buch"
+    pages: "284-309"
+    pdf_pages: "301-326"
+    note: "Heading 'Dreizehnter Abschnitt.' Ends partway down p. 309."
+  - id: ch14
+    kind: chapter
+    number: "14"
+    title: "Über verlorene Untersuchungen; eine Vermutung über Eratosthenes' Schrift über Mittelgrößen"
+    pages: "309-343"
+    pdf_pages: "326-360"
+    note: "Heading 'Vierzehnter Abschnitt.', partway down p. 309; ends partway down p. 343. Printed 'Mittelgröfsen' (ſs ligature)."
+  - id: ch15
+    kind: chapter
+    number: "15"
+    title: "Erzeugung der Kegelschnitte durch eine bewegte Gerade (durch Tangenten); Apollonius' Kegelschnitte, 3tes Buch, 41—43; die Bücher über den Verhältnisschnitt und den Flächenschnitt"
+    pages: "343-365"
+    pdf_pages: "360-382"
+    note: "Heading 'Fünfzehnter Abschnitt.', partway down p. 343; ends partway down p. 365."
+  - id: ch16
+    kind: chapter
+    number: "16"
+    title: "Brennpunktseigenschaften; Apollonius' drittes Buch 45—52; Apollonius' zwei Bücher über Berührungen"
+    pages: "365-383"
+    pdf_pages: "382-400"
+    note: "Heading 'Sechzehnter Abschnitt.', partway down p. 365."
+  - id: ch17
+    kind: chapter
+    number: "17"
+    title: "Ähnliche Kegelschnitte; Apollonius' sechstes Buch"
+    pages: "384-393"
+    pdf_pages: "401-410"
+    note: "Heading 'Siebzehnter Abschnitt.' Ends partway down p. 393."
+  - id: ch18
+    kind: chapter
+    number: "18"
+    title: "Apollonius' siebentes und achtes Buch; die Längen konjugierter Durchmesser"
+    pages: "393-407"
+    pdf_pages: "410-424"
+    note: "Heading 'Achtzehnter Abschnitt.', partway down p. 393."
+  - id: ch19
+    kind: chapter
+    number: "19"
+    title: "Kegelflächen und Umdrehungsflächen zweiter Ordnung; Archimedes' Buch über Konoide und Sphäroide; Euklids beide Bücher über Oberflächenörter"
+    pages: "408-432"
+    pdf_pages: "425-449"
+    note: "Heading 'Neunzehnter Abschnitt.' Ends partway down p. 432."
+  - id: ch20
+    kind: chapter
+    number: "20"
+    title: "Archimedes' Bestimmungen von Flächen, Rauminhalten und Schwerpunkten"
+    pages: "432-455"
+    pdf_pages: "449-472"
+    note: "Heading 'Zwanzigster Abschnitt.', partway down p. 432; ends partway down p. 455."
+  - id: ch21
+    kind: chapter
+    number: "21"
+    title: "Erster Ursprung der Lehre von den Kegelschnitten"
+    pages: "455-469"
+    pdf_pages: "472-486"
+    note: "Heading 'Einundzwanzigster Abschnitt.', low on p. 455; ends partway down p. 469."
+  - id: ch22
+    kind: chapter
+    number: "22"
+    title: "Verfall der griechischen Geometrie; Ausblick auf die spätere Entwickelung und Bedeutung der Lehre von den Kegelschnitten"
+    pages: "469-498"
+    pdf_pages: "486-515"
+    note: "Heading 'Zweiundzwanzigster Abschnitt.', partway down p. 469 (contents misprints 'Enfwickelung')."
+  - id: appendix-1
+    kind: appendix
+    number: "I"
+    title: "Apollonius' Vorreden zur Schrift über die Kegelschnitte"
+    pages: "499-506"
+    pdf_pages: "516-523"
+    note: "Heading 'Anhang I.' Greek text and German translation in parallel columns, with numbered sub-headings for the prefaces to the individual books. Ends partway down p. 506."
+  - id: appendix-2
+    kind: appendix
+    number: "II"
+    title: "Pappus' Mitteilungen über Apollonius' acht Bücher über die Kegelschnitte"
+    pages: "506-507"
+    pdf_pages: "523-524"
+    note: "Heading 'Anhang II.', partway down p. 506; Greek and German in parallel columns. INCOMPLETE IN THIS SCAN: only pp. 506-507 are present; pp. 508-511 (per the catalogue's 'xiv, 511 p.') are missing."
+notation:
+  - "Language: German of 1886 in Antiqua type. Old spellings kept as printed: Hülfsmittel, Hülfssatz, Entwickelung, Koordinaten, reduciert, specieller, giebt, Axe, Mittelpunktsgleichung. Ordinals written 3ten, 24sten, 3tes with raised endings."
+  - "The book prints ß as the ligature ſs (dafs, grofs, läfst, Gröfse); see the conventions entry; the OCR reads it as 'fs' or 'ls'."
+  - "Chapters are 'Abschnitte' with ordinal headings ('Erster Abschnitt.' to 'Zweiundzwanzigster Abschnitt.') followed by a descriptive subtitle in sans-serif; there are no numbered sections or articles inside a chapter. Running heads give a topical title on odd pages and the chapter on even pages."
+  - "Points and lines are capital italic letters (AB, CD, HMCT); lengths and constants lower-case italic (a, b, p, x, y); subscripts with numerals (N_1, A_1, M_1') and primes (P', O', M'). Primes are often printed as a small raised turned-comma shape (PDF 131: O'P'M'N'); write a plain prime '."
+  - 'Products of segments are written with a raised or baseline dot: AC . BD, NP . PN_1 (write AC\cdot BD). Squares as AD^2. Rectangles/areas named by vertices (HMCT, PM''CT); triangles with △ (PDF 108, 466: \triangle ABC); angles with ∠ (PDF 131: \angle OPN).'
+  - "Proportions are written with fractions or with the old notation a:b::c:d (PDF 19)."
+  - "Equation numbers in parentheses at the right margin, (1), (2), ..., restarting within each chapter and often within a discussion; cited as 'Gleichung (2)' or 'aus (1)'."
+  - "Figures are cited as 'Fig. 18', 'Fig. 5 a'; propositions of Apollonius and others as 'Satz II, 14', 'Eukl. VI, 29', 'III, 24'. Square brackets with numbers, e.g. '[in 1]', '[1 und 2]', '[24]', refer to the numbered propositions of the ancient work under discussion."
+  - "Footnotes are numbered 1), 2), ... afresh on each page, set in smaller type below a rule."
+  - "Greek: quotations and technical terms in polytonic Greek (παραλληλόγραμμον ὑπερβάλλον PDF 33; νεύσεις PDF 275); the appendices (PDF 516-524) print the Greek text of Apollonius and Pappus in a column beside the German translation."
+  - "Greek letters as mathematical symbols are few: μ (PDF 418), ϰ (curly kappa, PDF 427)."
+  - 'Inequalities with the double-barred ≧ / ≦ (PDF 418: \geqq).'
+conventions:
+  - {glyphs: "a / α", rule: "Italic a (mathematics) has a round bowl closed by a straight upright right stem with a small foot turning right at the baseline; Greek α (only in Greek words and quotations) is a slanted loop whose right side runs out into an open, upward-flicking tail with no stem. In formulas this book's a is Latin a unless it stands inside Greek text.", latex: 'a, \alpha', reference_pdf_pages: [33], settled: true, crops: [{pdf_page: 33, box: [925, 412, 75, 32], shows: 'a\ \text{und}'}, {pdf_page: 33, box: [740, 798, 90, 32], shows: '(\pi\alpha\rho\alpha\lambda\lambda\eta'}]}
+  - {glyphs: "x / ϰ (kappa)", rule: 'Italic x is two crossing strokes with curled ends; the Greek kappa used as a constant is the curly form ϰ, with a looped left stroke and no crossing. Write \varkappa for it.', latex: 'x, \varkappa', reference_pdf_pages: [108, 427], settled: true, crops: [{pdf_page: 108, box: [350, 412, 220, 40], shows: 'x = CK'}, {pdf_page: 427, box: [500, 500, 350, 50], shows: 'y^2 = \varkappa\cdot NP\cdot PN_1'}]}
+  - {glyphs: "μ / u", rule: "μ has a descender on its left stroke; italic u sits on the baseline. μ is used as a constant factor.", latex: '\mu, u', reference_pdf_pages: [418], settled: true, crops: [{pdf_page: 418, box: [470, 1058, 360, 42], shows: '\mu\cdot CY(\mu\cdot CY - 4YX) \geqq 0'}]}
+  - {glyphs: "≧ / ≥", rule: 'The book''s greater-or-equal sign has two full bars under the angle (≧); write \geqq (and \leqq for ≦), not \geq.', latex: '\geqq', reference_pdf_pages: [418], settled: true, crops: [{pdf_page: 418, box: [470, 1058, 360, 42], shows: '\mu\cdot CY(\mu\cdot CY - 4YX) \geqq 0'}]}
+  - {glyphs: "prime ' (turned-comma form)", rule: "Primes on point letters are often printed as a small raised turned comma (ʻ) rather than a straight stroke; they are ordinary primes: write P', O'.", latex: "P'", reference_pdf_pages: [131], settled: true}
+  - {glyphs: "ſs ligature (dafs, grofs)", rule: "The Antiqua type sets ß as long s + s (dafs, Gröfse, Mittelgröfsen). Proposed: transcribe as ß (daß, Größe). A reviewer should confirm whether the edition writes ß or keeps 'fs'.", latex: "ß", reference_pdf_pages: [10, 18], settled: false}
+html_chunking: {level: 1, section_list: "no", reason: "22 chapters of 10-35 pages with no numbered or titled sections inside them; one page per chapter"}
+figures:
+  # 80 numbered woodcuts ('Mit 80 in den Text eingedruckten Holzstichen'); captions are the label only.
+  # Several woodcuts are printed again later with their original number (marked 'repeat').
+  - {entry: ch1, pdf_page: 30, label: "Fig. 1"}
+  - {entry: ch1, pdf_page: 30, label: "Fig. 2"}
+  - {entry: ch1, pdf_page: 30, label: "Fig. 3"}
+  - {entry: ch1, pdf_page: 33, label: "Fig. 4"}
+  - {entry: ch1, pdf_page: 45, label: "Fig. 5 a"}
+  - {entry: ch1, pdf_page: 45, label: "Fig. 5 b"}
+  - {entry: ch1, pdf_page: 47, label: "Fig. 3", caption: "repeat of Fig. 3"}
+  - {entry: ch1, pdf_page: 47, label: "Fig. 2", caption: "repeat of Fig. 2"}
+  - {entry: ch1, pdf_page: 49, label: "Fig. 6"}
+  - {entry: ch1, pdf_page: 50, label: "Fig. 7"}
+  - {entry: ch1, pdf_page: 54, label: "Fig. 8"}
+  - {entry: ch2, pdf_page: 67, label: "Fig. 9"}
+  - {entry: ch2, pdf_page: 69, label: "Fig. 10"}
+  - {entry: ch2, pdf_page: 77, label: "Fig. 11"}
+  - {entry: ch3, pdf_page: 82, label: "Fig. 12"}
+  - {entry: ch3, pdf_page: 83, label: "Fig. 13"}
+  - {entry: ch3, pdf_page: 88, label: "Fig. 14"}
+  - {entry: ch3, pdf_page: 97, label: "Fig. 15"}
+  - {entry: ch3, pdf_page: 99, label: "Fig. 16"}
+  - {entry: ch4, pdf_page: 106, label: "Fig. 17"}
+  - {entry: ch4, pdf_page: 108, label: "Fig. 18"}
+  - {entry: ch4, pdf_page: 112, label: "Fig. 18", caption: "repeat of Fig. 18"}
+  - {entry: ch4, pdf_page: 114, label: "Fig. 19"}
+  - {entry: ch4, pdf_page: 117, label: "Fig. 20"}
+  - {entry: ch4, pdf_page: 119, label: "Fig. 21"}
+  - {entry: ch5, pdf_page: 123, label: "Fig. 22"}
+  - {entry: ch5, pdf_page: 126, label: "Fig. 23"}
+  - {entry: ch5, pdf_page: 130, label: "Fig. 24 a"}
+  - {entry: ch5, pdf_page: 130, label: "Fig. 24 b"}
+  - {entry: ch6, pdf_page: 133, label: "Fig. 25"}
+  - {entry: ch6, pdf_page: 137, label: "Fig. 26"}
+  - {entry: ch6, pdf_page: 141, label: "Fig. 27"}
+  - {entry: ch7, pdf_page: 150, label: "Fig. 28"}
+  - {entry: ch7, pdf_page: 159, label: "Fig. 29"}
+  - {entry: ch7, pdf_page: 160, label: "Fig. 30"}
+  - {entry: ch7, pdf_page: 162, label: "Fig. 31"}
+  - {entry: ch8, pdf_page: 170, label: "Fig. 32"}
+  - {entry: ch8, pdf_page: 174, label: "Fig. 33", caption: "small figure set in the lower part of the page"}
+  - {entry: ch8, pdf_page: 186, label: "Fig. 34"}
+  - {entry: ch9, pdf_page: 207, label: "Fig. 35"}
+  - {entry: ch9, pdf_page: 209, label: "Fig. 36"}
+  - {entry: ch10, pdf_page: 228, label: "Fig. 37"}
+  - {entry: ch10, pdf_page: 231, label: "Fig. 38"}
+  - {entry: ch10, pdf_page: 237, label: "Fig. 39"}
+  - {entry: ch11, pdf_page: 254, label: "Fig. 40"}
+  - {entry: ch11, pdf_page: 259, label: "Fig. 41"}
+  - {entry: ch11, pdf_page: 273, label: "Fig. 42"}
+  - {entry: ch12, pdf_page: 280, label: "Fig. 43"}
+  - {entry: ch12, pdf_page: 283, label: "Fig. 44"}
+  - {entry: ch12, pdf_page: 284, label: "Fig. 45"}
+  - {entry: ch12, pdf_page: 285, label: "Fig. 46"}
+  - {entry: ch12, pdf_page: 287, label: "Fig. 47"}
+  - {entry: ch12, pdf_page: 291, label: "Fig. 48"}
+  - {entry: ch12, pdf_page: 296, label: "Fig. 49"}
+  - {entry: ch12, pdf_page: 298, label: "Fig. 50"}
+  - {entry: ch13, pdf_page: 302, label: "Fig. 51"}
+  - {entry: ch13, pdf_page: 305, label: "Fig. 52"}
+  - {entry: ch13, pdf_page: 307, label: "Fig. 53"}
+  - {entry: ch13, pdf_page: 311, label: "Fig. 54"}
+  - {entry: ch13, pdf_page: 314, label: "Fig. 55"}
+  - {entry: ch13, pdf_page: 315, label: "Fig. 56"}
+  - {entry: ch14, pdf_page: 341, label: "Fig. 57", caption: "same woodcut as on PDF 347; label on this page not read"}
+  - {entry: ch14, pdf_page: 347, label: "Fig. 57", caption: "repeat of Fig. 57"}
+  - {entry: ch14, pdf_page: 350, label: "Fig. 58"}
+  - {entry: ch14, pdf_page: 353, label: "Fig. 59"}
+  - {entry: ch15, pdf_page: 363, label: "Fig. 60"}
+  - {entry: ch15, pdf_page: 364, label: "Fig. 61"}
+  - {entry: ch15, pdf_page: 366, label: "Fig. 62"}
+  - {entry: ch15, pdf_page: 369, label: "Fig. 63"}
+  - {entry: ch15, pdf_page: 373, label: "Fig. 62", caption: "repeat of Fig. 62"}
+  - {entry: ch15, pdf_page: 376, label: "Fig. 64"}
+  - {entry: ch16, pdf_page: 383, label: "Fig. 65"}
+  - {entry: ch16, pdf_page: 389, label: "Fig. 66"}
+  - {entry: ch16, pdf_page: 392, label: "Fig. 67"}
+  - {entry: ch16, pdf_page: 395, label: "Fig. 68"}
+  - {entry: ch16, pdf_page: 399, label: "Fig. 69"}
+  - {entry: ch17, pdf_page: 408, label: "Fig. 13", caption: "repeat of Fig. 13"}
+  - {entry: ch18, pdf_page: 411, label: "Fig. 70"}
+  - {entry: ch18, pdf_page: 418, label: "Fig. 71"}
+  - {entry: ch19, pdf_page: 427, label: "Fig. 10", caption: "repeat of Fig. 10"}
+  - {entry: ch19, pdf_page: 434, label: "Fig. 72"}
+  - {entry: ch19, pdf_page: 441, label: "Fig. 73"}
+  - {entry: ch20, pdf_page: 453, label: "Fig. 74"}
+  - {entry: ch20, pdf_page: 463, label: "Fig. 11", caption: "repeat of Fig. 11"}
+  - {entry: ch20, pdf_page: 466, label: "Fig. 75"}
+  - {entry: ch20, pdf_page: 468, label: "Fig. 76"}
+  - {entry: ch20, pdf_page: 471, label: "Fig. 77"}
+  - {entry: ch21, pdf_page: 479, label: "Fig. 78"}
+  - {entry: ch21, pdf_page: 480, label: "Fig. 79"}
+  - {entry: ch21, pdf_page: 481, label: "Fig. 80"}
+scan_problems:
+  - {pdf_page: 524, problem: "The scan ends at printed p. 507 (PDF 524); pp. 508-511 of Anhang II (and anything after them) are missing. PDF 525 is a Google back leaf."}
+  - {pdf_page: 1, problem: "PDF 1-2 are Google's usage notice and PDF 3 is a University of Michigan target sheet; they are not part of the book."}
+uncertain:
+  - {pdf_page: 30, what: "Figure labels were read on the page image at PDF 30, 33, 45, 47, 54, 88, 108, 112, 114, 117, 126, 130, 296, 315, 347, 363, 364, 369, 373, 376, 399, 408, 418, 427, 441, 463, 466, 481 (and confirmed from text references at 207 and 411); the other labels are worked out from the numbering between these anchors, where the count of drawings fits exactly. The figures job should check them."}
+  - {pdf_page: 341, what: "The woodcut on PDF 341 is the same as Fig. 57 on PDF 347; its own label was not read (probably also 'Fig. 57')."}
+  - {pdf_page: 174, what: "Small drawing in the lower part of the page, counted as Fig. 33 from the sequence; label not read."}
+  - {pdf_page: 18, what: "Chapter headings were confirmed on the contact sheets and by the constant offset (printed page = PDF page - 17). Only ch1, ch6 and the preface were read closely; titles are taken from the contents (pp. V-VI) with its two misprints corrected."}
+  - {pdf_page: 10, what: "Whether to transcribe the ſs ligature as ß or as 'fs' is left to a reviewer (conventions)."}
+summary: "Zeuthen's 'Die Lehre von den Kegelschnitten im Altertum' (German edition by R. v. Fischer-Benzon, Copenhagen 1886): preface, 22 Abschnitte and 2 Anhänge, 25 entries in all, with 80 numbered woodcut figures (a few printed twice). This Google/Michigan scan is clean, and the page numbering runs straight through (printed page = PDF page - 17). The last four pages of Anhang II (pp. 508-511) are missing."
