@@ -158,6 +158,7 @@ export function draft({ issue, meta = {}, existing = [], cutoff = publicDomainCu
   if (f.scan && !scans.length) return fail("The scan link is not one I can read. Internet Archive (`archive.org/details/...`) and HathiTrust (`babel.hathitrust.org/cgi/pt?id=...`) links work.");
   const said = years(f.publication);
   const imprint = parseImprint(f.publication);
+  if (/^Not sure/.test(f.rights || "")) notes.push("The requester was **not sure the work is free to convert**.");
   if (others.length) notes.push(`The request also links ${others.map((o) => `\`${o}\``).join(", ")}, which ${others.length > 1 ? "are" : "is"} not used here.`);
 
   const known = new Map(existing.flatMap((r) => (r.scans || []).map((s) => [`${s.provider}/${s.provider_id}`, r.id])));
@@ -174,6 +175,7 @@ export function draft({ issue, meta = {}, existing = [], cutoff = publicDomainCu
     // Both dates must be old enough: a scan dated later may be a reprint with new material.
     if (Math.max(year, iaYear || 0) >= cutoff) { problems.push(`${iaYear >= cutoff ? `The Internet Archive dates ${name} ${iaYear}` : `The request gives the year ${year}`}, and only works published before ${cutoff} are in the public domain by age.`); continue; }
     if (iaYear && iaYear !== year) notes.push(`The request says ${year}, but the Internet Archive dates ${name} **${iaYear}**. Go by the title page.`);
+    if (ia && !iaYear) notes.push(`The Internet Archive gives no date for ${name}, so **the year ${year} is only the requester's word**.`);
     const late = said.filter((y) => y > year);
     if (late.length) notes.push(`The request also mentions ${[...new Set(late)].join(", ")}. If the scan has material of that date, it must be before ${cutoff} too${late.some((y) => y >= cutoff) ? ", and it is not" : ""}.`);
 

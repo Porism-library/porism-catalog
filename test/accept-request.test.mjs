@@ -95,6 +95,8 @@ test("what cannot be a record says why", () => {
 
 test("a disagreement about the date is put to the person merging", () => {
   assert.match(ask({}, { meta: { "euler-x": { date: "1828" } } }).notes.join(), /1822.*\*\*1828\*\*/);
+  assert.match(ask({}, { meta: { "euler-x": {} } }).notes.join(), /only the requester's word/);
+  assert.match(ask({ "Why is it free to convert?": "Not sure" }).notes.join(), /not sure/);
   assert.match(ask({ "Publication details": "Leipzig, Teubner, 1892; bound with a supplement, 1902" }, { meta: { "euler-x": { date: "1892" } } }).notes.join(), /also mentions 1902/);
 });
 
