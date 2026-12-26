@@ -8,7 +8,9 @@ subjects: ["92"]
 identifiers: {oclc: '14786876'}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1917 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  evidence: Dated 1917 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: ongrowthform1917thom
@@ -17,7 +19,8 @@ scans:
     note: MBLWHOI Library copy.
     quality: {gate: pass}
 survey: {done: true, issue: 278}
-status: scan-ready
+status: listed
+listed_on: "2026-12-26"
 contents:
   - id: preface
     kind: front-matter
@@ -29,7 +32,7 @@ contents:
     number: "I"
     title: "Introductory"
     pages: "1-15"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
@@ -83,7 +86,7 @@ contents:
     number: "X"
     title: "A parenthetic note on geodetics"
     pages: "488-492"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
@@ -136,4 +139,14 @@ contents:
     title: "Index"
     pages: "780-793"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/thompson-growth-form-1917
+    html: https://porism-library.github.io/thompson-growth-form-1917/
+    pdf: https://porism-library.github.io/thompson-growth-form-1917/thompson-growth-form-1917.pdf
+    made_with: worker
+    covers: [ch1, ch10]
+    review:
+      tier: ai-reviewed
+      release: "6efb7f9"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-26"
