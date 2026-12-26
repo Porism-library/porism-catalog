@@ -54,7 +54,7 @@ contents:
     authors:
       - "M. Dehn"
     pages: "137-168"
-    status: wanted
+    status: listed
   - id: brouwer-1910
     kind: article
     title: "Beweis des Jordanschen Kurvensatzes."
@@ -96,7 +96,7 @@ contents:
     authors:
       - "Peter Field"
     pages: "218-222"
-    status: wanted
+    status: listed
   - id: rosenthal-1910
     kind: article
     title: "Über das dritte Hilbertsche Axiom der Verknüpfung."
@@ -236,9 +236,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1910-v69/
     pdf: https://porism-library.org/mathematische-annalen-1910-v69/mathematische-annalen-1910-v69.pdf
     made_with: worker
-    covers: [contents, koebe-1910, bernstein-1910, brouwer-1910, brouwer-1910-2, brouwer-1910-3, brouwer-1910-4, blaschke-1910, brill-1910, bilimowitsch-1910, brouwer-1910-5]
+    covers: [contents, koebe-1910, bernstein-1910, dehn-1910, brouwer-1910, brouwer-1910-2, brouwer-1910-3, brouwer-1910-4, blaschke-1910, field-1910, brill-1910, bilimowitsch-1910, brouwer-1910-5]
     review:
       tier: ai-reviewed
-      release: "43f9c9a"
+      release: "64c6c68"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
