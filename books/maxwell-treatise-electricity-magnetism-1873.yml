@@ -16,7 +16,193 @@ scans:
     sha256: b9fb635e1d6335a0da1a77d5d07cb5e01badd7c32a752d54fff894b650bb8514
     pages: 500
     note: University of California Libraries copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 277}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-xiv"
+    status: wanted
+  - id: errata
+    kind: front-matter
+    title: "Errata. Vol. I."
+    status: wanted
+  - id: preliminary
+    kind: part
+    title: "Preliminary"
+    pages: "1"
+    status: wanted
+  - id: preliminary-measurement
+    kind: chapter
+    title: "On the measurement of quantities"
+    pages: "1-29"
+    status: wanted
+  - id: part1
+    kind: part
+    number: "I"
+    title: "Electrostatics"
+    pages: "30"
+    status: wanted
+  - id: part1-ch1
+    kind: chapter
+    number: "I"
+    title: "Description of phenomena"
+    pages: "30-65"
+    status: wanted
+  - id: part1-ch2
+    kind: chapter
+    number: "II"
+    title: "Elementary mathematical theory of statical electricity"
+    pages: "66-87"
+    status: wanted
+  - id: part1-ch3
+    kind: chapter
+    number: "III"
+    title: "Systems of conductors"
+    pages: "88-97"
+    status: wanted
+  - id: part1-ch4
+    kind: chapter
+    number: "IV"
+    title: "General theorems"
+    pages: "98-118"
+    status: wanted
+  - id: part1-ch5
+    kind: chapter
+    number: "V"
+    title: "Mechanical action between electrified bodies"
+    pages: "119-134"
+    status: wanted
+  - id: part1-ch6
+    kind: chapter
+    number: "VI"
+    title: "On points and lines of equilibrium"
+    pages: "135-141"
+    status: wanted
+  - id: part1-ch7
+    kind: chapter
+    number: "VII"
+    title: "Forms of the equipotential surfaces and lines of induction in simple cases"
+    pages: "142-149"
+    status: wanted
+  - id: part1-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Simple cases of electrification"
+    pages: "150-156"
+    status: wanted
+  - id: part1-ch9
+    kind: chapter
+    number: "IX"
+    title: "Spherical harmonics"
+    pages: "157-180"
+    status: wanted
+  - id: part1-ch10
+    kind: chapter
+    number: "X"
+    title: "Confocal quadric surfaces"
+    pages: "181-190"
+    status: wanted
+  - id: part1-ch11
+    kind: chapter
+    number: "XI"
+    title: "Theory of electric images and electric inversion"
+    pages: "191-225"
+    status: wanted
+  - id: part1-ch12
+    kind: chapter
+    number: "XII"
+    title: "Theory of conjugate functions in two dimensions"
+    pages: "226-253"
+    status: wanted
+  - id: part1-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Electrostatic instruments"
+    pages: "254-287"
+    status: wanted
+  - id: part2
+    kind: part
+    number: "II"
+    title: "Electrokinematics"
+    pages: "288"
+    status: wanted
+  - id: part2-ch1
+    kind: chapter
+    number: "I"
+    title: "The electric current"
+    pages: "288-294"
+    status: wanted
+  - id: part2-ch2
+    kind: chapter
+    number: "II"
+    title: "Conduction and resistance"
+    pages: "295-298"
+    status: wanted
+  - id: part2-ch3
+    kind: chapter
+    number: "III"
+    title: "Electromotive force between bodies in contact"
+    pages: "299-306"
+    status: wanted
+  - id: part2-ch4
+    kind: chapter
+    number: "IV"
+    title: "Electrolysis"
+    pages: "307-317"
+    status: wanted
+  - id: part2-ch5
+    kind: chapter
+    number: "V"
+    title: "Electrolytic polarization"
+    pages: "318-328"
+    status: wanted
+  - id: part2-ch6
+    kind: chapter
+    number: "VI"
+    title: "Linear electric currents"
+    pages: "329-337"
+    status: wanted
+  - id: part2-ch7
+    kind: chapter
+    number: "VII"
+    title: "Conduction in three dimensions"
+    pages: "338-344"
+    status: wanted
+  - id: part2-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Resistance and conductivity in three dimensions"
+    pages: "345-359"
+    status: wanted
+  - id: part2-ch9
+    kind: chapter
+    number: "IX"
+    title: "Conduction through heterogeneous media"
+    pages: "360-373"
+    status: wanted
+  - id: part2-ch10
+    kind: chapter
+    number: "X"
+    title: "Conduction in dielectrics"
+    pages: "374-387"
+    status: wanted
+  - id: part2-ch11
+    kind: chapter
+    number: "XI"
+    title: "The measurement of electric resistance"
+    pages: "388-414"
+    status: wanted
+  - id: part2-ch12
+    kind: chapter
+    number: "XII"
+    title: "On the electric resistance of substances"
+    pages: "415-425"
+    status: wanted
+  - id: plates
+    kind: appendix
+    title: "Plates"
+    status: wanted
 editions: []

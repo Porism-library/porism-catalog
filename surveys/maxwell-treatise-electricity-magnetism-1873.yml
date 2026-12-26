@@ -1,0 +1,398 @@
+book_id: maxwell-treatise-electricity-magnetism-1873
+surveyed: '2026-12-26T08:08:55Z'
+made_with:
+  worker: porism-worker 2026.12.25.1500+gc4c380f
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.78
+  tokens:
+  minutes: 12.7
+scan:
+  provider: internet-archive
+  provider_id: electricandmagne01maxwrich
+  file: electricandmagne01maxwrich.pdf
+  sha256: b9fb635e1d6335a0da1a77d5d07cb5e01badd7c32a752d54fff894b650bb8514
+  bytes: 37120862
+  url: https://archive.org/download/electricandmagne01maxwrich/electricandmagne01maxwrich.pdf
+ocr:
+  prose_pages: 454
+  median_prose_confidence: 95.6
+  weak_pages:
+    - 471
+    - 477
+checks:
+  facts:
+    page_numbers_found: 418 of 453
+    page_numbers_not_found:
+      - 8
+      - 9
+      - 10
+      - 11
+      - 21
+      - 23
+      - 29
+      - 34
+      - 39
+      - 68
+      - 104
+      - 126
+      - 136
+      - 139
+      - 157
+      - 173
+      - 180
+      - 190
+      - 197
+      - 221
+      - 231
+      - 266
+      - 294
+      - 328
+      - 335
+      - 339
+      - 347
+      - 358
+      - 369
+      - 378
+      - 385
+      - 400
+      - 414
+      - 428
+      - 455
+    conventions: 6
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 32
+    figures: 53
+    uncertain: 7
+  warnings:
+    - 'contents[1] (errata): no printed page range'
+    - 'contents[31] (plates): no printed page range'
+    - 'contents[31] (plates): its title is not found near the top of PDF page 467 in the OCR text (match 0.50); check the start page'
+    - PDF pages 21-34 between preface and errata belong to no entry
+    - PDF pages 37-38 between errata and preliminary-measurement belong to no entry
+    - PDF pages 466-466 between part2-ch12 and plates belong to no entry
+pdf_pages: 500
+title_page: 9
+contents_pages: [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33]
+page_map:
+  # PDF 1-6: covers, endpapers, blank flyleaves (not part of the book).
+  - {pdf_first: 7, pdf_last: 29, printed_first: "i", style: roman}
+  # PDF 7-11 (i-v) print no number but are implied by vi on PDF 12; xxiv-xxv are missing from the scan.
+  - {pdf_first: 30, pdf_last: 34, printed_first: "xxvi", style: roman}
+  # PDF 35-36: errata leaf, inserted, unnumbered. PDF 37-38: half-title "Electricity and magnetism" and blank verso, unnumbered.
+  - {pdf_first: 39, pdf_last: 186, printed_first: "1", style: arabic}
+  # PDF 187-188: plate (Fig. 6) and blank verso, unnumbered, between pp. 148 and 149.
+  - {pdf_first: 189, pdf_last: 465, printed_first: "149", style: arabic}
+  # PDF 466: blank verso of p. 425. PDF 467-494: "Plates" divider and plates I-XIII with blank versos, unnumbered.
+  # PDF 495-500: flyleaves, endpapers, library slip, covers.
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-xiv"
+    pdf_pages: "11-20"
+    note: "Dated Feb. 1, 1873. Page v carries no printed number (implied)."
+  - id: errata
+    kind: front-matter
+    title: "Errata. Vol. I."
+    pdf_pages: "35-36"
+    note: "Inserted unnumbered leaf after the contents; corrections to pp. 26-404."
+  - id: preliminary
+    kind: part
+    title: "Preliminary"
+    pages: "1"
+    pdf_pages: "39"
+    note: "Printed as an unnumbered division before Part I (heading 'Preliminary', then 'On the measurement of quantities'). Entered as a part so that its chapter sits in one, as the rules for a book with parts require. PDF 37 (half-title 'Electricity and magnetism') and 38 (blank) come just before it and belong to no entry."
+  - id: preliminary-measurement
+    kind: chapter
+    title: "On the measurement of quantities"
+    pages: "1-29"
+    pdf_pages: "39-67"
+    note: "Arts. 1-26."
+  - id: part1
+    kind: part
+    number: "I"
+    title: "Electrostatics"
+    pages: "30"
+    pdf_pages: "68"
+  - id: part1-ch1
+    kind: chapter
+    number: "I"
+    title: "Description of phenomena"
+    pages: "30-65"
+    pdf_pages: "68-103"
+    note: "Arts. 27-62."
+  - id: part1-ch2
+    kind: chapter
+    number: "II"
+    title: "Elementary mathematical theory of statical electricity"
+    pages: "66-87"
+    pdf_pages: "104-125"
+    note: "Arts. 63-83. The contents calls it 'Elementary mathematical theory of electricity'; the title here follows the heading."
+  - id: part1-ch3
+    kind: chapter
+    number: "III"
+    title: "Systems of conductors"
+    pages: "88-97"
+    pdf_pages: "126-135"
+    note: "Arts. 84-94."
+  - id: part1-ch4
+    kind: chapter
+    number: "IV"
+    title: "General theorems"
+    pages: "98-118"
+    pdf_pages: "136-156"
+    note: "Arts. 95-102."
+  - id: part1-ch5
+    kind: chapter
+    number: "V"
+    title: "Mechanical action between electrified bodies"
+    pages: "119-134"
+    pdf_pages: "157-172"
+    note: "Arts. 103-111."
+  - id: part1-ch6
+    kind: chapter
+    number: "VI"
+    title: "On points and lines of equilibrium"
+    pages: "135-141"
+    pdf_pages: "173-179"
+    note: "Arts. 112-116."
+  - id: part1-ch7
+    kind: chapter
+    number: "VII"
+    title: "Forms of the equipotential surfaces and lines of induction in simple cases"
+    pages: "142-149"
+    pdf_pages: "180-189"
+    note: "Arts. 117-123. Includes the unnumbered plate of Fig. 6 (PDF 187, blank verso 188) bound between pp. 148 and 149. Figs. I-IV, which it cites, are plates at the end of the volume (entry 'plates')."
+  - id: part1-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Simple cases of electrification"
+    pages: "150-156"
+    pdf_pages: "190-196"
+    note: "Arts. 124-127."
+  - id: part1-ch9
+    kind: chapter
+    number: "IX"
+    title: "Spherical harmonics"
+    pages: "157-180"
+    pdf_pages: "197-220"
+    note: "Arts. 128-146. Figs. V-IX, which it cites, are plates at the end of the volume."
+  - id: part1-ch10
+    kind: chapter
+    number: "X"
+    title: "Confocal quadric surfaces"
+    pages: "181-190"
+    pdf_pages: "221-230"
+    note: "Arts. 147-154. The contents says 'Confocal surfaces of the second degree'; the title here follows the heading. Fig. X (plate) is cited here and in ch. XII."
+  - id: part1-ch11
+    kind: chapter
+    number: "XI"
+    title: "Theory of electric images and electric inversion"
+    pages: "191-225"
+    pdf_pages: "231-265"
+    note: "Arts. 155-181. The contents says 'Theory of electric images'."
+  - id: part1-ch12
+    kind: chapter
+    number: "XII"
+    title: "Theory of conjugate functions in two dimensions"
+    pages: "226-253"
+    pdf_pages: "266-293"
+    note: "Arts. 182-206. Figs. X-XIII, which it cites, are plates at the end of the volume."
+  - id: part1-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Electrostatic instruments"
+    pages: "254-287"
+    pdf_pages: "294-327"
+    note: "Arts. 207-229. The contents leaf listing Arts. 222-229 (pp. xxiv-xxv) is missing from the scan."
+  - id: part2
+    kind: part
+    number: "II"
+    title: "Electrokinematics"
+    pages: "288"
+    pdf_pages: "328"
+  - id: part2-ch1
+    kind: chapter
+    number: "I"
+    title: "The electric current"
+    pages: "288-294"
+    pdf_pages: "328-334"
+    note: "Arts. 230-240. Contents entry lost with pp. xxiv-xxv; range taken from the body."
+  - id: part2-ch2
+    kind: chapter
+    number: "II"
+    title: "Conduction and resistance"
+    pages: "295-298"
+    pdf_pages: "335-338"
+    note: "Arts. 241-245. Contents entry lost; range from the body."
+  - id: part2-ch3
+    kind: chapter
+    number: "III"
+    title: "Electromotive force between bodies in contact"
+    pages: "299-306"
+    pdf_pages: "339-346"
+    note: "Arts. 246-254. Contents entry lost; range from the body."
+  - id: part2-ch4
+    kind: chapter
+    number: "IV"
+    title: "Electrolysis"
+    pages: "307-317"
+    pdf_pages: "347-357"
+    note: "Arts. 255-263. Contents entry lost; range from the body."
+  - id: part2-ch5
+    kind: chapter
+    number: "V"
+    title: "Electrolytic polarization"
+    pages: "318-328"
+    pdf_pages: "358-368"
+    note: "Arts. 264-272. Contents entry partly lost (resumes at Art. 269 on PDF 30)."
+  - id: part2-ch6
+    kind: chapter
+    number: "VI"
+    title: "Linear electric currents"
+    pages: "329-337"
+    pdf_pages: "369-377"
+    note: "Arts. 273-284. The contents says 'Mathematical theory of the distribution of electric currents'; the title here follows the heading."
+  - id: part2-ch7
+    kind: chapter
+    number: "VII"
+    title: "Conduction in three dimensions"
+    pages: "338-344"
+    pdf_pages: "378-384"
+    note: "Arts. 285-296."
+  - id: part2-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Resistance and conductivity in three dimensions"
+    pages: "345-359"
+    pdf_pages: "385-399"
+    note: "Arts. 297-309."
+  - id: part2-ch9
+    kind: chapter
+    number: "IX"
+    title: "Conduction through heterogeneous media"
+    pages: "360-373"
+    pdf_pages: "400-413"
+    note: "Arts. 310-324."
+  - id: part2-ch10
+    kind: chapter
+    number: "X"
+    title: "Conduction in dielectrics"
+    pages: "374-387"
+    pdf_pages: "414-427"
+    note: "Arts. 325-334."
+  - id: part2-ch11
+    kind: chapter
+    number: "XI"
+    title: "The measurement of electric resistance"
+    pages: "388-414"
+    pdf_pages: "428-454"
+    note: "Arts. 335-358. The contents says 'Measurement of the electric resistance of conductors'."
+  - id: part2-ch12
+    kind: chapter
+    number: "XII"
+    title: "On the electric resistance of substances"
+    pages: "415-425"
+    pdf_pages: "455-465"
+    note: "Arts. 359-370. The contents says 'Electric resistance of substances'. PDF 466 is the blank verso of p. 425."
+  - id: plates
+    kind: appendix
+    title: "Plates"
+    pdf_pages: "467-494"
+    note: "Divider leaf 'Plates' (PDF 467, blank 468), then Figs. I-XIII, each on a recto with a blank verso, unnumbered. The plates are cited from Part I chs. VII (I-IV), IX (V-IX) and XII (X-XIII). Only captions to transcribe; the plates go to the figures job."
+notation:
+  - "Articles are numbered straight through the whole treatise (Arts. 1-370 in this volume, continued in vol. II). Each article opens with its number in bold and a bracket, '27.]', and running heads carry the article number, '[27.' (verso, outer corner) or '27.]' (recto). Cross-references read 'Art. 98', 'Arts. 92, 93', 'see Art. 158'."
+  - "Chapter numbers restart in each Part (Part I chs. I-XIII, Part II chs. I-XII) in roman numerals; the Preliminary chapter has no number. Inside chapters, italic centred subheadings ('Electrification by Friction.', 'On Potential Functions.') group the articles; they have no numbers."
+  - "Equations are numbered (1), (2), ... at the right margin. The numbering runs on across consecutive articles and restarts at a new subject, often at a new article or subheading, with no fixed rule (ch. IX runs from (1) to (80) across Arts. 128-146; ch. XI restarts several times). Cite as printed: 'equation (17)', '(5) of Art. 98'. Roman-numeral labels (I)-(IV) also appear, e.g. PDF 66."
+  - 'Vectors are written in German (Fraktur) capitals: the resultant electromotive force is \mathfrak{E}, the displacement \mathfrak{D} (PDF 108, 171-172); vector functions such as \mathfrak{A}, \mathfrak{B} appear in the Preliminary (PDF 48, 53). Their components are italic capitals X, Y, Z. Quaternion units i, j, k and Hamilton''s operator \nabla (and \nabla^2) appear in Arts. 17, 25-26 (PDF 53-54, 65-67).'
+  - 'Differentials and partial derivatives are both written with an italic d (dV/dx, d^2V/dx^2); there is no \partial. Keep d. Multiple integrals are printed as repeated signs (∫∫, ∫∫∫); write \iint, \iiint. Limits are often written beside the sign.'
+  - 'Factorials are written with the old under-angle sign, a vertical bar to the left and a rule under the number (PDF 201-205, 209-213); see the conventions. A capital S is used as a summation sign over s alongside \Sigma (PDF 201).'
+  - 'Other signs: the square root of minus one is written \sqrt{-1}; proportions use ":" and "::" (F : F'' :: E : E'', PDF 135); "&c." occurs inside formulae and should be kept as \&c.; primes mark quantities in a second system (A'', E''); suffixes are written as subscripts, and sometimes as double suffixes (p_{rs}, q_{rs}, PDF 127-133).'
+  - 'Points and lines in figures are roman or italic capitals (A, B, P, Q); quantities are italic Latin (a, b, e, r, V) and Greek (\alpha, \beta, \gamma, \lambda, \mu, \rho, \sigma, \epsilon, \nu). Volume-density is \rho, surface-density \sigma, line-density \lambda; K is specific inductive capacity; the normal to a surface is often \nu (PDF 120-121). The Greek \epsilon is used for angles (PDF 120, eq. 26); the book has no \in.'
+  - "Footnotes are marked *, †, ‡ and set at the foot of the page; they often cite journals (Phil. Mag., Proc. R. S., Camb. and Dub. Math. Journ.)."
+  - "English of the 1870s: 'shew', 'shewn', 'connexion', 'centre', 'electrical', 'co-efficient', 'ellipsoid' and so on; keep the spelling as printed. Titles of works are in italics. Run-in italic labels such as 'Definition.', 'Theorem I.', 'Lemma.', 'Corollary.', 'Experiment I.' open some paragraphs; theorem statements are in italics."
+  - "Errata leaf (PDF 35-36) lists corrections for this volume. Transcribe the text as printed and leave applying errata to a project decision (see uncertain)."
+  - "Pencil marks by a reader (corrections in formulae, marginal ticks) appear on some pages (e.g. PDF 65, 119-121). They are not part of the printed text and must be ignored."
+conventions:
+  - {glyphs: "a / α", rule: "Cannot be told apart reliably at this resolution. In this typeface the Greek α is a round italic bowl with a short tail at lower right, almost the same as italic a; at 150 dpi α looks only slightly rounder and heavier. Tesseract reads both as 'a'. Context usually decides (α appears with β, γ, as an angle, or in Greek-letter series), but a reviewer should confirm.", latex: 'a, \alpha', reference_pdf_pages: [248, 222], settled: false, crops: [{pdf_page: 248, box: [145, 824, 330, 58], shows: 'OA = a,\; OB = b,\; AD = \alpha,\; BD = \beta'}]}
+  - {glyphs: "v / ν", rule: "Italic v has a rounded bottom and its right arm curls back into a small hook at the top; ν (used for the normal to a surface) comes to a pointed foot, with a straight left stroke and a curved right stroke.", latex: 'v, \nu', reference_pdf_pages: [120, 121, 138], settled: true, crops: [{pdf_page: 138, box: [60, 430, 160, 28], shows: 'u, v, w'}, {pdf_page: 120, box: [60, 785, 150, 30], shows: '\nu_1, \nu_2'}, {pdf_page: 120, box: [290, 505, 150, 34], shows: '= -4\pi\rho''\nu'}]}
+  - {glyphs: "p / ρ", rule: "Italic p has a slanted stem that runs below the line with a serif foot, and a bowl to the right of the stem; ρ is a round bowl with a tail running straight down from its left side, without a serif.", latex: 'p, \rho', reference_pdf_pages: [120, 201], settled: true, crops: [{pdf_page: 201, box: [450, 658, 140, 30], shows: 'p_i = r\lambda_i'}, {pdf_page: 120, box: [290, 505, 150, 34], shows: '-4\pi\rho''\nu'}]}
+  - {glyphs: "o / σ", rule: "σ has a horizontal flag running out to the right from the top of the bowl; o (rare as a letter in formulae) is a plain closed oval.", latex: 'o, \sigma', reference_pdf_pages: [120], settled: true, crops: [{pdf_page: 120, box: [60, 548, 150, 30], shows: '\text{where } \sigma \text{ is}'}]}
+  - {glyphs: "Fraktur capitals (vectors)", rule: 'Vectors are German black-letter capitals; \mathfrak{D} (displacement) and \mathfrak{E} (electromotive force) are the commonest. Read each letter by its Fraktur shape (C and E look alike: \mathfrak{E} has the middle bar) and write \mathfrak{...}.', latex: '\mathfrak{D}, \mathfrak{E}', reference_pdf_pages: [108, 171], settled: true, crops: [{pdf_page: 108, box: [270, 815, 220, 60], shows: '\mathfrak{D} = \frac{1}{4\pi} K \mathfrak{E}'}]}
+  - {glyphs: "factorial sign", rule: 'The factorial of i is printed with the old sign, a vertical bar at the left of the number and a rule under it. Write it as \underline{|i} (and \underline{|i-2s} for longer arguments); do not change it to i!.', latex: '\underline{|i}', reference_pdf_pages: [201, 202], settled: true, crops: [{pdf_page: 201, box: [150, 736, 140, 40], shows: 'V_i = \underline{|i}\, S'}]}
+html_chunking: {level: 1, section_list: titled, reason: "chapters of 4-36 pages (about 15 on average) whose articles are short and untitled; one page per chapter reads best"}
+section_numbers: printed
+figures:
+  - {entry: preliminary-measurement, pdf_page: 66, label: "Fig. 1", caption: "(no printed caption) convergence: vectors pointing inward to P, Art. 25"}
+  - {entry: preliminary-measurement, pdf_page: 66, label: "Fig. 2", caption: "(no printed caption) curl: vectors turning about P, Art. 25"}
+  - {entry: preliminary-measurement, pdf_page: 67, label: "Fig. 3", caption: "(no printed caption) curl combined with convergence, Art. 25"}
+  - {entry: part1-ch1, pdf_page: 69, label: "Fig. 4", caption: "(no printed caption) hollow metal vessel hung by a silk thread, Experiment I, Art. 28"}
+  - {entry: part1-ch7, pdf_page: 187, label: "Fig. 6", caption: "Method of drawing lines of force and equipotential surfaces"}
+  - {entry: part1-ch8, pdf_page: 195, label: "Fig. 5", caption: "(no printed caption) coaxal cylinders A, B, C, Art. 127"}
+  - {entry: part1-ch11, pdf_page: 232, label: "Fig. 7", caption: "(no printed caption) points A, B and the sphere of zero potential, Art. 156"}
+  - {entry: part1-ch11, pdf_page: 234, label: "Fig. 7", caption: "(no printed caption; printed 'Fig. 7' a second time) electric image in a sphere, Art. 157"}
+  - {entry: part1-ch11, pdf_page: 239, label: "Fig. 8", caption: "(no printed caption) image in an infinite plane, Art. 161"}
+  - {entry: part1-ch11, pdf_page: 240, label: "Fig. 9", caption: "(no printed caption) inversion, Art. 162"}
+  - {entry: part1-ch11, pdf_page: 243, label: "Fig. 10", caption: "(no printed caption) two planes meeting at an angle π/n, Art. 165"}
+  - {entry: part1-ch11, pdf_page: 245, label: "Fig. 11", caption: "(no printed caption) two spheres meeting at angle π/n, Art. 166"}
+  - {entry: part1-ch11, pdf_page: 247, label: "Fig. 12", caption: "(no printed caption) two spheres cutting orthogonally, Art. 168"}
+  - {entry: part1-ch11, pdf_page: 250, label: "Fig. 13", caption: "(no printed caption) three spheres cutting orthogonally, Art. 169"}
+  - {entry: part1-ch11, pdf_page: 252, label: "Fig. 14", caption: "(no printed caption) two concentric spheres, Art. 171"}
+  - {entry: part1-ch11, pdf_page: 253, label: "Fig. 15", caption: "(no printed caption) two spheres not intersecting, Art. 172"}
+  - {entry: part1-ch11, pdf_page: 264, label: "Fig. 16", caption: "(no printed caption) spherical bowl, Art. 181"}
+  - {entry: part1-ch12, pdf_page: 273, label: "Fig. 17", caption: "(no printed caption) electric images in two dimensions, Art. 189"}
+  - {entry: part1-ch13, pdf_page: 300, label: "Fig. 17", caption: "(no printed caption; printed 'Fig. 17' a second time) machine without sparks, Art. 213"}
+  - {entry: part1-ch13, pdf_page: 307, label: "Fig. 18", caption: "(no printed caption; labelled drawing) Thomson's guard-ring electrometer, Art. 217"}
+  - {entry: part1-ch13, pdf_page: 313, label: "Fig. 19", caption: "(no printed caption) quadrant electrometer, Art. 219"}
+  - {entry: part1-ch13, pdf_page: 324, label: "Fig. 20", caption: "(no printed caption) guard-ring accumulator, Art. 228"}
+  - {entry: part2-ch5, pdf_page: 367, label: "Fig. 21", caption: "(no printed caption; labelled drawing) Thomson's form of Daniell's cell, Art. 272"}
+  - {entry: part2-ch7, pdf_page: 378, label: "Fig. 22", caption: "(no printed caption) tetrahedron OABC for the components of current, Art. 286"}
+  - {entry: part2-ch9, pdf_page: 407, label: "Fig. 23", caption: "(no printed caption) images in a plate with parallel sides, Art. 317"}
+  - {entry: part2-ch9, pdf_page: 413, label: "Fig. 24", caption: "(no printed caption) framework of linear conductors in a cube, Art. 324"}
+  - {entry: part2-ch10, pdf_page: 422, label: "Fig. 25", caption: "(no printed caption) series of condensers, Art. 331"}
+  - {entry: part2-ch10, pdf_page: 425, label: "Fig. 26", caption: "(no printed caption) hydrostatic illustration of a dielectric, Art. 334"}
+  - {entry: part2-ch11, pdf_page: 430, label: "Fig. 27", caption: "(no printed caption) standard resistance coil, Art. 340"}
+  - {entry: part2-ch11, pdf_page: 432, label: "Fig. 28", caption: "(no printed caption) resistance coils in series, Art. 343"}
+  - {entry: part2-ch11, pdf_page: 433, label: "Fig. 29", caption: "(no printed caption) coils in multiple arc, Art. 344"}
+  - {entry: part2-ch11, pdf_page: 434, label: "Fig. 30", caption: "(no printed caption) differential galvanometer, Art. 346"}
+  - {entry: part2-ch11, pdf_page: 438, label: "Fig. 31", caption: "(no printed caption) Wheatstone's bridge, Art. 347"}
+  - {entry: part2-ch11, pdf_page: 442, label: "Fig. 32", caption: "(no printed caption) use of Wheatstone's bridge, Art. 350"}
+  - {entry: part2-ch11, pdf_page: 444, label: "Fig. 33", caption: "(no printed caption) Thomson's method for small resistances, Art. 351"}
+  - {entry: part2-ch11, pdf_page: 444, label: "Fig. 34", caption: "(no printed caption) Thomson's method, apparatus, Art. 351"}
+  - {entry: part2-ch11, pdf_page: 446, label: "Fig. 35", caption: "(no printed caption) Matthiessen and Hockin's apparatus, Art. 352"}
+  - {entry: part2-ch11, pdf_page: 450, label: "Fig. 36", caption: "(no printed caption; labelled drawing) Thomson's method for the resistance of a galvanometer, Art. 356"}
+  - {entry: part2-ch11, pdf_page: 452, label: "Fig. 37", caption: "(no printed caption) Mance's method for the resistance of a battery, Art. 357"}
+  - {entry: part2-ch11, pdf_page: 453, label: "Fig. 38", caption: "(no printed caption) comparison of electromotive forces, Art. 358"}
+  - {entry: plates, pdf_page: 469, label: "Fig. I", caption: "Lines of force and equipotential surfaces. A = 20, B = 5, P point of equilibrium (Art. 118)"}
+  - {entry: plates, pdf_page: 471, label: "Fig. II", caption: "Lines of force and equipotential surfaces. A = 20, B = -5 (Art. 119)"}
+  - {entry: plates, pdf_page: 473, label: "Fig. III", caption: "Lines of force and equipotential surfaces. A = 10 (Art. 120)"}
+  - {entry: plates, pdf_page: 475, label: "Fig. IV", caption: "Lines of force and equipotential surfaces. A = 15, B = -12, C = 20 (Art. 121)"}
+  - {entry: plates, pdf_page: 477, label: "Fig. V", caption: "Lines of force and equipotential surfaces in a diametral section of a spherical surface in which the superficial density is a harmonic of the first degree (Art. 143)"}
+  - {entry: plates, pdf_page: 479, label: "Fig. VI", caption: "Spherical harmonic of the third degree, i = 3, s = 1 (Art. 143)"}
+  - {entry: plates, pdf_page: 481, label: "Fig. VII", caption: "Spherical harmonic of the third degree, i = 3 (Art. 143)"}
+  - {entry: plates, pdf_page: 483, label: "Fig. VIII", caption: "Spherical harmonic of the fourth degree, i = 4, s = 2 (Art. 143)"}
+  - {entry: plates, pdf_page: 485, label: "Fig. IX", caption: "Spherical harmonic of the fourth degree (Art. 143)"}
+  - {entry: plates, pdf_page: 487, label: "Fig. X", caption: "Confocal ellipses and hyperbolas (Art. 192)"}
+  - {entry: plates, pdf_page: 489, label: "Fig. XI", caption: "Lines of force near the edge of a plate (Art. 193)"}
+  - {entry: plates, pdf_page: 491, label: "Fig. XII", caption: "Lines of force between two plates (Art. 202)"}
+  - {entry: plates, pdf_page: 493, label: "Fig. XIII", caption: "Lines of force near a grating (Art. 203)"}
+scan_problems:
+  - {pdf_page: 29, problem: "Contents pp. xxiv-xxv are missing: PDF 29 is p. xxiii (ending at Art. 221) and PDF 30 is p. xxvi (starting at Art. 269). The lost leaf listed Part I ch. XIII Arts. 222-229 and Part II chs. I-V up to Art. 268."}
+  - {pdf_page: 1, problem: "PDF 1-6 are the front cover, patterned endpapers and blank flyleaves; PDF 495-500 are flyleaves, endpapers with a library loan slip and barcode, and the back cover. Not part of the book."}
+  - {pdf_page: 10, problem: "Library stamps and handwritten shelf marks on the back of the title page (also a stamp on PDF 9)."}
+  - {pdf_page: 120, problem: "Reader's pencil corrections in formulae on PDF 119-121 (e.g. dx^2 changed to dx dν in eqs. 28-31, matching the errata) and marginal pencil marks elsewhere (e.g. PDF 65). Ignore them; transcribe the print."}
+  - {pdf_page: 469, problem: "'UNIV. OF CALIFORNIA' perforation stamps on the plates (PDF 469-494), partly over the plate captions on some leaves."}
+uncertain:
+  - {pdf_page: 248, what: "Italic a and Greek α are nearly identical in this typeface at 150 dpi (OA = a and AD = α on successive lines); context must decide, and a reviewer should confirm the rule."}
+  - {pdf_page: 39, what: "The Preliminary is a division of its own before Part I. It is entered here as a part ('Preliminary') holding one chapter ('On the measurement of quantities') so that every chapter is in a part; a reviewer may prefer another arrangement."}
+  - {pdf_page: 37, what: "Half-title 'Electricity and magnetism' (PDF 37, verso blank 38), between the errata and p. 1, has no printed number and is left out of every segment and entry."}
+  - {pdf_page: 195, what: "Fig. 5 (Art. 127, ch. VIII) comes after the plate of Fig. 6 (Art. 123, ch. VII) in page order; the numbers are recorded as printed."}
+  - {pdf_page: 234, what: "'Fig. 7' is printed on both PDF 232 and 234, and 'Fig. 17' on both PDF 273 and 300; both pairs are recorded as printed. Later figures run 8-16 and 18-38 without a gap, so the second of each pair is unnumbered in effect."}
+  - {pdf_page: 328, what: "Printed ranges for Part II chs. I-V cannot be checked against the contents (leaf missing); they come from the chapter headings in the body."}
+  - {pdf_page: 35, what: "Whether transcribers should apply the errata (PDF 35-36) or transcribe as printed and annotate is a project decision; nothing here applies them."}
+summary: "Volume I of Maxwell's Treatise on Electricity and Magnetism (Oxford, Clarendon Press, 1873): preface, errata leaf, the Preliminary chapter, Part I Electrostatics (13 chapters) and Part II Electrokinematics (12 chapters), followed by 13 plates; 32 entries in all (including 3 part headings). The scan is clean and complete except for one lost contents leaf (pp. xxiv-xxv). It has a few reader's pencil marks and library stamps, and an unnumbered plate (Fig. 6) bound between pp. 148 and 149."
