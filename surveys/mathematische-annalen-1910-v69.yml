@@ -1,0 +1,393 @@
+book_id: mathematische-annalen-1910-v69
+surveyed: '2026-12-26T08:30:53Z'
+made_with:
+  worker: porism-worker 2026.12.25.1500+gc4c380f
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 2
+  cost_usd: 4.4
+  tokens:
+  minutes: 11.5
+scan:
+  provider: internet-archive
+  provider_id: sim_mathematische-annalen_1910_69
+  file: sim_mathematische-annalen_1910_69.pdf
+  sha256: 4b254f69a1ef63cb18757144e792ad756cb2a4e6b1d1ce58c4ecd554804b5630
+  bytes: 82408729
+  url: https://archive.org/download/sim_mathematische-annalen_1910_69/sim_mathematische-annalen_1910_69.pdf
+ocr:
+  prose_pages: 594
+  median_prose_confidence: 93.2
+  weak_pages:
+    - 541
+checks:
+  facts:
+    page_numbers_found: 555 of 596
+    page_numbers_not_found:
+      - 1
+      - 2
+      - 3
+      - 10
+      - 86
+      - 112
+      - 180
+      - 234
+      - 240
+      - 244
+      - 256
+      - 266
+      - 270
+      - 286
+      - 288
+      - 317
+      - 319
+      - 322
+      - 332
+      - 339
+      - 360
+      - 362
+      - 370
+      - 376
+      - 424
+      - 444
+      - 446
+      - 448
+      - 464
+      - 472
+      - 490
+      - 502
+      - 518
+      - 520
+      - 534
+      - 540
+      - 542
+      - 564
+      - 584
+      - 590
+    conventions: 6
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 30
+    figures: 68
+    uncertain: 6
+  warnings: []
+pdf_pages: 597
+title_page: 1
+contents_pages: [3, 4]
+page_map:
+  # PDF 1 title page (I, unnumbered), 2 its back (II, unnumbered), 3 contents (III, unnumbered), 4 contents (prints "IV")
+  - {pdf_first: 1, pdf_last: 4, printed_first: "I", style: roman}
+  - {pdf_first: 5, pdf_last: 596, printed_first: "1", style: arabic}
+  # PDF 597 is an all-black frame (no page): in no segment
+contents:
+  - id: contents
+    kind: front-matter
+    title: "Inhalt des neunundsechzigsten Bandes"
+    pages: "III-IV"
+    pdf_pages: "3-4"
+    note: "Alphabetical list of authors (In alphabetischer Ordnung), not in page order. p. III carries no printed number; a library accession stamp is at its foot."
+  - id: koebe-1910
+    kind: article
+    title: "Über die Uniformisierung der algebraischen Kurven. II."
+    authors: ["Paul Koebe"]
+    pages: "1-81"
+    pdf_pages: "5-85"
+    note: "18 figures. Opens with an Inhaltsverzeichnis (PDF 5-6). Parts A-D, subdivided B,I / B,II / C,I / C,II, with §§ 1-20 numbered straight through the article. The article's last page (p. 81) also carries the separate Berichtigung (next entry)."
+  - id: koebe-1910-2
+    kind: article
+    title: "Berichtigung"
+    authors: ["Paul Koebe"]
+    pages: "81"
+    pdf_pages: "85"
+    note: "A few lines at the foot of p. 81, below the end of Koebe's article; corrects his paper in Math. Ann. Bd. 67. Listed separately in the contents as 'Berichtigung von Paul Koebe'."
+  - id: bernstein-1910
+    kind: article
+    title: "Sur la généralisation du problème de Dirichlet. (Deuxième partie.)"
+    authors: ["Serge Bernstein"]
+    pages: "82-136"
+    pdf_pages: "86-140"
+    note: "In French. Chapters I-IV (roman numerals, titled) with §§ 1-21 numbered straight through."
+  - id: dehn-1910
+    kind: article
+    title: "Über die Topologie des dreidimensionalen Raumes."
+    authors: ["M. Dehn"]
+    pages: "137-168"
+    pdf_pages: "141-172"
+    note: "16 figures. Inhalt and Einleitung on the first page; Kapitel I-III, sections restart § 1 in each Kapitel."
+  - id: brouwer-1910
+    kind: article
+    title: "Beweis des Jordanschen Kurvensatzes."
+    authors: ["L. E. J. Brouwer"]
+    pages: "169-175"
+    pdf_pages: "173-179"
+    note: "5 figures. §§ 1-6 (heading '§ 1.' alone, untitled)."
+  - id: brouwer-1910-2
+    kind: article
+    title: "Über eineindeutige, stetige Transformationen von Flächen in sich."
+    authors: ["L. E. J. Brouwer"]
+    pages: "176-180"
+    pdf_pages: "180-184"
+    note: "Shares p. 180 with the Berichtigung that follows it. Corrected by the Berichtigung on p. 592 (brouwer-1910-5)."
+  - id: brouwer-1910-3
+    kind: article
+    title: "Berichtigung zu dem Aufsatze von L. E. J. Brouwer: „Die Theorie der endlichen kontinuierlichen Gruppen, unabhängig von den Axiomen von Lie (Erste Mitteilung)“. Math. Ann. Bd. 67, S. 246-287."
+    authors: ["L. E. J. Brouwer"]
+    pages: "180"
+    pdf_pages: "184"
+    note: "Small type in the lower half of p. 180, below the end of brouwer-1910-2. Listed in the contents as 'Berichtigung von L. E. J. Brouwer'."
+  - id: brouwer-1910-4
+    kind: article
+    title: "Die Theorie der endlichen kontinuierlichen Gruppen, unabhängig von den Axiomen von Lie. (Zweite Mitteilung.)"
+    authors: ["L. E. J. Brouwer"]
+    pages: "181-203"
+    pdf_pages: "185-207"
+    note: "Titled §§ 1-8."
+  - id: blaschke-1910
+    kind: article
+    title: "Über einige unendliche Gruppen von orientierten Berührungstransformationen in der Ebene."
+    authors: ["Wilhelm Blaschke"]
+    pages: "204-217"
+    pdf_pages: "208-221"
+    note: "6 figures (Fig. 1 is in two parts, 1a and 1b). Signed Bonn, 23 July 1909."
+  - id: field-1910
+    kind: article
+    title: "On the Circuits of a plane Curve, II."
+    authors: ["Peter Field"]
+    pages: "218-222"
+    pdf_pages: "222-226"
+    note: "In English. 5 figures. No section divisions."
+  - id: rosenthal-1910
+    kind: article
+    title: "Über das dritte Hilbertsche Axiom der Verknüpfung."
+    authors: ["Artur Rosenthal"]
+    pages: "223-226"
+    pdf_pages: "227-230"
+    note: "2 figures. Two parts headed I and II. Cites Hilbert's axioms as I 4, I 8 etc."
+  - id: landsberg-1910
+    kind: article
+    title: "Theorie der Elementarteiler linearer Integralgleichungen."
+    authors: ["Georg Landsberg"]
+    pages: "227-265"
+    pdf_pages: "231-269"
+    note: "1 figure. Inhaltsverzeichnis, Einleitung, titled §§ 1-8. Signed Kiel, August 1909."
+  - id: koch-1910
+    kind: article
+    title: "Sur un théorème de M. Hilbert."
+    authors: ["Helge von Koch"]
+    pages: "266-283"
+    pdf_pages: "270-287"
+    note: "In French. Numbered paragraphs 1., 2., ...; equations (1)-(58). Signed Djursholm, 24 août 1909. p. 283 is a short last page."
+  - id: knopp-1910
+    kind: article
+    title: "Nichtfortsetzbare Dirichletsche Reihen."
+    authors: ["Konrad Knopp"]
+    pages: "284-288"
+    pdf_pages: "288-292"
+    note: "Equations labelled (a), (b) and (1), (2), .... Signed Nagasaki, 24 Juni 1909."
+  - id: hellinger-1910
+    kind: article
+    title: "Grundlagen für eine Theorie der unendlichen Matrizen."
+    authors: ["Ernst Hellinger", "Otto Toeplitz"]
+    pages: "289-330"
+    pdf_pages: "293-334"
+    note: "Inhaltsübersicht, Einleitung, Erstes Kapitel (§§ 1-8), Zweites Kapitel (§§ 9-12); § numbers run straight through the article. Listed twice in the contents (under Hellinger and under Toeplitz)."
+  - id: haar-1910
+    kind: article
+    title: "Zur Theorie der orthogonalen Funktionensysteme. (Erste Mitteilung.)"
+    authors: ["Alfred Haar"]
+    pages: "331-371"
+    pdf_pages: "335-375"
+    note: "Inhalt, Einleitung, Kapitel I-III with §§ restarting in each Kapitel. Unnumbered diagrams of the functions χ on PDF 368-369; the contents does not count them as figures."
+  - id: faber-1910
+    kind: article
+    title: "Über stetige Funktionen. (Zweite Abhandlung.)"
+    authors: ["Georg Faber"]
+    pages: "372-443"
+    pdf_pages: "376-447"
+    note: "3 figures. Inhaltsverzeichnis, Einleitung, I.-III. Abschnitt, §§ 1-10 numbered straight through; equations (1)-(190) numbered straight through."
+  - id: klein-1910
+    kind: article
+    title: "Bericht über den Stand der Herausgabe von Gauß’ Werken. Achter Bericht."
+    authors: ["Felix Klein"]
+    pages: "444-445"
+    pdf_pages: "448-449"
+    note: "Reprinted from the Göttinger Nachrichten (footnote on the first page)."
+  - id: zindler-1910
+    kind: article
+    title: "Bemerkungen zum Berichte des Herrn Sannia über seine Arbeiten zur differentiellen Liniengeometrie."
+    authors: ["Konrad Zindler"]
+    pages: "446-448"
+    pdf_pages: "450-452"
+    note: "Includes, on p. 447-448, a 'Zusatz der Redaktion zu den vorstehenden „Bemerkungen“ des Herrn Zindler' followed by a paragraph numbered 2) from Sannia's side; it belongs to this entry. p. 448 is a short last page."
+  - id: riesz-1910
+    kind: article
+    title: "Untersuchungen über Systeme integrierbarer Funktionen."
+    authors: ["Friedrich Riesz"]
+    pages: "449-497"
+    pdf_pages: "453-501"
+    note: "Inhaltsverzeichnis, Einleitung, titled §§ 1-16. Uses Fraktur letters for sets."
+  - id: holmgren-1910
+    kind: article
+    title: "Das Dirichletsche Prinzip und die Theorie der linearen Integralgleichungen."
+    authors: ["E. Holmgren"]
+    pages: "498-513"
+    pdf_pages: "502-517"
+    note: "Numbered paragraphs 1., 2., ...; problems named A₁, B₁ etc."
+  - id: lichtenstein-1910
+    kind: article
+    title: "Über das Verschwinden der ersten Variation bei zweidimensionalen Variationsproblemen."
+    authors: ["Leon Lichtenstein"]
+    pages: "514-516"
+    pdf_pages: "518-520"
+    note: "Signed Charlottenburg, 13 Mai 1910."
+  - id: hafen-1910
+    kind: article
+    title: "Studien über einige Probleme der Potentialtheorie."
+    authors: ["Maximilian Hafen"]
+    pages: "517-537"
+    pdf_pages: "521-541"
+    note: "3 figures. Titled §§ 1-5."
+  - id: brill-1910
+    kind: article
+    title: "Über den Weierstraßschen Vorbereitungssatz."
+    authors: ["A. Brill"]
+    pages: "538-549"
+    pdf_pages: "542-553"
+    note: "Parts I-III with articles 1., 2., ... numbered straight through. The text layer of the contents page reads this entry's page number as 588; the printed number is 538."
+  - id: reye-1910
+    kind: article
+    title: "Über die Kongruenz der Hauptachsen eines Komplexbündels."
+    authors: ["Th. Reye"]
+    pages: "550-559"
+    pdf_pages: "554-563"
+    note: "Numbered paragraphs 1.-29. Cites his Geometrie der Lage as 'G. d. L.'. Signed Straßburg, 1 Januar 1910."
+  - id: salkowski-1910
+    kind: article
+    title: "Beiträge zur Kenntnis der Bertrandschen Kurven."
+    authors: ["E. Salkowski"]
+    pages: "560-579"
+    pdf_pages: "564-583"
+    note: "6 figures. Sections headed with roman numerals I.-V. and titles."
+  - id: schweitzer-1910
+    kind: article
+    title: "On the Genesis of the Middle Product in Grassmann’s Extensive Algebra."
+    authors: ["A. R. Schweitzer"]
+    pages: "580-585"
+    pdf_pages: "584-589"
+    note: "In English. §§ 1-3."
+  - id: bilimowitsch-1910
+    kind: article
+    title: "Die Bewegungsgleichungen konservativer Systeme mit linearen Bewegungsintegralen."
+    authors: ["A. Bilimowitsch"]
+    pages: "586-591"
+    pdf_pages: "590-595"
+    note: "Cases headed I., II., III. Signed April 1910."
+  - id: brouwer-1910-5
+    kind: article
+    title: "Berichtigung zu dem Aufsatz von L. E. J. Brouwer: „Über eineindeutige, stetige Transformationen von Flächen in sich“, S. 176-180 dieses Bandes"
+    authors: ["L. E. J. Brouwer"]
+    pages: "592"
+    pdf_pages: "596"
+    note: "A short list of corrections, alone on the last printed page. Listed in the contents under Brouwer as 'Berichtigung dazu'."
+notation:
+  - "A journal volume: each article is set and numbered on its own. Section numbering varies by article: § 1, § 2, ... (headings '§ 1.' centred, often with a bold title below); Koebe, Bernstein, Hellinger-Toeplitz and Faber number §§ straight through the article across chapters/parts, while Dehn and Haar restart § 1 in each Kapitel. Cross-references read 'in § 3', 'vgl. §§ 9 und 10', 'Kap. I, § 2'."
+  - "Some articles use numbered paragraphs instead of §§ (von Koch, Holmgren, Brill, Reye: '1.', '2.', ... run-in bold numbers)."
+  - "Equation numbers are in parentheses at the LEFT margin: (1), (2), ...; variants with primes and letters such as (11'), (17a) occur (Landsberg, PDF 240, 256) (keep them as printed), and in Knopp (a), (b). Cited in the text as 'Gleichung (4)', 'Formel (2)', or bare '(4)'."
+  - "Footnotes are marked *), **), ***) and restart on each page; a few use other marks (†), ⁴)); keep each article's marks as printed."
+  - "Emphasis: letter-spaced (gesperrt) roman text for key words and the start of a proof ('Beweis.', 'Satz:'); theorem statements in italic. Author names in running heads and headings in small capitals."
+  - "Inequality signs are the double-barred ≦ and ≧ (write \\leqq, \\geqq), next to plain < and >. See conventions."
+  - "Square roots are set with a tall surd sign whose vinculum is short or missing (√2, √Σu_p²); write \\sqrt{...} over the evident radicand (e.g. PDF 297, 365)."
+  - "Fraktur capitals for sets and special objects in Riesz (𝔐, 𝔐₀, PDF 458) and elsewhere: write \\mathfrak{M}. Riesz's function classes are written [L^p] with square brackets."
+  - "Language: mostly German in the spelling of 1910 (daß, muß, bezw., sodaß, Funktion, Integralgleichung, 'Ecke'); Bernstein and von Koch write in French, Field and Schweitzer in English. Keep the original spelling and punctuation; German quotation marks „...“ are used."
+  - "Citations of the journal read 'Math. Ann. Bd. 67, S. 246' or 'Ann. 67 pag. 149'; keep as printed."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a is a single-storey slanted letter with a small tail at the lower right, sitting on the line like the text; α is rounder and wider, an open loop whose right side crosses into two short tails, and is set slightly upright. In Rosenthal both appear as case labels: 'a)' roman, 'α)' Greek, and 'Geraden a' italic.", latex: 'a, \alpha', reference_pdf_pages: [227], settled: true, crops: [{pdf_page: 227, box: [155, 872, 40, 22], shows: '\alpha)'}, {pdf_page: 227, box: [548, 902, 50, 30], shows: 'a'}]}
+  - {glyphs: "x / χ", rule: "Italic x is a small letter of two crossing curved strokes sitting on the baseline; χ is taller, with its long stroke descending well below the baseline (Haar's system χ, χ₁(s), χ₂⁽¹⁾(s)).", latex: 'x, \chi', reference_pdf_pages: [365, 458], settled: true, crops: [{pdf_page: 365, box: [270, 603, 260, 34], shows: '\chi_1(s) = 1 \quad 0 \leqq s < \tfrac{1}{2}'}, {pdf_page: 458, box: [372, 440, 135, 28], shows: '|g(x)| \leqq |f(x)|'}]}
+  - {glyphs: "≦ / < (≧ / >)", rule: "The book's 'less than or equal' is a < with TWO bars beneath it (≦), clearly taller than the plain < beside it; write \\leqq and \\geqq. A single-bar ≤ was not seen; if one does occur, write \\leq and note it.", latex: '\leqq, <, \geqq, >', reference_pdf_pages: [297, 365], settled: true, crops: [{pdf_page: 297, box: [300, 445, 120, 45], shows: '\sum u_p v_p \Bigr| \leqq \sqrt{\sum'}, {pdf_page: 365, box: [270, 603, 260, 34], shows: '0 \leqq s < \tfrac{1}{2}'}]}
+  - {glyphs: "𝔐 / M", rule: "Riesz writes sets with the Fraktur capital 𝔐 (broken black-letter strokes), but in places also an italic M for a measurable set (PDF 458, 'meßbaren Menge M'); transcribe each as printed: \\mathfrak{M} for the black-letter form, M for the italic.", latex: '\mathfrak{M}, M', reference_pdf_pages: [458], settled: true, crops: [{pdf_page: 458, box: [270, 462, 300, 48], shows: '\text{Menge } \mathfrak{M} \ldots \text{Menge } M'}]}
+  - {glyphs: "≠ / +", rule: "The book's not-equal sign is a crossed sign that at this resolution looks almost exactly like a plus sign (the text layer also reads +), e.g. Riesz PDF 499 'für welche, wenn a ≠ c, ∫_a^c |ξ(x)|² dx = 0', where only ≠ makes sense. Decide each case from the mathematics: write ≠ (see latex) where a relation is meant, + where a sum is meant; note any case the context does not decide.", latex: '\neq, +', reference_pdf_pages: [499], settled: true, crops: [{pdf_page: 499, box: [550, 398, 250, 40], shows: 'a \neq c'}]}
+  - {glyphs: "v / ν", rule: "Not settled. At 150 dpi the index letter in 'ν = 1, 2, ⋯, k' and a_{νi} (Bilimowitsch) looks the same as the italic v of Jacobi's coordinates 'r, v, i' on the next page: both rounded with a curl at the upper right. Context suggests ν for indices and v for the coordinate, but the shapes do not decide it. A reviewer should decide, perhaps from a higher-resolution scan.", latex: 'v, \nu', reference_pdf_pages: [590, 592], settled: false, crops: [{pdf_page: 590, box: [620, 640, 130, 32], shows: '\nu = 1, 2, \cdots, k'}, {pdf_page: 592, box: [285, 890, 70, 30], shows: 'r, v, i'}]}
+html_chunking: {level: 1, section_list: titled, reason: "journal volume: one page per article"}
+figures:
+  - {entry: koebe-1910, pdf_page: 15, label: "Fig. 1", caption: ""}
+  - {entry: koebe-1910, pdf_page: 15, label: "Fig. 2", caption: ""}
+  - {entry: koebe-1910, pdf_page: 16, label: "Fig. 3", caption: "schematic figure of the quadrilateral V"}
+  - {entry: koebe-1910, pdf_page: 16, label: "Fig. 4", caption: ""}
+  - {entry: koebe-1910, pdf_page: 17, label: "Fig. 5", caption: ""}
+  - {entry: koebe-1910, pdf_page: 17, label: "Fig. 6", caption: "Zweiter Viereckstypus mit zu-... (caption continues)"}
+  - {entry: koebe-1910, pdf_page: 18, label: "Fig. 7", caption: ""}
+  - {entry: koebe-1910, pdf_page: 18, label: "Fig. 8", caption: ""}
+  - {entry: koebe-1910, pdf_page: 20, label: "Fig. 9", caption: "Vierter Viereckstypus"}
+  - {entry: koebe-1910, pdf_page: 39, label: "Fig. 10", caption: ""}
+  - {entry: koebe-1910, pdf_page: 40, label: "Fig. 11", caption: ""}
+  - {entry: koebe-1910, pdf_page: 44, label: "Fig. 12", caption: ""}
+  - {entry: koebe-1910, pdf_page: 45, label: "Fig. 13", caption: ""}
+  - {entry: koebe-1910, pdf_page: 45, label: "Fig. 14", caption: ""}
+  - {entry: koebe-1910, pdf_page: 71, label: "Fig. 15", caption: ""}
+  - {entry: koebe-1910, pdf_page: 71, label: "Fig. 16", caption: ""}
+  - {entry: koebe-1910, pdf_page: 73, label: "Fig. 17", caption: ""}
+  - {entry: koebe-1910, pdf_page: 73, label: "Fig. 18", caption: ""}
+  - {entry: dehn-1910, pdf_page: 149, label: "Fig. 1", caption: "group diagram (Gruppenbild) on a dodecahedral net"}
+  - {entry: dehn-1910, pdf_page: 153, label: "Fig. 2", caption: ""}
+  - {entry: dehn-1910, pdf_page: 153, label: "Fig. 3", caption: ""}
+  - {entry: dehn-1910, pdf_page: 153, label: "Fig. 4", caption: ""}
+  - {entry: dehn-1910, pdf_page: 155, label: "Fig. 5", caption: ""}
+  - {entry: dehn-1910, pdf_page: 155, label: "Fig. 6", caption: ""}
+  - {entry: dehn-1910, pdf_page: 156, label: "Fig. 7", caption: ""}
+  - {entry: dehn-1910, pdf_page: 160, label: "Fig. 8", caption: ""}
+  - {entry: dehn-1910, pdf_page: 161, label: "Fig. 9", caption: ""}
+  - {entry: dehn-1910, pdf_page: 161, label: "Fig. 10", caption: ""}
+  - {entry: dehn-1910, pdf_page: 164, label: "Fig. 11", caption: ""}
+  - {entry: dehn-1910, pdf_page: 165, label: "Fig. 12", caption: "dodecahedral group diagram"}
+  - {entry: dehn-1910, pdf_page: 166, label: "Fig. 13", caption: "lattice of strips"}
+  - {entry: dehn-1910, pdf_page: 168, label: "Fig. 14", caption: ""}
+  - {entry: dehn-1910, pdf_page: 168, label: "Fig. 15", caption: ""}
+  - {entry: dehn-1910, pdf_page: 168, label: "Fig. 16", caption: ""}
+  - {entry: brouwer-1910, pdf_page: 175, label: "Fig. 1", caption: ""}
+  - {entry: brouwer-1910, pdf_page: 176, label: "Fig. 2", caption: ""}
+  - {entry: brouwer-1910, pdf_page: 177, label: "Fig. 3", caption: ""}
+  - {entry: brouwer-1910, pdf_page: 177, label: "Fig. 4", caption: ""}
+  - {entry: brouwer-1910, pdf_page: 178, label: "Fig. 5", caption: ""}
+  - {entry: blaschke-1910, pdf_page: 208, label: "Fig. 1a", caption: "syntaktische Elemente"}
+  - {entry: blaschke-1910, pdf_page: 208, label: "Fig. 1b", caption: "antitaktische Elemente"}
+  - {entry: blaschke-1910, pdf_page: 209, label: "Fig. 2", caption: ""}
+  - {entry: blaschke-1910, pdf_page: 210, label: "Fig. 3", caption: "two cusped triangles, parts a) and b) (text: Fig. 3a, Fig. 3b)"}
+  - {entry: blaschke-1910, pdf_page: 211, label: "Fig. 4", caption: ""}
+  - {entry: blaschke-1910, pdf_page: 212, label: "Fig. 5", caption: ""}
+  - {entry: blaschke-1910, pdf_page: 214, label: "Fig. 6", caption: "cylinder"}
+  - {entry: field-1910, pdf_page: 223, label: "Fig. 1", caption: ""}
+  - {entry: field-1910, pdf_page: 223, label: "Fig. 2", caption: ""}
+  - {entry: field-1910, pdf_page: 224, label: "Fig. 3", caption: ""}
+  - {entry: field-1910, pdf_page: 225, label: "Fig. 4", caption: ""}
+  - {entry: field-1910, pdf_page: 225, label: "Fig. 5", caption: ""}
+  - {entry: rosenthal-1910, pdf_page: 228, label: "Fig. 1", caption: "intersecting planes"}
+  - {entry: rosenthal-1910, pdf_page: 230, label: "Fig. 2", caption: ""}
+  - {entry: landsberg-1910, pdf_page: 248, label: "", caption: "hatched square diagram (the article's only figure)"}
+  - {entry: haar-1910, pdf_page: 368, label: "", caption: "unnumbered diagram: values of a function on the subsquares of the unit square"}
+  - {entry: haar-1910, pdf_page: 369, label: "", caption: "unnumbered diagrams of K functions on subdivided unit squares (several panels)"}
+  - {entry: faber-1910, pdf_page: 399, label: "Fig. 1", caption: ""}
+  - {entry: faber-1910, pdf_page: 444, label: "Fig. 2", caption: ""}
+  - {entry: faber-1910, pdf_page: 445, label: "Fig. 3", caption: ""}
+  - {entry: hafen-1910, pdf_page: 521, label: "Fig. 1", caption: ""}
+  - {entry: hafen-1910, pdf_page: 521, label: "Fig. 2", caption: ""}
+  - {entry: hafen-1910, pdf_page: 534, label: "Fig. 3", caption: ""}
+  - {entry: salkowski-1910, pdf_page: 565, label: "Fig. 1", caption: ""}
+  - {entry: salkowski-1910, pdf_page: 566, label: "Fig. 2", caption: ""}
+  - {entry: salkowski-1910, pdf_page: 573, label: "Fig. 3", caption: ""}
+  - {entry: salkowski-1910, pdf_page: 581, label: "Fig. 4", caption: ""}
+  - {entry: salkowski-1910, pdf_page: 582, label: "Fig. 5", caption: ""}
+  - {entry: salkowski-1910, pdf_page: 583, label: "Fig. 6", caption: ""}
+scan_problems:
+  - {pdf_page: 597, problem: "All-black frame with no page on it (an empty end-of-scan image); not part of the book."}
+  - {pdf_page: 4, problem: "An ink blot covers part of the Koebe entry in the contents ('Mit 18 Figuren im Text' is half obscured); the text layer reads it as 48."}
+  - {pdf_page: 3, problem: "Contents page III has no printed page number and a library accession stamp at its foot; the text layer of the page numbers in this list is poor (Brill's 538 read as 588, Schweitzer's 580 as 680), so read it from the image."}
+uncertain:
+  - {pdf_page: 590, what: "Whether the summation/range index in Bilimowitsch (and in some other articles) is Greek ν or italic v; the two cannot be told apart at this resolution (conventions, settled: false)."}
+  - {pdf_page: 15, what: "Figure labels for Koebe Figs. 1-18 were assigned in order from the contact sheets and the text layer; the labels on PDF 39-73 (Figs. 10-18) were not each read on the image. Most captions were left empty for the figures job to read."}
+  - {pdf_page: 210, what: "Blaschke: checked on the image: Fig. 3 (parts a and b) is on PDF 210, Fig. 4 alone on PDF 211, Fig. 5 on PDF 212. Resolved; kept only as a record."}
+  - {pdf_page: 177, what: "Brouwer (Jordan): two drawings on PDF 177 taken to be Fig. 3 and Fig. 4 (Fig. 2 is confirmed on PDF 176)."}
+  - {pdf_page: 368, what: "Haar's diagrams on PDF 368-370 are not counted among the 65 figures of the title page; PDF 370 has small boxed arrays that may be tables rather than figures."}
+  - {pdf_page: 248, what: "Landsberg's single figure: whether it carries a printed label was not checked."}
+summary: "Mathematische Annalen, Band 69 (Leipzig: Teubner, 1910): a journal volume with a two-page alphabetical contents list (entered as front matter) and 29 contributions (25 articles, Klein's report on the Gauss edition, and three short Berichtigungen), mostly in German, two in French and two in English, with 65 text figures. The scan is complete and in order: printed pp. 1-592 are PDF 5-596 (offset 4) with no missing or doubled pages; the front matter is PDF 1-4 (pp. I-IV, only IV printed), and PDF 597 is an empty black frame."

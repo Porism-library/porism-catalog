@@ -15,7 +15,217 @@ scans:
     sha256: 4b254f69a1ef63cb18757144e792ad756cb2a4e6b1d1ce58c4ecd554804b5630
     pages: 597
     note: Internet Archive copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 274}
 status: scan-ready
-contents: []
+contents:
+  - id: contents
+    kind: front-matter
+    title: "Inhalt des neunundsechzigsten Bandes"
+    pages: "III-IV"
+    status: wanted
+  - id: koebe-1910
+    kind: article
+    title: "Über die Uniformisierung der algebraischen Kurven. II."
+    authors:
+      - "Paul Koebe"
+    pages: "1-81"
+    status: wanted
+  - id: koebe-1910-2
+    kind: article
+    title: "Berichtigung"
+    authors:
+      - "Paul Koebe"
+    pages: "81"
+    status: wanted
+  - id: bernstein-1910
+    kind: article
+    title: "Sur la généralisation du problème de Dirichlet. (Deuxième partie.)"
+    authors:
+      - "Serge Bernstein"
+    pages: "82-136"
+    status: wanted
+  - id: dehn-1910
+    kind: article
+    title: "Über die Topologie des dreidimensionalen Raumes."
+    authors:
+      - "M. Dehn"
+    pages: "137-168"
+    status: wanted
+  - id: brouwer-1910
+    kind: article
+    title: "Beweis des Jordanschen Kurvensatzes."
+    authors:
+      - "L. E. J. Brouwer"
+    pages: "169-175"
+    status: wanted
+  - id: brouwer-1910-2
+    kind: article
+    title: "Über eineindeutige, stetige Transformationen von Flächen in sich."
+    authors:
+      - "L. E. J. Brouwer"
+    pages: "176-180"
+    status: wanted
+  - id: brouwer-1910-3
+    kind: article
+    title: "Berichtigung zu dem Aufsatze von L. E. J. Brouwer: „Die Theorie der endlichen kontinuierlichen Gruppen, unabhängig von den Axiomen von Lie (Erste Mitteilung)“. Math. Ann. Bd. 67, S. 246-287."
+    authors:
+      - "L. E. J. Brouwer"
+    pages: "180"
+    status: wanted
+  - id: brouwer-1910-4
+    kind: article
+    title: "Die Theorie der endlichen kontinuierlichen Gruppen, unabhängig von den Axiomen von Lie. (Zweite Mitteilung.)"
+    authors:
+      - "L. E. J. Brouwer"
+    pages: "181-203"
+    status: wanted
+  - id: blaschke-1910
+    kind: article
+    title: "Über einige unendliche Gruppen von orientierten Berührungstransformationen in der Ebene."
+    authors:
+      - "Wilhelm Blaschke"
+    pages: "204-217"
+    status: wanted
+  - id: field-1910
+    kind: article
+    title: "On the Circuits of a plane Curve, II."
+    authors:
+      - "Peter Field"
+    pages: "218-222"
+    status: wanted
+  - id: rosenthal-1910
+    kind: article
+    title: "Über das dritte Hilbertsche Axiom der Verknüpfung."
+    authors:
+      - "Artur Rosenthal"
+    pages: "223-226"
+    status: wanted
+  - id: landsberg-1910
+    kind: article
+    title: "Theorie der Elementarteiler linearer Integralgleichungen."
+    authors:
+      - "Georg Landsberg"
+    pages: "227-265"
+    status: wanted
+  - id: koch-1910
+    kind: article
+    title: "Sur un théorème de M. Hilbert."
+    authors:
+      - "Helge von Koch"
+    pages: "266-283"
+    status: wanted
+  - id: knopp-1910
+    kind: article
+    title: "Nichtfortsetzbare Dirichletsche Reihen."
+    authors:
+      - "Konrad Knopp"
+    pages: "284-288"
+    status: wanted
+  - id: hellinger-1910
+    kind: article
+    title: "Grundlagen für eine Theorie der unendlichen Matrizen."
+    authors:
+      - "Ernst Hellinger"
+      - "Otto Toeplitz"
+    pages: "289-330"
+    status: wanted
+  - id: haar-1910
+    kind: article
+    title: "Zur Theorie der orthogonalen Funktionensysteme. (Erste Mitteilung.)"
+    authors:
+      - "Alfred Haar"
+    pages: "331-371"
+    status: wanted
+  - id: faber-1910
+    kind: article
+    title: "Über stetige Funktionen. (Zweite Abhandlung.)"
+    authors:
+      - "Georg Faber"
+    pages: "372-443"
+    status: wanted
+  - id: klein-1910
+    kind: article
+    title: "Bericht über den Stand der Herausgabe von Gauß’ Werken. Achter Bericht."
+    authors:
+      - "Felix Klein"
+    pages: "444-445"
+    status: wanted
+  - id: zindler-1910
+    kind: article
+    title: "Bemerkungen zum Berichte des Herrn Sannia über seine Arbeiten zur differentiellen Liniengeometrie."
+    authors:
+      - "Konrad Zindler"
+    pages: "446-448"
+    status: wanted
+  - id: riesz-1910
+    kind: article
+    title: "Untersuchungen über Systeme integrierbarer Funktionen."
+    authors:
+      - "Friedrich Riesz"
+    pages: "449-497"
+    status: wanted
+  - id: holmgren-1910
+    kind: article
+    title: "Das Dirichletsche Prinzip und die Theorie der linearen Integralgleichungen."
+    authors:
+      - "E. Holmgren"
+    pages: "498-513"
+    status: wanted
+  - id: lichtenstein-1910
+    kind: article
+    title: "Über das Verschwinden der ersten Variation bei zweidimensionalen Variationsproblemen."
+    authors:
+      - "Leon Lichtenstein"
+    pages: "514-516"
+    status: wanted
+  - id: hafen-1910
+    kind: article
+    title: "Studien über einige Probleme der Potentialtheorie."
+    authors:
+      - "Maximilian Hafen"
+    pages: "517-537"
+    status: wanted
+  - id: brill-1910
+    kind: article
+    title: "Über den Weierstraßschen Vorbereitungssatz."
+    authors:
+      - "A. Brill"
+    pages: "538-549"
+    status: wanted
+  - id: reye-1910
+    kind: article
+    title: "Über die Kongruenz der Hauptachsen eines Komplexbündels."
+    authors:
+      - "Th. Reye"
+    pages: "550-559"
+    status: wanted
+  - id: salkowski-1910
+    kind: article
+    title: "Beiträge zur Kenntnis der Bertrandschen Kurven."
+    authors:
+      - "E. Salkowski"
+    pages: "560-579"
+    status: wanted
+  - id: schweitzer-1910
+    kind: article
+    title: "On the Genesis of the Middle Product in Grassmann’s Extensive Algebra."
+    authors:
+      - "A. R. Schweitzer"
+    pages: "580-585"
+    status: wanted
+  - id: bilimowitsch-1910
+    kind: article
+    title: "Die Bewegungsgleichungen konservativer Systeme mit linearen Bewegungsintegralen."
+    authors:
+      - "A. Bilimowitsch"
+    pages: "586-591"
+    status: wanted
+  - id: brouwer-1910-5
+    kind: article
+    title: "Berichtigung zu dem Aufsatz von L. E. J. Brouwer: „Über eineindeutige, stetige Transformationen von Flächen in sich“, S. 176-180 dieses Bandes"
+    authors:
+      - "L. E. J. Brouwer"
+    pages: "592"
+    status: wanted
 editions: []
