@@ -17,7 +17,108 @@ scans:
     sha256: 226766a6bacff22d0023327785ae3c14acbcf3744f917fe820ef18bb1bf026cd
     pages: 236
     note: University of California Libraries copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 272}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "vii-xii"
+    status: wanted
+  - id: contents
+    kind: front-matter
+    title: "Contents"
+    pages: "xiii-xviii"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "General notions. The principle of conservation of extension-in-phase"
+    pages: "3-19"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Application of the principle of conservation of extension-in-phase to the theory of errors"
+    pages: "20-25"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Application of the principle of conservation of extension-in-phase to the integration of the differential equations of motion"
+    pages: "26-31"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "On the distribution in phase called canonical, in which the index of probability is a linear function of the energy"
+    pages: "32-45"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Average values in a canonical ensemble of systems"
+    pages: "46-56"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Extension in configuration and extension in velocity"
+    pages: "57-67"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Farther discussion of averages in a canonical ensemble of systems"
+    pages: "68-86"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "On certain important functions of the energies of a system"
+    pages: "87-99"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "The function φ and the canonical distribution"
+    pages: "100-114"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "On a distribution in phase called microcanonical in which all the systems have the same energy"
+    pages: "115-128"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Maximum and minimum properties of various distributions in phase"
+    pages: "129-138"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "On the motion of systems and ensembles of systems through long periods of time"
+    pages: "139-151"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Effect of various processes on an ensemble of systems"
+    pages: "152-164"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Discussion of thermodynamic analogies"
+    pages: "165-186"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "Systems composed of molecules"
+    pages: "187-207"
+    status: wanted
 editions: []

@@ -1,0 +1,205 @@
+book_id: gibbs-elementary-principles-statistical-1902
+surveyed: '2026-12-26T11:13:44Z'
+made_with:
+  worker: porism-worker 2026.12.25.1500+gc4c380f
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 1.67
+  tokens:
+  minutes: 4.9
+scan:
+  provider: internet-archive
+  provider_id: elementaryprinci00gibbrich
+  file: elementaryprinci00gibbrich.pdf
+  sha256: 226766a6bacff22d0023327785ae3c14acbcf3744f917fe820ef18bb1bf026cd
+  bytes: 33177245
+  url: https://archive.org/download/elementaryprinci00gibbrich/elementaryprinci00gibbrich.pdf
+ocr:
+  prose_pages: 220
+  median_prose_confidence: 94.7
+  weak_pages:
+    - 104
+checks:
+  facts:
+    page_numbers_found: 199 of 220
+    page_numbers_not_found:
+      - 13
+      - 19
+      - 25
+      - 26
+      - 27
+      - 44
+      - 50
+      - 56
+      - 70
+      - 81
+      - 92
+      - 104
+      - 111
+      - 124
+      - 139
+      - 153
+      - 163
+      - 176
+      - 189
+      - 211
+      - 232
+    conventions: 7
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: "no"
+    entries: 17
+    figures: 0
+    uncertain: 4
+  warnings:
+    - PDF pages 25-26 between contents and ch1 belong to no entry
+pdf_pages: 236
+title_page: 11
+contents_pages: [19, 20, 21, 22, 23, 24]
+page_map:
+  - {pdf_first: 7, pdf_last: 12, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 13, pdf_last: 24, printed_first: "vii", style: roman}
+  - {pdf_first: 25, pdf_last: 232, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "vii-xii"
+    pdf_pages: "13-18"
+    note: "Signed J. W. G., New Haven, December, 1901."
+  - id: contents
+    kind: front-matter
+    title: "Contents"
+    pages: "xiii-xviii"
+    pdf_pages: "19-24"
+    note: "Analytical table of contents: for each chapter a list of topics with page references. Kept as an entry because the topic lines are content of their own; drop it if the edition's generated contents is preferred."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "General notions. The principle of conservation of extension-in-phase"
+    pages: "3-19"
+    pdf_pages: "27-43"
+    note: "PDF 25-26 (pp. [1]-[2]) are a second half-title and its blank verso, not part of the chapter. The chapter heading on PDF 27 is under a repeated book title."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Application of the principle of conservation of extension-in-phase to the theory of errors"
+    pages: "20-25"
+    pdf_pages: "44-49"
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Application of the principle of conservation of extension-in-phase to the integration of the differential equations of motion"
+    pages: "26-31"
+    pdf_pages: "50-55"
+    note: "The heading carries a footnote mark (*) citing Boltzmann."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "On the distribution in phase called canonical, in which the index of probability is a linear function of the energy"
+    pages: "32-45"
+    pdf_pages: "56-69"
+    note: "The heading prints 'distribution in phase' without hyphens; the contents prints 'distribution-in-phase'."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Average values in a canonical ensemble of systems"
+    pages: "46-56"
+    pdf_pages: "70-80"
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Extension in configuration and extension in velocity"
+    pages: "57-67"
+    pdf_pages: "81-91"
+    note: "The heading has no hyphens; the contents prints 'Extension-in-configuration and extension-in-velocity'."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Farther discussion of averages in a canonical ensemble of systems"
+    pages: "68-86"
+    pdf_pages: "92-110"
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "On certain important functions of the energies of a system"
+    pages: "87-99"
+    pdf_pages: "111-123"
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "The function φ and the canonical distribution"
+    pages: "100-114"
+    pdf_pages: "124-138"
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "On a distribution in phase called microcanonical in which all the systems have the same energy"
+    pages: "115-128"
+    pdf_pages: "139-152"
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Maximum and minimum properties of various distributions in phase"
+    pages: "129-138"
+    pdf_pages: "153-162"
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "On the motion of systems and ensembles of systems through long periods of time"
+    pages: "139-151"
+    pdf_pages: "163-175"
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Effect of various processes on an ensemble of systems"
+    pages: "152-164"
+    pdf_pages: "176-188"
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Discussion of thermodynamic analogies"
+    pages: "165-186"
+    pdf_pages: "189-210"
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "Systems composed of molecules"
+    pages: "187-207"
+    pdf_pages: "211-231"
+    note: "Ends the book on p. 207 (PDF 231). There is no index or appendix."
+notation:
+  - "Chapters are numbered in roman numerals and cited as 'Chapter IV'. There are no numbered sections or headed subdivisions in the chapters. Chapter XI states Theorems I-IX in running text ('Theorem I.' in italics at the start of a paragraph)."
+  - "Equations are numbered consecutively through the whole book, (1) to (565), with the number in parentheses at the right margin. They are cited as '(142)', 'equation (20)' or 'formulae (142) and (161)'. Some numbers carry a footnote mark before them, e.g. '*(228)' on PDF 101 and '†(292)' on PDF 118: keep the mark."
+  - "Cross-references to pages use the printed page numbers ('See Chapter IV, p. 36', 'See page 96'). Keep them as printed."
+  - "Footnotes are marked *, †, ‡, § and restart on each page."
+  - "Italic Latin for variables (p, q, n, V, F, P, N); Greek for the main quantities: ϵ for energy (ϵ_p kinetic, ϵ_q potential), η for the index of probability, ψ, Θ for the modulus, φ, Ω, ν. Averages are shown by an overbar (\\bar\\eta, \\bar\\epsilon_p), sometimes over a whole expression (\\overline{(\\epsilon-\\bar\\epsilon)^2}). Dotted letters (\\dot q_1, \\dot p_1) are time derivatives."
+  - "Integral limits are often written in words: 'all' above and 'phases' (or 'config.', 'veloc.') below a multiple integral \\int\\cdots\\int, e.g. eq. (46) on PDF 42. Write them as \\int\\limits_{\\text{phases}}^{\\text{all}}\\cdots\\int."
+  - "Partial derivatives are written with an italic d, like the other math letters (plain d in LaTeX, not \\mathrm{d}), d\\epsilon_p/dq_1, not \\partial. Variables held constant go in a subscript to the parenthesis: (d\\epsilon/da_1)_{\\eta,a_2}."
+  - "Jacobians are written d(P_1,\\ldots P_n)/d(p_1,\\ldots p_n), with the commas as printed (e.g. eq. 25, PDF 36)."
+  - "Factorials use the old angle sign, a vertical bar on the left and an underline (\\underline{|n}, \\underline{|n-1}), e.g. eqs. (66)-(68), PDF 48-49, and in Chapter XV for \\underline{|\\nu_1}\\ldots\\underline{|\\nu_h} (PDF 213 onward)."
+  - "American spelling of 1902 with a diaeresis in 'coördinates', 'coöperate'. Note also 'farther' (Chapter VII), 'formulae', 'a priori' in italics. Keep these as printed."
+  - "Running heads change across the opening and the facing page (e.g. 'Conservation of' / 'Extension-in-phase.'). They are not to be transcribed."
+conventions:
+  - {glyphs: "ϵ / e", rule: "The energy is a lunate epsilon ϵ: small, open on the right, with a middle bar. The exponential base e is an ordinary italic e, closed at the top. They occur together in P = e^{(\\psi-\\epsilon)/\\Theta}. The energy is never the variant ε (\\varepsilon), and there is no set membership sign ∈ in the book.", latex: '\epsilon, e', reference_pdf_pages: [28, 57], settled: true, crops: [{pdf_page: 28, box: [90, 412, 140, 26], shows: 'where \epsilon_q is'}, {pdf_page: 57, box: [285, 585, 110, 45], shows: 'P = e^{\frac{\psi-\epsilon}{\Theta}}'}]}
+  - {glyphs: "Θ (modulus)", rule: "The modulus of the canonical distribution is a capital Theta set in an old, almost circular form, like a ring with a horizontal bar (⊖). It is not a circled minus or a zero, and it is not lowercase θ.", latex: '\Theta', reference_pdf_pages: [57, 209], settled: true, crops: [{pdf_page: 57, box: [245, 512, 180, 48], shows: '\eta = \log P = \frac{\psi - \epsilon}{\Theta}'}]}
+  - {glyphs: "v / ν", rule: "Italic v (volume) is rounded at the bottom, with a curl at its top right. Greek ν (the number of molecules, ν_1 … ν_h) is narrower with a pointed bottom and a straight left stroke. Both are in eq. (494) pv = Θν and (495).", latex: 'v, \nu', reference_pdf_pages: [209], settled: true, crops: [{pdf_page: 209, box: [270, 715, 120, 35], shows: 'pv = \Theta\nu'}, {pdf_page: 209, box: [250, 758, 140, 45], shows: '\frac{1}{K} = \frac{\Theta}{T} = \frac{pv}{\nu T}'}]}
+  - {glyphs: "η / n", rule: "η (the index of probability) has a long right descender going below the line. n (the number of degrees of freedom) stays on the line. They are often near each other, e.g. 'when n is very great, −η̄ and φ_0'.", latex: '\eta, n', reference_pdf_pages: [128, 57], settled: true, crops: [{pdf_page: 128, box: [90, 475, 330, 32], shows: 'when n is very great, -\bar\eta and \phi_0'}]}
+  - {glyphs: "H / η (Chapter XV)", rule: 'Chapter XV writes H for the index of probability of a generic phase (eq. 503, PDF 215), the counterpart of η. It is a Greek capital Eta, set upright, while Latin capitals such as K are italic. Write it upright as \mathrm{H}, never as an italic H. The subscripts gen, spec, grand and petit are upright words: \overline{\mathrm{H}_{\text{gen}}}\big|_{\text{grand}}, \overline{\eta_{\text{gen}}}\big|_{\text{petit}}.', latex: '\mathrm{H}, \eta', reference_pdf_pages: [230, 215], settled: true, crops: [{pdf_page: 230, box: [260, 376, 280, 44], shows: '\overline{\mathrm{H}_{\text{gen}}}\big|_{\text{grand}}, \overline{\eta_{\text{gen}}}\big|_{\text{grand}}, \overline{\eta_{\text{gen}}}\big|_{\text{petit}}'}]}
+  - {glyphs: "φ", rule: "The book's phi (the function φ = log dV/dϵ, φ_q, φ_p) is the form with a closed round bowl and an upright stroke through it. Write \\phi throughout. Do not mix in \\varphi.", latex: '\phi', reference_pdf_pages: [124, 128], settled: true, crops: [{pdf_page: 124, box: [250, 282, 120, 30], shows: '\phi \text{ AND THE}'}]}
+  - {glyphs: "old factorial sign", rule: "The factorial is printed as the number with a vertical bar on its left and a line under it (the 'angle' notation): |n, |n-1, |ν_1. Transcribe it as an underlined bar-prefixed group, not as n!, so that it stays faithful.", latex: '\underline{|n}', reference_pdf_pages: [49, 213], settled: true, crops: [{pdf_page: 49, box: [80, 135, 110, 40], shows: 'C\,U_1\,\underline{|n}'}, {pdf_page: 49, box: [430, 270, 80, 45], shows: '\underline{|n-1}'}]}
+html_chunking: {level: 1, section_list: "no", reason: "15 chapters of 6-22 pages with no section headings or numbered articles; one page per chapter"}
+figures: []
+scan_problems:
+  - {pdf_page: 104, problem: "The page (p. 80) is faded and blurred (out of focus), and the equations (236)-(240) are hard to read. Check its readings against library.txt."}
+  - {pdf_page: 27, problem: "A perforated library stamp 'UNIV. OF CALIFORNIA' is punched in the right margin beside 'CHAPTER I.' and shows through, reversed, in the left margin of PDF 28. The same perforation is on PDF 11, 12, 25 and 26. A purple oval ink stamp 'LIBRARY OF THE UNIVERSITY OF CALIFORNIA' is above the repeated book title on PDF 27 and below the text on PDF 100 and 216. None of these marks covers the text."}
+  - {pdf_page: 43, problem: "Earlier readers have underlined and boxed text in pencil and ink and written in the margins, here and on many other pages (e.g. PDF 45, 113, 123, 192, 212-213, 221). The text is not damaged."}
+  - {pdf_page: 1, problem: "PDF 1-6 are the front cover, bookplate, endpapers and blank leaves, and PDF 233-236 are the endpapers, a library due-date slip and the back cover. They are not part of the book and belong to no segment."}
+uncertain:
+  - {pdf_page: 232, what: "This blank leaf after p. 207 is taken as the verso p. [208] and included in the arabic segment."}
+  - {pdf_page: 49, what: "LaTeX for the old factorial sign: \\underline{|n} is proposed. A reviewer may prefer a macro or n!."}
+  - {pdf_page: 19, what: "Whether the analytical contents should be transcribed as an entry or left to the generated table of contents."}
+  - {pdf_page: 99, what: "The contents lists a 'Geometrical illustration' on p. 99 (PDF 123), but it is in words only and has no drawing. No figure was found anywhere in the volume on the contact sheets."}
+summary: "Gibbs's Elementary Principles in Statistical Mechanics (Scribner, 1902, Yale Bicentennial Publications), University of California copy. It has 17 entries: the preface, the analytical contents and fifteen chapters, with no index, appendix or figures. The scan is complete and in order: front matter i-xviii and text 1-207, where PDF = printed page + 24. One page is faded (PDF 104), and there are library perforations and readers' pencil marks."
