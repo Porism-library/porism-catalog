@@ -80,7 +80,7 @@ contents:
     authors:
       - "Georg v. Alexits"
     pages: "264-277"
-    status: wanted
+    status: listed
   - id: jacob-1928
     kind: article
     title: "Über den Eindeutigkeitssatz in der Theorie der verallgemeinerten trigonometrischen Integrale"
@@ -243,7 +243,7 @@ contents:
     authors:
       - "Wilhelm Ackermann"
     pages: "638-649"
-    status: wanted
+    status: listed
   - id: ore-1928
     kind: article
     title: "Abriß einer arithmetischen Theorie der Galoisschen Körper. (Erste Mitteilung.)"
@@ -291,9 +291,9 @@ editions:
     html: https://porism-library.github.io/mathematische-annalen-1928-v100/
     pdf: https://porism-library.github.io/mathematische-annalen-1928-v100/mathematische-annalen-1928-v100.pdf
     made_with: worker
-    covers: [gruss-1928]
+    covers: [gruss-1928, alexits-1928, ackermann-1928]
     review:
       tier: ai-reviewed
-      release: "c28dd8d"
+      release: "dea77e8"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
