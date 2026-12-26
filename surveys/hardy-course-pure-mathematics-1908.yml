@@ -1,0 +1,305 @@
+book_id: hardy-course-pure-mathematics-1908
+surveyed: '2026-12-26T14:36:03Z'
+made_with:
+  worker: porism-worker 2026.12.26.1342+g4a575d7
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 5.45
+  tokens:
+  minutes: 11.0
+scan:
+  provider: internet-archive
+  provider_id: acoursepuremath00hardgoog
+  file: acoursepuremath00hardgoog.pdf
+  sha256: 4dfe71825c97c39d72bf127bf1875b76a2889946c91d4473cb7693de05ed0c82
+  bytes: 19296479
+  url: https://archive.org/download/acoursepuremath00hardgoog/acoursepuremath00hardgoog.pdf
+ocr:
+  prose_pages: 439
+  median_prose_confidence: 94.3
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 391 of 441
+    page_numbers_not_found:
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 20
+      - 34
+      - 45
+      - 51
+      - 52
+      - 57
+      - 62
+      - 64
+      - 65
+      - 86
+      - 128
+      - 133
+      - 152
+      - 153
+      - 161
+      - 179
+      - 205
+      - 213
+      - 244
+      - 271
+      - 316
+      - 331
+      - 334
+      - 343
+      - 354
+      - 355
+      - 361
+    conventions: 9
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 14
+    figures: 83
+    uncertain: 5
+  warnings:
+    - PDF pages 15-20 between preface and ch1 belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: ϕ (phi)'
+    - 'html_chunking level 1 differs from what the entry lengths suggest (2); check the reason: ten chapters of 25-66 pages divided into many short articles (1-3 pages each, § 1-220 numbered straight through and cited by number); one page per chapter with a linked list of the titled articles'
+pdf_pages: 446
+title_page: 7
+contents_pages: [15, 16, 17, 18, 19]
+page_map:
+  # PDF 1-4: Google notice, library target, two blank leaves (not part of the book).
+  # PDF 5 half-title = i ... PDF 8 = iv carry no number but are implied by the preface's v (PDF 9).
+  # PDF 20 is the blank verso of the last contents page (xvi).
+  - {pdf_first: 5, pdf_last: 20, printed_first: "i", style: roman}
+  - {pdf_first: 21, pdf_last: 445, printed_first: "1", style: arabic}
+  # PDF 446: Google back leaf (not part of the book).
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-x"
+    pdf_pages: "9-14"
+    note: "Signed G. H. Hardy, Trinity College, Cambridge, September 1908."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Real variables"
+    pages: "1-24"
+    pdf_pages: "21-44"
+    note: "§§ 1-8; Miscellaneous Examples on Chapter I from p. 19 (PDF 39)."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Functions of real variables"
+    pages: "25-65"
+    pdf_pages: "45-85"
+    note: "§§ 9-24; Miscellaneous Examples from p. 60 (PDF 80)."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Complex numbers"
+    pages: "66-107"
+    pdf_pages: "86-127"
+    note: "§§ 25-42; Miscellaneous Examples from p. 101 (PDF 121)."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Limits of functions of a positive integral variable"
+    pages: "108-158"
+    pdf_pages: "128-178"
+    note: "§§ 43-76; Miscellaneous Examples from p. 154 (PDF 174)."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Limits of functions of a continuous variable. Continuous and discontinuous functions"
+    pages: "159-184"
+    pdf_pages: "179-204"
+    note: "§§ 77-90; Miscellaneous Examples from p. 183 (PDF 203). The contents print the title with a colon (': Continuous and discontinuous functions'); the heading has two lines, the second a separate sentence."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Derivatives and integrals (A first chapter in the differential and integral calculus)"
+    pages: "185-250"
+    pdf_pages: "205-270"
+    note: "§§ 91-128; Miscellaneous Examples from p. 242 (PDF 262). The parenthesised subtitle is a second line of the heading, not in the contents."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Additional theorems in the differential and integral calculus"
+    pages: "251-295"
+    pdf_pages: "271-315"
+    note: "§§ 129-147; Miscellaneous Examples from p. 289 (PDF 309). § 129 is headed 'Higher Mean Value Theorems' in the text but 'Taylor's theorem' in the contents."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "The convergence of infinite series and infinite integrals"
+    pages: "296-340"
+    pdf_pages: "316-360"
+    note: "§§ 148-177; Miscellaneous Examples from p. 335 (PDF 355)."
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "The logarithmic and exponential functions of a real variable"
+    pages: "341-375"
+    pdf_pages: "361-395"
+    note: "§§ 178-198; Miscellaneous Examples from p. 368 (PDF 388)."
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "The general theory of the logarithmic, exponential, and circular functions"
+    pages: "376-414"
+    pdf_pages: "396-434"
+    note: "§§ 199-220; Miscellaneous Examples from p. 407 (PDF 427)."
+  - id: appendix-1
+    kind: appendix
+    number: "I"
+    title: "The proof that every equation has a root"
+    pages: "415-419"
+    pdf_pages: "435-439"
+    note: "Headed '(To Chapters III, IV, V.)'; ends with 'Examples on Appendix I' (p. 418, PDF 438). Figs. A-D."
+  - id: appendix-2
+    kind: appendix
+    number: "II"
+    title: "A note on double limit problems"
+    pages: "420-422"
+    pdf_pages: "440-442"
+    note: "Headed '(To Chapters IX, X.)'."
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "423-425"
+    pdf_pages: "443-445"
+    note: "Incomplete in this scan: the printed index runs to p. 428 (contents give 'Index 423'), but the scan stops at p. 425 after the entry 'Leibniz's theorem, 202'. Pages 426-428 must come from another copy. Page references to examples are set in clarendon (bold) type, to the text in ordinary type."
+notation:
+  - "Articles (sections) are numbered straight through the book, § 1 to § 220, with a bold run-in title ('1. The aggregate of rational numbers ...'); some articles have no title (e.g. § 148). They are cited as '§ 127', '§§ 102-103', '§ 88 et seq.'; chapters as 'Ch. IV', 'Chap. II', 'Chh. IX and X'. Running heads give the article numbers on the page ('25-27]')."
+  - "Within articles, theorems are labelled 'Theorem A', 'Theorem B', ...; definitions in small caps with the statement in italics, numbered as printed and not normalised: roman in Ch. IV ('Definition I.', PDF 138) but arabic in Ch. V ('Definition 1.', 'Definition 2.', 'Definition 3.', PDF 179-180; cited 'Def. 1', and even Ch. IV's definition is cited 'Def. 1 of § 51' on PDF 179); 'Cor.' for corollaries."
+  - "Exercise sets inside chapters are 'Examples I.', 'Examples II.', ... numbered in roman numerals straight through the book (to about XCIX), each with arabic-numbered items; cited as 'Ex. XXXVIII. 7', 'Exs. xxxvi. 6, 7' (lower-case roman in citations is common). Each chapter ends with 'Miscellaneous Examples on Chapter N', numbered 1, 2, ...; many end with a source such as '(Math. Trip. 1896.)'. Hints are in square brackets in smaller type."
+  - "Displayed equations are numbered (1), (2), ... at the right after a dotted leader; numbering restarts in each article or example. Cited as '(1)' or 'equation (2) of § 45'."
+  - "Footnotes are marked *, † (in that order) and restart on each page (e.g. PDF 28)."
+  - "Variables in italic; functions such as sin, cos, tan, log, exp, arc sin, arc tan, arg ch, am (amplitude), R and I (real and imaginary parts) are upright. Hardy writes inverse functions as arc cos x, arc tan x, arg cosh x or arg ch x, never cos^{-1} x (preface, PDF 13)."
+  - "Limits are written lim with 'n → ∞', 'x → a', 'x → +0' set beneath (preface, PDF 13); also 'n → ∞' in text, and ∞, +∞, −∞."
+  - "Cis θ = cos θ + i sin θ (index; Ch. III); |z| for modulus, am z for amplitude; Log ζ (capital L) for the many-valued logarithm and log ζ for the principal value (Ch. X, PDF 400-403); [x] for the integer part (Ch. II, PDF 67)."
+  - "Square roots are usually set with the old-style surd and parentheses, √(x² + y²), the sign carrying no vinculum over the argument (e.g. PDF 233); simple cases √2 also occur."
+  - "Decimals are written with a raised point, ·01, ·0001 (PDF 33)."
+  - "Greek letters: ε (lunate form) for small positive numbers, δ, η; ϕ (closed, stroked phi) for functions φ(x), φ(n); ψ, θ, ξ (ξ often for a point between a and b), ν as a subscript index (σ_ν, Σ_ν, PDF 293)."
+  - "Bold (clarendon) is used for run-in article titles and for words being defined ('the graph of the function'); italics for emphasis and for statements of theorems."
+  - "British spelling and usage of 1908: 'connexion', 'reflexion', 'inflexion', 'recognised', 'generalised', 'coaxal'; 'differential coefficient' alongside 'derivative'; 'the Calculus'. Keep the printed spelling."
+conventions:
+  - {glyphs: "a / α", rule: "At this scan's resolution the italic a and α look almost the same (both a round bowl with a tail at lower right); α is a touch rounder and has no upstroke above the bowl, but this cannot be relied on. Decide from the words: α is introduced as an angle or paired with β ('the point (α, β)', 'semi-vertical angle α'); a is the ordinary constant/abscissa.", latex: 'a, \alpha', reference_pdf_pages: [49, 78], settled: false, crops: [{pdf_page: 49, box: [640, 960, 120, 32], shows: 'the point (a,'}, {pdf_page: 49, box: [880, 960, 90, 32], shows: '(\alpha, \beta).'}, {pdf_page: 49, box: [815, 988, 70, 26], shows: '(a+\alpha,'}, {pdf_page: 78, box: [940, 420, 110, 32], shows: 'Let \alpha be'}]}
+  - {glyphs: "v / ν", rule: "Italic v is rounded at the bottom with a curl at the top right; ν (used as an index, mostly as a subscript) has a pointed bottom and a straight left stroke.", latex: 'v, \nu', reference_pdf_pages: [233, 293], settled: true, crops: [{pdf_page: 293, box: [415, 1178, 165, 32], shows: 'S \geqq \sigma_\nu, S \leqq \Sigma_\nu'}, {pdf_page: 233, box: [440, 618, 330, 28], shows: '(av \sim bu)\sin\omega/\surd(u^2 - 2uv\cos\omega + v^2)'}]}
+  - {glyphs: "≧ / ≥ and ≦ / ≤", rule: "The book's 'greater than or equal' and 'less than or equal' signs have two horizontal bars under the angle (≧, ≦). The OCR reads them as Z and S ('n Z n0', '0 S r S 1'). Write \\geqq and \\leqq so that the printed form is kept.", latex: '\geqq, \leqq', reference_pdf_pages: [139, 293], settled: true, crops: [{pdf_page: 139, box: [800, 1290, 200, 36], shows: 'n \geqq n_0'}, {pdf_page: 293, box: [415, 1178, 165, 32], shows: 'S \geqq \sigma_\nu, S \leqq \Sigma_\nu'}]}
+  - {glyphs: "ε (epsilon)", rule: "Epsilon is the lunate form ϵ, not the looped ε; ∈ (membership) does not occur in the book.", latex: '\epsilon', reference_pdf_pages: [33], settled: true, crops: [{pdf_page: 33, box: [780, 345, 260, 40], shows: '\epsilon may be, say, \cdot 01 or'}]}
+  - {glyphs: "ϕ (phi)", rule: "Phi is the closed circle with a vertical stroke (ϕ), not the open looped φ.", latex: '\phi', reference_pdf_pages: [139], settled: true}
+  - {glyphs: "old-style surd", rule: "√ followed by a parenthesised argument and no vinculum: √(u² − 2uv cos ω + v²). Write it as printed with \\surd and parentheses, not \\sqrt{...}; simple surds like √2 may use \\sqrt{2}.", latex: '\surd(u^2 - 2uv\cos\omega + v^2)', reference_pdf_pages: [233], settled: true, crops: [{pdf_page: 233, box: [440, 618, 330, 28], shows: '(av \sim bu)\sin\omega/\surd(u^2 - 2uv\cos\omega + v^2)'}]}
+  - {glyphs: "∼ (difference sign)", rule: "A tilde between two quantities, 'av ∼ bu', means the positive difference of the two quantities. Write \\sim.", latex: '\sim', reference_pdf_pages: [233], settled: true, crops: [{pdf_page: 233, box: [440, 618, 330, 28], shows: '(av \sim bu)'}]}
+  - {glyphs: "raised decimal point", rule: "Decimals have a centred point: ·01, ·0001. Write \\cdot in mathematics or the middle dot in prose.", latex: '\cdot 01', reference_pdf_pages: [33], settled: true, crops: [{pdf_page: 33, box: [780, 345, 260, 40], shows: '\epsilon may be, say, \cdot 01 or'}]}
+  - {glyphs: "l / 1", rule: "Italic l is the book's usual letter for a limit ('tend to the limit l', 'lim φ(x) = l', '|φ(n) − l|'). On the image it is a slanted stroke with a turned foot; the digit 1 is upright with a flag and a serif base. The OCR often reads l as '1' or '/' (PDF 179, 178). Write l for the limit, never 1, and keep the digit only where 1 is printed (e.g. 'Definition 1').", latex: 'l, 1', reference_pdf_pages: [138, 179], settled: true, crops: [{pdf_page: 179, box: [350, 1302, 620, 36], shows: 'DEFINITION 1. The function \phi(x) is said to tend to the limit l'}]}
+html_chunking: {level: 1, section_list: titled, section_numbers: printed, reason: "ten chapters of 25-66 pages divided into many short articles (1-3 pages each, § 1-220 numbered straight through and cited by number); one page per chapter with a linked list of the titled articles"}
+figures:
+  - {entry: ch1, pdf_page: 21, label: "Fig. 1", caption: "no caption printed; points A_0, A_1, ... marked on the line L"}
+  - {entry: ch1, pdf_page: 25, label: "Fig. 2", caption: "no caption printed; construction of √2 (isosceles right triangle and semicircle)"}
+  - {entry: ch1, pdf_page: 28, label: "Fig. 3", caption: "no caption printed; circle construction for the roots of a quadratic"}
+  - {entry: ch1, pdf_page: 33, label: "Fig. 4", caption: "no caption printed; classes T and U divided by the point P"}
+  - {entry: ch2, pdf_page: 45, label: "Fig. 5", caption: "no caption printed; points P, Q on lines L, M"}
+  - {entry: ch2, pdf_page: 49, label: "Fig. 6", caption: "no caption printed; coordinates of P"}
+  - {entry: ch2, pdf_page: 50, label: "Fig. 7", caption: "no caption printed; change of axes"}
+  - {entry: ch2, pdf_page: 54, label: "Fig. 8", caption: "no caption printed; polar coordinates"}
+  - {entry: ch2, pdf_page: 55, label: "Fig. 9", caption: "no caption printed; graph of y = x^2"}
+  - {entry: ch2, pdf_page: 57, label: "Fig. 10", caption: "no caption printed; graphs of even powers"}
+  - {entry: ch2, pdf_page: 57, label: "Fig. 11", caption: "no caption printed; graphs of odd powers"}
+  - {entry: ch2, pdf_page: 57, label: "Fig. 12", caption: "no caption printed; graph of a polynomial"}
+  - {entry: ch2, pdf_page: 60, label: "Fig. 13", caption: "no caption printed; graph of a rational function"}
+  - {entry: ch2, pdf_page: 60, label: "Fig. 14", caption: "no caption printed; graph of a rational function"}
+  - {entry: ch2, pdf_page: 65, label: "Fig. 15", caption: "no caption printed; graph of sin(1/x) (OCR reads 'Fig. 18')"}
+  - {entry: ch2, pdf_page: 65, label: "Fig. 16", caption: "no caption printed; graph of x sin(1/x)"}
+  - {entry: ch2, pdf_page: 67, label: "Fig. 17 a, b, c, d", caption: "no caption printed; four panels, graphs of [x], x − [x] and related functions"}
+  - {entry: ch2, pdf_page: 69, label: "Fig. 18", caption: "no caption printed"}
+  - {entry: ch2, pdf_page: 69, label: "Fig. 19", caption: "no caption printed; dotted graph"}
+  - {entry: ch2, pdf_page: 77, label: "Fig. 20", caption: "no caption printed; section of a surface by the plane z = a"}
+  - {entry: ch2, pdf_page: 77, label: "Fig. 21", caption: "no caption printed; contour map"}
+  - {entry: ch2, pdf_page: 78, label: "Fig. 22", caption: "no caption printed; right circular cone"}
+  - {entry: ch2, pdf_page: 78, label: "Fig. 23", caption: "no caption printed; cone generated by a line"}
+  - {entry: ch2, pdf_page: 79, label: "Fig. 24 a, b, c", caption: "no caption printed; three panels, ruled surface from a cylinder (napkin ring)"}
+  - {entry: ch3, pdf_page: 87, label: "Fig. 25", caption: "no caption printed; displacements in a plane"}
+  - {entry: ch3, pdf_page: 89, label: "Fig. 26", caption: "no caption printed; addition of displacements"}
+  - {entry: ch3, pdf_page: 91, label: "Fig. 27", caption: "no caption printed; parallelogram ABCD"}
+  - {entry: ch3, pdf_page: 93, label: "Fig. 28", caption: "no caption printed; similar triangles OAB, OCD"}
+  - {entry: ch3, pdf_page: 97, label: "Fig. 29", caption: "no caption printed; division of displacements"}
+  - {entry: ch3, pdf_page: 102, label: "Fig. 30", caption: "no caption printed; Argand diagram"}
+  - {entry: ch3, pdf_page: 104, label: "Fig. 31", caption: "no caption printed; modulus of a sum"}
+  - {entry: ch3, pdf_page: 110, label: "Fig. 32", caption: "no caption printed; circles through A, B"}
+  - {entry: ch3, pdf_page: 113, label: "Fig. 33", caption: "no caption printed; four concyclic points"}
+  - {entry: ch3, pdf_page: 119, label: "Fig. 34", caption: "no caption printed; the four fourth roots on the Argand diagram"}
+  - {entry: ch4, pdf_page: 139, label: "Fig. 35", caption: "no caption printed; geometric definition of a limit"}
+  - {entry: ch4, pdf_page: 142, label: "Fig. 36", caption: "no caption printed; graphs of y = x^k"}
+  - {entry: ch5, pdf_page: 190, label: "Fig. 37", caption: "no caption printed; trigonometric lines in a circle"}
+  - {entry: ch5, pdf_page: 191, label: "Fig. 38", caption: "no caption printed; continuous and discontinuous curves C, C'"}
+  - {entry: ch5, pdf_page: 193, label: "Fig. 39", caption: "no caption printed; definition of continuity"}
+  - {entry: ch5, pdf_page: 198, label: "Fig. 40", caption: "no caption printed"}
+  - {entry: ch5, pdf_page: 198, label: "Fig. 41", caption: "no caption printed"}
+  - {entry: ch6, pdf_page: 206, label: "Fig. 42", caption: "no caption printed; tangent as limit of chord"}
+  - {entry: ch6, pdf_page: 208, label: "Fig. 43", caption: "no caption printed; angle formed by two lines"}
+  - {entry: ch6, pdf_page: 209, label: "Fig. 44", caption: "no caption printed; rates of variation"}
+  - {entry: ch6, pdf_page: 211, label: "Fig. 45", caption: "no caption printed; four panels (a)-(d), tangents parallel to OY"}
+  - {entry: ch6, pdf_page: 213, label: "Fig. 46", caption: "no caption printed; graph of f(ax) from f(x)"}
+  - {entry: ch6, pdf_page: 226, label: "Fig. 47", caption: "no caption printed; maxima A and minima B"}
+  - {entry: ch6, pdf_page: 228, label: "Fig. 48", caption: "no caption printed"}
+  - {entry: ch6, pdf_page: 231, label: "Fig. 49 a, b, c", caption: "no caption printed; three panels"}
+  - {entry: ch6, pdf_page: 231, label: "Fig. 50", caption: "no caption printed"}
+  - {entry: ch6, pdf_page: 233, label: "Fig. 51 a, b", caption: "no caption printed; two panels, curve oscillating between y = ±x^2"}
+  - {entry: ch6, pdf_page: 234, label: "Fig. 52", caption: "no caption printed; mean value theorem"}
+  - {entry: ch6, pdf_page: 257, label: "Fig. 53 and Fig. 53a", caption: "no caption printed; area under a curve (53a is an inset)"}
+  - {entry: ch6, pdf_page: 260, label: "Fig. 54", caption: "no caption printed; closed curve"}
+  - {entry: ch7, pdf_page: 279, label: "Fig. 55", caption: "no caption printed; contact of curves"}
+  - {entry: ch7, pdf_page: 284, label: "Fig. 56", caption: "no caption printed; partial derivatives in polar coordinates"}
+  - {entry: ch7, pdf_page: 291, label: "Fig. 57", caption: "no caption printed; region PpqQ"}
+  - {entry: ch7, pdf_page: 292, label: "Fig. 58 a, b, c", caption: "no caption printed; three panels, outer and inner rectangles"}
+  - {entry: ch7, pdf_page: 293, label: "Fig. 59", caption: "no caption printed; rectangles of unequal breadth"}
+  - {entry: ch7, pdf_page: 294, label: "Fig. 60", caption: "no caption printed"}
+  - {entry: ch7, pdf_page: 295, label: "Fig. 61", caption: "no caption printed"}
+  - {entry: ch7, pdf_page: 295, label: "Fig. 62", caption: "no caption printed; closed curve, area"}
+  - {entry: ch7, pdf_page: 296, label: "Fig. 63", caption: "no caption printed; length of a circular arc"}
+  - {entry: ch8, pdf_page: 327, label: "Fig. 64", caption: "no caption printed; integral test rectangles"}
+  - {entry: ch8, pdf_page: 332, label: "Fig. 65", caption: "no caption printed; peaks of decreasing breadth"}
+  - {entry: ch8, pdf_page: 352, label: "Fig. 66", caption: "no caption printed; circle of convergence"}
+  - {entry: ch9, pdf_page: 363, label: "Fig. 67", caption: "no caption printed; graph of log x"}
+  - {entry: ch9, pdf_page: 369, label: "Fig. 68", caption: "no caption printed; graph of e^y"}
+  - {entry: ch10, pdf_page: 400, label: "Fig. 69", caption: "no caption printed; paths of integration (a), (b), (c)"}
+  - {entry: ch10, pdf_page: 402, label: "Fig. 70", caption: "no caption printed"}
+  - {entry: ch10, pdf_page: 402, label: "Fig. 71", caption: "no caption printed"}
+  - {entry: ch10, pdf_page: 403, label: "Fig. 72", caption: "no caption printed; path winding twice round the origin"}
+  - {entry: ch10, pdf_page: 423, label: "Fig. 73", caption: "no caption printed"}
+  - {entry: ch10, pdf_page: 424, label: "Fig. 74", caption: "no caption printed; graph of the sine series (saw-tooth)"}
+  - {entry: ch10, pdf_page: 432, label: "Fig. 75", caption: "no caption printed; level curves I-VII"}
+  - {entry: ch10, pdf_page: 433, label: "Fig. 76", caption: "no caption printed; level curves of sin z"}
+  - {entry: ch10, pdf_page: 433, label: "Fig. 77", caption: "no caption printed; level curves of |exp z − 1|"}
+  - {entry: ch10, pdf_page: 433, label: "Fig. 78", caption: "no caption printed; level curves"}
+  - {entry: ch10, pdf_page: 433, label: "Fig. 79", caption: "no caption printed; level curves"}
+  - {entry: appendix-1, pdf_page: 435, label: "Fig. A", caption: "no caption printed; closed path γ in the z-plane"}
+  - {entry: appendix-1, pdf_page: 435, label: "Fig. B", caption: "no caption printed; paths (a), (b) in the Z-plane"}
+  - {entry: appendix-1, pdf_page: 436, label: "Fig. C", caption: "no caption printed; contour divided by parallels"}
+  - {entry: appendix-1, pdf_page: 436, label: "Fig. D", caption: "no caption printed"}
+scan_problems:
+  - {pdf_page: 445, problem: "The scan ends at printed p. 425 in the middle of the index (last entry 'Leibniz's theorem, 202'); index pp. 426-428 are missing. PDF 446 is the Google back leaf."}
+  - {pdf_page: 1, problem: "PDF 1-4 are not part of the book: Google usage notice (1), University of Michigan bibliographic record target (2), blank leaves (3-4)."}
+  - {pdf_page: 7, problem: "A handwritten owner's signature is written across the top of the title page, over the word COURSE; the printed text can still be read."}
+  - {pdf_page: 15, problem: "Contents page: OCR is poor in places (section numbers and page numbers misread, e.g. '3D' for 37, '800' for 300); read the image."}
+uncertain:
+  - {pdf_page: 49, what: "a and α cannot be told apart reliably by shape at this resolution (see conventions); transcribers must decide from the words."}
+  - {pdf_page: 20, what: "Blank page with only the Google mark; taken as the blank verso [xvi] after the contents (p. xv, a recto), so included in the roman segment."}
+  - {pdf_page: 15, what: "The contents (PDF 15-19, pp. xi-xv) are not listed as an entry, since the edition generates its own table of contents; add a front-matter entry if the printed contents are to be transcribed."}
+  - {pdf_page: 65, what: "The OCR reads the first figure's label as 'Fig. 18'; the text and the sequence show it is Fig. 15. Labels for Figs. 4, 9, 28, 29, 32, 52, 59 and 66 were missed or misread by the OCR; Figs. 4, 9 and 28 were checked on the image, and the rest follow from the sequence between labels that were confirmed."}
+  - {pdf_page: 271, what: "The contents call § 129 'Taylor's theorem'; the article heading in the text reads 'Higher Mean Value Theorems'. Transcribe the heading as printed in the text."}
+summary: "G. H. Hardy, A Course of Pure Mathematics (Cambridge, 1908, first edition): a preface, ten chapters (§§ 1-220 numbered straight through), two appendices and an index, so 14 entries, with 79 numbered figures plus Figs. A-D. Google scan of the University of Michigan copy from film; clean and complete apart from the missing last three index pages (pp. 426-428), with printed page n = PDF page n + 20 throughout."
