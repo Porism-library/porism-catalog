@@ -1,0 +1,26 @@
+id: lobachevski-geometrical-researches-theory-1914
+type: book
+title: Geometrical Researches on the Theory of Parallels
+subtitle: Translated by George Bruce Halsted
+edition: New edition
+authors:
+  - Nicholas Lobachevski
+published:
+  year: 1914
+  place: Chicago and London
+  publisher: Open Court
+language: en
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1914 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1632; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: cu31924001167513
+request:
+  issue: 1632
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []
