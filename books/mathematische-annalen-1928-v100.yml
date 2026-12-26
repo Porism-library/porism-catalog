@@ -221,7 +221,7 @@ contents:
     authors:
       - "Hellmuth Kneser"
     pages: "609-617"
-    status: wanted
+    status: listed
   - id: hurewicz-1928
     kind: article
     title: "Dimension und Zusammenhangsstufe"
@@ -291,9 +291,9 @@ editions:
     html: https://porism-library.github.io/mathematische-annalen-1928-v100/
     pdf: https://porism-library.github.io/mathematische-annalen-1928-v100/mathematische-annalen-1928-v100.pdf
     made_with: worker
-    covers: [gruss-1928, courant-1928, hartogs-1928, alexits-1928, jacob-1928, baldus-1928, bohr-1928, csillag-1928, bergmann-1928, gotzky-1928, holder-1928, haar-1928, franklin-1928, hopf-1928, brunn-1928, ackermann-1928, behr-1928]
+    covers: [gruss-1928, courant-1928, hartogs-1928, alexits-1928, jacob-1928, baldus-1928, bohr-1928, csillag-1928, bergmann-1928, gotzky-1928, holder-1928, haar-1928, franklin-1928, hopf-1928, kneser-1928, brunn-1928, ackermann-1928, behr-1928]
     review:
       tier: ai-reviewed
-      release: "eb359fa"
+      release: "0a96e05"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
