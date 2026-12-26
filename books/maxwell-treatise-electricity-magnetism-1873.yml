@@ -65,7 +65,7 @@ contents:
     number: "III"
     title: "Systems of conductors"
     pages: "88-97"
-    status: wanted
+    status: listed
   - id: part1-ch4
     kind: chapter
     number: "IV"
@@ -119,13 +119,13 @@ contents:
     number: "XII"
     title: "Theory of conjugate functions in two dimensions"
     pages: "226-253"
-    status: wanted
+    status: listed
   - id: part1-ch13
     kind: chapter
     number: "XIII"
     title: "Electrostatic instruments"
     pages: "254-287"
-    status: wanted
+    status: listed
   - id: part2
     kind: part
     number: "II"
@@ -213,9 +213,9 @@ editions:
     html: https://porism-library.github.io/maxwell-treatise-electricity-magnetism-1873/
     pdf: https://porism-library.github.io/maxwell-treatise-electricity-magnetism-1873/maxwell-treatise-electricity-magnetism-1873.pdf
     made_with: worker
-    covers: [errata, preliminary, preliminary-measurement, part1, part1-ch1, part1-ch2, part1-ch10, part1-ch11, part2]
+    covers: [errata, preliminary, preliminary-measurement, part1, part1-ch1, part1-ch2, part1-ch3, part1-ch10, part1-ch11, part1-ch12, part1-ch13, part2]
     review:
       tier: ai-reviewed
-      release: "2324eab"
+      release: "dc7cde8"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
