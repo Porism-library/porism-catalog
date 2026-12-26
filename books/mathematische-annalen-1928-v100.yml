@@ -8,7 +8,9 @@ subjects: ["00"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1928 in the scan (date printed on PDF p. 1; title page on PDF p. 3, its back on PDF p. 4); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  evidence: Dated 1928 in the scan (date printed on PDF p. 1; title page on PDF p. 3, its back on PDF p. 4); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1928_100
@@ -17,7 +19,8 @@ scans:
     note: Internet Archive copy.
     quality: {gate: pass}
 survey: {done: true, issue: 276}
-status: scan-ready
+status: listed
+listed_on: "2026-12-26"
 contents:
   - id: gruss-1928
     kind: article
@@ -25,7 +28,7 @@ contents:
     authors:
       - "Gerhard Grüß"
     pages: "1-31"
-    status: wanted
+    status: listed
   - id: courant-1928
     kind: article
     title: "Über die partiellen Differenzengleichungen der mathematischen Physik"
@@ -283,4 +286,14 @@ contents:
       - "B. L. van der Waerden"
     pages: "752"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/mathematische-annalen-1928-v100
+    html: https://porism-library.github.io/mathematische-annalen-1928-v100/
+    pdf: https://porism-library.github.io/mathematische-annalen-1928-v100/mathematische-annalen-1928-v100.pdf
+    made_with: worker
+    covers: [gruss-1928]
+    review:
+      tier: ai-reviewed
+      release: "c28dd8d"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-26"
