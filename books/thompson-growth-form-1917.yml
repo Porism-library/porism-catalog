@@ -92,7 +92,7 @@ contents:
     number: "XI"
     title: "The logarithmic spiral"
     pages: "493-586"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
@@ -144,9 +144,9 @@ editions:
     html: https://porism-library.github.io/thompson-growth-form-1917/
     pdf: https://porism-library.github.io/thompson-growth-form-1917/thompson-growth-form-1917.pdf
     made_with: worker
-    covers: [ch1, ch10, ch12, ch13, ch14, ch15]
+    covers: [ch1, ch10, ch11, ch12, ch13, ch14, ch15]
     review:
       tier: ai-reviewed
-      release: "49977d7"
+      release: "4d3b817"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-26"
