@@ -8,7 +8,9 @@ subjects: ["60", "91"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1900 in the scan (date printed on PDF p. 7; title page on PDF p. 11, its back on PDF p. 12); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  evidence: Dated 1900 in the scan (date printed on PDF p. 7; title page on PDF p. 11, its back on PDF p. 12); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: bachelier-theorie-de-la-speculation
@@ -16,13 +18,14 @@ scans:
     pages: 86
     quality: {gate: pass}
 survey: {done: true, issue: 269}
-status: scan-ready
+status: listed
+listed_on: "2026-12-26"
 contents:
   - id: ch1
     kind: chapter
     title: "Introduction"
     pages: "[5]-6"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     title: "Les opérations de bourse"
@@ -53,4 +56,14 @@ contents:
     title: "Probabilité pour qu'un cours soit atteint dans un intervalle de temps donné"
     pages: "54-70"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/bachelier-theorie-speculation-1900
+    html: https://porism-library.github.io/bachelier-theorie-speculation-1900/
+    pdf: https://porism-library.github.io/bachelier-theorie-speculation-1900/bachelier-theorie-speculation-1900.pdf
+    made_with: worker
+    covers: [ch1]
+    review:
+      tier: ai-reviewed
+      release: "3eb3eb2"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-26"
