@@ -36,7 +36,7 @@ export function newlyListable(record, files) {
 // rights checker named if none is, and the worker edition added or replaced so that it covers
 // every listed entry.  Text edits keep the file's own layout.
 // checkedOn: the day of the sign-off, when it was before the listing.
-export function listedText(text, record, { ids, org, release, date, checker, checkedOn = date }) {
+export function listedText(text, record, { ids, org, web, release, date, checker, checkedOn = date }) {
   const withFile = new Set(fileEntries(record));
   const list = new Set(ids);
   for (const e of record.contents || []) if (!withFile.has(e.id) && e.status !== "withdrawn") list.add(e.id);
@@ -62,8 +62,8 @@ export function listedText(text, record, { ids, org, release, date, checker, che
   const repo = `https://github.com/${org}/${record.id}`;
   const edition = [
     `  - repo: ${repo}`,
-    `    html: https://${org}.github.io/${record.id}/`,
-    `    pdf: https://${org}.github.io/${record.id}/${record.id}.pdf`,
+    `    html: ${web}/${record.id}/`,
+    `    pdf: ${web}/${record.id}/${record.id}.pdf`,
     `    made_with: worker`,
     `    covers: [${listed.join(", ")}]`,
     `    review:`,
@@ -87,14 +87,14 @@ export function listedText(text, record, { ids, org, release, date, checker, che
   return head + "editions:\n" + edition + rest.map((it) => it.replace(/\n*$/, "\n")).join("") + tail;
 }
 
-export function listingBody(record, { ids, org, release, checker, signed, glyphs }) {
+export function listingBody(record, { ids, org, web, release, checker, signed, glyphs }) {
   const titles = Object.fromEntries((record.contents || []).map((e) => [e.id, e.title]));
   return [
     `${ids.length} entr${ids.length === 1 ? "y is" : "ies are"} transcribed, AI-reviewed and merged in [${org}/${record.id}](https://github.com/${org}/${record.id}) (release ${release}) and not yet listed:`,
     "",
     ...ids.map((id) => `- \`${id}\`: ${titles[id] || ""}`),
     "",
-    `This lists them, with the web edition https://${org}.github.io/${record.id}/ and its PDF. A volume whose entries are not all listed shows as "Partially listed".`,
+    `This lists them, with the web edition ${web}/${record.id}/ and its PDF. A volume whose entries are not all listed shows as "Partially listed".`,
     "",
     ...(glyphs ? [`[The volume's glyph sheet](${glyphs}) shows how look-alike symbols were read, beside the scan.`, ""] : []),
     signed
@@ -170,7 +170,7 @@ async function readEntries(org, record, token) {
 // Open a listing pull request for every volume with entries ready to list and none open yet.
 // A volume whose rights are already signed off gets its pull request merged by the sync.
 // entries: what readAllEntries returned.
-export async function openListingPrs({ records, entries, org, catalog, checker, token, dryRun, log = console.log }) {
+export async function openListingPrs({ records, entries, org, web, catalog, checker, token, dryRun, log = console.log }) {
   if (!org) return [];
   const opened = [];
   for (const { data: { id }, file } of records) {
@@ -197,7 +197,7 @@ export async function openListingPrs({ records, entries, org, catalog, checker, 
     const head = await gh("GET", `/repos/${org}/${record.id}/commits/main`, undefined, token);
     const release = head.sha.slice(0, 7);
     const date = new Date().toISOString().slice(0, 10);
-    const newText = listedText(text, record, { ids, org, release, date, checker: approval?.by || checker, checkedOn: approval?.on });
+    const newText = listedText(text, record, { ids, org, web, release, date, checker: approval?.by || checker, checkedOn: approval?.on });
     const sheet = `surveys/${id}-glyphs.png`;
     const glyphs = fs.existsSync(path.join(ROOT, sheet)) ? `https://github.com/${catalog.owner}/${catalog.repo}/blob/main/${sheet}` : null;
     try {
@@ -213,7 +213,7 @@ export async function openListingPrs({ records, entries, org, catalog, checker, 
     }, token);
     const pr = await gh("POST", `/repos/${catalog.owner}/${catalog.repo}/pulls`, {
       title: signed ? `List ${n} more entr${n === 1 ? "y" : "ies"} of ${record.title}` : `List ${record.title} (rights sign-off, ${n} entr${n === 1 ? "y" : "ies"})`,
-      head: branch, base: "main", body: listingBody(record, { ids, org, release, checker, signed, glyphs }),
+      head: branch, base: "main", body: listingBody(record, { ids, org, web, release, checker, signed, glyphs }),
     }, token);
     if (signed) {
       try {

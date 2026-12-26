@@ -4,8 +4,8 @@ The catalog of [Porism](https://github.com/porism-library/porism-catalog): revie
 and openly licensed mathematics, and the queue of volumes waiting to be converted. The site is static, built by
 GitHub Actions and served by GitHub Pages. It links to editions hosted elsewhere and hosts no scans.
 
-The site is live at [porism-library.github.io/porism-catalog](https://porism-library.github.io/porism-catalog/). Its
-[Browse page](https://porism-library.github.io/porism-catalog/browse/) shows every volume and how far along it is.
+The site is live at [porism-library.org](https://porism-library.org/). Its
+[Browse page](https://porism-library.org/browse/) shows every volume and how far along it is.
 
 ## How it is organized
 
@@ -307,12 +307,16 @@ book through the template sync. No lawyer has reviewed the wording yet.
 
 ## The site's address
 
-GitHub serves this repository's Pages site under `/porism-catalog/`. The top of the organization's address
-belongs to a repository named after it, `org_site` in `site.yml`. Each deploy also builds the site for that
-address and puts it there (`scripts/publish-org-site.sh`), as a single commit that replaces the last one;
-that repository's own workflow then publishes it. Its Pages source must be **GitHub Actions**. A custom domain
-set in its Pages settings also covers every book's site, at `<domain>/<book id>/`. Until the repository
-exists, the step does nothing.
+The site is at porism-library.org. GitHub serves that domain from the repository named after the
+organization, `org_site` in `site.yml`. Each deploy builds the site here and puts it there
+(`scripts/publish-org-site.sh`) as a single commit that replaces the last one, and that repository's own
+workflow publishes it. Its Pages source must be **GitHub Actions**, and the custom domain is set in its Pages
+settings. The domain also covers every book's site, at `<books_url>/<book id>/`, and GitHub redirects the
+old `porism-library.github.io` addresses to it.
+
+This repository's own Pages site, under `/porism-catalog/`, is where the catalog used to be. It now holds a
+redirect for each page and a copy of the data files and feeds (`scripts/old-address.mjs`). porismlibrary.org
+redirects to porism-library.org by a rule at Cloudflare, where both names are registered.
 
 ## Book repositories
 

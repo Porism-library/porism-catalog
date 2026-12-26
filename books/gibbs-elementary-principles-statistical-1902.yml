@@ -126,8 +126,8 @@ contents:
     status: wanted
 editions:
   - repo: https://github.com/porism-library/gibbs-elementary-principles-statistical-1902
-    html: https://porism-library.github.io/gibbs-elementary-principles-statistical-1902/
-    pdf: https://porism-library.github.io/gibbs-elementary-principles-statistical-1902/gibbs-elementary-principles-statistical-1902.pdf
+    html: https://porism-library.org/gibbs-elementary-principles-statistical-1902/
+    pdf: https://porism-library.org/gibbs-elementary-principles-statistical-1902/gibbs-elementary-principles-statistical-1902.pdf
     made_with: worker
     covers: [contents, ch1]
     review:

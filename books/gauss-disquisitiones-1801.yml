@@ -96,8 +96,8 @@ contents:
     status: listed
 editions:
   - repo: https://github.com/porism-library/gauss-disquisitiones-1801
-    html: https://porism-library.github.io/gauss-disquisitiones-1801/
-    pdf: https://porism-library.github.io/gauss-disquisitiones-1801/gauss-disquisitiones-1801.pdf
+    html: https://porism-library.org/gauss-disquisitiones-1801/
+    pdf: https://porism-library.org/gauss-disquisitiones-1801/gauss-disquisitiones-1801.pdf
     made_with: worker
     covers: [dedicatio, praefatio, contenta, sectio1, sectio2, sectio3, sectio4, sectio5, sectio6, sectio7, additamenta, tabulae, errata]
     review:

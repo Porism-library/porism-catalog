@@ -50,21 +50,19 @@ jobs:
       - name: Build the site
         run: npm run build
         env:
-          PATH_PREFIX: /${{ github.event.repository.name }}/
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
-        with: { path: _site }
-      # The same site for the top of the organization's address (README, "The site's address").
-      # Trouble here must not stop the catalog's own deploy below.
-      - name: Publish the top-level site
-        if: steps.app.outputs.token != ''
-        continue-on-error: true
-        run: |
-          npx eleventy --quiet --output=_top
-          npx pagefind --site _top
-          scripts/publish-org-site.sh "$(sed -n 's/^org_site: *\([^ ]*\).*/\1/p' site.yml)" _top
-        env:
           PATH_PREFIX: /
+      # The site itself is served from the organization's own Pages repository, which carries the
+      # domain; this repository's Pages site only redirects from the old address (README, "The
+      # site's address").
+      - name: Publish the site
+        if: steps.app.outputs.token != ''
+        run: |
+          scripts/publish-org-site.sh "$(sed -n 's/^org_site: *\([^ ]*\).*/\1/p' site.yml)" _site
+        env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
+      - run: node scripts/old-address.mjs _site _old
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with: { path: _old }
   deploy:
     needs: build
     runs-on: ubuntu-latest

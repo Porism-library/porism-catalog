@@ -110,8 +110,8 @@ contents:
     status: listed
 editions:
   - repo: https://github.com/porism-library/veblen-young-projective-geometry-1910
-    html: https://porism-library.github.io/veblen-young-projective-geometry-1910/
-    pdf: https://porism-library.github.io/veblen-young-projective-geometry-1910/veblen-young-projective-geometry-1910.pdf
+    html: https://porism-library.org/veblen-young-projective-geometry-1910/
+    pdf: https://porism-library.org/veblen-young-projective-geometry-1910/veblen-young-projective-geometry-1910.pdf
     made_with: worker
     covers: [preface, introduction, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, index, notes-and-corrections]
     review:

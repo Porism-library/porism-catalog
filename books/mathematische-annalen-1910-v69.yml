@@ -233,8 +233,8 @@ contents:
     status: wanted
 editions:
   - repo: https://github.com/porism-library/mathematische-annalen-1910-v69
-    html: https://porism-library.github.io/mathematische-annalen-1910-v69/
-    pdf: https://porism-library.github.io/mathematische-annalen-1910-v69/mathematische-annalen-1910-v69.pdf
+    html: https://porism-library.org/mathematische-annalen-1910-v69/
+    pdf: https://porism-library.org/mathematische-annalen-1910-v69/mathematische-annalen-1910-v69.pdf
     made_with: worker
     covers: [koebe-1910, bernstein-1910, blaschke-1910, brill-1910, bilimowitsch-1910]
     review:

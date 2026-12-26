@@ -3,7 +3,7 @@
 // Runs on every push to main and hourly (which is also when lapsed leases show as open).
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw, enrich, buildQueue, jobBase, publicDomainCutoff } from "./lib.mjs";
+import { ROOT, bookSite, loadRaw, enrich, buildQueue, jobBase, publicDomainCutoff } from "./lib.mjs";
 import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
 import { replay, claimRule, LEASE_HOURS, who } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
@@ -369,7 +369,7 @@ if (!dryRun && process.env.BOOK_TOKEN) {
   try {
     await openListingPrs({
       records: raw.records, entries: entryFiles,
-      org: raw.site?.book_org, catalog: r, checker: raw.site?.rights_checker, token: process.env.BOOK_TOKEN,
+      org: raw.site?.book_org, web: raw.site?.book_org && bookSite(raw.site), catalog: r, checker: raw.site?.rights_checker, token: process.env.BOOK_TOKEN,
     });
   } catch (e) {
     console.log(`::warning::listing pull requests: ${String(e.message).slice(0, 200)}`);

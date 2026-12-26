@@ -288,8 +288,8 @@ contents:
     status: wanted
 editions:
   - repo: https://github.com/porism-library/mathematische-annalen-1928-v100
-    html: https://porism-library.github.io/mathematische-annalen-1928-v100/
-    pdf: https://porism-library.github.io/mathematische-annalen-1928-v100/mathematische-annalen-1928-v100.pdf
+    html: https://porism-library.org/mathematische-annalen-1928-v100/
+    pdf: https://porism-library.org/mathematische-annalen-1928-v100/mathematische-annalen-1928-v100.pdf
     made_with: worker
     covers: [gruss-1928, courant-1928, nagy-1928-2, hartogs-1928, alexits-1928, jacob-1928, neumann-1928, baldus-1928, bohr-1928, csillag-1928, mahler-1928, bergmann-1928, gotzky-1928, holder-1928, haar-1928, franklin-1928, hopf-1928, kneser-1928, hurewicz-1928, brunn-1928, ackermann-1928, krull-1928, jarnik-1928, behr-1928]
     review:

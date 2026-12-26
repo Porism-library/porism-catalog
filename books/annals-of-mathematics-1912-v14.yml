@@ -171,8 +171,8 @@ contents:
     status: listed
 editions:
   - repo: https://github.com/porism-library/annals-of-mathematics-1912-v14
-    html: https://porism-library.github.io/annals-of-mathematics-1912-v14/
-    pdf: https://porism-library.github.io/annals-of-mathematics-1912-v14/annals-of-mathematics-1912-v14.pdf
+    html: https://porism-library.org/annals-of-mathematics-1912-v14/
+    pdf: https://porism-library.org/annals-of-mathematics-1912-v14/annals-of-mathematics-1912-v14.pdf
     made_with: worker
     covers: [macgregor-1912, miles-1912, glenn-1912, birkhoff-1912, lefschetz-1912, bateman-1912, emch-1912, gronwall-1912, hildebrandt-1912, bocher-1912, veblen-1912, miller-1913, brand-1913, baker-1913, swift-1913, rice-1913, osgood-1913, veblen-1913, reddick-1913, dodd-1913, rowe-1913]
     review:
