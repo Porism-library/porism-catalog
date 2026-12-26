@@ -5,6 +5,7 @@
 // (references/project-layout.md), with a book in place of an article.
 
 import fs from "node:fs";
+import { bookSite } from "./lib.mjs";
 
 // PreTeXt's LaTeX with Porism's house style (small-caps running heads), named by the print target.
 const LATEX_XSL = fs.readFileSync(new URL("./book-skeleton-latex.xsl", import.meta.url), "utf8");
@@ -190,7 +191,7 @@ ${names.map((a) => `    <author><personname>${esc(a)}</personname></author>\n`).
 // Where the template's links lead, from site.yml.
 export function siteLinks(site, record) {
   if (!site.book_org) return { catalogUrl: site.url || null };
-  return { catalogUrl: site.url || null, webUrl: `https://${site.book_org.toLowerCase()}.github.io/${record.id}/`, reportUrl: reportFormUrl(site.book_org, record) };
+  return { catalogUrl: site.url || null, webUrl: `${bookSite(site)}/${record.id}/`, reportUrl: reportFormUrl(site.book_org, record) };
 }
 
 export function skeleton(record, { chunking = 2, sectionList = "titled", sectionNumbers = "pretext", reportUrl = null, catalogUrl = null, webUrl = null } = {}) {

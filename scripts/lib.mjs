@@ -50,6 +50,12 @@ export const LANGUAGE_LABEL = {
 
 export const tierAtLeast = (tier, min) => TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf(min);
 
+// Where the book repositories' web editions are served: books_url in site.yml, else GitHub's own
+// address for the organization.  A book is at <this>/<record id>/.
+export function bookSite(site) {
+  return (site.books_url || `https://${site.book_org.toLowerCase()}.github.io`).replace(/\/+$/, "");
+}
+
 export function loadRaw() {
   const dir = path.join(ROOT, "books");
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".yml")).sort();

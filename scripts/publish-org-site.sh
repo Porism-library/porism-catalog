@@ -17,8 +17,8 @@ fi
 export GIT_TERMINAL_PROMPT=0
 [ -s "$site/index.html" ] || { echo "::error::$site has no index.html; not publishing it"; exit 1; }
 if ! git ls-remote "$remote" >/dev/null 2>&1; then
-  echo "::notice::$repo does not exist yet, or the App cannot read it; the top-level site was not published."
-  exit 0
+  echo "::error::$repo does not exist, or the App cannot read it; the site was not published."
+  exit 1
 fi
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

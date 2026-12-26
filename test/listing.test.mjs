@@ -41,7 +41,7 @@ editions:
     review: {tier: draft}
 `;
 const record = yaml.load(TEXT);
-const opts = { org: "porism-library", release: "4243100", date: "2026-12-21", checker: "znorwood2" };
+const opts = { org: "porism-library", web: "https://porism-library.org", release: "4243100", date: "2026-12-21", checker: "znorwood2" };
 
 test("entries are listable once transcribed, one by one", () => {
   assert.deepEqual(fileEntries(record), ["ch1", "ch2"]);

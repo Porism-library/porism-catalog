@@ -86,8 +86,8 @@ contents:
     status: listed
 editions:
   - repo: https://github.com/porism-library/lebesgue-integration-1904
-    html: https://porism-library.github.io/lebesgue-integration-1904/
-    pdf: https://porism-library.github.io/lebesgue-integration-1904/lebesgue-integration-1904.pdf
+    html: https://porism-library.org/lebesgue-integration-1904/
+    pdf: https://porism-library.org/lebesgue-integration-1904/lebesgue-integration-1904.pdf
     made_with: worker
     covers: [preface, index, ch1, ch2, ch3, ch4, ch5, ch6, ch7, note, contents]
     review:

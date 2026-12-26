@@ -10,7 +10,7 @@ Copy this file to start a post. The file name gives the date and the address: `2
 ## Words, links and lists
 
 This is **bold**, this is *italic*, and this is [a link to the Browse page](/browse/). Link to a book by its full
-address, such as [Hardy's *Orders of Infinity*](https://porism-library.github.io/hardy-orders-infinity-1910/).
+address, such as [Hardy's *Orders of Infinity*](https://porism-library.org/hardy-orders-infinity-1910/).
 
 - A list item
 - Another one, with `code` in it
