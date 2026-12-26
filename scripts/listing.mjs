@@ -1,6 +1,6 @@
 // Listing pull requests: entries are listed as they are transcribed and merged in the book
 // repository (Zach, 2026-12-21).  A volume's rights are signed off once (README, "Who approves
-// what"): for a scouted volume when a person merged its scout pull request, for any other by
+// what"): for a scouted or requested volume when a person merged the pull request that proposed it, for any other by
 // merging its first listing pull request, which names the rights checker.  Every other listing
 // only lists more entries, and the sync merges it itself.  A volume with entries still to come shows
 // as "Partially listed" on the site (scripts/lib.mjs enrich).
@@ -105,8 +105,9 @@ export function listingBody(record, { ids, org, release, checker, signed, glyphs
   ].join("\n");
 }
 
-// Whether a scout proposed the record (the worker's theon/jobs/scout.py writes this).
-export const scouted = (record) => /Proposed by a scout/.test(record.rights?.evidence || "");
+// Whether the record came in a pull request that asked for its rights sign-off: a scout's (the
+// worker's theon/jobs/scout.py writes this) or an accepted request's (scripts/accept-request.mjs).
+export const scouted = (record) => /Proposed (by a scout|from request #\d+)/.test(record.rights?.evidence || "");
 
 // Who signed off a scouted record's rights by merging the pull request that added it, and when:
 // { by, on }, or null when that was not the rights checker (then the first listing asks).
