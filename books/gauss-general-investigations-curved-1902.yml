@@ -1,0 +1,22 @@
+id: gauss-general-investigations-curved-1902
+type: book
+title: General Investigations of Curved Surfaces
+authors:
+  - Karl Friedrich Gauss
+published:
+  year: 1902
+language: en
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1902 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1621; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: generalinvestiga00gausuoft
+request:
+  issue: 1621
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []
