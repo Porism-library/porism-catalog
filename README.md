@@ -58,7 +58,13 @@ link in the navigation appears with the first published post. `npm run validate`
 
 ## Requests, jobs and claims
 
-People request volumes with the issue form. A maintainer checks the rights and adds a record.
+People request volumes with the issue form. To take one on, a maintainer labels the request `accepted`. The *Accept a
+request* workflow (`scripts/accept-request.mjs`) then drafts the catalog record from the form and the scan's Internet Archive
+entry, and opens a pull request assigned to the rights checker. Merging it, after a look at the scan's title page, is the
+rights sign-off, and the survey joins the queue at the next sync. If the form lacks something the record needs, or the
+catalog already has the scan, a comment on the request says so; edit the request, then take the label off and put it back. A
+request for one article adds its whole journal volume. No AI looks at the scan before the survey. The thumbs-ups a request
+has when it is accepted become its votes in the queue. To turn a request down, close the issue with a word on why.
 
 New volumes also come from the backlog, `backlog.csv`: Internet Archive texts on mathematics dated before the cutoff,
 seeded by `node scripts/seed-backlog.mjs` (lending-library items are left out). It searches for the subject
@@ -215,7 +221,7 @@ comment if new examples keep arriving, which says whether the change worked.
 
 A person signs off each volume's rights, once. For a scouted volume, `site.yml`'s `rights_checker`
 does it by merging the scout pull request that adds the record: check each proposal's title page
-and date before merging. Any other volume (a request, or a record added by hand) is signed off at
+and date before merging. The same goes for the pull request that an accepted request opens. Any other volume (a record added by hand) is signed off at
 its first listing, a pull request assigned to the checker that lists the entries transcribed so far.
 Entries are listed as they merge: the catalog's hourly sync (`scripts/listing.mjs`) opens the
 listing pull requests, and once the rights are signed off it merges them itself. A volume with entries still to come shows as "Partially listed", and their jobs stay in the queue.
