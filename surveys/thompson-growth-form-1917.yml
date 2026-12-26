@@ -1,0 +1,559 @@
+book_id: thompson-growth-form-1917
+surveyed: '2026-12-26T08:44:08Z'
+made_with:
+  worker: porism-worker 2026.12.25.1500+gc4c380f
+  skill: pdf-to-pretext 21ef988
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 6.21
+  tokens:
+  minutes: 16.7
+scan:
+  provider: internet-archive
+  provider_id: ongrowthform1917thom
+  file: ongrowthform1917thom.pdf
+  sha256: f450e2e4428c6c8a9a557887b7c477b891bd6a0118d7099ef38f8a2a10fe754b
+  bytes: 48821807
+  url: https://archive.org/download/ongrowthform1917thom/ongrowthform1917thom.pdf
+ocr:
+  prose_pages: 801
+  median_prose_confidence: 95.1
+  weak_pages:
+    - 87
+checks:
+  facts:
+    page_numbers_found: 755 of 804
+    page_numbers_not_found:
+      - 11
+      - 13
+      - 14
+      - 15
+      - 24
+      - 31
+      - 36
+      - 67
+      - 70
+      - 72
+      - 106
+      - 137
+      - 142
+      - 176
+      - 221
+      - 245
+      - 297
+      - 313
+      - 366
+      - 431
+      - 461
+      - 484
+      - 499
+      - 503
+      - 508
+      - 513
+      - 555
+      - 567
+      - 578
+      - 595
+      - 597
+      - 607
+      - 632
+      - 655
+      - 672
+      - 690
+      - 739
+      - 747
+      - 767
+      - 772
+    conventions: 6
+    conventions_unsettled: 2
+    html_chunking: 2
+    entries: 20
+    figures: 316
+    uncertain: 6
+  warnings:
+    - PDF pages 13-20 between preface and ch1 belong to no entry
+pdf_pages: 820
+title_page: 9
+contents_pages: [13]
+page_map:            # every PDF page falls in at most one segment; pages in none have no number
+  - {pdf_first: 5, pdf_last: 6, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 7, pdf_last: 7, printed_first: "xv", style: roman}
+  - {pdf_first: 9, pdf_last: 10, printed_first: "iii", style: roman, inferred: true}
+  - {pdf_first: 11, pdf_last: 20, printed_first: "v", style: roman}
+  - {pdf_first: 21, pdf_last: 813, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Prefatory note"
+    pages: "v-vi"
+    pdf_pages: "11-12"
+    note: "Signed D'Arcy Wentworth Thompson, University College, Dundee, December 1916. The Contents (p. vii, PDF 13) and the List of Illustrations (pp. viii-xv, PDF 14-20 and, misbound, PDF 7) are not entered as entries; the List is the source of the figure list below. Epigraph pages: PDF 8 (Aquinas, Newton, Jellett) and PDF 10 (Stephen Hales, on the back of the title)."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Introductory"
+    pages: "1-15"
+    pdf_pages: "21-35"
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "On magnitude"
+    pages: "16-49"
+    pdf_pages: "36-69"
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The rate of growth"
+    pages: "50-155"
+    pdf_pages: "70-175"
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "On the internal form and structure of the cell"
+    pages: "156-200"
+    pdf_pages: "176-220"
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "The forms of cells"
+    pages: "201-276"
+    pdf_pages: "221-296"
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "A note on adsorption"
+    pages: "277-292"
+    pdf_pages: "297-312"
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "The forms of tissues or cell-aggregates"
+    pages: "293-345"
+    pdf_pages: "313-365"
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "The forms of tissues or cell-aggregates (continued)"
+    pages: "346-410"
+    pdf_pages: "366-430"
+    note: "The contents page calls it 'The same (continued)'."
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "On concretions, spicules, and spicular skeletons"
+    pages: "411-487"
+    pdf_pages: "431-507"
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "A parenthetic note on geodetics"
+    pages: "488-492"
+    pdf_pages: "508-512"
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "The logarithmic spiral"
+    pages: "493-586"
+    pdf_pages: "513-606"
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "The spiral shells of the Foraminifera"
+    pages: "587-611"
+    pdf_pages: "607-631"
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "The shapes of horns, and of teeth or tusks: with a note on torsion"
+    pages: "612-634"
+    pdf_pages: "632-654"
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "On leaf-arrangement, or phyllotaxis"
+    pages: "635-651"
+    pdf_pages: "655-671"
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "On the shapes of eggs, and of certain other hollow structures"
+    pages: "652-669"
+    pdf_pages: "672-689"
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "On form and mechanical efficiency"
+    pages: "670-718"
+    pdf_pages: "690-738"
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "On the theory of transformations, or the comparison of related forms"
+    pages: "719-777"
+    pdf_pages: "739-797"
+    note: "The heading carries a footnote (*): the chapter is reprinted, with changes and additions, from a paper in Trans. Roy. Soc. Edin. (1915)."
+  - id: epilogue
+    kind: chapter
+    title: "Epilogue"
+    pages: "778-779"
+    pdf_pages: "798-799"
+    note: "Unnumbered closing chapter, printed after Chapter XVII."
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "780-793"
+    pdf_pages: "800-813"
+    note: "Two columns. The printer's imprint (Cambridge: printed by J. B. Peace at the University Press) is at the foot of p. 793."
+notation:
+  - "Chapters carry roman numerals (CHAPTER I to XVII), then an unnumbered Epilogue. Within a chapter there are no numbered sections or articles. The topic shows only in the running head (e.g. 'Of Froude's law', 'The Brownian movement'), and some chapters have unnumbered centred italic subheadings ending in a full stop. Examples (the list is not complete; each chapter job must look for the rest): 'The rate of growth in Man.' (p. 61, PDF 81), 'Variability and Correlation of Growth.' (p. 78, PDF 98), 'Conclusion and Summary.' (p. 152, PDF 172), 'Of Bivalve Shells.' (p. 561, PDF 581), 'The Shells of Pteropods.' (p. 570, PDF 590), 'Of Septa.' (p. 577, PDF 597), 'A further Note upon Torsion.' (p. 624, PDF 644), 'On the Form and Branching of Blood-vessels' (p. 665, PDF 685). Make these the section headings, in the book's wording."
+  - "Cross-references cite pages ('cf. p. 314', 'p. 162', 'see p. 236') and chapters ('in chapter II', 'our chapter on Adsorption'). Keep them as printed. Do not turn them into section numbers."
+  - "Figures are numbered straight through the book, 1 to 408, as 'Fig. 27.' with a caption, often ending in the source in parentheses ('(After Ostwald.)'). In the text they are cited 'Fig. 27', 'Figs. 42-51', 'Fig. 125, A'. Panels are lettered A, B, C or a, b, c, or numbered 1, 2, 3."
+  - "Footnotes are numbered per page with the signs *, †, ‡, §, || and ¶, starting again on each page. Long footnotes run on over the next page. Most footnotes are bibliographical (author, short title in italic, volume in lower-case roman numerals, page, year: 'Arch. f. Entw. Mech. xx, 1906')."
+  - "Displayed equations are unnumbered and few. Most of the mathematics is in chapters II (similitude), III (growth curves), V and VII-VIII (surface tension, partitions), XI (logarithmic spiral), XIV (phyllotaxis) and XVII (coordinate transformations). Variables are italic (r, θ, α, V, S, L). Functions are roman (log, cot, tan, sin)."
+  - "Decimals are printed with a raised point ('1·75', '0·15'; PDF 60). Products are often written with a full stop between factors ('S = k . L²'; PDF 36). Proportionality is ∝ (PDF 36). Angles are in degrees, minutes and seconds ('109° 28′ 16″'; PDF 351). The micron is μ ('1 μ'; PDF 60)."
+  - "The base of the exponential in chapter XI is printed sometimes as italic e and sometimes as a lunate epsilon ϵ, changing from formula to formula even on one page (p. 543, PDF 563 has both; p. 532, PDF 552 has ϵ). Copy whichever each occurrence shows (see conventions)."
+  - "There are many numerical tables, some set sideways on the page (p. 67, PDF 87; p. 558, PDF 578), with column heads in small type and decimals with raised points."
+  - "Quotations in Latin, French, German and Italian are kept in the original, usually in italic or within quotation marks. Some Greek is printed with accents and breathings (p. 8, PDF 28; p. 15, PDF 35; Epilogue, PDF 799) and must be copied exactly."
+  - "Spelling is British and of its time: 'shew', 'shewn', 'shewing', 'connexion', 'co-ordinates', 'caryokinesis', '-ise' endings ('realise', 'recognised'), 'to-day'. Keep it as printed."
+  - "Generic names of organisms are italic (Nautilus, Globigerina, Spirogyra). Volume numbers in citations are lower-case roman. Chapter titles are in capitals, and the contents page sets them in small capitals."
+conventions:
+  - {glyphs: "a / α", rule: "In chapter XI the italic a (a constant, the coefficient or base: 'r = a^θ', 'R = ae^{θ cot α}') is the usual single-storey italic a: a round bowl closed on the right by a straight vertical stem, with a short tail at the foot. The angle of the spiral, α, is a rounder, open fish shape whose right side is two crossing curved strokes, with no straight stem, and in exponents it always follows 'cot'. The straight stem, not the number of storeys, tells a from α. At body size they are distinct. In footnote type (PDF 525, top) they cannot be told apart at this resolution, and meaning does not settle the base of 'r = ?^{θ cot α}' there (it could be a or the exponential base e/ϵ); a reviewer must decide footnote cases from a zoom of the original.", latex: 'a, \alpha', reference_pdf_pages: [525, 552, 563], settled: false, crops: [{pdf_page: 563, box: [180, 372, 160, 32], shows: 'R = ae^{\theta\cot\alpha}'}, {pdf_page: 525, box: [500, 375, 110, 32], shows: 'r = a^{\theta}'}]}
+  - {glyphs: "e / ϵ (exponential base)", rule: 'The book prints the exponential base two ways, and the choice changes from one formula to the next, even within one paragraph. On p. 543 (PDF 563) the exponentials (R = ae^{θ cot α}, λe^{2π cot α}) use an ordinary italic e, with a closed eye and a horizontal bar, but the same paragraph reads "− log λ = 2π cot α log ϵ" with a lunate epsilon. On p. 532 (PDF 552) it is a lunate epsilon, an open curve with a middle stroke and no closed eye: "r = ϵ^{θ cot α}". Check each occurrence and copy what it shows (e or \epsilon). Do not normalise without a reviewer''s decision.', latex: 'e, \epsilon', reference_pdf_pages: [552, 563], settled: true, crops: [{pdf_page: 552, box: [405, 298, 100, 32], shows: 'r = \epsilon^{\theta\cot\alpha}'}, {pdf_page: 563, box: [180, 372, 160, 32], shows: 'R = ae^{\theta\cot\alpha}'}]}
+  - {glyphs: "∝ (proportional to)", rule: "An open, fish-like sign set between symbols: 'V/S ∝ L'. It is not the Greek α, which is smaller and only appears as a letter.", latex: '\propto', reference_pdf_pages: [36], settled: true, crops: [{pdf_page: 36, box: [322, 868, 78, 46], shows: '\frac{V}{S} \propto L'}]}
+  - {glyphs: "⋛ (greater, equal or less)", rule: "Three stacked strokes, > over = over <, used for three cases at once ('r′ ⋛ R, respectively').", latex: '\gtreqless', reference_pdf_pages: [563], settled: true, crops: [{pdf_page: 563, box: [125, 560, 66, 30], shows: 'r'' \gtreqless R'}]}
+  - {glyphs: "μ (micron)", rule: "Greek mu used as the unit micron, upright-ish, with a descender at the left: '1 μ', '10⁶ μ'. It is not italic u, which has no descender.", latex: '\mu', reference_pdf_pages: [60], settled: true, crops: [{pdf_page: 60, box: [390, 214, 145, 26], shows: '1{\cdot}75 \times 10^{6}\,\mu'}]}
+  - {glyphs: "raised decimal point and product full stop", rule: "Decimals use a raised point (1·75), clearly above the baseline. Products in formulae use a full stop on the baseline between spaced factors (S = k . L²). Whether to keep the raised point as \\cdot (or ·) or normalise it to '.' needs a reviewer's decision. The two dots are easy to tell apart on the page.", latex: '1{\cdot}75; k\,.\,L^{2}', reference_pdf_pages: [36, 60], settled: false, crops: [{pdf_page: 60, box: [390, 214, 145, 26], shows: '1{\cdot}75 \times 10^{6}\,\mu'}, {pdf_page: 36, box: [230, 838, 85, 26], shows: 'S = k\,.\,L^{2}'}]}
+html_chunking: {level: 2, reason: "a long treatise: most chapters run 16 to 106 pages (only X, 5 pp., and the Epilogue are short) and divide into substantial sections by running-head topic and italic subheading"}
+figures:
+  - {entry: ch2, pdf_page: 57, label: "Fig. 1", caption: "Nerve-cells, from larger and smaller animals (Minot, after Irving Hardesty)"}
+  - {entry: ch2, pdf_page: 59, label: "Fig. 2", caption: "Relative magnitudes of some minute organisms (Zsigmondy)"}
+  - {entry: ch3, pdf_page: 81, label: "Fig. 3", caption: "Curves of growth in man (Quetelet and Bowditch)"}
+  - {entry: ch3, pdf_page: 86, label: "Fig. 4", caption: "Mean annual increments of stature in man (Quetelet and Bowditch)"}
+  - {entry: ch3, pdf_page: 89, label: "Fig. 5", caption: "Mean annual increments of weight in man (Quetelet and Bowditch)"}
+  - {entry: ch3, pdf_page: 91, label: "Fig. 6", caption: "The ratio, throughout life, of female weight to male (Quetelet)"}
+  - {entry: ch3, pdf_page: 94, label: "Fig. 7", caption: "Curve of growth of child, before and after birth (His and Rüssow)"}
+  - {entry: ch3, pdf_page: 95, label: "Fig. 8", caption: "Curve of growth of child, before and after birth (His and Rüssow)"}
+  - {entry: ch3, pdf_page: 96, label: "Fig. 9", caption: "Curve of growth of child, before and after birth (His and Rüssow)"}
+  - {entry: ch3, pdf_page: 97, label: "Fig. 10", caption: "Curve of growth of bamboo (Ostwald, after Kraus)"}
+  - {entry: ch3, pdf_page: 100, label: "Fig. 11", caption: "Coefficients of variability in human stature (Boas and Wissler)"}
+  - {entry: ch3, pdf_page: 103, label: "Fig. 12", caption: "Growth in weight of mouse (Wolfgang Ostwald)"}
+  - {entry: ch3, pdf_page: 104, label: "Fig. 13", caption: "Growth in weight of silkworm (Luciani and Lo Monaco)"}
+  - {entry: ch3, pdf_page: 105, label: "Fig. 14", caption: "Growth in weight of tadpole (Ostwald, after Schaper)"}
+  - {entry: ch3, pdf_page: 106, label: "Fig. 15", caption: "Larval eels, or Leptocephali, and young elver (Joh. Schmidt); full-page photograph"}
+  - {entry: ch3, pdf_page: 107, label: "Fig. 16", caption: "Growth in length of Spirogyra (Hofmeister)"}
+  - {entry: ch3, pdf_page: 108, label: "Fig. 17", caption: "Pulsations of growth in Crocus (Bose)"}
+  - {entry: ch3, pdf_page: 110, label: "Fig. 18", caption: "Relative growth of brain, heart and body of man (Quetelet)"}
+  - {entry: ch3, pdf_page: 114, label: "Fig. 19", caption: "Ratio of stature to span of arms (Quetelet)"}
+  - {entry: ch3, pdf_page: 116, label: "Fig. 20", caption: "Rates of growth near the tip of a bean-root (Sachs)"}
+  - {entry: ch3, pdf_page: 119, label: "Fig. 21", caption: "The weight-length ratio of the plaice"}
+  - {entry: ch3, pdf_page: 120, label: "Fig. 22", caption: "Annual periodic changes in the weight-length ratio of the plaice"}
+  - {entry: ch3, pdf_page: 124, label: "Fig. 23", caption: "Variability of tail-forceps in earwigs (Bateson)"}
+  - {entry: ch3, pdf_page: 125, label: "Fig. 24", caption: "Variability of body-length in plaice"}
+  - {entry: ch3, pdf_page: 129, label: "Fig. 25", caption: "Rate of growth in plants in relation to temperature (Sachs)"}
+  - {entry: ch3, pdf_page: 132, label: "Fig. 26", caption: "Rate of growth in maize in relation to temperature, observed (Köppen), and calculated curves"}
+  - {entry: ch3, pdf_page: 133, label: "Fig. 27", caption: "Rate of growth in roots of peas in relation to temperature (Miss I. Leitch)"}
+  - {entry: ch3, pdf_page: 135, label: "Fig. 28", caption: "Rate of growth of frog in relation to temperature (Jenkinson, after O. Hertwig)"}
+  - {entry: ch3, pdf_page: 136, label: "Fig. 29", caption: "Calculated curves of the rate of growth of frog in relation to temperature"}
+  - {entry: ch3, pdf_page: 139, label: "Fig. 30", caption: "Seasonal fluctuation of rate of growth in man (Daffner)"}
+  - {entry: ch3, pdf_page: 140, label: "Fig. 31", caption: "Seasonal fluctuation in the rate of growth of trees (C. E. Hall)"}
+  - {entry: ch3, pdf_page: 142, label: "Fig. 32", caption: "Long-period fluctuation in the rate of growth of Arizona trees (A. E. Douglass); set sideways on the page"}
+  - {entry: ch3, pdf_page: 148, label: "Fig. 33", caption: "The varying form of brine-shrimps (Artemia) in relation to salinity (Abonyi)"}
+  - {entry: ch3, pdf_page: 149, label: "Fig. 34", caption: "The varying form of brine-shrimps (Artemia) in relation to salinity (Abonyi)"}
+  - {entry: ch3, pdf_page: 160, label: "Figs. 35-39", caption: "Curves of regenerative growth in tadpoles' tails (M. L. Durbin); pp. 140-145, PDF 160-165 (Figs. 35 and 36 on PDF 160, 37 on 162, 38 on 163, 39 on 165)"}
+  - {entry: ch3, pdf_page: 168, label: "Fig. 40", caption: "Relation between amount of tail removed, amount restored, and time required for restoration (M. M. Ellis)"}
+  - {entry: ch4, pdf_page: 189, label: "Fig. 41", caption: "Caryokinesis in trout's egg (Prenant, after Prof. P. Bouin)"}
+  - {entry: ch4, pdf_page: 191, label: "Figs. 42-51", caption: "Diagrams of mitotic cell-division (Prof. E. B. Wilson); pp. 171-175, PDF 191-195"}
+  - {entry: ch4, pdf_page: 200, label: "Fig. 52", caption: "Chromosomes in course of splitting and separation (Hatschek and Flemming)"}
+  - {entry: ch4, pdf_page: 201, label: "Fig. 53", caption: "Annular chromosomes of mole-cricket (Wilson, after vom Rath)"}
+  - {entry: ch4, pdf_page: 202, label: "Figs. 54-56", caption: "Diagrams illustrating a hypothetic field of force in caryokinesis (Prof. W. Peddie); pp. 182-184, PDF 202-204"}
+  - {entry: ch4, pdf_page: 206, label: "Fig. 57", caption: "An artificial figure of caryokinesis (Leduc)"}
+  - {entry: ch4, pdf_page: 209, label: "Fig. 58", caption: "A segmented egg of Cerebratulus (Prenant, after Coe)"}
+  - {entry: ch4, pdf_page: 209, label: "Fig. 59", caption: "Diagram of a field of force with two like poles"}
+  - {entry: ch5, pdf_page: 233, label: "Fig. 60", caption: "A budding yeast-cell"}
+  - {entry: ch5, pdf_page: 238, label: "Fig. 61", caption: "The roulettes of the conic sections"}
+  - {entry: ch5, pdf_page: 240, label: "Fig. 62", caption: "Mode of development of an unduloid from a cylindrical tube"}
+  - {entry: ch5, pdf_page: 242, label: "Figs. 63-65", caption: "Cylindrical, unduloid, nodoid and catenoid oil-globules (Plateau); pp. 222-223, PDF 242-243"}
+  - {entry: ch5, pdf_page: 244, label: "Fig. 66", caption: "Diagram of the nodoid, or elastic curve"}
+  - {entry: ch5, pdf_page: 246, label: "Fig. 67", caption: "Diagram of a cylinder capped by the corresponding portion of a sphere"}
+  - {entry: ch5, pdf_page: 247, label: "Fig. 68", caption: "A liquid cylinder breaking up into spheres"}
+  - {entry: ch5, pdf_page: 254, label: "Fig. 69", caption: "The same phenomenon in a protoplasmic cell of Trianea"}
+  - {entry: ch5, pdf_page: 255, label: "Fig. 70", caption: "Some phases of a splash (A. M. Worthington); photographs"}
+  - {entry: ch5, pdf_page: 256, label: "Fig. 71", caption: "A breaking wave (A. M. Worthington); photographs"}
+  - {entry: ch5, pdf_page: 257, label: "Fig. 72", caption: "The calycles of some campanularian zoophytes"}
+  - {entry: ch5, pdf_page: 266, label: "Fig. 73", caption: "A flagellate monad, Distigma proteus (Saville Kent)"}
+  - {entry: ch5, pdf_page: 266, label: "Fig. 74", caption: "Noctiluca miliaris, diagrammatic"}
+  - {entry: ch5, pdf_page: 267, label: "Fig. 75", caption: "Various species of Vorticella (Saville Kent and others)"}
+  - {entry: ch5, pdf_page: 268, label: "Fig. 76", caption: "Various species of Salpingoeca (Saville Kent)"}
+  - {entry: ch5, pdf_page: 268, label: "Fig. 77", caption: "Species of Tintinnus, Dinobryon and Codonella (Saville Kent)"}
+  - {entry: ch5, pdf_page: 268, label: "Fig. 78", caption: "The tube or cup of Vaginicola"}
+  - {entry: ch5, pdf_page: 269, label: "Fig. 79", caption: "The same of Folliculina"}
+  - {entry: ch5, pdf_page: 269, label: "Fig. 80", caption: "Trachelophyllum (Wreszniowski)"}
+  - {entry: ch5, pdf_page: 272, label: "Fig. 81", caption: "Trichodina pediculus"}
+  - {entry: ch5, pdf_page: 273, label: "Fig. 82", caption: "Dinenympha gracilis (Leidy)"}
+  - {entry: ch5, pdf_page: 274, label: "Fig. 83", caption: "A \"collar-cell\" of Codosiga"}
+  - {entry: ch5, pdf_page: 276, label: "Fig. 84", caption: "Various species of Lagena (Brady)"}
+  - {entry: ch5, pdf_page: 277, label: "Fig. 85", caption: "Hanging drops, to illustrate the unduloid form (C. R. Darling); photographs"}
+  - {entry: ch5, pdf_page: 280, label: "Fig. 86", caption: "Diagram of a fluted cylinder"}
+  - {entry: ch5, pdf_page: 282, label: "Fig. 87", caption: "Nodosaria scalaris (Brady)"}
+  - {entry: ch5, pdf_page: 282, label: "Fig. 88", caption: "Fluted and pleated gonangia of certain Campanularians (Allman)"}
+  - {entry: ch5, pdf_page: 283, label: "Fig. 89", caption: "Various species of Nodosaria, Sagrina and Rheophax (Brady)"}
+  - {entry: ch5, pdf_page: 286, label: "Fig. 90", caption: "Trypanosoma tineae and Spirochaeta anodontae, to shew undulating membranes (Minchin and Fantham)"}
+  - {entry: ch5, pdf_page: 287, label: "Fig. 91", caption: "Some species of Trichomastix and Trichomonas (Kofoid)"}
+  - {entry: ch5, pdf_page: 288, label: "Fig. 92", caption: "Herpetomonas assuming the undulatory membrane of a Trypanosome (D. L. Mackinnon)"}
+  - {entry: ch5, pdf_page: 291, label: "Fig. 93", caption: "Diagram of a human blood-corpuscle"}
+  - {entry: ch5, pdf_page: 293, label: "Fig. 94", caption: "Sperm-cells of decapod crustacea, Inachus and Galathea (Koltzoff)"}
+  - {entry: ch5, pdf_page: 294, label: "Fig. 95", caption: "The same, in saline solutions of varying density (Koltzoff)"}
+  - {entry: ch5, pdf_page: 295, label: "Fig. 96", caption: "A sperm-cell of Dromia (Koltzoff)"}
+  - {entry: ch6, pdf_page: 305, label: "Fig. 97", caption: "Chondriosomes in cells of kidney and pancreas (Barratt and Mathews)"}
+  - {entry: ch6, pdf_page: 310, label: "Fig. 98", caption: "Adsorptive concentration of potassium salts in various plant-cells (Macallum)"}
+  - {entry: ch7, pdf_page: 314, label: "Fig. 99", caption: "Equilibrium of surface-tension in a floating drop"}
+  - {entry: ch7, pdf_page: 315, label: "Figs. 100, 101", caption: "Equilibrium of surface-tension in a floating drop (continued)"}
+  - {entry: ch7, pdf_page: 318, label: "Fig. 102", caption: "Plateau's \"bourrelet\" in plant-cells; diagrammatic (Berthold)"}
+  - {entry: ch7, pdf_page: 318, label: "Fig. 103", caption: "Parenchyma of maize, shewing the same phenomenon"}
+  - {entry: ch7, pdf_page: 319, label: "Fig. 104", caption: "Diagram of the partition-wall between two soap-bubbles"}
+  - {entry: ch7, pdf_page: 320, label: "Fig. 105", caption: "Diagram of the partition-wall between two soap-bubbles"}
+  - {entry: ch7, pdf_page: 320, label: "Fig. 106", caption: "Diagram of a partition in a conical cell"}
+  - {entry: ch7, pdf_page: 320, label: "Fig. 107", caption: "Chains of cells in Nostoc, Anabaena and other low algae"}
+  - {entry: ch7, pdf_page: 321, label: "Fig. 108", caption: "Diagram of a symmetrically divided soap-bubble"}
+  - {entry: ch7, pdf_page: 322, label: "Fig. 109", caption: "Arrangement of partitions in dividing spores of Pellia (Campbell)"}
+  - {entry: ch7, pdf_page: 323, label: "Fig. 110", caption: "Cells of Dictyota (Reinke)"}
+  - {entry: ch7, pdf_page: 323, label: "Figs. 111, 112", caption: "Terminal and other cells of Chara, and young antheridium of Chara"}
+  - {entry: ch7, pdf_page: 324, label: "Fig. 113", caption: "Diagram of cell-walls and partitions under various conditions of tension"}
+  - {entry: ch7, pdf_page: 327, label: "Fig. 114", caption: "The partition-surfaces of three interconnected bubbles"}
+  - {entry: ch7, pdf_page: 328, label: "Fig. 115", caption: "The partition-surfaces of three interconnected bubbles"}
+  - {entry: ch7, pdf_page: 329, label: "Fig. 116", caption: "Diagram of four interconnected cells or bubbles"}
+  - {entry: ch7, pdf_page: 331, label: "Fig. 117", caption: "Various configurations of four cells in a frog's egg (Rauber)"}
+  - {entry: ch7, pdf_page: 333, label: "Fig. 118", caption: "Another diagram of two conjoined soap-bubbles"}
+  - {entry: ch7, pdf_page: 334, label: "Fig. 119", caption: "A froth of bubbles, shewing its outer or \"epidermal\" layer"}
+  - {entry: ch7, pdf_page: 337, label: "Fig. 120", caption: "A tetrahedron, or tetrahedral system, shewing its centre of symmetry"}
+  - {entry: ch7, pdf_page: 339, label: "Fig. 121", caption: "A group of hexagonal cells (Bonanni)"}
+  - {entry: ch7, pdf_page: 340, label: "Figs. 122, 123", caption: "Artificial cellular tissues (Leduc); photographs"}
+  - {entry: ch7, pdf_page: 341, label: "Fig. 124", caption: "Epidermis of Girardia (Goebel)"}
+  - {entry: ch7, pdf_page: 342, label: "Fig. 125", caption: "Soap-froth, and the same under compression (Rhumbler)"}
+  - {entry: ch7, pdf_page: 342, label: "Fig. 126", caption: "Epidermal cells of Elodea canadensis (Berthold)"}
+  - {entry: ch7, pdf_page: 345, label: "Fig. 127", caption: "Lithostrotion Martini (Nicholson)"}
+  - {entry: ch7, pdf_page: 345, label: "Fig. 128", caption: "Cyathophyllum hexagonum (Nicholson, after Zittel)"}
+  - {entry: ch7, pdf_page: 346, label: "Fig. 129", caption: "Arachnophyllum pentagonum (Nicholson)"}
+  - {entry: ch7, pdf_page: 346, label: "Fig. 130", caption: "Heliolites (Woods)"}
+  - {entry: ch7, pdf_page: 347, label: "Fig. 131", caption: "Confluent septa in Thamnastraea and Comoseris (Nicholson, after Zittel)"}
+  - {entry: ch7, pdf_page: 350, label: "Fig. 132", caption: "Geometrical construction of a bee's cell"}
+  - {entry: ch7, pdf_page: 355, label: "Fig. 133", caption: "Stellate cells in the pith of a rush; diagrammatic"}
+  - {entry: ch7, pdf_page: 357, label: "Fig. 134", caption: "Diagram of soap-films formed in a cubical wire skeleton (Plateau)"}
+  - {entry: ch7, pdf_page: 361, label: "Fig. 135", caption: "Polar furrows in systems of four soap-bubbles (Robert)"}
+  - {entry: ch8, pdf_page: 367, label: "Figs. 136-138", caption: "Diagrams illustrating the division of a cube by partitions of minimal area; pp. 347-350, PDF 367-370"}
+  - {entry: ch8, pdf_page: 371, label: "Fig. 139", caption: "Cells from hairs of Sphacelaria (Berthold)"}
+  - {entry: ch8, pdf_page: 373, label: "Fig. 140", caption: "The bisection of an isosceles triangle by minimal partitions"}
+  - {entry: ch8, pdf_page: 373, label: "Fig. 141", caption: "The similar partitioning of spheroidal and conical cells"}
+  - {entry: ch8, pdf_page: 375, label: "Fig. 142", caption: "S-shaped partitions from cells of algae and mosses (Reinke and others)"}
+  - {entry: ch8, pdf_page: 376, label: "Fig. 143", caption: "Diagrammatic explanation of the S-shaped partitions"}
+  - {entry: ch8, pdf_page: 379, label: "Fig. 144", caption: "Development of Erythrotrichia (Berthold)"}
+  - {entry: ch8, pdf_page: 379, label: "Fig. 145", caption: "Periclinal, anticlinal and radial partitioning of a quadrant"}
+  - {entry: ch8, pdf_page: 381, label: "Fig. 146", caption: "Construction for the minimal partitioning of a quadrant"}
+  - {entry: ch8, pdf_page: 382, label: "Fig. 147", caption: "Another diagram of anticlinal and periclinal partitions"}
+  - {entry: ch8, pdf_page: 383, label: "Fig. 148", caption: "Mode of segmentation of an artificially flattened frog's egg (Roux)"}
+  - {entry: ch8, pdf_page: 384, label: "Fig. 149", caption: "The bisection, by minimal partitions, of a prism of small angle"}
+  - {entry: ch8, pdf_page: 385, label: "Fig. 150", caption: "Comparative diagram of the various modes of bisection of a prismatic sector"}
+  - {entry: ch8, pdf_page: 387, label: "Fig. 151", caption: "Diagram of the further growth of the two halves of a quadrantal cell"}
+  - {entry: ch8, pdf_page: 390, label: "Fig. 152", caption: "Diagram of the origin of an epidermic layer of cells"}
+  - {entry: ch8, pdf_page: 391, label: "Fig. 153", caption: "A discoidal cell dividing into octants"}
+  - {entry: ch8, pdf_page: 392, label: "Fig. 154", caption: "A germinating spore of Riccia (after Campbell), to shew the manner of space-partitioning in the cellular tissue"}
+  - {entry: ch8, pdf_page: 393, label: "Figs. 155, 156", caption: "Theoretical arrangement of successive partitions in a discoidal cell"}
+  - {entry: ch8, pdf_page: 394, label: "Fig. 157", caption: "Sections of a moss-embryo (Kienitz-Gerloff)"}
+  - {entry: ch8, pdf_page: 395, label: "Fig. 158", caption: "Various possible arrangements of partitions in groups of four to eight cells"}
+  - {entry: ch8, pdf_page: 396, label: "Fig. 159", caption: "Three modes of partitioning in a system of six cells"}
+  - {entry: ch8, pdf_page: 397, label: "Figs. 160, 161", caption: "Segmenting eggs of Trochus (Robert), and of Cynthia (Conklin)"}
+  - {entry: ch8, pdf_page: 397, label: "Fig. 162", caption: "Section of the apical cone of Salvinia (Pringsheim)"}
+  - {entry: ch8, pdf_page: 397, label: "Figs. 163, 164", caption: "Segmenting eggs of Pyrosoma (Korotneff), and of Echinus (Driesch)"}
+  - {entry: ch8, pdf_page: 398, label: "Fig. 165", caption: "Segmenting egg of a cephalopod (Watase)"}
+  - {entry: ch8, pdf_page: 398, label: "Figs. 166, 167", caption: "Eggs segmenting under pressure: of Echinus and Nereis (Driesch), and of a frog (Roux)"}
+  - {entry: ch8, pdf_page: 401, label: "Fig. 168", caption: "Various arrangements of a group of eight cells on the surface of a frog's egg (Rauber)"}
+  - {entry: ch8, pdf_page: 403, label: "Fig. 169", caption: "Diagram of the partitions and interfacial contacts in a system of eight cells"}
+  - {entry: ch8, pdf_page: 404, label: "Fig. 170", caption: "Various modes of aggregation of eight oil-drops (Roux)"}
+  - {entry: ch8, pdf_page: 406, label: "Fig. 171", caption: "Forms, or species, of Asterolampra (Greville)"}
+  - {entry: ch8, pdf_page: 407, label: "Fig. 172", caption: "Diagrammatic section of an alcyonarian polype"}
+  - {entry: ch8, pdf_page: 408, label: "Fig. 173", caption: "Section of Heterophyllia (Nicholson and Martin Duncan)"}
+  - {entry: ch8, pdf_page: 409, label: "Fig. 174", caption: "Section of Heterophyllia (Nicholson and Martin Duncan)"}
+  - {entry: ch8, pdf_page: 411, label: "Fig. 175", caption: "Diagrammatic section of a ctenophore (Eucharis)"}
+  - {entry: ch8, pdf_page: 412, label: "Fig. 176", caption: "Diagram of the construction of a Pluteus larva"}
+  - {entry: ch8, pdf_page: 413, label: "Fig. 177", caption: "Diagram of the construction of a Pluteus larva"}
+  - {entry: ch8, pdf_page: 414, label: "Figs. 178, 179", caption: "Diagrams of the development of stomata, in Sedum and in the hyacinth"}
+  - {entry: ch8, pdf_page: 416, label: "Fig. 180", caption: "Various spores and pollen-grains (Berthold and others)"}
+  - {entry: ch8, pdf_page: 417, label: "Fig. 181", caption: "Spore of Anthoceros (Campbell)"}
+  - {entry: ch8, pdf_page: 420, label: "Figs. 182, 184, 189", caption: "Diagrammatic modes of division of a cell under certain conditions of asymmetry; pp. 400-405, PDF 420-425"}
+  - {entry: ch8, pdf_page: 422, label: "Fig. 183", caption: "Development of the embryo of Sphagnum (Campbell)"}
+  - {entry: ch8, pdf_page: 423, label: "Fig. 185", caption: "The gemma of a moss (Campbell)"}
+  - {entry: ch8, pdf_page: 424, label: "Fig. 186", caption: "The antheridium of Riccia (Campbell)"}
+  - {entry: ch8, pdf_page: 424, label: "Fig. 187", caption: "Section of growing shoot of Selaginella, diagrammatic"}
+  - {entry: ch8, pdf_page: 424, label: "Fig. 188", caption: "An embryo of Jungermannia (Kienitz-Gerloff)"}
+  - {entry: ch8, pdf_page: 426, label: "Fig. 190", caption: "Development of the sporangium of Osmunda (Bower)"}
+  - {entry: ch8, pdf_page: 428, label: "Fig. 191", caption: "Embryos of Phascum and of Adiantum (Kienitz-Gerloff)"}
+  - {entry: ch8, pdf_page: 428, label: "Fig. 192", caption: "A section of Girardia (Goebel)"}
+  - {entry: ch8, pdf_page: 429, label: "Fig. 193", caption: "An antheridium of Pteris (Strasburger)"}
+  - {entry: ch9, pdf_page: 433, label: "Fig. 194", caption: "Spicules of Siphonogorgia and Anthogorgia (Studer)"}
+  - {entry: ch9, pdf_page: 441, label: "Figs. 195-197", caption: "Calcospherites, deposited in white of egg (Harting); pp. 421-422, PDF 441-443"}
+  - {entry: ch9, pdf_page: 442, label: "Fig. 198", caption: "Sections of the shell of Mya (Carpenter)"}
+  - {entry: ch9, pdf_page: 443, label: "Fig. 199", caption: "Concretions, or spicules, artificially deposited in cartilage (Harting)"}
+  - {entry: ch9, pdf_page: 444, label: "Fig. 200", caption: "Further illustrations of alcyonarian spicules: Eunicea (Studer)"}
+  - {entry: ch9, pdf_page: 445, label: "Figs. 201-203", caption: "Associated, aggregated and composite calcospherites (Harting); pp. 425-426, PDF 445-446"}
+  - {entry: ch9, pdf_page: 447, label: "Fig. 204", caption: "Harting's \"conostats\""}
+  - {entry: ch9, pdf_page: 448, label: "Fig. 205", caption: "Liesegang's rings (Leduc)"}
+  - {entry: ch9, pdf_page: 449, label: "Fig. 206", caption: "Relay-crystals of common salt (Bowman)"}
+  - {entry: ch9, pdf_page: 449, label: "Fig. 207", caption: "Wheel-like crystals in a colloid medium (Bowman)"}
+  - {entry: ch9, pdf_page: 452, label: "Fig. 208", caption: "A concentrically striated calcospherite or spherocrystal (Harting)"}
+  - {entry: ch9, pdf_page: 452, label: "Fig. 209", caption: "Otoliths of plaice, shewing \"age-rings\" (Wallace)"}
+  - {entry: ch9, pdf_page: 456, label: "Fig. 210", caption: "Spicules, or calcospherites, of Astrosclera (Lister)"}
+  - {entry: ch9, pdf_page: 462, label: "Figs. 211, 212", caption: "C- and S-shaped spicules of sponges and holothurians (Sollas and Théel)"}
+  - {entry: ch9, pdf_page: 462, label: "Fig. 213", caption: "An amphidisc of Hyalonema"}
+  - {entry: ch9, pdf_page: 465, label: "Figs. 214-217", caption: "Spicules of calcareous, tetractinellid and hexactinellid sponges, and of various holothurians (Haeckel, Schultze, Sollas and Théel); pp. 445-452, PDF 465-472"}
+  - {entry: ch9, pdf_page: 480, label: "Fig. 218", caption: "Diagram of a solid body confined by surface-energy to a liquid boundary-film"}
+  - {entry: ch9, pdf_page: 484, label: "Fig. 219", caption: "Astrorhiza limicola and arenaria (Brady); full page"}
+  - {entry: ch9, pdf_page: 488, label: "Fig. 220", caption: "A nuclear \"reticulum plasmatique\" (Carnoy)"}
+  - {entry: ch9, pdf_page: 489, label: "Fig. 221", caption: "A spherical radiolarian, Aulonia hexagona (Haeckel)"}
+  - {entry: ch9, pdf_page: 489, label: "Fig. 222", caption: "Actinomma arcadophorum (Haeckel)"}
+  - {entry: ch9, pdf_page: 490, label: "Fig. 223", caption: "Ethmosphaera conosiphonia (Haeckel)"}
+  - {entry: ch9, pdf_page: 490, label: "Fig. 224", caption: "Portions of shells of Cenosphaera favosa and vesparia (Haeckel)"}
+  - {entry: ch9, pdf_page: 491, label: "Fig. 225", caption: "Aulastrum triceros (Haeckel)"}
+  - {entry: ch9, pdf_page: 492, label: "Fig. 226", caption: "Part of the skeleton of Cannorhaphis (Haeckel)"}
+  - {entry: ch9, pdf_page: 492, label: "Fig. 227", caption: "A Nassellarian skeleton, Callimitra carolotae (Haeckel)"}
+  - {entry: ch9, pdf_page: 494, label: "Figs. 228, 229", caption: "Portions of Dictyocha stapedia (Haeckel)"}
+  - {entry: ch9, pdf_page: 496, label: "Fig. 230", caption: "Diagram to illustrate the conformation of Callimitra"}
+  - {entry: ch9, pdf_page: 499, label: "Fig. 231", caption: "Skeletons of various radiolarians (Haeckel); full page"}
+  - {entry: ch9, pdf_page: 501, label: "Fig. 232", caption: "Diagrammatic structure of the skeleton of Dorataspis (Haeckel)"}
+  - {entry: ch9, pdf_page: 503, label: "Figs. 233, 234", caption: "Phatnaspis cristata (Haeckel), and a diagram of the same"}
+  - {entry: ch9, pdf_page: 504, label: "Fig. 235", caption: "Phractaspis prototypus (Haeckel)"}
+  - {entry: ch10, pdf_page: 508, label: "Fig. 236", caption: "Annular and spiral thickenings in the walls of plant-cells"}
+  - {entry: ch11, pdf_page: 514, label: "Fig. 237", caption: "A radiograph of the shell of Nautilus (Green and Gardiner); full-page photograph"}
+  - {entry: ch11, pdf_page: 515, label: "Fig. 238", caption: "A spiral foraminifer, Globigerina (Brady)"}
+  - {entry: ch11, pdf_page: 517, label: "Figs. 239-242", caption: "Diagrams to illustrate the development or growth of a logarithmic spiral; pp. 497-501, PDF 517-521 (the List of Illustrations misprints the pages as 407-501)"}
+  - {entry: ch11, pdf_page: 522, label: "Fig. 243", caption: "A helicoid and a scorpioid cyme"}
+  - {entry: ch11, pdf_page: 523, label: "Fig. 244", caption: "An Archimedean spiral"}
+  - {entry: ch11, pdf_page: 525, label: "Figs. 245-247", caption: "More diagrams of the development of a logarithmic spiral; pp. 505-506, PDF 525-526"}
+  - {entry: ch11, pdf_page: 528, label: "Figs. 248-257", caption: "Various diagrams illustrating the mathematical theory of gnomons; pp. 508-513, PDF 528-533"}
+  - {entry: ch11, pdf_page: 534, label: "Fig. 258", caption: "A shell of Haliotis, to shew how each increment of the shell constitutes a gnomon to the preexisting structure"}
+  - {entry: ch11, pdf_page: 534, label: "Figs. 259, 260", caption: "Spiral foraminifera, Pulvinulina and Cristellaria, to illustrate the same principle; pp. 514-515, PDF 534-535"}
+  - {entry: ch11, pdf_page: 537, label: "Fig. 261", caption: "Another diagram of a logarithmic spiral"}
+  - {entry: ch11, pdf_page: 539, label: "Fig. 262", caption: "A diagram of the logarithmic spiral of Nautilus (Moseley)"}
+  - {entry: ch11, pdf_page: 541, label: "Fig. 263", caption: "Operculum of Turbo (Moseley)"}
+  - {entry: ch11, pdf_page: 542, label: "Fig. 264", caption: "Opercula of Turbo and of Nerita (Moseley)"}
+  - {entry: ch11, pdf_page: 545, label: "Fig. 265", caption: "A section of the shell of Melo ethiopicus"}
+  - {entry: ch11, pdf_page: 546, label: "Fig. 266", caption: "Shells of Harpa and Dolium, to illustrate generating curves and generating spirals"}
+  - {entry: ch11, pdf_page: 549, label: "Fig. 267", caption: "D'Orbigny's Helicometer"}
+  - {entry: ch11, pdf_page: 551, label: "Fig. 268", caption: "Section of a nautiloid shell, to shew the \"protoconch\""}
+  - {entry: ch11, pdf_page: 552, label: "Figs. 269-273", caption: "Diagrams of logarithmic spirals, of various angles; pp. 532-535, PDF 552-555"}
+  - {entry: ch11, pdf_page: 557, label: "Figs. 274, 276, 277", caption: "Constructions for determining the angle of a logarithmic spiral; pp. 537-538, PDF 557-558"}
+  - {entry: ch11, pdf_page: 557, label: "Fig. 275", caption: "An ammonite, to shew its corrugated surface-pattern"}
+  - {entry: ch11, pdf_page: 562, label: "Figs. 278-280", caption: "Illustrations of the \"angle of retardation\"; pp. 542-544, PDF 562-564"}
+  - {entry: ch11, pdf_page: 570, label: "Fig. 281", caption: "A shell of Macroscaphites, to shew change of curvature"}
+  - {entry: ch11, pdf_page: 571, label: "Fig. 282", caption: "Construction for determining the length of the coiled spire"}
+  - {entry: ch11, pdf_page: 574, label: "Fig. 283", caption: "Section of the shell of Triton corrugatus (Woodward)"}
+  - {entry: ch11, pdf_page: 575, label: "Fig. 284", caption: "Lamellaria perspicua and Sigaretus haliotoides (Woodward)"}
+  - {entry: ch11, pdf_page: 579, label: "Fig. 285", caption: "Section of the shell of Terebra maculata"}
+  - {entry: ch11, pdf_page: 580, label: "Fig. 286", caption: "Section of the shell of Trochus niloticus"}
+  - {entry: ch11, pdf_page: 583, label: "Figs. 287-289", caption: "Diagrams illustrating the lines of growth on a lamellibranch shell; pp. 563-565, PDF 583-585"}
+  - {entry: ch11, pdf_page: 587, label: "Fig. 290", caption: "Caprinella adversa (Woodward)"}
+  - {entry: ch11, pdf_page: 587, label: "Fig. 291", caption: "Section of the shell of Productus (Woods)"}
+  - {entry: ch11, pdf_page: 588, label: "Fig. 292", caption: "The \"skeletal loop\" of Terebratula (Woods)"}
+  - {entry: ch11, pdf_page: 589, label: "Figs. 293, 294", caption: "The spiral arms of Spirifer and of Atrypa (Woods)"}
+  - {entry: ch11, pdf_page: 590, label: "Figs. 295-297", caption: "Shells of Cleodora, Hyalaea and other pteropods (Boas); pp. 570-571, PDF 590-591"}
+  - {entry: ch11, pdf_page: 592, label: "Figs. 298, 299", caption: "Coordinate diagrams of the shell-outline in certain pteropods; pp. 572-573, PDF 592-593"}
+  - {entry: ch11, pdf_page: 593, label: "Fig. 300", caption: "Development of the shell of Hyalaea tridentata (Tesch)"}
+  - {entry: ch11, pdf_page: 595, label: "Fig. 301", caption: "Pteropod shells, of Cleodora and Hyalaea, viewed from the side (Boas)"}
+  - {entry: ch11, pdf_page: 599, label: "Figs. 302, 303", caption: "Diagrams of septa in a conical shell"}
+  - {entry: ch11, pdf_page: 601, label: "Fig. 304", caption: "A section of Nautilus, shewing the logarithmic spirals of the septa to which the shell-spiral is the evolute; large photograph, with text above and below"}
+  - {entry: ch11, pdf_page: 602, label: "Fig. 305", caption: "Cast of the interior of the shell of Nautilus, to shew the contours of the septa at their junction with the shell-wall"}
+  - {entry: ch11, pdf_page: 604, label: "Fig. 306", caption: "Ammonites Sowerbyi, to shew septal outlines (Zittel, after Steinmann and Döderlein)"}
+  - {entry: ch11, pdf_page: 604, label: "Fig. 307", caption: "Suture-line of Pinacoceras (Zittel, after Hauer)"}
+  - {entry: ch12, pdf_page: 608, label: "Fig. 308", caption: "Shells of Hastigerina, to shew the \"mouth\" (Brady)"}
+  - {entry: ch12, pdf_page: 611, label: "Fig. 309", caption: "Nummulina antiquior (V. von Möller)"}
+  - {entry: ch12, pdf_page: 614, label: "Fig. 310", caption: "Cornuspira foliacea and Operculina complanata (Brady)"}
+  - {entry: ch12, pdf_page: 616, label: "Fig. 311", caption: "Miliolina pulchella and linnaeana (Brady)"}
+  - {entry: ch12, pdf_page: 616, label: "Fig. 312", caption: "Cyclammina cancellata (Brady)"}
+  - {entry: ch12, pdf_page: 617, label: "Fig. 313", caption: "Diagrammatic figure of Cyclammina"}
+  - {entry: ch12, pdf_page: 618, label: "Fig. 314", caption: "Orbulina universa (Brady)"}
+  - {entry: ch12, pdf_page: 620, label: "Fig. 315", caption: "Cristellaria reniformis (Brady)"}
+  - {entry: ch12, pdf_page: 623, label: "Fig. 316", caption: "Discorbina bertheloti (Brady)"}
+  - {entry: ch12, pdf_page: 624, label: "Fig. 317", caption: "Textularia trochus and concava (Brady)"}
+  - {entry: ch13, pdf_page: 635, label: "Fig. 318", caption: "Diagrammatic figure of a ram's horns (Sir V. Brooke)"}
+  - {entry: ch13, pdf_page: 636, label: "Fig. 319", caption: "Head of an Arabian wild goat (Sclater)"}
+  - {entry: ch13, pdf_page: 641, label: "Fig. 320", caption: "Head of Ovis Ammon, shewing St Venant's curves"}
+  - {entry: ch13, pdf_page: 643, label: "Fig. 321", caption: "St Venant's diagram of a triangular prism under torsion (Thomson and Tait)"}
+  - {entry: ch13, pdf_page: 643, label: "Fig. 322", caption: "Diagram of the same phenomenon in a ram's horn"}
+  - {entry: ch13, pdf_page: 649, label: "Fig. 323", caption: "Antlers of a Swedish elk (Lönnberg)"}
+  - {entry: ch13, pdf_page: 650, label: "Fig. 324", caption: "Head and antlers of Cervus duvauceli (Lydekker)"}
+  - {entry: ch14, pdf_page: 664, label: "Fig. 325", caption: "Diagram of spiral phyllotaxis (P. G. Tait)"}
+  - {entry: ch14, pdf_page: 665, label: "Fig. 326", caption: "Diagram of spiral phyllotaxis (P. G. Tait)"}
+  - {entry: ch14, pdf_page: 668, label: "Fig. 327", caption: "Further diagrams of phyllotaxis, to shew how various spiral appearances may arise out of one and the same angular leaf-divergence"}
+  - {entry: ch15, pdf_page: 684, label: "Fig. 328", caption: "Diagrammatic outlines of various sea-urchins"}
+  - {entry: ch15, pdf_page: 687, label: "Fig. 329", caption: "Diagram of the angle of branching in blood-vessels (Hess)"}
+  - {entry: ch15, pdf_page: 688, label: "Fig. 330", caption: "Diagram of the angle of branching in blood-vessels (Hess)"}
+  - {entry: ch16, pdf_page: 694, label: "Fig. 331", caption: "Diagram illustrating the flexure of a beam"}
+  - {entry: ch16, pdf_page: 698, label: "Fig. 332", caption: "Diagram illustrating the flexure of a beam"}
+  - {entry: ch16, pdf_page: 700, label: "Fig. 333", caption: "An example of the mode of arrangement of bast-fibres in a plant-stem (Schwendener)"}
+  - {entry: ch16, pdf_page: 701, label: "Fig. 334", caption: "Section of the head of a femur, to shew its trabecular structure (Schäfer, after Robinson)"}
+  - {entry: ch16, pdf_page: 702, label: "Fig. 335", caption: "Comparative diagrams of a crane-head and the head of a femur (Culmann and H. Meyer)"}
+  - {entry: ch16, pdf_page: 704, label: "Fig. 336", caption: "Diagram of stress-lines in the human foot (Sir D. MacAlister, after H. Meyer)"}
+  - {entry: ch16, pdf_page: 705, label: "Fig. 337", caption: "Trabecular structure of the os calcis (Sir D. MacAlister)"}
+  - {entry: ch16, pdf_page: 706, label: "Fig. 338", caption: "Diagram of shearing-stress in a loaded pillar"}
+  - {entry: ch16, pdf_page: 713, label: "Fig. 339", caption: "Diagrams of tied arch, and bowstring girder (Fidler)"}
+  - {entry: ch16, pdf_page: 716, label: "Figs. 340, 341", caption: "Diagrams of a bridge: shewing proposed span, the corresponding stress-diagram and reciprocal plan of construction (Fidler)"}
+  - {entry: ch16, pdf_page: 717, label: "Fig. 342", caption: "A loaded bracket and its reciprocal construction-diagram (Culmann)"}
+  - {entry: ch16, pdf_page: 718, label: "Figs. 343, 344", caption: "A cantilever bridge, with its reciprocal diagrams (Fidler)"}
+  - {entry: ch16, pdf_page: 720, label: "Fig. 345", caption: "A two-armed cantilever of the Forth Bridge (Fidler)"}
+  - {entry: ch16, pdf_page: 720, label: "Fig. 346", caption: "A two-armed cantilever with load distributed over two pier-heads, as in the quadrupedal skeleton"}
+  - {entry: ch16, pdf_page: 721, label: "Figs. 347-349", caption: "Stress-diagrams, or diagrams of bending moments, in the backbones of the horse, of a Dinosaur, and of Titanotherium; pp. 701-704, PDF 721-724"}
+  - {entry: ch16, pdf_page: 727, label: "Fig. 350", caption: "The skeleton of Stegosaurus"}
+  - {entry: ch16, pdf_page: 729, label: "Fig. 351", caption: "Bending-moments in a beam with fixed ends, to illustrate the mechanics of chevron-bones"}
+  - {entry: ch17, pdf_page: 749, label: "Figs. 352, 353", caption: "Coordinate diagrams of a circle, and its deformation into an ellipse"}
+  - {entry: ch17, pdf_page: 749, label: "Fig. 354", caption: "Comparison, by means of Cartesian coordinates, of the cannon-bones of various ruminant animals"}
+  - {entry: ch17, pdf_page: 749, label: "Fig. 355", caption: "Logarithmic coordinates"}
+  - {entry: ch17, pdf_page: 751, label: "Fig. 356", caption: "The circle of Fig. 352 inscribed in logarithmic coordinates"}
+  - {entry: ch17, pdf_page: 751, label: "Figs. 357, 358", caption: "Diagrams of oblique and radial coordinates"}
+  - {entry: ch17, pdf_page: 752, label: "Fig. 359", caption: "Lanceolate, ovate and cordate leaves, compared by the help of radial coordinates"}
+  - {entry: ch17, pdf_page: 753, label: "Fig. 360", caption: "A leaf of Begonia daedalea"}
+  - {entry: ch17, pdf_page: 755, label: "Fig. 361", caption: "A network of logarithmic spiral coordinates"}
+  - {entry: ch17, pdf_page: 758, label: "Fig. 362", caption: "Feet of ox, sheep and giraffe, compared by means of Cartesian coordinates"}
+  - {entry: ch17, pdf_page: 760, label: "Fig. 363", caption: "Feet of ox, sheep and giraffe, compared by means of Cartesian coordinates"}
+  - {entry: ch17, pdf_page: 760, label: "Fig. 364", caption: "\"Proportional diagrams\" of human physiognomy (Albert Dürer)"}
+  - {entry: ch17, pdf_page: 761, label: "Fig. 365", caption: "Median and lateral toes of a tapir, compared by means of rectangular and oblique coordinates"}
+  - {entry: ch17, pdf_page: 762, label: "Fig. 366", caption: "\"Proportional diagrams\" of human physiognomy (Albert Dürer)"}
+  - {entry: ch17, pdf_page: 762, label: "Figs. 367, 368", caption: "A comparison of the copepods Oithona and Sapphirina"}
+  - {entry: ch17, pdf_page: 764, label: "Fig. 369", caption: "The carapaces of certain crabs, Geryon, Corystes and others, compared by means of rectilinear and curvilinear coordinates"}
+  - {entry: ch17, pdf_page: 766, label: "Fig. 370", caption: "A comparison of certain amphipods, Harpinia, Stegocephalus and Hyperia"}
+  - {entry: ch17, pdf_page: 767, label: "Fig. 371", caption: "The calycles of certain campanularian zoophytes, inscribed in corresponding Cartesian networks"}
+  - {entry: ch17, pdf_page: 768, label: "Fig. 372", caption: "The calycles of certain species of Aglaophenia, similarly compared by means of curvilinear coordinates"}
+  - {entry: ch17, pdf_page: 768, label: "Figs. 373, 374", caption: "The fishes Argyropelecus and Sternoptyx, compared by means of rectangular and oblique coordinate systems"}
+  - {entry: ch17, pdf_page: 769, label: "Figs. 375, 376", caption: "Scarus and Pomacanthus, similarly compared by means of rectangular and coaxial systems"}
+  - {entry: ch17, pdf_page: 770, label: "Figs. 377-380", caption: "A comparison of the fishes Polyprion, Pseudopriacanthus, Scorpaena and Antigonia"}
+  - {entry: ch17, pdf_page: 771, label: "Figs. 381, 382", caption: "A similar comparison of Diodon and Orthagoriscus"}
+  - {entry: ch17, pdf_page: 773, label: "Fig. 383", caption: "The same of various crocodiles: C. porosus, C. americanus and Notosuchus terrestris"}
+  - {entry: ch17, pdf_page: 774, label: "Fig. 384", caption: "The pelvic girdles of Stegosaurus and Camptosaurus"}
+  - {entry: ch17, pdf_page: 775, label: "Figs. 385, 386", caption: "The shoulder-girdles of Cryptocleidus and of Ichthyosaurus"}
+  - {entry: ch17, pdf_page: 776, label: "Fig. 387", caption: "The skulls of Dimorphodon and of Pteranodon"}
+  - {entry: ch17, pdf_page: 777, label: "Figs. 388-392", caption: "The pelves of Archaeopteryx and of Apatornis compared, and a method illustrated whereby intermediate configurations may be found by interpolation (G. Heilmann); pp. 757-759, PDF 777-779"}
+  - {entry: ch17, pdf_page: 780, label: "Fig. 393", caption: "The same pelves, together with three of the intermediate or interpolated forms"}
+  - {entry: ch17, pdf_page: 781, label: "Figs. 394, 395", caption: "Comparison of the skulls of two extinct rhinoceroses, Hyrachyus and Aceratherium (Osborn)"}
+  - {entry: ch17, pdf_page: 782, label: "Fig. 396", caption: "Occipital views of various extinct rhinoceroses (Osborn)"}
+  - {entry: ch17, pdf_page: 783, label: "Figs. 397-400", caption: "Comparison with each other, and with the skull of Hyrachyus, of the skulls of Titanotherium, tapir, horse and rabbit; pp. 763-764, PDF 783-784"}
+  - {entry: ch17, pdf_page: 785, label: "Figs. 401, 402", caption: "Coordinate diagrams of the skulls of Eohippus and of Equus, with various actual and hypothetical intermediate types (Heilmann); pp. 765-767, PDF 785-787"}
+  - {entry: ch17, pdf_page: 789, label: "Fig. 403", caption: "A comparison of various human scapulae (Dwight)"}
+  - {entry: ch17, pdf_page: 790, label: "Fig. 404", caption: "A human skull, inscribed in Cartesian coordinates"}
+  - {entry: ch17, pdf_page: 790, label: "Fig. 405", caption: "The same coordinates on a new projection, adapted to the skull of the chimpanzee"}
+  - {entry: ch17, pdf_page: 791, label: "Fig. 406", caption: "Chimpanzee's skull, inscribed in the network of Fig. 405"}
+  - {entry: ch17, pdf_page: 791, label: "Fig. 407", caption: "Skull of baboon"}
+  - {entry: ch17, pdf_page: 793, label: "Fig. 408", caption: "Skull of dog, compared with the human skull of Fig. 404"}
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1-4 are the front cover, pastedown with a donor's label ('Presented by The estate of Herbert W. Rand, January 9, 1964'), and blank or flyleaf pages with a signature. They are not part of the book."}
+  - {pdf_page: 7, problem: "Out of order: the last page of the List of Illustrations (p. xv, Figs. 381-408) is bound between the back of the half-title (PDF 6) and the epigraph page (PDF 8), not after p. xiv (PDF 20). PDF 8 is probably the back of the same leaf."}
+  - {pdf_page: 8, problem: "Unnumbered epigraph page (Aquinas, Newton, Jellett) facing the title page. It lies outside the roman sequence i-ii (PDF 5-6), iii-xiv (PDF 9-20) and belongs to no segment; it is probably p. [xvi] of the misbound leaf."}
+  - {pdf_page: 125, problem: "A library stamp (Marine Biological Laboratory, Woods Hole) overlaps the figure (Fig. 24) at the upper right. Similar stamps are on PDF 9, 13, 273 (beside Fig. 82), 513, 635 (on the edge of Fig. 318), 775 (beside Fig. 385) and 813."}
+  - {pdf_page: 18, problem: "The List of Illustrations gives the pages of Figs. 239-242 as '407-501'. It is a misprint for 497-501; the figures are on PDF 517-521."}
+  - {pdf_page: 814, problem: "Blank page after the index (back of p. 793). PDF 815-816 are a publisher's catalogue ('Selection from the general catalogue of books published by the Cambridge University Press'), and PDF 817-820 are endpapers and the back cover. They belong to no segment."}
+uncertain:
+  - {pdf_page: 8, what: "Whether the epigraph page should count as p. [xvi] (the back of the misbound p. xv leaf). It is left out of the page map."}
+  - {pdf_page: 552, what: "The exponential base is printed as a lunate ϵ here (p. 532) but as italic e on p. 543 (PDF 563). The survey says to copy what each page shows; a reviewer may prefer to normalise to e."}
+  - {pdf_page: 525, what: "In footnote type, italic a and α are not reliably distinguishable at the scan's resolution. The rule falls back on meaning: the spiral's angle is α, a constant is a."}
+  - {pdf_page: 60, what: 'Whether raised decimal points (1·75) should be kept as \cdot / middle dot or normalised to a full stop; left to a reviewer.'}
+  - {pdf_page: 14, what: "The figures' PDF pages are worked out from the List of Illustrations' printed pages plus 20. That offset holds throughout the volume, and the contact sheets confirmed it at many figures. Where the List gives a range for a group of figures, only the first page is given, and the captions are the List's short descriptions, not the captions under the figures, which are often fuller."}
+  - {pdf_page: 798, what: "The Epilogue is entered as an unnumbered chapter (kind chapter); it could instead be treated as back matter."}
+summary: "D'Arcy Wentworth Thompson, On Growth and Form (Cambridge University Press, 1917): a 793-page treatise with 408 numbered figures. Its 20 entries are the Prefatory Note, seventeen chapters, the Epilogue and the Index. The printed numbers run 1-793 at a steady PDF offset of +20 (PDF 21-813). The scan is complete and clear. One leaf of front matter (p. xv of the List of Illustrations) is bound out of order at PDF 7, and library stamps touch a few pages."
