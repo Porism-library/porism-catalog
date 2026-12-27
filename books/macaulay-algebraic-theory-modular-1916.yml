@@ -16,7 +16,57 @@ scans:
     sha256: e85a7adbf1ebc70f9bfb66ef660926b2960c53b7c8693a1d3024251353ec8d5c
     pages: 136
     note: Gerstein - University of Toronto copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 876}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-vi"
+    status: wanted
+  - id: definitions
+    kind: front-matter
+    title: "Definitions"
+    pages: "xi-xii"
+    status: wanted
+  - id: references
+    kind: front-matter
+    title: "List of References"
+    pages: "xiii-xiv"
+    status: wanted
+  - id: introduction
+    kind: chapter
+    title: "Introduction"
+    pages: "1-2"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "The Resultant"
+    pages: "3-17"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "The Resolvent"
+    pages: "18-28"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "General Properties of Modules"
+    pages: "29-63"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The Inverse System and Modular Equations"
+    pages: "64-100"
+    status: wanted
+  - id: note-ideals
+    kind: appendix
+    title: "Note on the Theory of Ideals"
+    pages: "101-112"
+    status: wanted
 editions: []
