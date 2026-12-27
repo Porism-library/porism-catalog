@@ -1,0 +1,533 @@
+book_id: euclid-thirteen-books-euclid-1908
+surveyed: '2026-12-27T13:58:35Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 4.38
+  tokens:
+  minutes: 14.7
+scan:
+  provider: internet-archive
+  provider_id: thirteenbookseu03heibgoog
+  file: thirteenbookseu03heibgoog.pdf
+  sha256: 8490f2b8d1a0d0b5d35227cf202b5bd89d54cf049eff48356cfc6f838f5410cf
+  bytes: 11132921
+  url: https://archive.org/download/thirteenbookseu03heibgoog/thirteenbookseu03heibgoog.pdf
+ocr:
+  prose_pages: 555
+  median_prose_confidence: 94.3
+  weak_pages:
+    - 285
+    - 539
+    - 540
+    - 541
+    - 542
+    - 543
+    - 544
+checks:
+  facts:
+    page_numbers_found: 510 of 550
+    page_numbers_not_found:
+      - 13
+      - 23
+      - 26
+      - 27
+      - 39
+      - 53
+      - 63
+      - 102
+      - 103
+      - 117
+      - 123
+      - 142
+      - 167
+      - 180
+      - 203
+      - 274
+      - 276
+      - 286
+      - 288
+      - 379
+      - 383
+      - 406
+      - 413
+      - 422
+      - 423
+      - 447
+      - 450
+      - 452
+      - 463
+      - 522
+      - 531
+      - 538
+      - 539
+      - 540
+      - 541
+      - 545
+      - 553
+      - 559
+      - 560
+      - 561
+    conventions: 6
+    conventions_unsettled: 0
+    html_chunking: 2
+    entries: 23
+    figures: 258
+    uncertain: 5
+  warnings:
+    - 'html_chunking level 2 differs from what the entry lengths suggest (1); check the reason: chapters are long (up to 88 pages for Props. 1-47) and made of self-contained propositions; one page per proposition or definition. Propositions keep their printed numbers, which run through each Book across chapters.'
+pdf_pages: 570
+title_page: 9
+contents_pages: [11]
+page_map:            # every PDF page falls in at most one segment; pages in none have no number
+  - {pdf_first: 7, pdf_last: 12, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 13, pdf_last: 213, printed_first: "1", style: arabic}
+  # PDF 214-215 repeat printed pp. 200-201 (PDF 212-213): in no segment
+  - {pdf_first: 216, pdf_last: 391, printed_first: "202", style: arabic}
+  # printed pp. 378-379 are missing from the scan
+  - {pdf_first: 392, pdf_last: 479, printed_first: "380", style: arabic}
+  # printed pp. 468-469 are missing from the scan
+  - {pdf_first: 480, pdf_last: 564, printed_first: "470", style: arabic}
+contents:
+  - id: book-x
+    kind: part
+    number: "X"
+    title: "Book X"
+    pages: "1"
+    pdf_pages: "13"
+    note: "Heading 'BOOK X.' stands over the Introductory Note on PDF 13; no text of its own."
+  - id: ch1
+    kind: chapter
+    title: "Introductory note"
+    pages: "1-10"
+    pdf_pages: "13-22"
+  - id: ch2
+    kind: chapter
+    title: "Definitions"
+    pages: "10-13"
+    pdf_pages: "22-25"
+    note: "Begins below the end of the Introductory Note on p. 10 (PDF 22). The contents calls these simply 'Definitions'; they are the first of Book X's three sets of definitions. Each definition is followed by Heath's notes."
+  - id: ch3
+    kind: chapter
+    title: "Propositions 1-47"
+    pages: "14-101"
+    pdf_pages: "26-113"
+    note: "Printed heading on p. 14 (PDF 26) is 'BOOK X. PROPOSITIONS.'; title taken from the contents. Ends above Definitions II on p. 101 (PDF 113)."
+  - id: ch4
+    kind: chapter
+    title: "Definitions II"
+    pages: "101-102"
+    pdf_pages: "113-114"
+    note: "Starts halfway down p. 101 after Prop. 47; definitions 3-6 run on to the top of p. 102 (PDF 114), above Prop. 48."
+  - id: ch5
+    kind: chapter
+    title: "Propositions 48-84"
+    pages: "102-177"
+    pdf_pages: "114-189"
+    note: "No printed heading of its own; begins with 'PROPOSITION 48.' on p. 102 (PDF 114). Ends above Definitions III on p. 177 (PDF 189)."
+  - id: ch6
+    kind: chapter
+    title: "Definitions III"
+    pages: "177"
+    pdf_pages: "189"
+    note: "Half a page, below the end of Prop. 84."
+  - id: ch7
+    kind: chapter
+    title: "Propositions 85-115"
+    pages: "178-255"
+    pdf_pages: "190-269"
+    note: "Begins with 'PROPOSITION 85.' at the top of p. 178 (PDF 190). The contents gives 178-254; the note on Prop. 115 runs onto the top of p. 255 (PDF 269), above the next heading. Includes the doubled leaf PDF 214-215 (pp. 200-201 repeated): transcribe PDF 212-213 only."
+  - id: ch8
+    kind: chapter
+    title: "Ancient extensions of the theory of Book X"
+    pages: "255-259"
+    pdf_pages: "269-273"
+    note: "Starts halfway down p. 255 (PDF 269)."
+  - id: book-xi
+    kind: part
+    number: "XI"
+    title: "Book XI"
+    pages: "260"
+    pdf_pages: "274"
+    note: "Heading 'BOOK XI.' stands over the Definitions on PDF 274; no text of its own."
+  - id: ch9
+    kind: chapter
+    title: "Definitions"
+    pages: "260-271"
+    pdf_pages: "274-285"
+    note: "The 28 definitions are printed together (pp. 260-262), followed by notes on each definition headed 'DEFINITION 1.' etc."
+  - id: ch10
+    kind: chapter
+    title: "Propositions"
+    pages: "272-364"
+    pdf_pages: "286-378"
+    note: "Printed heading 'BOOK XI. PROPOSITIONS.' on p. 272 (PDF 286). Props. 1-39."
+  - id: book-xii
+    kind: part
+    number: "XII"
+    title: "Book XII"
+    pages: "365"
+    pdf_pages: "379"
+    note: "Heading 'BOOK XII.' stands over the Historical Note on PDF 379; no text of its own."
+  - id: ch11
+    kind: chapter
+    title: "Historical note"
+    pages: "365-368"
+    pdf_pages: "379-382"
+  - id: ch12
+    kind: chapter
+    title: "Propositions"
+    pages: "369-437"
+    pdf_pages: "383-449"
+    note: "Printed heading 'BOOK XII. PROPOSITIONS.' on p. 369 (PDF 383). Props. 1-18. Printed pp. 378-379 (end of the note on XII. 2 and the start of XII. 3, with its enunciation) are missing from the scan between PDF 391 and 392."
+  - id: book-xiii
+    kind: part
+    number: "XIII"
+    title: "Book XIII"
+    pages: "438"
+    pdf_pages: "450"
+    note: "Heading 'BOOK XIII.' stands over the Historical Note on PDF 450; no text of its own."
+  - id: ch13
+    kind: chapter
+    title: "Historical note"
+    pages: "438-439"
+    pdf_pages: "450-451"
+  - id: ch14
+    kind: chapter
+    title: "Propositions"
+    pages: "440-511"
+    pdf_pages: "452-521"
+    note: "Printed heading 'BOOK XIII. PROPOSITIONS.' on p. 440 (PDF 452). Props. 1-18 with lemmas. Printed pp. 468-469 (most of XIII. 13) are missing from the scan between PDF 479 and 480."
+  - id: appendix-1
+    kind: appendix
+    number: "I"
+    title: "The contents of the so-called Book XIV. by Hypsicles"
+    pages: "512-519"
+    pdf_pages: "522-529"
+    note: 'Under the general heading "APPENDIX." on p. 512 (PDF 522); the contents lists it as "The so-called ''Book XIV.'' (by Hypsicles)". Ends partway down p. 519 (PDF 529).'
+  - id: appendix-2
+    kind: appendix
+    number: "II"
+    title: 'Note on the so-called "Book XV."'
+    pages: "519-520"
+    pdf_pages: "529-530"
+    note: "Starts halfway down p. 519 (PDF 529); p. 520 holds a table of Isidorus' rules."
+  - id: addenda
+    kind: appendix
+    title: "Addenda et corrigenda"
+    pages: "521-528"
+    pdf_pages: "531-538"
+    note: "Corrections and additions for Vols. I-III, keyed to volume and page."
+  - id: index-greek
+    kind: appendix
+    title: "General index of Greek words and forms"
+    pages: "529-534"
+    pdf_pages: "539-544"
+    note: "Two columns; references are to volumes and pages."
+  - id: index-english
+    kind: appendix
+    title: "General index"
+    pages: "535-554"
+    pdf_pages: "545-564"
+    note: "Two columns; references are to volumes and pages. Printer's imprint at the foot of p. 554."
+notation:
+  - "Three kinds of text: Euclid's text in larger roman type (enunciations in italic, then the proof set line by line with justifying references at the right margin in brackets: '[x. 11]', '[vi. 1]', '[i. 47]', '[xi. Def. 3]', '[Lemma]', '[x. 23, Por.]'); Heath's commentary in smaller type after each proposition; footnotes in still smaller type."
+  - "Book numbers in references are small-capital roman numerals ('x. 11', 'vi. Def. 1', 'xi. 32'); write them as printed in lowercase roman (or small caps). Proposition headings are 'PROPOSITION 12.' in small capitals; 'Q. E. D.' and 'Q. E. F.' close proofs, flush right; 'PORISM.' and 'LEMMA.' are headings or run-in small capitals."
+  - "Propositions are numbered within each Book (X. 1-115, XI. 1-39, XII. 1-18, XIII. 1-18) and cited as 'x. 93', 'Eucl. xii. 2'. In Book X the numbering runs on across the chapters (Props. 48-84 follow Definitions II). Definitions are numbered 1., 2., ... within each set and cited 'x. Def. 3', 'x. Deff. ii. 1'."
+  - "Points and lines are italic capitals (AB, CD); areas are named by two opposite corners ('the rectangle AB, BC', 'the parallelogram FH'). Heath's algebra in the notes uses italic x, y, u, v, m, n, k and Greek rho, sigma, lambda, alpha, beta (rho a rational straight line, e.g. PDF 66, 216)."
+  - 'Old-style surd sign: a radical with no vinculum over a single letter, followed by a raised dot for multiplication ("\sqrt{k}\cdot\rho"), with a vinculum over compound radicands (PDF 66, 216). Write \sqrt{k}\cdot\rho, \sqrt{1-\lambda^2}.'
+  - "Heath's commensurability signs, defined on PDF 46 (p. 34) and used throughout the algebraic notes on Book X: a cap = commensurable (in length); a cap with a short tail = commensurable in square only; a cup = incommensurable; a cup with a short tail = incommensurable in square. See conventions."
+  - 'Not-equal is printed as an equals sign with a vertical stroke through it (PDF 46, "a : b \neq m : n"); write \neq.'
+  - "Books XI-XIII notes use symbol abbreviations: angle sign (∠ ABC), triangle sign (Δ, plural 'Δs'), a slanted parallelogram sign before a two-letter name (PDF 365, 453), and words like '(solid AB)', '(sq. on AB)', '(rect. AB, BC)', '(circ. CA)' inside formulas."
+  - "Old-style figures throughout: 1 looks like a small-capital I and 3, 4, 5, 7, 9 descend; OCR often reads '1' as 'I' or 'r' and '11' as 'xx' in references ('[x. rr]'). Read references from the image."
+  - "Greek: Euclid's Greek definitions and terms are quoted in the notes in polytonic Greek (e.g. PDF 23-25, 276-285); transcribe as Unicode Greek with accents and breathings. Latin and German titles of works in italic."
+  - "Square brackets in Euclid's text mark passages Heiberg regards as interpolated (e.g. PDF 66, 'And in the same way ...'); keep them as printed, distinct from the reference brackets in the margin."
+  - "British spelling of the time: 'connexion', 'shew' rarely, 'parallelepipedal', 'rectilineal', 'apotome', 'medial', 'binomial'; Latin terms in italic: convertendo, separando, componendo, ex aequali, alternately."
+  - "Running heads (page number, 'BOOK X', and the proposition range in brackets such as '[x. 93') and signature marks at page feet ('H. E. III.', '13-2') are not part of the text."
+conventions:
+  - {glyphs: "⌢ / ⌢- / ⌣ / ⌣- (commensurability signs)", rule: "Four signs, defined in words on PDF 46: a small cap (arc open downward) = commensurable; the same cap with a short horizontal tail to its right = commensurable in square only; a small cup (arc open upward) = incommensurable; the cup with a short tail to its right = incommensurable in square. The tail is the only difference within each pair: look for the dash before the next letter.", latex: '\frown (commensurable), \frown\!\!- (commensurable in square only), \smile (incommensurable), \smile\!\!- (incommensurable in square); a macro per sign is advised', reference_pdf_pages: [46, 216], settled: true, crops: [{pdf_page: 46, box: [330, 445, 130, 125], shows: 'denoted by \frown . \ldots denoted by \smile .'}, {pdf_page: 46, box: [600, 478, 80, 32], shows: 'by \frown\!\!- .'}, {pdf_page: 46, box: [320, 562, 80, 32], shows: 'by \smile\!\!- .'}, {pdf_page: 216, box: [440, 722, 160, 56], shows: 'u + v \frown u. \quad \sqrt{k}\cdot\rho, \smile \tfrac12\sqrt{k}\cdot\rho'}]}
+  - {glyphs: "a / α", rule: "Italic a (PDF 46, 'a : b = c : d') leans, has a hooked top stroke and a tail at the lower right. α (PDF 18, beside β, in 'm^2/n^2 (α^2 + β)') is a rounder closed oval with no hooked top, its right side drawn as one stroke. α and β appear together in the Introductory Note's formulas for the binomials and apotomes (PDF 17-20); a, b, c, d in Heath's general proportions.", latex: 'a, \alpha', reference_pdf_pages: [18, 46], settled: true, crops: [{pdf_page: 18, box: [390, 305, 100, 40], shows: '\frac{m^2}{n^2}(\alpha^2+\beta)'}, {pdf_page: 46, box: [450, 604, 90, 32], shows: 'a : b = c : d'}]}
+  - {glyphs: "ρ / p, σ / o", rule: "ρ has a round bowl on a descender that runs straight down from the left of the bowl; σ is a round bowl with a flat stroke going off to the right at the top. Both are Heath's symbols for rational straight lines in the notes on Book X; italic p and o are not used as variables there.", latex: '\rho, \sigma', reference_pdf_pages: [66, 216], settled: true, crops: [{pdf_page: 66, box: [265, 1188, 260, 58], shows: '\lambda^2\sqrt{k}\cdot\frac{\rho^2}{\sigma}\Bigl(\text{or }\lambda\sqrt{k}\cdot\frac{\rho^2}{\sigma}\Bigr)'}]}
+  - {glyphs: "u / υ, v / ν, k / κ", rule: "In the formulas only Latin italic u, v (the u is open at the top with a tail, the v round-bottomed) and k occur (PDF 216); the Greek υ, ν, κ occur only inside quoted Greek words.", latex: 'u, v, k', reference_pdf_pages: [216], settled: true, crops: [{pdf_page: 216, box: [440, 722, 160, 56], shows: 'u + v \frown u. \quad \sqrt{k}\cdot\rho, \smile \tfrac12\sqrt{k}\cdot\rho'}]}
+  - {glyphs: "old-style surd", rule: 'A radical sign with no bar over a single symbol, followed by a raised dot: √k.ρ means \sqrt{k}\cdot\rho; a vinculum is drawn only over compound radicands (√(1 - λ²)).', latex: '\sqrt{k}\cdot\rho', reference_pdf_pages: [66, 216], settled: true, crops: [{pdf_page: 66, box: [265, 1188, 260, 58], shows: '\lambda^2\sqrt{k}\cdot\frac{\rho^2}{\sigma}'}]}
+  - {glyphs: "parallelogram sign", rule: "A slanted parallelogram (▱) before two italic capitals, read 'parallelogram HE'; used in the notes on Books XI-XIII (e.g. PDF 453, note on XIII. 1). Not a square.", latex: '\mathord{\text{▱}}\,HE (a macro, e.g. \pgram, is advised)', reference_pdf_pages: [365, 453], settled: true, crops: [{pdf_page: 365, box: [478, 160, 170, 34], shows: '\pgram HE : \pgram NQ'}]}
+html_chunking: {level: 2, section_numbers: printed, reason: "chapters are long (up to 88 pages for Props. 1-47) and made of self-contained propositions; one page per proposition or definition. Propositions keep their printed numbers, which run through each Book across chapters."}
+figures:
+  # Unlabelled throughout: Euclid's figures carry only point letters. Small line-segment
+  # figures were found on contact sheets and may be missed; the figures job should check
+  # every proposition.
+  - {entry: ch1, pdf_page: 14, label: "", caption: "square with diagonal (incommensurability of the diagonal)"}
+  - {entry: ch1, pdf_page: 21, label: "", caption: "two semicircle figures (note on irrationals in Pappus)"}
+  - {entry: ch3, pdf_page: 26, label: "", caption: "X. 1"}
+  - {entry: ch3, pdf_page: 28, label: "", caption: "note on X. 1, points on a line"}
+  - {entry: ch3, pdf_page: 29, label: "", caption: "X. 2"}
+  - {entry: ch3, pdf_page: 31, label: "", caption: "note on X. 2, square and diagonal"}
+  - {entry: ch3, pdf_page: 32, label: "", caption: "X. 3"}
+  - {entry: ch3, pdf_page: 34, label: "", caption: "X. 4"}
+  - {entry: ch3, pdf_page: 36, label: "", caption: "X. 5"}
+  - {entry: ch3, pdf_page: 38, label: "", caption: "X. 6"}
+  - {entry: ch3, pdf_page: 40, label: "", caption: "X. 7, X. 8"}
+  - {entry: ch3, pdf_page: 41, label: "", caption: "X. 9"}
+  - {entry: ch3, pdf_page: 44, label: "", caption: "X. 10"}
+  - {entry: ch3, pdf_page: 45, label: "", caption: "X. 11"}
+  - {entry: ch3, pdf_page: 46, label: "", caption: "X. 12"}
+  - {entry: ch3, pdf_page: 48, label: "", caption: "X. 13; Lemma (semicircle)"}
+  - {entry: ch3, pdf_page: 49, label: "", caption: "X. 14"}
+  - {entry: ch3, pdf_page: 51, label: "", caption: "X. 15"}
+  - {entry: ch3, pdf_page: 52, label: "", caption: "X. 16"}
+  - {entry: ch3, pdf_page: 53, label: "", caption: "Lemma before X. 17"}
+  - {entry: ch3, pdf_page: 54, label: "", caption: "X. 17"}
+  - {entry: ch3, pdf_page: 57, label: "", caption: "X. 18"}
+  - {entry: ch3, pdf_page: 59, label: "", caption: "X. 19"}
+  - {entry: ch3, pdf_page: 61, label: "", caption: "X. 20"}
+  - {entry: ch3, pdf_page: 62, label: "", caption: "X. 21; Lemma"}
+  - {entry: ch3, pdf_page: 63, label: "", caption: "X. 22"}
+  - {entry: ch3, pdf_page: 65, label: "", caption: "X. 23"}
+  - {entry: ch3, pdf_page: 67, label: "", caption: "X. 24"}
+  - {entry: ch3, pdf_page: 68, label: "", caption: "X. 25"}
+  - {entry: ch3, pdf_page: 70, label: "", caption: "X. 26"}
+  - {entry: ch3, pdf_page: 72, label: "", caption: "X. 27"}
+  - {entry: ch3, pdf_page: 73, label: "", caption: "X. 28"}
+  - {entry: ch3, pdf_page: 75, label: "", caption: "Lemma 1 after X. 28"}
+  - {entry: ch3, pdf_page: 76, label: "", caption: "Lemma 2 after X. 28"}
+  - {entry: ch3, pdf_page: 79, label: "", caption: "X. 29"}
+  - {entry: ch3, pdf_page: 80, label: "", caption: "X. 30"}
+  - {entry: ch3, pdf_page: 81, label: "", caption: "X. 31"}
+  - {entry: ch3, pdf_page: 84, label: "", caption: "X. 32"}
+  - {entry: ch3, pdf_page: 86, label: "", caption: "Lemma before X. 33 (right-angled triangle)"}
+  - {entry: ch3, pdf_page: 87, label: "", caption: "X. 33"}
+  - {entry: ch3, pdf_page: 90, label: "", caption: "X. 34"}
+  - {entry: ch3, pdf_page: 93, label: "", caption: "X. 35"}
+  - {entry: ch3, pdf_page: 95, label: "", caption: "X. 36"}
+  - {entry: ch3, pdf_page: 96, label: "", caption: "X. 37"}
+  - {entry: ch3, pdf_page: 97, label: "", caption: "X. 38"}
+  - {entry: ch3, pdf_page: 100, label: "", caption: "X. 39"}
+  - {entry: ch3, pdf_page: 101, label: "", caption: "X. 40"}
+  - {entry: ch3, pdf_page: 102, label: "", caption: "X. 41"}
+  - {entry: ch3, pdf_page: 103, label: "", caption: "Lemma before X. 42"}
+  - {entry: ch3, pdf_page: 104, label: "", caption: "X. 42"}
+  - {entry: ch3, pdf_page: 106, label: "", caption: "X. 43"}
+  - {entry: ch3, pdf_page: 107, label: "", caption: "X. 44"}
+  - {entry: ch3, pdf_page: 110, label: "", caption: "X. 45"}
+  - {entry: ch3, pdf_page: 111, label: "", caption: "X. 46"}
+  - {entry: ch3, pdf_page: 112, label: "", caption: "X. 47"}
+  - {entry: ch5, pdf_page: 114, label: "", caption: "X. 48"}
+  - {entry: ch5, pdf_page: 116, label: "", caption: "X. 49"}
+  - {entry: ch5, pdf_page: 118, label: "", caption: "X. 50"}
+  - {entry: ch5, pdf_page: 121, label: "", caption: "X. 51"}
+  - {entry: ch5, pdf_page: 123, label: "", caption: "X. 52"}
+  - {entry: ch5, pdf_page: 125, label: "", caption: "X. 53"}
+  - {entry: ch5, pdf_page: 127, label: "", caption: "Lemma after X. 53"}
+  - {entry: ch5, pdf_page: 129, label: "", caption: "X. 54"}
+  - {entry: ch5, pdf_page: 133, label: "", caption: "X. 55"}
+  - {entry: ch5, pdf_page: 136, label: "", caption: "X. 56"}
+  - {entry: ch5, pdf_page: 138, label: "", caption: "X. 57"}
+  - {entry: ch5, pdf_page: 140, label: "", caption: "X. 58"}
+  - {entry: ch5, pdf_page: 142, label: "", caption: "X. 59"}
+  - {entry: ch5, pdf_page: 143, label: "", caption: "Lemma after X. 59"}
+  - {entry: ch5, pdf_page: 144, label: "", caption: "X. 60"}
+  - {entry: ch5, pdf_page: 147, label: "", caption: "X. 61"}
+  - {entry: ch5, pdf_page: 149, label: "", caption: "X. 62"}
+  - {entry: ch5, pdf_page: 152, label: "", caption: "X. 63"}
+  - {entry: ch5, pdf_page: 154, label: "", caption: "X. 64"}
+  - {entry: ch5, pdf_page: 156, label: "", caption: "X. 65"}
+  - {entry: ch5, pdf_page: 157, label: "", caption: "X. 66"}
+  - {entry: ch5, pdf_page: 159, label: "", caption: "X. 67"}
+  - {entry: ch5, pdf_page: 161, label: "", caption: "X. 68"}
+  - {entry: ch5, pdf_page: 162, label: "", caption: "X. 69"}
+  - {entry: ch5, pdf_page: 163, label: "", caption: "X. 70"}
+  - {entry: ch5, pdf_page: 164, label: "", caption: "X. 71"}
+  - {entry: ch5, pdf_page: 167, label: "", caption: "X. 72 (two figures)"}
+  - {entry: ch5, pdf_page: 170, label: "", caption: "X. 73"}
+  - {entry: ch5, pdf_page: 172, label: "", caption: "X. 74"}
+  - {entry: ch5, pdf_page: 173, label: "", caption: "X. 75"}
+  - {entry: ch5, pdf_page: 175, label: "", caption: "X. 76"}
+  - {entry: ch5, pdf_page: 176, label: "", caption: "X. 77"}
+  - {entry: ch5, pdf_page: 177, label: "", caption: "X. 78"}
+  - {entry: ch5, pdf_page: 179, label: "", caption: "X. 79"}
+  - {entry: ch5, pdf_page: 181, label: "", caption: "X. 80"}
+  - {entry: ch5, pdf_page: 182, label: "", caption: "X. 81"}
+  - {entry: ch5, pdf_page: 184, label: "", caption: "X. 82"}
+  - {entry: ch5, pdf_page: 186, label: "", caption: "X. 83"}
+  - {entry: ch5, pdf_page: 187, label: "", caption: "X. 84"}
+  - {entry: ch7, pdf_page: 190, label: "", caption: "X. 85"}
+  - {entry: ch7, pdf_page: 192, label: "", caption: "X. 86"}
+  - {entry: ch7, pdf_page: 193, label: "", caption: "X. 87"}
+  - {entry: ch7, pdf_page: 196, label: "", caption: "X. 88"}
+  - {entry: ch7, pdf_page: 198, label: "", caption: "X. 89"}
+  - {entry: ch7, pdf_page: 200, label: "", caption: "X. 90"}
+  - {entry: ch7, pdf_page: 203, label: "", caption: "X. 91"}
+  - {entry: ch7, pdf_page: 207, label: "", caption: "X. 92"}
+  - {entry: ch7, pdf_page: 211, label: "", caption: "X. 93"}
+  - {entry: ch7, pdf_page: 217, label: "", caption: "X. 94"}
+  - {entry: ch7, pdf_page: 220, label: "", caption: "X. 95"}
+  - {entry: ch7, pdf_page: 223, label: "", caption: "X. 96"}
+  - {entry: ch7, pdf_page: 226, label: "", caption: "X. 97"}
+  - {entry: ch7, pdf_page: 229, label: "", caption: "X. 98"}
+  - {entry: ch7, pdf_page: 232, label: "", caption: "X. 99"}
+  - {entry: ch7, pdf_page: 235, label: "", caption: "X. 100"}
+  - {entry: ch7, pdf_page: 238, label: "", caption: "X. 101"}
+  - {entry: ch7, pdf_page: 241, label: "", caption: "X. 102"}
+  - {entry: ch7, pdf_page: 243, label: "", caption: "X. 103"}
+  - {entry: ch7, pdf_page: 245, label: "", caption: "X. 104"}
+  - {entry: ch7, pdf_page: 246, label: "", caption: "X. 105"}
+  - {entry: ch7, pdf_page: 247, label: "", caption: "X. 106"}
+  - {entry: ch7, pdf_page: 248, label: "", caption: "X. 107"}
+  - {entry: ch7, pdf_page: 249, label: "", caption: "X. 108"}
+  - {entry: ch7, pdf_page: 251, label: "", caption: "X. 109"}
+  - {entry: ch7, pdf_page: 252, label: "", caption: "X. 110"}
+  - {entry: ch7, pdf_page: 254, label: "", caption: "X. 111"}
+  - {entry: ch7, pdf_page: 257, label: "", caption: "X. 112"}
+  - {entry: ch7, pdf_page: 262, label: "", caption: "X. 113"}
+  - {entry: ch7, pdf_page: 266, label: "", caption: "X. 114"}
+  - {entry: ch7, pdf_page: 268, label: "", caption: "X. 115"}
+  - {entry: ch9, pdf_page: 278, label: "", caption: "note on XI. Def. 6 (dihedral angle)"}
+  - {entry: ch9, pdf_page: 283, label: "", caption: "note on XI. Def. 12 (pyramid)"}
+  - {entry: ch10, pdf_page: 286, label: "", caption: "XI. 1"}
+  - {entry: ch10, pdf_page: 287, label: "", caption: "note on XI. 1"}
+  - {entry: ch10, pdf_page: 288, label: "", caption: "XI. 2"}
+  - {entry: ch10, pdf_page: 289, label: "", caption: "note on XI. 2"}
+  - {entry: ch10, pdf_page: 290, label: "", caption: "XI. 3"}
+  - {entry: ch10, pdf_page: 291, label: "", caption: "notes on XI. 3 (several figures)"}
+  - {entry: ch10, pdf_page: 292, label: "", caption: "XI. 4"}
+  - {entry: ch10, pdf_page: 294, label: "", caption: "notes on XI. 4 (two figures)"}
+  - {entry: ch10, pdf_page: 295, label: "", caption: "XI. 5"}
+  - {entry: ch10, pdf_page: 296, label: "", caption: "notes on XI. 5 (two figures)"}
+  - {entry: ch10, pdf_page: 297, label: "", caption: "XI. 6"}
+  - {entry: ch10, pdf_page: 298, label: "", caption: "note on XI. 6"}
+  - {entry: ch10, pdf_page: 299, label: "", caption: "XI. 7"}
+  - {entry: ch10, pdf_page: 301, label: "", caption: "XI. 8"}
+  - {entry: ch10, pdf_page: 303, label: "", caption: "note on XI. 8"}
+  - {entry: ch10, pdf_page: 304, label: "", caption: "XI. 9"}
+  - {entry: ch10, pdf_page: 305, label: "", caption: "XI. 10"}
+  - {entry: ch10, pdf_page: 306, label: "", caption: "XI. 11"}
+  - {entry: ch10, pdf_page: 307, label: "", caption: "note on XI. 11 (two figures)"}
+  - {entry: ch10, pdf_page: 308, label: "", caption: "XI. 12"}
+  - {entry: ch10, pdf_page: 309, label: "", caption: "XI. 13"}
+  - {entry: ch10, pdf_page: 310, label: "", caption: "XI. 14"}
+  - {entry: ch10, pdf_page: 311, label: "", caption: "XI. 15 (two figures)"}
+  - {entry: ch10, pdf_page: 312, label: "", caption: "note on XI. 15"}
+  - {entry: ch10, pdf_page: 313, label: "", caption: "note on XI. 15 (several figures)"}
+  - {entry: ch10, pdf_page: 314, label: "", caption: "XI. 16"}
+  - {entry: ch10, pdf_page: 315, label: "", caption: "XI. 17"}
+  - {entry: ch10, pdf_page: 316, label: "", caption: "XI. 18"}
+  - {entry: ch10, pdf_page: 318, label: "", caption: "note on XI. 18; XI. 19"}
+  - {entry: ch10, pdf_page: 319, label: "", caption: "note on XI. 19"}
+  - {entry: ch10, pdf_page: 320, label: "", caption: "note on XI. 19 (two figures)"}
+  - {entry: ch10, pdf_page: 321, label: "", caption: "note on XI. 19 (two figures); XI. 20"}
+  - {entry: ch10, pdf_page: 323, label: "", caption: "XI. 21"}
+  - {entry: ch10, pdf_page: 324, label: "", caption: "note on XI. 21"}
+  - {entry: ch10, pdf_page: 325, label: "", caption: "note on XI. 21"}
+  - {entry: ch10, pdf_page: 327, label: "", caption: "XI. 22 (two figures)"}
+  - {entry: ch10, pdf_page: 329, label: "", caption: "XI. 23 (two figures)"}
+  - {entry: ch10, pdf_page: 332, label: "", caption: "Lemma to XI. 23"}
+  - {entry: ch10, pdf_page: 334, label: "", caption: "note on XI. 23, Cases II-III"}
+  - {entry: ch10, pdf_page: 335, label: "", caption: "note on XI. 23"}
+  - {entry: ch10, pdf_page: 336, label: "", caption: "note on XI. 23, Cases II-III"}
+  - {entry: ch10, pdf_page: 337, label: "", caption: "note on XI. 23; XI. 24"}
+  - {entry: ch10, pdf_page: 339, label: "", caption: "XI. 25"}
+  - {entry: ch10, pdf_page: 341, label: "", caption: "XI. 26"}
+  - {entry: ch10, pdf_page: 343, label: "", caption: "XI. 27"}
+  - {entry: ch10, pdf_page: 344, label: "", caption: "XI. 28"}
+  - {entry: ch10, pdf_page: 345, label: "", caption: "note on XI. 28"}
+  - {entry: ch10, pdf_page: 346, label: "", caption: "note on XI. 28 (two figures)"}
+  - {entry: ch10, pdf_page: 347, label: "", caption: "note on XI. 28; XI. 29"}
+  - {entry: ch10, pdf_page: 348, label: "", caption: "note on XI. 29"}
+  - {entry: ch10, pdf_page: 349, label: "", caption: "XI. 30"}
+  - {entry: ch10, pdf_page: 350, label: "", caption: "note on XI. 30 (two figures)"}
+  - {entry: ch10, pdf_page: 351, label: "", caption: "XI. 31"}
+  - {entry: ch10, pdf_page: 353, label: "", caption: "XI. 31 (second figure)"}
+  - {entry: ch10, pdf_page: 355, label: "", caption: "XI. 32"}
+  - {entry: ch10, pdf_page: 356, label: "", caption: "XI. 33"}
+  - {entry: ch10, pdf_page: 360, label: "", caption: "XI. 34"}
+  - {entry: ch10, pdf_page: 362, label: "", caption: "XI. 34 (second case)"}
+  - {entry: ch10, pdf_page: 366, label: "", caption: "XI. 35"}
+  - {entry: ch10, pdf_page: 371, label: "", caption: "XI. 36"}
+  - {entry: ch10, pdf_page: 372, label: "", caption: "XI. 37"}
+  - {entry: ch10, pdf_page: 373, label: "", caption: "note on XI. 37"}
+  - {entry: ch10, pdf_page: 374, label: "", caption: "note on XI. 37"}
+  - {entry: ch10, pdf_page: 375, label: "", caption: "XI. 38"}
+  - {entry: ch10, pdf_page: 377, label: "", caption: "XI. 39"}
+  - {entry: ch11, pdf_page: 381, label: "", caption: "parabolic segment (Archimedes' Method)"}
+  - {entry: ch12, pdf_page: 383, label: "", caption: "XII. 1"}
+  - {entry: ch12, pdf_page: 385, label: "", caption: "XII. 2"}
+  - {entry: ch12, pdf_page: 388, label: "", caption: "note on XII. 2"}
+  - {entry: ch12, pdf_page: 389, label: "", caption: "note on XII. 2"}
+  - {entry: ch12, pdf_page: 390, label: "", caption: "note on XII. 2"}
+  - {entry: ch12, pdf_page: 391, label: "", caption: "note on XII. 2, Legendre (figures)"}
+  - {entry: ch12, pdf_page: 395, label: "", caption: "XII. 3-4"}
+  - {entry: ch12, pdf_page: 398, label: "", caption: "XII. 5"}
+  - {entry: ch12, pdf_page: 401, label: "", caption: "note on XII. 5"}
+  - {entry: ch12, pdf_page: 402, label: "", caption: "note on XII. 5"}
+  - {entry: ch12, pdf_page: 404, label: "", caption: "XII. 6"}
+  - {entry: ch12, pdf_page: 406, label: "", caption: "XII. 7"}
+  - {entry: ch12, pdf_page: 408, label: "", caption: "XII. 8"}
+  - {entry: ch12, pdf_page: 410, label: "", caption: "XII. 9"}
+  - {entry: ch12, pdf_page: 412, label: "", caption: "XII. 10"}
+  - {entry: ch12, pdf_page: 416, label: "", caption: "note on XII. 10"}
+  - {entry: ch12, pdf_page: 418, label: "", caption: "XII. 11"}
+  - {entry: ch12, pdf_page: 422, label: "", caption: "XII. 12"}
+  - {entry: ch12, pdf_page: 427, label: "", caption: "note on XII. 12"}
+  - {entry: ch12, pdf_page: 429, label: "", caption: "XII. 13"}
+  - {entry: ch12, pdf_page: 431, label: "", caption: "XII. 14"}
+  - {entry: ch12, pdf_page: 432, label: "", caption: "XII. 15"}
+  - {entry: ch12, pdf_page: 434, label: "", caption: "note on XII. 15"}
+  - {entry: ch12, pdf_page: 436, label: "", caption: "XII. 16"}
+  - {entry: ch12, pdf_page: 437, label: "", caption: "XII. 17 (sphere)"}
+  - {entry: ch12, pdf_page: 443, label: "", caption: "note on XII. 17"}
+  - {entry: ch12, pdf_page: 445, label: "", caption: "note on XII. 17"}
+  - {entry: ch12, pdf_page: 447, label: "", caption: "XII. 18 (three circles)"}
+  - {entry: ch14, pdf_page: 452, label: "", caption: "XIII. 1"}
+  - {entry: ch14, pdf_page: 453, label: "", caption: "note on XIII. 1"}
+  - {entry: ch14, pdf_page: 454, label: "", caption: "note on XIII. 1 (line)"}
+  - {entry: ch14, pdf_page: 455, label: "", caption: "XIII. 2"}
+  - {entry: ch14, pdf_page: 457, label: "", caption: "note on XIII. 2"}
+  - {entry: ch14, pdf_page: 458, label: "", caption: "XIII. 3"}
+  - {entry: ch14, pdf_page: 459, label: "", caption: "note on XIII. 3; XIII. 4"}
+  - {entry: ch14, pdf_page: 460, label: "", caption: "XIII. 5"}
+  - {entry: ch14, pdf_page: 462, label: "", caption: "XIII. 6"}
+  - {entry: ch14, pdf_page: 463, label: "", caption: "XIII. 7"}
+  - {entry: ch14, pdf_page: 465, label: "", caption: "XIII. 8"}
+  - {entry: ch14, pdf_page: 467, label: "", caption: "XIII. 9"}
+  - {entry: ch14, pdf_page: 470, label: "", caption: "XIII. 10"}
+  - {entry: ch14, pdf_page: 474, label: "", caption: "XIII. 11"}
+  - {entry: ch14, pdf_page: 479, label: "", caption: "XIII. 12"}
+  - {entry: ch14, pdf_page: 480, label: "", caption: "Lemma to XIII. 13"}
+  - {entry: ch14, pdf_page: 483, label: "", caption: "note on XIII. 13, Pappus' solution"}
+  - {entry: ch14, pdf_page: 484, label: "", caption: "XIII. 14 (two figures)"}
+  - {entry: ch14, pdf_page: 486, label: "", caption: "note on XIII. 14 (two figures)"}
+  - {entry: ch14, pdf_page: 487, label: "", caption: "note on XIII. 14, Pappus' method"}
+  - {entry: ch14, pdf_page: 488, label: "", caption: "XIII. 15 (two figures)"}
+  - {entry: ch14, pdf_page: 490, label: "", caption: "note on XIII. 15, Pappus' solution"}
+  - {entry: ch14, pdf_page: 491, label: "", caption: "XIII. 16"}
+  - {entry: ch14, pdf_page: 497, label: "", caption: "note on XIII. 16"}
+  - {entry: ch14, pdf_page: 500, label: "", caption: "note on XIII. 16, Pappus' solution"}
+  - {entry: ch14, pdf_page: 502, label: "", caption: "note on XIII. 16 (icosahedron)"}
+  - {entry: ch14, pdf_page: 503, label: "", caption: "XIII. 17"}
+  - {entry: ch14, pdf_page: 509, label: "", caption: "note on XIII. 17 (dodecahedron)"}
+  - {entry: ch14, pdf_page: 512, label: "", caption: "note on XIII. 17, Pappus' solution"}
+  - {entry: ch14, pdf_page: 513, label: "", caption: "XIII. 18"}
+  - {entry: ch14, pdf_page: 518, label: "", caption: "Lemma after XIII. 18 (pentagon)"}
+  - {entry: appendix-1, pdf_page: 523, label: "", caption: "Book XIV, Prop. 1-2"}
+  - {entry: appendix-1, pdf_page: 524, label: "", caption: "Book XIV (several figures)"}
+  - {entry: appendix-1, pdf_page: 525, label: "", caption: "Book XIV, Prop. 3"}
+  - {entry: appendix-1, pdf_page: 526, label: "", caption: "Book XIV (two figures)"}
+  - {entry: appendix-1, pdf_page: 527, label: "", caption: "Book XIV, Prop. 7"}
+  - {entry: appendix-1, pdf_page: 528, label: "", caption: "Book XIV, Lemma (line)"}
+scan_problems:
+  - {pdf_page: 1, problem: "Google Books notice leaf; PDF 2 Harvard bookplate, PDF 3-6 blank leaves, PDF 10 carries library stamps over the printer's imprint. Not part of the book."}
+  - {pdf_page: 214, problem: "PDF 214-215 are a second scan of printed pp. 200-201 (same as PDF 212-213, X. 93). Use PDF 212-213; skip 214-215."}
+  - {pdf_page: 391, problem: "Printed pp. 378-379 missing between PDF 391 (p. 377) and PDF 392 (p. 380): the end of the note on XII. 2 and the enunciation and start of the proof of XII. 3 are lost. Another copy is needed."}
+  - {pdf_page: 479, problem: "Printed pp. 468-469 missing between PDF 479 (p. 467) and PDF 480 (p. 470): most of the proof of XIII. 13, and probably its figure, are lost. Another copy is needed."}
+  - {pdf_page: 58, problem: "Pale smudge (finger or glare) in the lower left margin; also PDF 108, 186, 266. Checked on 108 and 266: the text is intact."}
+  - {pdf_page: 565, problem: "PDF 565-570 are blank leaves, a library leaf and the back cover. Not part of the book."}
+uncertain:
+  - {pdf_page: 18, what: "a / α: the Introductory Note (PDF 17-20) writes α beside β in its binomial formulas; at 150 dpi the α differs from italic a only by its rounder, unhooked shape. Check every α in PDF 16-21 against PDF 46's italic a."}
+  - {pdf_page: 26, what: "Figures were found on 20-page contact sheets; small line-segment figures (e.g. PDF 100, X. 39) are easy to miss, so the list may be incomplete. Nearly every proposition in Book X has one; the figures job should check every proposition."}
+  - {pdf_page: 113, what: "Definitions II (pp. 101-102) and Definitions III (p. 177) are entered as separate chapters, as the contents lists them, though each is under a page long. They could instead be merged into the following proposition chapters."}
+  - {pdf_page: 395, what: "The figure on PDF 395 (p. 383) may belong to XII. 3 or XII. 4: the opening of XII. 3 is missing from the scan."}
+  - {pdf_page: 522, what: "'APPENDIX.' is a general heading over Appendices I and II; it is not entered on its own."}
+summary: "Volume III of Heath's translation of Euclid's Elements (Cambridge, 1908): Books X-XIII with Heath's commentary, the appendix on the so-called Books XIV and XV, addenda et corrigenda, and the Greek and English indexes. Entered as 4 parts (Books X-XIII) holding 14 chapters, then 5 appendix entries: 23 entries in all. The Google/Harvard scan is clean and readable, but has one doubled leaf (pp. 200-201) and two missing leaves (pp. 378-379 and 468-469)."
