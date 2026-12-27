@@ -10,6 +10,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: First edition. The title page (PDF p. 7) is dated 1908 and its back (PDF p. 8) names only the printer; the preface is dated September 1908 (PDF p. 14); no later printing or edition is mentioned.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-27"
 scans:
   - provider: internet-archive
     provider_id: acoursepuremath00hardgoog
@@ -21,7 +23,8 @@ scans:
       theorem) are missing and must come from another copy.
     quality: {gate: pass}
 survey: {done: true, issue: 898}
-status: scan-ready
+status: listed
+listed_on: "2026-12-27"
 contents:
   - id: preface
     kind: front-matter
@@ -33,7 +36,7 @@ contents:
     number: "I"
     title: "Real variables"
     pages: "1-24"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
@@ -105,4 +108,14 @@ contents:
     title: "Index"
     pages: "423-425"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/hardy-course-pure-mathematics-1908
+    html: https://porism-library.org/hardy-course-pure-mathematics-1908/
+    pdf: https://porism-library.org/hardy-course-pure-mathematics-1908/hardy-course-pure-mathematics-1908.pdf
+    made_with: worker
+    covers: [ch1]
+    review:
+      tier: ai-reviewed
+      release: "96b4c13"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"
