@@ -15,7 +15,95 @@ scans:
     sha256: 768d900d95132a5308f31acbd688a29b99beb2f4cf3cc7ce843943c9f521db87
     pages: 406
     note: Osmania University copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 480}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "The Force of Gravity"
+    pages: "1-28"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Fields of Force"
+    pages: "28-48"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The Potential"
+    pages: "48-84"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The Divergence Theorem"
+    pages: "84-121"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Properties of Newtonian Potentials at Points of Free Space"
+    pages: "121-146"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Properties of Newtonian Potentials at Points Occupied by Masses"
+    pages: "146-175"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Potentials as Solutions of Laplace's Equation; Electrostatics"
+    pages: "175-211"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Harmonic Functions"
+    pages: "211-228"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Electric Images; Green's Function"
+    pages: "228-248"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Sequences of Harmonic Functions"
+    pages: "248-277"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Fundamental Existence Theorems"
+    pages: "277-338"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "The Logarithmic Potential"
+    pages: "338-376"
+    status: wanted
+  - id: bibliographical-notes
+    kind: appendix
+    title: "Bibliographical Notes"
+    pages: "377-378"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "379-384"
+    status: wanted
 editions: []
