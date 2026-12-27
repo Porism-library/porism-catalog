@@ -97,13 +97,13 @@ contents:
     number: "XI"
     title: "Of secondary propositions, and of the principles of their symbolical expression"
     pages: "159-176"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
     title: "Of the methods and processes to be adopted in the treatment of secondary propositions"
     pages: "177-184"
-    status: wanted
+    status: listed
   - id: ch13
     kind: chapter
     number: "XIII"
@@ -173,9 +173,9 @@ editions:
     html: https://porism-library.org/boole-investigation-laws-thought-1854/
     pdf: https://porism-library.org/boole-investigation-laws-thought-1854/boole-investigation-laws-thought-1854.pdf
     made_with: worker
-    covers: [ch1, ch10]
+    covers: [ch1, ch10, ch11, ch12]
     review:
       tier: ai-reviewed
-      release: "b29e7be"
+      release: "e6a79a5"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
