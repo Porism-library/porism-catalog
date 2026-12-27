@@ -218,7 +218,7 @@ contents:
     authors:
       - "Emanuel Beke"
     pages: "581-582"
-    status: wanted
+    status: listed
   - id: gubler-1897
     kind: article
     title: "Beweis einer Formel des Herrn Sonine"
@@ -245,9 +245,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1897-v49/
     pdf: https://porism-library.org/mathematische-annalen-1897-v49/mathematische-annalen-1897-v49.pdf
     made_with: worker
-    covers: [enriques-1897, baur-1897, basset-1897, ahrens-1897, beke-1897]
+    covers: [enriques-1897, baur-1897, basset-1897, ahrens-1897, beke-1897, beke-1897-2]
     review:
       tier: ai-reviewed
-      release: "c401329"
+      release: "8867426"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
