@@ -9,7 +9,9 @@ subjects: ["03", "60"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1854 in the scan (date printed on PDF p. 5; title page on PDF p. 5, its back on PDF p. 6); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  evidence: Dated 1854 in the scan (date printed on PDF p. 5; title page on PDF p. 5, its back on PDF p. 6); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: investigationofl00boolrich
@@ -18,7 +20,8 @@ scans:
     note: University of California Libraries copy.
     quality: {gate: pass}
 survey: {done: true, issue: 270}
-status: scan-ready
+status: listed
+listed_on: "2026-12-27"
 contents:
   - id: dedication
     kind: front-matter
@@ -34,7 +37,7 @@ contents:
     number: "I"
     title: "Nature and design of this work"
     pages: "1-23"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
@@ -165,4 +168,14 @@ contents:
     kind: appendix
     title: "Errata"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/boole-investigation-laws-thought-1854
+    html: https://porism-library.org/boole-investigation-laws-thought-1854/
+    pdf: https://porism-library.org/boole-investigation-laws-thought-1854/boole-investigation-laws-thought-1854.pdf
+    made_with: worker
+    covers: [ch1]
+    review:
+      tier: ai-reviewed
+      release: "d38069d"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"
