@@ -115,7 +115,7 @@ contents:
     number: "XIV"
     title: "Example of the analysis of a system of equations by the method of reduction to a single equivalent equation V = 0, wherein V satisfies the condition V (1 - V) = 0"
     pages: "219-225"
-    status: wanted
+    status: listed
   - id: ch15
     kind: chapter
     number: "XV"
@@ -173,9 +173,9 @@ editions:
     html: https://porism-library.org/boole-investigation-laws-thought-1854/
     pdf: https://porism-library.org/boole-investigation-laws-thought-1854/boole-investigation-laws-thought-1854.pdf
     made_with: worker
-    covers: [ch1, ch10, ch11, ch12]
+    covers: [ch1, ch10, ch11, ch12, ch14]
     review:
       tier: ai-reviewed
-      release: "e6a79a5"
+      release: "25e2098"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
