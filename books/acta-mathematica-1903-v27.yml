@@ -17,7 +17,174 @@ scans:
     sha256: 849b0a63f4991a721acf0006caa5bfb800b6cbef6da661689375e5885fcc8575
     pages: 814
     note: Mathematical Sciences - University of Toronto copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 478}
 status: scan-ready
-contents: []
+contents:
+  - id: painleve-1903
+    kind: article
+    title: "Sur les fonctions qui admettent un théorème d'addition"
+    authors:
+      - "Paul Painlevé"
+    pages: "1-54"
+    status: wanted
+  - id: liouville-1903
+    kind: article
+    title: "Sur une équation différentielle du premier ordre"
+    authors:
+      - "R. Liouville"
+    pages: "55-78"
+    status: wanted
+  - id: koch-1903
+    kind: article
+    title: "Sur le prolongement analytique d'une série de Taylor"
+    authors:
+      - "Helge von Koch"
+    pages: "79-104"
+    status: wanted
+  - id: volterra-1903
+    kind: article
+    title: "Sur la stratification d'une masse fluide en équilibre"
+    authors:
+      - "Vito Volterra"
+    pages: "105-124"
+    status: wanted
+  - id: stackel-1903
+    kind: article
+    title: "Beweis eines Satzes von Abel über die Gleichung xⁿ + yⁿ + zⁿ = 0"
+    authors:
+      - "P. Stäckel"
+    pages: "125-128"
+    status: wanted
+  - id: goursat-1903
+    kind: article
+    title: "Sur un problème d'inversion résolu par Abel"
+    authors:
+      - "E. Goursat"
+    pages: "129-134"
+    status: wanted
+  - id: baker-1903
+    kind: article
+    title: "On a system of differential equations leading to periodic functions"
+    authors:
+      - "H. F. Baker"
+    pages: "135-156"
+    status: wanted
+  - id: berry-1903
+    kind: article
+    title: "A generalisation of a theorem of M. Picard with regard to integrals of the first kind of total differentials"
+    authors:
+      - "Arthur Berry"
+    pages: "157-162"
+    status: wanted
+  - id: wiman-1903
+    kind: article
+    title: "Über die metacyklischen Gleichungen von Primzahlgrad"
+    authors:
+      - "A. Wiman"
+    pages: "163-176"
+    status: wanted
+  - id: hadamard-1903
+    kind: article
+    title: "Deux théorèmes d'Abel sur la convergence des séries"
+    authors:
+      - "M. Hadamard"
+    pages: "177-184"
+    status: wanted
+  - id: stormer-1903
+    kind: article
+    title: "Quelques propriétés arithmétiques des intégrales elliptiques et leurs applications à la théorie des fonctions entières transcendantes"
+    authors:
+      - "Carl Störmer"
+    pages: "185-208"
+    status: wanted
+  - id: hobson-1903
+    kind: article
+    title: "On the integration of series"
+    authors:
+      - "E. W. Hobson"
+    pages: "209-216"
+    status: wanted
+  - id: burnside-1903
+    kind: article
+    title: "On soluble irreducible groups of linear substitutions in a prime number of variables"
+    authors:
+      - "W. Burnside"
+    pages: "217-224"
+    status: wanted
+  - id: weber-1903
+    kind: article
+    title: "Über Abel's Summation endlicher Differenzenreihen"
+    authors:
+      - "Heinrich Weber"
+    pages: "225-234"
+    status: wanted
+  - id: schottky-1903
+    kind: article
+    title: "Über die Moduln der Thetafunctionen"
+    authors:
+      - "F. Schottky"
+    pages: "235-288"
+    status: wanted
+  - id: gram-1903
+    kind: article
+    title: "Note sur les zéros de la fonction ζ(s) de Riemann"
+    authors:
+      - "J.-P. Gram"
+    pages: "289-304"
+    status: wanted
+  - id: lindelof-1903
+    kind: article
+    title: "Sur une formule sommatoire générale"
+    authors:
+      - "Ernst Lindelöf"
+    pages: "305-312"
+    status: wanted
+  - id: borel-1903
+    kind: article
+    title: "Sur les périodes des intégrales abéliennes et sur un nouveau problème très général"
+    authors:
+      - "Emile Borel"
+    pages: "313-316"
+    status: wanted
+  - id: bendixson-1903
+    kind: article
+    title: "Détermination des équations résolubles algébriquement"
+    authors:
+      - "Ivar Bendixson"
+    pages: "317-328"
+    status: wanted
+  - id: kapteyn-1903
+    kind: article
+    title: "Sur l'intégration des différentielles binômes"
+    authors:
+      - "W. Kapteyn"
+    pages: "329-338"
+    status: wanted
+  - id: lerch-1903
+    kind: article
+    title: "Sur un point de la théorie des fonctions génératrices d'Abel"
+    authors:
+      - "M. Lerch"
+    pages: "339-352"
+    status: wanted
+  - id: mansion-1903
+    kind: article
+    title: "Sur la méthode d'Abel pour l'inversion de la première intégrale elliptique, dans le cas où le module a une valeur imaginaire complexe"
+    authors:
+      - "P. Mansion"
+    pages: "353-364"
+    status: wanted
+  - id: fredholm-1903
+    kind: article
+    title: "Sur une classe d'équations fonctionnelles"
+    authors:
+      - "Ivar Fredholm"
+    pages: "365-390"
+    status: wanted
+  - id: abel-facsimile
+    kind: appendix
+    title: "Fac-similé d'une lettre d'Abel"
+    pages: "391"
+    status: wanted
 editions: []

@@ -1,0 +1,304 @@
+book_id: acta-mathematica-1903-v27
+surveyed: '2026-12-27T06:16:39Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.13
+  tokens:
+  minutes: 11.7
+scan:
+  provider: internet-archive
+  provider_id: actamathematica27upps
+  file: actamathematica27upps.pdf
+  sha256: 849b0a63f4991a721acf0006caa5bfb800b6cbef6da661689375e5885fcc8575
+  bytes: 32377888
+  url: https://archive.org/download/actamathematica27upps/actamathematica27upps.pdf
+ocr:
+  prose_pages: 768
+  median_prose_confidence: 88.7
+  weak_pages:
+    - 3
+    - 155
+    - 240
+    - 241
+    - 242
+    - 244
+    - 253
+    - 257
+    - 259
+    - 262
+    - 268
+    - 276
+    - 285
+    - 296
+    - 300
+    - 311
+    - 381
+    - 431
+    - 446
+    - 448
+    - 449
+    - 454
+    - 462
+    - 467
+    - 470
+    - 500
+    - 502
+    - 681
+    - 695
+checks:
+  facts:
+    page_numbers_found: 330 of 391
+    page_numbers_not_found:
+      - 14
+      - 33
+      - 34
+      - 56
+      - 58
+      - 67
+      - 70
+      - 82
+      - 88
+      - 91
+      - 96
+      - 99
+      - 100
+      - 109
+      - 130
+      - 137
+      - 146
+      - 169
+      - 185
+      - 188
+      - 189
+      - 196
+      - 229
+      - 236
+      - 237
+      - 238
+      - 239
+      - 246
+      - 247
+      - 249
+      - 259
+      - 282
+      - 284
+      - 287
+      - 288
+      - 291
+      - 295
+      - 309
+      - 310
+      - 319
+    conventions: 8
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 24
+    figures: 2
+    uncertain: 5
+  warnings: []
+pdf_pages: 814
+title_page: 7
+contents_pages: [11, 12]
+page_map:
+  - {pdf_first: 5, pdf_last: 12, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 13, pdf_last: 403, printed_first: "1", style: arabic}
+contents:
+  - id: painleve-1903
+    kind: article
+    title: "Sur les fonctions qui admettent un théorème d'addition"
+    authors: ["Paul Painlevé"]
+    pages: "1-54"
+    pdf_pages: "13-66"
+    note: "Imprint line at foot of first sheet reads 'Acta mathematica. 26 bis' (dated August 1902); the early articles (Painlevé, Liouville, Koch, Volterra, probably Stäckel; read from OCR) carry this '26 bis' signature, the later ones '27'. Printer's matter: leave it out."
+  - id: liouville-1903
+    kind: article
+    title: "Sur une équation différentielle du premier ordre"
+    authors: ["R. Liouville"]
+    pages: "55-78"
+    pdf_pages: "67-90"
+  - id: koch-1903
+    kind: article
+    title: "Sur le prolongement analytique d'une série de Taylor"
+    authors: ["Helge von Koch"]
+    pages: "79-104"
+    pdf_pages: "91-116"
+  - id: volterra-1903
+    kind: article
+    title: "Sur la stratification d'une masse fluide en équilibre"
+    authors: ["Vito Volterra"]
+    pages: "105-124"
+    pdf_pages: "117-136"
+    note: "Divided into parts I, II, III followed by Notes Ire-IVme (PDF 132-135)."
+  - id: stackel-1903
+    kind: article
+    title: "Beweis eines Satzes von Abel über die Gleichung xⁿ + yⁿ + zⁿ = 0"
+    authors: ["P. Stäckel"]
+    pages: "125-128"
+    pdf_pages: "137-140"
+    note: 'Title holds the formula x^n + y^n + z^n = 0 (write in math).'
+  - id: goursat-1903
+    kind: article
+    title: "Sur un problème d'inversion résolu par Abel"
+    authors: ["E. Goursat"]
+    pages: "129-134"
+    pdf_pages: "141-146"
+    note: "Text ends on p. 133 (PDF 145); p. 134 (PDF 146) is blank."
+  - id: baker-1903
+    kind: article
+    title: "On a system of differential equations leading to periodic functions"
+    authors: ["H. F. Baker"]
+    pages: "135-156"
+    pdf_pages: "147-168"
+  - id: berry-1903
+    kind: article
+    title: "A generalisation of a theorem of M. Picard with regard to integrals of the first kind of total differentials"
+    authors: ["Arthur Berry"]
+    pages: "157-162"
+    pdf_pages: "169-174"
+  - id: wiman-1903
+    kind: article
+    title: "Über die metacyklischen Gleichungen von Primzahlgrad"
+    authors: ["A. Wiman"]
+    pages: "163-176"
+    pdf_pages: "175-188"
+    note: "p. 176 (PDF 188) appears blank on the contact sheet."
+  - id: hadamard-1903
+    kind: article
+    title: "Deux théorèmes d'Abel sur la convergence des séries"
+    authors: ["M. Hadamard"]
+    pages: "177-184"
+    pdf_pages: "189-196"
+    note: "Heading prints 'M. HADAMARD' (M. = Monsieur; the author is Jacques Hadamard); the contents list has just 'HADAMARD'. p. 184 (PDF 196) is blank."
+  - id: stormer-1903
+    kind: article
+    title: "Quelques propriétés arithmétiques des intégrales elliptiques et leurs applications à la théorie des fonctions entières transcendantes"
+    authors: ["Carl Störmer"]
+    pages: "185-208"
+    pdf_pages: "197-220"
+  - id: hobson-1903
+    kind: article
+    title: "On the integration of series"
+    authors: ["E. W. Hobson"]
+    pages: "209-216"
+    pdf_pages: "221-228"
+  - id: burnside-1903
+    kind: article
+    title: "On soluble irreducible groups of linear substitutions in a prime number of variables"
+    authors: ["W. Burnside"]
+    pages: "217-224"
+    pdf_pages: "229-236"
+  - id: weber-1903
+    kind: article
+    title: "Über Abel's Summation endlicher Differenzenreihen"
+    authors: ["Heinrich Weber"]
+    pages: "225-234"
+    pdf_pages: "237-246"
+    note: "Parts I-III; dated 'Strassburg, Weihnachten 1901' at end (PDF 245); p. 234 (PDF 246) blank."
+  - id: schottky-1903
+    kind: article
+    title: "Über die Moduln der Thetafunctionen"
+    authors: ["F. Schottky"]
+    pages: "235-288"
+    pdf_pages: "247-300"
+    note: "The OCR of the contents reads '285-288'; the image reads 235-288, confirmed by the heading on PDF 247."
+  - id: gram-1903
+    kind: article
+    title: "Note sur les zéros de la fonction ζ(s) de Riemann"
+    authors: ["J.-P. Gram"]
+    pages: "289-304"
+    pdf_pages: "301-316"
+    note: 'Title holds \zeta(s). Numerical tables on PDF 309 and 313.'
+  - id: lindelof-1903
+    kind: article
+    title: "Sur une formule sommatoire générale"
+    authors: ["Ernst Lindelöf"]
+    pages: "305-312"
+    pdf_pages: "317-324"
+    note: "Numerical table on PDF 323; p. 312 (PDF 324) blank."
+  - id: borel-1903
+    kind: article
+    title: "Sur les périodes des intégrales abéliennes et sur un nouveau problème très général"
+    authors: ["Emile Borel"]
+    pages: "313-316"
+    pdf_pages: "325-328"
+  - id: bendixson-1903
+    kind: article
+    title: "Détermination des équations résolubles algébriquement"
+    authors: ["Ivar Bendixson"]
+    pages: "317-328"
+    pdf_pages: "329-340"
+  - id: kapteyn-1903
+    kind: article
+    title: "Sur l'intégration des différentielles binômes"
+    authors: ["W. Kapteyn"]
+    pages: "329-338"
+    pdf_pages: "341-350"
+  - id: lerch-1903
+    kind: article
+    title: "Sur un point de la théorie des fonctions génératrices d'Abel"
+    authors: ["M. Lerch"]
+    pages: "339-352"
+    pdf_pages: "351-364"
+    note: "Parts I-III; p. 352 (PDF 364) blank."
+  - id: mansion-1903
+    kind: article
+    title: "Sur la méthode d'Abel pour l'inversion de la première intégrale elliptique, dans le cas où le module a une valeur imaginaire complexe"
+    authors: ["P. Mansion"]
+    pages: "353-364"
+    pdf_pages: "365-376"
+  - id: fredholm-1903
+    kind: article
+    title: "Sur une classe d'équations fonctionnelles"
+    authors: ["Ivar Fredholm"]
+    pages: "365-390"
+    pdf_pages: "377-402"
+    note: "Sections headed '§ 1.' to '§ 6.' with titles; paragraphs numbered 1-18 straight through."
+  - id: abel-facsimile
+    kind: appendix
+    title: "Fac-similé d'une lettre d'Abel"
+    pages: "391"
+    pdf_pages: "403"
+    note: "An editorial note (unsigned) introducing a facsimile of the last page of an Abel manuscript. The facsimile plate itself is missing from the scan: PDF 404-406 are blank leaves."
+notation:
+  - "Languages: French (most articles), German (Stäckel, Wiman, Weber, Schottky), English (Baker, Berry, Hobson, Burnside). Keep the spelling of the time as printed: 'metacyklischen', 'Thetafunctionen', 'Function', 'definirt', 'Variabeln', 'très-particulier', 'generalisation'."
+  - "Each article is self-contained: the title in capitals, 'PAR' / 'VON' / 'BY', the author's name in capitals, and the place in small capitals ('à PARIS', 'in MARBURG', 'of CAMBRIDGE (Engl.)'). Running heads give the author's name on even pages and a short title on odd pages; leave them out."
+  - "Each article's first page has an imprint line in the foot ('Acta mathematica. 27. Imprimé le 8 janvier 1903.'), and many pages have sheet signatures (small numbers at the foot right). These are printer's matter: leave them out."
+  - "Proper names in the text are set in small capitals (ABEL, WEIERSTRASS, CRELLE); keep them as small caps (PreTeXt <sc>) or ordinary case, the same way in every article."
+  - "Paragraph numbering varies by article: bold arabic numbers '1.', '2.' often with an italic run-in title (Painlevé, Volterra, Lindelöf, Borel, Mansion, Fredholm); '§ 1.' headings with titles (Liouville, Koch, Wiman, Fredholm); Roman-numeral parts I., II., III. centred (Baker, Volterra, Weber, Lerch); cross-references cite 'n° 5', '§ 2', 'pages 292-340'."
+  - "Equations are numbered at the left margin, (1), (2), ... restarting in each article; variants include primes (1'), letters (a), (b) (Fredholm), Roman numerals (I), (II), (III), and starred or barred forms. Keep the printed tags."
+  - "Footnotes are marked with superscript numerals restarting on each page (OCR often reads them as ' ! or *)."
+  - "Figures are old-style (lower-case) numerals throughout, in the text and in formulas: 0 looks like a small letter o and 1 like a small-capital I (see conventions). Always transcribe them as digits."
+  - 'Ellipses in formulas are often printed with two dots (a_1 = a_2 = .. = a_n); write \dots or \ldots.'
+  - "Proofs often end with 'C. Q. F. D.' set at the right; keep it as text."
+  - "Elliptic functions are written sn, cn, dn in roman type (Mansion); the Weierstrass sigma functions occur in Baker."
+  - "Determinants and arrays are set with vertical bars; long systems use a left brace."
+conventions:
+  - {glyphs: "a / α", rule: "At this resolution italic a is not a closed bowl: it prints open at the top, like '(l', a rounded left stroke beside an upright right stem (OCR reads it as '(l' or 'u'); α is rounder and has no upright stem: its right side opens into a crossing tail that leans to the right. Baker uses both side by side (a_{αβ}).", latex: 'a, \alpha', reference_pdf_pages: [161], settled: true, crops: [{pdf_page: 161, box: [92, 253, 85, 26], shows: 'a_{\alpha\beta} = a_{\beta\alpha}'}, {pdf_page: 161, box: [295, 274, 200, 26], shows: '(\alpha\beta) = a_{\alpha,\beta-1} - a_{\alpha-1,\beta}'}, {pdf_page: 161, box: [402, 172, 288, 58], shows: '\sum\sum a_{\alpha\beta} x^\alpha y^\beta = -\sum\sum (\alpha\beta) x^\alpha y^\beta'}]}
+  - {glyphs: "a / u", rule: "Italic a and italic u look alike: both are open at the top with two upright strokes. In a the left stroke is a rounded curve, like '(' (the letter reads '(l'); in u the left stroke is straight and starts with a small hooked entry serif at the top, like 'ıı'. Both are used as variables (Painlevé's u, v; Baker's a_{αβ}; Kapteyn's a_1 … a_n), so decide by the shape of the left stroke and by context.", latex: 'a, u', reference_pdf_pages: [161, 14], settled: true, crops: [{pdf_page: 161, box: [92, 253, 85, 26], shows: 'a_{\alpha\beta} = a_{\beta\alpha}'}, {pdf_page: 14, box: [505, 488, 100, 26], shows: 'u = u_0 +'}]}
+  - {glyphs: "old-style 0 / o, 1 / I", rule: "Numerals are old-style: the zero is a round o the height of a small letter (no oval digit shape), and the one is like a small capital I with serifs. Context always decides: read them as the digits 0 and 1 in formulas and dates, never as the letters o and I.", latex: '0, 1', reference_pdf_pages: [370, 161], settled: true, crops: [{pdf_page: 370, box: [185, 318, 205, 100], shows: 'K = \int_0^1 \frac{dt}{\sqrt{1-t^2}\sqrt{1-k^2t^2}}'}, {pdf_page: 370, box: [290, 448, 250, 24], shows: 't \text{ de } 0 \text{ à } 1,\ s \text{ de } 0 \text{ à } \infty'}]}
+  - {glyphs: "φ (curly) / ψ", rule: 'Two letters are paired as function names: a curly open φ (write \varphi) and ψ. At 300 dpi the ψ has two arms curving up on either side of a long vertical stem, open at the top (a trident, not a closed bowl crossed by a stem); at 150 dpi it can look like an upright \phi. It is ψ: Fredholm''s equation (a) and Painlevé''s x = φ(u,v), y = ψ(u,v). Write \psi for the stemmed glyph throughout.', latex: '\varphi, \psi', reference_pdf_pages: [14, 377], settled: true, crops: [{pdf_page: 377, box: [355, 478, 280, 32], shows: '\int f(x,y)\varphi(y)\,dy = \psi(x)'}, {pdf_page: 14, box: [390, 476, 265, 32], shows: 'x = \varphi(u,v),\ y = \psi(u,v)'}]}
+  - {glyphs: "u / μ", rule: "μ is like an italic u but has a long descender at the left; u sits wholly on the baseline.", latex: 'u, \mu', reference_pdf_pages: [401, 14], settled: true, crops: [{pdf_page: 401, box: [345, 176, 200, 34], shows: 'S_i \Phi_\lambda(x) = \sum p_{\lambda\mu} \Phi_\mu(x)'}]}
+  - {glyphs: "γ / r, y", rule: "γ is a v-shaped letter whose stroke loops and runs below the baseline; r never descends, and y has a straight tail with no loop. Kapteyn writes β + γx + ... + λxⁿ.", latex: '\gamma', reference_pdf_pages: [344, 161], settled: true, crops: [{pdf_page: 344, box: [250, 294, 400, 30], shows: '\beta + \gamma x + \dots + \lambda x^n = \lambda(x-a_1)(x-a_2)\dots(x-a_n)'}]}
+  - {glyphs: "δ / ∂", rule: "In Baker's Pfaffian {αβγδ} the δ has a curled-back top, much like a ∂. In that formula it is δ by context. No ∂ was set beside it for comparison, so other occurrences of this shape (for example in differential equations) need checking against context.", latex: '\delta, \partial', reference_pdf_pages: [161], settled: false, crops: [{pdf_page: 161, box: [255, 338, 300, 28], shows: '\{\alpha\beta\gamma\delta\} = (\alpha\beta)(\gamma\delta) - (\alpha\gamma)(\beta\delta) + (\alpha\delta)(\beta\gamma)'}]}
+  - {glyphs: "Φ (italic capital)", rule: 'Capital phi is set slanted, like a Ф with an oval bowl crossed by a vertical stroke (Baker''s Φ(x, y), Fredholm''s Φ_λ); write \Phi. Do not read it as a Cyrillic letter or an O with a bar.', latex: '\Phi', reference_pdf_pages: [161, 401], settled: true, crops: [{pdf_page: 401, box: [345, 176, 200, 34], shows: 'S_i \Phi_\lambda(x) = \sum p_{\lambda\mu} \Phi_\mu(x)'}]}
+html_chunking: {level: 1, section_list: titled, reason: "journal volume: one page per article (articles of 1 to 54 pages)"}
+figures:
+  - {entry: hobson-1903, pdf_page: 224, label: "", caption: "(no label or caption) Line diagram, top half of the page: a large rectangle on a base line with points O, a, p, P, m, m', p', b marked, a smaller rectangle on pp' with points X, Y and perpendiculars Xm, Ym'."}
+  - {entry: mansion-1903, pdf_page: 370, label: "", caption: "(no label or caption) Diagram of the curvilinear parallelogram, corners marked K'i and K + K'i at the top, O and K at the bottom (the lower-left label is an italic capital-sized O, the origin)."}
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1 is the front cover, PDF 2-3 marbled endpapers, PDF 4 the Internet Archive leaf; not part of the book."}
+  - {pdf_page: 404, problem: "The facsimile of Abel's manuscript page, announced on p. 391 (PDF 403), is not in the scan. PDF 404-406 are blank leaves (perhaps a tipped-in plate or fold-out that was not scanned)."}
+  - {pdf_page: 407, problem: "PDF 407-811 is a second volume bound in: Acta Mathematica 28 (1904). It has its own half-title (PDF 407), title page '28' (PDF 409), Redaction (PDF 410), 'Niels Henrik Abel in memoriam' (PDF 411), contents (PDF 413-414; 17 articles plus a Bibliographie pp. 389-394), and text p. 1 = PDF 415 (Pringsheim) to p. 394 = PDF 808. PDF 809-811 are blank, 812-813 endpapers and a library pocket, 814 the back cover. It is not surveyed here, because this record is for vol. 27. Vol. 28 needs a catalog record of its own, using this same scan."}
+  - {pdf_page: 11, problem: "The contents list the articles alphabetically by author, not in page order."}
+uncertain:
+  - {pdf_page: 161, what: "δ is set in a ∂-like form; whether some ∂-shaped glyphs elsewhere are δ or ∂ must be judged by context."}
+  - {pdf_page: 189, what: "Hadamard's heading prints 'M. HADAMARD'; recorded as printed. The author is presumably Jacques Hadamard, with 'M.' meaning Monsieur."}
+  - {pdf_page: 403, what: "The facsimile entry is kind appendix, being an unsigned editorial note. Its plate is missing, so only the note's text can be transcribed."}
+  - {pdf_page: 13, what: "No v/ν pair, Fraktur letters or Weierstrass ℘ was seen in the places checked. Transcribers should still watch for them, especially ν as an index."}
+  - {pdf_page: 5, what: "The front matter (half-title, title, Redaction, the dedication 'Niels Henrik Abel in memoriam', contents) is unnumbered. Counted from the half-title, PDF 5 = [i] to PDF 12 = [viii]. PDF 6 and 10 are blank versos. The dedication leaf (PDF 9) prints only the dedication 'Niels Henrik Abel in memoriam' and no other matter, so it has no entry."}
+summary: "Acta Mathematica vol. 27 (1903), the Abel memorial volume: 23 articles in French, German and English (pp. 1-390) and an editorial note on a facsimile of an Abel letter (p. 391), 24 entries in all. Printed pages run without gaps at PDF = page + 12. The scan is clean and complete for vol. 27, except that the facsimile plate is missing (PDF 404-406 blank). Vol. 28 (1904) is bound in at PDF 407-811 and is not surveyed here."
