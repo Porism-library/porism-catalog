@@ -9,7 +9,9 @@ subjects: ["01", "51"]
 identifiers: {oclc: '65853818'}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1886 in the scan (date printed on PDF p. 6; title page on PDF p. 6, its back on PDF p. 7); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  evidence: Dated 1886 in the scan (date printed on PDF p. 6; title page on PDF p. 6, its back on PDF p. 7); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-20"
 scans:
   - provider: internet-archive
     provider_id: dielehrevondenk01zeutgoog
@@ -18,7 +20,8 @@ scans:
     note: University of Michigan copy.
     quality: {gate: pass}
 survey: {done: true, issue: 100}
-status: scan-ready
+status: listed
+listed_on: "2026-12-27"
 contents:
   - id: preface
     kind: front-matter
@@ -30,7 +33,7 @@ contents:
     number: "1"
     title: "Voraussetzungen und Hülfsmittel; Proportionen und geometrische Algebra"
     pages: "1-38"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "2"
@@ -169,4 +172,14 @@ contents:
     title: "Pappus' Mitteilungen über Apollonius' acht Bücher über die Kegelschnitte"
     pages: "506-507"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/zeuthen-lehre-von-den-1886
+    html: https://porism-library.org/zeuthen-lehre-von-den-1886/
+    pdf: https://porism-library.org/zeuthen-lehre-von-den-1886/zeuthen-lehre-von-den-1886.pdf
+    made_with: worker
+    covers: [ch1]
+    review:
+      tier: ai-reviewed
+      release: "209a0d0"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"
