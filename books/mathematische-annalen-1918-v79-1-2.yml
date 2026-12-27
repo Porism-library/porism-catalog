@@ -18,7 +18,78 @@ scans:
     sha256: 825b28da687d9ad67d81df53fbb3c95542ee433489775dd55baa3e45656499b3
     pages: 213
     note: Internet Archive copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 484}
 status: scan-ready
-contents: []
+contents:
+  - id: bernstein-1918
+    kind: article
+    title: "Quelques remarques sur l'interpolation"
+    authors:
+      - "Serge Bernstein"
+    pages: "1-12"
+    status: wanted
+  - id: berliner-1918
+    kind: article
+    title: "Über zwei neue projektive natürliche Geometrien"
+    authors:
+      - "H. Berliner"
+    pages: "13-39"
+    status: wanted
+  - id: dingler-1918
+    kind: article
+    title: "Über wohlgeordnete Mengen"
+    authors:
+      - "Hugo Dingler"
+    pages: "40-55"
+    status: wanted
+  - id: schmeidler-1918
+    kind: article
+    title: "Zur Theorie der primären Punktmoduln"
+    authors:
+      - "Werner Schmeidler"
+    pages: "56-75"
+    status: wanted
+  - id: konig-1918
+    kind: article
+    title: "Die Reduktions- und Reziprozitätstheoreme bei den Riemannschen Transzendenten"
+    authors:
+      - "Robert König"
+    pages: "76-135"
+    status: wanted
+  - id: bohr-1918
+    kind: article
+    title: "Zur Theorie der allgemeinen Dirichletschen Reihen"
+    authors:
+      - "Harald Bohr"
+    pages: "136-156"
+    status: wanted
+  - id: hausdorff-1918
+    kind: article
+    title: "Dimension und äußeres Maß"
+    authors:
+      - "Felix Hausdorff"
+    pages: "157-179"
+    status: wanted
+  - id: mohrmann-1918
+    kind: article
+    title: "Über die Graßmannschen Doppelverhältnisse von vier geraden Linien im Raum"
+    authors:
+      - "Hans Mohrmann"
+    pages: "180-197"
+    status: wanted
+  - id: reye-1918
+    kind: article
+    title: "Die Symmetrieachsen des Nullraums und seines linearen Strahlenkomplexes"
+    authors:
+      - "Th. Reye"
+    pages: "198-200"
+    status: wanted
+  - id: gross-1918
+    kind: article
+    title: "Eine ganze Funktion, für die jede komplexe Zahl Konvergenzwert ist"
+    authors:
+      - "Wilhelm Gross"
+    pages: "201-208"
+    status: wanted
 editions: []
