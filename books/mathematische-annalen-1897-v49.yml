@@ -58,7 +58,7 @@ contents:
     authors:
       - "Ludwig Baur"
     pages: "73-82"
-    status: wanted
+    status: listed
   - id: weber-1897
     kind: article
     title: "Ueber Zahlengruppen in algebraischen Körpern (Zweite Abhandlung)"
@@ -138,7 +138,7 @@ contents:
     authors:
       - "W. Ahrens"
     pages: "311-324"
-    status: wanted
+    status: listed
   - id: pincherle-1897
     kind: article
     title: "Mémoire sur le calcul fonctionnel distributif"
@@ -245,9 +245,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1897-v49/
     pdf: https://porism-library.org/mathematische-annalen-1897-v49/mathematische-annalen-1897-v49.pdf
     made_with: worker
-    covers: [enriques-1897, basset-1897]
+    covers: [enriques-1897, baur-1897, basset-1897, ahrens-1897]
     review:
       tier: ai-reviewed
-      release: "5d89527"
+      release: "15757ba"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
