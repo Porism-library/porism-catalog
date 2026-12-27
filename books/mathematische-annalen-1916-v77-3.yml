@@ -49,7 +49,7 @@ contents:
     authors:
       - "Bernhard von Ludwig"
     pages: "362-389"
-    status: wanted
+    status: listed
   - id: blumenthal-1916
     kind: article
     title: "Einige Minimums-Sätze über trigonometrische und rationale Polynome"
@@ -97,9 +97,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1916-v77-3/
     pdf: https://porism-library.org/mathematische-annalen-1916-v77-3/mathematische-annalen-1916-v77-3.pdf
     made_with: worker
-    covers: [weyl-1916, bauer-1916, bauer-1916-2, blumenthal-1916, muehlendyck-1916, sz-nagy-1916, hausdorff-1916, knopp-1916, mittag-leffler-1916]
+    covers: [weyl-1916, bauer-1916, bauer-1916-2, ludwig-1916, blumenthal-1916, muehlendyck-1916, sz-nagy-1916, hausdorff-1916, knopp-1916, mittag-leffler-1916]
     review:
       tier: ai-reviewed
-      release: "da063f2"
+      release: "833af6c"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
