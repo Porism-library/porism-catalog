@@ -15,7 +15,110 @@ scans:
     sha256: 5814ae4590c4beddfd1e3e5dabf000e09cc51a80b78dfd84ebd5aa8ceea0baba
     pages: 258
     note: University of California Libraries copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 485}
 status: scan-ready
-contents: []
+contents:
+  - id: frontispiece
+    kind: front-matter
+    title: "Frontispiece: arrangement of meteorological stations"
+    pages: "iv"
+    status: wanted
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "vii-ix"
+    status: wanted
+  - id: guiding-signs
+    kind: front-matter
+    title: "Guiding signs"
+    pages: "x"
+    status: wanted
+  - id: errata
+    kind: front-matter
+    title: "Errata"
+    pages: "xii"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Summary"
+    pages: "1-3"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Introductory example"
+    pages: "4-15"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The choice of coordinate differences"
+    pages: "16-20"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The fundamental equations"
+    pages: "21-114"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Finding the vertical velocity"
+    pages: "115-124"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Special treatment for the stratosphere"
+    pages: "125-148"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "The arrangement of points and instants"
+    pages: "149-155"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Review of operations in sequence"
+    pages: "156-180"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "An example worked on computing forms"
+    pages: "181-213"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Smoothing the initial data"
+    pages: "214-216"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Some remaining problems"
+    pages: "217-222"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Units and notation"
+    pages: "223-229"
+    status: wanted
+  - id: index-persons
+    kind: appendix
+    title: "Index of persons"
+    pages: "230-231"
+    status: wanted
+  - id: index-subjects
+    kind: appendix
+    title: "Index of subsidiary subjects"
+    pages: "231-236"
+    status: wanted
 editions: []
