@@ -31,7 +31,7 @@ contents:
     kind: front-matter
     title: "Preface"
     pages: "vii-ix"
-    status: wanted
+    status: listed
   - id: guiding-signs
     kind: front-matter
     title: "Guiding signs"
@@ -118,20 +118,20 @@ contents:
     kind: appendix
     title: "Index of persons"
     pages: "230-231"
-    status: wanted
+    status: listed
   - id: index-subjects
     kind: appendix
     title: "Index of subsidiary subjects"
     pages: "231-236"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/richardson-weather-prediction-by-1922
     html: https://porism-library.org/richardson-weather-prediction-by-1922/
     pdf: https://porism-library.org/richardson-weather-prediction-by-1922/richardson-weather-prediction-by-1922.pdf
     made_with: worker
-    covers: [frontispiece, guiding-signs, ch1, ch2, ch3, ch5, ch6, ch7, ch10, ch11, ch12]
+    covers: [frontispiece, preface, guiding-signs, ch1, ch2, ch3, ch5, ch6, ch7, ch10, ch11, ch12, index-persons, index-subjects]
     review:
       tier: ai-reviewed
-      release: "d2cb434"
+      release: "8ca4780"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
