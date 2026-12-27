@@ -165,7 +165,7 @@ contents:
     number: "I"
     title: "Apollonius' Vorreden zur Schrift über die Kegelschnitte"
     pages: "499-506"
-    status: wanted
+    status: listed
   - id: appendix-2
     kind: appendix
     number: "II"
@@ -177,9 +177,9 @@ editions:
     html: https://porism-library.org/zeuthen-lehre-von-den-1886/
     pdf: https://porism-library.org/zeuthen-lehre-von-den-1886/zeuthen-lehre-von-den-1886.pdf
     made_with: worker
-    covers: [ch1]
+    covers: [ch1, appendix-1]
     review:
       tier: ai-reviewed
-      release: "209a0d0"
+      release: "6eb1662"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
