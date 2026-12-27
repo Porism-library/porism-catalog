@@ -56,7 +56,7 @@ contents:
     authors:
       - "Otto Blumenthal"
     pages: "390-403"
-    status: wanted
+    status: listed
   - id: muehlendyck-1916
     kind: article
     title: "Über die regulären eindimensionalen analytischen Somenmannigfaltigkeiten"
@@ -84,7 +84,7 @@ contents:
     authors:
       - "Konrad Knopp"
     pages: "438-451"
-    status: wanted
+    status: listed
   - id: mittag-leffler-1916
     kind: article
     title: "Mathematischer Preis des Königs Gustav V."
@@ -97,9 +97,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1916-v77-3/
     pdf: https://porism-library.org/mathematische-annalen-1916-v77-3/mathematische-annalen-1916-v77-3.pdf
     made_with: worker
-    covers: [weyl-1916, bauer-1916, bauer-1916-2, hausdorff-1916, mittag-leffler-1916]
+    covers: [weyl-1916, bauer-1916, bauer-1916-2, blumenthal-1916, hausdorff-1916, knopp-1916, mittag-leffler-1916]
     review:
       tier: ai-reviewed
-      release: "0748c48"
+      release: "5184075"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
