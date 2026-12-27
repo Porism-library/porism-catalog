@@ -17,7 +17,237 @@ scans:
     sha256: ea91131485bde2b35136c62aa9b535ffe5ee33923c4a2fbf02b442de51ff97b5
     pages: 613
     note: Internet Archive copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 481}
 status: scan-ready
-contents: []
+contents:
+  - id: contents
+    kind: front-matter
+    title: "Inhalt des sechsundvierzigsten Bandes"
+    pages: "III-IV"
+    status: wanted
+  - id: weber-1895
+    kind: article
+    title: "Die singulären Lösungen der partiellen Differentialgleichungen mit 3 Variabeln"
+    authors:
+      - "Eduard v. Weber"
+    pages: "1-30"
+    status: wanted
+  - id: baur-1895
+    kind: article
+    title: "Aufstellung eines vollständigen Systems von Differentialen erster Gattung in einem cubischen Functionenkörper"
+    authors:
+      - "Ludwig Baur"
+    pages: "31-61"
+    status: wanted
+  - id: schilling-1895
+    kind: article
+    title: "Die geometrische Theorie der Schwarz'schen s-Function für complexe Exponenten (Erste Abhandlung)"
+    authors:
+      - "Fritz Schilling"
+    pages: "62-76"
+    status: wanted
+  - id: klein-1895
+    kind: article
+    title: "Autographirte Vorlesungshefte, II"
+    authors:
+      - "Felix Klein"
+    pages: "77-90"
+    status: wanted
+  - id: hilbert-1895
+    kind: article
+    title: "Ueber die gerade Linie als kürzeste Verbindung zweier Punkte"
+    authors:
+      - "David Hilbert"
+    pages: "91-96"
+    status: wanted
+  - id: voss-1895
+    kind: article
+    title: "Ueber isometrische Flächen"
+    authors:
+      - "A. Voss"
+    pages: "97-132"
+    status: wanted
+  - id: voss-1895-2
+    kind: article
+    title: "Ueber conforme Abbildung"
+    authors:
+      - "A. Voss"
+    pages: "133-143"
+    status: wanted
+  - id: schroder-1895
+    kind: article
+    title: "Note über die Algebra der binären Relative"
+    authors:
+      - "Ernst Schröder"
+    pages: "144-158"
+    status: wanted
+  - id: winston-1895
+    kind: article
+    title: "Eine Bemerkung zur Theorie der hypergeometrischen Function"
+    authors:
+      - "M. Winston"
+    pages: "159-160"
+    status: wanted
+  - id: picard-1895
+    kind: article
+    title: "Sur les groupes de transformations des équations différentielles linéaires"
+    authors:
+      - "Émile Picard"
+    pages: "161-166"
+    status: wanted
+  - id: runge-1895
+    kind: article
+    title: "Ueber die numerische Auflösung von Differentialgleichungen"
+    authors:
+      - "C. Runge"
+    pages: "167-178"
+    status: wanted
+  - id: enriques-1895
+    kind: article
+    title: "Sui sistemi lineari di superficie algebriche ad intersezioni variabili iperellittiche"
+    authors:
+      - "Federigo Enriques"
+    pages: "179-199"
+    status: wanted
+  - id: ritter-1895
+    kind: article
+    title: "Die Stetigkeit der automorphen Functionen bei stetiger Abänderung des Fundamentalbereichs. Theil II"
+    authors:
+      - "Ernst Ritter"
+    pages: "200-248"
+    status: wanted
+  - id: rethy-1895
+    kind: article
+    title: "Strahlformen incompressibler reibungsloser Flüssigkeiten"
+    authors:
+      - "M. Réthy"
+    pages: "249-272"
+    status: wanted
+  - id: hurwitz-1895
+    kind: article
+    title: "Ueber die Bedingungen, unter welchen eine Gleichung nur Wurzeln mit negativen reellen Theilen besitzt"
+    authors:
+      - "A. Hurwitz"
+    pages: "273-284"
+    status: wanted
+  - id: kohn-1895
+    kind: article
+    title: "Ueber die Erweiterung eines Grundbegriffs der Geometrie der Lage"
+    authors:
+      - "Gustav Kohn"
+    pages: "285-309"
+    status: wanted
+  - id: netto-1895
+    kind: article
+    title: "Ueber einen Lüroth-Gordan'schen Satz"
+    authors:
+      - "Eugen Netto"
+    pages: "310-318"
+    status: wanted
+  - id: jablonowski-1895
+    kind: article
+    title: "Preisaufgabe der Fürstlich Jablonowski'schen Gesellschaft"
+    authors:
+      - "Fürstlich Jablonowski'sche Gesellschaft"
+    pages: "319-320"
+    status: wanted
+  - id: holder-1895
+    kind: article
+    title: "Bildung zusammengesetzter Gruppen"
+    authors:
+      - "Otto Hölder"
+    pages: "321-422"
+    status: wanted
+  - id: reye-1895
+    kind: article
+    title: "Ueber die focalen Eigenschaften collinearer Gebilde"
+    authors:
+      - "Th. Reye"
+    pages: "423-441"
+    status: wanted
+  - id: krazer-1895
+    kind: article
+    title: "Die quadratische Transformation der Thetafunctionen"
+    authors:
+      - "A. Krazer"
+    pages: "442-461"
+    status: wanted
+  - id: noether-1895
+    kind: article
+    title: "Arthur Cayley"
+    authors:
+      - "M. Noether"
+    pages: "462-480"
+    status: wanted
+  - id: cantor-1895
+    kind: article
+    title: "Beiträge zur Begründung der transfiniten Mengenlehre (Erster Artikel)"
+    authors:
+      - "Georg Cantor"
+    pages: "481-512"
+    status: wanted
+  - id: stackel-1895
+    kind: article
+    title: "Ueber arithmetische Eigenschaften analytischer Functionen"
+    authors:
+      - "Paul Stäckel"
+    pages: "513-520"
+    status: wanted
+  - id: picard-1895-2
+    kind: article
+    title: "Sur les points singuliers des équations différentielles du premier ordre"
+    authors:
+      - "Émile Picard"
+    pages: "521-528"
+    status: wanted
+  - id: schilling-1895-2
+    kind: article
+    title: "Die geometrische Theorie der Schwarz'schen s-Function für complexe Exponenten (Zweite Abhandlung)"
+    authors:
+      - "Fritz Schilling"
+    pages: "529-538"
+    status: wanted
+  - id: hoyer-1895
+    kind: article
+    title: "Verallgemeinerung zweier Sätze aus der Theorie der Substitutionengruppen"
+    authors:
+      - "P. Hoyer"
+    pages: "539-544"
+    status: wanted
+  - id: noether-1895-2
+    kind: article
+    title: "Note über die Siebensysteme von Kegelschnitten, welche durch die Berührungspunkte der Doppeltangenten einer ebenen Curve vierter Ordnung gehen"
+    authors:
+      - "M. Noether"
+    pages: "545-556"
+    status: wanted
+  - id: beke-1895
+    kind: article
+    title: "Ueber die allgemeinste Differentialresolvente der homogenen linearen Differentialgleichungen"
+    authors:
+      - "Emanuel Beke"
+    pages: "557-560"
+    status: wanted
+  - id: taber-1895
+    kind: article
+    title: "On the Automorphic Linear Transformation of an Alternate Bilinear Form"
+    authors:
+      - "Henry Taber"
+    pages: "561-583"
+    status: wanted
+  - id: pochhammer-1895
+    kind: article
+    title: "Ueber die Differentialgleichungen der F-Reihen dritter Ordnung"
+    authors:
+      - "L. Pochhammer"
+    pages: "584-605"
+    status: wanted
+  - id: gordan-1895
+    kind: article
+    title: "Ueber unverzweigte lineare Differentialgleichungen der zweiten Ordnung auf ebenen Curven vierten Grades"
+    authors:
+      - "Paul Gordan"
+    pages: "606-608"
+    status: wanted
 editions: []
