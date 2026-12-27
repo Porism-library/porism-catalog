@@ -15,7 +15,256 @@ scans:
     sha256: a0d23785d26ae06b08ca016556f33aa0767bb207e8534a0b7b1b479b417403f9
     pages: 494
     note: Robarts - University of Toronto copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 877}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-vi"
+    status: wanted
+  - id: part1
+    kind: part
+    number: "I"
+    title: "Fundamental ideas"
+    pages: "1-2"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "The meaning of probability"
+    pages: "3-9"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Probability in relation to the theory of knowledge"
+    pages: "10-19"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The measurement of probabilities"
+    pages: "20-40"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The principle of indifference"
+    pages: "41-64"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Other methods of determining probabilities"
+    pages: "65-70"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "The weight of arguments"
+    pages: "71-78"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Historical retrospect"
+    pages: "79-91"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "The frequency theory of probability"
+    pages: "92-110"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "The constructive theory of Part I. summarised"
+    pages: "111-112"
+    status: wanted
+  - id: part2
+    kind: part
+    number: "II"
+    title: "Fundamental theorems"
+    pages: "113-114"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Introductory"
+    pages: "115-122"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "The theory of groups, with special reference to logical consistence, inference, and logical priority"
+    pages: "123-132"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "The definitions and axioms of inference and probability"
+    pages: "133-138"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "The fundamental theorems of necessary inference"
+    pages: "139-143"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "The fundamental theorems of probable inference"
+    pages: "144-157"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "Numerical measurement and approximation of probabilities"
+    pages: "158-163"
+    status: wanted
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "Observations on the theorems of Chapter XIV. and their developments, including testimony"
+    pages: "164-185"
+    status: wanted
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Some problems in inverse probability, including averages"
+    pages: "186-214"
+    status: wanted
+  - id: part3
+    kind: part
+    number: "III"
+    title: "Induction and analogy"
+    pages: "215-216"
+    status: wanted
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Introduction"
+    pages: "217-221"
+    status: wanted
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "The nature of argument by analogy"
+    pages: "222-232"
+    status: wanted
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "The value of multiplication of instances, or pure induction"
+    pages: "233-241"
+    status: wanted
+  - id: ch21
+    kind: chapter
+    number: "XXI"
+    title: "The nature of inductive argument continued"
+    pages: "242-250"
+    status: wanted
+  - id: ch22
+    kind: chapter
+    number: "XXII"
+    title: "The justification of these methods"
+    pages: "251-264"
+    status: wanted
+  - id: ch23
+    kind: chapter
+    number: "XXIII"
+    title: "Some historical notes on induction"
+    pages: "265-273"
+    status: wanted
+  - id: notes-part3
+    kind: chapter
+    title: "Notes on Part III"
+    pages: "274-277"
+    status: wanted
+  - id: part4
+    kind: part
+    number: "IV"
+    title: "Some philosophical applications of probability"
+    pages: "279-280"
+    status: wanted
+  - id: ch24
+    kind: chapter
+    number: "XXIV"
+    title: "The meanings of objective chance, and of randomness"
+    pages: "281-292"
+    status: wanted
+  - id: ch25
+    kind: chapter
+    number: "XXV"
+    title: "Some problems arising out of the discussion of chance"
+    pages: "293-306"
+    status: wanted
+  - id: ch26
+    kind: chapter
+    number: "XXVI"
+    title: "The application of probability to conduct"
+    pages: "307-323"
+    status: wanted
+  - id: part5
+    kind: part
+    number: "V"
+    title: "The foundations of statistical inference"
+    pages: "325-326"
+    status: wanted
+  - id: ch27
+    kind: chapter
+    number: "XXVII"
+    title: "The nature of statistical inference"
+    pages: "327-331"
+    status: wanted
+  - id: ch28
+    kind: chapter
+    number: "XXVIII"
+    title: "The law of great numbers"
+    pages: "332-336"
+    status: wanted
+  - id: ch29
+    kind: chapter
+    number: "XXIX"
+    title: "The use of à priori probabilities for the prediction of statistical frequency—the theorems of Bernoulli, Poisson, and Tchebycheff"
+    pages: "337-366"
+    status: wanted
+  - id: ch30
+    kind: chapter
+    number: "XXX"
+    title: "The mathematical use of statistical frequencies for the determination of probability à posteriori—the methods of Laplace"
+    pages: "367-383"
+    status: wanted
+  - id: ch31
+    kind: chapter
+    number: "XXXI"
+    title: "The inversion of Bernoulli's theorem"
+    pages: "384-390"
+    status: wanted
+  - id: ch32
+    kind: chapter
+    number: "XXXII"
+    title: "The inductive use of statistical frequencies for the determination of probability à posteriori—the methods of Lexis"
+    pages: "391-405"
+    status: wanted
+  - id: ch33
+    kind: chapter
+    number: "XXXIII"
+    title: "Outline of a constructive theory"
+    pages: "406-428"
+    status: wanted
+  - id: bibliography
+    kind: appendix
+    title: "Bibliography"
+    pages: "429-458"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "459-466"
+    status: wanted
 editions: []
