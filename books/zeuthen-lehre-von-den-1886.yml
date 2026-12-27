@@ -27,7 +27,7 @@ contents:
     kind: front-matter
     title: "Vorrede"
     pages: "VII-XIV"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "1"
@@ -69,7 +69,7 @@ contents:
     number: "7"
     title: "„Der Ort zu drei oder vier Geraden“"
     pages: "126-150"
-    status: wanted
+    status: listed
   - id: ch8
     kind: chapter
     number: "8"
@@ -81,7 +81,7 @@ contents:
     number: "9"
     title: "Bestimmung von Kegelschnitten durch fünf Punkte; Apollonius' viertes Buch über die Kegelschnitte; seine „sectio determinata“"
     pages: "184-202"
-    status: wanted
+    status: listed
   - id: ch10
     kind: chapter
     number: "10"
@@ -177,9 +177,9 @@ editions:
     html: https://porism-library.org/zeuthen-lehre-von-den-1886/
     pdf: https://porism-library.org/zeuthen-lehre-von-den-1886/zeuthen-lehre-von-den-1886.pdf
     made_with: worker
-    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch20, ch21, ch22, appendix-1]
+    covers: [preface, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch9, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch20, ch21, ch22, appendix-1]
     review:
       tier: ai-reviewed
-      release: "d3c0300"
+      release: "e4045bd"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
