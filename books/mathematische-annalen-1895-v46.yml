@@ -63,7 +63,7 @@ contents:
     authors:
       - "David Hilbert"
     pages: "91-96"
-    status: wanted
+    status: listed
   - id: voss-1895
     kind: article
     title: "Ueber isometrische Flächen"
@@ -154,7 +154,7 @@ contents:
     authors:
       - "Fürstlich Jablonowski'sche Gesellschaft"
     pages: "319-320"
-    status: wanted
+    status: listed
   - id: holder-1895
     kind: article
     title: "Bildung zusammengesetzter Gruppen"
@@ -217,7 +217,7 @@ contents:
     authors:
       - "P. Hoyer"
     pages: "539-544"
-    status: wanted
+    status: listed
   - id: noether-1895-2
     kind: article
     title: "Note über die Siebensysteme von Kegelschnitten, welche durch die Berührungspunkte der Doppeltangenten einer ebenen Curve vierter Ordnung gehen"
@@ -258,9 +258,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1895-v46/
     pdf: https://porism-library.org/mathematische-annalen-1895-v46/mathematische-annalen-1895-v46.pdf
     made_with: worker
-    covers: [contents, weber-1895, beke-1895]
+    covers: [contents, weber-1895, hilbert-1895, jablonowski-1895, hoyer-1895, beke-1895]
     review:
       tier: ai-reviewed
-      release: "6cfa713"
+      release: "0213e76"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
