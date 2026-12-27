@@ -37,7 +37,7 @@ contents:
     authors:
       - "W. Bouwman"
     pages: "24-38"
-    status: wanted
+    status: listed
   - id: hoyer-1897
     kind: article
     title: "Anwendungen der Theorie des Zusammenhanges in Reihen auf die Theorie der Substitutionengruppen"
@@ -72,7 +72,7 @@ contents:
     authors:
       - "Lothar Heffter"
     pages: "101-112"
-    status: wanted
+    status: listed
   - id: bochert-1897
     kind: article
     number: "III"
@@ -80,7 +80,7 @@ contents:
     authors:
       - "Alfred Bochert"
     pages: "113-132"
-    status: wanted
+    status: listed
   - id: bochert-1897-2
     kind: article
     number: "II"
@@ -245,9 +245,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1897-v49/
     pdf: https://porism-library.org/mathematische-annalen-1897-v49/mathematische-annalen-1897-v49.pdf
     made_with: worker
-    covers: [enriques-1897, baur-1897, bochert-1897-2, basset-1897, ahrens-1897, beke-1897, beke-1897-2, gubler-1897]
+    covers: [enriques-1897, bouwman-1897, baur-1897, heffter-1897, bochert-1897, bochert-1897-2, basset-1897, ahrens-1897, beke-1897, beke-1897-2, gubler-1897]
     review:
       tier: ai-reviewed
-      release: "5bb5553"
+      release: "db27550"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
