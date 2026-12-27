@@ -105,7 +105,7 @@ contents:
     authors:
       - "C. Runge"
     pages: "167-178"
-    status: wanted
+    status: listed
   - id: enriques-1895
     kind: article
     title: "Sui sistemi lineari di superficie algebriche ad intersezioni variabili iperellittiche"
@@ -126,7 +126,7 @@ contents:
     authors:
       - "M. Réthy"
     pages: "249-272"
-    status: wanted
+    status: listed
   - id: hurwitz-1895
     kind: article
     title: "Ueber die Bedingungen, unter welchen eine Gleichung nur Wurzeln mit negativen reellen Theilen besitzt"
@@ -210,7 +210,7 @@ contents:
     authors:
       - "Fritz Schilling"
     pages: "529-538"
-    status: wanted
+    status: listed
   - id: hoyer-1895
     kind: article
     title: "Verallgemeinerung zweier Sätze aus der Theorie der Substitutionengruppen"
@@ -245,7 +245,7 @@ contents:
     authors:
       - "L. Pochhammer"
     pages: "584-605"
-    status: wanted
+    status: listed
   - id: gordan-1895
     kind: article
     title: "Ueber unverzweigte lineare Differentialgleichungen der zweiten Ordnung auf ebenen Curven vierten Grades"
@@ -258,9 +258,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1895-v46/
     pdf: https://porism-library.org/mathematische-annalen-1895-v46/mathematische-annalen-1895-v46.pdf
     made_with: worker
-    covers: [contents, weber-1895, klein-1895, hilbert-1895, enriques-1895, hurwitz-1895, kohn-1895, jablonowski-1895, holder-1895, reye-1895, krazer-1895, noether-1895, cantor-1895, picard-1895-2, hoyer-1895, noether-1895-2, beke-1895]
+    covers: [contents, weber-1895, klein-1895, hilbert-1895, runge-1895, enriques-1895, rethy-1895, hurwitz-1895, kohn-1895, jablonowski-1895, holder-1895, reye-1895, krazer-1895, noether-1895, cantor-1895, picard-1895-2, schilling-1895-2, hoyer-1895, noether-1895-2, beke-1895, pochhammer-1895]
     review:
       tier: ai-reviewed
-      release: "f8588a9"
+      release: "abf7a25"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
