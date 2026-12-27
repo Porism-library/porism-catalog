@@ -135,13 +135,13 @@ contents:
     number: "18"
     title: "Apollonius' siebentes und achtes Buch; die Längen konjugierter Durchmesser"
     pages: "393-407"
-    status: wanted
+    status: listed
   - id: ch19
     kind: chapter
     number: "19"
     title: "Kegelflächen und Umdrehungsflächen zweiter Ordnung; Archimedes' Buch über Konoide und Sphäroide; Euklids beide Bücher über Oberflächenörter"
     pages: "408-432"
-    status: wanted
+    status: listed
   - id: ch20
     kind: chapter
     number: "20"
@@ -153,7 +153,7 @@ contents:
     number: "21"
     title: "Erster Ursprung der Lehre von den Kegelschnitten"
     pages: "455-469"
-    status: wanted
+    status: listed
   - id: ch22
     kind: chapter
     number: "22"
@@ -177,9 +177,9 @@ editions:
     html: https://porism-library.org/zeuthen-lehre-von-den-1886/
     pdf: https://porism-library.org/zeuthen-lehre-von-den-1886/zeuthen-lehre-von-den-1886.pdf
     made_with: worker
-    covers: [ch1, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, appendix-1]
+    covers: [ch1, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch21, appendix-1]
     review:
       tier: ai-reviewed
-      release: "e7c8c14"
+      release: "4ecb525"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
