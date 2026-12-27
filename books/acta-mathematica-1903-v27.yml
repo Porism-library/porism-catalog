@@ -44,7 +44,7 @@ contents:
     authors:
       - "Helge von Koch"
     pages: "79-104"
-    status: wanted
+    status: listed
   - id: volterra-1903
     kind: article
     title: "Sur la stratification d'une masse fluide en équilibre"
@@ -177,7 +177,7 @@ contents:
     authors:
       - "P. Mansion"
     pages: "353-364"
-    status: wanted
+    status: listed
   - id: fredholm-1903
     kind: article
     title: "Sur une classe d'équations fonctionnelles"
@@ -195,9 +195,9 @@ editions:
     html: https://porism-library.org/acta-mathematica-1903-v27/
     pdf: https://porism-library.org/acta-mathematica-1903-v27/acta-mathematica-1903-v27.pdf
     made_with: worker
-    covers: [painleve-1903, stackel-1903, goursat-1903, baker-1903, berry-1903, hadamard-1903, hobson-1903, burnside-1903, gram-1903, lindelof-1903, borel-1903, bendixson-1903, kapteyn-1903, fredholm-1903, abel-facsimile]
+    covers: [painleve-1903, koch-1903, stackel-1903, goursat-1903, baker-1903, berry-1903, hadamard-1903, hobson-1903, burnside-1903, gram-1903, lindelof-1903, borel-1903, bendixson-1903, kapteyn-1903, mansion-1903, fredholm-1903, abel-facsimile]
     review:
       tier: ai-reviewed
-      release: "2345e06"
+      release: "f3789c5"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
