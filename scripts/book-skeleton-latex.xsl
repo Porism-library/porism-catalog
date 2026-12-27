@@ -112,6 +112,8 @@
     <xsl:text>\porism@range{"2070}{"20CF}\porism@range{"2100}{"2BFF}&#xa;</xsl:text>
     <xsl:text>\fi&#xa;</xsl:text>
     <xsl:text>\makeatother&#xa;</xsl:text>
+    <xsl:text>%% Dots in a title: amsmath's look at the token after them, which stops LaTeX when it writes the PDF bookmark&#xa;</xsl:text>
+    <xsl:text>\pdfstringdefDisableCommands{\def\dots{...}\let\ldots\dots\let\cdots\dots\let\dotsc\dots\let\dotsb\dots\let\dotsm\dots\let\dotsi\dots\let\dotso\dots}&#xa;</xsl:text>
     <xsl:if test="$porism.numbering = 'article'">
         <xsl:text>%% Porism: a journal volume, numbered as printed (porism.numbering = article)&#xa;</xsl:text>
         <xsl:text>\makeatletter&#xa;</xsl:text>
