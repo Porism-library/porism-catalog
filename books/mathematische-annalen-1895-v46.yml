@@ -10,7 +10,9 @@ subjects: ["34", "20", "35"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1895 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1895 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1895_46
@@ -19,7 +21,8 @@ scans:
     note: Internet Archive copy.
     quality: {gate: pass}
 survey: {done: true, issue: 481}
-status: scan-ready
+status: listed
+listed_on: "2026-12-27"
 contents:
   - id: contents
     kind: front-matter
@@ -32,7 +35,7 @@ contents:
     authors:
       - "Eduard v. Weber"
     pages: "1-30"
-    status: wanted
+    status: listed
   - id: baur-1895
     kind: article
     title: "Aufstellung eines vollständigen Systems von Differentialen erster Gattung in einem cubischen Functionenkörper"
@@ -250,4 +253,14 @@ contents:
       - "Paul Gordan"
     pages: "606-608"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/mathematische-annalen-1895-v46
+    html: https://porism-library.org/mathematische-annalen-1895-v46/
+    pdf: https://porism-library.org/mathematische-annalen-1895-v46/mathematische-annalen-1895-v46.pdf
+    made_with: worker
+    covers: [weber-1895]
+    review:
+      tier: ai-reviewed
+      release: "733440f"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"
