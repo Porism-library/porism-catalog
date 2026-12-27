@@ -38,7 +38,7 @@ contents:
     number: "II"
     title: "Mengen und ihre Verknüpfungen: Funktion, Produkt, Potenz"
     pages: "32-45"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
@@ -102,9 +102,9 @@ editions:
     html: https://porism-library.org/hausdorff-grundzuge-mengenlehre-1914/
     pdf: https://porism-library.org/hausdorff-grundzuge-mengenlehre-1914/hausdorff-grundzuge-mengenlehre-1914.pdf
     made_with: worker
-    covers: [ch1, ch10, appendix]
+    covers: [ch1, ch2, ch10, appendix]
     review:
       tier: ai-reviewed
-      release: "0b35ab5"
+      release: "1c6b498"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
