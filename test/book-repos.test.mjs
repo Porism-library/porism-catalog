@@ -158,7 +158,7 @@ test("a PDF gets fallback fonts, and says so when a character is still missing",
   // \cdots in a title would otherwise stop LaTeX when it writes the bookmark
   assert.match(late.slice(0, late.indexOf("<xsl:if")), /pdfstringdefDisableCommands\{[^\n]*\\let\\cdots/);
   // both workflows that build the PDF install the fonts it falls back to
-  for (const [font, pkg] of [["CMU Serif", "fonts-cmu"], ["STIX Two Text", "fonts-stix"], ["STIX Two Math", "fonts-stix"]]) {
+  for (const [font, pkg] of [["CMU Serif", "fonts-cmu"], ["STIX Two Text", "fonts-stix"], ["STIX Two Math", "fonts-stix"], ["FreeSerif", "fonts-freefont-otf"]]) {
     assert.ok(late.includes(`\\IfFontExistsTF{${font}}`));
     // Ubuntu has renamed a font before: the build must say so if the name no longer matches
     assert.ok(files[".github/workflows/pages.yml"].includes(`"${font}"`), font);

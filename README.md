@@ -351,8 +351,8 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
 - `.github/ISSUE_TEMPLATE/report.yml` is the readers' report form (see "Readers' reports").
 
 LaTeX leaves a character blank when the PDF's font lacks it. `xsl/porism-latex.xsl` therefore takes such
-characters from CMU Serif (Greek, Cyrillic) or STIX Two (symbols), and the book's build shows a warning listing any
-that neither has. A book can draw one of those itself with `\newunicodechar` in `<latex-image-preamble>`, in
+characters from CMU Serif (Greek, Cyrillic), STIX Two (symbols) or FreeSerif (rarer letters, such as Coptic), and the
+book's build shows a warning listing any that none of them has. A book can draw one of those itself with `\newunicodechar` in `<latex-image-preamble>`, in
 `source/main.ptx`; its own definition wins.
 
 A seed never overwrites a file. To bring existing books up to date, the **template sync**

@@ -74,19 +74,21 @@
     <!-- primes or symbols outside math, and LaTeX leaves a character blank when the    -->
     <!-- font lacks it.  XeLaTeX has no fallback fonts of its own, so these lines take  -->
     <!-- each such character from CMU Serif (Computer Modern with Greek and Cyrillic)   -->
-    <!-- or STIX Two (symbols).  pages.yml installs them and warns if one is still missing. -->
+    <!-- or STIX Two (symbols), and rarer letters, such as Coptic, from FreeSerif.       -->
+    <!-- pages.yml installs them and warns if one is still missing.                      -->
     <xsl:text>%% Porism: fallback fonts for characters the text font lacks&#xa;</xsl:text>
     <xsl:text>\makeatletter&#xa;</xsl:text>
     <xsl:text>\ifdefined\XeTeXversion&#xa;</xsl:text>
     <xsl:text>\IfFontExistsTF{CMU Serif}{\newfontfamily\porism@letters{CMU Serif}}{\let\porism@letters\relax}&#xa;</xsl:text>
     <xsl:text>\IfFontExistsTF{STIX Two Text}{\newfontfamily\porism@symbols{STIX Two Text}}{\let\porism@symbols\relax}&#xa;</xsl:text>
     <xsl:text>\IfFontExistsTF{STIX Two Math}{\newfontfamily\porism@math{STIX Two Math}}{\let\porism@math\relax}&#xa;</xsl:text>
+    <xsl:text>\IfFontExistsTF{FreeSerif}{\newfontfamily\porism@rare{FreeSerif}}{\let\porism@rare\relax}&#xa;</xsl:text>
     <xsl:text>%% Try the current font, then each fallback in the current shape, then each upright;&#xa;</xsl:text>
     <xsl:text>%% if none has the character, print it as it is, so LaTeX reports it as missing&#xa;</xsl:text>
     <xsl:text>\protected\def\porism@try#1#2#3{#1\iffontchar\font`#2 #2\else#3\fi}&#xa;</xsl:text>
     <xsl:text>\protected\def\porism@draw#1{\iffontchar\font`#1 #1\else{%&#xa;</xsl:text>
     <xsl:text>  \porism@try\porism@letters#1{\porism@try\porism@symbols#1{\upshape\mdseries&#xa;</xsl:text>
-    <xsl:text>  \porism@try\porism@letters#1{\porism@try\porism@symbols#1{\porism@try\porism@math#1{\normalfont#1}}}}}}\fi}&#xa;</xsl:text>
+    <xsl:text>  \porism@try\porism@letters#1{\porism@try\porism@symbols#1{\porism@try\porism@math#1{\porism@try\porism@rare#1{\normalfont#1}}}}}}}\fi}&#xa;</xsl:text>
     <xsl:text>\protected\def\porism@char#1{\ifmmode\text{\porism@draw#1}\else\porism@draw#1\fi}&#xa;</xsl:text>
     <xsl:text>{\normalfont\expandafter\global\expandafter\let\expandafter\porism@main\the\font}&#xa;</xsl:text>
     <xsl:text>{\normalfont\scshape\expandafter\global\expandafter\let\expandafter\porism@caps\the\font}&#xa;</xsl:text>
@@ -103,13 +105,14 @@
     <xsl:text>\def\porism@range#1#2{\@tempcnta=#1 \loop\porism@fallback\@tempcnta&#xa;</xsl:text>
     <xsl:text>  \ifnum\@tempcnta&lt;#2 \advance\@tempcnta\@ne\repeat}&#xa;</xsl:text>
     <xsl:text>%% Latin; Greek and Cyrillic; phonetic letters, more Latin and Greek; punctuation, primes;&#xa;</xsl:text>
-    <xsl:text>%% superscripts, subscripts, currency; letterlike signs, arrows, operators, symbols.&#xa;</xsl:text>
+    <xsl:text>%% superscripts, subscripts, currency; letterlike signs, arrows, operators, symbols; Coptic, more Latin.&#xa;</xsl:text>
     <xsl:text>%% Left out: combining accents, special spaces and right-to-left scripts.&#xa;</xsl:text>
     <xsl:text>\porism@range{"A1}{"AC}\porism@range{"AE}{"2FF}&#xa;</xsl:text>
     <xsl:text>\porism@range{"370}{"482}\porism@range{"48A}{"52F}&#xa;</xsl:text>
     <xsl:text>\porism@range{"1D00}{"1DBF}\porism@range{"1E00}{"1FFF}&#xa;</xsl:text>
     <xsl:text>\porism@range{"2010}{"2027}\porism@range{"2030}{"205E}&#xa;</xsl:text>
     <xsl:text>\porism@range{"2070}{"20CF}\porism@range{"2100}{"2BFF}&#xa;</xsl:text>
+    <xsl:text>\porism@range{"2C60}{"2CEE}\porism@range{"2CF2}{"2CFF}\porism@range{"A720}{"A7FF}&#xa;</xsl:text>
     <xsl:text>\fi&#xa;</xsl:text>
     <xsl:text>\makeatother&#xa;</xsl:text>
     <xsl:text>%% Dots in a title: amsmath's look at the token after them, which stops LaTeX when it writes the PDF bookmark&#xa;</xsl:text>
