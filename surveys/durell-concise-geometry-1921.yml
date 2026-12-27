@@ -1,0 +1,861 @@
+book_id: durell-concise-geometry-1921
+surveyed: '2026-12-27T13:42:56Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 2
+  cost_usd: 3.39
+  tokens:
+  minutes: 12.4
+scan:
+  provider: internet-archive
+  provider_id: concisegeometry032982mbp
+  file: concisegeometry032982mbp.pdf
+  sha256: f7fc26e13db42f47bf3562cb9f47ea5672c797c5b6701ad76f4b4a6f37b9a993
+  bytes: 9850560
+  url: https://archive.org/download/concisegeometry032982mbp/concisegeometry032982mbp.pdf
+ocr:
+  prose_pages: 296
+  median_prose_confidence: 93.7
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 303 of 325
+    page_numbers_not_found:
+      - 5
+      - 6
+      - 7
+      - 10
+      - 11
+      - 114
+      - 119
+      - 170
+      - 171
+      - 174
+      - 185
+      - 193
+      - 195
+      - 201
+      - 203
+      - 205
+      - 209
+      - 276
+      - 290
+      - 299
+      - 315
+      - 323
+    conventions: 9
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 64
+    figures: 367
+    uncertain: 7
+  warnings:
+    - 'contents[61] (notes): its title is not found near the top of PDF page 315 in the OCR text (match 0.00); check the start page'
+    - PDF pages 9-10 between preface and ch1 belong to no entry
+    - PDF pages 114-114 between ch20 and ch21 belong to no entry
+    - PDF pages 170-170 between ch32 and ch33 belong to no entry
+    - PDF pages 276-276 between ch45 and ch46 belong to no entry
+    - contents are not in page order
+pdf_pages: 333
+title_page: 5
+contents_pages: [9, 10]
+page_map:
+  # PDF 1-2: library leaves ("DAMAGE BOOK" slip; Osmania University Library label). PDF 3-4: blank leaves.
+  # PDF 5-10: roman front matter; v is printed on PDF 7, vi-viii on PDF 8-10, so the title leaf is iii-iv.
+  - {pdf_first: 5, pdf_last: 10, printed_first: "iii", style: roman}
+  # PDF 11-329: printed 1-319, PDF = printed + 10 throughout (checked on every contact sheet and at each part).
+  - {pdf_first: 11, pdf_last: 329, printed_first: "1", style: arabic}
+  # PDF 330: printer's imprint, unnumbered. PDF 331-333: blank leaves / back cover.
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-vi"
+    pdf_pages: "7-8"
+
+  - id: riders-book-1
+    kind: part
+    title: "Riders on Book I"
+    pages: "1"
+    pdf_pages: "11"
+    note: "Heading on PDF 11 under the book's title line \"A Concise Geometry\"; the first chapter begins on the same page."
+  - id: ch1
+    kind: chapter
+    title: "Angles at a point"
+    pages: "1-4"
+    pdf_pages: "11-14"
+    note: "Like every rider chapter, it opens with the statements of its theorems (Theorems 1-2, proofs in Proofs of Theorems) and then the exercise (Exercise I)."
+  - id: ch2
+    kind: chapter
+    title: "Angles and parallel lines"
+    pages: "5-8"
+    pdf_pages: "15-18"
+  - id: ch3
+    kind: chapter
+    title: "Angles of a triangle and other rectilineal figures"
+    pages: "9-14"
+    pdf_pages: "19-24"
+    note: "Contents: \"Angles of a triangle, etc.\""
+  - id: ch4
+    kind: chapter
+    title: "Isosceles triangles and congruent triangles (first section)"
+    pages: "15-20"
+    pdf_pages: "25-30"
+  - id: ch5
+    kind: chapter
+    title: "Congruent triangles (second section), parallelograms, squares, etc."
+    pages: "21-24"
+    pdf_pages: "31-34"
+    note: "Contents: \"Congruent triangles (second section), etc.\""
+
+  - id: riders-book-2
+    kind: part
+    title: "Riders on Book II"
+    pages: "25"
+    pdf_pages: "35"
+    note: "Heading only, on the first page of ch6."
+  - id: ch6
+    kind: chapter
+    title: "Areas"
+    pages: "25-36"
+    pdf_pages: "35-46"
+  - id: ch7
+    kind: chapter
+    title: "Pythagoras' theorem"
+    pages: "37-42"
+    pdf_pages: "47-52"
+  - id: ch8
+    kind: chapter
+    title: "Extensions of Pythagoras' theorem"
+    pages: "43-45"
+    pdf_pages: "53-55"
+  - id: ch9
+    kind: chapter
+    title: "Relations between segments of a straight line"
+    pages: "46-47"
+    pdf_pages: "56-57"
+    note: "Contents: \"Segments of a straight line\"."
+  - id: ch10
+    kind: chapter
+    title: "Inequalities"
+    pages: "48-50"
+    pdf_pages: "58-60"
+  - id: ch11
+    kind: chapter
+    title: "The intercept theorem"
+    pages: "51-55"
+    pdf_pages: "61-65"
+
+  - id: riders-book-3
+    kind: part
+    title: "Riders on Book III"
+    pages: "56"
+    pdf_pages: "66"
+    note: "Heading only, on the first page of ch12."
+  - id: ch12
+    kind: chapter
+    title: "Symmetrical properties of a circle"
+    pages: "56-59"
+    pdf_pages: "66-69"
+  - id: ch13
+    kind: chapter
+    title: "Angle properties of a circle (1)"
+    pages: "60-66"
+    pdf_pages: "70-76"
+    note: "Contents: \"Angle properties of a circle\"."
+  - id: ch14
+    kind: chapter
+    title: "Angle properties of a circle (2)"
+    pages: "67-70"
+    pdf_pages: "77-80"
+    note: "Contents calls it \"Angle properties of tangents\"; the heading on p. 67 reads \"Angle properties of a circle (2)\"."
+  - id: ch15
+    kind: chapter
+    title: "Properties of equal arcs and equal circles"
+    pages: "71-75"
+    pdf_pages: "81-85"
+    note: "Contents: \"Properties of equal arcs\"."
+  - id: ch16
+    kind: chapter
+    title: "Lengths of tangents and contact of circles"
+    pages: "76-81"
+    pdf_pages: "86-91"
+  - id: ch17
+    kind: chapter
+    title: "Converse properties"
+    pages: "82-85"
+    pdf_pages: "92-95"
+  - id: ch18
+    kind: chapter
+    title: "Mensuration"
+    pages: "86-92"
+    pdf_pages: "96-102"
+  - id: ch19
+    kind: chapter
+    title: "Loci"
+    pages: "93-96"
+    pdf_pages: "103-106"
+  - id: ch20
+    kind: chapter
+    title: "The triangle: concurrency properties"
+    pages: "97-103"
+    pdf_pages: "107-113"
+    note: "Printed heading \"The Triangle—Concurrency Properties\" on p. 97 (Theorems 47-50), and again on p. 99 over Exercise XX, which is divided into sections headed The circumcircle (p. 99), The in-circle and ex-circles (p. 100), The orthocentre (p. 101), The centroid (p. 103). The contents lists those four as separate lines (99, 100, 101, 103) and omits pp. 97-98; they are kept together here as one chapter whose sections they are. P. 104 (PDF 114) is blank."
+
+  - id: riders-book-4
+    kind: part
+    title: "Riders on Book IV"
+    pages: "105"
+    pdf_pages: "115"
+    note: "Heading only, on the first page of ch21."
+  - id: ch21
+    kind: chapter
+    title: "Proportion"
+    pages: "105-110"
+    pdf_pages: "115-120"
+  - id: ch22
+    kind: chapter
+    title: "Similar triangles"
+    pages: "111-119"
+    pdf_pages: "121-129"
+  - id: ch23
+    kind: chapter
+    title: "Rectangle properties of a circle"
+    pages: "120-125"
+    pdf_pages: "130-135"
+  - id: ch24
+    kind: chapter
+    title: "Areas and volumes"
+    pages: "126-130"
+    pdf_pages: "136-140"
+    note: "Contents: \"Areas and volumes (similar figures, solids)\"."
+  - id: ch25
+    kind: chapter
+    title: "The bisector of the vertical angle of a triangle"
+    pages: "131-134"
+    pdf_pages: "141-144"
+    note: "Contents: \"The bisector of an angle of a triangle\"."
+
+  - id: constructions-book-1
+    kind: part
+    title: "Examples on the constructions of Book I"
+    pages: "135"
+    pdf_pages: "145"
+    note: "Contents: \"Construction exercises—Book I\". Heading only, on the first page of ch26."
+  - id: ch26
+    kind: chapter
+    title: "Use of instruments"
+    pages: "135-144"
+    pdf_pages: "145-154"
+    note: "Subheadings: Use of rulers, dividers, and protractor; Use of compasses (p. 139); Use of set squares (p. 144)."
+  - id: ch27
+    kind: chapter
+    title: "Drawing to scale"
+    pages: "145-147"
+    pdf_pages: "155-157"
+    note: "Begins mid-page on p. 145, after the end of Use of instruments."
+  - id: ch28
+    kind: chapter
+    title: "Miscellaneous constructions—I"
+    pages: "148-149"
+    pdf_pages: "158-159"
+  - id: ch29
+    kind: chapter
+    title: "Construction of triangles, parallelograms, etc."
+    pages: "150-152"
+    pdf_pages: "160-162"
+    note: "Begins mid-page on p. 150."
+  - id: ch30
+    kind: chapter
+    title: "Miscellaneous constructions—II"
+    pages: "153-154"
+    pdf_pages: "163-164"
+    note: "Begins mid-page on p. 153."
+
+  - id: constructions-book-2
+    kind: part
+    title: "Examples on the constructions of Book II"
+    pages: "155"
+    pdf_pages: "165"
+    note: "Contents: \"Construction exercises—Book II\". Heading only, on the first page of ch31."
+  - id: ch31
+    kind: chapter
+    title: "Areas"
+    pages: "155-158"
+    pdf_pages: "165-168"
+  - id: ch32
+    kind: chapter
+    title: "Subdivision of a line"
+    pages: "158-159"
+    pdf_pages: "168-169"
+    note: "Begins mid-page on p. 158. P. 160 (PDF 170) is blank."
+
+  - id: constructions-book-3
+    kind: part
+    title: "Examples on the constructions of Book III"
+    pages: "161"
+    pdf_pages: "171"
+    note: "Contents: \"Construction exercises—Book III\". Heading only, on the first page of ch33."
+  - id: ch33
+    kind: chapter
+    title: "Construction of circles, etc."
+    pages: "161-171"
+    pdf_pages: "171-181"
+    note: "Contents: \"Circles\"."
+  - id: ch34
+    kind: chapter
+    title: "Miscellaneous constructions—III"
+    pages: "172-174"
+    pdf_pages: "182-184"
+
+  - id: constructions-book-4
+    kind: part
+    title: "Examples on the constructions of Book IV"
+    pages: "175"
+    pdf_pages: "185"
+    note: "Contents: \"Construction exercises—Book IV\". Heading only, on the first page of ch35."
+  - id: ch35
+    kind: chapter
+    title: "Proportion and similar figures"
+    pages: "175-178"
+    pdf_pages: "185-188"
+  - id: ch36
+    kind: chapter
+    title: "The mean proportional"
+    pages: "178-180"
+    pdf_pages: "188-190"
+    note: "Begins mid-page on p. 178."
+  - id: ch37
+    kind: chapter
+    title: "Miscellaneous constructions—IV"
+    pages: "180"
+    pdf_pages: "190"
+    note: "Begins mid-page on p. 180 and ends on it."
+
+  - id: revision-papers
+    kind: part
+    title: "Revision papers"
+    pages: "181"
+    pdf_pages: "191"
+    note: "Heading only, on the first page of ch38. Contents: \"Revision papers, I-L\" (p. 181). Fifty papers, numbered I-L, questions numbered 1-200 straight through; grouped under the headings Book I, Books I, II, Books I-III, Books I-IV, which are entered as its chapters."
+  - id: ch38
+    kind: chapter
+    title: "Book I"
+    pages: "181-186"
+    pdf_pages: "191-196"
+    note: "Papers I-XII."
+  - id: ch39
+    kind: chapter
+    title: "Books I, II"
+    pages: "186-192"
+    pdf_pages: "196-202"
+    note: "Begins mid-page on p. 186; papers XIII-XXIV."
+  - id: ch40
+    kind: chapter
+    title: "Books I-III"
+    pages: "192-197"
+    pdf_pages: "202-207"
+    note: "Begins mid-page on p. 192; papers XXV-XXXVI."
+  - id: ch41
+    kind: chapter
+    title: "Books I-IV"
+    pages: "197-203"
+    pdf_pages: "207-213"
+    note: "Begins mid-page on p. 197; papers XXXVII-L."
+
+  - id: proofs-of-theorems
+    kind: part
+    title: "Proofs of theorems"
+    pages: "205"
+    pdf_pages: "215"
+    note: "Heading on p. 205 (PDF 215), above \"Book I\"; ch42 starts one page earlier with the unheaded note on p. 204."
+  - id: ch42
+    kind: chapter
+    title: "Book I"
+    pages: "204-218"
+    pdf_pages: "214-228"
+    note: "P. 204 (PDF 214) carries only a short unheaded note to the student (draw your own figure); it stands before the part heading on p. 205 and is kept at the start of this chapter. Theorems 1-15."
+  - id: ch43
+    kind: chapter
+    title: "Book II"
+    pages: "218-233"
+    pdf_pages: "228-243"
+    note: "Begins mid-page on p. 218; includes the subsection Geometrical illustrations of algebraic identities (p. 228)."
+  - id: ch44
+    kind: chapter
+    title: "Book III"
+    pages: "234-253"
+    pdf_pages: "244-263"
+    note: "Includes the subsection The tangent to a circle (p. 243)."
+  - id: ch45
+    kind: chapter
+    title: "Book IV"
+    pages: "254-265"
+    pdf_pages: "264-275"
+    note: "P. 266 (PDF 276) is blank."
+
+  - id: proofs-of-constructions
+    kind: part
+    title: "Proofs of construction"
+    pages: "267"
+    pdf_pages: "277"
+    note: "Title from the contents; the pages print no part heading, only the chapter headings \"Constructions for Book I\" etc. Placed at p. 267 (PDF 277), where ch46 begins."
+  - id: ch46
+    kind: chapter
+    title: "Constructions for Book I"
+    pages: "267-275"
+    pdf_pages: "277-285"
+  - id: ch47
+    kind: chapter
+    title: "Constructions for Book II"
+    pages: "276-279"
+    pdf_pages: "286-289"
+  - id: ch48
+    kind: chapter
+    title: "Constructions for Book III"
+    pages: "280-288"
+    pdf_pages: "290-298"
+  - id: ch49
+    kind: chapter
+    title: "Constructions for Book IV"
+    pages: "289-304"
+    pdf_pages: "299-314"
+
+  - id: notes
+    kind: appendix
+    title: "Notes"
+    pages: "305-312"
+    pdf_pages: "315-322"
+    note: "Blank pages for the reader's notes. P. 305 (PDF 315) is entirely blank, with no heading or page number; \"NOTES\" appears only as the running head on the odd pages 307, 309, 311 (PDF 317, 319, 321). Nothing to transcribe."
+  - id: index
+    kind: appendix
+    title: "Glossary and index"
+    pages: "313-314"
+    pdf_pages: "323-324"
+    note: "Two-column glossary and index; ends with the list of symbols."
+  - id: answers
+    kind: appendix
+    title: "Answers"
+    pages: "315-319"
+    pdf_pages: "325-329"
+    note: "Answers by exercise (Exercise I (p. 2) ...) and to the revision papers; dense numerical tables."
+
+notation:
+  - "Theorems are numbered 1-60 straight through the book; each is stated (with its figure) at the head of the rider chapter it belongs to and proved in Proofs of theorems, which cites back \"For riders on Theorems 3, 9, 10, see page 16.\" Keep the printed numbers; cross-references are by printed page."
+  - "Constructions are numbered 1-40 straight through (Construction 1 ... Construction 40, cited \"Constr. 30\"), set out as Given / To Construct / Proof, ending Q.E.F.; theorem proofs are set out as Given / To Prove / Proof, ending Q.E.D. Keep these labels in italic as printed."
+  - "Exercises are numbered with roman numerals straight through (Exercise I to Exercise XXXVII); questions restart at 1 in each exercise and are cited \"ex. 31\", \"Ex. XXXI, No. 22\". An asterisk after the number (\"73*.\") marks a harder question; revision papers marked with an asterisk (\"XI*\") are harder papers. Revision papers I-L number their questions 1-200 straight through."
+  - "Figures are numbered straight through (Fig. 1 to Fig. 324), with parenthesised parts \"Fig. 59(1)\", \"Fig. 59(2)\"; one block on p. 144 is labelled \"Figs. 153-167\". The proof sections reprint rider figures under their original numbers (e.g. Fig. 1, Fig. 2 on pp. 205-206) besides new ones (Fig. 235 onward)."
+  - "Points are capital letters set in a bold sans-serif (A, B, C, PQR); lengths, angles as unknowns and numbers in italic lower case (a, b, c, x, y, h); a few Greek letters (α, β, θ, π). Write points as ordinary math capitals ($ABC$); the sans-serif is house style, not a distinct meaning."
+  - "Signs: ∠ angle (plural \"∠s\"), △ triangle (\"△s\"), ∴ therefore, ≡ congruent (e.g. △ABC ≡ △PQR, p. 207), = also used for \"equal in area\", ~ difference (X ~ Y, glossary p. 314), ||gram / ||gm parallelogram with superscript letters, ○ce circumference with superscript ce, \"rt. ∠s\" right angles, ° ' \" for degrees, minutes, seconds and also ' \" for feet and inches (e.g. 5'' long)."
+  - "The rectangle contained by two lines is written with a dot on the line, AB . CD (p. 121); the square on AB as AB². Decimals are printed with a raised point, 3·1416 (p. 86)."
+  - "Fractions appear both stacked and as small solidus fractions (½, 2⅓); ratios as 1 : 3 : 5; money as £3, 2s. 3d."
+  - "Headings: chapter titles in capitals; THEOREM n and CONSTRUCTION n in small capitals; \"DEFINITION.—\" and \"Note.—\" run in."
+  - "English of 1920, British spelling and usage: centre, metre, cms., sq. in., \"produce\" a line, \"rider\" for an exercise on a theorem, \"quad.\" for quadrilateral, \"perp.\" and \"constr.\" as abbreviations in proofs."
+
+conventions:
+  - {glyphs: "a / α", rule: "Italic a is slanted with a hooked top and an outward tail (as in a² = c² + b² − 2cx); α is rounder and more upright, a closed bowl with a short tail at the right and no hook on top. α is used only for angles marked in figures, usually beside β (Theorem 2).", latex: 'a, \alpha', reference_pdf_pages: [11, 216, 236], settled: true, crops: [{pdf_page: 216, box: [245, 920, 105, 28], shows: 'x+\alpha=180^\circ'}, {pdf_page: 11, box: [300, 1035, 260, 75], shows: 'x=y \text{ and } \alpha=\beta'}, {pdf_page: 236, box: [362, 560, 175, 30], shows: 'a^2=c^2+b^2-2cx'}]}
+  - {glyphs: "∠ / < / >", rule: "∠ (angle) has a horizontal base stroke with a rising slanted stroke and sits before point letters; < and > are two equal strokes meeting at a point at the middle of the line. OCR often reads ∠ as '<', 'L', '/' or 'Z': read it from the page.", latex: '\angle, <, >', reference_pdf_pages: [58, 240], settled: true, crops: [{pdf_page: 58, box: [278, 302, 295, 24], shows: 'AC > AB, \text{ then } \angle ABC > \angle ACB'}, {pdf_page: 240, box: [200, 1026, 220, 26], shows: '\therefore \angle NPO < \angle ONP'}]}
+  - {glyphs: "≡ / =", rule: "≡ (congruent) has three bars and is a little taller; = has two. ≡ is used between triangles (△ABC ≡ △PQR); = also stands for equality in area between figures.", latex: '\equiv, =', reference_pdf_pages: [217], settled: true, crops: [{pdf_page: 217, box: [105, 682, 215, 26], shows: '\therefore \triangle ABC \equiv \triangle PQR'}, {pdf_page: 217, box: [130, 615, 210, 45], shows: 'AC = PR'}]}
+  - {glyphs: "I / 1 / |", rule: "The bold sans-serif capital I (in-centre I, ex-centres I1, I2, I3) is a bare vertical stroke with no serifs, and OCR gives it as '1', '|' or '1!'. Read it from context: a point letter in a construction or proof (\"meet at I\", \"IX from I to BC\", \"With I as centre\") is I; the digit 1 is a seriffed roman figure; roman numerals (Exercise I) are seriffed capitals.", latex: 'I, 1', reference_pdf_pages: [153, 107, 261], settled: true, crops: [{pdf_page: 153, box: [130, 325, 540, 50], shows: 'IX \text{ from } I \text{ to } BC. \text{ With } I \text{ as centre and } IX'}]}
+  - {glyphs: "~ / −", rule: "~ is the sign for the difference between two magnitudes (glossary, p. 314: X ~ Y); it is a wavy stroke at mid-height, not a straight minus. Keep it as ~ (LaTeX sim); do not turn it into a minus sign.", latex: '\sim, -', reference_pdf_pages: [324], settled: true, crops: [{pdf_page: 324, box: [450, 275, 210, 55], shows: '\sim \text{ the difference between } X \text{ and } Y \text{ is represented by } X \sim Y'}]}
+  - {glyphs: "u, v / υ, ν", rule: "Only Latin italic u and v occur (defined in words, e.g. OH = u, OP = v in the lens questions); no Greek υ or ν was seen.", latex: 'u, v', reference_pdf_pages: [126], settled: true, crops: [{pdf_page: 126, box: [128, 450, 335, 48], shows: '\frac{1}{f}=\frac{1}{v}-\frac{1}{u};\ y=\frac{vx}{u}'}]}
+  - {glyphs: "x / χ", rule: "Only Latin italic x occurs (unknown lengths and angles); no χ was seen.", latex: 'x', reference_pdf_pages: [11, 236], settled: true, crops: [{pdf_page: 236, box: [362, 560, 175, 30], shows: 'a^2=c^2+b^2-2cx'}]}
+  - {glyphs: "△ ∠ ||gram ○ce", rule: "Book's symbols as listed in the glossary: △ triangle, ∠ angle, || with superscript 'gram' (or 'gm') for parallelogram, a circle with superscript 'ce' for circumference.", latex: '\triangle, \angle, \|^{\text{gram}}, \bigcirc^{\text{ce}}', reference_pdf_pages: [324], settled: true, crops: [{pdf_page: 324, box: [465, 390, 150, 75], shows: '\angle,\ \triangle,\ \|^{\text{gram}},\ \bigcirc^{\text{ce}}'}]}
+  - {glyphs: "raised decimal point / product dot", rule: "Decimals use a raised point (3·1416); the rectangle of two lines uses a dot on or near the line with spaces (AB . CD). How to render the raised decimal point (keep the raised point or modernise to an ordinary full stop) is for the reviewer to decide.", latex: '3{\cdotp}1416, AB \cdot CD', reference_pdf_pages: [96, 131], settled: false, crops: [{pdf_page: 96, box: [210, 889, 310, 30], shows: '\pi=\frac{22}{7}\text{ approx. or }3{\cdotp}1416\text{ approx.}'}]}
+
+html_chunking: {level: 1, section_list: titled, reason: "short chapters (1-16 pages) of theorem statements and numbered exercises; one page per chapter reads best"}
+figures:
+  - {entry: ch1, pdf_page: 11, label: "Fig. 1"}
+  - {entry: ch1, pdf_page: 11, label: "Fig. 2"}
+  - {entry: ch1, pdf_page: 12, label: "Fig. 3"}
+  - {entry: ch1, pdf_page: 13, label: "Fig. 4"}
+  - {entry: ch1, pdf_page: 14, label: "Fig. 5"}
+  - {entry: ch1, pdf_page: 14, label: "Fig. 6"}
+  - {entry: ch2, pdf_page: 15, label: "Fig. 7"}
+  - {entry: ch2, pdf_page: 16, label: "Fig. 8"}
+  - {entry: ch2, pdf_page: 16, label: "Fig. 9"}
+  - {entry: ch2, pdf_page: 16, label: "Fig. 10"}
+  - {entry: ch2, pdf_page: 17, label: "Fig. 11"}
+  - {entry: ch2, pdf_page: 17, label: "Fig. 12"}
+  - {entry: ch2, pdf_page: 17, label: "Fig. 13"}
+  - {entry: ch2, pdf_page: 17, label: "Fig. 14"}
+  - {entry: ch3, pdf_page: 19, label: "Fig. 15"}
+  - {entry: ch3, pdf_page: 21, label: "Fig. 16"}
+  - {entry: ch3, pdf_page: 22, label: "Fig. 17"}
+  - {entry: ch3, pdf_page: 22, label: "Fig. 18"}
+  - {entry: ch3, pdf_page: 22, label: "Fig. 19"}
+  - {entry: ch3, pdf_page: 22, label: "Fig. 20"}
+  - {entry: ch3, pdf_page: 23, label: "Fig. 21"}
+  - {entry: ch3, pdf_page: 23, label: "Fig. 22"}
+  - {entry: ch4, pdf_page: 25, label: "Fig. 23"}
+  - {entry: ch4, pdf_page: 25, label: "Fig. 24"}
+  - {entry: ch4, pdf_page: 26, label: "Fig. 25"}
+  - {entry: ch4, pdf_page: 27, label: "Fig. 26"}
+  - {entry: ch5, pdf_page: 31, label: "Fig. 27"}
+  - {entry: ch5, pdf_page: 31, label: "Fig. 28"}
+  - {entry: ch5, pdf_page: 32, label: "Fig. 29"}
+  - {entry: ch5, pdf_page: 32, label: "Fig. 30"}
+  - {entry: ch6, pdf_page: 35, label: "Fig. 31"}
+  - {entry: ch6, pdf_page: 35, label: "Fig. 32"}
+  - {entry: ch6, pdf_page: 35, label: "Fig. 33"}
+  - {entry: ch6, pdf_page: 36, label: "Fig. 34"}
+  - {entry: ch6, pdf_page: 36, label: "Fig. 35"}
+  - {entry: ch6, pdf_page: 37, label: "Fig. 36"}
+  - {entry: ch6, pdf_page: 37, label: "Fig. 37"}
+  - {entry: ch6, pdf_page: 38, label: "Fig. 38"}
+  - {entry: ch6, pdf_page: 38, label: "Fig. 39"}
+  - {entry: ch6, pdf_page: 39, label: "Fig. 40"}
+  - {entry: ch6, pdf_page: 39, label: "Fig. 41"}
+  - {entry: ch6, pdf_page: 40, label: "Fig. 42", caption: "plan and elevation of a box"}
+  - {entry: ch6, pdf_page: 40, label: "Fig. 43"}
+  - {entry: ch6, pdf_page: 40, label: "Fig. 44"}
+  - {entry: ch6, pdf_page: 41, label: "Fig. 45"}
+  - {entry: ch6, pdf_page: 41, label: "Fig. 46"}
+  - {entry: ch6, pdf_page: 41, label: "Fig. 47"}
+  - {entry: ch6, pdf_page: 43, label: "Fig. 48"}
+  - {entry: ch6, pdf_page: 44, label: "Fig. 49"}
+  - {entry: ch6, pdf_page: 44, label: "Fig. 50"}
+  - {entry: ch6, pdf_page: 45, label: "Fig. 51"}
+  - {entry: ch6, pdf_page: 45, label: "Fig. 52"}
+  - {entry: ch6, pdf_page: 46, label: "Fig. 53"}
+  - {entry: ch7, pdf_page: 47, label: "Fig. 54"}
+  - {entry: ch7, pdf_page: 49, label: "Fig. 55"}
+  - {entry: ch7, pdf_page: 49, label: "Fig. 56"}
+  - {entry: ch7, pdf_page: 52, label: "Fig. 57"}
+  - {entry: ch8, pdf_page: 53, label: "Fig. 58"}
+  - {entry: ch8, pdf_page: 53, label: "Fig. 59(1)"}
+  - {entry: ch8, pdf_page: 53, label: "Fig. 59(2)"}
+  - {entry: ch8, pdf_page: 53, label: "Fig. 60"}
+  - {entry: ch10, pdf_page: 58, label: "Fig. 61"}
+  - {entry: ch10, pdf_page: 58, label: "Fig. 62"}
+  - {entry: ch11, pdf_page: 61, label: "Fig. 63"}
+  - {entry: ch11, pdf_page: 61, label: "Fig. 64"}
+  - {entry: ch11, pdf_page: 62, label: "Fig. 65"}
+  - {entry: ch11, pdf_page: 62, label: "Fig. 66"}
+  - {entry: ch11, pdf_page: 64, label: "Fig. 67"}
+  - {entry: ch11, pdf_page: 64, label: "Fig. 68"}
+  - {entry: ch12, pdf_page: 66, label: "Fig. 69"}
+  - {entry: ch12, pdf_page: 66, label: "Fig. 70"}
+  - {entry: ch12, pdf_page: 68, label: "Fig. 71"}
+  - {entry: ch12, pdf_page: 68, label: "Fig. 72"}
+  - {entry: ch12, pdf_page: 69, label: "Fig. 73"}
+  - {entry: ch12, pdf_page: 69, label: "Fig. 74"}
+  - {entry: ch13, pdf_page: 70, label: "Fig. 75(1)"}
+  - {entry: ch13, pdf_page: 70, label: "Fig. 75(2)"}
+  - {entry: ch13, pdf_page: 70, label: "Fig. 76"}
+  - {entry: ch13, pdf_page: 70, label: "Fig. 77"}
+  - {entry: ch13, pdf_page: 71, label: "Fig. 78"}
+  - {entry: ch13, pdf_page: 72, label: "Fig. 79"}
+  - {entry: ch13, pdf_page: 74, label: "Fig. 80"}
+  - {entry: ch13, pdf_page: 76, label: "Fig. 81"}
+  - {entry: ch14, pdf_page: 77, label: "Fig. 82"}
+  - {entry: ch14, pdf_page: 77, label: "Fig. 83"}
+  - {entry: ch15, pdf_page: 81, label: "Fig. 84"}
+  - {entry: ch15, pdf_page: 84, label: "Fig. 85"}
+  - {entry: ch16, pdf_page: 86, label: "Fig. 86"}
+  - {entry: ch16, pdf_page: 86, label: "Fig. 87(1)"}
+  - {entry: ch16, pdf_page: 86, label: "Fig. 87(2)"}
+  - {entry: ch16, pdf_page: 87, label: "Fig. 88"}
+  - {entry: ch16, pdf_page: 87, label: "Fig. 89"}
+  - {entry: ch16, pdf_page: 88, label: "Fig. 90"}
+  - {entry: ch16, pdf_page: 89, label: "Fig. 91"}
+  - {entry: ch16, pdf_page: 91, label: "Fig. 92"}
+  - {entry: ch17, pdf_page: 92, label: "Fig. 93"}
+  - {entry: ch17, pdf_page: 92, label: "Fig. 94"}
+  - {entry: ch17, pdf_page: 92, label: "Fig. 95"}
+  - {entry: ch17, pdf_page: 93, label: "Fig. 96"}
+  - {entry: ch18, pdf_page: 97, label: "Fig. 97"}
+  - {entry: ch18, pdf_page: 99, label: "Fig. 98"}
+  - {entry: ch18, pdf_page: 99, label: "Fig. 99"}
+  - {entry: ch18, pdf_page: 99, label: "Fig. 100"}
+  - {entry: ch18, pdf_page: 100, label: "Fig. 101"}
+  - {entry: ch18, pdf_page: 100, label: "Fig. 102"}
+  - {entry: ch18, pdf_page: 101, label: "Fig. 103"}
+  - {entry: ch18, pdf_page: 101, label: "Fig. 104"}
+  - {entry: ch19, pdf_page: 103, label: "Fig. 105"}
+  - {entry: ch19, pdf_page: 103, label: "Fig. 106"}
+  - {entry: ch19, pdf_page: 106, label: "Fig. 107"}
+  - {entry: ch20, pdf_page: 107, label: "Fig. 108"}
+  - {entry: ch20, pdf_page: 107, label: "Fig. 109"}
+  - {entry: ch20, pdf_page: 108, label: "Fig. 110"}
+  - {entry: ch20, pdf_page: 108, label: "Fig. 111"}
+  - {entry: ch20, pdf_page: 110, label: "Fig. 112"}
+  - {entry: ch21, pdf_page: 115, label: "Fig. 113"}
+  - {entry: ch21, pdf_page: 115, label: "Fig. 114(1)"}
+  - {entry: ch21, pdf_page: 115, label: "Fig. 114(2)"}
+  - {entry: ch21, pdf_page: 115, label: "Fig. 114(3)"}
+  - {entry: ch21, pdf_page: 118, label: "Fig. 115"}
+  - {entry: ch21, pdf_page: 118, label: "Fig. 116"}
+  - {entry: ch21, pdf_page: 118, label: "Fig. 117"}
+  - {entry: ch21, pdf_page: 119, label: "Fig. 118"}
+  - {entry: ch21, pdf_page: 119, label: "Fig. 119"}
+  - {entry: ch22, pdf_page: 121, label: "Fig. 120"}
+  - {entry: ch22, pdf_page: 123, label: "Fig. 121"}
+  - {entry: ch22, pdf_page: 123, label: "Fig. 122"}
+  - {entry: ch22, pdf_page: 124, label: "Fig. 123"}
+  - {entry: ch22, pdf_page: 124, label: "Fig. 124"}
+  - {entry: ch22, pdf_page: 125, label: "Fig. 125"}
+  - {entry: ch22, pdf_page: 126, label: "Fig. 126"}
+  - {entry: ch22, pdf_page: 126, label: "Fig. 127"}
+  - {entry: ch22, pdf_page: 126, label: "Fig. 128"}
+  - {entry: ch23, pdf_page: 130, label: "Fig. 129(1)"}
+  - {entry: ch23, pdf_page: 130, label: "Fig. 129(2)"}
+  - {entry: ch23, pdf_page: 130, label: "Fig. 130"}
+  - {entry: ch23, pdf_page: 131, label: "Fig. 131"}
+  - {entry: ch23, pdf_page: 132, label: "Fig. 132"}
+  - {entry: ch24, pdf_page: 136, label: "Fig. 133"}
+  - {entry: ch24, pdf_page: 136, label: "Fig. 134"}
+  - {entry: ch24, pdf_page: 138, label: "Fig. 135"}
+  - {entry: ch24, pdf_page: 139, label: "Fig. 136"}
+  - {entry: ch25, pdf_page: 141, label: "Fig. 137(1)"}
+  - {entry: ch25, pdf_page: 141, label: "Fig. 137(2)"}
+  - {entry: ch26, pdf_page: 145, label: "Fig. 138(1)"}
+  - {entry: ch26, pdf_page: 145, label: "Fig. 138(2)"}
+  - {entry: ch26, pdf_page: 146, label: "Fig. 139"}
+  - {entry: ch26, pdf_page: 146, label: "Fig. 140"}
+  - {entry: ch26, pdf_page: 147, label: "Fig. 141"}
+  - {entry: ch26, pdf_page: 147, label: "Fig. 142"}
+  - {entry: ch26, pdf_page: 147, label: "Fig. 143"}
+  - {entry: ch26, pdf_page: 147, label: "Fig. 144"}
+  - {entry: ch26, pdf_page: 148, label: "Fig. 145"}
+  - {entry: ch26, pdf_page: 148, label: "Fig. 146"}
+  - {entry: ch26, pdf_page: 148, label: "Fig. 147"}
+  - {entry: ch26, pdf_page: 148, label: "Fig. 148"}
+  - {entry: ch26, pdf_page: 149, label: "Fig. 149"}
+  - {entry: ch26, pdf_page: 149, label: "Fig. 150"}
+  - {entry: ch26, pdf_page: 152, label: "Fig. 151"}
+  - {entry: ch26, pdf_page: 153, label: "Fig. 152"}
+  - {entry: ch26, pdf_page: 154, label: "Figs. 153-167", caption: "fifteen ornamental figures, each numbered 153 to 167 above it, for copying to scale (one composite block)"}
+  - {entry: ch27, pdf_page: 155, label: "Fig. 168"}
+  - {entry: ch27, pdf_page: 155, label: "Fig. 169"}
+  - {entry: ch28, pdf_page: 158, label: "Fig. 170"}
+  - {entry: ch28, pdf_page: 159, label: "Fig. 171"}
+  - {entry: ch28, pdf_page: 159, label: "Fig. 172"}
+  - {entry: ch29, pdf_page: 160, label: "Fig. 173"}
+  - {entry: ch30, pdf_page: 163, label: "Fig. 174"}
+  - {entry: ch31, pdf_page: 166, label: "Fig. 149", caption: "a figure printed again under the number of Fig. 149 (p. 139), for ex. 14"}
+  - {entry: ch31, pdf_page: 166, label: "Fig. 175"}
+  - {entry: ch31, pdf_page: 167, label: "Fig. 176"}
+  - {entry: ch31, pdf_page: 167, label: "Fig. 177"}
+  - {entry: ch31, pdf_page: 168, label: "Fig. 178"}
+  - {entry: ch33, pdf_page: 173, label: "Fig. 179"}
+  - {entry: ch33, pdf_page: 174, label: "Fig. 180"}
+  - {entry: ch33, pdf_page: 174, label: "Fig. 181"}
+  - {entry: ch33, pdf_page: 175, label: "Fig. 182"}
+  - {entry: ch33, pdf_page: 175, label: "Fig. 183"}
+  - {entry: ch33, pdf_page: 175, label: "Fig. 184"}
+  - {entry: ch33, pdf_page: 175, label: "Fig. 185"}
+  - {entry: ch33, pdf_page: 176, label: "Fig. 186"}
+  - {entry: ch33, pdf_page: 176, label: "Fig. 187"}
+  - {entry: ch33, pdf_page: 176, label: "Fig. 188"}
+  - {entry: ch33, pdf_page: 176, label: "Fig. 189"}
+  - {entry: ch33, pdf_page: 177, label: "Fig. 190"}
+  - {entry: ch33, pdf_page: 177, label: "Fig. 191"}
+  - {entry: ch33, pdf_page: 177, label: "Fig. 192"}
+  - {entry: ch33, pdf_page: 178, label: "Fig. 193"}
+  - {entry: ch33, pdf_page: 178, label: "Fig. 194"}
+  - {entry: ch33, pdf_page: 178, label: "Fig. 195"}
+  - {entry: ch33, pdf_page: 178, label: "Fig. 196"}
+  - {entry: ch33, pdf_page: 179, label: "Fig. 197"}
+  - {entry: ch33, pdf_page: 179, label: "Fig. 198"}
+  - {entry: ch33, pdf_page: 179, label: "Fig. 199"}
+  - {entry: ch33, pdf_page: 179, label: "Fig. 200"}
+  - {entry: ch33, pdf_page: 180, label: "Fig. 201"}
+  - {entry: ch33, pdf_page: 180, label: "Fig. 202"}
+  - {entry: ch33, pdf_page: 180, label: "Fig. 203"}
+  - {entry: ch33, pdf_page: 180, label: "Fig. 204"}
+  - {entry: ch33, pdf_page: 181, label: "Fig. 205"}
+  - {entry: ch33, pdf_page: 181, label: "Fig. 206"}
+  - {entry: ch33, pdf_page: 181, label: "Fig. 207"}
+  - {entry: ch33, pdf_page: 181, label: "Fig. 208"}
+  - {entry: ch35, pdf_page: 186, label: "Fig. 209"}
+  - {entry: ch35, pdf_page: 186, label: "Fig. 210"}
+  - {entry: ch36, pdf_page: 189, label: "Fig. 211"}
+  - {entry: ch38, pdf_page: 193, label: "Fig. 212"}
+  - {entry: ch38, pdf_page: 194, label: "Fig. 213"}
+  - {entry: ch38, pdf_page: 195, label: "Fig. 214"}
+  - {entry: ch38, pdf_page: 195, label: "Fig. 215"}
+  - {entry: ch39, pdf_page: 196, label: "Fig. 216"}
+  - {entry: ch39, pdf_page: 197, label: "Fig. 217"}
+  - {entry: ch39, pdf_page: 198, label: "Fig. 218"}
+  - {entry: ch39, pdf_page: 198, label: "Fig. 219"}
+  - {entry: ch39, pdf_page: 199, label: "Fig. 220"}
+  - {entry: ch39, pdf_page: 200, label: "Fig. 221"}
+  - {entry: ch39, pdf_page: 201, label: "Fig. 222"}
+  - {entry: ch39, pdf_page: 201, label: "Fig. 223"}
+  - {entry: ch40, pdf_page: 202, label: "Fig. 224"}
+  - {entry: ch40, pdf_page: 203, label: "Fig. 225"}
+  - {entry: ch40, pdf_page: 204, label: "Fig. 226"}
+  - {entry: ch40, pdf_page: 205, label: "Fig. 227"}
+  - {entry: ch40, pdf_page: 205, label: "Fig. 228"}
+  - {entry: ch40, pdf_page: 206, label: "Fig. 229"}
+  - {entry: ch41, pdf_page: 207, label: "Fig. 230"}
+  - {entry: ch41, pdf_page: 208, label: "Fig. 231"}
+  - {entry: ch41, pdf_page: 210, label: "Fig. 232"}
+  - {entry: ch41, pdf_page: 212, label: "Fig. 233"}
+  - {entry: ch41, pdf_page: 213, label: "Fig. 234"}
+  - {entry: ch42, pdf_page: 215, label: "Fig. 235"}
+  - {entry: ch42, pdf_page: 215, label: "Fig. 1", caption: "reprint of Fig. 1"}
+  - {entry: ch42, pdf_page: 216, label: "Fig. 236"}
+  - {entry: ch42, pdf_page: 216, label: "Fig. 2", caption: "reprint of Fig. 2"}
+  - {entry: ch42, pdf_page: 217, label: "Fig. 23", caption: "reprint of Fig. 23 (label damaged; OCR reads '2%')"}
+  - {entry: ch42, pdf_page: 217, label: "Fig. 237"}
+  - {entry: ch42, pdf_page: 218, label: "Fig. 238"}
+  - {entry: ch42, pdf_page: 219, label: "Fig. 239"}
+  - {entry: ch42, pdf_page: 220, label: "Fig. 240"}
+  - {entry: ch42, pdf_page: 221, label: "Fig. 241"}
+  - {entry: ch42, pdf_page: 222, label: "Fig. 242"}
+  - {entry: ch42, pdf_page: 222, label: "Fig. 243"}
+  - {entry: ch42, pdf_page: 223, label: "Fig. 244"}
+  - {entry: ch42, pdf_page: 224, label: "Fig. 245(1)"}
+  - {entry: ch42, pdf_page: 224, label: "Fig. 245(2)"}
+  - {entry: ch42, pdf_page: 225, label: "Fig. 246"}
+  - {entry: ch42, pdf_page: 226, label: "Fig. 28", caption: "reprint of Fig. 28"}
+  - {entry: ch42, pdf_page: 227, label: "Fig. 29", caption: "reprint of Fig. 29"}
+  - {entry: ch42, pdf_page: 227, label: "Fig. 30", caption: "reprint of Fig. 30"}
+  - {entry: ch43, pdf_page: 228, label: "Fig. 31", caption: "reprint of Fig. 31"}
+  - {entry: ch43, pdf_page: 229, label: "Fig. 32", caption: "reprint of Fig. 32"}
+  - {entry: ch43, pdf_page: 229, label: "Fig. 247"}
+  - {entry: ch43, pdf_page: 230, label: "Fig. 34", caption: "reprint of Fig. 34"}
+  - {entry: ch43, pdf_page: 231, label: "Fig. 35", caption: "reprint of Fig. 35"}
+  - {entry: ch43, pdf_page: 232, label: "Fig. 248"}
+  - {entry: ch43, pdf_page: 233, label: "Fig. 249"}
+  - {entry: ch43, pdf_page: 234, label: "Fig. 250(1)"}
+  - {entry: ch43, pdf_page: 235, label: "Fig. 250(2)"}
+  - {entry: ch43, pdf_page: 236, label: "Fig. 59(1)", caption: "reprint of Fig. 59(1)"}
+  - {entry: ch43, pdf_page: 236, label: "Fig. 59(2)", caption: "reprint of Fig. 59(2)"}
+  - {entry: ch43, pdf_page: 236, label: "Fig. 60", caption: "reprint of Fig. 60"}
+  - {entry: ch43, pdf_page: 237, label: "Fig. 251(1)"}
+  - {entry: ch43, pdf_page: 237, label: "Fig. 251(2)"}
+  - {entry: ch43, pdf_page: 238, label: "Fig. 252(1)"}
+  - {entry: ch43, pdf_page: 238, label: "Fig. 252(2)"}
+  - {entry: ch43, pdf_page: 239, label: "Fig. 253"}
+  - {entry: ch43, pdf_page: 240, label: "Fig. 61", caption: "reprint of Fig. 61"}
+  - {entry: ch43, pdf_page: 240, label: "Fig. 62", caption: "reprint of Fig. 62"}
+  - {entry: ch43, pdf_page: 241, label: "Fig. 254"}
+  - {entry: ch43, pdf_page: 241, label: "Fig. 255"}
+  - {entry: ch43, pdf_page: 242, label: "Fig. 256"}
+  - {entry: ch43, pdf_page: 243, label: "Fig. 257"}
+  - {entry: ch44, pdf_page: 244, label: "Fig. 69", caption: "reprint of Fig. 69"}
+  - {entry: ch44, pdf_page: 245, label: "Fig. 258(1)"}
+  - {entry: ch44, pdf_page: 246, label: "Fig. 258(2)"}
+  - {entry: ch44, pdf_page: 246, label: "Fig. 259(1)"}
+  - {entry: ch44, pdf_page: 246, label: "Fig. 259(2)"}
+  - {entry: ch44, pdf_page: 246, label: "Fig. 259(3)"}
+  - {entry: ch44, pdf_page: 247, label: "Fig. 76(1)", caption: "reprint of the Fig. 76 of p. 60, here in two parts"}
+  - {entry: ch44, pdf_page: 247, label: "Fig. 76(2)"}
+  - {entry: ch44, pdf_page: 247, label: "Fig. 77", caption: "reprint of Fig. 77"}
+  - {entry: ch44, pdf_page: 248, label: "Fig. 260"}
+  - {entry: ch44, pdf_page: 248, label: "Fig. 78", caption: "reprint of Fig. 78"}
+  - {entry: ch44, pdf_page: 249, label: "Fig. 261"}
+  - {entry: ch44, pdf_page: 250, label: "Fig. 262"}
+  - {entry: ch44, pdf_page: 250, label: "Fig. 263"}
+  - {entry: ch44, pdf_page: 251, label: "Fig. 264"}
+  - {entry: ch44, pdf_page: 252, label: "Fig. 84", caption: "reprint of Fig. 84"}
+  - {entry: ch44, pdf_page: 253, label: "Fig. 265"}
+  - {entry: ch44, pdf_page: 254, label: "Fig. 266"}
+  - {entry: ch44, pdf_page: 254, label: "Fig. 267(1)"}
+  - {entry: ch44, pdf_page: 254, label: "Fig. 267(2)"}
+  - {entry: ch44, pdf_page: 255, label: "Fig. 268(1)"}
+  - {entry: ch44, pdf_page: 255, label: "Fig. 268(2)"}
+  - {entry: ch44, pdf_page: 256, label: "Fig. 86", caption: "reprint of Fig. 86"}
+  - {entry: ch44, pdf_page: 257, label: "Fig. 87(1)", caption: "reprint of Fig. 87(1)"}
+  - {entry: ch44, pdf_page: 257, label: "Fig. 87(2)", caption: "reprint of Fig. 87(2)"}
+  - {entry: ch44, pdf_page: 258, label: "Fig. 269"}
+  - {entry: ch44, pdf_page: 258, label: "Fig. 105", caption: "reprint of Fig. 105"}
+  - {entry: ch44, pdf_page: 259, label: "Fig. 106", caption: "reprint of Fig. 106"}
+  - {entry: ch44, pdf_page: 260, label: "Fig. 108", caption: "reprint of Fig. 108"}
+  - {entry: ch44, pdf_page: 261, label: "Fig. 109", caption: "reprint of Fig. 109"}
+  - {entry: ch44, pdf_page: 262, label: "Fig. 270"}
+  - {entry: ch44, pdf_page: 263, label: "Fig. 271"}
+  - {entry: ch45, pdf_page: 264, label: "Fig. 113", caption: "reprint of Fig. 113"}
+  - {entry: ch45, pdf_page: 264, label: "Fig. 114(1)", caption: "reprint of Fig. 114(1)"}
+  - {entry: ch45, pdf_page: 264, label: "Fig. 114(2)", caption: "reprint of Fig. 114(2)"}
+  - {entry: ch45, pdf_page: 264, label: "Fig. 114(3)", caption: "reprint of Fig. 114(3)"}
+  - {entry: ch45, pdf_page: 266, label: "Fig. 272"}
+  - {entry: ch45, pdf_page: 267, label: "Fig. 273"}
+  - {entry: ch45, pdf_page: 268, label: "Fig. 274"}
+  - {entry: ch45, pdf_page: 269, label: "Fig. 129(1)", caption: "reprint of Fig. 129(1)"}
+  - {entry: ch45, pdf_page: 269, label: "Fig. 129(2)", caption: "reprint of Fig. 129(2)"}
+  - {entry: ch45, pdf_page: 270, label: "Fig. 130", caption: "reprint of Fig. 130"}
+  - {entry: ch45, pdf_page: 271, label: "Fig. 131", caption: "reprint of Fig. 131"}
+  - {entry: ch45, pdf_page: 272, label: "Fig. 133", caption: "reprint of Fig. 133"}
+  - {entry: ch45, pdf_page: 273, label: "Fig. 134", caption: "reprint of Fig. 134"}
+  - {entry: ch45, pdf_page: 274, label: "Fig. 275(1)"}
+  - {entry: ch45, pdf_page: 274, label: "Fig. 275(2)"}
+  - {entry: ch46, pdf_page: 277, label: "Fig. 276"}
+  - {entry: ch46, pdf_page: 278, label: "Fig. 277"}
+  - {entry: ch46, pdf_page: 278, label: "Fig. 278"}
+  - {entry: ch46, pdf_page: 279, label: "Fig. 279"}
+  - {entry: ch46, pdf_page: 280, label: "Fig. 280"}
+  - {entry: ch46, pdf_page: 281, label: "Fig. 281"}
+  - {entry: ch46, pdf_page: 282, label: "Fig. 282"}
+  - {entry: ch46, pdf_page: 283, label: "Fig. 283"}
+  - {entry: ch46, pdf_page: 283, label: "Fig. 284"}
+  - {entry: ch46, pdf_page: 284, label: "Fig. 285"}
+  - {entry: ch46, pdf_page: 285, label: "Fig. 286"}
+  - {entry: ch47, pdf_page: 286, label: "Fig. 287"}
+  - {entry: ch47, pdf_page: 286, label: "Fig. 288"}
+  - {entry: ch47, pdf_page: 287, label: "Fig. 289"}
+  - {entry: ch47, pdf_page: 288, label: "Fig. 290"}
+  - {entry: ch47, pdf_page: 289, label: "Fig. 291"}
+  - {entry: ch48, pdf_page: 290, label: "Fig. 292"}
+  - {entry: ch48, pdf_page: 290, label: "Fig. 293"}
+  - {entry: ch48, pdf_page: 291, label: "Fig. 294"}
+  - {entry: ch48, pdf_page: 292, label: "Fig. 295"}
+  - {entry: ch48, pdf_page: 293, label: "Fig. 296"}
+  - {entry: ch48, pdf_page: 293, label: "Fig. 297"}
+  - {entry: ch48, pdf_page: 294, label: "Fig. 298"}
+  - {entry: ch48, pdf_page: 295, label: "Fig. 299"}
+  - {entry: ch48, pdf_page: 296, label: "Fig. 300"}
+  - {entry: ch48, pdf_page: 296, label: "Fig. 301"}
+  - {entry: ch48, pdf_page: 297, label: "Fig. 302"}
+  - {entry: ch48, pdf_page: 298, label: "Fig. 303"}
+  - {entry: ch49, pdf_page: 299, label: "Fig. 304"}
+  - {entry: ch49, pdf_page: 299, label: "Fig. 305"}
+  - {entry: ch49, pdf_page: 300, label: "Fig. 306"}
+  - {entry: ch49, pdf_page: 301, label: "Fig. 307"}
+  - {entry: ch49, pdf_page: 302, label: "Fig. 308"}
+  - {entry: ch49, pdf_page: 302, label: "Fig. 309"}
+  - {entry: ch49, pdf_page: 303, label: "Fig. 310"}
+  - {entry: ch49, pdf_page: 304, label: "Fig. 311"}
+  - {entry: ch49, pdf_page: 304, label: "Fig. 312"}
+  - {entry: ch49, pdf_page: 305, label: "Fig. 313"}
+  - {entry: ch49, pdf_page: 306, label: "Fig. 314"}
+  - {entry: ch49, pdf_page: 306, label: "Fig. 315"}
+  - {entry: ch49, pdf_page: 307, label: "Fig. 316"}
+  - {entry: ch49, pdf_page: 308, label: "Fig. 317"}
+  - {entry: ch49, pdf_page: 308, label: "Fig. 318"}
+  - {entry: ch49, pdf_page: 309, label: "Fig. 319"}
+  - {entry: ch49, pdf_page: 310, label: "Fig. 320"}
+  - {entry: ch49, pdf_page: 311, label: "Fig. 321"}
+  - {entry: ch49, pdf_page: 311, label: "Fig. 322"}
+  - {entry: ch49, pdf_page: 312, label: "Fig. 323"}
+  - {entry: ch49, pdf_page: 313, label: "Fig. 324"}
+
+scan_problems:
+  - {pdf_page: 1, problem: "Library slip \"DAMAGE BOOK\"; PDF 2 is the Osmania University Library label leaf. Neither belongs to the book."}
+  - {pdf_page: 3, problem: "PDF 3-4 are blank leaves; no half-title is present, though the title page (PDF 5) must be p. iii, so a half-title leaf (i-ii) may be missing or these leaves stand for it."}
+  - {pdf_page: 7, problem: "Reader's pencil marks in the preface margin (and tick marks against questions on PDF 20-24, 27-28 and elsewhere); ignore them."}
+  - {pdf_page: 64, problem: "Ink blot over part of ex. 21 (the box resting against a wall), obscuring several words."}
+  - {pdf_page: 96, problem: "Page printed faint and blurred (mensuration formulae); readable at zoom, OCR poor."}
+  - {pdf_page: 119, problem: "Page number of p. 109 prints only '0' (the '1' and first '0' did not print); the sequence confirms 109."}
+  - {pdf_page: 114, problem: "Blank page (p. 104), part of the book's numbering."}
+  - {pdf_page: 170, problem: "Blank page (p. 160), part of the book's numbering."}
+  - {pdf_page: 276, problem: "Blank page (p. 266), part of the book's numbering."}
+  - {pdf_page: 315, problem: "PDF 315-322 (pp. 305-312) are the blank Notes pages: only running heads and page numbers."}
+
+uncertain:
+  - {pdf_page: 5, what: "Title page given p. iii by counting back from p. v (PDF 7); the leaves before it are blank, so i-ii are not assigned to any PDF page."}
+  - {pdf_page: 107, what: "Pp. 97-98 (Theorems 47-50, heading \"The triangle—concurrency properties\") are not in the contents; they are joined with the circumcircle, in-circle, orthocentre and centroid sections (contents pp. 99-103) into one chapter, ch20."}
+  - {pdf_page: 214, what: "P. 204 holds only an unheaded note to the student on drawing figures for the proofs; placed at the start of ch42 (Proofs of theorems, Book I)."}
+  - {pdf_page: 217, what: "Figure label damaged (OCR '2%'); taken to be a reprint of Fig. 23, the same figure as Theorem 3 on p. 15."}
+  - {pdf_page: 247, what: "The proof reprints the figures of Theorem 34 as Fig. 76(1), 76(2), 77, while on p. 60 (PDF 70) they are Fig. 75(1), 75(2), 76, 77; read from the contact sheet, worth checking on the page."}
+  - {pdf_page: 154, what: "Figure labels in this list were read from contact sheets and checked by text layer only in places; a few parts-labels (e.g. 245(1)/(2), 258(1)/(2), 275(1)/(2)) should be confirmed on the page by the figures job."}
+  - {pdf_page: 315, what: "Notes (pp. 305-312) is entered as an appendix although its pages are blank; it may be better omitted from the edition."}
+
+summary: "A Concise Geometry by Clement V. Durell (G. Bell and Sons, London, 1921; reprinted August 1921): a school text of riders, construction exercises, revision papers, and proofs of theorems and constructions. 64 entries: preface, 11 parts, 49 chapters, and three appendices (Notes, Glossary and index, Answers). The scan is complete and clean, PDF = printed page + 10 throughout the body, with a few blank pages in the numbering, one ink blot (PDF 64) and one faint page (PDF 96)."
