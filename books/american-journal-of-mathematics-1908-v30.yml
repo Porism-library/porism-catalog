@@ -8,9 +8,18 @@ subjects: ["03"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Volume 30 is dated 1908.
-scans: []
-status: wanted
+  evidence: >-
+    The title page (PDF p. 1) is dated 1908.
+scans:
+  - provider: internet-archive
+    provider_id: sim_american-journal-of-mathematics_1908_30
+    sha256: 634c6b79f4e1f4c52f9f1aeefe1ee93b67efbfe51a76357b5c536d0842efbbbe
+    pages: 411
+    note: >-
+      Scanned from microfilm. Printed page n is PDF page n + 4 up to p. 71 and n + 6 from p. 72, because pp. 70-71
+      are scanned twice (PDF pp. 74-77).
+survey: {done: false}
+status: scan-ready
 contents:
   - id: russell-1908
     kind: article

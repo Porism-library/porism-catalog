@@ -8,8 +8,20 @@ subjects: ["54", "03"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Published 1906. Use the 1906 edition; the 1972 Chelsea reprint adds new material.
-scans: []
-status: wanted
+  evidence: >-
+    The preface is dated May 1906 (PDF p. 8), and the pages run to 316. This copy's title page (PDF p. 5) has no
+    publisher or date, so it is probably a later photographic reprint; nothing dated after 1906 was seen in it.
+    The Internet Archive and HathiTrust both date it 1906. Do not use the 1972 Chelsea reprint, which adds new
+    material.
+scans:
+  - provider: internet-archive
+    provider_id: theoryofsetsofpo00youniala
+    sha256: 5d9ae6e9936161b8c97aaf759167bc13f5c15a28ab6a6c6f97da10e1608bc5c6
+    pages: 334
+    note: >-
+      University of California, Santa Barbara copy. Printed page n is PDF page n + 14. HathiTrust's uc1.a0008033847
+      is this same copy (same barcode).
+survey: {done: false}
+status: scan-ready
 contents: []
 editions: []
