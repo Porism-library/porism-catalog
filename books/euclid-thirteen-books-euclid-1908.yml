@@ -16,7 +16,129 @@ scans:
     sha256: 8490f2b8d1a0d0b5d35227cf202b5bd89d54cf049eff48356cfc6f838f5410cf
     pages: 570
     note: Harvard University copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 98}
 status: scan-ready
-contents: []
+contents:
+  - id: book-x
+    kind: part
+    number: "X"
+    title: "Book X"
+    pages: "1"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    title: "Introductory note"
+    pages: "1-10"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    title: "Definitions"
+    pages: "10-13"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    title: "Propositions 1-47"
+    pages: "14-101"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    title: "Definitions II"
+    pages: "101-102"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    title: "Propositions 48-84"
+    pages: "102-177"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    title: "Definitions III"
+    pages: "177"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    title: "Propositions 85-115"
+    pages: "178-255"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    title: "Ancient extensions of the theory of Book X"
+    pages: "255-259"
+    status: wanted
+  - id: book-xi
+    kind: part
+    number: "XI"
+    title: "Book XI"
+    pages: "260"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    title: "Definitions"
+    pages: "260-271"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    title: "Propositions"
+    pages: "272-364"
+    status: wanted
+  - id: book-xii
+    kind: part
+    number: "XII"
+    title: "Book XII"
+    pages: "365"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    title: "Historical note"
+    pages: "365-368"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    title: "Propositions"
+    pages: "369-437"
+    status: wanted
+  - id: book-xiii
+    kind: part
+    number: "XIII"
+    title: "Book XIII"
+    pages: "438"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    title: "Historical note"
+    pages: "438-439"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    title: "Propositions"
+    pages: "440-511"
+    status: wanted
+  - id: appendix-1
+    kind: appendix
+    number: "I"
+    title: "The contents of the so-called Book XIV. by Hypsicles"
+    pages: "512-519"
+    status: wanted
+  - id: appendix-2
+    kind: appendix
+    number: "II"
+    title: 'Note on the so-called "Book XV."'
+    pages: "519-520"
+    status: wanted
+  - id: addenda
+    kind: appendix
+    title: "Addenda et corrigenda"
+    pages: "521-528"
+    status: wanted
+  - id: index-greek
+    kind: appendix
+    title: "General index of Greek words and forms"
+    pages: "529-534"
+    status: wanted
+  - id: index-english
+    kind: appendix
+    title: "General index"
+    pages: "535-554"
+    status: wanted
 editions: []
