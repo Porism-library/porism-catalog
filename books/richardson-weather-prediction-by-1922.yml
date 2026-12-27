@@ -95,7 +95,7 @@ contents:
     number: "IX"
     title: "An example worked on computing forms"
     pages: "181-213"
-    status: wanted
+    status: listed
   - id: ch10
     kind: chapter
     number: "X"
@@ -129,9 +129,9 @@ editions:
     html: https://porism-library.org/richardson-weather-prediction-by-1922/
     pdf: https://porism-library.org/richardson-weather-prediction-by-1922/richardson-weather-prediction-by-1922.pdf
     made_with: worker
-    covers: [frontispiece, preface, guiding-signs, ch1, ch2, ch3, ch5, ch6, ch7, ch8, ch10, ch11, ch12, index-persons, index-subjects]
+    covers: [frontispiece, preface, guiding-signs, ch1, ch2, ch3, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, index-persons, index-subjects]
     review:
       tier: ai-reviewed
-      release: "14cc802"
+      release: "961574a"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
