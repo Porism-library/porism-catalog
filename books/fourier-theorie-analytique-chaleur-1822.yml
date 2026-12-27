@@ -80,7 +80,7 @@ contents:
     number: "IX"
     title: "De la diffusion de la chaleur"
     pages: "425-601"
-    status: wanted
+    status: listed
   - id: table
     kind: appendix
     title: "Table des matières contenues dans cet ouvrage"
@@ -96,9 +96,9 @@ editions:
     html: https://porism-library.org/fourier-theorie-analytique-chaleur-1822/
     pdf: https://porism-library.org/fourier-theorie-analytique-chaleur-1822/fourier-theorie-analytique-chaleur-1822.pdf
     made_with: worker
-    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8]
+    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9]
     review:
       tier: ai-reviewed
-      release: "e3d1681"
+      release: "743d5f8"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
