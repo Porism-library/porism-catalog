@@ -9,8 +9,17 @@ subjects: ["03", "00"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Published 1903. Use the first edition; the 1937 second edition adds a new introduction that is not in scope.
-scans: []
-status: wanted
+  evidence: >-
+    The title page (PDF p. 7) is dated 1903 and its back (PDF p. 8) names only the printer. This is the first
+    edition; the 1937 second edition adds a new introduction that is not in scope.
+scans:
+  - provider: internet-archive
+    provider_id: principlesofmath01russ
+    sha256: 94f4a5babfcb82d9639e39de9a4d782d6c92c74185f6b1a88c4f7c00cb173655
+    pages: 574
+    note: >-
+      Boston College copy. Printed page n is PDF page n + 34. The title page says Vol. I; no second volume appeared.
+survey: {done: false}
+status: scan-ready
 contents: []
 editions: []
