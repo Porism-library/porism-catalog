@@ -175,7 +175,7 @@ contents:
     authors:
       - "A. Krazer"
     pages: "442-461"
-    status: wanted
+    status: listed
   - id: noether-1895
     kind: article
     title: "Arthur Cayley"
@@ -203,7 +203,7 @@ contents:
     authors:
       - "Émile Picard"
     pages: "521-528"
-    status: wanted
+    status: listed
   - id: schilling-1895-2
     kind: article
     title: "Die geometrische Theorie der Schwarz'schen s-Function für complexe Exponenten (Zweite Abhandlung)"
@@ -224,7 +224,7 @@ contents:
     authors:
       - "M. Noether"
     pages: "545-556"
-    status: wanted
+    status: listed
   - id: beke-1895
     kind: article
     title: "Ueber die allgemeinste Differentialresolvente der homogenen linearen Differentialgleichungen"
@@ -258,9 +258,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1895-v46/
     pdf: https://porism-library.org/mathematische-annalen-1895-v46/mathematische-annalen-1895-v46.pdf
     made_with: worker
-    covers: [contents, weber-1895, klein-1895, hilbert-1895, enriques-1895, hurwitz-1895, kohn-1895, jablonowski-1895, noether-1895, cantor-1895, hoyer-1895, beke-1895]
+    covers: [contents, weber-1895, klein-1895, hilbert-1895, enriques-1895, hurwitz-1895, kohn-1895, jablonowski-1895, krazer-1895, noether-1895, cantor-1895, picard-1895-2, hoyer-1895, noether-1895-2, beke-1895]
     review:
       tier: ai-reviewed
-      release: "e47ad04"
+      release: "20449a2"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
