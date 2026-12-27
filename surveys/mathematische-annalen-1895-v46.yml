@@ -1,0 +1,390 @@
+book_id: mathematische-annalen-1895-v46
+surveyed: '2026-12-27T06:06:08Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 5.72
+  tokens:
+  minutes: 17.4
+scan:
+  provider: internet-archive
+  provider_id: sim_mathematische-annalen_1895_46
+  file: sim_mathematische-annalen_1895_46.pdf
+  sha256: ea91131485bde2b35136c62aa9b535ffe5ee33923c4a2fbf02b442de51ff97b5
+  bytes: 87229805
+  url: https://archive.org/download/sim_mathematische-annalen_1895_46/sim_mathematische-annalen_1895_46.pdf
+ocr:
+  prose_pages: 604
+  median_prose_confidence: 93.1
+  weak_pages:
+    - 140
+    - 453
+    - 459
+checks:
+  facts:
+    page_numbers_found: 539 of 612
+    page_numbers_not_found:
+      - 1
+      - 2
+      - 3
+      - 9
+      - 23
+      - 26
+      - 27
+      - 31
+      - 35
+      - 39
+      - 53
+      - 55
+      - 57
+      - 59
+      - 64
+      - 66
+      - 78
+      - 81
+      - 95
+      - 101
+      - 113
+      - 114
+      - 115
+      - 116
+      - 117
+      - 121
+      - 123
+      - 125
+      - 137
+      - 141
+      - 148
+      - 163
+      - 165
+      - 171
+      - 181
+      - 183
+      - 204
+      - 207
+      - 212
+      - 219
+    conventions: 10
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 33
+    figures: 41
+    uncertain: 8
+  warnings: []
+pdf_pages: 613
+title_page: 1
+contents_pages: [3, 4]
+page_map:            # PDF 613 (a black, empty image) belongs to no segment
+  - {pdf_first: 1, pdf_last: 4, printed_first: "I", style: roman}
+  - {pdf_first: 5, pdf_last: 612, printed_first: "1", style: arabic}
+contents:
+  - id: contents
+    kind: front-matter
+    title: "Inhalt des sechsundvierzigsten Bandes"
+    pages: "III-IV"
+    pdf_pages: "3-4"
+    note: "Alphabetical list of authors (In alphabetischer Ordnung); III is unnumbered, IV is printed. PDF 1 is the title page, PDF 2 its blank back."
+  - id: weber-1895
+    kind: article
+    title: "Die singulären Lösungen der partiellen Differentialgleichungen mit 3 Variabeln"
+    authors: ["Eduard v. Weber"]
+    pages: "1-30"
+    pdf_pages: "5-34"
+    note: "Divided into Theile (I. Theil ...) and §§ with articles numbered 1., 2., ... straight through."
+  - id: baur-1895
+    kind: article
+    title: "Aufstellung eines vollständigen Systems von Differentialen erster Gattung in einem cubischen Functionenkörper"
+    authors: ["Ludwig Baur"]
+    pages: "31-61"
+    pdf_pages: "35-65"
+  - id: schilling-1895
+    kind: article
+    title: "Die geometrische Theorie der Schwarz'schen s-Function für complexe Exponenten (Erste Abhandlung)"
+    authors: ["Fritz Schilling"]
+    pages: "62-76"
+    pdf_pages: "66-80"
+    note: "The heading gives the author as 'in Wilhelmshaven'; the contents list says Aachen. Continued by schilling-1895-2."
+  - id: klein-1895
+    kind: article
+    title: "Autographirte Vorlesungshefte, II"
+    authors: ["Felix Klein"]
+    pages: "77-90"
+    pdf_pages: "81-94"
+    note: "Subtitle in brackets under the author line: (Ueber lineare homogene gewöhnliche Differentialgleichungen der zweiten Ordnung, Sommer 1894)."
+  - id: hilbert-1895
+    kind: article
+    title: "Ueber die gerade Linie als kürzeste Verbindung zweier Punkte"
+    authors: ["David Hilbert"]
+    pages: "91-96"
+    pdf_pages: "95-100"
+    note: "Subtitle: (Aus einem an Herrn F. Klein gerichteten Briefe.). The heading says 'in Königsberg i. Pr.'; the contents list says Göttingen."
+  - id: voss-1895
+    kind: article
+    title: "Ueber isometrische Flächen"
+    authors: ["A. Voss"]
+    pages: "97-132"
+    pdf_pages: "101-136"
+  - id: voss-1895-2
+    kind: article
+    title: "Ueber conforme Abbildung"
+    authors: ["A. Voss"]
+    pages: "133-143"
+    pdf_pages: "137-147"
+    note: "Sections numbered § I, § II, § III (roman)."
+  - id: schroder-1895
+    kind: article
+    title: "Note über die Algebra der binären Relative"
+    authors: ["Ernst Schröder"]
+    pages: "144-158"
+    pdf_pages: "148-162"
+    note: "Uses the author's own reformed spelling (Teil, Koeffizient, Disziplin, wol); keep as printed. Printed page 149 (PDF 153) is a full-page diagram."
+  - id: winston-1895
+    kind: article
+    title: "Eine Bemerkung zur Theorie der hypergeometrischen Function"
+    authors: ["M. Winston"]
+    pages: "159-160"
+    pdf_pages: "163-164"
+    note: "Author printed as 'Frl. M. Winston in Göttingen'. The lower half of p. 160 (PDF 164) holds the volume's errata, 'Berichtigungen zum 45. Bande' and 'Berichtigungen zum 46. Bande', which are not part of the article."
+  - id: picard-1895
+    kind: article
+    title: "Sur les groupes de transformations des équations différentielles linéaires"
+    authors: ["Émile Picard"]
+    pages: "161-166"
+    pdf_pages: "165-170"
+    note: "In French. Reprinted from the Comptes rendus (footnote on the first page)."
+  - id: runge-1895
+    kind: article
+    title: "Ueber die numerische Auflösung von Differentialgleichungen"
+    authors: ["C. Runge"]
+    pages: "167-178"
+    pdf_pages: "171-182"
+    note: "Numerical tables on pp. 171, 176-177 (PDF 175, 180-181); the tables on PDF 180-181 are printed sideways."
+  - id: enriques-1895
+    kind: article
+    title: "Sui sistemi lineari di superficie algebriche ad intersezioni variabili iperellittiche"
+    authors: ["Federigo Enriques"]
+    pages: "179-199"
+    pdf_pages: "183-203"
+    note: "In Italian; headed 'Nota di'. Numbered paragraphs 1., 2., ... with roman-numbered section headings (I., II., ...)."
+  - id: ritter-1895
+    kind: article
+    title: "Die Stetigkeit der automorphen Functionen bei stetiger Abänderung des Fundamentalbereichs. Theil II"
+    authors: ["Ernst Ritter"]
+    pages: "200-248"
+    pdf_pages: "204-252"
+    note: "The heading reads 'Theil II. Allgemeine Fundamentalbereiche.' Part I appeared in an earlier volume. Ends on p. 248 (PDF 252) with the article's own Inhaltsverzeichnis and a 'Berichtigung zum Theil I.' Marked † (deceased) in the contents list."
+  - id: rethy-1895
+    kind: article
+    title: "Strahlformen incompressibler reibungsloser Flüssigkeiten"
+    authors: ["M. Réthy"]
+    pages: "249-272"
+    pdf_pages: "253-276"
+    note: "Subtitle: Auszüglich mitgetheilt aus den Abhandlungen der ung. Akad. der Wissenschaften. Author printed as 'Dr. M. Réthy in Budapest'. Roman-numbered cases I., II., ... XVII. run across §§ 1-4. Heavily illustrated."
+  - id: hurwitz-1895
+    kind: article
+    title: "Ueber die Bedingungen, unter welchen eine Gleichung nur Wurzeln mit negativen reellen Theilen besitzt"
+    authors: ["A. Hurwitz"]
+    pages: "273-284"
+    pdf_pages: "277-288"
+    note: "Sections are numbered 1., 2., ... as centred headings."
+  - id: kohn-1895
+    kind: article
+    title: "Ueber die Erweiterung eines Grundbegriffs der Geometrie der Lage"
+    authors: ["Gustav Kohn"]
+    pages: "285-309"
+    pdf_pages: "289-313"
+    note: "Titled §§ with articles (Art. 1, 2, ...) numbered straight through."
+  - id: netto-1895
+    kind: article
+    title: "Ueber einen Lüroth-Gordan'schen Satz"
+    authors: ["Eugen Netto"]
+    pages: "310-318"
+    pdf_pages: "314-322"
+  - id: jablonowski-1895
+    kind: article
+    title: "Preisaufgabe der Fürstlich Jablonowski'schen Gesellschaft"
+    authors: ["Fürstlich Jablonowski'sche Gesellschaft"]
+    pages: "319-320"
+    pdf_pages: "323-324"
+    note: "A prize notice, not a paper: '(Bekannt gemacht im Jahresbericht der Gesellschaft Leipzig im März 1895.) Für das Jahr 1898.' No author line."
+  - id: holder-1895
+    kind: article
+    title: "Bildung zusammengesetzter Gruppen"
+    authors: ["Otto Hölder"]
+    pages: "321-422"
+    pdf_pages: "325-426"
+    note: "Long paper in twelve Abschnitte (Erster ... Zwölfter Abschnitt), with §§ 1-64 numbered straight through. Small table on p. 420 (PDF 424)."
+  - id: reye-1895
+    kind: article
+    title: "Ueber die focalen Eigenschaften collinearer Gebilde"
+    authors: ["Th. Reye"]
+    pages: "423-441"
+    pdf_pages: "427-445"
+  - id: krazer-1895
+    kind: article
+    title: "Die quadratische Transformation der Thetafunctionen"
+    authors: ["A. Krazer"]
+    pages: "442-461"
+    pdf_pages: "446-465"
+  - id: noether-1895
+    kind: article
+    title: "Arthur Cayley"
+    authors: ["M. Noether"]
+    pages: "462-480"
+    pdf_pages: "466-484"
+    note: "Obituary. Very long footnotes, one of them a bracketed addition marked 'Zusatz bei der Revision, Aug. 1895'."
+  - id: cantor-1895
+    kind: article
+    title: "Beiträge zur Begründung der transfiniten Mengenlehre (Erster Artikel)"
+    authors: ["Georg Cantor"]
+    pages: "481-512"
+    pdf_pages: "485-516"
+    note: "Three Latin epigraphs under the author line. §§ 1-11 are titled."
+  - id: stackel-1895
+    kind: article
+    title: "Ueber arithmetische Eigenschaften analytischer Functionen"
+    authors: ["Paul Stäckel"]
+    pages: "513-520"
+    pdf_pages: "517-524"
+  - id: picard-1895-2
+    kind: article
+    title: "Sur les points singuliers des équations différentielles du premier ordre"
+    authors: ["Émile Picard"]
+    pages: "521-528"
+    pdf_pages: "525-532"
+    note: "In French. Subtitle: (Extrait d'une lettre adressée à M. Klein.)"
+  - id: schilling-1895-2
+    kind: article
+    title: "Die geometrische Theorie der Schwarz'schen s-Function für complexe Exponenten (Zweite Abhandlung)"
+    authors: ["Fritz Schilling"]
+    pages: "529-538"
+    pdf_pages: "533-542"
+    note: "Continues schilling-1895, and its § numbering continues from it (starts at § 5)."
+  - id: hoyer-1895
+    kind: article
+    title: "Verallgemeinerung zweier Sätze aus der Theorie der Substitutionengruppen"
+    authors: ["P. Hoyer"]
+    pages: "539-544"
+    pdf_pages: "543-548"
+    note: "p. 544 (PDF 548) is mostly blank below the closing lines."
+  - id: noether-1895-2
+    kind: article
+    title: "Note über die Siebensysteme von Kegelschnitten, welche durch die Berührungspunkte der Doppeltangenten einer ebenen Curve vierter Ordnung gehen"
+    authors: ["M. Noether"]
+    pages: "545-556"
+    pdf_pages: "549-560"
+    note: "Table on p. 551 (PDF 555)."
+  - id: beke-1895
+    kind: article
+    title: "Ueber die allgemeinste Differentialresolvente der homogenen linearen Differentialgleichungen"
+    authors: ["Emanuel Beke"]
+    pages: "557-560"
+    pdf_pages: "561-564"
+  - id: taber-1895
+    kind: article
+    title: "On the Automorphic Linear Transformation of an Alternate Bilinear Form"
+    authors: ["Henry Taber"]
+    pages: "561-583"
+    pdf_pages: "565-587"
+    note: "In English; headed 'By Henry Taber of Worcester, Mass.'"
+  - id: pochhammer-1895
+    kind: article
+    title: "Ueber die Differentialgleichungen der F-Reihen dritter Ordnung"
+    authors: ["L. Pochhammer"]
+    pages: "584-605"
+    pdf_pages: "588-609"
+  - id: gordan-1895
+    kind: article
+    title: "Ueber unverzweigte lineare Differentialgleichungen der zweiten Ordnung auf ebenen Curven vierten Grades"
+    authors: ["Paul Gordan"]
+    pages: "606-608"
+    pdf_pages: "610-612"
+    note: "Subtitle: (Auszug aus einem an F. Klein gerichteten Briefe.) The lower half of p. 608 (PDF 612) holds a second, longer errata list, 'Berichtigungen zum 45. Bande' and 'Berichtigungen zum 46. Bande', which is not part of the letter."
+notation:
+  - "Languages: German (28 items), French (Picard, twice), Italian (Enriques), English (Taber). Keep the spelling of the time as printed: Theil, Werth, Function, Coefficient, giebt, nothwendig, Curve, Ueber/Aehnlich (Ue/Ae for capital umlauts). Schröder uses his own reformed spelling (Teil, Koeffizient, wol); keep it too."
+  - "Each article numbers its own divisions and restarts: mostly centred '§ 1.' headings, often titled. Some use numbered paragraphs (bold '1.', '2.'), roman-numbered cases (Réthy I.-XVII.), Theile or Abschnitte (Weber, Hölder), or roman §§ (Voss, conforme Abbildung). Cite as printed ('§ 3', 'Nr. 5', 'Art. 12'). Schilling II continues the § numbering of Schilling I."
+  - "Equations are numbered (1), (2), ... at the left margin, with letter variants (1a), (9a), (12a) and occasionally roman (I), (II). Numbering restarts in each article."
+  - "Footnotes are marked *), **), ***) and restart on each page."
+  - "Running heads: author on even pages, short title on odd pages; the last page of an article often has both. Drop running heads and the signature line 'Mathematische Annalen. XLVI.' at the foot of each sheet's first page."
+  - "Each paper closes with place and date ('München, den 10. März 1894.'): keep it as the closing line."
+  - "Personal names in the text are set in spaced type (gesperrt), e.g. Kirchhoff, Riemann; 'Beweis.' is also spaced. Theorems and definitions are in italic."
+  - "Letters: italic Latin for variables; upright Greek capitals (Δ, Γ, Σ, Ω); Fraktur occasionally (Hölder's 𝔊 for the modular-equation group, PDF 352; Pochhammer's 𝔑, PDF 605). Hölder writes general groups in italic G, H, K (PDF 325) and special ones as Δ, Γ, 𝔊."
+  - 'Cantor: cardinal number as a doubly overlined letter, \overline{\overline{M}}; ℵ₀ (Alef-null, p. 492/PDF 496); ordinal types ω, *ω, η, θ; order relation ≺/≻ (PDF 500), distinct from the ordinary < >; equivalence M ∼ N.'
+  - "Schröder: subsumption sign ⋹ and its negation (PDF 149); i:j for an element pair; bold italic Σ for sums. His other relative-algebra signs should be read on the page (PDF 148-162)."
+  - "Krazer: theta functions ϑ[g;h]((u))_a, with a two-row characteristic in square brackets and argument in double parentheses (PDF 447)."
+  - 'Hilbert: segment length as an overlined pair, \overline{AB} (PDF 98).'
+  - "Congruences are written with ≡ and a modulus (mod p), in Hölder and Netto."
+  - 'Pochhammer: hypergeometric F(α, β; ϱ, σ; x) with ϱ printed in the open-tailed form (\varrho), and integration paths written as superscripts on the integral sign, e.g. \int^{(v,0,v-,0-)} (PDF 605).'
+conventions:
+  - {glyphs: "κ / x", rule: "Greek kappa is printed in the ϰ form: small, x-height, its arms curl at the ends with no long crossing diagonals. Italic x has two straight crossing strokes. Cantor uses κ for finite cardinals in Reihen ({κ}, κ₁).", latex: '\varkappa, x', reference_pdf_pages: [496, 605], settled: true, crops: [{pdf_page: 496, box: [340, 186, 85, 28], shows: '\varkappa_1 = 1'}, {pdf_page: 496, box: [497, 360, 125, 28], shows: '\nu_1 + 1 = \varkappa_1'}]}
+  - {glyphs: "v / ν", rule: "Italic v is narrow and comes to a point at the bottom. Greek ν is rounder, with a hooked left stroke and a curved base. Pochhammer uses Latin v as a variable beside Greek σ, ϱ; Cantor and Schilling use ν.", latex: 'v, \nu', reference_pdf_pages: [605, 496, 71], settled: true, crops: [{pdf_page: 605, box: [200, 270, 76, 40], shows: 'e^{\frac{x}{v}} v^{-\sigma}\,dv'}, {pdf_page: 71, box: [455, 566, 105, 26], shows: '\lambda'', \mu'', \nu'''}, {pdf_page: 496, box: [497, 360, 125, 28], shows: '\nu_1 + 1 = \varkappa_1'}]}
+  - {glyphs: "a / α", rule: "Italic a has a closed bowl and a short upright stem with a tail. α is a rounded open loop that crosses into a short tail at the right, with no stem; it is slightly wider and lower.", latex: 'a, \alpha', reference_pdf_pages: [447], settled: true, crops: [{pdf_page: 447, box: [348, 412, 142, 28], shows: '\alpha\delta - \beta\gamma = 2'}, {pdf_page: 447, box: [212, 498, 210, 28], shows: 'a_{11} = a_{22} = a,\ a_{12} = 0'}]}
+  - {glyphs: "o / σ, p / ϱ", rule: "σ is a round o with a flat tail at the upper right; italic o has none. Rho is the open-tailed ϱ (round bowl with a curved descender), unlike italic p, which has a straight descender and serif.", latex: '\sigma, \varrho', reference_pdf_pages: [605], settled: true, crops: [{pdf_page: 605, box: [200, 322, 240, 28], shows: '\mathfrak{N}'' x^{1-\varrho} F(\alpha-\varrho+1, \beta'}]}
+  - {glyphs: "w / ω", rule: "ω is two rounded bowls with no serifs at the top. Italic w (Réthy's w-plane) has pointed vertices and serifed tops.", latex: '\omega, w', reference_pdf_pages: [514], settled: true, crops: [{pdf_page: 514, box: [160, 728, 245, 30], shows: '\omega + \nu \text{ und } \nu + {}^*\omega'}]}
+  - {glyphs: "< / ≺", rule: 'Cantor''s order sign has concave, curved arms and is set wider (≺, ≻). The ordinary < has straight arms. Write \prec / \succ only for Cantor''s Rangordnung (from § 7 on, PDF 500 ff.); elsewhere < >.', latex: '<, \prec, \succ', reference_pdf_pages: [496, 500], settled: false, crops: [{pdf_page: 496, box: [470, 254, 110, 32], shows: '< \nu'}, {pdf_page: 500, box: [380, 698, 150, 30], shows: 'm_1 \prec m_2'}]}
+  - {glyphs: "ℵ", rule: "Cantor's Alef: a Hebrew letter, always with subscript 0 here.", latex: '\aleph_0', reference_pdf_pages: [496], settled: true, crops: [{pdf_page: 496, box: [395, 980, 140, 25], shows: '\aleph_0 + 1 = \aleph_0'}]}
+  - {glyphs: "𝔊 (Fraktur)", rule: "Hölder's group of the modular equation is a Fraktur G with long subscripts. His other groups are italic G, H, K (PDF 325) or upright Δ, Γ (PDF 349).", latex: '\mathfrak{G}_{p(p^2-1)}', reference_pdf_pages: [352], settled: true, crops: [{pdf_page: 352, box: [506, 158, 72, 48], shows: '\mathfrak{G}_{\frac{p(p^2-1)}{2}}'}, {pdf_page: 352, box: [262, 220, 76, 30], shows: '\mathfrak{G}_{p(p^2-1)}'}]}
+  - {glyphs: "Schröder's subsumption ⋹", rule: 'An ∈-shape whose middle horizontal stroke runs through it and out to the left (rendered U+22F9); the negated form has a slash through it. It is not ≤ or ⊆. Define one macro for the book, \subsumed, as \mathrel{\isinE} (renders ⋹), with \not\subsumed for the negation.', latex: '\subsumed', reference_pdf_pages: [149], settled: true, crops: [{pdf_page: 149, box: [355, 514, 205, 30], shows: '(a = b) = (a \subsumed b)(b \subsumed a)'}, {pdf_page: 149, box: [356, 555, 70, 28], shows: '1 \not\subsumed 0'}]}
+  - {glyphs: "Krazer's ϑ and (( ))", rule: "Theta is the curly ϑ. Its argument is set in doubled round parentheses, distinct from single ones, with the characteristic as a two-row bracket in front.", latex: '\vartheta\begin{bmatrix} g\\ h\end{bmatrix}(\!(u)\!)_a', reference_pdf_pages: [447], settled: true, crops: [{pdf_page: 447, box: [500, 442, 190, 40], shows: '\vartheta\begin{bmatrix} g\\ h\end{bmatrix}(\!(u)\!)_a'}]}
+html_chunking: {level: 1, section_list: titled, reason: "journal volume: one page per article"}
+figures:
+  - {entry: schilling-1895, pdf_page: 68, label: "Fig. 1", caption: "circular-arc quadrilateral with vertices a1, b1, c1, c1'"}
+  - {entry: schilling-1895, pdf_page: 70, label: "Fig. 2", caption: "number line with the intervals 2n to 2n+1 drawn thick"}
+  - {entry: schilling-1895, pdf_page: 71, label: "Fig. 3", caption: "rectilinear quadrilateral, hatched"}
+  - {entry: schilling-1895, pdf_page: 73, label: "Fig. 4", caption: "circular-arc quadrilateral, side b1c1 turned inward"}
+  - {entry: schilling-1895, pdf_page: 73, label: "Fig. 5", caption: "quadrilateral with a cut-off biangle"}
+  - {entry: schilling-1895, pdf_page: 74, label: "Fig. 6", caption: "quadrilateral of the first kind, hatched outer region"}
+  - {entry: schilling-1895, pdf_page: 75, label: "Fig. 7", caption: "auxiliary quadrilateral, first subcase"}
+  - {entry: schilling-1895, pdf_page: 75, label: "Fig. 8", caption: "auxiliary quadrilateral, second subcase"}
+  - {entry: schilling-1895, pdf_page: 76, label: "Fig. 9", caption: "extended region of Fig. 7 with attached full plane"}
+  - {entry: schilling-1895, pdf_page: 77, label: "Fig. 10a, Fig. 10b", caption: "auxiliary quadrilaterals of the transition cases (half-circles on the real axis)"}
+  - {entry: klein-1895, pdf_page: 92, label: "", caption: "(lambda, B)-plane divided into 24 fields by horizontals B1...B5 and verticals lambda = a, b, c; hyperbolic fields hatched (case n = 3)"}
+  - {entry: hilbert-1895, pdf_page: 98, label: "", caption: "oval with triangle ABC, points X, Y, U, V, T, Z, W, X', Y'"}
+  - {entry: voss-1895-2, pdf_page: 143, label: "", caption: "projections of chords PQ, PR and curve elements on the tangent plane at P"}
+  - {entry: schroder-1895, pdf_page: 153, label: "", caption: "full-page matrix (lattice of eyes) of the relative 'Teiler von' on the natural numbers"}
+  - {entry: ritter-1895, pdf_page: 238, label: "", caption: "region pinching together, with cut sigma"}
+  - {entry: ritter-1895, pdf_page: 239, label: "", caption: "region with sector of angle at the cut"}
+  - {entry: ritter-1895, pdf_page: 242, label: "", caption: "region pinching along a band"}
+  - {entry: rethy-1895, pdf_page: 254, label: "Fig. 1a-1d", caption: "w-strip, zeta-plane and flow through an opening in a dam (k = 2)"}
+  - {entry: rethy-1895, pdf_page: 257, label: "Fig. 2a, Fig. 2b", caption: "outflow through an opening in the middle of a dam (k = 3); stream with a transverse wall (k = 2)"}
+  - {entry: rethy-1895, pdf_page: 258, label: "Fig. 2c", caption: "flow past repeated equidistant transverse walls"}
+  - {entry: rethy-1895, pdf_page: 259, label: "Fig. 3, Fig. 3b", caption: "zeta-region and flow in a canal closed by a transverse wall with an opening"}
+  - {entry: rethy-1895, pdf_page: 261, label: "Fig. 4a, Fig. 4b", caption: "zeta-region and jet past a transverse wall (k = 2)"}
+  - {entry: rethy-1895, pdf_page: 263, label: "Fig. 5", caption: "jet split in two by a transverse wall"}
+  - {entry: rethy-1895, pdf_page: 264, label: "Fig. 6a, Fig. 6b", caption: "zeta-region on the unit circle and sketch of the flow"}
+  - {entry: rethy-1895, pdf_page: 267, label: "Fig. 7a-7c", caption: "flow against a dam with an indentation"}
+  - {entry: rethy-1895, pdf_page: 269, label: "Fig. 8, Fig. 9", caption: "flow sketches for a = 4 and against a right-angled wall"}
+  - {entry: rethy-1895, pdf_page: 271, label: "Fig. 10a, Fig. 10b", caption: "flow round a dam polygon"}
+  - {entry: rethy-1895, pdf_page: 272, label: "Fig. 11a, Fig. 11b", caption: "reciprocal-velocity region and flow region"}
+  - {entry: rethy-1895, pdf_page: 274, label: "Fig. 12a1, 12a2, 12b, 12c, 13a1, 13a2", caption: "zeta-quadrants and flows of the first and second case"}
+  - {entry: rethy-1895, pdf_page: 275, label: "Fig. 13b, Fig. 13c", caption: "flow of the second case"}
+  - {entry: reye-1895, pdf_page: 428, label: "Fig. 1", caption: "collinear fields, homologous pencils"}
+  - {entry: reye-1895, pdf_page: 431, label: "Fig. 2", caption: "foci and circles of collinear fields"}
+  - {entry: reye-1895, pdf_page: 436, label: "Fig. 3", caption: "collinear bundles, focal rays"}
+  - {entry: picard-1895-2, pdf_page: 531, label: "", caption: "integral curves C and F near the origin, cusps a, b, intersections m, m'"}
+  - {entry: schilling-1895-2, pdf_page: 534, label: "Fig. 1", caption: "quadrilateral with hyperbolic cusp at a1, dashed replacement circles"}
+  - {entry: schilling-1895-2, pdf_page: 535, label: "Fig. 2", caption: "the modified quadrilateral with infinite circular band"}
+  - {entry: schilling-1895-2, pdf_page: 537, label: "Fig. 3, a)-e)", caption: "the five characteristic shapes of reduced fundamental regions"}
+  - {entry: schilling-1895-2, pdf_page: 540, label: "Fig. 4", caption: "singular points a, b, c on the real axis"}
+  - {entry: pochhammer-1895, pdf_page: 591, label: "Fig. 1", caption: "integration path round the point 1"}
+  - {entry: pochhammer-1895, pdf_page: 596, label: "Fig. 2", caption: "integration path (closed curve from minus infinity)"}
+  - {entry: pochhammer-1895, pdf_page: 605, label: "Fig. 3", caption: "circles K, K', K'' about 0 and 1 for the paths of u and v"}
+scan_problems:
+  - {pdf_page: 1, problem: "Library marks on the title page (handwritten number over the editors' names); the text is intact."}
+  - {pdf_page: 2, problem: "Blank back of the title page (printed II), with a pencil mark only."}
+  - {pdf_page: 180, problem: "Runge's tables on PDF 180-181 are printed sideways on the page; the text layer is unusable there."}
+  - {pdf_page: 613, problem: "Last image is black and empty, probably the inside of the back cover; it is not a page of the volume."}
+uncertain:
+  - {pdf_page: 254, what: "Réthy Fig. 1: the text layer shows only 'Fig. 1c' and 'Fig. 1d' on this page, and the text cites Fig. 1a, 1b; the other panels are taken to be 1a, 1b on the same page. Not checked on the image."}
+  - {pdf_page: 259, what: "Réthy: labels read from OCR as 'Fig. 3.' and 'Fig. 3b'; the first may be printed 'Fig. 3a'."}
+  - {pdf_page: 275, what: "Réthy: labels read from OCR as 'Fig. 13b', 'Fig. 13c' (garbled); inferred from the text on PDF 274."}
+  - {pdf_page: 66, what: "Schilling I heading says 'in Wilhelmshaven', the contents list says Aachen (Schilling II, PDF 533, says Aachen)."}
+  - {pdf_page: 95, what: "Hilbert's heading says 'in Königsberg i. Pr.', the contents list says Göttingen."}
+  - {pdf_page: 164, what: "Errata for vols. 45 and 46 are printed twice (PDF 164 and PDF 612, the second list longer). They are left inside the Winston and Gordan entries; a maintainer may want them as separate front-matter entries."}
+  - {pdf_page: 500, what: "Cantor's ≺ against < was judged at 150 dpi, from the curvature of the arms; the reviewer should confirm from the crops."}
+  - {pdf_page: 149, what: 'Schröder''s ⋹ has no standard LaTeX command; \isinE (unicode-math/stix) is proposed. The book may want its own macro.'}
+summary: "Mathematische Annalen, vol. 46 (Leipzig, Teubner, 1895): 32 articles (28 German, 2 French, 1 Italian, 1 English, including Noether's Cayley obituary and a Jablonowski prize notice), plus the two-page contents list. The volume runs to 608 numbered pages after 4 roman front pages. The scan is complete and clean: PDF page = printed page + 4 throughout, with no missing or doubled pages. The only blank image is the final one, and two pages carry sideways tables."
