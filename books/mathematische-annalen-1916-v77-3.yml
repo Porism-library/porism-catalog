@@ -15,7 +15,78 @@ scans:
     sha256: 7727defd5cd9670708a5d9e588840d2ac0a3d7d81531a2b7a237c5922cb09391
     pages: 143
     note: Internet Archive copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 275}
 status: scan-ready
-contents: []
+contents:
+  - id: weyl-1916
+    kind: article
+    title: "Über die Gleichverteilung von Zahlen mod. Eins"
+    authors:
+      - "Hermann Weyl"
+    pages: "313-352"
+    status: wanted
+  - id: bauer-1916
+    kind: article
+    title: "Zur Theorie der algebraischen Zahlkörper"
+    authors:
+      - "Michael Bauer"
+    pages: "353-356"
+    status: wanted
+  - id: bauer-1916-2
+    kind: article
+    title: "Über zusammengesetzte Zahlkörper"
+    authors:
+      - "Michael Bauer"
+    pages: "357-361"
+    status: wanted
+  - id: ludwig-1916
+    kind: article
+    title: "Über eindeutige Umkehrbarkeit Abelscher Integrale"
+    authors:
+      - "Bernhard von Ludwig"
+    pages: "362-389"
+    status: wanted
+  - id: blumenthal-1916
+    kind: article
+    title: "Einige Minimums-Sätze über trigonometrische und rationale Polynome"
+    authors:
+      - "Otto Blumenthal"
+    pages: "390-403"
+    status: wanted
+  - id: muehlendyck-1916
+    kind: article
+    title: "Über die regulären eindimensionalen analytischen Somenmannigfaltigkeiten"
+    authors:
+      - "Otto Mühlendyck"
+    pages: "404-415"
+    status: wanted
+  - id: sz-nagy-1916
+    kind: article
+    title: "Über die reellen Züge algebraischer ebener und Raum-Kurven"
+    authors:
+      - "Julius v. Sz. Nagy"
+    pages: "416-429"
+    status: wanted
+  - id: hausdorff-1916
+    kind: article
+    title: "Die Mächtigkeit der Borelschen Mengen"
+    authors:
+      - "F. Hausdorff"
+    pages: "430-437"
+    status: wanted
+  - id: knopp-1916
+    kind: article
+    title: "Bemerkungen zur Struktur einer linearen perfekten nirgends dichten Punktmenge"
+    authors:
+      - "Konrad Knopp"
+    pages: "438-451"
+    status: wanted
+  - id: mittag-leffler-1916
+    kind: article
+    title: "Mathematischer Preis des Königs Gustav V."
+    authors:
+      - "G. Mittag-Leffler"
+    pages: "452"
+    status: wanted
 editions: []

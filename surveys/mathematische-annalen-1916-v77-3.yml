@@ -1,0 +1,143 @@
+book_id: mathematische-annalen-1916-v77-3
+surveyed: '2026-12-27T00:21:55Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 1.73
+  tokens:
+  minutes: 6.8
+scan:
+  provider: internet-archive
+  provider_id: sim_mathematische-annalen_1916_77_3
+  file: sim_mathematische-annalen_1916_77_3.pdf
+  sha256: 7727defd5cd9670708a5d9e588840d2ac0a3d7d81531a2b7a237c5922cb09391
+  bytes: 20014538
+  url: https://archive.org/download/sim_mathematische-annalen_1916_77_3/sim_mathematische-annalen_1916_77_3.pdf
+ocr:
+  prose_pages: 141
+  median_prose_confidence: 93.9
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 138 of 140
+    page_numbers_not_found:
+      - 80
+      - 142
+    conventions: 9
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 10
+    figures: 2
+    uncertain: 4
+  warnings: []
+pdf_pages: 143
+title_page: 1
+contents_pages: []
+page_map:
+  - {pdf_first: 3, pdf_last: 142, printed_first: "313", style: arabic}
+contents:
+  - id: weyl-1916
+    kind: article
+    title: "Über die Gleichverteilung von Zahlen mod. Eins"
+    authors: ["Hermann Weyl"]
+    pages: "313-352"
+    pdf_pages: "3-42"
+    note: "Signed 'Zürich, den 13. Juli 1914' (PDF 42). Sections § 1 to § 8, the last an 'Anhang' on closed Euclidean spaces (PDF 39)."
+  - id: bauer-1916
+    kind: article
+    title: "Zur Theorie der algebraischen Zahlkörper"
+    authors: ["Michael Bauer"]
+    pages: "353-356"
+    pdf_pages: "43-46"
+  - id: bauer-1916-2
+    kind: article
+    title: "Über zusammengesetzte Zahlkörper"
+    authors: ["Michael Bauer"]
+    pages: "357-361"
+    pdf_pages: "47-51"
+  - id: ludwig-1916
+    kind: article
+    title: "Über eindeutige Umkehrbarkeit Abelscher Integrale"
+    authors: ["Bernhard von Ludwig"]
+    pages: "362-389"
+    pdf_pages: "52-79"
+  - id: blumenthal-1916
+    kind: article
+    title: "Einige Minimums-Sätze über trigonometrische und rationale Polynome"
+    authors: ["Otto Blumenthal"]
+    pages: "390-403"
+    pdf_pages: "80-93"
+    note: "Byline 'in Aachen, zur Zeit im Felde'; signed 'Im Felde, Juli 1915' (PDF 93). Sections A, B, C."
+  - id: muehlendyck-1916
+    kind: article
+    title: "Über die regulären eindimensionalen analytischen Somenmannigfaltigkeiten"
+    authors: ["Otto Mühlendyck"]
+    pages: "404-415"
+    pdf_pages: "94-105"
+    note: "Text ends in the upper half of p. 415 (PDF 105); the rest of the page is blank."
+  - id: sz-nagy-1916
+    kind: article
+    title: "Über die reellen Züge algebraischer ebener und Raum-Kurven"
+    authors: ["Julius v. Sz. Nagy"]
+    pages: "416-429"
+    pdf_pages: "106-119"
+  - id: hausdorff-1916
+    kind: article
+    title: "Die Mächtigkeit der Borelschen Mengen"
+    authors: ["F. Hausdorff"]
+    pages: "430-437"
+    pdf_pages: "120-127"
+  - id: knopp-1916
+    kind: article
+    title: "Bemerkungen zur Struktur einer linearen perfekten nirgends dichten Punktmenge"
+    authors: ["Konrad Knopp"]
+    pages: "438-451"
+    pdf_pages: "128-141"
+    note: "Running head 'Struktur nirgends dichter Punktmengen'. Holds the issue's two figures."
+  - id: mittag-leffler-1916
+    kind: article
+    title: "Mathematischer Preis des Königs Gustav V."
+    authors: ["G. Mittag-Leffler"]
+    pages: "452"
+    pdf_pages: "142"
+    note: "A one-paragraph notice (the deadline for the King Gustav V prize moved to 31 October 1917), signed G. Mittag-Leffler. Not a research article; kept as an entry because it is printed as a separate item with its own heading."
+notation:
+  - "German, in the spelling of 1916 (daß, läßt, Funktion, Teiler, 'bzw.', 'd. h.'); keep it as printed and do not modernise (no 'dass')."
+  - "Each article is set in the Mathematische Annalen house style: title, 'Von', author in small capitals with place ('in Budapest'), short rule, then the text. Footnotes are marked *), **), ***) and restart on every page."
+  - "Section divisions differ by article. Weyl: '§ 1.' to '§ 8.' with titles, cited as '§ 3'; theorems 'Satz 1.', 'Satz 2.', ..., numbered straight through the article; equations (1), (2), ... at the left margin. Bauer (both papers): numbered paragraphs '1.', '2.', ...; theorems I., II., I*.; equations (1), ... Ludwig: '§ 1.', '§ 2.', ...; main equations in Roman numerals (I), (II), ... (VIII), others in arabic (1), (2), ... with the number at the left. Blumenthal: lettered sections 'A.', 'B.', 'C.' with titles; 'Hilfssatz 1.', ...; equations (1), ... at the left. Mühlendyck: 'Einleitung', then numbered titled sections '1.', '2.', ...; 'Satz 1.', ... Sz. Nagy: '§ 1.' to '§ 3.'. Hausdorff: no numbered sections; enumerations (1), (2), ... in the text. Knopp: '§ 1.', '§ 2.'; 'Satz 1', 'Satz 2', Satz 2′ (primed, PDF 138), 'Satz 3', 'Satz 4'; side conditions such as (0 < ϑ_1 < 1) set at the right of displays."
+  - "Theorem statements are set in italics after a spaced or bold 'Satz n.' label; 'Beweis:' opens proofs."
+  - "Congruences are written with ≡ and 'mod.' with a full stop: 'g ≡ 0 (mod. g_i)' (PDF 47); Weyl writes 'mod. 1' in the running text (PDF 3)."
+  - "Fraktur letters are common and must be kept: Weyl's arcs 𝔞 (PDF 3) and spaces/manifolds; Bauer's prime ideals 𝔭, 𝔓 (PDF 47) and, in his first paper, the Galois group 𝔊 and its subgroups ℌ, ℌ_i, 𝔎, 𝔎_1, 𝔎_2 (PDF 44-46; OCR gives '©', '$', '8'); Ludwig's polygons, apparently in Fraktur (PDF 63; to be read on the page); Mühlendyck's Fraktur vectors (PDF 99 on); Hausdorff's bold Fraktur 𝔖 (sum) and 𝔇 (intersection) operators (PDF 120). Write them with mathfrak."
+  - "Hausdorff's σ-System, δ-System and (σδ)-System; Borel classes written with subscripts G_σ, F_σ, G_{σδ}, ... (PDF 120-121)."
+  - "Bauer writes the ground field as upright Γ ('in einem Bereiche Γ', PDF 47) and the compositum as k(G_1, G_2)."
+  - "Old-style ≠, printed like a plus sign with a heavy bar and told from + only by context, e.g. 'm ≠ 0' (PDF 5)."
+  - "Integration limits are often given as points of a Riemann surface, (x_ϰ, y_ϰ) over (c_ϰ, d_ϰ) (PDF 52)."
+conventions:
+  - {glyphs: "a / α", rule: "Latin italic a (Weyl's Fourier coefficients a_0, a_1, a_m) is narrow with a hooked top and a small tail at the foot; Greek α (Weyl's points α_1, α_2, α_n) is wider and rounder, open at the right, the right stroke crossing and running past the bowl", latex: 'a, \alpha', reference_pdf_pages: [3, 5], settled: true, crops: [{pdf_page: 3, box: [315, 558, 135, 30], shows: '\alpha_1, \alpha_2, \alpha_3, \cdots'}, {pdf_page: 5, box: [280, 392, 170, 50], shows: '\sum e(m\alpha_k) = o(n)'}, {pdf_page: 5, box: [40, 570, 220, 50], shows: 'f(x) = \frac{a_0}{2} + (a_1 \cos 2\pi x'}]}
+  - {glyphs: "e / ε", rule: "Latin italic e (Knopp's intervals e_n, e_{n-1}) has a closed eye with a cross-bar; ε (Knopp's ε_n → 0) is a reversed-3 shape with two open bowls and no bar", latex: 'e, \varepsilon', reference_pdf_pages: [136], settled: true, crops: [{pdf_page: 136, box: [285, 428, 44, 26], shows: 'e_{n-1}'}, {pdf_page: 136, box: [400, 598, 190, 28], shows: 'D(a_n, x_2) = 1 - \varepsilon_n'}]}
+  - {glyphs: "x / ϰ", rule: "Italic x (Ludwig's variable x) has two crossing strokes with curled ends; the index ϰ (Ludwig's κ = 1, 2, ... r) is smaller and stands upright, the arms open and not crossing. Use the varkappa form throughout Ludwig's article. In tiny subscripts the two are hard to tell apart; decide by the range: an index running 1, 2, ... r is ϰ", latex: 'x, \varkappa', reference_pdf_pages: [52], settled: true, crops: [{pdf_page: 52, box: [213, 628, 60, 30], shows: 'x \text{ und } y'}, {pdf_page: 52, box: [640, 633, 210, 28], shows: '(c_\varkappa, d_\varkappa)\ (\varkappa = 1, 2, \cdots r)'}]}
+  - {glyphs: "Fraktur 𝔭 / 𝔓 (Bauer)", rule: "Prime ideals: small Fraktur 𝔭 for the prime of the ground field and its factors 𝔭'_i, 𝔭''_i; capital Fraktur 𝔓_i for the prime ideals of the compositum. Not to be read as Latin p, P", latex: '\mathfrak{p}, \mathfrak{P}', reference_pdf_pages: [47], settled: true, crops: [{pdf_page: 47, box: [295, 566, 160, 32], shows: '\mathfrak{p} = (\mathfrak{p}_1'' \mathfrak{p}_2'' \cdots \mathfrak{p}_{e_1}'')^{g_1}'}, {pdf_page: 47, box: [300, 676, 240, 28], shows: '\mathfrak{p} = (\mathfrak{P}_1 \mathfrak{P}_2 \cdots \mathfrak{P}_e)^g'}]}
+  - {glyphs: "Fraktur 𝔊 / ℌ / 𝔎 (Bauer)", rule: "In Bauer's first paper (PDF 44-46) the Galois group 𝔊, the decomposition groups ℌ, ℌ_i and the subgroups 𝔎, 𝔎_1, 𝔎_2 are Fraktur capitals; 𝔊 is easily taken for 𝔖 and ℌ for 𝔥, but here they are G, H, K. Keep them apart from the Latin italic G (the Galois field and the group element in G𝔎G^{-1}) and from the invariant subgroup J, which is Latin italic J, not Fraktur (PDF 45)", latex: '\mathfrak{G}, \mathfrak{H}, \mathfrak{K}', reference_pdf_pages: [44, 45], settled: true, crops: [{pdf_page: 44, box: [340, 758, 215, 30], shows: '\mathfrak{G} = \mathfrak{H} R_1 \mathfrak{K} + \mathfrak{H} R_2 \mathfrak{K} + \cdots'}, {pdf_page: 45, box: [325, 772, 80, 28], shows: 'G \mathfrak{K}_2 G^{-1}'}]}
+  - {glyphs: "Fraktur 𝔖 / 𝔇 (Hausdorff)", rule: "Bold Fraktur S and D are Hausdorff's operators for countable sum and intersection; write them as mathfrak S and D (bold Fraktur in print)", latex: '\mathfrak{S}, \mathfrak{D}', reference_pdf_pages: [120], settled: true, crops: [{pdf_page: 120, box: [345, 460, 230, 36], shows: 'M_\sigma = \mathfrak{S}(M_1, M_2, M_3, \cdots)'}, {pdf_page: 120, box: [330, 535, 260, 40], shows: 'M_\delta = \mathfrak{D}(M_1, M_2, M_3, \cdots)'}]}
+  - {glyphs: "Fraktur 𝔞 (Weyl)", rule: "Weyl's arcs of the circle are Fraktur 𝔞 ('Teilbogen 𝔞', '|𝔞|·n'), distinct from Latin a and from α", latex: '\mathfrak{a}', reference_pdf_pages: [3], settled: true, crops: [{pdf_page: 3, box: [345, 698, 58, 28], shows: '|\mathfrak{a}| \cdot n'}]}
+  - {glyphs: "≠ (old form)", rule: "Not-equal is printed as an old form that looks like a plus sign with a heavy horizontal bar; a doubled bar cannot be seen even at 300 dpi. It is told from + only by context ('m + 0' makes no sense; 'm ≠ 0' for a non-zero integer, 'Dichtigkeit ≠ 0' on PDF 44); read it as ≠ wherever + would be meaningless", latex: '\neq', reference_pdf_pages: [5], settled: false, crops: [{pdf_page: 5, box: [365, 368, 60, 30], shows: 'm \neq 0'}]}
+  - {glyphs: "≡", rule: "Congruence is a three-bar ≡, clearly distinct from = at this resolution; 'mod.' keeps its full stop", latex: '\equiv', reference_pdf_pages: [47], settled: true, crops: [{pdf_page: 47, box: [295, 768, 200, 30], shows: 'g \equiv 0 \pmod{g_i}'}]}
+html_chunking: {level: 1, section_list: titled, reason: "a journal issue: one page per article"}
+figures:
+  - {entry: knopp-1916, pdf_page: 131, label: "Fig. 1", caption: "Line diagram: the interval e_{n-1} from x_0 to a_{n-1}, split into e_n, i_n (from a_n to b_n), e_n, with the hatched interval i_k to the left of x_0."}
+  - {entry: knopp-1916, pdf_page: 134, label: "Fig. 2", caption: "Schematic line diagram (so called in the text) of the intervals i_n, e_{n+p_n}, i_{n+p_n+1}, ... near the point x_2."}
+scan_problems:
+  - {pdf_page: 1, problem: "The front wrapper of the issue (it serves as the title page); not a numbered page."}
+  - {pdf_page: 2, problem: "Inside of the wrapper: a publisher's advertisement (Teubner, 'Mathematische Bibliothek' and others), printed dark and nearly unreadable; not part of any entry."}
+  - {pdf_page: 143, problem: "Black, empty frame (back wrapper or end of scan); no page content."}
+  - {pdf_page: 2, problem: "The issue's own table of contents (normally on the wrapper) is not in the scan; the article list was made from the article headings."}
+uncertain:
+  - {pdf_page: 52, what: "Ludwig's summation index: read as ϰ (varkappa) by context and the open, upright shape in the running text; in subscripts it is very small and could be taken for x."}
+  - {pdf_page: 5, what: "The old not-equal sign is too small to show its doubled bar clearly at 150 dpi; read as ≠ from the meaning (m ≠ 0)."}
+  - {pdf_page: 142, what: "The Mittag-Leffler prize notice is entered as an article; it could instead be left out as a notice."}
+  - {pdf_page: 99, what: "Mühlendyck's Fraktur vector letters were seen only on the contact sheet; the transcriber should read each one on the page."}
+summary: "Mathematische Annalen, Band 77, Heft 3 (issued 7 July 1916), printed pp. 313-452: nine research articles (Weyl, Bauer twice, v. Ludwig, Blumenthal, Mühlendyck, v. Sz. Nagy, Hausdorff, Knopp) and a one-page prize notice by Mittag-Leffler, ten entries in all. The scan is complete and clean from p. 313 to p. 452 with no missing pages; the wrapper is included but its contents list is not, and the only two figures are in Knopp's article."
