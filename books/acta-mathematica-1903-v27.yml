@@ -10,7 +10,9 @@ subjects: ["30", "14", "34"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1903 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1903 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: actamathematica27upps
@@ -19,7 +21,8 @@ scans:
     note: Mathematical Sciences - University of Toronto copy.
     quality: {gate: pass}
 survey: {done: true, issue: 478}
-status: scan-ready
+status: listed
+listed_on: "2026-12-27"
 contents:
   - id: painleve-1903
     kind: article
@@ -27,7 +30,7 @@ contents:
     authors:
       - "Paul Painlevé"
     pages: "1-54"
-    status: wanted
+    status: listed
   - id: liouville-1903
     kind: article
     title: "Sur une équation différentielle du premier ordre"
@@ -187,4 +190,14 @@ contents:
     title: "Fac-similé d'une lettre d'Abel"
     pages: "391"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/acta-mathematica-1903-v27
+    html: https://porism-library.org/acta-mathematica-1903-v27/
+    pdf: https://porism-library.org/acta-mathematica-1903-v27/acta-mathematica-1903-v27.pdf
+    made_with: worker
+    covers: [painleve-1903]
+    review:
+      tier: ai-reviewed
+      release: "559e02f"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"
