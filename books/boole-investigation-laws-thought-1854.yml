@@ -109,7 +109,7 @@ contents:
     number: "XIII"
     title: "Analysis of a portion of Dr. Samuel Clarke’s “Demonstration of the Being and Attributes of God,” and of a portion of the “Ethica Ordine Geometrico Demonstrata” of Spinoza"
     pages: "185-218"
-    status: wanted
+    status: listed
   - id: ch14
     kind: chapter
     number: "XIV"
@@ -121,13 +121,13 @@ contents:
     number: "XV"
     title: "The Aristotelian logic and its modern extensions, examined by the method of this treatise"
     pages: "226-242"
-    status: wanted
+    status: listed
   - id: ch16
     kind: chapter
     number: "XVI"
     title: "On the theory of probabilities"
     pages: "243-252"
-    status: wanted
+    status: listed
   - id: ch17
     kind: chapter
     number: "XVII"
@@ -173,9 +173,9 @@ editions:
     html: https://porism-library.org/boole-investigation-laws-thought-1854/
     pdf: https://porism-library.org/boole-investigation-laws-thought-1854/boole-investigation-laws-thought-1854.pdf
     made_with: worker
-    covers: [ch1, ch10, ch11, ch12, ch14]
+    covers: [ch1, ch10, ch11, ch12, ch13, ch14, ch15, ch16]
     review:
       tier: ai-reviewed
-      release: "25e2098"
+      release: "365aefa"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
