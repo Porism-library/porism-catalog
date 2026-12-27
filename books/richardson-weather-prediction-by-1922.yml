@@ -8,7 +8,9 @@ subjects: ["86", "65"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1922 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1922 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: weatherpredictio00richrich
@@ -17,7 +19,8 @@ scans:
     note: University of California Libraries copy.
     quality: {gate: pass}
 survey: {done: true, issue: 485}
-status: scan-ready
+status: listed
+listed_on: "2026-12-27"
 contents:
   - id: frontispiece
     kind: front-matter
@@ -44,7 +47,7 @@ contents:
     number: "I"
     title: "Summary"
     pages: "1-3"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
@@ -121,4 +124,14 @@ contents:
     title: "Index of subsidiary subjects"
     pages: "231-236"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/richardson-weather-prediction-by-1922
+    html: https://porism-library.org/richardson-weather-prediction-by-1922/
+    pdf: https://porism-library.org/richardson-weather-prediction-by-1922/richardson-weather-prediction-by-1922.pdf
+    made_with: worker
+    covers: [ch1]
+    review:
+      tier: ai-reviewed
+      release: "4ffccee"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"
