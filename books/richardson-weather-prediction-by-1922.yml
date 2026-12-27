@@ -107,7 +107,7 @@ contents:
     number: "XI"
     title: "Some remaining problems"
     pages: "217-222"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
@@ -129,7 +129,7 @@ editions:
     html: https://porism-library.org/richardson-weather-prediction-by-1922/
     pdf: https://porism-library.org/richardson-weather-prediction-by-1922/richardson-weather-prediction-by-1922.pdf
     made_with: worker
-    covers: [ch1, ch10]
+    covers: [ch1, ch10, ch11]
     review:
       tier: ai-reviewed
       release: "f0766c6"
