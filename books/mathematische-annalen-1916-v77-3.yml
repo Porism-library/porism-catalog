@@ -63,14 +63,14 @@ contents:
     authors:
       - "Otto Mühlendyck"
     pages: "404-415"
-    status: wanted
+    status: listed
   - id: sz-nagy-1916
     kind: article
     title: "Über die reellen Züge algebraischer ebener und Raum-Kurven"
     authors:
       - "Julius v. Sz. Nagy"
     pages: "416-429"
-    status: wanted
+    status: listed
   - id: hausdorff-1916
     kind: article
     title: "Die Mächtigkeit der Borelschen Mengen"
@@ -97,9 +97,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1916-v77-3/
     pdf: https://porism-library.org/mathematische-annalen-1916-v77-3/mathematische-annalen-1916-v77-3.pdf
     made_with: worker
-    covers: [weyl-1916, bauer-1916, bauer-1916-2, blumenthal-1916, hausdorff-1916, knopp-1916, mittag-leffler-1916]
+    covers: [weyl-1916, bauer-1916, bauer-1916-2, blumenthal-1916, muehlendyck-1916, sz-nagy-1916, hausdorff-1916, knopp-1916, mittag-leffler-1916]
     review:
       tier: ai-reviewed
-      release: "5184075"
+      release: "da063f2"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
