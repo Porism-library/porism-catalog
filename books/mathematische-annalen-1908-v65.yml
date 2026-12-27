@@ -17,7 +17,202 @@ scans:
     sha256: 50a0253ef1907b789eef59573157fcc0c77a1a1a16159e074d374d935cb6837b
     pages: 581
     note: Internet Archive copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 875}
 status: scan-ready
-contents: []
+contents:
+  - id: contents
+    kind: front-matter
+    title: "Inhalt des fünfundsechzigsten Bandes"
+    pages: "iii-iv"
+    status: wanted
+  - id: hertz-1908
+    kind: article
+    title: "Die Bewegung eines Elektrons unter dem Einflusse einer stets gleich gerichteten Kraft"
+    authors:
+      - "Paul Hertz"
+    pages: "1-86"
+    status: wanted
+  - id: herglotz-1908
+    kind: article
+    title: "Über die Integralgleichungen der Elektronentheorie"
+    authors:
+      - "G. Herglotz"
+    pages: "87-106"
+    status: wanted
+  - id: zermelo-1908
+    kind: article
+    title: "Neuer Beweis für die Möglichkeit einer Wohlordnung"
+    authors:
+      - "E. Zermelo"
+    pages: "107-128"
+    status: wanted
+  - id: loewy-1908
+    kind: article
+    title: "Die Rationalitätsgruppe einer linearen homogenen Differentialgleichung"
+    authors:
+      - "Alfred Loewy"
+    pages: "129-160"
+    status: wanted
+  - id: jacobsthal-1908
+    kind: article
+    title: "Berichtigung zu der Arbeit von E. Jacobsthal: Vertauschbarkeit transfiniter Ordnungstypen, Math. Ann. Bd. 64, S. 475-488"
+    authors:
+      - "E. Jacobsthal"
+    pages: "160"
+    status: wanted
+  - id: hoelder-1908
+    kind: article
+    title: "Die Zahlenskala auf der projektiven Geraden und die independente Geometrie dieser Geraden"
+    authors:
+      - "O. Hölder"
+    pages: "161-260"
+    status: wanted
+  - id: zermelo-1908-2
+    kind: article
+    title: "Untersuchungen über die Grundlagen der Mengenlehre. I"
+    authors:
+      - "E. Zermelo"
+    pages: "261-281"
+    status: wanted
+  - id: curtiss-1908
+    kind: article
+    title: "The Vanishing of the Wronskian and the Problem of Linear Dependence"
+    authors:
+      - "D. R. Curtiss"
+    pages: "282-298"
+    status: wanted
+  - id: meyer-1908
+    kind: article
+    title: "Über eine Konfiguration von geraden Linien im Raume"
+    authors:
+      - "Eugen Meyer"
+    pages: "299-309"
+    status: wanted
+  - id: timpe-1908
+    kind: article
+    title: "Über die Umkehrbarkeit der Differentiationsordnung"
+    authors:
+      - "A. Timpe"
+    pages: "310-312"
+    status: wanted
+  - id: landsberg-1908
+    kind: article
+    title: "Über die Krümmung in der Variationsrechnung"
+    authors:
+      - "Georg Landsberg"
+    pages: "313-349"
+    status: wanted
+  - id: bromwich-1908
+    kind: article
+    title: "On the limits of certain infinite series and integrals"
+    authors:
+      - "T. J. I'A. Bromwich"
+    pages: "350-369"
+    status: wanted
+  - id: schmidt-1908
+    kind: article
+    title: "Zur Theorie der linearen und nichtlinearen Integralgleichungen. III. Teil: Über die Auflösung der nichtlinearen Integralgleichung und die Verzweigung ihrer Lösungen"
+    authors:
+      - "Erhard Schmidt"
+    pages: "370-399"
+    status: wanted
+  - id: loeffler-1908
+    kind: article
+    title: "Zum Noetherschen Fundamentalsatz"
+    authors:
+      - "Eugen Löffler"
+    pages: "400-412"
+    status: wanted
+  - id: fejer-1908
+    kind: article
+    title: "Über die Wurzel vom kleinsten absoluten Betrage einer algebraischen Gleichung"
+    authors:
+      - "Leopold Fejér"
+    pages: "413-423"
+    status: wanted
+  - id: hurwitz-1908
+    kind: article
+    title: "Über die Darstellung der ganzen Zahlen als Summen von nten Potenzen ganzer Zahlen"
+    authors:
+      - "A. Hurwitz"
+    pages: "424-427"
+    status: wanted
+  - id: hurwitz-1908-2
+    kind: article
+    title: "Über die diophantische Gleichung x³y + y³z + z³x = 0"
+    authors:
+      - "A. Hurwitz"
+    pages: "428-430"
+    status: wanted
+  - id: schoenflies-1908
+    kind: article
+    title: "Bemerkung zu meinem zweiten Beitrag zur Theorie der Punktmengen"
+    authors:
+      - "A. Schoenflies"
+    pages: "431-432"
+    status: wanted
+  - id: vondermuehll-1908
+    kind: article
+    title: "Zum Andenken an Adolph Mayer (1839-1908)"
+    authors:
+      - "K. VonderMühll"
+    pages: "433-434"
+    status: wanted
+  - id: hausdorff-1908
+    kind: article
+    title: "Grundzüge einer Theorie der geordneten Mengen"
+    authors:
+      - "F. Hausdorff"
+    pages: "435-505"
+    status: wanted
+  - id: jourdain-1908
+    kind: article
+    title: "The Multiplication of Alephs"
+    authors:
+      - "Philip E. B. Jourdain"
+    pages: "506-512"
+    status: wanted
+  - id: jourdain-1908-2
+    kind: article
+    title: "On those Principles of Mechanics which depend upon Processes of Variation"
+    authors:
+      - "Philip E. B. Jourdain"
+    pages: "513-527"
+    status: wanted
+  - id: kowalewski-1908
+    kind: article
+    title: "Eine neue partikuläre Lösung der Differentialgleichungen der Bewegung eines schweren starren Körpers um einen festen Punkt"
+    authors:
+      - "Nicolaus Kowalewski"
+    pages: "528-537"
+    status: wanted
+  - id: staeckel-1908
+    kind: article
+    title: "Ausgezeichnete Bewegungen des schweren unsymmetrischen Kreisels"
+    authors:
+      - "Paul Stäckel"
+    pages: "538-555"
+    status: wanted
+  - id: bohl-1908
+    kind: article
+    title: "Zur Theorie der trinomischen Gleichungen"
+    authors:
+      - "P. Bohl"
+    pages: "556-566"
+    status: wanted
+  - id: pasch-1908
+    kind: article
+    title: "Über binäre bilineare Formen"
+    authors:
+      - "M. Pasch"
+    pages: "567-569"
+    status: wanted
+  - id: mason-1908
+    kind: article
+    title: "On the linear differential equation of hyperbolic type"
+    authors:
+      - "Max Mason"
+    pages: "570-575"
+    status: wanted
 editions: []
