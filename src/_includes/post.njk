@@ -6,6 +6,11 @@ layout: base.njk
   <p class="crumbs"><a href="{{ '/blog/' | url }}">Blog</a></p>
   <h1>{{ title }}</h1>
   <p class="post-meta">{{ author }} · <time datetime="{{ page.date | day }}">{{ page.date | longDate }}</time>{% if draft %} · <strong>Draft</strong>{% endif %}</p>
-  {{ html | safe }}
+  {%- set parts = html.split("<!-- proofreading animation -->") %}
+  {{ parts[0] | safe }}
+  {%- if parts.length > 1 %}
+  {% include "proofread.njk" %}
+  {{ parts[1] | safe }}
+  {%- endif %}
 </article>
 {% if html | hasMath %}<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>{% endif %}
