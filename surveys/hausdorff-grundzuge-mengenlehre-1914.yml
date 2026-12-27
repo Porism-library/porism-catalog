@@ -1,0 +1,234 @@
+book_id: hausdorff-grundzuge-mengenlehre-1914
+surveyed: '2026-12-27T03:27:53Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.02
+  tokens:
+  minutes: 10.1
+scan:
+  provider: internet-archive
+  provider_id: grundzgedermen00hausuoft
+  file: grundzgedermen00hausuoft.pdf
+  sha256: edcb3e81c2cf044e2fe20961769d472e61df170b539421cff94b9570a694ffe1
+  bytes: 30481656
+  url: https://archive.org/download/grundzgedermen00hausuoft/grundzgedermen00hausuoft.pdf
+ocr:
+  prose_pages: 480
+  median_prose_confidence: 94.6
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 475 of 484
+    page_numbers_not_found:
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 13
+      - 14
+      - 463
+      - 488
+    conventions: 10
+    conventions_unsettled: 2
+    html_chunking: 2
+    entries: 13
+    figures: 53
+    uncertain: 7
+  warnings:
+    - 'contents[5] (ch5): its title is not found near the top of PDF page 115 in the OCR text (match 0.69); check the start page'
+    - PDF pages 13-14 between preface and ch1 belong to no entry
+pdf_pages: 496
+title_page: 7
+contents_pages: [13, 14]
+page_map:            # PDF 1-6 (cover, endpapers, blank leaves) and 491-496 (blank leaves, library pocket, cover) belong to no segment
+  - {pdf_first: 7, pdf_last: 14, printed_first: "I", style: roman}
+  - {pdf_first: 15, pdf_last: 490, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Vorwort"
+    pages: "V-VI"
+    pdf_pages: "11-12"
+    note: "Signed Greifswald, 15. März 1914, Felix Hausdorff. The leaves before it are the title page (I, PDF 7), its verso (II, PDF 8, printer's line), the dedication to Georg Cantor (III, PDF 9) and a blank (IV, PDF 10); the contents (Inhalt) follow on VII-VIII (PDF 13-14). Only VI and VIII carry printed numbers."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Mengen und ihre Verknüpfungen: Summe, Durchschnitt, Differenz"
+    pages: "1-31"
+    pdf_pages: "15-45"
+    note: "Heading 'Erstes Kapitel.' Ends at the foot of p. 31 (PDF 45), with a footnote; Chapter II begins on a new page. §§ 1-11."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Mengen und ihre Verknüpfungen: Funktion, Produkt, Potenz"
+    pages: "32-45"
+    pdf_pages: "46-59"
+    note: "Heading 'Zweites Kapitel.' begins at the top of a new page, p. 32 (PDF 46); ends on p. 45 (PDF 59), where Chapter III begins mid-page. §§ 1-4."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Kardinalzahlen oder Mächtigkeiten"
+    pages: "45-69"
+    pdf_pages: "59-83"
+    note: "Heading 'Drittes Kapitel.' begins mid-page on p. 45; ends at the top of p. 69 (PDF 83), where Chapter IV begins. §§ 1-5."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Geordnete Mengen. Ordnungstypen"
+    pages: "69-101"
+    pdf_pages: "83-115"
+    note: "Heading 'Viertes Kapitel.' begins mid-page on p. 69; ends on p. 101 (PDF 115), where Chapter V begins mid-page. §§ 1-7."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Wohlgeordnete Mengen. Ordnungszahlen"
+    pages: "101-139"
+    pdf_pages: "115-153"
+    note: "Heading 'Fünftes Kapitel.' begins mid-page on p. 101; ends at the top of p. 139 (PDF 153), where Chapter VI begins. §§ 1-7."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Beziehungen zwischen geordneten und wohlgeordneten Mengen"
+    pages: "139-209"
+    pdf_pages: "153-223"
+    note: "Heading 'Sechstes Kapitel.' begins mid-page on p. 139; ends at the top of p. 209 (PDF 223), where Chapter VII begins. §§ 1-11."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Punktmengen in allgemeinen Räumen"
+    pages: "209-260"
+    pdf_pages: "223-274"
+    note: "Heading 'Siebentes Kapitel.' begins mid-page on p. 209; ends at the top of p. 260 (PDF 274), where Chapter VIII begins. §§ 1-9."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Punktmengen in speziellen Räumen"
+    pages: "260-358"
+    pdf_pages: "274-372"
+    note: "Heading 'Achtes Kapitel.' begins mid-page on p. 260; ends at the top of p. 358 (PDF 372), where Chapter IX begins. §§ 1-11. Holds most of the figures (Figs. 9-40)."
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Abbildungen oder Funktionen"
+    pages: "358-399"
+    pdf_pages: "372-413"
+    note: "Heading 'Neuntes Kapitel.' begins mid-page on p. 358; ends at the top of p. 399 (PDF 413), where Chapter X begins. §§ 1-6."
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Inhalte von Punktmengen"
+    pages: "399-448"
+    pdf_pages: "413-462"
+    note: "Heading 'Zehntes Kapitel.' begins mid-page on p. 399; ends on p. 448 (PDF 462), a part page. §§ 1-6."
+  - id: appendix
+    kind: appendix
+    title: "Nachträge und Anmerkungen"
+    pages: "449-473"
+    pdf_pages: "463-487"
+    note: "Heading 'Anhang. Nachträge und Anmerkungen.' on a new page. Notes and sources grouped by chapter ('Erstes Kapitel.' ... 'Zehntes Kapitel.') and then by §, each note keyed to a page of the text ('S. 1.', 'S. 32.' ...)."
+  - id: index
+    kind: front-matter
+    title: "Register"
+    pages: "474-476"
+    pdf_pages: "488-490"
+    note: "Subject index in two columns, '(Verweisung auf Seitenzahlen.)'. The heading page carries no printed number; 475 and 476 are printed. Kind front-matter because the schema has no back-matter kind; it is the book's index."
+notation:
+  - "German (Leipzig 1914), spelling of the time: daß, muß, läßt, ß throughout; 'resp.', 'd. h.', 'z. B.', 'u. dgl.', 'vgl.'. Spaced-out (gesperrt) type marks defined terms and stated theorems (e.g. 'Komplement', 'Dualitätsprinzip', PDF 18, 22); render it as emphasis or as a defined term."
+  - "Sections are '§ 1.', '§ 2.', ... restarting in every chapter; headings are centred bold '§ n. Title.' Cross-references cite chapter and section in words or abbreviations: '(Kap. III, § 9)', 'in § 4', 'vgl. Kap. VII, § 3'. Page references use 'S.' ('S. 18', 'S. 107'), referring to the book's printed pages."
+  - "Running heads: verso 'n  Kap. I. Title of chapter.'; recto '§ n. Title of section.  n'. Signature marks at foot ('Hausdorff, Mengenlehre.', '1*', '2' ...) are not text."
+  - "Theorems are numbered by roman numerals within a section, in spaced type, sometimes with a bold name in parentheses: 'I. Jede unendliche Mächtigkeit ...', 'Satz I (Äquivalenzsatz)', 'II (Satz von Borel).' Axioms of neighbourhoods are lettered (A)-(D) on PDF 227; metric axioms (α) (β) (γ) on PDF 225."
+  - "Displayed equations are numbered (1), (2), ... at the left margin, restarting in each section; occasionally with primes or letters ((12'), (α)). Footnotes are numbered 1, 2, ... restarting on each page."
+  - "Sets are italic capitals (A, B, M, X_i); elements italic lower case (a, b, x). Systems of sets and special sets are Fraktur capitals (𝔐, 𝔛, 𝔜, 𝔅, 𝔄, 𝔊 ...). Sum and intersection of sets are Fraktur 𝔖 (Summe) and 𝔇 (Durchschnitt), with the index set below: '\\mathfrak{S}_i A_i', '\\mathfrak{D}(A, B)' (PDF 19-20, 40). Disjoint sum is A + B, Σ A_i (Greek Σ, explicitly 'statt des deutschen 𝔖', PDF 20); difference B − A; complement written with a bar or as M − A. Null set is 0 ('Nullmenge')."
+  - "Hausdorff's set-inclusion signs ≦ ≧ (A ⊆ B) and proper < > (A ⊂ B) are deliberately different from the ordinary order signs (PDF 17-18). Write \\subseteq \\supseteq \\subset \\supset for inclusion between sets, \\leqq \\geqq < > for numbers, order types, ordinals and the order of elements (see conventions)."
+  - "Cardinal numbers are Fraktur small letters 𝔞, 𝔟, 𝔠 (\\mathfrak{a} ...), PDF 61 ff.; ℵ (\\aleph) with subscripts ℵ_0, ℵ_1, ℵ_α, 'Alef'; the continuum 2^{ℵ_0} is written ℵ (aleph without subscript, 'die Mächtigkeit ℵ des Kontinuums', PDF 77). Order types and ordinals are Greek (α, β, ξ, η, ω, ω_1, η for the type of the rationals, λ for the reals); ω* and α* for inverse types."
+  - "Set limits are 'Lim', 'Lim sup', 'Lim inf' with capital L (\\operatorname{Lim}); number limits 'lim', 'lim sup', 'lim inf', 'max', 'min'. Ordered sets of indexed elements are written with braces {a_0, a_1, ...}; complexes (sequences, tuples) with brackets or parentheses, e.g. (a, b), [x_1, x_2, ...]."
+  - "Point-set notation (Kap. VII-VIII): U_x for a neighbourhood of x; subscripts on a set's letter name the kinds of its points (A_α, A_β, A_γ for the 'α-, β-, γ-Punkte'; other subscript letters for inner points and boundary, PDF 229, to be read off the image; doubled subscripts for iteration); distance written as a bar over two letters, \\overline{xy} (PDF 225, 228); G for Gebiete, F for abgeschlossene Mengen, F_σ / G_δ written with Greek subscripts σ, δ."
+  - "The relation sign ⋚ (less, equal, greater stacked) occurs, e.g. 'a_ξ ⋚ a_η für ξ ⋚ η' (PDF 118): \\lesseqgtr; also ⋛ \\gtreqless."
+  - "Decimal fractions use the German decimal comma ('0,4999...', PDF 68, 77): write 0{,}4999 in LaTeX. Multiplication of ordinals and cardinals by juxtaposition or a centred dot."
+conventions:
+  - {glyphs: "set inclusion ⊂ / order <", rule: "The set-inclusion sign is flatter and wider with a rounded vertex (like a squashed ⊂); the ordinary order sign < has straight arms meeting in a sharp point. Hausdorff says (PDF 17) the set signs only resemble < > and are to be kept distinct. Write the set sign \\subset / \\supset, and the order sign < / >. Context agrees: the set sign stands between sets, the order sign between numbers, types or elements of an ordered set.", latex: '\subset, \supset; <, >', reference_pdf_pages: [17, 18, 84], settled: true, crops: [{pdf_page: 18, box: [245, 502, 205, 30], shows: 'A \subset B \text{ oder } B \supset A'}, {pdf_page: 84, box: [235, 258, 230, 30], shows: 'a < b \text{ oder } b > a'}, {pdf_page: 17, box: [355, 648, 60, 24], shows: '\subset \ \supset'}]}
+  - {glyphs: "set inclusion ⊆ / ≦", rule: "With the double bar under it, the set sign (A ≦ B, 'A ist Teilmenge von B') cannot be told from the numeric ≦ at 150 dpi: both show an angle over two bars. Decide by meaning: between sets write \\subseteq / \\supseteq; between numbers, order types, ordinals or elements of an ordered set write \\leqq / \\geqq (double bar, as printed). A reviewer should confirm that the double-barred set sign is really a separate glyph.", latex: '\subseteq, \supseteq; \leqq, \geqq', reference_pdf_pages: [17, 40], settled: false, crops: [{pdf_page: 17, box: [226, 626, 214, 26], shows: 'A \subseteq B \text{ oder } B \supseteq A'}, {pdf_page: 40, box: [210, 1050, 300, 30], shows: 'Y \subseteq \operatorname{Lim\,inf} X_i \subseteq \operatorname{Lim\,inf} \mathfrak{X}_i \subseteq \mathfrak{Y}'}, {pdf_page: 40, box: [230, 446, 70, 32], shows: 'u \leqq x_i'}]}
+  - {glyphs: "a / α", rule: "Italic a has a straight right stem and leans; α is rounder, nearly upright, with the right side open and a small tail ending to the right. α is an ordinal or order type, a an element.", latex: 'a, \alpha', reference_pdf_pages: [118], settled: true, crops: [{pdf_page: 118, box: [336, 712, 68, 28], shows: '\xi (< \alpha)'}, {pdf_page: 118, box: [96, 738, 26, 30], shows: 'a_\xi'}]}
+  - {glyphs: "o / σ", rule: "σ has a horizontal tail out to the upper right; o (and the digit 0) is a closed oval with no tail.", latex: 'o, \sigma', reference_pdf_pages: [37], settled: true, crops: [{pdf_page: 37, box: [170, 205, 200, 32], shows: '\sigma\text{-Systeme und }\delta\text{-Systeme}'}]}
+  - {glyphs: "w / ω", rule: "ω is round with two bowls and no serifs, sitting on the line like a wide w with curved strokes; it is always the ordinal ω (also ω_1, ω_α, ω*). Lower-case italic w is not used as a variable in the passages seen; capital italic W is the set W(α).", latex: 'w, \omega', reference_pdf_pages: [118], settled: true, crops: [{pdf_page: 118, box: [245, 886, 55, 28], shows: 'W(\omega)'}]}
+  - {glyphs: "Fraktur small letters (cardinals)", rule: "Cardinal numbers are Fraktur 𝔞, 𝔟, 𝔠, 𝔡 ..., heavier and more angular than italic a, b. Write \\mathfrak{a}, \\mathfrak{b}. Not to be read as italic letters.", latex: '\mathfrak{a}, \mathfrak{b}, \mathfrak{c}', reference_pdf_pages: [61], settled: true, crops: [{pdf_page: 61, box: [136, 188, 60, 30], shows: '\mathfrak{a} = \mathfrak{b}'}]}
+  - {glyphs: "Fraktur capitals 𝔖 𝔇 𝔛 𝔜", rule: "Sum and intersection are Fraktur 𝔖 and 𝔇; systems and limit sets use Fraktur 𝔛, 𝔜, 𝔐, 𝔅 ... Write \\mathfrak{S}, \\mathfrak{D}, \\mathfrak{X}, \\mathfrak{Y}. The plain Greek Σ is used only for a sum of disjoint sets and for numeric sums.", latex: '\mathfrak{S}, \mathfrak{D}, \mathfrak{X}, \mathfrak{Y}', reference_pdf_pages: [40, 20], settled: true, crops: [{pdf_page: 40, box: [158, 918, 402, 30], shows: 'Y_i \subseteq \mathfrak{D}(X_i, X_{i+1}, \dots) \subseteq \mathfrak{D}(\mathfrak{X}_i, \mathfrak{X}_{i+1}, \dots) = \mathfrak{Y}_i'}]}
+  - {glyphs: "⋚ (stacked less-equal-greater)", rule: "A three-line sign: < over = over >, meaning 'according as less, equal or greater'. Write \\lesseqgtr (and \\gtreqless for the inverted form).", latex: '\lesseqgtr', reference_pdf_pages: [118], settled: false, crops: [{pdf_page: 118, box: [408, 764, 220, 30], shows: '(a_\xi \lesseqgtr a_\eta \text{ für } \xi \lesseqgtr \eta)'}]}
+  - {glyphs: "η / n", rule: "η (order type of the rationals) has a long descender on its right stroke below the baseline; italic n (a finite type or natural number) sits entirely on the baseline. Both occur side by side in 'η = η + η = η2 = ηn' (PDF 114). The OCR reads η as n throughout; always read from the image.", latex: '\eta, n', reference_pdf_pages: [114, 118], settled: true, crops: [{pdf_page: 114, box: [245, 428, 225, 30], shows: '\eta = \eta + \eta = \eta 2 = \eta n'}]}
+  - {glyphs: "ℵ (aleph)", rule: "Hebrew aleph, 'Alef', for infinite cardinals: ℵ_0, ℵ_1, ℵ_α, 2^{ℵ_0}; ℵ without subscript is the power of the continuum. Write \\aleph.", latex: '\aleph_0', reference_pdf_pages: [13, 73], settled: true, crops: [{pdf_page: 13, box: [200, 770, 150, 40], shows: '\aleph_0,\ 2^{\aleph_0},\ 2^{2^{\aleph_0}}'}]}
+html_chunking: {level: 2, reason: "ten long chapters (14-98 pages) divided into titled §§ of about 3-15 pages; one page per section reads best"}
+figures:
+  # No figure carries a caption: each is labelled "Fig. n." only. Where several share a page they are side by side or in rows.
+  - {entry: ch1, pdf_page: 19, label: "Fig. 1", caption: ""}
+  - {entry: ch1, pdf_page: 41, label: "Fig. 2", caption: ""}
+  - {entry: ch3, pdf_page: 63, label: "Fig. 3", caption: ""}
+  - {entry: ch7, pdf_page: 253, label: "Fig. 4", caption: ""}
+  - {entry: ch7, pdf_page: 261, label: "Fig. 5", caption: ""}
+  - {entry: ch7, pdf_page: 263, label: "Fig. 6", caption: ""}
+  - {entry: ch7, pdf_page: 267, label: "Fig. 7", caption: ""}
+  - {entry: ch7, pdf_page: 269, label: "Fig. 8", caption: ""}
+  - {entry: ch8, pdf_page: 292, label: "Fig. 9", caption: ""}
+  - {entry: ch8, pdf_page: 311, label: "Fig. 10", caption: ""}
+  - {entry: ch8, pdf_page: 336, label: "Fig. 11", caption: ""}
+  - {entry: ch8, pdf_page: 340, label: "Fig. 12", caption: ""}
+  - {entry: ch8, pdf_page: 351, label: "Fig. 13", caption: ""}
+  - {entry: ch8, pdf_page: 351, label: "Fig. 14", caption: ""}
+  - {entry: ch8, pdf_page: 351, label: "Fig. 15", caption: ""}
+  - {entry: ch8, pdf_page: 352, label: "Fig. 16", caption: ""}
+  - {entry: ch8, pdf_page: 352, label: "Fig. 17", caption: ""}
+  - {entry: ch8, pdf_page: 353, label: "Fig. 18", caption: ""}
+  - {entry: ch8, pdf_page: 354, label: "Fig. 19", caption: ""}
+  - {entry: ch8, pdf_page: 354, label: "Fig. 20", caption: ""}
+  - {entry: ch8, pdf_page: 355, label: "Fig. 21", caption: ""}
+  - {entry: ch8, pdf_page: 355, label: "Fig. 22", caption: ""}
+  - {entry: ch8, pdf_page: 355, label: "Fig. 23", caption: ""}
+  - {entry: ch8, pdf_page: 355, label: "Fig. 24", caption: ""}
+  - {entry: ch8, pdf_page: 355, label: "Fig. 25", caption: ""}
+  - {entry: ch8, pdf_page: 355, label: "Fig. 26", caption: ""}
+  - {entry: ch8, pdf_page: 355, label: "Fig. 27", caption: ""}
+  - {entry: ch8, pdf_page: 357, label: "Fig. 28", caption: ""}
+  - {entry: ch8, pdf_page: 359, label: "Fig. 29", caption: ""}
+  - {entry: ch8, pdf_page: 361, label: "Fig. 30", caption: ""}
+  - {entry: ch8, pdf_page: 362, label: "Fig. 31", caption: ""}
+  - {entry: ch8, pdf_page: 363, label: "Fig. 32", caption: ""}
+  - {entry: ch8, pdf_page: 365, label: "Fig. 33", caption: ""}
+  - {entry: ch8, pdf_page: 366, label: "Fig. 34", caption: ""}
+  - {entry: ch8, pdf_page: 366, label: "Fig. 35", caption: ""}
+  - {entry: ch8, pdf_page: 368, label: "Fig. 36", caption: ""}
+  - {entry: ch8, pdf_page: 368, label: "Fig. 37", caption: ""}
+  - {entry: ch8, pdf_page: 370, label: "Fig. 38", caption: ""}
+  - {entry: ch8, pdf_page: 370, label: "Fig. 39", caption: ""}
+  - {entry: ch8, pdf_page: 371, label: "Fig. 40", caption: ""}
+  - {entry: ch9, pdf_page: 384, label: "Fig. 41", caption: ""}
+  - {entry: ch9, pdf_page: 384, label: "Fig. 42", caption: ""}
+  - {entry: ch9, pdf_page: 384, label: "Fig. 43", caption: ""}
+  - {entry: ch9, pdf_page: 384, label: "Fig. 44", caption: ""}
+  - {entry: ch9, pdf_page: 384, label: "Fig. 45", caption: ""}
+  - {entry: ch9, pdf_page: 384, label: "Fig. 46", caption: ""}
+  - {entry: ch9, pdf_page: 387, label: "Fig. 47", caption: ""}
+  - {entry: ch9, pdf_page: 388, label: "Fig. 48", caption: ""}
+  - {entry: ch9, pdf_page: 388, label: "Fig. 49", caption: ""}
+  - {entry: ch9, pdf_page: 388, label: "Fig. 50", caption: ""}
+  - {entry: ch9, pdf_page: 388, label: "Fig. 51", caption: ""}
+  - {entry: ch9, pdf_page: 393, label: "Fig. 52", caption: ""}
+  - {entry: ch10, pdf_page: 449, label: "Fig. 53", caption: ""}
+scan_problems:
+  - {pdf_page: 95, problem: "Page washed out and yellow, low contrast (printed p. 81); legible but faint."}
+  - {pdf_page: 413, problem: "Page washed out and yellow, low contrast (printed p. 399, opening of Chapter X)."}
+  - {pdf_page: 7, problem: "Library marks on the title page (handwritten numbers, stamp); PDF 8 has the call number QA 248 H38 written on the verso."}
+  - {pdf_page: 15, problem: "OCR drops the first letters of lines on many recto pages (gutter shadow), e.g. PDF 15, 23, 41; the page images are complete."}
+  - {pdf_page: 13, problem: "OCR of the contents (PDF 13-14) is badly garbled by the dot leaders; read it from the image."}
+uncertain:
+  - {pdf_page: 17, what: "Whether the double-barred set-inclusion sign (A ≦ B) is a different glyph from the numeric ≦; at 150 dpi they look alike. Rule given by meaning; flagged settled: false."}
+  - {pdf_page: 488, what: "The Register heading page shows no printed page number; 474 is taken from the contents and from 475 on the next page."}
+  - {pdf_page: 7, what: "The front matter has no half-title in this copy; the title page is counted as I so that the Vorwort falls on V and VI, which matches the printed VI (PDF 12) and VIII (PDF 14)."}
+  - {pdf_page: 355, what: "Figures were placed from contact sheets; on the crowded pages (PDF 351, 355, 384, 388) the assignment of each number to a drawing should be read off the page image by the figures job. The title page announces 53 figures and 53 labels were found."}
+  - {pdf_page: 118, what: "The sign in '(a_ξ ⋚ a_η für ξ ⋚ η)' shows at 300 dpi as an angle with two slanted strokes under it; no separate lower > can be made out, so ⋚ cannot be told from a slanted ≦ by shape. ⋚ is kept as the more likely reading; a person should check it against a sharper copy or another edition."}
+  - {pdf_page: 40, what: "The census has no rule for the Fraktur capital look-alikes 𝔖/𝔊, 𝔅/𝔙, 𝔐/𝔑; none of these pairs was compared on the page. The figures or transcription jobs should read them from the image and add a rule if they meet one."}
+  - {pdf_page: 118, what: "The pairs v / ν, u / υ, x / χ, k / κ and ε / ∈ were not checked separately; no ∈ sign was seen (membership is written in words), and the census covers only the pairs found."}
+summary: "Felix Hausdorff, Grundzüge der Mengenlehre (Leipzig: Veit & Comp., 1914), viii + 476 pages with 53 figures: preface, ten chapters, an appendix of notes and sources, and an index, 13 entries. Chapters III-X begin mid-page, so the previous chapter's last PDF page is their first; Chapter II begins on a new page (PDF 46). The scan is complete and in order (cover and blank leaves at both ends), clear apart from two faded pages (PDF 95, 413)."

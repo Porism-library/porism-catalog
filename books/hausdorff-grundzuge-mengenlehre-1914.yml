@@ -15,7 +15,83 @@ scans:
     sha256: edcb3e81c2cf044e2fe20961769d472e61df170b539421cff94b9570a694ffe1
     pages: 496
     note: Gerstein - University of Toronto copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 273}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Vorwort"
+    pages: "V-VI"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Mengen und ihre Verknüpfungen: Summe, Durchschnitt, Differenz"
+    pages: "1-31"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Mengen und ihre Verknüpfungen: Funktion, Produkt, Potenz"
+    pages: "32-45"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Kardinalzahlen oder Mächtigkeiten"
+    pages: "45-69"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Geordnete Mengen. Ordnungstypen"
+    pages: "69-101"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Wohlgeordnete Mengen. Ordnungszahlen"
+    pages: "101-139"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Beziehungen zwischen geordneten und wohlgeordneten Mengen"
+    pages: "139-209"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Punktmengen in allgemeinen Räumen"
+    pages: "209-260"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Punktmengen in speziellen Räumen"
+    pages: "260-358"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Abbildungen oder Funktionen"
+    pages: "358-399"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Inhalte von Punktmengen"
+    pages: "399-448"
+    status: wanted
+  - id: appendix
+    kind: appendix
+    title: "Nachträge und Anmerkungen"
+    pages: "449-473"
+    status: wanted
+  - id: index
+    kind: front-matter
+    title: "Register"
+    pages: "474-476"
+    status: wanted
 editions: []
