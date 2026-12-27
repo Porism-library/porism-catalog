@@ -231,7 +231,7 @@ contents:
     authors:
       - "Emanuel Beke"
     pages: "557-560"
-    status: wanted
+    status: listed
   - id: taber-1895
     kind: article
     title: "On the Automorphic Linear Transformation of an Alternate Bilinear Form"
@@ -258,9 +258,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1895-v46/
     pdf: https://porism-library.org/mathematische-annalen-1895-v46/mathematische-annalen-1895-v46.pdf
     made_with: worker
-    covers: [weber-1895]
+    covers: [weber-1895, beke-1895]
     review:
       tier: ai-reviewed
-      release: "733440f"
+      release: "015994c"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
