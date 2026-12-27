@@ -56,6 +56,15 @@ Merging a post publishes it. A post with `draft: true` stays off the site, and o
 build on or after its day (UTC); both can be read in this public repository meanwhile. `npm run serve` shows them. The Blog
 link in the navigation appears with the first published post. `npm run validate` checks every post (`scripts/blog.mjs`).
 
+## Docs
+
+A guide is one Markdown file in `src/docs/`; the file's name gives its address, `/docs/short-title/`. It starts with a
+`title`, a one-sentence `summary` and an `order`, its place in the list at `/docs/`. Links and math work as in a post, and a
+guide can also show values the site knows, such as `{{ worker.tag }}`. A guide with `draft: true` stays off the site
+(`npm run serve` shows it), links to it from other guides become plain text, and the Docs link in the navigation appears with
+the first published guide. A question still open stands in a box, `<div class="to-decide">`; `npm run validate` refuses to
+publish a guide that has one (`scripts/docs.mjs`).
+
 ## Requests, jobs and claims
 
 People request volumes with the issue form. To take one on, a maintainer labels the request `accepted`. The *Accept a

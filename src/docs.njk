@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: Docs
+description: Guides for people who lend their AI to Porism, proofread its editions, or read them.
+permalink: /docs/
+---
+<h1>Docs</h1>
+<p class="lede">Guides for people who help {{ catalog.site.name }} and people who read its editions. The <a href="{{ '/contribute/' | url }}">Contribute page</a> has the short version.</p>
+{% if collections.docs.length %}
+<ul class="post-list">
+  {% for doc in collections.docs %}
+  <li>
+    <h2><a href="{{ doc.url | url }}">{{ doc.data.title }}</a></h2>
+    {% if doc.data.draft %}<p class="post-meta"><strong>Draft</strong></p>{% endif %}
+    <p>{{ doc.data.summary }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No guides yet.</p>
+{% endif %}
