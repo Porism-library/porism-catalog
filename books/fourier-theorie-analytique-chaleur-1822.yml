@@ -15,7 +15,77 @@ scans:
     sha256: 0b14e040101e2fcc47400440527e92b816c41edc007bda8c6bc5587dbd12d81d
     pages: 680
     note: Fisher - University of Toronto copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 479}
 status: scan-ready
-contents: []
+contents:
+  - id: discours
+    kind: front-matter
+    title: "Discours préliminaire"
+    pages: "i-xxii"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Introduction"
+    pages: "1-98"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Équations du mouvement de la chaleur"
+    pages: "99-158"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Propagation de la chaleur dans un solide rectangulaire infini"
+    pages: "159-265"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Du mouvement linéaire et varié de la chaleur dans une armille"
+    pages: "266-339"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "De la propagation de la chaleur dans une sphère solide"
+    pages: "340-368"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Du mouvement de la chaleur dans un cylindre solide"
+    pages: "369-394"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Propagation de la chaleur dans un prisme rectangulaire"
+    pages: "395-410"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Du mouvement de la chaleur dans un cube solide"
+    pages: "411-424"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "De la diffusion de la chaleur"
+    pages: "425-601"
+    status: wanted
+  - id: table
+    kind: appendix
+    title: "Table des matières contenues dans cet ouvrage"
+    pages: "602-637"
+    status: wanted
+  - id: errata
+    kind: appendix
+    title: "Errata"
+    pages: "638-639"
+    status: wanted
 editions: []

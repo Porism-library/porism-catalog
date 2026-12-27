@@ -1,0 +1,224 @@
+book_id: fourier-theorie-analytique-chaleur-1822
+surveyed: '2026-12-27T06:13:57Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 2
+  cost_usd: 4.2
+  tokens:
+  minutes: 14.7
+scan:
+  provider: internet-archive
+  provider_id: thorieanalytiq00four
+  file: thorieanalytiq00four.pdf
+  sha256: 0b14e040101e2fcc47400440527e92b816c41edc007bda8c6bc5587dbd12d81d
+  bytes: 27144545
+  url: https://archive.org/download/thorieanalytiq00four/thorieanalytiq00four.pdf
+ocr:
+  prose_pages: 657
+  median_prose_confidence: 92.6
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 514 of 662
+    page_numbers_not_found:
+      - 11
+      - 12
+      - 13
+      - 16
+      - 17
+      - 18
+      - 22
+      - 23
+      - 25
+      - 26
+      - 27
+      - 28
+      - 31
+      - 32
+      - 33
+      - 39
+      - 43
+      - 45
+      - 47
+      - 53
+      - 54
+      - 63
+      - 69
+      - 72
+      - 73
+      - 79
+      - 84
+      - 93
+      - 99
+      - 103
+      - 106
+      - 109
+      - 110
+      - 111
+      - 113
+      - 115
+      - 117
+      - 131
+      - 133
+      - 148
+    conventions: 9
+    conventions_unsettled: 1
+    html_chunking: 2
+    entries: 12
+    figures: 21
+    uncertain: 5
+  warnings: []
+pdf_pages: 680
+title_page: 9
+contents_pages: [634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 661, 662, 663, 664, 665, 666, 667, 668, 669]
+page_map:
+  # PDF 1-4: cover, bookplate/library leaf, Internet Archive leaf, blank (not part of the book).
+  # PDF 5-10: half-title, printer's imprint (verso), blank leaf, title page, verso: unnumbered,
+  # and outside the pagination, since the Discours itself begins at page i.
+  - {pdf_first: 11, pdf_last: 32, printed_first: "i", style: roman}
+  - {pdf_first: 33, pdf_last: 672, printed_first: "1", style: arabic}
+  # PDF 673-679: two folding plates (Pl. I on 673, Pl. II on 675) with blank versos and end leaves; 680 back cover.
+contents:
+  - id: discours
+    kind: front-matter
+    title: "Discours préliminaire"
+    pages: "i-xxii"
+    pdf_pages: "11-32"
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Introduction"
+    pages: "1-98"
+    pdf_pages: "33-130"
+    note: "Printed 'Chapitre premier'. Sections: I Exposition de l'objet de cet ouvrage (p. 1); II Notions générales et définitions préliminaires (p. 18, PDF 50); III Principe de la communication de la chaleur (p. 39, PDF 71); IV Du mouvement uniforme et linéaire de la chaleur (p. 46, PDF 78); V Loi des températures permanentes dans un prisme d'une petite épaisseur (p. 60, PDF 92); VI De l'échauffement des espaces clos (p. 68, PDF 100); VII Du mouvement uniforme de la chaleur suivant les trois dimensions (p. 83, PDF 115); VIII Mesure du mouvement de la chaleur en un point donné d'une masse solide (p. 89, PDF 121). Articles 1-100."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Équations du mouvement de la chaleur"
+    pages: "99-158"
+    pdf_pages: "131-190"
+    note: "Sections: I armille (p. 99); II sphère solide (p. 106, PDF 138); III cylindre solide (p. 112, PDF 144); IV prisme d'une longueur infinie (p. 114, PDF 146); V cube solide (p. 119, PDF 151); VI Équation générale de la propagation de la chaleur dans l'intérieur des solides (p. 124, PDF 156); VII Équation générale relative à la surface (p. 138, PDF 170); VIII Application des équations générales (p. 149, PDF 181); IX Remarques générales (p. 153, PDF 185). Articles 101-162. The table of contents gives the title in the singular ('Équation du mouvement de la chaleur'); the heading is plural."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Propagation de la chaleur dans un solide rectangulaire infini"
+    pages: "159-265"
+    pdf_pages: "191-297"
+    note: "Sections: I Exposition de la question (p. 159); II Premier exemple de l'usage des séries trigonométriques dans la théorie de la chaleur (p. 167, PDF 199); III Remarques sur ces solutions (p. 177, PDF 209); IV Solution générale (p. 190, PDF 222); V Expression finie du résultat de la solution (p. 207, PDF 239); VI Développement d'une fonction arbitraire en séries trigonométriques (p. 210, PDF 242); VII Application à la question actuelle (p. 261, PDF 293). Articles 163-237."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Du mouvement linéaire et varié de la chaleur dans une armille"
+    pages: "266-339"
+    pdf_pages: "298-371"
+    note: "Sections: I Solution générale de la question (p. 266); II De la communication de la chaleur entre des masses disjointes (p. 283, PDF 315). Articles 238-282."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "De la propagation de la chaleur dans une sphère solide"
+    pages: "340-368"
+    pdf_pages: "372-400"
+    note: "Sections: I Solution générale (p. 340); II Remarques diverses sur cette solution (p. 352, PDF 384). Articles 283-305."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Du mouvement de la chaleur dans un cylindre solide"
+    pages: "369-394"
+    pdf_pages: "401-426"
+    note: "No sections. Articles 306-320."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Propagation de la chaleur dans un prisme rectangulaire"
+    pages: "395-410"
+    pdf_pages: "427-442"
+    note: "No sections. Articles 321-332."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Du mouvement de la chaleur dans un cube solide"
+    pages: "411-424"
+    pdf_pages: "443-456"
+    note: "No sections. Articles 333-341."
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "De la diffusion de la chaleur"
+    pages: "425-601"
+    pdf_pages: "457-633"
+    note: "Sections: I Du mouvement libre de la chaleur dans une ligne infinie (p. 425); II Du mouvement libre de la chaleur dans un solide infini (p. 470, PDF 502); III Des plus hautes températures dans un solide infini (p. 494, PDF 526); IV Comparaison des intégrales (p. 509, PDF 541). Articles 342-433. Ends with 'FIN' on p. 601."
+  - id: table
+    kind: appendix
+    title: "Table des matières contenues dans cet ouvrage"
+    pages: "602-637"
+    pdf_pages: "634-669"
+    note: "Analytic table: for each chapter and section, groups of articles with a summary and the page where the first article begins (page numbers in a left-hand column headed 'Pages'). Its first page carries no printed number; it has one footnote explaining the layout. Ends 'Fin de la table'."
+  - id: errata
+    kind: appendix
+    title: "Errata"
+    pages: "638-639"
+    pdf_pages: "670-671"
+    note: "Page 638 carries no printed number. PDF 672 (p. [640]) is blank."
+notation:
+  - "Language: French of 1822, kept as printed: 'coëfficient', 'quarré', 'conducibilité', 'très-petit', 'assujétie', 'exposans'/'exposants' (both occur), 'déja'. Keep the period of abbreviation on function names: sin., cos., tang., log., arc. tang."
+  - "Structure: Chapitre > Section (headed 'SECTION PREMIÈRE', 'SECTION II.', ... but 'SECTION DEUXIÈME.' for chapter IX, section 2, PDF 502: keep each heading as printed; with an italic title; sections restart in each chapter; chapters VI-VIII have none) > numbered articles. Articles are numbered 1-433 straight through the whole book (centred numeral above the paragraph: '101.') and are cited 'art. 105', 'article 117 (page 111)', 'articles 118, 119 et 120'. Keep these printed article numbers."
+  - "Chapters are cited by roman numeral ('chapitre II, section 2'); pages by 'pag.' or 'page'. Some running heads misprint the chapter number (e.g. 'CHAPITRE III.' on PDF 315 and 319 within chapter IV; 'CHAPITRE IV.' on several pages of chapter V such as PDF 385; 'CHAPITRE VII.' on PDF 473 within chapter IX); running heads are not transcribed, but do not trust them for location."
+  - "Equations are labelled at the right by letters in parentheses, lower or upper case and sometimes doubled: (a), (b), (A), (E), (M), (BB) (e.g. PDF 566); labels restart freely and are cited 'l'équation (b) de l'art. 105'. Most displays are unlabelled."
+  - "Theorem-like heads in small capitals, centred: 'THÉORÈME I.', 'COROLLAIRE I.', 'LEMME.' (chapter II, section VI, PDF 156-166); the statement follows in italic."
+  - 'Lowercase Latin variables are italic (x, y, z, t, v for temperature, u, q, n, h, k); capitals in formulas are upright roman (X radius, K, C, D, H, L, S, F, A, B), as was the French custom: write them as ordinary math capitals (K, X, F), not \mathrm. Greek letters are small and upright (α, β, γ, ε, λ, π, φ, ω, Σ, Φ).'
+  - "Function application is often written without parentheses: Fx, fx, φx, Fα, f(x,y); keep as printed ('F x' → 'Fx')."
+  - 'Derivatives, partial or total, are written with d: dv/dt, d²v/dx² (never ∂). Write \frac{dv}{dt}, \frac{d^2v}{dx^2}.'
+  - 'Definite integrals: limits are printed above and below the ∫ sign (Fourier''s notation), e.g. PDF 660, and Σ with limits i=-∞ to +∞ on PDF 646: write \int_0^\infty, \sum_{i=-\infty}^{+\infty}. Elsewhere limits are given in words (''depuis x=0 jusqu''à x=π'').'
+  - 'Infinity is sometimes written as the fraction 1/0 with an old-style zero (q = 1/o, PDF 464): write \frac{1}{0}; ∞ also appears, mainly in the table (PDF 660).'
+  - 'Vinculum: an overline groups an expression, e.g. sin. of m-1 under a bar times u, cos. of n+1 under a bar times x (e.g. PDF 324, 346): write \sin.\overline{m-1}\,u; the imaginary unit is written √-1 (\sqrt{-1}). Series end with ''+ etc.''; products of trigonometric functions ''sin. x cos. y''.'
+  - "Exponentials: e^{-kn^2t} with the exponent set small and high; the exponent sometimes itself has a fraction. Subscripts on families: q_1, f_1, m_1, n_1 (old-style figures as subscripts, PDF 235)."
+  - "Figures are cited 'fig. 3', '(voyez fig. 15)', 'fig. 12' and are all on the two folding plates at the end (PDF 673, 675)."
+conventions:
+  - {glyphs: "x / α", rule: "italic x has two curled, crossing strokes leaning right, full x-height; α is a small upright Greek alpha, rounder, with a closed bowl and a short tail at right. NB the body of p. 431 (PDF 463) prints the dummy variable of the inner integral as x (π/2 Fx = ∫dq cos qx ∫dx Fx cos qx), whereas the table (PDF 660) prints α: transcribe what each page prints", latex: 'x, \alpha', reference_pdf_pages: [660, 522], settled: true, crops: [{pdf_page: 660, box: [370, 545, 435, 90], shows: '\frac{\pi}{2}.\,Fx = \int_0^\infty dq\,\cos.\,qx \int_0^\infty d\alpha\,F\alpha\,\cos.\,q\alpha'}, {pdf_page: 522, box: [330, 308, 460, 32], shows: '(\alpha - x)^2 + (\beta - y)^2 + (\gamma - z)^2'}]}
+  - {glyphs: "y / γ", rule: "italic y and upright γ look almost the same at 150 dpi (both a narrow v-shape with a descender); y leans right with its tail turning left, γ is upright and slightly smaller. Here context settles it: x, y, z are coordinates, α, β, γ the matching integration variables. Elsewhere decide by the variables in use, and flag doubtful cases", latex: 'y, \gamma', reference_pdf_pages: [522], settled: false, crops: [{pdf_page: 522, box: [330, 308, 460, 32], shows: '(\alpha - x)^2 + (\beta - y)^2 + (\gamma - z)^2'}]}
+  - {glyphs: "e / ε", rule: "e (the exponential base) is italic, full x-height with an open eye; ε is a small upright Greek epsilon, lower than the x-height, made of two stacked curves", latex: 'e, \varepsilon', reference_pdf_pages: [374, 464], settled: true, crops: [{pdf_page: 374, box: [430, 392, 465, 36], shows: 'Soit \lambda le nombre 1 - hX et nX = \varepsilon'}, {pdf_page: 464, box: [280, 150, 500, 50], shows: '\frac{\pi v}{2} = e^{-ht}\int dq\,\cos.\,qx\,e^{-kq^2t}\int dx\,Fx\,\cos.'}]}
+  - {glyphs: "φ / Φ", rule: "small φ is an open, looped phi (ϕ-like, the descender through a loop) of x-height; capital Φ is full cap height with an oval and a vertical stroke. Both appear in one equation. Write varphi for the small letter", latex: '\varphi, \Phi', reference_pdf_pages: [236], settled: true, crops: [{pdf_page: 236, box: [425, 532, 330, 42], shows: 'v = \varphi(x, y, t) + \Phi(x, y, t)'}]}
+  - {glyphs: "1 / I", rule: "the typeface has old-style figures: the digit 1 looks like a small-capital I, only x-height tall (no flag), while the roman capital I is full height. In formulas and article numbers write 1", latex: '1', reference_pdf_pages: [374, 235], settled: true, crops: [{pdf_page: 374, box: [138, 380, 320, 48], shows: '\frac{nX}{\text{tang.}\,nX} = 1 - hX'}, {pdf_page: 235, box: [120, 628, 330, 34], shows: '\Sigma q_1 (f_1 - f)\,dt, le signe \Sigma'}]}
+  - {glyphs: "0 / o", rule: "the digit 0 is old-style: a round o of x-height, same as the letter o. In formulas it is the number zero (q = 0, x = 0, limits of integrals); write 0. The letter o occurs as a point label ('l'origine o') in text", latex: '0', reference_pdf_pages: [464, 660], settled: true, crops: [{pdf_page: 464, box: [500, 305, 320, 40], shows: 'q de q = 0 \text{ à } q = \frac{1}{0}'}]}
+  - {glyphs: "ω / w", rule: "ω is a small upright Greek omega (two round bowls) used for a small circle (PDF 163); no italic w was seen as a variable", latex: '\omega', reference_pdf_pages: [163], settled: true, crops: [{pdf_page: 163, box: [120, 850, 200, 40], shows: 'Soit \omega un cercle'}]}
+  - {glyphs: "Σ (sum sign)", rule: "Σ is printed small, at text size, as a capital sigma, inline before the term ('Σ q_1(f_1 - f) dt'), and in displays with limits above and below (PDF 646, 614 of the table: i=-∞ to +∞). Write it as a sum sign (latex below), or as capital Sigma where it is named as a letter ('le signe Σ')", latex: '\sum', reference_pdf_pages: [235], settled: true, crops: [{pdf_page: 235, box: [120, 628, 330, 34], shows: '\Sigma q_1 (f_1 - f)\,dt, le signe \Sigma'}]}
+  - {glyphs: "f / ∫", rule: "inline integrals are set at text size, and the ∫ is almost the same shape as italic f (a long s with a descender). ∫ is followed by d plus a variable (∫dx, ∫dq) or by an integrand, and is slightly taller and more upright; f is a function name followed by its argument (fx, fα, fq, f_1). On PDF 463, 'Fx = ∫dq fq cos. qx', both stand side by side; the OCR often reads ∫ as f", latex: '\int, f', reference_pdf_pages: [297, 463], settled: true, crops: [{pdf_page: 297, box: [335, 480, 175, 36], shows: '\int dx \int dy\, v'}, {pdf_page: 297, box: [730, 250, 80, 32], shows: 'f\alpha'}]}
+html_chunking: {level: 2, reason: "long chapters (14 to 177 pages) divided into substantial titled sections, several of them 30-90 pages; chapters VI-VIII, without sections, stay single pages of 14-26 pages"}
+figures:
+  - {entry: ch1, pdf_page: 673, label: "Fig. 1", caption: "Plate I (folding plate at the end, headed 'Théorie de la Chaleur' / 'Pl. I'): ladder of horizontal lines A, B with an inclined line; cited in chapter I, section IV"}
+  - {entry: ch1, pdf_page: 673, label: "Fig. 2", caption: "Plate I: two trapezoidal diagrams with points L, m, x; cited in chapter I"}
+  - {entry: ch2, pdf_page: 673, label: "Fig. 3", caption: "Plate I: horizontal line (armille section); cited ch. II, art. 101 (PDF 132)"}
+  - {entry: ch2, pdf_page: 673, label: "Fig. 4", caption: "Plate I: horizontal axis to M with small perpendicular segment; cited ch. II (PDF 160)"}
+  - {entry: ch2, pdf_page: 673, label: "Fig. 5", caption: "Plate I: circular arc with points; cited ch. II"}
+  - {entry: ch2, pdf_page: 673, label: "Fig. 6", caption: "Plate I: rectangle within axes (prism / element of surface); cited ch. II (PDF 176)"}
+  - {entry: ch3, pdf_page: 673, label: "Fig. 7", caption: "Plate I: infinite rectangular plate B A C between parallel edges B and C; cited ch. III, section I"}
+  - {entry: ch3, pdf_page: 673, label: "Fig. 8", caption: "Plate I: long rectangle (plate); cited ch. III"}
+  - {entry: ch3, pdf_page: 673, label: "Fig. 9", caption: "Plate I: curve above an axis with points A, π, 2π; cited ch. III"}
+  - {entry: ch3, pdf_page: 673, label: "Fig. 10", caption: "Plate I: discontinuous line of vertical segments over an axis (square wave); cited ch. III"}
+  - {entry: ch3, pdf_page: 675, label: "Fig. 11", caption: "Plate II ('Pl. II'): curve F F F over an axis with ordinates; cited ch. III"}
+  - {entry: ch5, pdf_page: 675, label: "Fig. 12", caption: "Plate II: branches of the curve u = tang. ε with a straight line (construction of the roots of ε/tang ε = λ); cited ch. V, art. 289 (PDF 374)"}
+  - {entry: ch5, pdf_page: 675, label: "Fig. 13", caption: "Plate II: construction for the roots, ch. V (left of a pair with Fig. 14)"}
+  - {entry: ch5, pdf_page: 675, label: "Fig. 14", caption: "Plate II: construction for the roots, ch. V (right of the pair); cited PDF 377"}
+  - {entry: ch7, pdf_page: 675, label: "Fig. 15", caption: "Plate II, left column, bottom: two rows of asymptotic branches of the curve u = ε tang. ε crossed by horizontal lines (construction of the roots of ε tang. ε = hl/k); cited ch. VII, art. 328 (PDF 435). The 'fig. 15' printed on PDF 459 (p. 427, art. 344) is a misprint for fig. 16 (errata, PDF 670)"}
+  - {entry: ch9, pdf_page: 675, label: "Fig. 16", caption: "Plate II, right column, top: label too faint to read; braced figure with horizontal lines (initial state made of two symmetric parts); cited ch. IX, art. 344 (PDF 459), where the text misprints 'fig. 15': the errata (PDF 670) read fig. 16; keep the printed text and note the correction"}
+  - {entry: ch9, pdf_page: 675, label: "Fig. 17", caption: "Plate II, right column: label faint; line f f f f over an axis; cited ch. IX (PDF 471)"}
+  - {entry: ch9, pdf_page: 675, label: "Fig. 18", caption: "Plate II, right column: label faint; oblique line crossing an axis; cited ch. IX (PDF 471)"}
+  - {entry: ch9, pdf_page: 675, label: "Fig. 19", caption: "Plate II, right column: label faint; triangle over an axis; cited ch. IX (PDF 476)"}
+  - {entry: ch9, pdf_page: 675, label: "Fig. 20", caption: "Plate II, right column, bottom: label faint; small figure over an axis; cited ch. IX (PDF 476), where the text prints 'fig. 28': the errata (PDF 670) read fig. 20. The errata also delete '(fig. VIII)' on p. 549 (PDF 581), which cites no existing figure"}
+  - {entry: ch2, pdf_page: 189, label: "(table)", caption: "Not a drawing: a ruled table of dimension exponents (columns longueur, durée, température; rows for the specific coefficients), ch. II, section IX, art. 160-161; set as a table, not a figure"}
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover, bookplate/library leaf (PDF 2), Internet Archive leaf (PDF 3) and a blank (PDF 4) precede the book; back cover at PDF 680."}
+  - {pdf_page: 7, problem: "PDF 7-8 a blank leaf between half-title and title page (probably a binder's leaf)."}
+  - {pdf_page: 10, problem: "Verso of title page shows only show-through; very low OCR confidence (as for PDF 6)."}
+  - {pdf_page: 675, problem: "Plate II is very faint; the figure labels of the right-hand column (Figs. 16-20) cannot be read at 150 dpi. Plate I (PDF 673) is also faint but its labels Fig. 1-10 are legible."}
+  - {pdf_page: 676, problem: "PDF 674 and 676-679 are blank versos / end leaves."}
+uncertain:
+  - {pdf_page: 675, what: "Labels of the five right-column figures on Plate II assumed to be Fig. 16-20 from the text citations; their exact placement on the plate is not confirmed."}
+  - {pdf_page: 5, what: "PDF 5-10 (half-title, imprint, blank leaf, title) left out of the page map: the Discours begins at page i, so these leaves lie outside the pagination."}
+  - {pdf_page: 522, what: "y and γ are hard to tell apart at this resolution; decided by context (see conventions)."}
+  - {pdf_page: 463, what: "In the body, Fourier's integral theorem prints the inner integration variable as x (same glyph as the outer x), but the table (PDF 660) prints α; a transcriber should keep each as printed and note it."}
+  - {pdf_page: 315, what: "Running-head chapter numbers misprinted on several pages (seen on contact sheets, e.g. PDF 315, 385, 473, 477); chapter boundaries were fixed from the chapter headings, not the running heads."}
+summary: "Fourier, Théorie analytique de la chaleur (Paris, Firmin Didot, 1822): Discours préliminaire (i-xxii), nine chapters (pp. 1-601, articles 1-433 numbered straight through), an analytic table of contents (pp. 602-637) and errata (pp. 638-639), followed by two folding plates holding Figs. 1-20. 12 entries in all. The scan is complete and in order, with a constant offset (PDF = page + 32) from PDF 33 to 672; the text is clean, but the plates are very faint."
