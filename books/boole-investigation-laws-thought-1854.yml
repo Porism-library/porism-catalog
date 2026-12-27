@@ -16,7 +16,153 @@ scans:
     sha256: bc4aad2b501e83360a13cb882cb937bbe0a2578da339a1ce35d067f1ff8f5e04
     pages: 446
     note: University of California Libraries copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 270}
 status: scan-ready
-contents: []
+contents:
+  - id: dedication
+    kind: front-matter
+    title: "Dedication"
+    status: wanted
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-v"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Nature and design of this work"
+    pages: "1-23"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Of signs in general, and of the signs appropriate to the science of logic in particular; also of the laws to which that class of signs are subject"
+    pages: "24-38"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Derivation of the laws of the symbols of logic from the laws of the operations of the human mind"
+    pages: "39-51"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the division of propositions into the two classes of “primary” and “secondary;” of the characteristic properties of those classes, and of the laws of the expression of primary propositions"
+    pages: "52-65"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Of the fundamental principles of symbolical reasoning, and of the expansion or development of expressions involving logical symbols"
+    pages: "66-79"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the general interpretation of logical equations, and the resulting analysis of propositions. Also, of the condition of interpretability of logical functions"
+    pages: "80-98"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "On elimination"
+    pages: "99-113"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "On the reduction of systems of propositions"
+    pages: "114-129"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "On certain methods of abbreviation"
+    pages: "130-149"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Of the conditions of a perfect method"
+    pages: "150-158"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Of secondary propositions, and of the principles of their symbolical expression"
+    pages: "159-176"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Of the methods and processes to be adopted in the treatment of secondary propositions"
+    pages: "177-184"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Analysis of a portion of Dr. Samuel Clarke’s “Demonstration of the Being and Attributes of God,” and of a portion of the “Ethica Ordine Geometrico Demonstrata” of Spinoza"
+    pages: "185-218"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Example of the analysis of a system of equations by the method of reduction to a single equivalent equation V = 0, wherein V satisfies the condition V (1 - V) = 0"
+    pages: "219-225"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "The Aristotelian logic and its modern extensions, examined by the method of this treatise"
+    pages: "226-242"
+    status: wanted
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "On the theory of probabilities"
+    pages: "243-252"
+    status: wanted
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Demonstration of a general method for the solution of problems in the theory of probabilities"
+    pages: "253-275"
+    status: wanted
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Elementary illustrations of the general method in probabilities"
+    pages: "276-294"
+    status: wanted
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "Of statistical conditions"
+    pages: "295-319"
+    status: wanted
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "Problems relating to the connexion of causes and effects"
+    pages: "320-375"
+    status: wanted
+  - id: ch21
+    kind: chapter
+    number: "XXI"
+    title: "Particular application of the previous general method to the question of the probability of judgments"
+    pages: "376-398"
+    status: wanted
+  - id: ch22
+    kind: chapter
+    number: "XXII"
+    title: "On the nature of science, and the constitution of the intellect"
+    pages: "399-424"
+    status: wanted
+  - id: errata
+    kind: appendix
+    title: "Errata"
+    status: wanted
 editions: []
