@@ -28,7 +28,7 @@ contents:
     kind: front-matter
     title: "Inhalt des sechsundvierzigsten Bandes"
     pages: "III-IV"
-    status: wanted
+    status: listed
   - id: weber-1895
     kind: article
     title: "Die singulären Lösungen der partiellen Differentialgleichungen mit 3 Variabeln"
@@ -258,9 +258,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1895-v46/
     pdf: https://porism-library.org/mathematische-annalen-1895-v46/mathematische-annalen-1895-v46.pdf
     made_with: worker
-    covers: [weber-1895, beke-1895]
+    covers: [contents, weber-1895, beke-1895]
     review:
       tier: ai-reviewed
-      release: "015994c"
+      release: "6cfa713"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
