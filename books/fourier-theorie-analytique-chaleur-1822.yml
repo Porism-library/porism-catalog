@@ -44,13 +44,13 @@ contents:
     number: "III"
     title: "Propagation de la chaleur dans un solide rectangulaire infini"
     pages: "159-265"
-    status: wanted
+    status: listed
   - id: ch4
     kind: chapter
     number: "IV"
     title: "Du mouvement linéaire et varié de la chaleur dans une armille"
     pages: "266-339"
-    status: wanted
+    status: listed
   - id: ch5
     kind: chapter
     number: "V"
@@ -96,9 +96,9 @@ editions:
     html: https://porism-library.org/fourier-theorie-analytique-chaleur-1822/
     pdf: https://porism-library.org/fourier-theorie-analytique-chaleur-1822/fourier-theorie-analytique-chaleur-1822.pdf
     made_with: worker
-    covers: [ch1, ch2, ch5, ch6, ch7, ch8]
+    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8]
     review:
       tier: ai-reviewed
-      release: "6be69ff"
+      release: "e3d1681"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
