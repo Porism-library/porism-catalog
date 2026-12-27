@@ -161,14 +161,14 @@ contents:
     authors:
       - "Otto Hölder"
     pages: "321-422"
-    status: wanted
+    status: listed
   - id: reye-1895
     kind: article
     title: "Ueber die focalen Eigenschaften collinearer Gebilde"
     authors:
       - "Th. Reye"
     pages: "423-441"
-    status: wanted
+    status: listed
   - id: krazer-1895
     kind: article
     title: "Die quadratische Transformation der Thetafunctionen"
@@ -258,9 +258,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1895-v46/
     pdf: https://porism-library.org/mathematische-annalen-1895-v46/mathematische-annalen-1895-v46.pdf
     made_with: worker
-    covers: [contents, weber-1895, klein-1895, hilbert-1895, enriques-1895, hurwitz-1895, kohn-1895, jablonowski-1895, krazer-1895, noether-1895, cantor-1895, picard-1895-2, hoyer-1895, noether-1895-2, beke-1895]
+    covers: [contents, weber-1895, klein-1895, hilbert-1895, enriques-1895, hurwitz-1895, kohn-1895, jablonowski-1895, holder-1895, reye-1895, krazer-1895, noether-1895, cantor-1895, picard-1895-2, hoyer-1895, noether-1895-2, beke-1895]
     review:
       tier: ai-reviewed
-      release: "20449a2"
+      release: "f8588a9"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
