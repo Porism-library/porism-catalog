@@ -87,19 +87,19 @@ contents:
     number: "10"
     title: "Über die Bestimmung körperlicher Örter"
     pages: "202-226"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "11"
     title: "„Körperliche Aufgaben“"
     pages: "226-257"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "12"
     title: "Körperliche Aufgaben (Fortsetzung); Einschiebungen (νεύσεις)"
     pages: "258-283"
-    status: wanted
+    status: listed
   - id: ch13
     kind: chapter
     number: "13"
@@ -177,9 +177,9 @@ editions:
     html: https://porism-library.org/zeuthen-lehre-von-den-1886/
     pdf: https://porism-library.org/zeuthen-lehre-von-den-1886/zeuthen-lehre-von-den-1886.pdf
     made_with: worker
-    covers: [ch1, appendix-1]
+    covers: [ch1, ch10, ch11, ch12, appendix-1]
     review:
       tier: ai-reviewed
-      release: "6eb1662"
+      release: "3deebc8"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
