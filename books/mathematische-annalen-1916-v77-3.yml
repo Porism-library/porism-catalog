@@ -35,14 +35,14 @@ contents:
     authors:
       - "Michael Bauer"
     pages: "353-356"
-    status: wanted
+    status: listed
   - id: bauer-1916-2
     kind: article
     title: "Über zusammengesetzte Zahlkörper"
     authors:
       - "Michael Bauer"
     pages: "357-361"
-    status: wanted
+    status: listed
   - id: ludwig-1916
     kind: article
     title: "Über eindeutige Umkehrbarkeit Abelscher Integrale"
@@ -97,9 +97,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1916-v77-3/
     pdf: https://porism-library.org/mathematische-annalen-1916-v77-3/mathematische-annalen-1916-v77-3.pdf
     made_with: worker
-    covers: [weyl-1916]
+    covers: [weyl-1916, bauer-1916, bauer-1916-2]
     review:
       tier: ai-reviewed
-      release: "e6d3bf2"
+      release: "ad1337d"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
