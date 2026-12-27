@@ -101,7 +101,7 @@ contents:
     number: "X"
     title: "Smoothing the initial data"
     pages: "214-216"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
@@ -129,9 +129,9 @@ editions:
     html: https://porism-library.org/richardson-weather-prediction-by-1922/
     pdf: https://porism-library.org/richardson-weather-prediction-by-1922/richardson-weather-prediction-by-1922.pdf
     made_with: worker
-    covers: [ch1]
+    covers: [ch1, ch10]
     review:
       tier: ai-reviewed
-      release: "4ffccee"
+      release: "f0766c6"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
