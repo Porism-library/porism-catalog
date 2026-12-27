@@ -86,7 +86,7 @@ contents:
     number: "X"
     title: "Inhalte von Punktmengen"
     pages: "399-448"
-    status: wanted
+    status: listed
   - id: appendix
     kind: appendix
     title: "Nachträge und Anmerkungen"
@@ -102,9 +102,9 @@ editions:
     html: https://porism-library.org/hausdorff-grundzuge-mengenlehre-1914/
     pdf: https://porism-library.org/hausdorff-grundzuge-mengenlehre-1914/hausdorff-grundzuge-mengenlehre-1914.pdf
     made_with: worker
-    covers: [ch1, appendix]
+    covers: [ch1, ch10, appendix]
     review:
       tier: ai-reviewed
-      release: "f49f63f"
+      release: "0b35ab5"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"
