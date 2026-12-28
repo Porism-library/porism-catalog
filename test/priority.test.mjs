@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { prioritize, readTargets, entriesPerSurvey, toFinish, DEFAULTS } from "../scripts/priority.mjs";
+import { prioritize, raiseFigures, readTargets, entriesPerSurvey, toFinish, DEFAULTS } from "../scripts/priority.mjs";
 import { buildQueue, checkCurated, enrich } from "../scripts/lib.mjs";
 import { attentionReasons, planAttention, toldReasons, stuckJobs, firstLine } from "../scripts/attention.mjs";
 
@@ -9,10 +9,10 @@ const order = (jobs, o) => { const s = prioritize(jobs, o); return [s, [...jobs]
 const claimed = (job, status = "claimed") => ({ [job.job_id]: { claim: { by: "a", status } } });
 
 test("with enough of everything, transcription follows the reviews", () => {
-  const jobs = [...make("scout", 1), ...make("figures", 1), ...make("survey", 10, 500), ...make("entry", 30), ...make("review", 1),
+  const jobs = [...make("scout", 1), ...make("figures", 1, 0, { figures: { count: 50, settled: 0 } }), ...make("survey", 10, 500), ...make("entry", 30), ...make("review", 1),
     ...make("fix", 1), ...make("review", 1, 1, { of_fix: true }), ...make("figures", 1, 1, { reports: [] }), ...make("skill", 1)];
   const [s, steps] = order(jobs, {});
-  assert.deepEqual(s.raised, { surveys: 0, scouts: 0 });
+  assert.deepEqual(s.raised, { surveys: 0, scouts: 0, figures: 0 });
   assert.deepEqual([...new Set(steps)], ["skill", "report", "review", "entry", "survey", "figures", "scout"]);
   assert.equal(steps.filter((x) => x === "report").length, 3);
 });
@@ -54,7 +54,7 @@ test("scouting moves up when books run short, and proposed books count as supply
 
 test("priority.yml: bad values are named and the defaults stand in", () => {
   assert.deepEqual(readTargets({ keep_ready: { books_to_survey: 0, chapters_to_transcribe: 5 }, warn_when_reviews_waiting: 3 }),
-    { targets: { books_to_survey: 0, chapters_to_transcribe: 5, warn_when_reviews_waiting: 3 }, finishUntil: null, errors: [] });
+    { targets: { ...DEFAULTS, books_to_survey: 0, chapters_to_transcribe: 5, warn_when_reviews_waiting: 3 }, finishUntil: null, errors: [] });
   const until = (day) => readTargets({ keep_ready: { books_to_survey: 1, chapters_to_transcribe: 1 }, warn_when_reviews_waiting: 3, finish_partial_books_until: day });
   assert.equal(until("2027-01-01").finishUntil, "2027-01-01");
   assert.equal(until(new Date("2027-01-01")).finishUntil, "2027-01-01");
@@ -151,4 +151,49 @@ test("curated.yml can move up one article of a volume", () => {
   // A title the survey spelled otherwise is a warning; a record that does not exist is an error.
   assert.equal(checkCurated(curated, [{ id: "a" }, record(true, [])]).warnings.length, 1);
   assert.equal(checkCurated([...curated, "b", { volume: "v" }], [{ id: "a" }, record(false, [])]).errors.length, 2);
+});
+
+const set = (id, count, rank = 0, settled = 0) => ({ job_id: `${id}/figures`, kind: "figures", rank, figures: { count, settled } });
+const DAY = "2026-12-29";
+const days = (over = {}) => ({ today: DAY, taken: false, raised: {}, ...over });
+const up = (jobs, o) => [...raiseFigures(jobs, o).batches].map((j) => j.job_id);
+
+test("small sets of figures go between partly listed volumes and the most-wanted surveys", () => {
+  const jobs = [...make("survey", 1, 999, { most_wanted: true }), set("small", 13), set("big", 21, 999), ...make("entry", 40, 5),
+    ...make("entry", 1, 1, { book_id: "half" })];
+  const [s, steps] = order(jobs, { finish: new Set(["half"]), days: days() });
+  assert.deepEqual(steps.slice(0, 4), ["entry-partial", "figures-small", "survey-wanted", "entry"]);
+  assert.equal(steps.at(-1), "figures");                 // the big set waits for the small one
+  assert.equal(s.raised.figures, 1);
+  assert.deepEqual([jobs[1].figures.batch, jobs[2].figures.batch], [undefined, 20]);
+});
+
+test("one batch a day moves up from the bigger sets, the best-ranked book first", () => {
+  const sets = () => [set("a", 316, 5), set("b", 83, 900, 80), set("c", 53, 7)];
+  const jobs = sets();
+  assert.deepEqual(up(jobs, { days: days() }), ["b/figures"]);
+  assert.deepEqual([jobs[1].raised_on, jobs[1].figures.batch, jobs[0].figures.batch], [DAY, 3, 20]);
+  // Finished or not, it was today's: no other moves up until tomorrow.
+  assert.deepEqual(up(sets(), { days: days({ taken: true }) }), []);
+  assert.deepEqual(up(sets(), {}), []);
+  // One left from yesterday stays up, claimed or not, and today's waits for it.
+  const left = days({ raised: { "c/figures": "2026-12-28" } });
+  const claim = (status) => ({ "c/figures": { claim: { by: "x", status } } });
+  for (const claims of [{}, claim("claimed")]) {
+    const again = sets();
+    assert.deepEqual(up(again, { days: left, claims }), ["c/figures"]);
+    assert.equal(again[2].raised_on, "2026-12-28");
+  }
+  // Once handed in, it no longer holds up the next day's.
+  assert.deepEqual(up(sets(), { days: left, claims: claim("submitted") }), ["b/figures", "c/figures"]);
+  // A set somebody already works on is not moved up.
+  assert.deepEqual(up(sets(), { days: days(), claims: { "b/figures": { claim: { by: "x", status: "claimed" } } } }), ["c/figures"]);
+});
+
+test("priority.yml: the figures settings", () => {
+  const read = (figures) => readTargets({ keep_ready: { books_to_survey: 1, chapters_to_transcribe: 1 }, warn_when_reviews_waiting: 3, figures });
+  assert.equal(read({ small_set: 0, daily_batch: 40 }).targets.daily_batch, 40);
+  assert.equal(read({ small_set: 0, daily_batch: 40 }).errors.length, 0);
+  assert.equal(read({ small_set: 5, daily_batch: 0 }).errors.length, 1);
+  assert.equal(read({ small_set: 5 }).errors.length, 1);
 });

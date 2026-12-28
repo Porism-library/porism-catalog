@@ -93,15 +93,16 @@ workers take the highest first, whatever the kind of job:
 
 | Priority | Jobs |
 | --- | --- |
-| 6000 | Accepted skill lessons |
-| 5000 to 5999 | Readers' reports on listed editions, answered questions, and the reviews of their fixes |
-| 4000 to 4999 | Reviews of submitted entries |
-| 3000 to 3999 | Transcription of partly listed volumes, before the day set by `finish_partial_books_until` |
+| 7000 | Accepted skill lessons |
+| 6000 to 6999 | Readers' reports on listed editions, answered questions, and the reviews of their fixes |
+| 5000 to 5999 | Reviews of submitted entries |
+| 4000 to 4999 | Transcription of partly listed volumes, before the day set by `finish_partial_books_until` |
+| 3000 to 3999 | Figures of finished books with `small_set` figures or fewer, and one batch a day from a bigger set |
 | 2000 to 2999 | Surveys of the most-wanted books, and others, as many as it takes to fill the gap, while fewer than `chapters_to_transcribe` chapters are ready |
 | 1000 to 1999 | Scout batches, as many as it takes to fill the gap, while fewer than `books_to_survey` books are ready |
 | 0 to 999 | Other transcription |
 | -2000 to -1001 | Other surveys |
-| -3000 to -2001 | Figures |
+| -3000 to -2001 | Other figures |
 | -4000 to -3001 | Other scout batches |
 
 Within a step, the book's rank decides: the most-wanted list, then books still cited today, then votes. When `curated.yml` names one article
@@ -191,9 +192,15 @@ Entries keep each figure as a crop of the scan. Once every entry of a book is li
 **figures job** for the book (`<book>/figures`, `scripts/figures.mjs`) until each figure is settled: redrawn in
 PreFigure, or left as the crop after two tries or because it is no line drawing. The book repository's
 `figures.yml`, written by the worker, says where they stand (read by `sync-jobs.mjs` with the App's token);
-before it exists, the survey's figures, tables left out, give the count. Figures jobs come after
-all transcription. Figures never
+before it exists, the survey's figures, tables left out, give the count. Figures never
 hold back an entry or a listing.
+
+Two settings in `priority.yml` say when figures come up. A set of `small_set` figures or fewer moves ahead of new
+surveys as soon as its book is finished. A bigger set is redrawn `daily_batch` figures at a time: the job's issue tells
+the worker how many to take (`<!-- porism-figures-limit: N -->`), and when that batch is merged a new job opens for the
+next. Once no small set waits, one batch a day (UTC) moves up, from the best-ranked book, and its issue keeps the day
+(`<!-- porism-figures-day: ... -->`), so that a finished batch still counts. A batch nobody finishes stays up, and no other
+joins it. The rest of the figures wait behind transcription and surveys, so that workers do not draw figures all day.
 
 The review is inside the job: a fresh agent compares each redraw with the crop, and the result is recorded in
 `figures.yml`. So a figures job gets no review job, and the bot merges only figures pull requests handed in by an
