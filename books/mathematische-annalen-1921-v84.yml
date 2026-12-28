@@ -51,7 +51,7 @@ contents:
     authors:
       - "Emil Hilb"
     pages: "43-52"
-    status: wanted
+    status: listed
   - id: van-der-corput-1921
     kind: article
     title: "Zahlentheoretische Abschätzungen"
@@ -183,9 +183,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1921-v84/
     pdf: https://porism-library.org/mathematische-annalen-1921-v84/mathematische-annalen-1921-v84.pdf
     made_with: worker
-    covers: [perron-1921, hilb-1921, baule-1921, bonnesen-1921, doetsch-1921, alexandrow-1921, bessel-hagen-1921]
+    covers: [perron-1921, hilb-1921, hilb-1921-2, baule-1921, bonnesen-1921, doetsch-1921, alexandrow-1921, bessel-hagen-1921]
     review:
       tier: ai-reviewed
-      release: "9b2ece6"
+      release: "7bf789d"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
