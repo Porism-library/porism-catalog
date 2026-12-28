@@ -74,7 +74,7 @@ contents:
     number: "VIII"
     title: "Harmonic Functions"
     pages: "211-228"
-    status: wanted
+    status: listed
   - id: ch9
     kind: chapter
     number: "IX"
@@ -114,9 +114,9 @@ editions:
     html: https://porism-library.org/kellogg-foundations-potential-theory-1929/
     pdf: https://porism-library.org/kellogg-foundations-potential-theory-1929/kellogg-foundations-potential-theory-1929.pdf
     made_with: worker
-    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch10, ch11, ch12, bibliographical-notes]
+    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch10, ch11, ch12, bibliographical-notes]
     review:
       tier: ai-reviewed
-      release: "8a26c3a"
+      release: "5929933"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
