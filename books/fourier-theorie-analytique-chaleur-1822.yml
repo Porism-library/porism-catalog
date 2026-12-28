@@ -86,7 +86,7 @@ contents:
     kind: appendix
     title: "Table des matières contenues dans cet ouvrage"
     pages: "602-637"
-    status: wanted
+    status: listed
   - id: errata
     kind: appendix
     title: "Errata"
@@ -97,9 +97,9 @@ editions:
     html: https://porism-library.org/fourier-theorie-analytique-chaleur-1822/
     pdf: https://porism-library.org/fourier-theorie-analytique-chaleur-1822/fourier-theorie-analytique-chaleur-1822.pdf
     made_with: worker
-    covers: [discours, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, errata]
+    covers: [discours, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, table, errata]
     review:
       tier: ai-reviewed
-      release: "77a23be"
+      release: "7997359"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
