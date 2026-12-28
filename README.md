@@ -233,7 +233,9 @@ image before it merges. What an AI cannot settle becomes an issue labelled `ques
 book's repository, for a person to answer while the work goes on. The entry is listed meanwhile with
 the likeliest reading; where the doubt could change the meaning, the page carries a note marked
 **[?]** that says so and links to the question. (In the source it is a footnote whose `xml:id` holds
-`-reading-`; `xsl/porism-html.xsl` and `porism-latex.xsl` show it as ours, without a number.) The sync
+`-reading-`; `xsl/porism-html.xsl` and `porism-latex.xsl` show it as ours, without a number.) A slip of
+the original that is certain (a typo, a wrong sign, one of the author's own errata) is corrected, with a
+note marked **[corrected]** that gives what was printed; its `xml:id` holds `-corrected-`. The sync
 keeps one catalog issue listing every open question, assigned to the maintainer (`scripts/questions.mjs`).
 
 ## Links from the Internet Archive

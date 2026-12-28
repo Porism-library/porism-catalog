@@ -256,11 +256,15 @@
 </xsl:template>
 
 <!-- ================================================================== -->
-<!-- Uncertain readings.  A footnote whose xml:id holds "-reading-" is    -->
-<!-- ours, not the author's: the scan leaves a doubt that could change    -->
-<!-- the mathematics, and the note says so and links to the question.     -->
-<!-- It shows as [?] and takes no number, so the author's own footnotes   -->
-<!-- keep theirs.                                                         -->
+<!-- Our own notes.  A footnote whose xml:id holds "-reading-" or         -->
+<!-- "-corrected-" is ours, not the author's.                             -->
+<!--   reading:    the scan leaves a doubt that could change the          -->
+<!--               mathematics; the note says so and links to the         -->
+<!--               question.  Shown as [?].                               -->
+<!--   corrected:  the text mends a slip of the original (a typo, a wrong -->
+<!--               sign, one of the author's errata); the note gives what -->
+<!--               was printed.  Shown as [corrected].                    -->
+<!-- They take no number, so the author's own footnotes keep theirs.      -->
 <!-- ================================================================== -->
 <xsl:template match="fn[contains(@xml:id, '-reading-')]">
     <details class="ptx-footnote porism-reading" aria-live="polite">
@@ -272,8 +276,23 @@
     </details>
 </xsl:template>
 
+<xsl:template match="fn[contains(@xml:id, '-corrected-')]">
+    <details class="ptx-footnote porism-corrected" aria-live="polite">
+        <xsl:apply-templates select="." mode="html-id-attribute"/>
+        <summary class="ptx-footnote__number" title="Corrected: a note from Porism, not in the original" style="color: #2e7d6b;">
+            <sup>&#x2009;[corrected]&#x2009;</sup>
+        </summary>
+        <xsl:apply-templates select="." mode="body"/>
+    </details>
+</xsl:template>
+
 <xsl:template match="fn[contains(@xml:id, '-reading-')]" mode="wrapped-content">
     <strong>Uncertain reading (Porism note, not in the original). </strong>
+    <xsl:apply-imports/>
+</xsl:template>
+
+<xsl:template match="fn[contains(@xml:id, '-corrected-')]" mode="wrapped-content">
+    <strong>Corrected (Porism note, not in the original). </strong>
     <xsl:apply-imports/>
 </xsl:template>
 
@@ -281,8 +300,12 @@
     <xsl:text>?</xsl:text>
 </xsl:template>
 
-<xsl:template match="fn[not(contains(@xml:id, '-reading-'))]" mode="serial-number">
-    <xsl:value-of select="@pi:serial - count(preceding::fn[contains(@xml:id, '-reading-')])"/>
+<xsl:template match="fn[contains(@xml:id, '-corrected-')]" mode="serial-number">
+    <xsl:text>corrected</xsl:text>
+</xsl:template>
+
+<xsl:template match="fn[not(contains(@xml:id, '-reading-') or contains(@xml:id, '-corrected-'))]" mode="serial-number">
+    <xsl:value-of select="@pi:serial - count(preceding::fn[contains(@xml:id, '-reading-') or contains(@xml:id, '-corrected-')])"/>
 </xsl:template>
 
 <!-- ================================================================== -->
