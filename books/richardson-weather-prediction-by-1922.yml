@@ -8,14 +8,130 @@ subjects: ["86", "65"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1922 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1922 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: weatherpredictio00richrich
     sha256: 5814ae4590c4beddfd1e3e5dabf000e09cc51a80b78dfd84ebd5aa8ceea0baba
     pages: 258
     note: University of California Libraries copy.
-survey: {done: false}
-status: scan-ready
-contents: []
-editions: []
+    quality: {gate: pass}
+survey: {done: true, issue: 485}
+status: listed
+listed_on: "2026-12-27"
+contents:
+  - id: frontispiece
+    kind: front-matter
+    title: "Frontispiece: arrangement of meteorological stations"
+    pages: "iv"
+    status: listed
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "vii-ix"
+    status: listed
+  - id: guiding-signs
+    kind: front-matter
+    title: "Guiding signs"
+    pages: "x"
+    status: listed
+  - id: errata
+    kind: front-matter
+    title: "Errata"
+    pages: "xii"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Summary"
+    pages: "1-3"
+    status: listed
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Introductory example"
+    pages: "4-15"
+    status: listed
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The choice of coordinate differences"
+    pages: "16-20"
+    status: listed
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The fundamental equations"
+    pages: "21-114"
+    status: listed
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Finding the vertical velocity"
+    pages: "115-124"
+    status: listed
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Special treatment for the stratosphere"
+    pages: "125-148"
+    status: listed
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "The arrangement of points and instants"
+    pages: "149-155"
+    status: listed
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Review of operations in sequence"
+    pages: "156-180"
+    status: listed
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "An example worked on computing forms"
+    pages: "181-213"
+    status: listed
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Smoothing the initial data"
+    pages: "214-216"
+    status: listed
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Some remaining problems"
+    pages: "217-222"
+    status: listed
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Units and notation"
+    pages: "223-229"
+    status: listed
+  - id: index-persons
+    kind: appendix
+    title: "Index of persons"
+    pages: "230-231"
+    status: listed
+  - id: index-subjects
+    kind: appendix
+    title: "Index of subsidiary subjects"
+    pages: "231-236"
+    status: listed
+editions:
+  - repo: https://github.com/porism-library/richardson-weather-prediction-by-1922
+    html: https://porism-library.org/richardson-weather-prediction-by-1922/
+    pdf: https://porism-library.org/richardson-weather-prediction-by-1922/richardson-weather-prediction-by-1922.pdf
+    made_with: worker
+    covers: [frontispiece, preface, guiding-signs, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, index-persons, index-subjects]
+    review:
+      tier: ai-reviewed
+      release: "0e9b59f"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"

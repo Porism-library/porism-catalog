@@ -40,7 +40,7 @@ contents:
     authors:
       - "Paul Koebe"
     pages: "81"
-    status: wanted
+    status: listed
   - id: bernstein-1910
     kind: article
     title: "Sur la généralisation du problème de Dirichlet. (Deuxième partie.)"
@@ -54,7 +54,7 @@ contents:
     authors:
       - "M. Dehn"
     pages: "137-168"
-    status: wanted
+    status: listed
   - id: brouwer-1910
     kind: article
     title: "Beweis des Jordanschen Kurvensatzes."
@@ -96,35 +96,35 @@ contents:
     authors:
       - "Peter Field"
     pages: "218-222"
-    status: wanted
+    status: listed
   - id: rosenthal-1910
     kind: article
     title: "Über das dritte Hilbertsche Axiom der Verknüpfung."
     authors:
       - "Artur Rosenthal"
     pages: "223-226"
-    status: wanted
+    status: listed
   - id: landsberg-1910
     kind: article
     title: "Theorie der Elementarteiler linearer Integralgleichungen."
     authors:
       - "Georg Landsberg"
     pages: "227-265"
-    status: wanted
+    status: listed
   - id: koch-1910
     kind: article
     title: "Sur un théorème de M. Hilbert."
     authors:
       - "Helge von Koch"
     pages: "266-283"
-    status: wanted
+    status: listed
   - id: knopp-1910
     kind: article
     title: "Nichtfortsetzbare Dirichletsche Reihen."
     authors:
       - "Konrad Knopp"
     pages: "284-288"
-    status: wanted
+    status: listed
   - id: hellinger-1910
     kind: article
     title: "Grundlagen für eine Theorie der unendlichen Matrizen."
@@ -132,63 +132,63 @@ contents:
       - "Ernst Hellinger"
       - "Otto Toeplitz"
     pages: "289-330"
-    status: wanted
+    status: listed
   - id: haar-1910
     kind: article
     title: "Zur Theorie der orthogonalen Funktionensysteme. (Erste Mitteilung.)"
     authors:
       - "Alfred Haar"
     pages: "331-371"
-    status: wanted
+    status: listed
   - id: faber-1910
     kind: article
     title: "Über stetige Funktionen. (Zweite Abhandlung.)"
     authors:
       - "Georg Faber"
     pages: "372-443"
-    status: wanted
+    status: listed
   - id: klein-1910
     kind: article
     title: "Bericht über den Stand der Herausgabe von Gauß’ Werken. Achter Bericht."
     authors:
       - "Felix Klein"
     pages: "444-445"
-    status: wanted
+    status: listed
   - id: zindler-1910
     kind: article
     title: "Bemerkungen zum Berichte des Herrn Sannia über seine Arbeiten zur differentiellen Liniengeometrie."
     authors:
       - "Konrad Zindler"
     pages: "446-448"
-    status: wanted
+    status: listed
   - id: riesz-1910
     kind: article
     title: "Untersuchungen über Systeme integrierbarer Funktionen."
     authors:
       - "Friedrich Riesz"
     pages: "449-497"
-    status: wanted
+    status: listed
   - id: holmgren-1910
     kind: article
     title: "Das Dirichletsche Prinzip und die Theorie der linearen Integralgleichungen."
     authors:
       - "E. Holmgren"
     pages: "498-513"
-    status: wanted
+    status: listed
   - id: lichtenstein-1910
     kind: article
     title: "Über das Verschwinden der ersten Variation bei zweidimensionalen Variationsproblemen."
     authors:
       - "Leon Lichtenstein"
     pages: "514-516"
-    status: wanted
+    status: listed
   - id: hafen-1910
     kind: article
     title: "Studien über einige Probleme der Potentialtheorie."
     authors:
       - "Maximilian Hafen"
     pages: "517-537"
-    status: wanted
+    status: listed
   - id: brill-1910
     kind: article
     title: "Über den Weierstraßschen Vorbereitungssatz."
@@ -202,21 +202,21 @@ contents:
     authors:
       - "Th. Reye"
     pages: "550-559"
-    status: wanted
+    status: listed
   - id: salkowski-1910
     kind: article
     title: "Beiträge zur Kenntnis der Bertrandschen Kurven."
     authors:
       - "E. Salkowski"
     pages: "560-579"
-    status: wanted
+    status: listed
   - id: schweitzer-1910
     kind: article
     title: "On the Genesis of the Middle Product in Grassmann’s Extensive Algebra."
     authors:
       - "A. R. Schweitzer"
     pages: "580-585"
-    status: wanted
+    status: listed
   - id: bilimowitsch-1910
     kind: article
     title: "Die Bewegungsgleichungen konservativer Systeme mit linearen Bewegungsintegralen."
@@ -236,9 +236,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1910-v69/
     pdf: https://porism-library.org/mathematische-annalen-1910-v69/mathematische-annalen-1910-v69.pdf
     made_with: worker
-    covers: [contents, koebe-1910, bernstein-1910, brouwer-1910, brouwer-1910-2, brouwer-1910-3, brouwer-1910-4, blaschke-1910, brill-1910, bilimowitsch-1910, brouwer-1910-5]
+    covers: [contents, koebe-1910, koebe-1910-2, bernstein-1910, dehn-1910, brouwer-1910, brouwer-1910-2, brouwer-1910-3, brouwer-1910-4, blaschke-1910, field-1910, rosenthal-1910, landsberg-1910, koch-1910, knopp-1910, hellinger-1910, haar-1910, faber-1910, klein-1910, zindler-1910, riesz-1910, holmgren-1910, lichtenstein-1910, hafen-1910, brill-1910, reye-1910, salkowski-1910, schweitzer-1910, bilimowitsch-1910, brouwer-1910-5]
     review:
       tier: ai-reviewed
-      release: "43f9c9a"
+      release: "137271f"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-26"
+      date: "2026-12-27"

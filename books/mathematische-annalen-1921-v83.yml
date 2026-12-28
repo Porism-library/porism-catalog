@@ -1,0 +1,23 @@
+id: mathematische-annalen-1921-v83
+type: journal-volume
+title: Mathematische Annalen, Band 83
+periodical:
+  title: Mathematische Annalen
+  volume: '83'
+published:
+  year: 1921
+language: de
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1921 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1629; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: sim_mathematische-annalen_1921_83
+request:
+  issue: 1629
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []

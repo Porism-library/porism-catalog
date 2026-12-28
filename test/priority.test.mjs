@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { prioritize, readTargets, entriesPerSurvey, toFinish, DEFAULTS } from "../scripts/priority.mjs";
+import { buildQueue, checkCurated, enrich } from "../scripts/lib.mjs";
 import { attentionReasons, planAttention, toldReasons, stuckJobs, firstLine } from "../scripts/attention.mjs";
 
 const make = (kind, n, rank = 0, extra = {}) => Array.from({ length: n }, (_, i) => ({ job_id: `${kind}${rank}-${i}`, kind, rank, ...extra }));
@@ -124,4 +125,30 @@ test("the maintainer's issue names the stuck job", () => {
   const [reason] = attentionReasons(calm, [], [], [{ issue: 384, since: "2026-12-22T03:35:24.000Z", title: "review job, *T*" }]);
   assert.equal(reason.key, "stuck");
   assert.match(reason.text, /taken it:\*\* #384 \(review job, \*T\*, first since 2026-12-22\)/);
+});
+
+test("a most-wanted book is surveyed even with plenty of chapters ready, after the partly listed volumes", () => {
+  const jobs = [...make("entry", 40, 470), ...make("survey", 5), ...make("survey", 1, 990, { most_wanted: true }),
+    ...make("entry", 1, 1, { book_id: "half" }), ...make("review", 1)];
+  const [s, steps] = order(jobs, { finish: new Set(["half"]) });
+  assert.equal(s.raised.surveys, 0);
+  assert.deepEqual(steps.slice(0, 4), ["review", "entry-partial", "survey-wanted", "entry"]);
+  assert.equal(steps.filter((x) => x === "survey").length, 5);
+});
+
+test("curated.yml can move up one article of a volume", () => {
+  const curated = ["a", { volume: "v", article: "Invariante Variationsprobleme" }];
+  const record = (done, contents) => ({ id: "v", type: "journal-volume", title: "V", status: "scan-ready", language: "de", published: { year: 1918 },
+    rights: { basis: "us-public-domain-by-age" }, scans: [{ provider: "ia", provider_id: "x" }], survey: { done }, contents });
+  const raw = { sources: { ia: { name: "IA", fetch: "auto", item_url: "https://e/{id}" } }, curated, msc: {}, cited: [] };
+  const queue = (r) => buildQueue([enrich(r, raw)]);
+  const [survey] = queue(record(false, []));
+  assert.deepEqual([survey.kind, survey.rank, survey.most_wanted], ["survey", 999, true]);
+  const article = (id, title) => ({ id, kind: "article", title, status: "wanted", authors: ["E. Noether"] });
+  const surveyed = record(true, [article("noether-1918", "Invarianten beliebiger Differentialausdrücke"), article("noether-1918-2", "Invariante Variationsprobleme.")]);
+  assert.deepEqual(queue(surveyed).map((j) => [j.entry_id, j.rank]), [["noether-1918-2", 999], ["noether-1918", 0]]);
+  assert.deepEqual(checkCurated(curated, [{ id: "a" }, surveyed]), { errors: [], warnings: [] });
+  // A title the survey spelled otherwise is a warning; a record that does not exist is an error.
+  assert.equal(checkCurated(curated, [{ id: "a" }, record(true, [])]).warnings.length, 1);
+  assert.equal(checkCurated([...curated, "b", { volume: "v" }], [{ id: "a" }, record(false, [])]).errors.length, 2);
 });

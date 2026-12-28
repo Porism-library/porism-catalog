@@ -21,7 +21,7 @@ permalink: /queue/
   {% for j in catalog.queue %}
     {% if j.kind == "scout" %}
     <tr>
-      <td>{% if j.cited %}Scout still-cited works{% else %}Scout for new books{% endif %} <span class="muted">({{ j.items.length }} items from the backlog)</span></td>
+      <td>{% if j.cited %}Scout still-cited works{% elif j.often %}Scout works our books cite{% else %}Scout for new books{% endif %} <span class="muted">({{ j.items.length }} items from the backlog)</span></td>
       <td><span class="muted">From {{ j.items[0] }}</span></td>
       <td><a href="https://archive.org/details/{{ j.items[0] }}">Internet Archive</a></td>
     {% elif j.kind == "skill" %}

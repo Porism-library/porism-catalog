@@ -77,7 +77,7 @@ const entryFiles = !dryRun && process.env.BOOK_TOKEN
 const transcribed = Object.fromEntries(raw.records.filter(({ data }) => entryFiles[data.id])
   .map(({ data }) => [data.id, newlyListable(data, entryFiles[data.id])]));
 
-const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figureStates(), transcribed }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited })];
+const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figureStates(), transcribed }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited, often: raw.often })];
 const r = dryRun ? null : repoFromEnv();
 
 const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);
@@ -139,9 +139,12 @@ function scoutBody(job) {
     `<!-- porism-priority: ${job.priority} -->`,
     `**scout job**: check ${job.items.length} Internet Archive items from \`backlog.csv\` and propose catalog records for the ones that qualify.`,
     job.cited ? "These are works still cited today (see `cited.yml`), so they go ahead of the rest of the backlog." : null,
+    job.often ? "Several of the library's own books cite each of these (see `often-cited.csv`), so they go ahead of the rest of the backlog." : null,
     "",
     ...job.items.map((id) => {
       const c = (raw.cited || []).find((w) => (w.scans || []).includes(id));
+      const o = (raw.often || []).find((w) => w.scan === id);
+      if (!c && o) return `- https://archive.org/details/${id}: *${o.work}*${o.volume ? `, vol. ${o.volume}` : ""}, cited in ${o.books} of our volumes`;
       return `- https://archive.org/details/${id}${c ? `: still cited, *${c.title}*${c.in ? ` (in ${c.in})` : ""}` : ""}`;
     }),
     "",

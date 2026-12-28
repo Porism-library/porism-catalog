@@ -8,8 +8,16 @@ subjects: ["05"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Published 1915.
-scans: []
-status: wanted
+  evidence: >-
+    The title page (PDF p. 9) is dated 1915 and its back (PDF p. 10) names only the printer.
+scans:
+  - provider: internet-archive
+    provider_id: combinatoryanal01macmuoft
+    sha256: 448c6e82c50d2cf6d345474f47b4738751879b139a1fe886410fdd204d8d7c64
+    pages: 334
+    note: >-
+      University of Toronto copy. Printed page n is PDF page n + 26.
+survey: {done: false}
+status: scan-ready
 contents: []
 editions: []

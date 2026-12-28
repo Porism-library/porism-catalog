@@ -1,0 +1,26 @@
+id: euler-elements-algebra-1822
+type: book
+title: Elements of Algebra
+subtitle: Translated by John Hewlett; with the notes of Bernoulli and the additions of Lagrange; memoir of Euler by Francis Horner
+edition: 3rd edition
+authors:
+  - Leonhard Euler
+published:
+  year: 1822
+  place: London
+  publisher: Longman, Hurst, Rees, Orme, and Co.
+language: en
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1822 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1628; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: elementsofalgebr00euleuoft
+request:
+  issue: 1628
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []

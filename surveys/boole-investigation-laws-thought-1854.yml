@@ -1,0 +1,236 @@
+book_id: boole-investigation-laws-thought-1854
+surveyed: '2026-12-27T00:27:31Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.22
+  tokens:
+  minutes: 9.2
+scan:
+  provider: internet-archive
+  provider_id: investigationofl00boolrich
+  file: investigationofl00boolrich.pdf
+  sha256: bc4aad2b501e83360a13cb882cb937bbe0a2578da339a1ce35d067f1ff8f5e04
+  bytes: 29741103
+  url: https://archive.org/download/investigationofl00boolrich/investigationofl00boolrich.pdf
+ocr:
+  prose_pages: 431
+  median_prose_confidence: 95.5
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 424 of 430
+    page_numbers_not_found:
+      - 11
+      - 14
+      - 15
+      - 17
+      - 220
+      - 262
+    conventions: 5
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: "no"
+    entries: 25
+    figures: 0
+    uncertain: 4
+  warnings:
+    - 'contents[0] (dedication): no printed page range'
+    - 'contents[0] (dedication): its title is not found near the top of PDF page 7 in the OCR text (match 0.50); check the start page'
+    - 'contents[24] (errata): no printed page range'
+    - PDF pages 8-10 between dedication and preface belong to no entry
+    - PDF pages 14-16 between preface and ch1 belong to no entry
+pdf_pages: 446
+title_page: 5
+contents_pages: [15, 16]
+page_map:
+  - {pdf_first: 5, pdf_last: 6, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 11, pdf_last: 14, printed_first: "iii", style: roman}
+  - {pdf_first: 15, pdf_last: 16, printed_first: "iii", style: roman}
+  - {pdf_first: 17, pdf_last: 440, printed_first: "1", style: arabic}
+contents:
+  - id: dedication
+    kind: front-matter
+    title: "Dedication"
+    pdf_pages: "7"
+    note: "To John Ryall, LL.D. Unnumbered; the leaf is scanned twice (PDF 7 and 9 are the same page); transcribe from PDF 7."
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-v"
+    pdf_pages: "11-13"
+    note: "Dated 5, Grenville-Place, Cork, Nov. 30th, 1853. The first page carries no number; PDF 14 (vi) is blank."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Nature and design of this work"
+    pages: "1-23"
+    pdf_pages: "17-39"
+    note: "The book's title 'An Investigation of the Laws of Thought' is printed above the chapter heading."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Of signs in general, and of the signs appropriate to the science of logic in particular; also of the laws to which that class of signs are subject"
+    pages: "24-38"
+    pdf_pages: "40-54"
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Derivation of the laws of the symbols of logic from the laws of the operations of the human mind"
+    pages: "39-51"
+    pdf_pages: "55-67"
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the division of propositions into the two classes of “primary” and “secondary;” of the characteristic properties of those classes, and of the laws of the expression of primary propositions"
+    pages: "52-65"
+    pdf_pages: "68-81"
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Of the fundamental principles of symbolical reasoning, and of the expansion or development of expressions involving logical symbols"
+    pages: "66-79"
+    pdf_pages: "82-95"
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the general interpretation of logical equations, and the resulting analysis of propositions. Also, of the condition of interpretability of logical functions"
+    pages: "80-98"
+    pdf_pages: "96-114"
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "On elimination"
+    pages: "99-113"
+    pdf_pages: "115-129"
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "On the reduction of systems of propositions"
+    pages: "114-129"
+    pdf_pages: "130-145"
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "On certain methods of abbreviation"
+    pages: "130-149"
+    pdf_pages: "146-165"
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Of the conditions of a perfect method"
+    pages: "150-158"
+    pdf_pages: "166-174"
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Of secondary propositions, and of the principles of their symbolical expression"
+    pages: "159-176"
+    pdf_pages: "175-192"
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Of the methods and processes to be adopted in the treatment of secondary propositions"
+    pages: "177-184"
+    pdf_pages: "193-200"
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Analysis of a portion of Dr. Samuel Clarke’s “Demonstration of the Being and Attributes of God,” and of a portion of the “Ethica Ordine Geometrico Demonstrata” of Spinoza"
+    pages: "185-218"
+    pdf_pages: "201-234"
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Example of the analysis of a system of equations by the method of reduction to a single equivalent equation V = 0, wherein V satisfies the condition V (1 - V) = 0"
+    pages: "219-225"
+    pdf_pages: "235-241"
+    note: "The heading contains mathematics: V = 0 and V(1 - V) = 0."
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "The Aristotelian logic and its modern extensions, examined by the method of this treatise"
+    pages: "226-242"
+    pdf_pages: "242-258"
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "On the theory of probabilities"
+    pages: "243-252"
+    pdf_pages: "259-268"
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Demonstration of a general method for the solution of problems in the theory of probabilities"
+    pages: "253-275"
+    pdf_pages: "269-291"
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Elementary illustrations of the general method in probabilities"
+    pages: "276-294"
+    pdf_pages: "292-310"
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "Of statistical conditions"
+    pages: "295-319"
+    pdf_pages: "311-335"
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "Problems relating to the connexion of causes and effects"
+    pages: "320-375"
+    pdf_pages: "336-391"
+  - id: ch21
+    kind: chapter
+    number: "XXI"
+    title: "Particular application of the previous general method to the question of the probability of judgments"
+    pages: "376-398"
+    pdf_pages: "392-414"
+  - id: ch22
+    kind: chapter
+    number: "XXII"
+    title: "On the nature of science, and the constitution of the intellect"
+    pages: "399-424"
+    pdf_pages: "415-440"
+    note: "Ends with 'THE END.' on p. 424."
+  - id: errata
+    kind: appendix
+    title: "Errata"
+    pdf_pages: "441"
+    note: "Unnumbered leaf after p. 424, listing corrections by page and line (pp. 57-391). Not in the printed contents. Transcribers of each chapter should check it for their pages."
+notation:
+  - "Articles are numbered 1., 2., ... in bold at the start of the paragraph, and the numbering restarts in each chapter. Cross-references give the chapter in roman and the article in arabic in parentheses, e.g. '(II. 15)', '(V. 6)', '(XI. 7)', '(XVII. 17)'. Keep that form."
+  - "Chapters are cited 'Chap. vi.' with the roman number in lower-case small capitals, and propositions as 'Prop. 2' or 'Chap. vi. Prop. 2'. Each chapter numbers its propositions afresh: 'Proposition I.', 'Proposition II.' as centred headings, followed by the italic enunciation."
+  - "Run-in labels in small capitals: 'Rule.', 'Definition.', 'Note.', 'Corollary.', 'Theorem.', 'Principle', 'Problem I.', 'Case I.', 'First Datum.', 'Quæsitum.', 'Direct Conclusion.', 'Ex. 1.'. Enumerations use '1st.', '2nd.', '3rd.', '4thly.'."
+  - "Equations are numbered (1), (2), ... at the right margin. The numbering restarts often (in each article, example, proposition or problem), so the same number recurs within a chapter. Cite equations as printed, e.g. 'equation (4)'."
+  - "Logical symbols x, y, z, w, s, t (class or proposition symbols) and v (the 'indefinite class symbol') are italic lower-case. Upper-case italic V, E, A, B, C, D, X, Y, Z stand for functions, coefficients and propositions. Probabilities are 'Prob. x' with an upright 'Prob.'."
+  - 'x̄ (a bar over a letter) means 1 - x (introduced p. 147, PDF 163 and used widely in chs. IX, XIV, XVIII-XXI). Write \bar{x}. A run such as x̄ȳz̄ has a separate bar on each letter.'
+  - 'Signs 0/0, 1/0 appear as coefficients in developments: write \frac{0}{0}, \frac{1}{0}. ∴ (therefore) appears in displays (e.g. p. 101, PDF 117): write \therefore.'
+  - "Functional notation f(x), φ(x, y), f(1), f(0); in ch. XVII the square brackets [V], [VV'] denote products of constituents (p. 259, PDF 275) and are part of the notation, not editorial."
+  - "Chs. XIX-XXI use λ, μ, ν, Σ (Σ_1(XT), Σ_0(X)), subscripted families x_1, x_2 .. x_n with two dots ('..') between terms, Δ^n 0^m (p. 374, PDF 390), and integrals (p. 369, PDF 385). Keep the two-dot ellipsis as printed: 'x_1 .. x_n'."
+  - "The relation signs printed as = stacked over < and = stacked over > (see conventions). They mean 'not greater than' and 'not less than'. Plain < and > also occur (p. 296, PDF 312)."
+  - "Footnotes are marked *, †, ‡, §, ||, and the marks restart on each page. Several footnotes in chs. II, III, XIII and XXII quote Greek (polytonic) and Latin (e.g. PDF 65, 428-431). Transcribe them as text in Unicode Greek, not as mathematics."
+  - "English of 1854: connexion, premiss/premises, 'Quæsitum', 'à priori', 'à posteriori' (with grave accent), '&c.'. Keep the spelling and the hyphenation of compounds (co-ordinate, re-appeared)."
+conventions:
+  - {glyphs: "v / ν", rule: "Italic v (the indefinite class symbol, also an event symbol) has a round bottom and a curled left top. Greek ν (chs. XX-XXI, paired with μ) is heavier, with a pointed bottom, a flat left serif and a right arm that bends inward.", latex: 'v, \nu', reference_pdf_pages: [366, 346], settled: true, crops: [{pdf_page: 366, box: [335, 95, 130, 35], shows: '\{\nu - c_1'}, {pdf_page: 366, box: [240, 240, 290, 40], shows: '\phi(x_1, x_2 \,..\, x_n) = v'}, {pdf_page: 346, box: [240, 1015, 200, 40], shows: '\mu + \nu = u - m'}]}
+  - {glyphs: "= over < / = over >", rule: 'Boole''s not-greater-than is printed as a small = set above <, and not-less-than as = above >. They are not the modern ≤ ≥ (the bar is below) nor ≦ ≧. Write them by shape as \overset{=}{<} and \overset{=}{>}, and plain < > only where no = is printed above.', latex: '\overset{=}{<}, \overset{=}{>}', reference_pdf_pages: [325, 342, 368, 311], settled: true, crops: [{pdf_page: 325, box: [195, 390, 340, 32], shows: 'n(s) + n(1-x) - n(1) \overset{=}{<} 0'}, {pdf_page: 342, box: [235, 108, 195, 38], shows: 'u \overset{=}{<} 1 - c_2(1-p_2)'}, {pdf_page: 368, box: [245, 375, 150, 35], shows: '\nu \overset{=}{>} c_r(1-p_r)'}, {pdf_page: 311, box: [280, 898, 75, 38], shows: 'p \overset{=}{>} q'}]}
+  - {glyphs: "x̄ (overbar)", rule: 'A short bar over a single italic letter stands for 1 minus that letter. Write \bar{x}, with one bar per letter in a product (\bar{x}\bar{y}).', latex: '\bar{x}', reference_pdf_pages: [163], settled: true, crops: [{pdf_page: 163, box: [55, 250, 195, 32], shows: '\bar{x} \text{ standing for } 1 - x'}]}
+  - {glyphs: "w / v", rule: 'Italic w and v are both logic symbols, often in the same equation. In places the w is printed imperfect, losing its middle stroke so that it looks like v; the errata (PDF 441) name three: p. 119 l. 6, p. 128 l. 8 from bottom, p. 386 l. 13 (PDF 135, 144, 402). Decide w or v from context (the symbols the article introduces and eliminates), apply the errata, and never copy a broken w as v.', latex: 'w, v', reference_pdf_pages: [135, 144, 402, 441], settled: true, crops: [{pdf_page: 135, box: [240, 212, 165, 32], shows: 'xy\,(wz + \bar{w}\bar{z}) = 0'}, {pdf_page: 135, box: [280, 285, 100, 38], shows: '\bar{x}\bar{y} = \bar{w}\bar{z} \text{ (w printed imperfect, like } \bar{v})'}]}
+  - {glyphs: "φ", rule: 'The function letter is the closed, round phi with an upright stroke through a circle. Write \phi throughout, never \varphi.', latex: '\phi', reference_pdf_pages: [366], settled: true, crops: [{pdf_page: 366, box: [240, 240, 290, 40], shows: '\phi(x_1, x_2 \,..\, x_n) = v'}]}
+html_chunking: {level: 1, section_list: "no", reason: "chapters of 7-56 pages divided into short numbered articles without titles; one page per chapter"}
+figures: []
+scan_problems:
+  - {pdf_page: 8, problem: "PDF 8-9 repeat PDF 6-7 (the title verso with the Dublin printer's imprint, and the dedication): one leaf was scanned twice. PDF 10 is the blank back of the dedication."}
+  - {pdf_page: 1, problem: "PDF 1-4 are the front cover, the bookplate (Gift of Julius Wangenheim '87, University of California), a blank leaf and the Internet Archive notice. PDF 442-446 are blank leaves, a library slip, the library pocket and the back cover. None belongs to the book."}
+  - {pdf_page: 15, problem: "The contents (PDF 15-16) are numbered [iii]-iv again, after the preface's iii-v (PDF 11-13). The roman numbering restarts as printed, so two front-matter segments both begin at iii."}
+uncertain:
+  - {pdf_page: 5, what: "The title leaf is given inferred numbers [i]-[ii]. The dedication leaf (PDF 7, with its duplicate) is left out of the numbering, because the preface is printed as starting at iii."}
+  - {pdf_page: 342, what: 'The sign printed as = over < is transcribed by shape (\overset{=}{<}). A reviewer may prefer \leqq / \geqq for meaning; whichever is chosen, it must be the same in every chapter.'}
+  - {pdf_page: 441, what: "The errata leaf is entered as kind appendix (it is back matter, not in the contents); it may instead be treated as notes for transcribers only."}
+  - {pdf_page: 431, what: "Several footnotes in ch. XXII (PDF 428-431) are in polytonic Greek. The text layer garbles them, so read them from the image."}
+summary: "Boole's An Investigation of the Laws of Thought (London: Walton and Maberly, 1854), 424 pages plus front matter. There are 25 entries: a dedication, the preface, 22 chapters and an errata leaf. There are no figures. The scan (University of California copy) is clean and complete; its only fault is a doubled leaf in the front matter (PDF 8-9)."

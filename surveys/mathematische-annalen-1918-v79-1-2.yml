@@ -1,0 +1,183 @@
+book_id: mathematische-annalen-1918-v79-1-2
+surveyed: '2026-12-27T05:33:50Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.5
+  tokens:
+  minutes: 10.1
+scan:
+  provider: internet-archive
+  provider_id: sim_mathematische-annalen_1918_79_1-2
+  file: sim_mathematische-annalen_1918_79_1-2.pdf
+  sha256: 825b28da687d9ad67d81df53fbb3c95542ee433489775dd55baa3e45656499b3
+  bytes: 34198427
+  url: https://archive.org/download/sim_mathematische-annalen_1918_79_1-2/sim_mathematische-annalen_1918_79_1-2.pdf
+ocr:
+  prose_pages: 209
+  median_prose_confidence: 92.3
+  weak_pages:
+    - 1
+checks:
+  facts:
+    page_numbers_found: 173 of 208
+    page_numbers_not_found:
+      - 5
+      - 6
+      - 12
+      - 15
+      - 22
+      - 24
+      - 27
+      - 38
+      - 60
+      - 72
+      - 77
+      - 80
+      - 88
+      - 96
+      - 98
+      - 103
+      - 108
+      - 110
+      - 119
+      - 123
+      - 128
+      - 129
+      - 135
+      - 140
+      - 145
+      - 146
+      - 147
+      - 155
+      - 156
+      - 191
+      - 194
+      - 196
+      - 202
+      - 207
+      - 209
+    conventions: 8
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: titled
+    entries: 10
+    figures: 4
+    uncertain: 2
+  warnings: []
+pdf_pages: 213
+title_page: 1
+contents_pages: [2]
+page_map:
+  - {pdf_first: 5, pdf_last: 212, printed_first: "1", style: arabic}
+contents:
+  - id: bernstein-1918
+    kind: article
+    title: "Quelques remarques sur l'interpolation"
+    authors: ["Serge Bernstein"]
+    pages: "1-12"
+    pdf_pages: "5-16"
+    note: "In French. Numbered paragraphs 1., 2., ... without titles. Ends on PDF 16 with a short 'Bemerkung der Redaktion' (German, small type) that belongs with the article."
+  - id: berliner-1918
+    kind: article
+    title: "Über zwei neue projektive natürliche Geometrien"
+    authors: ["H. Berliner"]
+    pages: "13-39"
+    pdf_pages: "17-43"
+    note: "Sections § 1 to § 8 with titles. Ends a third of the way down PDF 43; rest of the page blank."
+  - id: dingler-1918
+    kind: article
+    title: "Über wohlgeordnete Mengen"
+    authors: ["Hugo Dingler"]
+    pages: "40-55"
+    pdf_pages: "44-59"
+    note: "Parts headed by roman numerals I., II., III.; 'Definition', 'Satz', 'Beweis', 'Axiom', 'Korollar' paragraphs. Dated 'Augsburg, Dezember 1917' on PDF 59."
+  - id: schmeidler-1918
+    kind: article
+    title: "Zur Theorie der primären Punktmoduln"
+    authors: ["Werner Schmeidler"]
+    pages: "56-75"
+    pdf_pages: "60-79"
+    note: "Einleitung, then parts I., II. with §§ numbered within. Dated 'Göttingen, den 29. Januar 1918' on PDF 79; rest of that page blank."
+  - id: konig-1918
+    kind: article
+    title: "Die Reduktions- und Reziprozitätstheoreme bei den Riemannschen Transzendenten"
+    authors: ["Robert König"]
+    pages: "76-135"
+    pdf_pages: "80-139"
+    note: "Einleitung, then Abschnitte I.-VII. (titled) holding §§ 1-24 numbered straight through the article, then 'Schlußbemerkung'. Contains one uncaptioned figure (PDF 87). Dated 'Berlin, 24. November 1917'."
+  - id: bohr-1918
+    kind: article
+    title: "Zur Theorie der allgemeinen Dirichletschen Reihen"
+    authors: ["Harald Bohr"]
+    pages: "136-156"
+    pdf_pages: "140-160"
+    note: "Einleitung, then titled §§ 1-6. One figure (Fig. 1, PDF 150)."
+  - id: hausdorff-1918
+    kind: article
+    title: "Dimension und äußeres Maß"
+    authors: ["Felix Hausdorff"]
+    pages: "157-179"
+    pdf_pages: "161-183"
+    note: "Numbered paragraphs 1.-13. without titles. Dated 'Greifswald, März 1918' on PDF 183."
+  - id: mohrmann-1918
+    kind: article
+    title: "Über die Graßmannschen Doppelverhältnisse von vier geraden Linien im Raum"
+    authors: ["Hans Mohrmann"]
+    pages: "180-197"
+    pdf_pages: "184-201"
+    note: "Dedication under the title: 'Herrn Professor Dr. Max Noether zu seinem fünfzigjährigen Doktorjubiläum am 5. März 1918 gewidmet'. Own 'Inhalt' on its first page (Einleitung; I.-V. with sub-parts A., B., C.; Schluß). Articles numbered 1.-18. straight through. One uncaptioned figure (PDF 191); a table on PDF 201. Dated 'Karlsruhe i. B., d. 27. Februar 1918'."
+  - id: reye-1918
+    kind: article
+    title: "Die Symmetrieachsen des Nullraums und seines linearen Strahlenkomplexes"
+    authors: ["Th. Reye"]
+    pages: "198-200"
+    pdf_pages: "202-204"
+    note: "Numbered statements 1., 2., 3. in the text; no section headings. Dated 'Straßburg, den 28. März 1918' on PDF 204; rest of page blank."
+  - id: gross-1918
+    kind: article
+    title: "Eine ganze Funktion, für die jede komplexe Zahl Konvergenzwert ist"
+    authors: ["Wilhelm Gross"]
+    pages: "201-208"
+    pdf_pages: "205-212"
+    note: "Numbered paragraphs 1.-11.; sub-steps E. 1), E. 2) ... and Hilfssätze. Contents list gives author as 'Wilhelm Gross in Wien'."
+notation:
+  - "A journal issue (Mathematische Annalen 79, Heft 1-2, 1918, Teubner): ten independent articles, each with its own conventions. Nine in German (old spelling: 'Teil', 'daß', 'bezw.', 'Funktion', 'Größe'; ß used, 'ss' not substituted), one in French (Bernstein). Keep the spelling of the time; do not modernize."
+  - "Article divisions differ: '§ 1.' with titles (Berliner, König, Bohr); bare numbered paragraphs '1.' (Bernstein, Hausdorff, Reye, Gross); roman-numbered parts 'I.' (Dingler, Schmeidler, Mohrmann; König's 'I. Abschnitt.'). König numbers §§ 1-24 straight through his seven Abschnitte and cites them as '§ 12'."
+  - "Equations are numbered (1), (2), ... at the left margin, restarting in each article; some authors add letters (6a), (18a), (29a). Cited in text as '(12)'. König and Mohrmann also give numbered sentences 'Satz 1', 'Satz IV'."
+  - "Footnotes are marked *), **), ***) and restart on each page; keep the printed marks as footnote content, not as numbers."
+  - "Emphasis: theorems and definitions are set in italics (Bernstein, Bohr, Hausdorff) or spaced type (Gesperrt); author names in the running text in small capitals or spaced type. Transcribe spacing as emphasis."
+  - "Inequalities: the 'less or equal' sign is printed with two bars, ≦ / ≧ (e.g. PDF 87, PDF 150)."
+  - "Fraktur letters are used for objects of a second kind: Schmeidler 𝔐 for modules and 𝔵_1,...,𝔵_m for residue classes against italic x_1,...,x_m (PDF 62); König 𝔐, 𝔑, 𝔈, with a breve accent marking the complementary class, e.g. (K̆), 𝔐̆ (PDF 91); Hausdorff 𝔘, 𝔙 for systems of sets and 𝔖 for a union/sum of sets (PDF 163). Write them with mathfrak (see conventions)."
+  - "König's schematic tables use small crosses × and circles ○ in rows ('× × ⋯ ×', '○ ○ ⋯ ○') to stand for zeros/poles (PDF 91); transcribe as times and circ signs."
+  - "Hausdorff writes the small positive quantity as ϱ (open-tailed rho), not ε (PDF 163)."
+  - "Each article ends with place and date of the author (e.g. 'Göttingen, den 29. Januar 1918'); keep it as a closing line."
+conventions:
+  - {glyphs: "≦ / <", rule: "the non-strict sign has two horizontal bars under the angle (≦); the strict sign < has none. Write leqq and geqq for the barred forms, < and > for the plain ones.", latex: '\leqq, <', reference_pdf_pages: [87, 150], settled: true, crops: [{pdf_page: 87, box: [520, 812, 200, 28], shows: '0 \leqq \alpha_1^{\prime} < 1, \cdots'}, {pdf_page: 150, box: [100, 150, 180, 28], shows: '-1 \leqq \xi_1 \leqq'}]}
+  - {glyphs: "a / α", rule: "italic a is narrow with a closed bowl and a short upright stem/tail; α is wider, rounder and open to the right, with the two strokes crossing at the right (fish shape).", latex: 'a, \alpha', reference_pdf_pages: [87], settled: true, crops: [{pdf_page: 87, box: [270, 500, 230, 22], shows: 'a_1, a_2, \cdots, a_s'}, {pdf_page: 87, box: [520, 812, 200, 28], shows: '0 \leqq \alpha_1^{\prime} < 1'}]}
+  - {glyphs: "𝔵 / x / ξ", rule: "Schmeidler's residue classes are Fraktur 𝔵 (a 'r'-like stroke with a hooked top and a descender), set next to italic x for the variables; Greek ξ (Hausdorff) is stacked from two to three curls with a curled tail. Write them as given under latex.", latex: '\mathfrak{x}, x, \xi', reference_pdf_pages: [62, 173], settled: true, crops: [{pdf_page: 62, box: [300, 362, 500, 28], shows: '\mathfrak{x}_1, \cdots, \mathfrak{x}_m \ldots x_1, \cdots, x_m'}, {pdf_page: 173, box: [600, 250, 140, 30], shows: '\xi_2'}]}
+  - {glyphs: "Bohr's ξ_n", rule: "in Bohr's article the variables ξ_1, ξ_2, ξ_3 (introduced as ξ_n = cos(i x_n) on PDF 149; G(ξ_1, ξ_2, ξ_3), -1 ≦ ξ_1 ≦ 1 on PDF 150) are Greek ξ: a short flat top stroke over stacked curls ending in a tail, the same build as Hausdorff's ξ (PDF 173), unlike Schmeidler's r-like Fraktur 𝔵 with no top bar (PDF 62). Use xi throughout the article.", latex: '\xi', reference_pdf_pages: [150], settled: true, crops: [{pdf_page: 150, box: [380, 205, 200, 30], shows: 'G(\xi_1, \xi_2, \xi_3)'}]}
+  - {glyphs: "𝔐 (Schmeidler)", rule: "Fraktur M, the module; distinct from italic A, X on the same line.", latex: '\mathfrak{M}', reference_pdf_pages: [62], settled: true, crops: [{pdf_page: 62, box: [330, 140, 300, 30], shows: 'AX \equiv 0 \bmod \mathfrak{M} \quad \text{stets} \quad X \equiv 0'}]}
+  - {glyphs: "𝔐 / 𝔑, σ / τ, breve (König)", rule: "Fraktur M (two arches with a closing stroke) and Fraktur N (one arch); paired with σ (round, with a flat top stroke) and τ; a breve over a letter marks the complementary class.", latex: '\mathfrak{M}, \mathfrak{N}, \sigma, \tau, \breve{\mathfrak{M}}', reference_pdf_pages: [91], settled: true, crops: [{pdf_page: 91, box: [150, 945, 380, 90], shows: '\mathfrak{M}:\breve{\sigma} \quad \mathfrak{N}:\tau \quad \breve{\mathfrak{N}}:\breve{\tau} \quad \breve{\mathfrak{M}}:\sigma'}]}
+  - {glyphs: "𝔘 / U, 𝔙 / V (Hausdorff)", rule: "Fraktur 𝔘 (two open strokes, like 'll') is the system of sets, italic U a member; Fraktur 𝔙 (closed, B-like loops) is a second system, italic V its members. Not 𝔄 or 𝔅: the text names 'jede Menge U' and 'jede Menge V'.", latex: '\mathfrak{U}, U, \mathfrak{V}, V', reference_pdf_pages: [163], settled: true, crops: [{pdf_page: 163, box: [100, 162, 450, 24], shows: '\text{Es sei } \mathfrak{U} \text{ ein System beschränkter Punktmengen } U'}, {pdf_page: 163, box: [90, 758, 420, 28], shows: '\text{Sei } \mathfrak{V} \text{ ein zweites Mengensystem wie } \mathfrak{U}'}]}
+  - {glyphs: "ϱ / ε, 𝔖 (Hausdorff)", rule: "Hausdorff's small positive number is the open-tailed rho ϱ, not ε; 𝔖 (Fraktur S) is the sum of a sequence of sets.", latex: '\varrho, \mathfrak{S}', reference_pdf_pages: [163], settled: true, crops: [{pdf_page: 163, box: [80, 280, 400, 22], shows: '\varrho,\ A \text{ in } \mathfrak{S} U_n \text{ ein mit } d(U_n) < \varrho'}]}
+html_chunking: {level: 1, section_list: titled, reason: "journal volume: one page per article"}
+figures:
+  - {entry: konig-1918, pdf_page: 87, label: "", caption: "", note: "uncaptioned schematic, right of the text in § 1: cuts from a point O to points a_1, a_2, ..., a_s in the s-plane, each with a small arrow"}
+  - {entry: bohr-1918, pdf_page: 150, label: "Fig. 1", caption: "", note: "closed convex region (rounded triangle) around points -2, -1, 0, 1, 2, 1+i, 1-i on the real axis, with dashed lines; text flows round it on the right"}
+  - {entry: hausdorff-1918, pdf_page: 173, label: "", caption: "", note: "typeset line diagram of a segment divided into intervals labelled ξ_1, β(1/2), ξ_1 and below β(1/4), β(3/4) ...; made of type and rules, not one of the volume's 3 counted Figuren; may be set as a display rather than an image"}
+  - {entry: mohrmann-1918, pdf_page: 191, label: "", caption: "", note: "uncaptioned figure at top of page: triangle I, II, III with circles q_1, q_2, q_3, lines p_1-p_3, t_1-t_3, points G_1-G_3 and an inscribed circle k; cited in the text as 'unsere Figur (S. 187)'"}
+scan_problems:
+  - {pdf_page: 1, problem: "front wrapper (title on the issue cover), not part of the paginated text; no page number"}
+  - {pdf_page: 2, problem: "inside of wrapper with the issue's Inhalt; the page numbers at the right edge are cut off by the scan, so article starts were taken from the article headings"}
+  - {pdf_page: 3, problem: "black, empty frame (blank leaf or wrapper back); no content"}
+  - {pdf_page: 4, problem: "black, empty frame; no content"}
+  - {pdf_page: 213, problem: "black, empty frame after the last page; no content"}
+  - {pdf_page: 80, problem: "text from the facing page shows in the left/right margin of several pages (e.g. PDF 80-85, 140); the OCR layer picks up word fragments from it"}
+uncertain:
+  - {pdf_page: 173, what: "whether Hausdorff's line diagram of intervals is to be treated as a figure or a typeset display; the title page counts only 3 figures (König, Bohr, Mohrmann)"}
+  - {pdf_page: 2, what: "printed start pages in the Inhalt are cut off (only the leading digits show: 1?, 4?, 5?, 7?, 13?, 15?, 18?, 19?, 20?); they agree with the headings found at printed 13, 40, 56, 76, 136, 157, 180, 198, 201"}
+summary: "Mathematische Annalen vol. 79, Hefte 1-2 (Teubner, 1918): ten articles on printed pages 1-208 (PDF 5-212), nine in German and one in French, inside a wrapper carrying the title and contents. The scan is complete and continuous (printed page = PDF page - 4), legible at 150 dpi, with blank black frames at PDF 3, 4 and 213 and the wrapper's contents page cut off at its right edge."

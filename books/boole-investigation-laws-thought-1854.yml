@@ -9,14 +9,173 @@ subjects: ["03", "60"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1854 in the scan (date printed on PDF p. 5; title page on PDF p. 5, its back on PDF p. 6); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  evidence: Dated 1854 in the scan (date printed on PDF p. 5; title page on PDF p. 5, its back on PDF p. 6); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: investigationofl00boolrich
     sha256: bc4aad2b501e83360a13cb882cb937bbe0a2578da339a1ce35d067f1ff8f5e04
     pages: 446
     note: University of California Libraries copy.
-survey: {done: false}
-status: scan-ready
-contents: []
-editions: []
+    quality: {gate: pass}
+survey: {done: true, issue: 270}
+status: listed
+listed_on: "2026-12-27"
+contents:
+  - id: dedication
+    kind: front-matter
+    title: "Dedication"
+    status: listed
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "iii-v"
+    status: listed
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Nature and design of this work"
+    pages: "1-23"
+    status: listed
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Of signs in general, and of the signs appropriate to the science of logic in particular; also of the laws to which that class of signs are subject"
+    pages: "24-38"
+    status: listed
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Derivation of the laws of the symbols of logic from the laws of the operations of the human mind"
+    pages: "39-51"
+    status: listed
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the division of propositions into the two classes of “primary” and “secondary;” of the characteristic properties of those classes, and of the laws of the expression of primary propositions"
+    pages: "52-65"
+    status: listed
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Of the fundamental principles of symbolical reasoning, and of the expansion or development of expressions involving logical symbols"
+    pages: "66-79"
+    status: listed
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the general interpretation of logical equations, and the resulting analysis of propositions. Also, of the condition of interpretability of logical functions"
+    pages: "80-98"
+    status: listed
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "On elimination"
+    pages: "99-113"
+    status: listed
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "On the reduction of systems of propositions"
+    pages: "114-129"
+    status: listed
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "On certain methods of abbreviation"
+    pages: "130-149"
+    status: listed
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Of the conditions of a perfect method"
+    pages: "150-158"
+    status: listed
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Of secondary propositions, and of the principles of their symbolical expression"
+    pages: "159-176"
+    status: listed
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Of the methods and processes to be adopted in the treatment of secondary propositions"
+    pages: "177-184"
+    status: listed
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Analysis of a portion of Dr. Samuel Clarke’s “Demonstration of the Being and Attributes of God,” and of a portion of the “Ethica Ordine Geometrico Demonstrata” of Spinoza"
+    pages: "185-218"
+    status: listed
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Example of the analysis of a system of equations by the method of reduction to a single equivalent equation V = 0, wherein V satisfies the condition V (1 - V) = 0"
+    pages: "219-225"
+    status: listed
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "The Aristotelian logic and its modern extensions, examined by the method of this treatise"
+    pages: "226-242"
+    status: listed
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "On the theory of probabilities"
+    pages: "243-252"
+    status: listed
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Demonstration of a general method for the solution of problems in the theory of probabilities"
+    pages: "253-275"
+    status: listed
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Elementary illustrations of the general method in probabilities"
+    pages: "276-294"
+    status: listed
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "Of statistical conditions"
+    pages: "295-319"
+    status: listed
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "Problems relating to the connexion of causes and effects"
+    pages: "320-375"
+    status: listed
+  - id: ch21
+    kind: chapter
+    number: "XXI"
+    title: "Particular application of the previous general method to the question of the probability of judgments"
+    pages: "376-398"
+    status: listed
+  - id: ch22
+    kind: chapter
+    number: "XXII"
+    title: "On the nature of science, and the constitution of the intellect"
+    pages: "399-424"
+    status: listed
+  - id: errata
+    kind: appendix
+    title: "Errata"
+    status: listed
+editions:
+  - repo: https://github.com/porism-library/boole-investigation-laws-thought-1854
+    html: https://porism-library.org/boole-investigation-laws-thought-1854/
+    pdf: https://porism-library.org/boole-investigation-laws-thought-1854/boole-investigation-laws-thought-1854.pdf
+    made_with: worker
+    covers: [dedication, preface, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch20, ch21, ch22, errata]
+    review:
+      tier: ai-reviewed
+      release: "fb1c7eb"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"

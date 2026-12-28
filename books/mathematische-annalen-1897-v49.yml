@@ -10,14 +10,244 @@ subjects: ["20", "14", "35"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1897 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1897 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1897_49
     sha256: feec8e83c0f4cdb3f25917c1ec1a1a3500f782c193a9f875bceb2ea6f50af95a
     pages: 605
     note: Internet Archive copy.
-survey: {done: false}
-status: scan-ready
-contents: []
-editions: []
+    quality: {gate: pass}
+survey: {done: true, issue: 482}
+status: listed
+listed_on: "2026-12-27"
+contents:
+  - id: enriques-1897
+    kind: article
+    title: "Sulle irrazionalità da cui può farsi dipendere la risoluzione d'un' equazione algebrica f(xyz) = 0 con funzioni razionali di due parametri"
+    authors:
+      - "Federigo Enriques"
+    pages: "1-23"
+    status: listed
+  - id: bouwman-1897
+    kind: article
+    title: "Die Plücker'schen Zahlen der Abweichungscurve"
+    authors:
+      - "W. Bouwman"
+    pages: "24-38"
+    status: listed
+  - id: hoyer-1897
+    kind: article
+    title: "Anwendungen der Theorie des Zusammenhanges in Reihen auf die Theorie der Substitutionengruppen"
+    authors:
+      - "P. Hoyer"
+    pages: "39-48"
+    status: listed
+  - id: hirsch-1897
+    kind: article
+    title: "Ueber eine charakteristische Eigenschaft der Differentialgleichungen der Variationsrechnung"
+    authors:
+      - "Arthur Hirsch"
+    pages: "49-72"
+    status: listed
+  - id: baur-1897
+    kind: article
+    title: "Ueber den Zusammenhang zwischen der Dedekind-Weber'schen Normalbasis und dem Hensel'schen absoluten Fundamentalsystem"
+    authors:
+      - "Ludwig Baur"
+    pages: "73-82"
+    status: listed
+  - id: weber-1897
+    kind: article
+    title: "Ueber Zahlengruppen in algebraischen Körpern (Zweite Abhandlung)"
+    authors:
+      - "H. Weber"
+    pages: "83-100"
+    status: listed
+  - id: heffter-1897
+    kind: article
+    title: "Ueber Tripelsysteme"
+    authors:
+      - "Lothar Heffter"
+    pages: "101-112"
+    status: listed
+  - id: bochert-1897
+    kind: article
+    number: "III"
+    title: "Ueber die Zahl der verschiedenen Werthe, die eine Function gegebener Buchstaben durch Vertauschung derselben erlangen kann"
+    authors:
+      - "Alfred Bochert"
+    pages: "113-132"
+    status: listed
+  - id: bochert-1897-2
+    kind: article
+    number: "II"
+    title: "Ueber die Classe der transitiven Substitutionengruppen"
+    authors:
+      - "Alfred Bochert"
+    pages: "133-144"
+    status: listed
+  - id: staeckel-1897
+    kind: article
+    title: "Ueber die Integration der Hamilton'schen Differentialgleichung mittels Separation der Variabeln"
+    authors:
+      - "Paul Stäckel"
+    pages: "145-147"
+    status: listed
+  - id: netto-1897
+    kind: article
+    title: "Eine arithmetische Formel"
+    authors:
+      - "E. Netto"
+    pages: "148"
+    status: listed
+  - id: staeckel-1897-2
+    kind: article
+    title: "Gauss, die beiden Bolyai und die nichteuklidische Geometrie"
+    authors:
+      - "Paul Stäckel"
+      - "Friedrich Engel"
+    pages: "149-206"
+    status: listed
+  - id: cantor-1897
+    kind: article
+    title: "Beiträge zur Begründung der transfiniten Mengenlehre (Zweiter Artikel)"
+    authors:
+      - "Georg Cantor"
+    pages: "207-246"
+    status: listed
+  - id: basset-1897
+    kind: article
+    title: "A Theory of Magnetic Action upon Light"
+    authors:
+      - "A. B. Basset"
+    pages: "247-254"
+    status: listed
+  - id: staeckel-1897-3
+    kind: article
+    title: "Biegungen und conjugirte Systeme"
+    authors:
+      - "Paul Stäckel"
+    pages: "255-310"
+    status: listed
+  - id: ahrens-1897
+    kind: article
+    title: "Ueber das Gleichungssystem einer Kirchhoff'schen galvanischen Stromverzweigung"
+    authors:
+      - "W. Ahrens"
+    pages: "311-324"
+    status: listed
+  - id: pincherle-1897
+    kind: article
+    title: "Mémoire sur le calcul fonctionnel distributif"
+    authors:
+      - "S. Pincherle"
+    pages: "325-382"
+    status: listed
+  - id: kneser-1897
+    kind: article
+    title: "Einige Sätze über die asymptotische Darstellung von Integralen linearer Differentialgleichungen"
+    authors:
+      - "Adolf Kneser"
+    pages: "383-399"
+    status: listed
+  - id: krazer-1897
+    kind: article
+    title: "Ueber die Convergenz der Thetareihe"
+    authors:
+      - "A. Krazer"
+    pages: "400-416"
+    status: listed
+  - id: sonin-1897
+    kind: article
+    title: "Ueber die Integration der partiellen Differentialgleichungen zweiter Ordnung"
+    authors:
+      - "N. J. Sonin"
+    pages: "417-447"
+    status: listed
+  - id: loewy-1897
+    kind: article
+    number: "II"
+    title: "Zur Theorie der linearen Substitutionen. II"
+    authors:
+      - "Alfred Loewy"
+    pages: "448-452"
+    status: listed
+  - id: horn-1897
+    kind: article
+    number: "I"
+    title: "Verwendung asymptotischer Darstellungen zur Untersuchung der Integrale einer speciellen linearen Differentialgleichung. I"
+    authors:
+      - "J. Horn"
+    pages: "453-472"
+    status: listed
+  - id: horn-1897-2
+    kind: article
+    number: "II"
+    title: "Verwendung asymptotischer Darstellungen zur Untersuchung der Integrale einer speciellen linearen Differentialgleichung. II"
+    authors:
+      - "J. Horn"
+    pages: "473-496"
+    status: listed
+  - id: study-1897
+    kind: article
+    title: "Das Apollonische Problem"
+    authors:
+      - "E. Study"
+    pages: "497-542"
+    status: listed
+  - id: weber-1897-2
+    kind: article
+    title: "Theorie der Involutionssysteme partieller Differentialgleichungen erster Ordnung in beliebig vielen abhängigen und unabhängigen Variabeln (Erste Abhandlung)"
+    authors:
+      - "E. v. Weber"
+    pages: "543-572"
+    status: listed
+  - id: beke-1897
+    kind: article
+    title: "Zur Gruppentheorie der homogenen linearen Differentialgleichungen"
+    authors:
+      - "Emanuel Beke"
+    pages: "573-580"
+    status: listed
+  - id: beke-1897-2
+    kind: article
+    title: "Ueber die Einfachheit der alternirenden Gruppe"
+    authors:
+      - "Emanuel Beke"
+    pages: "581-582"
+    status: listed
+  - id: gubler-1897
+    kind: article
+    title: "Beweis einer Formel des Herrn Sonine"
+    authors:
+      - "E. Gubler"
+    pages: "583-584"
+    status: listed
+  - id: reye-1897
+    kind: article
+    title: "Neue Eigenschaften des Strahlencomplexes zweiten Grades"
+    authors:
+      - "Th. Reye"
+    pages: "585-595"
+    status: listed
+  - id: morley-1897
+    kind: article
+    title: "A construction by the ruler of a point covariant with five given points"
+    authors:
+      - "F. Morley"
+    pages: "596-600"
+    status: listed
+editions:
+  - repo: https://github.com/porism-library/mathematische-annalen-1897-v49
+    html: https://porism-library.org/mathematische-annalen-1897-v49/
+    pdf: https://porism-library.org/mathematische-annalen-1897-v49/mathematische-annalen-1897-v49.pdf
+    made_with: worker
+    covers: [enriques-1897, bouwman-1897, hoyer-1897, hirsch-1897, baur-1897, weber-1897, heffter-1897, bochert-1897, bochert-1897-2, staeckel-1897, netto-1897, staeckel-1897-2, cantor-1897, basset-1897, staeckel-1897-3, ahrens-1897, pincherle-1897, kneser-1897, krazer-1897, sonin-1897, loewy-1897, horn-1897, horn-1897-2, study-1897, weber-1897-2, beke-1897, beke-1897-2, gubler-1897, reye-1897, morley-1897]
+    review:
+      tier: ai-reviewed
+      release: "bc7f43f"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"

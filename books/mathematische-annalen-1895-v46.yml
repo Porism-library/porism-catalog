@@ -10,14 +10,257 @@ subjects: ["34", "20", "35"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1895 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1895 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1895_46
     sha256: ea91131485bde2b35136c62aa9b535ffe5ee33923c4a2fbf02b442de51ff97b5
     pages: 613
     note: Internet Archive copy.
-survey: {done: false}
-status: scan-ready
-contents: []
-editions: []
+    quality: {gate: pass}
+survey: {done: true, issue: 481}
+status: listed
+listed_on: "2026-12-27"
+contents:
+  - id: contents
+    kind: front-matter
+    title: "Inhalt des sechsundvierzigsten Bandes"
+    pages: "III-IV"
+    status: listed
+  - id: weber-1895
+    kind: article
+    title: "Die singulären Lösungen der partiellen Differentialgleichungen mit 3 Variabeln"
+    authors:
+      - "Eduard v. Weber"
+    pages: "1-30"
+    status: listed
+  - id: baur-1895
+    kind: article
+    title: "Aufstellung eines vollständigen Systems von Differentialen erster Gattung in einem cubischen Functionenkörper"
+    authors:
+      - "Ludwig Baur"
+    pages: "31-61"
+    status: listed
+  - id: schilling-1895
+    kind: article
+    title: "Die geometrische Theorie der Schwarz'schen s-Function für complexe Exponenten (Erste Abhandlung)"
+    authors:
+      - "Fritz Schilling"
+    pages: "62-76"
+    status: listed
+  - id: klein-1895
+    kind: article
+    title: "Autographirte Vorlesungshefte, II"
+    authors:
+      - "Felix Klein"
+    pages: "77-90"
+    status: listed
+  - id: hilbert-1895
+    kind: article
+    title: "Ueber die gerade Linie als kürzeste Verbindung zweier Punkte"
+    authors:
+      - "David Hilbert"
+    pages: "91-96"
+    status: listed
+  - id: voss-1895
+    kind: article
+    title: "Ueber isometrische Flächen"
+    authors:
+      - "A. Voss"
+    pages: "97-132"
+    status: listed
+  - id: voss-1895-2
+    kind: article
+    title: "Ueber conforme Abbildung"
+    authors:
+      - "A. Voss"
+    pages: "133-143"
+    status: listed
+  - id: schroder-1895
+    kind: article
+    title: "Note über die Algebra der binären Relative"
+    authors:
+      - "Ernst Schröder"
+    pages: "144-158"
+    status: listed
+  - id: winston-1895
+    kind: article
+    title: "Eine Bemerkung zur Theorie der hypergeometrischen Function"
+    authors:
+      - "M. Winston"
+    pages: "159-160"
+    status: listed
+  - id: picard-1895
+    kind: article
+    title: "Sur les groupes de transformations des équations différentielles linéaires"
+    authors:
+      - "Émile Picard"
+    pages: "161-166"
+    status: listed
+  - id: runge-1895
+    kind: article
+    title: "Ueber die numerische Auflösung von Differentialgleichungen"
+    authors:
+      - "C. Runge"
+    pages: "167-178"
+    status: listed
+  - id: enriques-1895
+    kind: article
+    title: "Sui sistemi lineari di superficie algebriche ad intersezioni variabili iperellittiche"
+    authors:
+      - "Federigo Enriques"
+    pages: "179-199"
+    status: listed
+  - id: ritter-1895
+    kind: article
+    title: "Die Stetigkeit der automorphen Functionen bei stetiger Abänderung des Fundamentalbereichs. Theil II"
+    authors:
+      - "Ernst Ritter"
+    pages: "200-248"
+    status: listed
+  - id: rethy-1895
+    kind: article
+    title: "Strahlformen incompressibler reibungsloser Flüssigkeiten"
+    authors:
+      - "M. Réthy"
+    pages: "249-272"
+    status: listed
+  - id: hurwitz-1895
+    kind: article
+    title: "Ueber die Bedingungen, unter welchen eine Gleichung nur Wurzeln mit negativen reellen Theilen besitzt"
+    authors:
+      - "A. Hurwitz"
+    pages: "273-284"
+    status: listed
+  - id: kohn-1895
+    kind: article
+    title: "Ueber die Erweiterung eines Grundbegriffs der Geometrie der Lage"
+    authors:
+      - "Gustav Kohn"
+    pages: "285-309"
+    status: listed
+  - id: netto-1895
+    kind: article
+    title: "Ueber einen Lüroth-Gordan'schen Satz"
+    authors:
+      - "Eugen Netto"
+    pages: "310-318"
+    status: listed
+  - id: jablonowski-1895
+    kind: article
+    title: "Preisaufgabe der Fürstlich Jablonowski'schen Gesellschaft"
+    authors:
+      - "Fürstlich Jablonowski'sche Gesellschaft"
+    pages: "319-320"
+    status: listed
+  - id: holder-1895
+    kind: article
+    title: "Bildung zusammengesetzter Gruppen"
+    authors:
+      - "Otto Hölder"
+    pages: "321-422"
+    status: listed
+  - id: reye-1895
+    kind: article
+    title: "Ueber die focalen Eigenschaften collinearer Gebilde"
+    authors:
+      - "Th. Reye"
+    pages: "423-441"
+    status: listed
+  - id: krazer-1895
+    kind: article
+    title: "Die quadratische Transformation der Thetafunctionen"
+    authors:
+      - "A. Krazer"
+    pages: "442-461"
+    status: listed
+  - id: noether-1895
+    kind: article
+    title: "Arthur Cayley"
+    authors:
+      - "M. Noether"
+    pages: "462-480"
+    status: listed
+  - id: cantor-1895
+    kind: article
+    title: "Beiträge zur Begründung der transfiniten Mengenlehre (Erster Artikel)"
+    authors:
+      - "Georg Cantor"
+    pages: "481-512"
+    status: listed
+  - id: stackel-1895
+    kind: article
+    title: "Ueber arithmetische Eigenschaften analytischer Functionen"
+    authors:
+      - "Paul Stäckel"
+    pages: "513-520"
+    status: listed
+  - id: picard-1895-2
+    kind: article
+    title: "Sur les points singuliers des équations différentielles du premier ordre"
+    authors:
+      - "Émile Picard"
+    pages: "521-528"
+    status: listed
+  - id: schilling-1895-2
+    kind: article
+    title: "Die geometrische Theorie der Schwarz'schen s-Function für complexe Exponenten (Zweite Abhandlung)"
+    authors:
+      - "Fritz Schilling"
+    pages: "529-538"
+    status: listed
+  - id: hoyer-1895
+    kind: article
+    title: "Verallgemeinerung zweier Sätze aus der Theorie der Substitutionengruppen"
+    authors:
+      - "P. Hoyer"
+    pages: "539-544"
+    status: listed
+  - id: noether-1895-2
+    kind: article
+    title: "Note über die Siebensysteme von Kegelschnitten, welche durch die Berührungspunkte der Doppeltangenten einer ebenen Curve vierter Ordnung gehen"
+    authors:
+      - "M. Noether"
+    pages: "545-556"
+    status: listed
+  - id: beke-1895
+    kind: article
+    title: "Ueber die allgemeinste Differentialresolvente der homogenen linearen Differentialgleichungen"
+    authors:
+      - "Emanuel Beke"
+    pages: "557-560"
+    status: listed
+  - id: taber-1895
+    kind: article
+    title: "On the Automorphic Linear Transformation of an Alternate Bilinear Form"
+    authors:
+      - "Henry Taber"
+    pages: "561-583"
+    status: listed
+  - id: pochhammer-1895
+    kind: article
+    title: "Ueber die Differentialgleichungen der F-Reihen dritter Ordnung"
+    authors:
+      - "L. Pochhammer"
+    pages: "584-605"
+    status: listed
+  - id: gordan-1895
+    kind: article
+    title: "Ueber unverzweigte lineare Differentialgleichungen der zweiten Ordnung auf ebenen Curven vierten Grades"
+    authors:
+      - "Paul Gordan"
+    pages: "606-608"
+    status: listed
+editions:
+  - repo: https://github.com/porism-library/mathematische-annalen-1895-v46
+    html: https://porism-library.org/mathematische-annalen-1895-v46/
+    pdf: https://porism-library.org/mathematische-annalen-1895-v46/mathematische-annalen-1895-v46.pdf
+    made_with: worker
+    covers: [contents, weber-1895, baur-1895, schilling-1895, klein-1895, hilbert-1895, voss-1895, voss-1895-2, schroder-1895, winston-1895, picard-1895, runge-1895, enriques-1895, ritter-1895, rethy-1895, hurwitz-1895, kohn-1895, netto-1895, jablonowski-1895, holder-1895, reye-1895, krazer-1895, noether-1895, cantor-1895, stackel-1895, picard-1895-2, schilling-1895-2, hoyer-1895, noether-1895-2, beke-1895, taber-1895, pochhammer-1895, gordan-1895]
+    review:
+      tier: ai-reviewed
+      release: "dbeca24"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-28"

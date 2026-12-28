@@ -10,8 +10,18 @@ subjects: ["55", "57"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Published 1922. Use the first edition; the second edition (1931) is not yet in the US public domain.
-scans: []
-status: wanted
+  evidence: >-
+    The title page (PDF p. 5) is dated 1922 and names no later edition. Use the first edition; the second edition
+    (1931) is not yet in the US public domain.
+scans:
+  - provider: internet-archive
+    provider_id: Cambricoll191602amerrich
+    sha256: ce21497a20b6c2e6a189fd776c841b5af44d2b455af96294e921ee509cf265a2
+    pages: 168
+    note: >-
+      University of California copy of The Cambridge Colloquium 1916, Part II, which is this book; the Internet
+      Archive files it under the Colloquium's name. Printed page n is PDF page n + 12.
+survey: {done: false}
+status: scan-ready
 contents: []
 editions: []

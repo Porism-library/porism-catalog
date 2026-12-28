@@ -11,14 +11,98 @@ subjects: ["41", "30", "28"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1918 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1918 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1918_79_1-2
     sha256: 825b28da687d9ad67d81df53fbb3c95542ee433489775dd55baa3e45656499b3
     pages: 213
     note: Internet Archive copy.
-survey: {done: false}
-status: scan-ready
-contents: []
-editions: []
+    quality: {gate: pass}
+survey: {done: true, issue: 484}
+status: listed
+listed_on: "2026-12-27"
+contents:
+  - id: bernstein-1918
+    kind: article
+    title: "Quelques remarques sur l'interpolation"
+    authors:
+      - "Serge Bernstein"
+    pages: "1-12"
+    status: listed
+  - id: berliner-1918
+    kind: article
+    title: "Über zwei neue projektive natürliche Geometrien"
+    authors:
+      - "H. Berliner"
+    pages: "13-39"
+    status: listed
+  - id: dingler-1918
+    kind: article
+    title: "Über wohlgeordnete Mengen"
+    authors:
+      - "Hugo Dingler"
+    pages: "40-55"
+    status: listed
+  - id: schmeidler-1918
+    kind: article
+    title: "Zur Theorie der primären Punktmoduln"
+    authors:
+      - "Werner Schmeidler"
+    pages: "56-75"
+    status: listed
+  - id: konig-1918
+    kind: article
+    title: "Die Reduktions- und Reziprozitätstheoreme bei den Riemannschen Transzendenten"
+    authors:
+      - "Robert König"
+    pages: "76-135"
+    status: listed
+  - id: bohr-1918
+    kind: article
+    title: "Zur Theorie der allgemeinen Dirichletschen Reihen"
+    authors:
+      - "Harald Bohr"
+    pages: "136-156"
+    status: listed
+  - id: hausdorff-1918
+    kind: article
+    title: "Dimension und äußeres Maß"
+    authors:
+      - "Felix Hausdorff"
+    pages: "157-179"
+    status: listed
+  - id: mohrmann-1918
+    kind: article
+    title: "Über die Graßmannschen Doppelverhältnisse von vier geraden Linien im Raum"
+    authors:
+      - "Hans Mohrmann"
+    pages: "180-197"
+    status: listed
+  - id: reye-1918
+    kind: article
+    title: "Die Symmetrieachsen des Nullraums und seines linearen Strahlenkomplexes"
+    authors:
+      - "Th. Reye"
+    pages: "198-200"
+    status: listed
+  - id: gross-1918
+    kind: article
+    title: "Eine ganze Funktion, für die jede komplexe Zahl Konvergenzwert ist"
+    authors:
+      - "Wilhelm Gross"
+    pages: "201-208"
+    status: listed
+editions:
+  - repo: https://github.com/porism-library/mathematische-annalen-1918-v79-1-2
+    html: https://porism-library.org/mathematische-annalen-1918-v79-1-2/
+    pdf: https://porism-library.org/mathematische-annalen-1918-v79-1-2/mathematische-annalen-1918-v79-1-2.pdf
+    made_with: worker
+    covers: [bernstein-1918, berliner-1918, dingler-1918, schmeidler-1918, konig-1918, bohr-1918, hausdorff-1918, mohrmann-1918, reye-1918, gross-1918]
+    review:
+      tier: ai-reviewed
+      release: "ce251c8"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-28"

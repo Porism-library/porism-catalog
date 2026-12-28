@@ -1,0 +1,25 @@
+id: galilei-dialogues-concerning-two-1914
+type: book
+title: Dialogues Concerning Two New Sciences
+subtitle: Translated by Henry Crew and Alfonso de Salvio; introduction by Antonio Favaro
+authors:
+  - Galileo Galilei
+published:
+  year: 1914
+  place: New York
+  publisher: Macmillan
+language: en
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1914 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1627; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: dialoguesconcern00galiuoft
+request:
+  issue: 1627
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []

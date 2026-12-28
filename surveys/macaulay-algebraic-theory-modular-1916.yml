@@ -1,0 +1,146 @@
+book_id: macaulay-algebraic-theory-modular-1916
+surveyed: '2026-12-27T13:27:10Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 1.39
+  tokens:
+  minutes: 6.3
+scan:
+  provider: internet-archive
+  provider_id: algebraictheoryo00macauoft
+  file: algebraictheoryo00macauoft.pdf
+  sha256: e85a7adbf1ebc70f9bfb66ef660926b2960c53b7c8693a1d3024251353ec8d5c
+  bytes: 8721910
+  url: https://archive.org/download/algebraictheoryo00macauoft/algebraictheoryo00macauoft.pdf
+ocr:
+  prose_pages: 124
+  median_prose_confidence: 94.2
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 116 of 126
+    page_numbers_not_found:
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 13
+      - 14
+      - 17
+      - 19
+      - 121
+    conventions: 9
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: titled
+    entries: 9
+    figures: 3
+    uncertain: 3
+  warnings:
+    - PDF pages 13-16 between preface and definitions belong to no entry
+pdf_pages: 136
+title_page: 9
+contents_pages: [13, 14, 15, 16]
+page_map:
+  - {pdf_first: 7, pdf_last: 20, printed_first: "i", style: roman}
+  - {pdf_first: 21, pdf_last: 132, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-vi"
+    pdf_pages: "11-12"
+    note: "Signed F. S. Macaulay, London, June, 1916."
+  - id: definitions
+    kind: front-matter
+    title: "Definitions"
+    pages: "xi-xii"
+    pdf_pages: "17-18"
+    note: "A list of defined terms with article and page numbers (an index of definitions), set like the contents. The contents itself (pp. vii-x, PDF 13-16) is not entered."
+  - id: references
+    kind: front-matter
+    title: "List of References"
+    pages: "xiii-xiv"
+    pdf_pages: "19-20"
+    note: "Works cited in the text by initial letters, e.g. (L, p. 51), (K, p. 219), (M_1)."
+  - id: introduction
+    kind: chapter
+    title: "Introduction"
+    pages: "1-2"
+    pdf_pages: "21-22"
+    note: "Headed by the book title 'The Algebraic Theory of Modular Systems' and then 'Introduction'. No numbered articles; § 1 begins Section I."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "The Resultant"
+    pages: "3-17"
+    pdf_pages: "23-37"
+    note: "Articles §§ 1-12."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "The Resolvent"
+    pages: "18-28"
+    pdf_pages: "38-48"
+    note: "Articles §§ 13-22."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "General Properties of Modules"
+    pages: "29-63"
+    pdf_pages: "49-83"
+    note: "Articles §§ 23-56. Unnumbered centred subheadings inside the chapter (headings only, no separate entries): 'Unmixed Modules' p. 49 (PDF 69, before § 48); 'Solution of Homogeneous Linear Equations' p. 58 (PDF 78, before § 54); 'Noether's Theorem' p. 60 (PDF 80, before § 55). Chapter ends half-way down p. 63 (PDF 83), rest of page blank."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The Inverse System and Modular Equations"
+    pages: "64-100"
+    pdf_pages: "84-120"
+    note: "Heading reads 'IV. The Inverse System and Modular Equations'; the contents lists it as 'IV. The Inverse System'. Articles §§ 57-93. Unnumbered centred subheadings inside the chapter: 'Properties of Simple Modules' p. 77 (PDF 97, before § 67); 'Modular Equations of Unmixed Modules' p. 85 (PDF 105, before § 77)."
+  - id: note-ideals
+    kind: appendix
+    title: "Note on the Theory of Ideals"
+    pages: "101-112"
+    pdf_pages: "121-132"
+    note: "No article numbers. Uses Greek α, β, γ for algebraic numbers and Ω(α), ω(α) for a corpus and its integers. Printer's colophon at the foot of p. 112."
+notation:
+  - "Articles (§) are numbered straight through the book, § 1 (p. 3) to § 93 (p. 100), with bold numbers and often a bold title ('37. Hilbert's Theorem'); cited as '§ 37', '§§ 50—53', and in the contents and definitions lists under the heading 'ART.'. Sections I-IV are cited by roman numeral; running heads end with '[I', '[II', etc."
+  - "Theorem statements are set in italic after the article number; 'Definition(s).' and 'Example.' are italic run-in heads; defined terms are italic."
+  - "References to the literature are by initial letters in parentheses, with subscripts for several works by one author: (L, p. 51), (K, p. 219), (M_1), (H_1), (W_1), (W_2); see the List of References (PDF 19-20)."
+  - "Displayed equations are numbered occasionally (1), (2), ... at the right, restarting within articles; in §§ 78-80 systems of equations are labelled (A), (B), (C) at the left (PDF 108-110)."
+  - "Modules are italic capitals M, M', M'', M_1, ...; M^{(r)} for the module with r variables treated as parameters (§ 43); M/M' residual module; [M, M'] for L.C.M.; (M, M') for G.C.M. and also (F_1, F_2, ..., F_k) for the module with that basis. Abbreviations G.C.M., L.C.M., H.C.F. set in small capitals."
+  - "Two congruence signs, kept distinct: 'F = 0 mod M' (relative sense, ordinary equals) and 'F ≡ 0 mod M' (absolute sense, three bars), PDF 22; write '\\bmod M'."
+  - "Old-style factorial: |t with the bar under and left of the number, e.g. μ = |t+n-1 / (|t |n-1) on PDF 23; transcribe as (t+n-1)!/(t!(n-1)!), using '!' consistently (see conventions)."
+  - "Inequalities are slanted: ⩽, ⩾ (\\leqslant, \\geqslant), alongside plain < and > (PDF 84)."
+  - "Power products ω_1, ω_2, ..., ω_μ (Greek omega) of the variables x_1, ..., x_n; inverse power products ω^{-1}; dialytic and inverse arrays are bordered arrays of coefficients with labels at the left and right (PDF 23-24, 28-29), to be set as arrays, not figures."
+  - "Greek letters in use: α β γ ε (lunate ϵ form) λ μ ξ η φ ψ ω Ω; π for the number of points; u, v, w italic Latin for linear forms and parameters u_1, ..., u_n (the u-resultant, u-resolvent)."
+  - "Language: English of 1916, British spelling ('presentment', 'co-ordinates', hyphenated 'co-efficients' at line breaks only); 'whole function' means polynomial (footnote PDF 21); 'spread' for an algebraic variety; 'module' for an ideal of polynomials."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a is slanted with a thin, light stroke (a_0, a_1 coefficients). α in this fount is an upright, rounder, heavier letter that looks like a bold roman a with a small hooked tail; it is the algebraic number in the Note, listed as 'α, β, γ'.", latex: 'a, \alpha', reference_pdf_pages: [122], settled: true, crops: [{pdf_page: 122, box: [60, 450, 400, 28], shows: '\text{If } \alpha, \beta, \gamma, \ldots \text{ are whole numbers } \alpha \pm \beta'}, {pdf_page: 122, box: [450, 240, 240, 22], shows: 'a_0\alpha \text{ is a whole number } \beta'}]}
+  - {glyphs: "w / ω", rule: "Italic w (linear form, u, v, w) is a round-bottomed Modern italic letter, like v; ω (power products ω_1, ..., ω_μ) is told apart not by its bottom but by its open, curled top and smaller size (PDF 23).", latex: 'w, \omega', reference_pdf_pages: [23, 42, 84], settled: true, crops: [{pdf_page: 42, box: [220, 805, 480, 35], shows: '\lambda_1 vw + \lambda_2 wu + \lambda_3 uv \text{ and } \mu_1 vw + \mu_2 wu + \mu_3 uv'}, {pdf_page: 23, box: [110, 632, 290, 35], shows: '\omega_1^{(t)}, \omega_2^{(t)}, \ldots, \omega_\mu^{(t)}'}]}
+  - {glyphs: "v / ν", rule: "Only italic v appears (round-bottomed Modern italic, as in uv, vw; do not take its round bottom for ν); no ν seen in the census.", latex: 'v', reference_pdf_pages: [42], settled: true, crops: [{pdf_page: 42, box: [220, 805, 480, 35], shows: '\lambda_1 vw + \lambda_2 wu + \lambda_3 uv'}]}
+  - {glyphs: "= / ≡ (mod)", rule: "Two bars = relative membership, three bars ≡ absolute membership (used only with the Resultant); both printed side by side on PDF 22. Do not normalise one to the other.", latex: '= 0 \bmod M, \equiv 0 \bmod M', reference_pdf_pages: [22], settled: true, crops: [{pdf_page: 22, box: [40, 218, 660, 54], shows: 'F = 0 \bmod M, \text{ or } F \equiv 0 \bmod M'}]}
+  - {glyphs: "⩽ / <", rule: "The book's 'less than or equal' is the slanted form with a slanted lower bar; strict < has no bar. Write ⩽ as \\leqslant (and ⩾ as \\geqslant).", latex: '\leqslant, <', reference_pdf_pages: [84], settled: true, crops: [{pdf_page: 84, box: [60, 718, 640, 24], shows: '\text{of degree } \leqslant t. \ldots \text{ of degree } < t'}]}
+  - {glyphs: "ε / ∈", rule: "The unit ε of the Note is the lunate (ϵ-shaped) epsilon; set-membership ∈ is not used in the book. Write \\epsilon.", latex: '\epsilon', reference_pdf_pages: [122], settled: true, crops: [{pdf_page: 122, box: [200, 563, 500, 24], shows: '\epsilon \text{ is called a unit if } \ldots \epsilon'}]}
+  - {glyphs: "old factorial |t", rule: "Factorial printed with a bar under and to the left of the number (|t, |n-1). Transcribe as t!, (n-1)! throughout.", latex: 't!', reference_pdf_pages: [23], settled: true, crops: [{pdf_page: 23, box: [465, 612, 160, 85], shows: '\mu = \frac{(t+n-1)!}{t!\,(n-1)!}'}]}
+  - {glyphs: "Ω / ω (corpus)", rule: "Capital Ω(α) is the corpus generated by α; small ω(α) the aggregate of its algebraic integers (Note only). Plain Greek, not Fraktur.", latex: '\Omega(\alpha), \omega(\alpha)', reference_pdf_pages: [122], settled: true, crops: [{pdf_page: 122, box: [60, 870, 640, 80], shows: '\omega(\alpha) \ldots \Omega(1) \ldots \omega(1)'}]}
+  - {glyphs: "l / 1", rule: "Italic l (curved, with a tail) is used heavily for degrees: l_1, l_2, ..., l_n, x_1^{l_1}, l+1, l-1, l_1+1, often beside the digit 1 and subscripts _1. Clear at full size; in subscripts, exponents and diagram labels (PDF 87, 94) read the tail and slant before deciding.", latex: 'l, 1', reference_pdf_pages: [27, 87, 94], settled: true, crops: [{pdf_page: 27, box: [45, 395, 230, 28], shows: 'l = l_1 + l_2 + \ldots + l_n - n'}]}
+html_chunking: {level: 1, section_list: titled, section_numbers: printed, reason: "five chapters of 11-37 pages made of 93 short articles (often under a page) numbered straight through the book and cited as § n"}
+figures:
+  - {entry: ch4, pdf_page: 87, label: "", caption: "Unlabelled diagram of the dialytic array (upper) and inverse array (lower) of § 59: staircase of compartments labelled l, l+1, l+2, l+3 and 0, 1, 2, with dashed rows; columns headed ω_1 ω_2 ω_3 ... (cited as 'the diagram of § 59')"}
+  - {entry: ch4, pdf_page: 94, label: "", caption: "Unlabelled diagram of the Noetherian array (§ 65): two staircases of compartments labelled l_1, l_1+1, l_1+2, l_1+3 and 0, 1, l-1 ... l+3 with dashed rows"}
+  - {entry: ch4, pdf_page: 116, label: "", caption: "Diagram for the Theorem of Residuation (§ 87): rectangle with corners M, M', M_1, M'_1, sides labelled F_1, F'_1, F, F', and (F_2, F_3, ..., F_r) in the centre"}
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1-6 are cover, blank leaves and the Internet Archive digitization notice (PDF 5); not part of the book."}
+  - {pdf_page: 133, problem: "PDF 133-136 are blank leaves, a University of Toronto library card pocket (PDF 135) and the back cover; not part of the book."}
+  - {pdf_page: 13, problem: "OCR of the contents and definitions pages (PDF 13-18) is poor (page numbers misread, dotted leaders as noise); read them on the images."}
+uncertain:
+  - {pdf_page: 94, what: "Exact labels in the Noetherian-array diagram (l_1 vs l) not read at full zoom; the figures job should read them."}
+  - {pdf_page: 23, what: "Bordered coefficient arrays (PDF 23, 24, 28, 29, 54, 72-75, 78-79) are typeset arrays with dotted rows; treated here as tables, not figures."}
+  - {pdf_page: 122, what: "In the Note, the upright heavy 'a'-shaped letter is taken as α from the list 'α, β, γ'; a reviewer may wish to confirm against the crops."}
+summary: "Macaulay's Cambridge Tract No. 19 (1916): preface, definitions list and references (pp. v-xiv), an Introduction, four Sections (I The Resultant, II The Resolvent, III General Properties of Modules, IV The Inverse System and Modular Equations) with articles §§ 1-93 numbered straight through, and a Note on the Theory of Ideals (pp. 101-112) — 9 entries. The scan is complete and clean (printed page = PDF page - 20 throughout the text), with only three diagrams."
