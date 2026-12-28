@@ -94,15 +94,15 @@ contents:
     authors:
       - "Wilhelm Gross"
     pages: "201-208"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/mathematische-annalen-1918-v79-1-2
     html: https://porism-library.org/mathematische-annalen-1918-v79-1-2/
     pdf: https://porism-library.org/mathematische-annalen-1918-v79-1-2/mathematische-annalen-1918-v79-1-2.pdf
     made_with: worker
-    covers: [bernstein-1918, berliner-1918, dingler-1918, bohr-1918]
+    covers: [bernstein-1918, berliner-1918, dingler-1918, bohr-1918, gross-1918]
     review:
       tier: ai-reviewed
-      release: "e241dba"
+      release: "b2c866c"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
