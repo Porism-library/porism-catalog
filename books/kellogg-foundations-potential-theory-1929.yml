@@ -103,7 +103,7 @@ contents:
     kind: appendix
     title: "Bibliographical Notes"
     pages: "377-378"
-    status: wanted
+    status: listed
   - id: index
     kind: appendix
     title: "Index"
@@ -114,9 +114,9 @@ editions:
     html: https://porism-library.org/kellogg-foundations-potential-theory-1929/
     pdf: https://porism-library.org/kellogg-foundations-potential-theory-1929/kellogg-foundations-potential-theory-1929.pdf
     made_with: worker
-    covers: [ch1]
+    covers: [ch1, bibliographical-notes]
     review:
       tier: ai-reviewed
-      release: "f29df37"
+      release: "9b7dae1"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-27"
+      date: "2026-12-28"
