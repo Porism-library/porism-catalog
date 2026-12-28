@@ -187,6 +187,8 @@ function jobBody(job) {
   const lines = [
     `<!-- porism-job: ${job.job_id} -->`,
     `<!-- porism-priority: ${job.priority} -->`,
+    job.figures?.batch ? `<!-- porism-figures-limit: ${job.figures.batch} -->` : null,
+    job.raised_on ? `<!-- porism-figures-day: ${job.raised_on} -->` : null,
     `**${job.kind} job** for *${job.title}*${job.entry_title ? `, ${job.entry_title}` : ""}.`,
     "",
     `- Record: \`books/${job.book_id}.yml\``,
@@ -197,6 +199,7 @@ function jobBody(job) {
     ...(job.reports ? reportJobLines(job) : []),
     job.kind === "figures" && !job.reports && job.repo ? `- Book repository: https://github.com/${job.repo}` : null,
     job.kind === "figures" && job.figures ? `- Figures: ${job.figures.settled} of ${job.figures.count} settled` : null,
+    job.figures?.batch ? `- This job: the next ${job.figures.batch}. The set is redrawn in batches; when this one is merged, a new job opens for the next.` : null,
     job.kind === "figures" && !job.reports ? "" : null,
     ...(job.kind === "figures" && !job.reports ? [
       "Redraw the book's scanned figures in PreFigure (`theon` does this as a figures job): each crop drawn over in",
@@ -299,14 +302,31 @@ if (!dryRun) {
   }
 }
 const all = [...queue, ...reviews];
+
+// Which batches of figures moved up, and when (priority.mjs raiseFigures): the day is kept in the
+// job's issue.  A finished batch's issue is closed, so today's are looked for among those too.
+const FIGURES_DAY = /<!-- porism-figures-day: (\S+) -->/;
+async function figureDays() {
+  const today = new Date().toISOString().slice(0, 10);
+  const day = (issue) => FIGURES_DAY.exec(issue?.body || "")?.[1];
+  const raised = Object.fromEntries([...byJob].map(([id, issue]) => [id, day(issue)]).filter(([, d]) => d));
+  let taken = true;                       // if GitHub does not say, wait for the next sync
+  try {
+    const touched = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=all&labels=job:figures&since=${today}T00:00:00Z`);
+    taken = touched.some((i) => day(i) === today);
+  } catch (e) {
+    console.log(`::warning::could not tell whether today's batch of figures has moved up: ${String(e.message).slice(0, 120)}`);
+  }
+  return { today, taken, raised };
+}
 const { targets, finishUntil } = readTargets(raw.priority);
 const supply = prioritize(all, {
   claims, targets, perSurvey: entriesPerSurvey(books), finish: toFinish(books, finishUntil),
-  proposed: scoutPrs.reduce((n, p) => n + p.books, 0),
+  proposed: scoutPrs.reduce((n, p) => n + p.books, 0), days: await figureDays(),
 });
 all.sort((a, b) => b.priority - a.priority);
 console.log(`ready: ${supply.stock.books} book(s) to survey (and ${supply.stock.proposed} proposed), ${supply.stock.chapters} to transcribe, ${supply.stock.reviews} to review; `
-  + `moved up: ${supply.raised.surveys} survey(s), ${supply.raised.scouts} scout batch(es)`);
+  + `moved up: ${supply.raised.surveys} survey(s), ${supply.raised.scouts} scout batch(es), ${supply.raised.figures} figures job(s)`);
 
 const stuck = dryRun ? [] : stuckJobs(all, { claims, bodies: (j) => byJob.get(j.job_id)?.body });
 

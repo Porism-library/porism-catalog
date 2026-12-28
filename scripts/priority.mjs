@@ -8,10 +8,12 @@
 // book does not wait for chapters to run short to be surveyed.  Workers know nothing of this: they take the
 // job with the highest number.
 export const STEPS = {
-  skill: 6000,          // skill lessons a person accepted: they change every later job
-  report: 5000,         // corrections to published text and figures, and the reviews of them
-  review: 4000,         // work already done, which only reviewers can finish
-  "entry-partial": 3000, // the rest of the partly listed volumes, until the date in priority.yml
+  skill: 7000,          // skill lessons a person accepted: they change every later job
+  report: 6000,         // corrections to published text and figures, and the reviews of them
+  review: 5000,         // work already done, which only reviewers can finish
+  "entry-partial": 4000, // the rest of the partly listed volumes, until the date in priority.yml
+  "figures-small": 3000, // finished books with few figures (small_set in priority.yml)
+  "figures-batch": 3000, // the day's one batch from a bigger set
   "survey-wanted": 2000, // the most-wanted books (curated.yml), however many chapters are ready
   "survey-short": 2000, // as many surveys as fill the gap in chapters
   "scout-short": 1000,  // as many scout batches as fill the gap in books
@@ -22,7 +24,7 @@ export const STEPS = {
 };
 const MAX_RANK = 999;
 
-export const DEFAULTS = { books_to_survey: 10, chapters_to_transcribe: 30, warn_when_reviews_waiting: 10 };
+export const DEFAULTS = { books_to_survey: 10, chapters_to_transcribe: 30, small_set: 20, daily_batch: 20, warn_when_reviews_waiting: 10 };
 // Books a scout batch of ten items is taken to add.
 export const BOOKS_PER_BATCH = 5;
 
@@ -39,16 +41,18 @@ export function readTargets(file) {
     }
     for (const k of Object.keys(obj)) if (!keys.includes(k)) errors.push(`priority.yml: unknown setting "${where}${k}"`);
     for (const k of keys.filter((x) => x in DEFAULTS)) {
-      if (Number.isInteger(obj[k]) && obj[k] >= 0) targets[k] = obj[k];
-      else errors.push(`priority.yml: ${where}${k} must be a whole number, 0 or more`);
+      const least = k === "daily_batch" ? 1 : 0;
+      if (Number.isInteger(obj[k]) && obj[k] >= least) targets[k] = obj[k];
+      else errors.push(`priority.yml: ${where}${k} must be a whole number, ${least} or more`);
     }
   };
-  const { finish_partial_books_until: until = null, ...rest } = file ?? {};
+  const { finish_partial_books_until: until = null, figures, ...rest } = file ?? {};
   const day = until instanceof Date ? until.toISOString().slice(0, 10) : until;
   const good = day === null || (/^\d{4}-\d\d-\d\d$/.test(day) && !Number.isNaN(Date.parse(day)));
   if (!good) errors.push("priority.yml: finish_partial_books_until must be a date, such as 2027-01-31");
   take(file ? rest : null, ["keep_ready", "warn_when_reviews_waiting"], "");
   take(file?.keep_ready ?? null, ["books_to_survey", "chapters_to_transcribe"], "keep_ready: ");
+  if (figures !== undefined) take(figures, ["small_set", "daily_batch"], "figures: ");
   return { targets, finishUntil: good ? day : null, errors };
 }
 
@@ -64,12 +68,39 @@ export function entriesPerSurvey(books) {
   return sizes.length ? sizes[Math.floor(sizes.length / 2)] : 10;
 }
 
+// Figures would never be drawn behind all transcription, and nothing else would be if they simply
+// came first, since workers always take the top job.  So a finished book with few figures moves
+// up whole, and of the bigger sets one batch a day, the best-ranked book's, once no small set waits.
+// A batch nobody has finished stays up, and no other joins it.
+//   days: { today, taken, raised: { job_id: day } }, from the job issues (sync-jobs.mjs): the day,
+//   whether a batch was already moved up on it, and when each open one was.  Without it (a local
+//   build of the site) no batch moves up.
+// Sets `raised_on` on the batches moved up, and `figures.batch`, how many figures the job is for,
+// on every job of a bigger set.  Returns the jobs moved up.
+export function raiseFigures(jobs, { claims = {}, targets = DEFAULTS, days = null } = {}) {
+  const sets = jobs.filter((j) => j.kind === "figures" && !j.reports);
+  const status = (j) => claims[j.job_id]?.claim?.status;
+  const small = sets.filter((j) => (j.figures?.count ?? 0) <= targets.small_set);
+  const big = sets.filter((j) => !small.includes(j));
+  for (const j of big) {
+    j.figures.batch = Math.min(targets.daily_batch, j.figures.count - j.figures.settled);
+    if (days?.raised[j.job_id]) j.raised_on = days.raised[j.job_id];
+  }
+  const waiting = [...small, ...big.filter((j) => j.raised_on)].some((j) => status(j) !== "submitted");
+  if (days && !days.taken && !waiting) {
+    const next = big.filter((j) => !j.raised_on && !status(j)).sort((a, b) => (b.rank || 0) - (a.rank || 0))[0];
+    if (next) next.raised_on = days.today;
+  }
+  return { small: new Set(small), batches: new Set(big.filter((j) => j.raised_on)) };
+}
+
 // jobs: every job, each with its `rank`; claims: { job_id: { claim } }.
 // proposed: how many books the open scout pull requests propose.  They count as supply: more
 // scouting would not help while they wait for a person.
 // finish: the ids of the volumes to finish first (toFinish).
+// days: which batches of figures moved up when (raiseFigures).
 // Sets each job's `step` and `priority`, and returns what is ready.
-export function prioritize(jobs, { claims = {}, targets = DEFAULTS, perSurvey = 10, proposed = 0, finish = new Set() } = {}) {
+export function prioritize(jobs, { claims = {}, targets = DEFAULTS, perSurvey = 10, proposed = 0, finish = new Set(), days = null } = {}) {
   const claim = (j) => claims[j.job_id]?.claim || null;
   const open = (kind) => jobs.filter((j) => j.kind === kind && !claim(j)).length;
   const stock = { books: open("survey"), proposed, chapters: open("entry"), reviews: open("review") };
@@ -80,8 +111,11 @@ export function prioritize(jobs, { claims = {}, targets = DEFAULTS, perSurvey = 
     .slice(0, Math.max(0, Math.ceil(gap / each))));
   const surveys = raise("survey", targets.chapters_to_transcribe - stock.chapters, perSurvey);
   const scouts = raise("scout", targets.books_to_survey - stock.books - proposed, BOOKS_PER_BATCH);
+  const figures = raiseFigures(jobs, { claims, targets, days });
   for (const j of jobs) {
     j.step = j.kind === "fix" || j.of_fix || j.reports ? "report"
+      : figures.small.has(j) ? "figures-small"
+      : figures.batches.has(j) ? "figures-batch"
       : j.kind === "survey" && j.most_wanted ? "survey-wanted"
       : surveys.has(j) ? "survey-short"
       : scouts.has(j) ? "scout-short"
@@ -90,5 +124,5 @@ export function prioritize(jobs, { claims = {}, targets = DEFAULTS, perSurvey = 
     if (!(j.step in STEPS)) throw new Error(`no place in the queue for a ${j.kind} job (${j.job_id})`);
     j.priority = STEPS[j.step] + Math.min(j.rank || 0, MAX_RANK);
   }
-  return { stock, targets, raised: { surveys: surveys.size, scouts: scouts.size } };
+  return { stock, targets, raised: { surveys: surveys.size, scouts: scouts.size, figures: figures.small.size + figures.batches.size } };
 }
