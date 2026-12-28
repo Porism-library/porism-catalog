@@ -26,7 +26,7 @@ contents:
     kind: front-matter
     title: "Einleitung"
     pages: "3"
-    status: wanted
+    status: listed
   - id: kap1
     kind: chapter
     number: "I"
@@ -38,58 +38,58 @@ contents:
     number: "II"
     title: "Die Widerspruchslosigkeit und gegenseitige Unabhängigkeit der Axiome"
     pages: "19-26"
-    status: wanted
+    status: listed
   - id: kap3
     kind: chapter
     number: "III"
     title: "Die Lehre von den Proportionen"
     pages: "26-39"
-    status: wanted
+    status: listed
   - id: kap4
     kind: chapter
     number: "IV"
     title: "Die Lehre von den Flächeninhalten in der Ebene"
     pages: "40-49"
-    status: wanted
+    status: listed
   - id: kap5
     kind: chapter
     number: "V"
     title: "Der Desarguessche Satz"
     pages: "49-71"
-    status: wanted
+    status: listed
   - id: kap6
     kind: chapter
     number: "VI"
     title: "Der Pascalsche Satz"
     pages: "71-77"
-    status: wanted
+    status: listed
   - id: kap7
     kind: chapter
     number: "VII"
     title: "Die geometrischen Konstruktionen auf Grund der Axiome I—V"
     pages: "78-88"
-    status: wanted
+    status: listed
   - id: schlusswort
     kind: appendix
     title: "Schlusswort"
     pages: "89-90"
-    status: wanted
+    status: listed
   - id: inhalt
     kind: front-matter
     title: "Inhalt"
     pages: "91-92"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/hilbert-grundlagen-1899
-    html: https://porism-library.github.io/hilbert-grundlagen-1899/
-    pdf: https://porism-library.github.io/hilbert-grundlagen-1899/hilbert-grundlagen-1899.pdf
+    html: https://porism-library.org/hilbert-grundlagen-1899/
+    pdf: https://porism-library.org/hilbert-grundlagen-1899/hilbert-grundlagen-1899.pdf
     made_with: worker
-    covers: [kap1]
+    covers: [einleitung, kap1, kap2, kap3, kap4, kap5, kap6, kap7, schlusswort, inhalt]
     review:
       tier: ai-reviewed
-      release: "1e046a0"
+      release: "b01b7c1"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-24"
+      date: "2026-12-28"
   - repo: https://github.com/porism-library/pdf-to-pretext/tree/ocr-for-scans/examples/hilbert-grundlagen
     made_with: pdf-to-pretext
     covers: [kap1]
