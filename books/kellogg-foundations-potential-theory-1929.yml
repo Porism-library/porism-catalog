@@ -86,7 +86,7 @@ contents:
     number: "X"
     title: "Sequences of Harmonic Functions"
     pages: "248-277"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
@@ -114,9 +114,9 @@ editions:
     html: https://porism-library.org/kellogg-foundations-potential-theory-1929/
     pdf: https://porism-library.org/kellogg-foundations-potential-theory-1929/kellogg-foundations-potential-theory-1929.pdf
     made_with: worker
-    covers: [ch1, bibliographical-notes]
+    covers: [ch1, ch10, bibliographical-notes]
     review:
       tier: ai-reviewed
-      release: "9b7dae1"
+      release: "ce2580f"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
