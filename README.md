@@ -17,6 +17,8 @@ The site is live at [porism-library.org](https://porism-library.org/). Its
 | `curated.yml` | The maintainers' most-wanted list, highest first: whole volumes, or single articles of a journal volume. |
 | `priority.yml` | How much work to keep ready at each stage, which orders the queue. |
 | `cited.yml` | Works before the cutoff that are still cited today, most cited first, with what each is cited for. |
+| `citations.csv` | Every citation in the transcribed books: where it is printed, what it names, and where it leads if the library has the work. Written by a workflow. |
+| `often-cited.csv` | Works that three or more of our own volumes cite and the catalog did not have, with a scan for the scouts. Written by a workflow. |
 | `msc.yml` | Names of the top-level MSC2020 subjects, for browsing. |
 | `site.yml` | Site name, URL, repository and contact address. |
 | `scripts/` | Validation, the work queue, and the claim bot. |
@@ -80,6 +82,7 @@ request that proposes a record for each item that qualifies and marks every item
 
 Works still cited today go first. Backlog items named in `cited.yml` get up to two scout batches of their own, ahead of
 the rest of the backlog, and the record made from one of them (matched by its scan) ranks after the most-wanted list and before votes.
+Works that our own books cite often come next, one batch at a time (`often-cited.csv`; see "Links between books").
 
 ### Priority
 
@@ -397,6 +400,19 @@ It uses no AI, changes no printed word, and leaves anything ambiguous as a comme
 pull request. It checks that nothing but links differs and merges each pull request once its checks pass; set the
 repository variable `LINK_REFERENCES_AUTOMERGE` to `off` to merge them by hand. The workflow never overwrites or
 merges a branch that a person has committed to. The App needs Contents and Pull requests write, and Checks read.
+
+**Links between books.** The same daily run then reads the citations of all the books together (the worker's
+`theon citations`, no AI). It writes every one to `citations.csv`, and turns those to a page, article or book
+the library has into links, in the same pull requests. So when a volume is listed, the next runs link the
+citations of it that are already in other books. A record's `cited_as` says how others cite the book:
+other titles it goes by, and whether page or article numbers can be trusted when a citation names no edition
+(`schema/book.schema.json`). A page that needs an `xml:id` gets it first, and its links come once the site shows it.
+
+A work that at least three of our volumes cite and the catalog lacks goes into `often-cited.csv`
+(`scripts/often-cited.mjs`), which looks for a scan at Internet Archive and adds it to `backlog.csv`. These get a scout
+batch of their own, after the still-cited works, and their records rank after those. A person still approves
+each record. The index, `often-cited.csv` and the new backlog rows arrive as one pull request in this repository, from
+the branch `citations-index`, merged like the others once its checks pass.
 
 The workflow runs as an organization-owned GitHub App, because an Action's own token cannot create
 repositories. Until the App is set up it only prints what it would do. To set it up (an organization owner,

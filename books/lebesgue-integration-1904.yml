@@ -3,6 +3,7 @@ type: book
 title: "Leçons sur l'intégration et la recherche des fonctions primitives"
 authors: [Henri Lebesgue]
 published: {year: 1904, place: Paris, publisher: Gauthier-Villars}
+cited_as: {titles: ["Leçons sur l'intégration"], holds: [pages], until: 1927}
 language: fr
 subjects: ["28", "26"]
 identifiers: {}

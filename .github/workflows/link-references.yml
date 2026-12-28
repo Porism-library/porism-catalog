@@ -1,9 +1,10 @@
 name: Link references
 # Turns the references that entries could only leave as comments into links, once the entries
-# they point to are transcribed: one pull request per book, refreshed every day
-# (scripts/link-references.mjs, with the worker's `theon xrefs`).  Runs as the organization's
+# they point to are transcribed, and links citations of other works that the library has: one
+# pull request per book, refreshed every day, and one here for the index of citations
+# (scripts/link-references.mjs, with the worker's `theon xrefs` and `theon citations`).  Runs as the organization's
 # GitHub App, which needs Contents and Pull requests write and Checks read on the book
-# repositories.  It merges each one when its checks pass; repository variable
+# repositories and on this one.  It merges each one when its checks pass; repository variable
 # LINK_REFERENCES_AUTOMERGE=off leaves that to a person.
 on:
   schedule:
@@ -31,7 +32,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: The worker, for theon xrefs
+      - name: The worker, for theon xrefs and theon citations
         run: |
           python3 -m venv "$RUNNER_TEMP/theon"
           "$RUNNER_TEMP/theon/bin/pip" install -q "git+https://github.com/porism-library/porism-worker"

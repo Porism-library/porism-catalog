@@ -4,6 +4,7 @@ title: "A Course of Pure Mathematics"
 edition: First edition
 authors: [G. H. Hardy]
 published: {year: 1908, place: Cambridge, publisher: Cambridge University Press}
+cited_as: {holds: [pages, labels], until: 1913}
 language: en
 subjects: ["26"]
 identifiers: {}
