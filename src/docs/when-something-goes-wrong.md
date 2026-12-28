@@ -61,8 +61,7 @@ queue.
 - **The scan does not match the catalog's record.** The library may have changed the file. Please tell us, and choose
   another book.
 - **The book's scan is at HathiTrust.** The worker cannot download those by itself, so it skips them. If you can download the
-  book in a browser, the [worker's README](https://github.com/porism-library/porism-worker#readme) explains how to
-  add the file.
+  whole book yourself, you can [give it to the worker](/docs/hathitrust-scans/).
 
 ## Updating
 
@@ -79,14 +78,14 @@ Send us three things:
 3. the worker's last twenty lines or so.
 
 For a job that failed, the worker also prints the name of a `traceback` file in `~/.local/state/theon/logs`. Please add it.
-GitHub issues are public, so take out anything that you would rather not share. (File paths often contain your name.)
+The board is public, so take out anything that you would rather not share. (File paths often contain your name.)
 
-For now, please [open an issue](https://github.com/porism-library/porism-worker/issues/new) on the worker's repository.
+Post them in [Q&A]({{ catalog.site.discussions }}/categories/q-a) on our discussion board. No question is too small.
 
 <div class="to-decide">
 
-**To decide: where should people ask?** GitHub issues work today, but they are a little stiff for "is this normal?". We could
-turn on GitHub Discussions, or offer contact@porism-library.org. And how soon can we promise an answer?
+**To decide: how soon can we promise an answer?** The discussion board is new, so this may be a line like "we usually answer
+within a few days", or nothing at all.
 
 </div>
 

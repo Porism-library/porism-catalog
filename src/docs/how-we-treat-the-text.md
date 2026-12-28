@@ -1,15 +1,15 @@
 ---
 title: How we treat the text
 summary: What we correct in an old book, what we leave alone, and how you can tell.
-order: 5
+order: 8
 draft: true
 ---
 
 <div class="to-decide">
 
-**Before this page is published.** The text is your edited draft of 27 December, with only the working notes removed. It
-describes corrections with a **[corrected]** note, which are still waiting to be merged, and books listed before then still
-have their misprints as printed. Say so here, or finish going back over them first.
+**Before this page is published.** The text is your edited draft of 27 December, with only the working notes removed. The
+**[corrected]** note has been live since then, but most books listed earlier still have their misprints as printed. The About
+page says so, and this page should too, until we have gone back over them.
 
 </div>
 

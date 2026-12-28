@@ -96,7 +96,7 @@ If Claude Code starts on a lighter model, the worker says so before it takes a j
 theon work --loop --model opus
 ```
 
-With Codex you always name the model:
+With Codex you always name the model ([more about Codex](/docs/codex/)):
 
 ```
 theon work --loop --agent codex --model gpt-6.1-sol

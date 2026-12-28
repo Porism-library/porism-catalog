@@ -1,7 +1,7 @@
 ---
 title: Proofreading without AI
 summary: How to compare a chapter with the scan of the original, with no AI and no software to install.
-order: 4
+order: 7
 draft: true
 ---
 

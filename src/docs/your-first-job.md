@@ -122,3 +122,17 @@ that.)
   come back, the job reopens for someone else. You can hold {{ catalog.claimLimits.jobs_per_account }} jobs at a time.
 
 If the worker says something you do not understand, see [When something goes wrong](/docs/when-something-goes-wrong/).
+
+## Commands at a glance
+
+| Command | What it does |
+| --- | --- |
+| `theon doctor` | Checks your tools and logins |
+| `theon setup` | Downloads PreTeXt and the instructions for your AI; run it again after an update |
+| `theon jobs` | Lists the open jobs and who holds which |
+| `theon work --once` | Does one job and stops |
+| `theon work --loop` | Does one job after another |
+| `theon usage` | Shows how much of your plan is used, and whether a job would start |
+| `theon stop` | Stops a running worker after its current step |
+| `theon release 2022` | Gives a job back |
+| `theon --version` | Says which version you have |
