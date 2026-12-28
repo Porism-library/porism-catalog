@@ -7,6 +7,26 @@ GitHub Actions and served by GitHub Pages. It links to editions hosted elsewhere
 The site is live at [porism-library.org](https://porism-library.org/). Its
 [Browse page](https://porism-library.org/browse/) shows every volume and how far along it is.
 
+**To read the books or to help, you do not need this page.** See [About](https://porism-library.org/about/),
+[Contribute](https://porism-library.org/contribute/) and the [Docs](https://porism-library.org/docs/), or ask on the
+[discussion board](https://github.com/orgs/porism-library/discussions). This file is for people who maintain the catalog or
+change its code.
+
+### Where to write what
+
+Each fact has one home, and other places link to it.
+
+| Place | For someone who | What goes there |
+| --- | --- | --- |
+| About page | is deciding whether to trust us | What Porism is, why, what the badges mean, rights |
+| Contribute page | is deciding whether to help | The ways to help, and the install steps |
+| Docs (`src/docs/`) | is doing something, or wants a policy in full | Step-by-step guides, costs, troubleshooting, how we treat the text |
+| The READMEs here and in the worker | reads or changes the code | How the software works and how to run it |
+| A book's README | landed on one book's repository | What the book is, where to read it, how to report a problem |
+
+If a volunteer needs it and never opens the code, it goes in the Docs. If only someone who changes the code needs it, it goes
+in a README, and changes in the same pull request as the code.
+
 ## How it is organized
 
 | Path | What it holds |

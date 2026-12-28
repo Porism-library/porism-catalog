@@ -8,7 +8,7 @@ const record = {
   id: "hardy-orders-infinity-1910", title: "Orders of Infinity", authors: ["G. H. Hardy"], published: { year: 1910 },
   scans: [{ provider: "internet-archive", provider_id: "cu31924001523426", sha256: "ab" }],
 };
-const site = { name: "Porism", repo: "porism-library/porism-catalog" };
+const site = { name: "Porism", repo: "porism-library/porism-catalog", url: "https://porism-library.org", book_org: "porism-library" };
 
 test("a book repository is named after its record and seeded with where it came from", () => {
   assert.equal(bookRepoName(record), "hardy-orders-infinity-1910");
@@ -18,6 +18,7 @@ test("a book repository is named after its record and seeded with where it came 
   }
   assert.match(files["porism.yml"], /book_id: hardy-orders-infinity-1910/);
   assert.match(files["README.md"], /archive\.org\/details\/cu31924001523426/);
+  assert.match(files["README.md"], /issues\/new\?template=report\.yml/);
 });
 
 test("a book repository made from a HathiTrust scan links to HathiTrust", () => {
@@ -86,16 +87,16 @@ test("the survey's glyph census becomes transcription/conventions.md", async () 
     "  - {glyphs: \"a / α\", rule: \"a has the longer, more italic tail\", latex: \"a, \\\\alpha\", reference_pdf_pages: [56], settled: true}",
     "  - {glyphs: \"ν / v\", rule: \"cannot tell yet\", settled: false}",
   ].join("\n");
-  const files = seedFiles({ id: "x", title: "X", scans: [] }, survey, { repo: "o/c", name: "P" });
+  const files = seedFiles({ id: "x", title: "X", scans: [] }, survey, { repo: "o/c", name: "P", url: "https://p.org", book_org: "o" });
   const md = files["transcription/conventions.md"];
   assert.ok(md.includes("**a / α**: a has the longer, more italic tail") && md.includes("(see PDF 56)"));
   assert.ok(md.includes("Not settled"));
-  assert.ok(!seedFiles({ id: "x", title: "X", scans: [] }, "contents: []", { repo: "o/c", name: "P" })["transcription/conventions.md"]);
+  assert.ok(!seedFiles({ id: "x", title: "X", scans: [] }, "contents: []", { repo: "o/c", name: "P", url: "https://p.org", book_org: "o" })["transcription/conventions.md"]);
 });
 
 test("the survey's html_chunking sets the web pages' chunking level", () => {
   const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [], contents: [{ id: "ch1", kind: "chapter", title: "One" }] };
-  const site = { repo: "o/c", name: "P" };
+  const site = { repo: "o/c", name: "P", url: "https://p.org", book_org: "o" };
   const pub = (survey) => seedFiles(rec, survey, site)["publication/publication.ptx"];
   assert.match(pub(null), /<chunking level="2"\/>/);
   assert.match(pub("html_chunking: {level: 1, reason: short}\n"), /<chunking level="1"\/>/);
@@ -105,7 +106,7 @@ test("the survey's html_chunking sets the web pages' chunking level", () => {
 test("in a book with parts every chunking and numbering level is one higher", () => {
   const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [],
     contents: [{ id: "part1", kind: "part", title: "First" }, { id: "ch1", kind: "chapter", title: "One" }] };
-  const site = { repo: "o/c", name: "P" };
+  const site = { repo: "o/c", name: "P", url: "https://p.org", book_org: "o" };
   const pub = (survey) => seedFiles(rec, survey, site)["publication/publication.ptx"];
   const one = pub("html_chunking: {level: 1, reason: short}\n");
   for (const re of [/<chunking level="2"\/>/, /<divisions level="3"\/>/, /<blocks level="2"\/>/, /<equations level="2"\/>/, /<figures level="2" distinct="yes"\/>/])
@@ -115,7 +116,7 @@ test("in a book with parts every chunking and numbering level is one higher", ()
 
 test("the survey's section_numbers: printed shows the printed article numbers", () => {
   const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [], contents: [{ id: "ch1", kind: "chapter", title: "One" }] };
-  const site = { repo: "o/c", name: "P" };
+  const site = { repo: "o/c", name: "P", url: "https://p.org", book_org: "o" };
   const project = (survey) => seedFiles(rec, survey, site)["project.ptx"];
   assert.equal((project("html_chunking: {level: 1, section_numbers: printed, reason: r}\n").match(/porism\.section-number="printed"/g) || []).length, 2);
   assert.ok(!project("html_chunking: {level: 1, reason: r}\n").includes("section-number"));
@@ -123,7 +124,7 @@ test("the survey's section_numbers: printed shows the printed article numbers", 
 
 test("the survey's section_list sets the list of sections under chapter headings", () => {
   const rec = { id: "b", title: "T", published: { year: 1900 }, scans: [], contents: [{ id: "ch1", kind: "chapter", title: "One" }] };
-  const site = { repo: "o/c", name: "P" };
+  const site = { repo: "o/c", name: "P", url: "https://p.org", book_org: "o" };
   const files = (survey) => seedFiles(rec, survey, site);
   const toc = (survey) => files(survey)["project.ptx"].match(/porism\.chapter-toc="(\w+)"/)[1];
   assert.equal(toc("html_chunking: {level: 1, reason: short}\n"), "titled");
@@ -134,7 +135,7 @@ test("the survey's section_list sets the list of sections under chapter headings
 });
 
 test("a journal volume is numbered as printed, a book by PreTeXt's chapters", () => {
-  const site = { repo: "o/c", name: "P" };
+  const site = { repo: "o/c", name: "P", url: "https://p.org", book_org: "o" };
   const rec = (type) => ({ id: "b", type, title: "T", published: { year: 1912 }, scans: [], contents: [{ id: "a1", kind: "article", title: "One" }] });
   const modes = (type) => [...seedFiles(rec(type), null, site)["project.ptx"].matchAll(/porism\.numbering="(\w+)"/g)].map((m) => m[1]);
   assert.deepEqual(modes("journal-volume"), ["article", "article"]);
@@ -148,7 +149,7 @@ test("a journal volume is numbered as printed, a book by PreTeXt's chapters", ()
 });
 
 test("a PDF gets fallback fonts, and says so when a character is still missing", () => {
-  const files = seedFiles({ id: "b", type: "book", title: "T", scans: [], contents: [] }, null, { repo: "o/c", name: "P" });
+  const files = seedFiles({ id: "b", type: "book", title: "T", scans: [], contents: [] }, null, { repo: "o/c", name: "P", url: "https://p.org", book_org: "o" });
   const xsl = files["xsl/porism-latex.xsl"];
   const late = xsl.slice(xsl.indexOf('name="latex.preamble.late"'));
   // for every book, so before the lines that only journal volumes get
