@@ -91,15 +91,15 @@ contents:
     kind: appendix
     title: "Errata"
     pages: "638-639"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/fourier-theorie-analytique-chaleur-1822
     html: https://porism-library.org/fourier-theorie-analytique-chaleur-1822/
     pdf: https://porism-library.org/fourier-theorie-analytique-chaleur-1822/fourier-theorie-analytique-chaleur-1822.pdf
     made_with: worker
-    covers: [discours, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9]
+    covers: [discours, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, errata]
     review:
       tier: ai-reviewed
-      release: "5a40c85"
+      release: "77a23be"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
