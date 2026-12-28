@@ -2,7 +2,8 @@
 // publication.ptx (book-skeleton.mjs).  These are PreTeXt's own publisher settings.
 //
 // Journal volumes use the theme "boulder" (Zach, 2026-12-28), with one colour per journal, the
-// same for all its volumes.  Books keep PreTeXt's standard theme for now.
+// same for all its volumes.  Books use PreTeXt's standard theme, "default-modern", in peacock and
+// rust (Zach, 2026-12-28).
 //
 // light: on white, and behind white text, so it must be dark enough (contrast 4.5 or more).
 // dark:  the dark-mode colour, on a near-black page and behind black text; soft, because
@@ -28,9 +29,15 @@ export function journalColor(record) {
   return name ? JOURNAL_COLORS[name] : DEFAULT_JOURNAL_COLOR;
 }
 
-// The lines for <html> in publication.ptx; none for a book, which keeps PreTeXt's default theme.
+// Books: peacock for the title, links and sidebar, rust for the chapter being read.
+export const BOOK_COLORS = { light: "#0b5d66", second: "#a8401b", dark: "#7fb0b6" };
+
+// The lines for <html> in publication.ptx.
 export function themeLines(record) {
-  if (record.type !== "journal-volume") return [];
+  if (record.type !== "journal-volume") return [
+    "        <!-- The web edition's theme and colours, chosen in the catalog (scripts/book-themes.mjs). -->",
+    `        <css theme="default-modern" primary-color="${BOOK_COLORS.light}" secondary-color="${BOOK_COLORS.second}" primary-color-dark="${BOOK_COLORS.dark}"/>`,
+  ];
   const { light, dark } = journalColor(record);
   return [
     "        <!-- The web edition's theme and colours, chosen per journal in the catalog (scripts/book-themes.mjs). -->",

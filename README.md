@@ -359,7 +359,8 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
 
 The web edition of a journal volume uses PreTeXt's theme `boulder`, in a color that all volumes of its journal share
 (`scripts/book-themes.mjs`, one color for light mode and one for dark). Give a new journal its color there; `npm test`
-fails until it has one. Books use PreTeXt's standard theme.
+fails until it has one. Books use PreTeXt's standard theme, `default-modern`,
+in peacock and rust, set in the same file.
 
 LaTeX leaves a character blank when the PDF's font lacks it. `xsl/porism-latex.xsl` therefore takes such
 characters from CMU Serif (Greek, Cyrillic), STIX Two (symbols) or FreeSerif (rarer letters, such as Coptic), and the

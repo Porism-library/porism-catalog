@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import * as yaml from "js-yaml";
 import { skeleton } from "../scripts/book-skeleton.mjs";
-import { DEFAULT_JOURNAL_COLOR, JOURNAL_COLORS, journalColor, themeLines } from "../scripts/book-themes.mjs";
+import { BOOK_COLORS, DEFAULT_JOURNAL_COLOR, JOURNAL_COLORS, journalColor } from "../scripts/book-themes.mjs";
 
 const luminance = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
   .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
@@ -21,19 +21,20 @@ test("every journal in the catalog has a colour of its own", () => {
   }
 });
 
-test("journal colours are readable in light and dark mode", () => {
-  for (const [name, { light, dark }] of Object.entries({ ...JOURNAL_COLORS, default: DEFAULT_JOURNAL_COLOR })) {
+test("the colours are readable in light and dark mode", () => {
+  for (const [name, { light, dark }] of Object.entries({ ...JOURNAL_COLORS, default: DEFAULT_JOURNAL_COLOR, books: BOOK_COLORS })) {
     assert.ok(contrast(light, "#ffffff") >= 4.5, `${name} light`);
     assert.ok(contrast(dark, "#23241f") >= 4.5, `${name} dark`);  // the ground PreTeXt checks against
   }
+  assert.ok(contrast(BOOK_COLORS.second, "#ffffff") >= 4.5);
 });
 
-test("a journal volume uses boulder in its journal's colours; a book keeps PreTeXt's theme", () => {
+test("a journal volume uses boulder in its journal's colours; a book uses default-modern in the books' colours", () => {
   const pub = (type) => skeleton({ id: "v-1900", type, title: "X", periodical: { title: "Mathematische Annalen" }, contents: [] })["publication/publication.ptx"];
   const { light, dark } = JOURNAL_COLORS["Mathematische Annalen"];
   assert.ok(pub("journal-volume").includes(`<css theme="boulder" primary-color="${light}" primary-color-dark="${dark}"/>`));
   assert.ok(pub("journal-volume").includes('<tableofcontents focused="yes"/>'));
-  assert.ok(!pub("book").includes("<css"));
+  assert.ok(pub("book").includes(`<css theme="default-modern" primary-color="${BOOK_COLORS.light}" secondary-color="${BOOK_COLORS.second}" primary-color-dark="${BOOK_COLORS.dark}"/>`));
+  assert.ok(!pub("book").includes("<tableofcontents"));
   assert.equal(journalColor({ periodical: { title: "A Journal Nobody Knows" } }), DEFAULT_JOURNAL_COLOR);
-  assert.deepEqual(themeLines({ type: "book" }), []);
 });
