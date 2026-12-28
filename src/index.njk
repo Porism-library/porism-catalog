@@ -4,12 +4,15 @@ pagefind: true
 pagefindFilters: false
 ---
 <section class="hero">
+  <div class="hero-top">
   <h1 class="logo"><canvas id="porism-logo" aria-hidden="true"></canvas><span class="logo-text">{{ catalog.site.name }}</span></h1>
+  <img class="mascot" src="{{ '/assets/img/theon-wave-left.svg' | url }}" width="255" height="400" alt="Theon, the library's robot, in a green eyeshade, waving">
   <p class="lede">Classic mathematics in an accessible form. {{ catalog.site.name }} turns public-domain books and journal volumes into <a href="https://pretextbook.org">PreTeXt</a> editions that screen readers can parse, that reflow on any screen, and that you can search and quote. Their figures are being redrawn as accessible <a href="https://prefigure.org">PreFigure</a> diagrams.</p>
   <p class="cta">
     <a class="button" href="#shelf-h">Start reading</a>
     <a class="button button-quiet" href="{{ '/contribute/' | url }}">Help convert a book</a>
   </p>
+  </div>
   <div id="search" class="search-box"></div>
   {% if collections.posts.length %}{% set post = collections.posts | last %}
   <p class="latest-post">From the blog: <a href="{{ post.url | url }}">{{ post.data.title }}</a> <span class="muted">{{ post.date | longDate }}</span></p>
