@@ -98,7 +98,7 @@ contents:
     number: "XII"
     title: "The Logarithmic Potential"
     pages: "338-376"
-    status: wanted
+    status: listed
   - id: bibliographical-notes
     kind: appendix
     title: "Bibliographical Notes"
@@ -114,9 +114,9 @@ editions:
     html: https://porism-library.org/kellogg-foundations-potential-theory-1929/
     pdf: https://porism-library.org/kellogg-foundations-potential-theory-1929/kellogg-foundations-potential-theory-1929.pdf
     made_with: worker
-    covers: [ch1, ch10, ch11, bibliographical-notes]
+    covers: [ch1, ch10, ch11, ch12, bibliographical-notes]
     review:
       tier: ai-reviewed
-      release: "3bcce88"
+      release: "56c1108"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
