@@ -38,7 +38,7 @@ contents:
     number: "II"
     title: "Fields of Force"
     pages: "28-48"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
@@ -114,9 +114,9 @@ editions:
     html: https://porism-library.org/kellogg-foundations-potential-theory-1929/
     pdf: https://porism-library.org/kellogg-foundations-potential-theory-1929/kellogg-foundations-potential-theory-1929.pdf
     made_with: worker
-    covers: [ch1, ch10, ch11, ch12, bibliographical-notes]
+    covers: [ch1, ch2, ch10, ch11, ch12, bibliographical-notes]
     review:
       tier: ai-reviewed
-      release: "56c1108"
+      release: "4590704"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
