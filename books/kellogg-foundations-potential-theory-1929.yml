@@ -56,13 +56,13 @@ contents:
     number: "V"
     title: "Properties of Newtonian Potentials at Points of Free Space"
     pages: "121-146"
-    status: wanted
+    status: listed
   - id: ch6
     kind: chapter
     number: "VI"
     title: "Properties of Newtonian Potentials at Points Occupied by Masses"
     pages: "146-175"
-    status: wanted
+    status: listed
   - id: ch7
     kind: chapter
     number: "VII"
@@ -114,9 +114,9 @@ editions:
     html: https://porism-library.org/kellogg-foundations-potential-theory-1929/
     pdf: https://porism-library.org/kellogg-foundations-potential-theory-1929/kellogg-foundations-potential-theory-1929.pdf
     made_with: worker
-    covers: [ch1, ch2, ch3, ch10, ch11, ch12, bibliographical-notes]
+    covers: [ch1, ch2, ch3, ch5, ch6, ch10, ch11, ch12, bibliographical-notes]
     review:
       tier: ai-reviewed
-      release: "0c17439"
+      release: "d7bdf0d"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
