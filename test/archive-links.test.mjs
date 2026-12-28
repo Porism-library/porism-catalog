@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { reviewFor, upToDate } from "../scripts/archive-links.mjs";
+import { reviewFor, upToDate, toPost, refused } from "../scripts/archive-links.mjs";
 
 const site = { name: "Porism", url: "https://example.org/catalog" };
 const book = (extra = {}) => ({
@@ -43,4 +43,17 @@ test("a review already up is left alone, however the Archive wraps it", () => {
   assert.ok(upToDate(r, { reviewtitle: r.title, reviewbody: r.body.replaceAll('">', '" rel="ugc nofollow">') }));
   assert.ok(!upToDate(r, { reviewtitle: r.title, reviewbody: "older text" }));
   assert.ok(!upToDate(r, null));
+});
+
+test("out-of-date reviews are posted before missing ones", () => {
+  const review = (id) => ({ id, title: "t", body: `body ${id}` });
+  const up = (id, body = `body ${id}`) => ({ review: review(id), current: { reviewtitle: "t", reviewbody: body } });
+  const items = [{ review: review("new1"), current: null }, up("fine"), up("old", "old address"), { review: review("new2"), current: null }];
+  assert.deepEqual(toPost(items).map((x) => x.review.id), ["old", "new1", "new2"]);
+});
+
+test("a 503 or 429 stops the run; a fault of one scan does not", () => {
+  assert.ok(refused("Caused by ResponseError('too many 503 error responses')"));
+  assert.ok(refused("429 Client Error"));
+  assert.ok(!refused("404 Client Error for item abc503def"));
 });
