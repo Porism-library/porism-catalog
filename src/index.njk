@@ -19,17 +19,6 @@ pagefindFilters: false
   {% endif %}
 </section>
 
-<section aria-labelledby="worker-h">
-  <h2 id="worker-h">Just add AI</h2>
-  <figure class="theon">
-    <canvas id="theon-anim" role="img" aria-label="Animation. A row of robots labeled Theon, each with a serial number, sleeps at desks in an old library. A volunteer plugs a cartridge labeled Claude into the first robot's head, then one labeled ChatGPT into the second. Each wakes, picks up a quill and transcribes a dusty book, faster and faster, until the finished pages form tall piles."></canvas>
-    <figcaption>
-      <button type="button" class="button button-small button-quiet" id="theon-toggle" hidden>Play</button>
-      <span>Meet Theon, the Porism worker. Plug in your own Claude or ChatGPT plan and, after a one-time setup, it transcribes old books for the library with no more input from you. <a href="{{ '/contribute/#worker' | url }}">Lend your AI</a>.</span>
-    </figcaption>
-  </figure>
-</section>
-
 <section aria-labelledby="shelf-h">
   <h2 id="shelf-h">On the shelf</h2>
   {% if catalog.shelf.length %}
@@ -51,6 +40,17 @@ pagefindFilters: false
   {% else %}
   <p class="empty">Nothing is listed yet. An edition is listed once an independent AI reviewer has checked every page against the scan.</p>
   {% endif %}
+</section>
+
+<section aria-labelledby="worker-h">
+  <h2 id="worker-h">Just add AI</h2>
+  <figure class="theon">
+    <canvas id="theon-anim" role="img" aria-label="Animation. A row of robots labeled Theon, each with a serial number, sleeps at desks in an old library. A volunteer plugs a cartridge labeled Claude into the first robot's head, then one labeled ChatGPT into the second. Each wakes, picks up a quill and transcribes a dusty book, faster and faster, until the finished pages form tall piles."></canvas>
+    <figcaption>
+      <button type="button" class="button button-small button-quiet" id="theon-toggle" hidden>Play</button>
+      <span>Meet Theon, the Porism worker. Plug in your own Claude or ChatGPT plan and, after a one-time setup, it transcribes old books for the library with no more input from you. <a href="{{ '/contribute/#worker' | url }}">Lend your AI</a>.</span>
+    </figcaption>
+  </figure>
 </section>
 
 {% set fig = { base: "/annals-of-mathematics-1912-v14/" } %}

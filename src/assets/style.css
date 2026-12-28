@@ -97,7 +97,7 @@ main { padding-bottom: 3rem; }
 .hero h1 { font-size: 2.5rem; margin-top: 2rem; }
 /* Animated wordmark (assets/logo.js). Without scripts the plain heading shows. */
 .hero h1.logo { margin: 1.5rem 0 0.75rem; line-height: 1; }
-.logo canvas { display: none; width: min(100%, 30rem); aspect-ratio: 3.2 / 1; }
+.logo canvas { display: none; width: min(100%, 46rem); aspect-ratio: 3.2 / 1; }
 .logo.logo-on canvas { display: block; margin-left: -1.2rem; }
 @media (max-width: 600px) { .logo.logo-on canvas { margin-left: -0.4rem; } }
 .logo.logo-on .logo-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
