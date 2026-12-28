@@ -357,6 +357,10 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
   run by hand, for an existing tag that has no PDF yet.
 - `.github/ISSUE_TEMPLATE/report.yml` is the readers' report form (see "Readers' reports").
 
+The web edition of a journal volume uses PreTeXt's theme `boulder`, in a color that all volumes of its journal share
+(`scripts/book-themes.mjs`, one color for light mode and one for dark). Give a new journal its color there; `npm test`
+fails until it has one. Books use PreTeXt's standard theme.
+
 LaTeX leaves a character blank when the PDF's font lacks it. `xsl/porism-latex.xsl` therefore takes such
 characters from CMU Serif (Greek, Cyrillic), STIX Two (symbols) or FreeSerif (rarer letters, such as Coptic), and the
 book's build shows a warning listing any that none of them has. A book can draw one of those itself with `\newunicodechar` in `<latex-image-preamble>`, in

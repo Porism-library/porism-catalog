@@ -261,6 +261,12 @@
     <xsl:if test="$document-root//init">
         <style>.initialism { font-size: 0.82em; }</style>
     </xsl:if>
+    <!-- The theme boulder is made for a single article, and hides the bar  -->
+    <!-- with the title above the page.  In a journal volume that bar is    -->
+    <!-- the only place an article's page names the journal and volume.     -->
+    <xsl:if test="$html-theme-name = 'boulder'">
+        <style>.ptx-masthead { display: block; }</style>
+    </xsl:if>
 </xsl:template>
 
 <!-- ================================================================== -->
