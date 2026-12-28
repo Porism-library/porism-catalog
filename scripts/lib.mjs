@@ -116,6 +116,37 @@ export function priorityOf(record, curated, cited = []) {
   return record.request?.votes ?? 0;           // then votes
 }
 
+// The rank an article gets from curated.yml when the list names the article and not its whole
+// volume ({ volume, article }), or null.  Articles are named by title, because a survey, not
+// the list, gives them their ids.  Without `title`: the best rank of any article of the volume,
+// which its survey gets, since the article has no job before it.
+const plainTitle = (t) => String(t).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+export function articleRank(record, curated, title = null) {
+  const at = curated.findIndex((c) => c?.volume === record.id && (title === null || plainTitle(c.article) === plainTitle(title)));
+  return at >= 0 ? 1000 - at : null;
+}
+
+// What is wrong with curated.yml, and the articles it names that the finished survey of their
+// volume does not have.  Those are only warned about: a survey merges by itself, and a title it
+// spelled differently must not stop the site.
+export function checkCurated(curated, records) {
+  const errors = [], warnings = [];
+  const byId = new Map(records.map((r) => [r.id, r]));
+  for (const c of curated) {
+    const id = typeof c === "string" ? c : c?.volume;
+    if (typeof c !== "string" && !(typeof c?.volume === "string" && typeof c?.article === "string")) {
+      errors.push(`curated.yml: ${JSON.stringify(c)} must be a record id, or name a volume and an article`);
+    } else if (!byId.has(id)) errors.push(`curated.yml: unknown record "${id}"`);
+    else if (typeof c !== "string") {
+      const r = byId.get(id);
+      if (r.survey?.done && !(r.contents || []).some((e) => plainTitle(e.title) === plainTitle(c.article))) {
+        warnings.push(`curated.yml: ${id} has no article titled "${c.article}"`);
+      }
+    }
+  }
+  return { errors, warnings };
+}
+
 // Everything the site needs about one record, computed once.
 export function enrich(record, raw) {
   const { sources, curated, msc } = raw;
@@ -123,6 +154,7 @@ export function enrich(record, raw) {
   const contents = (record.contents || []).map((e) => ({
     ...e,
     tier: entryTier(record, e.id),
+    rank: articleRank(record, curated, e.title),
     statusLabel: STATUS_LABEL[e.status],
   }));
   const bestTier = (record.editions || []).reduce(
@@ -164,6 +196,7 @@ export function enrich(record, raw) {
     listedEntries: contents.filter((e) => e.status === "listed").length,
     priority: priorityOf(record, curated, cited),
     curated: curated.includes(record.id),
+    articleRank: articleRank(record, curated),
     stillCited: cited[citedIndex(record, cited)] || null,
     // The "Report a problem" form of the volume's published edition in the book organization.
     reportForm: (() => {
@@ -214,7 +247,8 @@ export function buildQueue(books, { bookOrg, figures = {}, transcribed = {} } = 
     // A volume is listed from its first entries on, so a listed one may have entries left to do.
     if (!b.survey?.done) {
       if (!active.includes(b.status)) continue;
-      jobs.push({ job_id: `${b.id}/survey`, kind: "survey", issue: b.survey?.issue ?? b.request?.issue ?? null, depends_on: [], ...base });
+      jobs.push({ job_id: `${b.id}/survey`, kind: "survey", issue: b.survey?.issue ?? b.request?.issue ?? null, depends_on: [], ...base,
+        rank: Math.max(b.priority, b.articleRank ?? 0), most_wanted: !!b.curated || b.articleRank != null });
       continue; // entry jobs wait for the survey
     }
     for (const e of b.contents) {
@@ -222,7 +256,8 @@ export function buildQueue(books, { bookOrg, figures = {}, transcribed = {} } = 
       // itself: neither is transcribed, so neither gets a job.
       const el = entryElement(e);
       if (!el || el === "part") continue;
-      const entryBase = { ...base, ...(bookOrg ? { repo: `${bookOrg}/${b.id}` } : {}), entry_id: e.id, entry_type: e.kind, entry_title: e.title, page_range: e.pages || null, issue: e.issue ?? null };
+      const entryBase = { ...base, ...(bookOrg ? { repo: `${bookOrg}/${b.id}` } : {}), entry_id: e.id, entry_type: e.kind, entry_title: e.title, page_range: e.pages || null, issue: e.issue ?? null,
+        rank: Math.max(b.priority, e.rank ?? 0) };
       if (e.status === "wanted" && !(transcribed[b.id] || []).includes(e.id)) jobs.push({ job_id: `${b.id}/${e.id}`, kind: "entry", depends_on: [], ...entryBase });
       if (e.status === "in-review") jobs.push({ job_id: `${b.id}/${e.id}/review`, kind: "review", depends_on: [], ...entryBase });
     }

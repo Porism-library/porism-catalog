@@ -4,13 +4,15 @@
 // jobs of the stage before it move ahead of transcription to fill the gap.
 //
 // The step decides first.  A book's rank (lib.mjs priorityOf: most wanted, then still cited,
-// then votes) only orders the jobs within a step.  Workers know nothing of this: they take the
+// then votes) only orders the jobs within a step, except that a most-wanted
+// book does not wait for chapters to run short to be surveyed.  Workers know nothing of this: they take the
 // job with the highest number.
 export const STEPS = {
   skill: 6000,          // skill lessons a person accepted: they change every later job
   report: 5000,         // corrections to published text and figures, and the reviews of them
   review: 4000,         // work already done, which only reviewers can finish
   "entry-partial": 3000, // the rest of the partly listed volumes, until the date in priority.yml
+  "survey-wanted": 2000, // the most-wanted books (curated.yml), however many chapters are ready
   "survey-short": 2000, // as many surveys as fill the gap in chapters
   "scout-short": 1000,  // as many scout batches as fill the gap in books
   entry: 0,
@@ -80,6 +82,7 @@ export function prioritize(jobs, { claims = {}, targets = DEFAULTS, perSurvey = 
   const scouts = raise("scout", targets.books_to_survey - stock.books - proposed, BOOKS_PER_BATCH);
   for (const j of jobs) {
     j.step = j.kind === "fix" || j.of_fix || j.reports ? "report"
+      : j.kind === "survey" && j.most_wanted ? "survey-wanted"
       : surveys.has(j) ? "survey-short"
       : scouts.has(j) ? "scout-short"
       : j.kind === "entry" && finish.has(j.book_id) ? "entry-partial"

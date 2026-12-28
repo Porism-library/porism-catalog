@@ -1,8 +1,23 @@
 # The maintainers' most-wanted list, highest priority first.
-# Records listed here are worked on before anything ranked by votes.
+# Records listed here are worked on before anything ranked by votes, and are surveyed even while
+# there are plenty of chapters to transcribe (scripts/priority.mjs).
+# To move up one article and not its whole journal volume, name both, with the article's title as
+# printed: {volume: <record id>, article: "<title>"}
 - whitehead-russell-principia-mathematica-v1-1925
 - whitehead-russell-principia-mathematica-v2-1927
 - whitehead-russell-principia-mathematica-v3-1927
 - hardy-orders-infinity-1910
 - hardy-course-pure-mathematics-1908
 - dedekind-stetigkeit-1872
+- gauss-general-investigations-curved-1902
+- volume: nachrichten-von-der-gesellschaft-der-wissenschaften-1918
+  article: Invariante Variationsprobleme
+- descartes-geometry-1925
+- volume: mathematische-annalen-1921-v83
+  article: Idealtheorie in Ringbereichen
+- galilei-dialogues-concerning-two-1914
+- euclid-thirteen-books-elements-v1-1908
+- riemann-gesammelte-mathematische-werke-1892
+- newton-principia-1846
+- euler-elements-algebra-1822
+- euclid-thirteen-books-elements-v2-1908
