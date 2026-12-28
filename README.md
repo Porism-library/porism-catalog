@@ -249,7 +249,11 @@ volume (every entry listed), linking to our edition. With `--post` it posts them
 Archive account; add record ids to post only those. Running it again skips reviews that are already up and updates
 ones whose text has changed.
 
-A maintainer runs it by hand. Workers and workflows never do, so the account's keys stay on one computer. To set up:
+`--daily` posts at most four, ten minutes apart: first the reviews whose text is out of date, then the missing ones. It
+stops if the Archive refuses a post (503 or 429), since it did so for hours after five quick posts, and the next day's run goes on.
+
+It runs once a day on a maintainer's computer (below). Workers and workflows never run it, so the account's keys stay
+on that one computer. To set up:
 
 ```sh
 uv tool install internetarchive
@@ -258,6 +262,11 @@ ia --config-file ~/.config/porism/ia.ini configure   # asks for the Porism accou
 ```
 
 That file holds the account's keys, readable only by you. A personal Archive sign-in, kept elsewhere, is not touched.
+
+The daily run is a macOS launch agent, `~/Library/LaunchAgents/org.porism-library.archive-links.plist`. At 10 AM (or when
+the Mac next wakes) it updates its own checkout of this repository, `~/ptx-experiments/archive-links-catalog`, to `main`,
+then runs `node scripts/archive-links.mjs --daily`. Its log is `~/Library/Logs/porism-archive-links.log`. To turn it off:
+`launchctl bootout gui/$(id -u)/org.porism-library.archive-links`, and delete the file.
 
 ## Releases
 
