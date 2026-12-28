@@ -273,7 +273,13 @@
 <!--               sign, one of the author's errata); the note gives what -->
 <!--               was printed.  Shown as [corrected].                    -->
 <!-- They take no number, so the author's own footnotes keep theirs.      -->
+<!-- The key finds our notes in the current document only.  "preceding::"  -->
+<!-- would not do: libxslt walks on into PreTeXt's earlier copies of the   -->
+<!-- source and counts each note about ten times.  Comparing @pi:serial    -->
+<!-- relies on footnotes being numbered through the whole book (level 0).  -->
 <!-- ================================================================== -->
+<xsl:key name="porism-note" match="fn[contains(@xml:id, '-reading-') or contains(@xml:id, '-corrected-')]" use="'yes'"/>
+
 <xsl:template match="fn[contains(@xml:id, '-reading-')]">
     <details class="ptx-footnote porism-reading" aria-live="polite">
         <xsl:apply-templates select="." mode="html-id-attribute"/>
@@ -313,7 +319,7 @@
 </xsl:template>
 
 <xsl:template match="fn[not(contains(@xml:id, '-reading-') or contains(@xml:id, '-corrected-'))]" mode="serial-number">
-    <xsl:value-of select="@pi:serial - count(preceding::fn[contains(@xml:id, '-reading-') or contains(@xml:id, '-corrected-')])"/>
+    <xsl:value-of select="@pi:serial - count(key('porism-note', 'yes')[@pi:serial &lt; current()/@pi:serial])"/>
 </xsl:template>
 
 <!-- ================================================================== -->
