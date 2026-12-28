@@ -3,9 +3,9 @@
 // a worker checks each item (a free, downloadable scan; title page and imprint dated
 // before the public-domain cutoff; not a later reprint or translation) and proposes a record by pull request.
 // A person approves a proposal by merging it.  Nothing enters the queue on its own.
-import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./lib.mjs";
+import { cell, parseCsv, readCsv } from "./csv.mjs";
 
 export const BACKLOG_FILE = path.join(ROOT, "backlog.csv");
 export const COLUMNS = ["ia_id", "title", "creator", "year", "language", "downloads", "status", "record", "note"];
@@ -15,38 +15,16 @@ export const STATUSES = ["new", "proposed", "rejected", "duplicate"];
 export const SCOUT_BATCH = 10;
 export const SCOUT_OPEN = 3;
 export const CITED_OPEN = 2; // still-cited scout batches open at once, on top of SCOUT_OPEN
+export const OFTEN_OPEN = 1; // batches of works our own books cite often, on top of both
 
-export function parseCsv(text) {
-  const rows = [];
-  let row = [], field = "", quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
-      else if (c === '"') quoted = false;
-      else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") { row.push(field); field = ""; }
-    else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
-    else if (c !== "\r") field += c;
-  }
-  if (field !== "" || row.length) { row.push(field); rows.push(row); }
-  return rows;
-}
-
-const cell = (v) => {
-  const s = v == null ? "" : String(v);
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
+export { parseCsv };
 
 export function toCsv(items) {
   return [COLUMNS.join(","), ...items.map((it) => COLUMNS.map((c) => cell(it[c])).join(","))].join("\n") + "\n";
 }
 
 export function loadBacklog(file = BACKLOG_FILE) {
-  if (!fs.existsSync(file)) return [];
-  const [head, ...rows] = parseCsv(fs.readFileSync(file, "utf8")).filter((r) => r.length > 1 || r[0] !== "");
-  return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+  return readCsv(file);
 }
 
 // Every Internet Archive identifier the catalog already records as a scan.
@@ -64,6 +42,8 @@ const words = (s) => (s || "").normalize("NFKD").replace(/\p{M}/gu, "").toLowerC
 
 // Journals and collected works, whose volumes share a title: never treated as copies of each other.
 const SERIAL = /\b(abhandlungen|acta|annal\w*|archiv|atti|berichte|bulletin|comptes|enc[yi][ck]lop\w*|gesammelte|giornale|jahrbuch\w*|jahresbericht\w*|journal|magazine|memoirs|memoires|monatshefte|monthly|periodical|proceedings|rendiconti|repository|revue|sitzungsberichte|transactions|zeitschrift|oeuvres|opera|opere|werke|works|papers)\b/;
+
+export const isSerial = (title) => SERIAL.test(words(title).join(" "));
 
 // Rows with the same key look like scans of the same printing: the same title up to its
 // subtitle, any volume number in the title, the author's surname (or whichever name comes first), and year.
@@ -125,15 +105,18 @@ export function scoutOrder(backlog, { known = new Set(), cited = new Set() } = {
 
 // Scout jobs over the rows still `new`, skipping scans the catalog already has.  Items named
 // in cited.yml (works still cited today) get batches of their own, in cited.yml order, ahead of
-// the rest and a higher rank; the rest go in the order of scoutOrder.  A job's id names its first
+// the rest and a higher rank; then the works our own books cite often (often-cited.csv, in its
+// order); the rest go in the order of scoutOrder.  A job's id names its first
 // item, so it stays the same until that batch is done.
-export function buildScoutJobs(backlog, records, { batch = SCOUT_BATCH, open = SCOUT_OPEN, cited = [], citedOpen = CITED_OPEN } = {}) {
+export function buildScoutJobs(backlog, records, { batch = SCOUT_BATCH, open = SCOUT_OPEN, cited = [], citedOpen = CITED_OPEN, often = [], oftenOpen = OFTEN_OPEN } = {}) {
   const known = knownScans(records);
   const todo = scoutOrder(backlog, { known, cited: new Set(citedScans(cited)) });
   const todoIds = new Set(todo.map((b) => b.ia_id));
   const citedTodo = citedScans(cited).filter((id) => todoIds.has(id));
   const citedSet = new Set(citedTodo);
-  const rest = todo.map((b) => b.ia_id).filter((id) => !citedSet.has(id));
+  const oftenTodo = [...new Set(often.map((w) => w.scan))].filter((id) => todoIds.has(id) && !citedSet.has(id));
+  const named = new Set([...citedTodo, ...oftenTodo]);
+  const rest = todo.map((b) => b.ia_id).filter((id) => !named.has(id));
   const jobs = [];
   const batches = (ids, max, extra) => {
     for (let i = 0, n = 0; i < ids.length && n < max; i += batch, n++) {
@@ -150,7 +133,8 @@ export function buildScoutJobs(backlog, records, { batch = SCOUT_BATCH, open = S
       });
     }
   };
-  batches(citedTodo, citedOpen, (items) => ({ title: `${items.length} still-cited works`, rank: 1, cited: true }));
+  batches(citedTodo, citedOpen, (items) => ({ title: `${items.length} still-cited works`, rank: 2, cited: true }));
+  batches(oftenTodo, oftenOpen, (items) => ({ title: `${items.length} works our books cite`, rank: 1, often: true }));
   batches(rest, open, (items) => ({ title: `${items.length} Internet Archive items`, rank: 0 }));
   return jobs;
 }

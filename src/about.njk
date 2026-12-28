@@ -46,15 +46,18 @@ permalink: /about/
   <dt><span class="badge tier-proofread">Proofread</span></dt><dd>A person other than the transcriber compared every page with the scan.</dd>
   <dt><span class="badge tier-verified">Verified</span></dt><dd>A second reviewer, ideally a mathematician, checked the formulas, notation and figures.</dd>
 </dl>
-<p>Editions are faithful to the printed text, including its errors. Known misprints are marked in a note, never silently fixed. If you find a problem, every page of an edition has a <strong>Report a problem</strong> link.</p>
+<p>We think of an edition as a remaster: we repair the printing and leave the author's work alone. A clear typo or misprint is corrected, with a note marked <strong>[corrected]</strong> that gives what was printed. A mistake in the mathematics itself stays as the author wrote it. Nothing is corrected silently. (Some older editions still have their misprints as printed, and we are working through them.) If you find a problem, every page of an edition has a <strong>Report a problem</strong> link.</p>
 
 <h2 id="thanks">Built on</h2>
 <p><a href="https://pretextbook.org">PreTeXt</a> and <a href="https://prefigure.org">PreFigure</a> and their communities; the <a href="https://archive.org">Internet Archive</a> and the university libraries whose scans we work from; and volunteers (like you!) who lend their AI usage to the <a href="https://github.com/porism-library/porism-worker">conversion worker</a>.</p>
 
+<h2 id="discuss">Get in touch</h2>
+<p>For questions and ideas about {{ catalog.site.name }}, join the <a href="{{ catalog.site.discussions }}">discussions on GitHub</a>. To request a book or help convert one, see the <a href="{{ '/contribute/' | url }}">Contribute page</a>. For anything about rights, see <a href="#takedown">Takedown</a> below.</p>
+
 <h2 id="rights">Rights</h2>
 <p>The catalog lists works in the United States public domain because of their age, which this year means published before {{ catalog.pdCutoff }} (works from {{ catalog.pdCutoff }} join next January 1), and works under CC0, CC BY or CC BY-SA. Every record states its basis and the evidence for it. This is not legal advice.</p>
 <p><strong>Outside the United States:</strong> a work in the public domain in the United States may still be under copyright in other countries, for example where copyright lasts for 70 years after the author's death. If you are not in the United States, check the law where you are before you use or share an edition.</p>
-<p>For the works in the public domain, whatever our contributors added to an edition is dedicated to the public domain too, under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Each edition's colophon says so.</p>
+<p>For the works in the public domain, whatever our contributors added to an edition is dedicated to the public domain too, under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Each edition's colophon says so. <a href="{{ '/build-on/' | url }}">Build on our books</a> explains what that lets you do.</p>
 
 <h2 id="takedown">Takedown</h2>
 <p>If you believe a listing infringes your rights, or have a question about rights, {% if catalog.site.contact %}write to <a href="mailto:{{ catalog.site.contact }}">{{ catalog.site.contact }}</a>{% else %}open an issue on <a href="https://github.com/{{ catalog.site.repo }}/issues">GitHub</a>{% endif %}. We delist within a few days while a claim is checked.</p>

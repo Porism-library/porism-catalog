@@ -14,9 +14,11 @@ The site is live at [porism-library.org](https://porism-library.org/). Its
 | `books/<id>.yml` | One record per volume: a book or one journal volume. Chapters or articles are entries in `contents`. |
 | `schema/book.schema.json` | The record format, with a description of every field. |
 | `sources.yml` | The scan providers workers may use, each `fetch: auto` or `fetch: manual`. |
-| `curated.yml` | The maintainers' most-wanted list, highest first. |
+| `curated.yml` | The maintainers' most-wanted list, highest first: whole volumes, or single articles of a journal volume. |
 | `priority.yml` | How much work to keep ready at each stage, which orders the queue. |
 | `cited.yml` | Works before the cutoff that are still cited today, most cited first, with what each is cited for. |
+| `citations.csv` | Every citation in the transcribed books: where it is printed, what it names, and where it leads if the library has the work. Written by a workflow. |
+| `often-cited.csv` | Works that three or more of our own volumes cite and the catalog did not have, with a scan for the scouts. Written by a workflow. |
 | `msc.yml` | Names of the top-level MSC2020 subjects, for browsing. |
 | `site.yml` | Site name, URL, repository and contact address. |
 | `scripts/` | Validation, the work queue, and the claim bot. |
@@ -89,6 +91,7 @@ request that proposes a record for each item that qualifies and marks every item
 
 Works still cited today go first. Backlog items named in `cited.yml` get up to two scout batches of their own, ahead of
 the rest of the backlog, and the record made from one of them (matched by its scan) ranks after the most-wanted list and before votes.
+Works that our own books cite often come next, one batch at a time (`often-cited.csv`; see "Links between books").
 
 ### Priority
 
@@ -103,14 +106,15 @@ workers take the highest first, whatever the kind of job:
 | 5000 to 5999 | Readers' reports on listed editions, answered questions, and the reviews of their fixes |
 | 4000 to 4999 | Reviews of submitted entries |
 | 3000 to 3999 | Transcription of partly listed volumes, before the day set by `finish_partial_books_until` |
-| 2000 to 2999 | Surveys, as many as it takes to fill the gap, while fewer than `chapters_to_transcribe` chapters are ready |
+| 2000 to 2999 | Surveys of the most-wanted books, and others, as many as it takes to fill the gap, while fewer than `chapters_to_transcribe` chapters are ready |
 | 1000 to 1999 | Scout batches, as many as it takes to fill the gap, while fewer than `books_to_survey` books are ready |
 | 0 to 999 | Other transcription |
 | -2000 to -1001 | Other surveys |
 | -3000 to -2001 | Figures |
 | -4000 to -3001 | Other scout batches |
 
-Within a step, the book's rank decides: the most-wanted list, then books still cited today, then votes. "Ready" means not
+Within a step, the book's rank decides: the most-wanted list, then books still cited today, then votes. When `curated.yml` names one article
+(`volume` and `article`, its title), the volume's survey and that article get the rank, and its other articles keep their own. "Ready" means not
 claimed. Books in open scout pull requests count as ready to survey, since more scouting would not help while they wait
 for a person.
 
@@ -242,7 +246,9 @@ image before it merges. What an AI cannot settle becomes an issue labelled `ques
 book's repository, for a person to answer while the work goes on. The entry is listed meanwhile with
 the likeliest reading; where the doubt could change the meaning, the page carries a note marked
 **[?]** that says so and links to the question. (In the source it is a footnote whose `xml:id` holds
-`-reading-`; `xsl/porism-html.xsl` and `porism-latex.xsl` show it as ours, without a number.) The sync
+`-reading-`; `xsl/porism-html.xsl` and `porism-latex.xsl` show it as ours, without a number.) A slip of
+the original that is certain (a typo, a wrong sign, one of the author's own errata) is corrected, with a
+note marked **[corrected]** that gives what was printed; its `xml:id` holds `-corrected-`. The sync
 keeps one catalog issue listing every open question, assigned to the maintainer (`scripts/questions.mjs`).
 
 ## Links from the Internet Archive
@@ -360,6 +366,11 @@ PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
   run by hand, for an existing tag that has no PDF yet.
 - `.github/ISSUE_TEMPLATE/report.yml` is the readers' report form (see "Readers' reports").
 
+The web edition of a journal volume uses PreTeXt's theme `boulder`, in a color that all volumes of its journal share
+(`scripts/book-themes.mjs`, one color for light mode and one for dark). Give a new journal its color there; `npm test`
+fails until it has one. Books use PreTeXt's standard theme, `default-modern`,
+in peacock and rust, set in the same file.
+
 LaTeX leaves a character blank when the PDF's font lacks it. `xsl/porism-latex.xsl` therefore takes such
 characters from CMU Serif (Greek, Cyrillic), STIX Two (symbols) or FreeSerif (rarer letters, such as Coptic), and the
 book's build shows a warning listing any that none of them has. A book can draw one of those itself with `\newunicodechar` in `<latex-image-preamble>`, in
@@ -403,6 +414,19 @@ It uses no AI, changes no printed word, and leaves anything ambiguous as a comme
 pull request. It checks that nothing but links differs and merges each pull request once its checks pass; set the
 repository variable `LINK_REFERENCES_AUTOMERGE` to `off` to merge them by hand. The workflow never overwrites or
 merges a branch that a person has committed to. The App needs Contents and Pull requests write, and Checks read.
+
+**Links between books.** The same daily run then reads the citations of all the books together (the worker's
+`theon citations`, no AI). It writes every one to `citations.csv`, and turns those to a page, article or book
+the library has into links, in the same pull requests. So when a volume is listed, the next runs link the
+citations of it that are already in other books. A record's `cited_as` says how others cite the book:
+other titles it goes by, and whether page or article numbers can be trusted when a citation names no edition
+(`schema/book.schema.json`). A page that needs an `xml:id` gets it first, and its links come once the site shows it.
+
+A work that at least three of our volumes cite and the catalog lacks goes into `often-cited.csv`
+(`scripts/often-cited.mjs`), which looks for a scan at Internet Archive and adds it to `backlog.csv`. These get a scout
+batch of their own, after the still-cited works, and their records rank after those. A person still approves
+each record. The index, `often-cited.csv` and the new backlog rows arrive as one pull request in this repository, from
+the branch `citations-index`, merged like the others once its checks pass.
 
 The workflow runs as an organization-owned GitHub App, because an Action's own token cannot create
 repositories. Until the App is set up it only prints what it would do. To set it up (an organization owner,

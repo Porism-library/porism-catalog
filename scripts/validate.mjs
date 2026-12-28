@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
-import { ROOT, loadRaw, tierAtLeast, publicDomainCutoff } from "./lib.mjs";
+import { checkCurated, ROOT, loadRaw, tierAtLeast, publicDomainCutoff } from "./lib.mjs";
 import { scouted } from "./listing.mjs";
 import { readTargets } from "./priority.mjs";
 import { checkPosts } from "./blog.mjs";
@@ -99,7 +99,9 @@ const backlog = loadBacklog();
 errors.push(...validateBacklog(backlog, raw.records.map((r) => r.data)));
 
 errors.push(...readTargets(raw.priority).errors);
-for (const id of raw.curated) if (!ids.has(id)) errors.push(`curated.yml: unknown record "${id}"`);
+const curated = checkCurated(raw.curated, raw.records.map((r) => r.data));
+errors.push(...curated.errors);
+warnings.push(...curated.warnings);
 errors.push(...validateCited(raw.cited, backlog, raw.records.map((r) => r.data), ids, publicDomainCutoff()));
 for (const [key, s] of Object.entries(raw.sources)) {
   if (!["auto", "manual"].includes(s.fetch)) errors.push(`sources.yml: ${key} needs fetch: auto or manual`);
