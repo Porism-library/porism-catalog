@@ -121,7 +121,7 @@ contents:
     authors:
       - "B. Baule"
     pages: "202-215"
-    status: wanted
+    status: listed
   - id: bonnesen-1921
     kind: article
     title: "Über eine Verschärfung der isoperimetrischen Ungleichheit des Kreises in der Ebene und auf der Kugeloberfläche nebst einer Anwendung auf eine Minkowskische Ungleichheit für konvexe Körper"
@@ -183,9 +183,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1921-v84/
     pdf: https://porism-library.org/mathematische-annalen-1921-v84/mathematische-annalen-1921-v84.pdf
     made_with: worker
-    covers: [perron-1921, alexandrow-1921]
+    covers: [perron-1921, baule-1921, alexandrow-1921]
     review:
       tier: ai-reviewed
-      release: "b8de0c4"
+      release: "48c7a0e"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
