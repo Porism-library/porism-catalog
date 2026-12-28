@@ -4746,7 +4746,7 @@ fisher-genetical-theory-natural-1930,works-cited,267,book,plato,The Republic,,,,
 fisher-genetical-theory-natural-1930,works-cited,267,book,pliny,Natural History,,,,,Natural History,,,not in the catalog
 fisher-genetical-theory-natural-1930,works-cited,267,book,polybius,Histories,,,,,Histories,,,not in the catalog
 fisher-genetical-theory-natural-1930,works-cited,267,book,poulton,Essays on Evolution,,,,,Essays on Evolution,,,not in the catalog
-fisher-genetical-theory-natural-1930,works-cited,267,book,pacific,Trans. Ent. Soc,,,1924,p. 564,"Trans. Ent. Soc. (1924), pp. 564691",,,not in the catalog
+fisher-genetical-theory-natural-1930,works-cited,267,book,hypolimnus,Trans. Ent. Soc,,,1924,p. 564,"Trans. Ent. Soc. (1924), pp. 564691",,,not in the catalog
 fisher-genetical-theory-natural-1930,works-cited,267,journal,,Biometrika,,4,,p. 233,"Biometrika, iv, p. 233",,,not in the catalog
 fisher-genetical-theory-natural-1930,works-cited,267,book,punnett,Mimicry in Butterflies,,,,,Mimicry in Butterflies,,,not in the catalog
 fisher-genetical-theory-natural-1930,works-cited,267,book,regan,Organic Evolution,,,,,Organic Evolution,,,not in the catalog
@@ -4769,6 +4769,12 @@ fourier-theorie-analytique-chaleur-1822,ch3,239,book,cette,introd. ad analysin. 
 fourier-theorie-analytique-chaleur-1822,ch9,454,book,laplace,Mémoires de l'école polytechnique,,,,,Mémoires de l'école polytechnique,,,not in the catalog
 fourier-theorie-analytique-chaleur-1822,ch9,513,book,viii,Mémoires de l'Ecole polytechnique,,,,,Mémoires de l'Ecole polytechnique,,,not in the catalog
 fourier-theorie-analytique-chaleur-1822,ch9,515,book,poisson,Mémoires de l'Ecole polytechnique,,,,p. 110,"Mémoires de l'Ecole polytechnique, pag. 110",,,not in the catalog
+fourier-theorie-analytique-chaleur-1822,discours,xix,book,,Annales de chimie et de physique,,,,,Annales de chimie et de physique,,,not in the catalog
+fourier-theorie-analytique-chaleur-1822,discours,xx,book,memoire,Société d'Arcueil,,3,,p. 462,"Société d'Arcueil, tom. III, pag. 462",,,not in the catalog
+fourier-theorie-analytique-chaleur-1822,discours,xx,book,memoire,Annales de Chimie et de Physique,,5,,p. 102,"Annales de Chimie et de Physique, tom. V, pag. 102",,,not in the catalog
+fourier-theorie-analytique-chaleur-1822,discours,xx,book,,Analyse des travaux de l'Académie des Sciences,,,,,Analyse des travaux de l'Académie des Sciences,,,not in the catalog
+fourier-theorie-analytique-chaleur-1822,discours,xxi,book,,Mécanique céleste,,,,,Mécanique céleste,,,not in the catalog
+fourier-theorie-analytique-chaleur-1822,discours,xxi,book,,Connaissance des temps,,,,,Connaissance des temps,,,not in the catalog
 gauss-disquisitiones-1801,additamenta,666,book,grange,Add. à l'Algebre d'Euler,,,,p. 525,Add. à l'Algebre d'Euler p. 525,,,not in the catalog
 gauss-disquisitiones-1801,additamenta,666,book,bachet,Problêmes plaisans et delectables qui se font par les nombres,,,1624,,"Problêmes plaisans et delectables qui se font par les nombres, 1624",,,not in the catalog
 gauss-disquisitiones-1801,additamenta,666,book,,Essai d'une theorie des nombres,,,,p. 214,Essai d'une theorie des nombres p. 214,,,not in the catalog
@@ -5144,7 +5150,53 @@ hilbert-grundlagen-1899,kap7,83,book,zahlkorper,Jahresber. d. Deutschen Math.-Ve
 hilbert-grundlagen-1899,kap7,83,journal,,Mathematische Annalen,,51,,,Math. Ann. Bd. 51,,,not in the catalog
 hilbert-grundlagen-1899,kap7,83,book,zahlkorper,Nachr. d. K. Ges. d. Wiss. zu Göttingen,,,1898,,Nachr. d. K. Ges. d. Wiss. zu Göttingen 1898.,,,not in the catalog
 hilbert-grundlagen-1899,kap7,85,journal,,Acta Mathematica,,17,,,Acta Mathematica Bd. 17,,,not in the catalog
-kellogg-foundations-potential-theory-1929,ch1,1,book,gravitation,Philosophiae Naturalis Principia Mathematica,,,,,Philosophiae Naturalis Principia Mathematica,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,green,An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism,,,,,An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,heine,Handbuch der Kugelfunktionen,,,,,Handbuch der Kugelfunktionen,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,betti,Teorica delle forze Newtoniane,,,,,Teorica delle forze Newtoniane,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,meyer,Lehrbuch der Potentialtheorie und ihrer Anwendungen,,,,,Lehrbuch der Potentialtheorie und ihrer Anwendungen,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,harnack,Grundlagen der Theorie des logarithmischen Potentials,,,,,Grundlagen der Theorie des logarithmischen Potentials,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,lejeune-dirichlet,Vorlesungen über die im umgekehrten Verhältnis des Quadrats der Entfernung wirkenden Kräfte,,,,,Vorlesungen über die im umgekehrten Verhältnis des Quadrats der Entfernung wirkenden Kräfte,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,neumann,Vorlesungen über Potential und Kugelfunktionen,,,,,Vorlesungen über Potential und Kugelfunktionen,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,mathieu,Théorie du potentiel et ses applications à l'électrostatique et au magnétisme,,,,,Théorie du potentiel et ses applications à l'électrostatique et au magnétisme,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,appell,Leçons sur l'attraction et la fonction potentielle,,,,,Leçons sur l'attraction et la fonction potentielle,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,poincare,Théorie du potentiel Newtonien,,,,,Théorie du potentiel Newtonien,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,tarleton,An Introduction to the Mathematical Theory of Attraction,,,,,An Introduction to the Mathematical Theory of Attraction,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,korn,Lehrbuch der Potentialtheorie,,,,,Lehrbuch der Potentialtheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,potentialtheorie,Fünf Abhandlungen zur Potentialtheorie,,,,,Fünf Abhandlungen zur Potentialtheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,peirce,The Newtonian Potential Function,,,,,The Newtonian Potential Function,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,wangerin,Theorie des Potentials und der Kugelfunktionen,,,,,Theorie des Potentials und der Kugelfunktionen,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,hilbert,Methoden der mathematischen Physik,,,,,Methoden der mathematischen Physik,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,sternberg,Potentialtheorie,,,,,Potentialtheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,evans,"The Logarithmic Potential, Discontinuous Dirichlet and Neumann Problems",,6,,,"The Logarithmic Potential, Discontinuous Dirichlet and Neumann Problems, Vol. VI",,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,problems,Colloquium Publications of the American Mathematical Society,,,,,Colloquium Publications of the American Mathematical Society,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,tait,A Treatise on Natural Philosophy,,,,,A Treatise on Natural Philosophy,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,appell,Traité de mécanique rationnelle,,,,,Traité de mécanique rationnelle,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,goursat,Cours d'analyse,,,1902,,"Cours d'analyse, 1902",,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,picard,Traité d'analyse,,,,,Traité d'analyse,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,hurwitz-courant,Vorlesungen über allgemeine Funktionentheorie,,,,,Vorlesungen über allgemeine Funktionentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,funktionentheorie,Geometrische Funktionentheorie,,,,,Geometrische Funktionentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,riemann-weber,Die Differential- und Integralgleichungen der Mechanik und Physik,,,,,Die Differential- und Integralgleichungen der Mechanik und Physik,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,377,book,osgood,Lehrbuch der Funktionentheorie,,,,,Lehrbuch der Funktionentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,maxwell,Electricity and Magnetism,,,,,Electricity and Magnetism,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,livens,The Theory of Electricity,,,,,The Theory of Electricity,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,jeans,The Mathematical Theory of Electricity and Magnetism,,,,,The Mathematical Theory of Electricity and Magnetism,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,kirchhoff,Vorlesungen über Mechanik,,,,,Vorlesungen über Mechanik,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,wien,Lehrbuch der Hydrodynamik,,,,,Lehrbuch der Hydrodynamik,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,foppl,Theorie der Elektrizität,,,,,Theorie der Elektrizität,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,lamb,Hydrodynamics,,,,,Hydrodynamics,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,love,A Treatise on the Mathematical Theory of Elasticity,,,,,A Treatise on the Mathematical Theory of Elasticity,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,clebsch,Theorie der Elastizität fester Körper,,,,,Theorie der Elastizität fester Körper,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,fourier,Théorie analytique de la chaleur,,,,,Théorie analytique de la chaleur,fourier-theorie-analytique-chaleur-1822,,linked
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,poincare,Théorie analytique de la propagation de la chaleur,,,,,Théorie analytique de la propagation de la chaleur,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,helmholz,Vorlesungen über die Theorie der Wärme,,,,,Vorlesungen über die Theorie der Wärme,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,clarke,Geodesy,,,,,Geodesy,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,helmert,Die mathematischen und physikalischen Theorien der höheren Geodäsie,,,,,Die mathematischen und physikalischen Theorien der höheren Geodäsie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,,Encyklopädie der mathematischen Wissenschaften,,,,,Encyklopädie der mathematischen Wissenschaften,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,wissenschaften,Potentialtheorie,,,,,Potentialtheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,meyer,Neuere Entwickelungen der Potentialtheorie. Konforme Abbildung,,,,,Neuere Entwickelungen der Potentialtheorie. Konforme Abbildung,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,bouligand,"Fonctions harmoniques, principes de Dirichlet et de Picard",,,,,"Fonctions harmoniques, principes de Dirichlet et de Picard",,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,picard,Mémorial des sciences mathématiques,,,,,Mémorial des sciences mathématiques,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch1,1,book,newtons,Philosophiae Naturalis Principia Mathematica,,,,,Philosophiae Naturalis Principia Mathematica,,,not in the catalog
 kellogg-foundations-potential-theory-1929,ch1,1,book,tait,Natural Philosophy,,,,,Natural Philosophy,,,not in the catalog
 kellogg-foundations-potential-theory-1929,ch1,2,book,,Encyclopedia Britannica,,,,,Encyclopedia Britannica,,,not in the catalog
 kellogg-foundations-potential-theory-1929,ch1,2,book,zenneck,Encyklopädie der Mathematischen Wissenschaften,,5,,p. 25,"Encyklopädie der Mathematischen Wissenschaften, Vol. V, pp. 2567",,,not in the catalog
@@ -5155,8 +5207,106 @@ kellogg-foundations-potential-theory-1929,ch1,18,book,fine,College Algebra,,,,,C
 kellogg-foundations-potential-theory-1929,ch1,20,book,helmert,Encyklopädie der mathematischen Wissenschaften,,6,,,"Encyklopädie der mathematischen Wissenschaften, Vol. VI",,,not in the catalog
 kellogg-foundations-potential-theory-1929,ch1,20,book,ltd,The Eotvös Torsion Balance,,,,,The Eotvös Torsion Balance,,,not in the catalog
 kellogg-foundations-potential-theory-1929,ch1,20,book,rybar,Economic Geology,,18,1923,p. 639,"Economic Geology, Vol. 18 (1923), pp. 639662",,,not in the catalog
-kellogg-foundations-potential-theory-1929,ch1,23,book,appell,Traité de mécanique rationelle,,,,,Traité de mécanique rationelle,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch1,23,book,appell,Traité de mécanique rationnelle,,,,,Traité de mécanique rationnelle,,,not in the catalog
 kellogg-foundations-potential-theory-1929,ch1,26,book,tait,Natural Philosophy,,1,,,Natural Philosophy. Vol. I,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch10,248,book,harnack,Grundlagen der Theorie des logarithmischen Potentials,,,,,Grundlagen der Theorie des logarithmischen Potentials,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch10,249,book,osgood,Funktionentheorie,,,,,Funktionentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch10,253,book,walsh,"Proceedings of the National Academy of Sciences, Washington",,13,1927,p. 175,"Proceedings of the National Academy of Sciences, Washington, Vol. XIII (1927), pp. 175180",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch10,262,book,harnack,Grundlagen der Theorie des logarithmischen Potentials,,,,,Grundlagen der Theorie des logarithmischen Potentials,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch10,265,book,any,Atti della R. Accademia dei Lincei,,,,,Atti della R. Accademia dei Lincei,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch10,270,journal,,Journal für die reine und angewandte Mathematik,,74,1872,p. 252,"Journal für reine und angewandte Mathematik, Vol. 74 (1872), p. 252",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch10,276,book,maxwell,Treatise on Electricity and Magnetism,,,,,Treatise on Electricity and Magnetism,maxwell-treatise-electricity-magnetism-1873,,linked
+kellogg-foundations-potential-theory-1929,ch10,276,book,osgood,Funktionentheorie,,2,,ch ii,"Funktionentheorie, Vol. II, Chap. II",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch10,276,book,kellogg,Singular Manifolds among those of an Analytic Family,,,,,Singular Manifolds among those of an Analytic Family,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch10,276,journal,,Bulletin of the American Mathematical Society,,35,1929,,"Bulletin of the American Mathematical Society, Vol. XXXV (1929)",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,277,book,gauss,Allgemeine Lehrsätze,,,,,Allgemeine Lehrsätze,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,278,journal,,Journal de mathématiques pures et appliquées,,12,,p. 496,"Journal de mathématiques pures et appliquées, Vol. 12, p. 496",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,278,book,,Reprint of Papers on Electrostatics and Magnetism,,,,,Reprint of Papers on Electrostatics and Magnetism,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,278,book,dirichlet,Die im umgekehrten Verhältnis des Quadrates der Entfernung wirkenden Kräfte,,,,,Die im umgekehrten Verhältnis des Quadrates der Entfernung wirkenden Kräfte,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,280,book,,Encyklopädie der mathematischen Wissenschaften,,,,,Encyklopädie der mathematischen Wissenschaften,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,280,book,hilbert,Jahresbericht der Deutschen Mathematiker-Vereinigung,,8,1900,p. 184,"Jahresbericht der Deutschen Mathematiker-Vereinigung, Bd. 8 (1900), p. 184",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,281,book,neumann,Berichte über die Verhandlungen der Königlich Sächsischen Gesellschaft der Wissenschaften zu Leipzig,,,1870,p. 49,"Berichte über die Verhandlungen der Königlich Sächsischen Gesellschaft der Wissenschaften zu Leipzig, 1870, pp. 4956",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,281,book,picard,Traité d'Analyse,,,,,Traité d'Analyse,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,283,journal,,American Journal of Mathematics,,12,1890,p. 211,"American Journal of Mathematics, Vol. 12 (1890); p. 211",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,283,book,mathematics,Théorie du Potentiel Newtonien,,,,,Théorie du Potentiel Newtonien,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,284,book,dirichlet,Sur le problème de Dirichlet,,,,,Sur le problème de Dirichlet,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,284,journal,,Rendiconti del Circolo Matematico di Palermo,,24,1907,p. 371,"Rendiconti del Circolo Matematico di Palermo. T. 24, 1907, pp. 371402",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,284,book,zaremba,Atti del 4 Congresso Internazionale dei Mathematici,,,1909,,Atti del 4 Congresso Internazionale dei Mathematici (1909),,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,284,book,mathematici,Bulletin de l'Académie des Sciences de Cracovie,,,1909,p. 197,"Bulletin de l'Académie des Sciences de Cracovie (1909), pp. 197264",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,284,journal,,Acta Mathematica,,34,1911,p. 293,"Acta Mathematica, Vol. XXXIV (1911), pp. 293316",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,284,book,courant,Über die Existenztheoreme der Potential- und Funktionentheorie,,,,,Über die Existenztheoreme der Potential- und Funktionentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,284,journal,,Journal für die reine und angewandte Mathematik,,144,1914,p. 190,"Journal für reine und angewandte Mathematik, Bd. 144 (1914), pp. 190211",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,284,book,hilbert,Die Methoden der mathematischen Physik,,,,,Die Methoden der mathematischen Physik,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,285,book,fredholm,Öfversigt af Kongl. Svenska Vetenskaps-Akademiens Förhandlingar,,57,1900,p. 39,"Öfversigt af Kongl. Svenska Vetenskaps-Akademiens Förhandlingar, Vol. 57 (1900), pp. 3946",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,290,book,bocher,An Introduction to the Study of Integral Equations,,,,,An Introduction to the Study of Integral Equations,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,290,book,riemann-weber,Die Differential- und Integralgleichungen der mathematischen Physik,,,,,Die Differential- und Integralgleichungen der mathematischen Physik,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,305,book,osgood,Advanced Calculus,,,,,Advanced Calculus,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,323,book,schwarz,Gesammelte Mathematische Abhandlungen,,2,,p. 133,"Gesammelte Mathematische Abhandlungen, Vol. II, pp. 133143",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,323,book,,Proceedings of the American Academy,,58,1923,p. 528,"Proceedings of the American Academy, Vol. LVIII (1923), pp. 528529",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,326,book,lebesgue,Sur le problème de Dirichlet,,,,,Sur le problème de Dirichlet,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,327,book,lebesgue,Sur le problème de Dirichlet,,,,,Sur le problème de Dirichlet,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,327,book,,"Conditions de régularité, conditions d'irrégularité, conditions d'impossibilité dans le problème de Dirichlet",,,,,"Conditions de régularité, conditions d'irrégularité, conditions d'impossibilité dans le problème de Dirichlet",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,330,journal,,Comptes rendus de l'Académie des sciences,,178,1924,p. 352,"Comptes Rendus, Vol. 178 (1924), p. 352",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,330,journal,,Bulletin des sciences mathématiques,2,48,1924,p. 205,"Bulletin des sciences mathématiques, Ser. 2, Vol. 48 (1924), p 205",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,330,book,wiener,Journal of Mathematics and Physics of the Massachusetts Institute of Technology,,3,1924,p. 49,"Journal of Mathematics and Physics of the Massachusetts Institute of Technology, Vol. III (1924), p. 49",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,337,book,fredholm,Öfversigt af Kongl. Svenska Vetenskaps Akademiens Förhandlingar,,,,,Öfversigt af Kongl. Svenska Vetenskaps Akademiens Förhandlingar,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,337,book,bocher,An Introduction to the Study of Integral Equations,,,,,An Introduction to the Study of Integral Equations,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,337,book,kowalewski,Einführung in die Determinantentheorie,,,,,Einführung in die Determinantentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,337,book,lalesco,Introduction à la théorie des équations intégrales,,,,,Introduction à la théorie des équations intégrales,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,337,book,frechet,L'équation de Fredholm et ses applications à la physique mathématique,,,,,L'équation de Fredholm et ses applications à la physique mathématique,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,337,book,kneser,Die Integralgleichung und ihre Anwendung in der mathematischen Physik,,,,,Die Integralgleichung und ihre Anwendung in der mathematischen Physik,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,337,book,,Encyklopädie der Mathematischen Wissenschaften,,,,,Encyklopädie der Mathematischen Wissenschaften,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,337,book,lichtenstein,Neuere Entwickelungen der Potentialtheorie,,,,,Neuere Entwickelungen der Potentialtheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,338,book,,Recent Progress with the Dirichlet Problem,,,,,Recent Progress with the Dirichlet Problem,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,338,journal,,Bulletin of the American Mathematical Society,,32,1926,p. 601,"Bulletin of the American Mathematical Society, Vol. 32 (1926), pp. 601625",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,338,book,bouligand,"Fonctions Harmoniques, Principes de Picard et de Dirichlet",,,,,"Fonctions Harmoniques, Principes de Picard et de Dirichlet",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,338,book,fascicule,Mémorial des Sciences Mathématiques,,,,,Mémorial des Sciences Mathématiques,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,338,journal,,Mathematische Zeitschrift,,18,1923,,"Mathematische Zeitschrift, Vol. 18 (1923)",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,338,journal,,Transactions of the American Mathematical Society,,25,1923,,"Transactions of the American Mathematical Society, Vol. 25 (1923)",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch11,338,book,miles,Transactions,,,,,Transactions,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,339,book,osgood,Advanced Calculus,,,,,Advanced Calculus,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,340,book,riemann,Grundlagen für eine allgemeine Theorie der Funktionen einer komplexen veränderlichen Größe,,,,,Grundlagen für eine allgemeine Theorie der Funktionen einer komplexen veränderlichen Größe,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,342,book,,Encyklopädie der mathematischen Wissenschaften,,,,,Encyklopädie der mathematischen Wissenschaften,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,342,book,wissenschaften,Allgemeine Theorie der analytischen Funktionen einer komplexen Größe,,,,,Allgemeine Theorie der analytischen Funktionen einer komplexen Größe,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,342,book,osgood,Funktionentheorie,,,,,Funktionentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,342,book,lichtenstein,Encyklopädie,,,,,Encyklopädie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,352,book,osgood,Funktionentheorie,,,,,Funktionentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,354,book,evans,The Logarithmic Potential,,,,,The Logarithmic Potential,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,357,journal,,Journal für die reine und angewandte Mathematik,,137,1909,,"Journal für reine und angewandte Mathematik, Vol. 137 (1909)",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,357,book,mathematik,Sitzungsberichte der Bayerischen Akademie,,,1910,,"Sitzungsberichte der Bayerischen Akademie, 1910.",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,359,book,fejer,Sur les fonctions bornées et intégrables,,,,,Sur les fonctions bornées et intégrables,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,359,book,,Funktionentheorie,,,,,Funktionentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,359,book,lebesgue,Leçons sur les séries trigonométriques,,,,,Leçons sur les séries trigonométriques,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,370,book,ser,Gesammelte Werke,,1,,p. 245,"Gesammelte Werke, Vol. I, p. 245",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,370,journal,,Journal für die reine und angewandte Mathematik,,70,1869,p. 105,"Journal für reine und angewandte Mathematik, Vol. LXX (1869), p. 105",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,370,book,lxx,Gesammelte Abhandlungen,,2,,p. 65,"Gesammelte Abhandlungen, Vol. II, p. 65",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,373,book,study,Vorlesungen über ausgewählte Gegenstände der Geometrie,,,,,Vorlesungen über ausgewählte Gegenstände der Geometrie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,373,book,blaschke,Konforme Abbildung einfach-zusammenhängender Bereiche,,,,,Konforme Abbildung einfach-zusammenhängender Bereiche,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,373,book,weinstein,Der Kontinuitätsbeweis des Abbildungssatzes für Polygone,,,,,Der Kontinuitätsbeweis des Abbildungssatzes für Polygone,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,373,journal,,Mathematische Zeitschrift,,21,1924,p. 72,"Mathematische Zeitschrift, Vol. XXI (1924), pp. 7284",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,376,book,osgood,Funktionentheorie,,,,,Funktionentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,376,book,hurwitz-courant,Vorlesungen über allgemeine Funktionentheorie,,,,,Vorlesungen über allgemeine Funktionentheorie,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,376,book,curtiss,Analytic Functions of a Complex Variable,,,,,Analytic Functions of a Complex Variable,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,376,book,bieberbach,Einführung in die konforme Abbildung,,,,,Einführung in die konforme Abbildung,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch12,376,book,riemann-weber,Die Differential- und Integralgleichungen der Mechanik und Physik,,,,,Die Differential- und Integralgleichungen der Mechanik und Physik,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch2,35,book,osgood,Advanced Calculus,,,,,Advanced Calculus,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch2,35,book,courant,Differential- und Integralrechnung,,,,,Differential- und Integralrechnung,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch2,38,book,,Miscellanea Taurinensis,,2,1760,,"Miscellanea Taurinensis, t. II, 1760",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch2,38,book,taurinensis,Oeuvres,,1,,p. 263,"Oeuvres, t. I, p. 263",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch2,38,book,,Commentationes societatis regiae scientiarum Gottingensis recentiores,,2,1813,,"Commentationes societatis regiae scientiarum Gottingensis recentiores, Vol. II, 1813",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch2,38,book,gottingensis,Werke,,5,,p. 5,"Werke, Bd. V, pp. 57",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch2,38,book,green,Essay on the Application of Mathematical Analysis to the Theory of Electricity and Magnetism,,,,,Essay on the Application of Mathematical Analysis to the Theory of Electricity and Magnetism,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch3,52,book,lagrange,"Mémoires de l'Académie Royale des Sciences de Paris, Savants étrangèrs",,7,1773,,"Mémoires de l'Académie Royale des Sciences de Paris, Savants étrangèrs, Vol. VII (1773)",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch3,52,book,vii,Oeuvres,,6,,p. 348,"Oeuvres, Vol. VI, p. 348",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch3,52,book,abstossungskrafte,Werke,,5,,,"Werke, Bd. V",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch3,55,book,maxwell,A Treatise on Electricity and Magnetism,,,,,A Treatise on Electricity and Magnetism,maxwell-treatise-electricity-magnetism-1873,,linked
+kellogg-foundations-potential-theory-1929,ch3,62,book,peirce,A short Table of Integrals,,,,,A short Table of Integrals,peirce-table-of-integrals-1910,,linked
+kellogg-foundations-potential-theory-1929,ch3,73,book,stokes,A Smith's Prize Paper,,,,,A Smith's Prize Paper,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch3,73,book,paper,Cambridge University Calendar,,,1854,,"Cambridge University Calendar, 1854.",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch3,81,book,tait,Natural Philosophy,,1,,,"Natural Philosophy, Vol. I",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch3,81,book,eddington,Stars and Atoms,,,,,Stars and Atoms,,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch3,83,book,lehrsatze,Collected Works,,5,,p. 222,"Collected Works, Vol. V, p. 222",,,not in the catalog
+kellogg-foundations-potential-theory-1929,ch3,83,book,ostwalds,Klassiker der Exacten Wissenschaften,,,,art 2,"Klassiker der Exacten Wissenschaften, No. 2",,,not in the catalog
 lamb-infinitesimal-calculus-1902,ch1,39,book,cauchy,Analyse Algébrique,,,1821,,Analyse Algébrique (1821).,,,not in the catalog
 lamb-infinitesimal-calculus-1902,ch10,402,book,newton,Principia,,,,,Principia,,,not in the catalog
 lamb-infinitesimal-calculus-1902,ch10,444,book,williamson,Diff. Calc,,,,§ 291,Diff. Calc. § 291,,,not in the catalog
@@ -5748,6 +5898,8 @@ mathematische-annalen-1895-v46,noether-1895-2,547,book,pascal,Rend. d. R. Accad.
 mathematische-annalen-1895-v46,noether-1895-2,549,journal,,Mathematische Annalen,,15,,p. 95,"Math. Ann. 15, pag. 95",,,not in the catalog
 mathematische-annalen-1895-v46,noether-1895-2,554,journal,,Mathematische Annalen,,15,,,Math. Ann. 15,,,not in the catalog
 mathematische-annalen-1895-v46,noether-1895-2,554,journal,,Journal für die reine und angewandte Mathematik,,49,,,Cr. J. 49,,,not in the catalog
+mathematische-annalen-1895-v46,picard-1895,161,book,comptes,Annales de la Faculté des Sciences de Toulouse,,,1887,,"Annales de la Faculté des Sciences de Toulouse, 1887)",,,not in the catalog
+mathematische-annalen-1895-v46,picard-1895,164,book,,Annales de Toulouse,,1,,p. 5,"Annales de Toulouse, t. I, p. 5",,,not in the catalog
 mathematische-annalen-1895-v46,pochhammer-1895,584,journal,,Journal für die reine und angewandte Mathematik,,112,,,Crelle's J. Bd. 112,,,not in the catalog
 mathematische-annalen-1895-v46,pochhammer-1895,585,journal,,Mathematische Annalen,,38,,p. 588,"Bd. 38 dieser Annalen, pag. 588594",,,not in the catalog
 mathematische-annalen-1895-v46,pochhammer-1895,585,journal,,Mathematische Annalen,,35,,p. 472,"Bd. 35 dieser Annalen, pag. 472",,,not in the catalog
@@ -6432,6 +6584,7 @@ mathematische-annalen-1918-v79-1-2,hausdorff-1918,162,book,ellipse,Leipz. Berich
 mathematische-annalen-1918-v79-1-2,hausdorff-1918,163,journal,,Journal für die reine und angewandte Mathematik,,123,1901,p. 241,"Journal f. Math. 123 (1901), S. 241257",,,not in the catalog
 mathematische-annalen-1918-v79-1-2,hausdorff-1918,175,book,mengenfunktionen,Wiener Akad. Ber,,,,,Wiener Akad. Ber.,,,not in the catalog
 mathematische-annalen-1918-v79-1-2,hausdorff-1918,179,book,kurve,Grundzüge der Mengenlehre,,,,,Grundzüge der Mengenlehre,,,not in the catalog
+mathematische-annalen-1918-v79-1-2,reye-1918,198,book,reye,Geometrie der Lage,,,,,Geometrie der Lage,,,not in the catalog
 mathematische-annalen-1921-v84,perron-1921,1,journal,,Journal für die reine und angewandte Mathematik,,140,1911,p. 120,"Journal für die reine und angewandte Mathematik 140 (1911), S. 120174",,,not in the catalog
 mathematische-annalen-1921-v84,perron-1921,1,journal,,Archiv der Mathematik und Physik,3,26,1918,p. 132,"Archiv der Mathematik und Physik (3) 26 (1918), S. 132145",,,not in the catalog
 mathematische-annalen-1921-v84,perron-1921,1,journal,,Mathematische Zeitschrift,,8,1920,p. 159,"Mathematische Zeitschrift 8 (1920), S. 159170",,,not in the catalog
@@ -8240,7 +8393,7 @@ whittaker-watson-modern-analysis-1915,additions-and-corrections,viii,journal,,Qu
 whittaker-watson-modern-analysis-1915,appendix,529,book,whitehead,Axioms of Projective Geometry,,,,,Axioms of Projective Geometry,,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,529,book,mathews,Projective Geometry,,,,,Projective Geometry,,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,529,book,russell,Principia Mathematica,,,,,Principia Mathematica,,,which volume is not said
-whittaker-watson-modern-analysis-1915,appendix,529,book,merz,History of European Thought in the Nineteenth Century,,2,,p. 631,"History of European Thought in the Nineteenth Century, Vol. ii. pp. 631",,,not in the catalog
+whittaker-watson-modern-analysis-1915,appendix,529,book,merz,History of European Thought in the Nineteenth Century,,2,,p. 631,"History of European Thought in the Nineteenth Century, Vol. II. pp. 631",,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,529,book,sylvester,Math. Papers,,,,,Math. Papers,,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,530,book,analysis,Encyklopädie der Math. Wissenschaften,,,,,Encyklopädie der Math. Wissenschaften,,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,530,book,molk,Encyclopédie des Sciences Math,,,,,Encyclopédie des Sciences Math.,,,not in the catalog
@@ -8255,17 +8408,17 @@ whittaker-watson-modern-analysis-1915,appendix,532,book,newton,De Analysi per ae
 whittaker-watson-modern-analysis-1915,appendix,532,book,wallis,Treatise on Algebra,,,,p. 343,"Treatise on Algebra, p. 343",,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,532,book,schlomilch,Algebraische Analysis,,,1889,p. 182,"Algebraische Analysis (1889), p. 182",,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,533,book,tannery,Leçons d'Algèbre et d'Analyse,,,1906,,Leçons d'Algèbre et d'Analyse (1906),,,not in the catalog
-whittaker-watson-modern-analysis-1915,appendix,533,journal,,Mathematische Annalen,,70,,,Math. Ann. lxx,,,not in the catalog
-whittaker-watson-modern-analysis-1915,appendix,534,journal,,Philosophical Transactions of the Royal Society,,2,1668,p. 754,"Phil. Trans. ii. (1668), p. 754",,,not in the catalog
+whittaker-watson-modern-analysis-1915,appendix,533,journal,,Mathematische Annalen,,70,,,Math. Ann. LXX,,,not in the catalog
+whittaker-watson-modern-analysis-1915,appendix,534,journal,,Philosophical Transactions of the Royal Society,,2,1668,p. 754,"Phil. Trans. II. (1668), p. 754",,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,534,book,newton,De Analysi,,,1711,,De Analysi... (1711),,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,535,book,bernoulli,Hist. Acad. Berlin,,,,,Hist. Acad. Berlin,,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,536,book,hobson,Squaring the Circle,,,,,Squaring the Circle,,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,537,book,morgan,A Budget of Paradoxes,,,,p. 316,"A Budget of Paradoxes, pp. 316",,,not in the catalog
-whittaker-watson-modern-analysis-1915,appendix,540,book,hobson,Plane Trigonometry,,,,ch i,"Plane Trigonometry, Chapter i",,,not in the catalog
+whittaker-watson-modern-analysis-1915,appendix,540,book,hobson,Plane Trigonometry,,,,ch i,"Plane Trigonometry, Chapter I",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch1,3,book,hobson,Functions of a Real Variable,,,,§ 1,"Functions of a Real Variable, §§ 1",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch1,4,book,dedekind,Stetigkeit und irrationale Zahlen,,,,,Stetigkeit und irrationale Zahlen,dedekind-stetigkeit-1872,,"in the catalog, not transcribed yet"
 whittaker-watson-modern-analysis-1915,ch1,4,book,dantscher,Die Weierstrass'sche Theorie der irrationalen Zahlen,,,,,Die Weierstrass'sche Theorie der irrationalen Zahlen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch1,4,journal,,Mathematische Annalen,,5,,,Math. Ann. Bd. v,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch1,4,journal,,Mathematische Annalen,,5,,,Math. Ann. Bd. V,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch1,10,book,russell,Principia Mathematica,,,,,Principia Mathematica,,,which volume is not said
 whittaker-watson-modern-analysis-1915,ch1,10,book,dedekind,Stetigkeit und irrationale Zahlen,,,,,Stetigkeit und irrationale Zahlen,dedekind-stetigkeit-1872,,"in the catalog, not transcribed yet"
 whittaker-watson-modern-analysis-1915,ch1,10,book,dantscher,Vorlesungen ueber die Weierstrass'sche Theorie der irrationalen Zahlen,,,,,Vorlesungen ueber die Weierstrass'sche Theorie der irrationalen Zahlen,,,not in the catalog
@@ -8275,229 +8428,229 @@ whittaker-watson-modern-analysis-1915,ch1,10,book,hankel,Theorie der complexen Z
 whittaker-watson-modern-analysis-1915,ch1,10,book,stolz,Vorlesungen über allgemeine Arithmetik,,,,,Vorlesungen über allgemeine Arithmetik,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch1,10,book,hardy,A course of Pure Mathematics,,,,ch iii,"A course of Pure Mathematics, Ch. III",hardy-course-pure-mathematics-1908,,linked
 whittaker-watson-modern-analysis-1915,ch10,188,book,forsyth,A Treatise on Differential Equations,,,1914,,A Treatise on Differential Equations (1914).,forsyth-treatise-differential-equations-1888,,"in the catalog, not transcribed yet"
-whittaker-watson-modern-analysis-1915,ch10,188,book,forsyth,Differential Equations,,4,1902,ch i,"Differential Equations, vol. iv. (1902), Chap. i",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch10,191,journal,,Journal für die reine und angewandte Mathematik,,75,1872,p. 266,"Crelle's Journal, Bd. lxxv. (1872), p. 266",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch10,192,journal,,Quarterly Journal of Mathematics,,21,1886,p. 326,"Quarterly Journal, vol. xxi. (1886), p. 326",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch10,195,journal,,Journal für die reine und angewandte Mathematik,,76,,p. 214,"Crelle, lxxvi. pp. 214224",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch10,188,book,forsyth,Differential Equations,,4,1902,ch i,"Differential Equations, vol. IV. (1902), Chap. I",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch10,191,journal,,Journal für die reine und angewandte Mathematik,,75,1872,p. 266,"Crelle's Journal, Bd. LXXV. (1872), p. 266",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch10,192,journal,,Quarterly Journal of Mathematics,,21,1886,p. 326,"Quarterly Journal, vol. XXI. (1886), p. 326",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch10,195,journal,,Journal für die reine und angewandte Mathematik,,76,,p. 214,"Crelle, LXXVI. pp. 214224",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,195,book,forsyth,Treatise on Differential Equations,,,,p. 243,"Treatise on Differential Equations, pp. 243258",forsyth-treatise-differential-equations-1888,,"in the catalog, not transcribed yet"
 whittaker-watson-modern-analysis-1915,ch10,197,book,forsyth,Differential Equations,,,1914,,Differential Equations (1914).,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch10,197,book,complete,Theory of Differential Equations,,4,,,"Theory of Differential Equations, Vol. iv.",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch10,197,book,complete,Theory of Differential Equations,,4,,,"Theory of Differential Equations, Vol. IV.",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,197,book,klein,Ueber lineare Differentialgleichungen der zweiter Ordnung,,,,p. 40,"Ueber lineare Differentialgleichungen der zweiter Ordnung, p. 40",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,197,book,ordnung,Vorlesung über Lamé'schen Funktionen,,,,,Vorlesung über Lamé'schen Funktionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,197,book,bocher,Ueber die Reihenentwickelungen der Potentialtheorie,,,,p. 193,"Ueber die Reihenentwickelungen der Potentialtheorie, p. 193",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,198,book,diffraction,Collected Papers,,,,,Collected Papers,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,198,book,todhunter,"The Functions of Laplace, Lamé and Bessel",,,,,"The Functions of Laplace, Lamé and Bessel",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch10,200,journal,,Mathematische Annalen,,25,1885,p. 213,"Math. Ann. xxv. (1885), p. 213",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch10,200,journal,,Mathematische Annalen,,25,1885,p. 213,"Math. Ann. XXV. (1885), p. 213",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,200,book,riemann,Abhandlungen d. K. Gesell. d. Wiss. zu Göttingen,,,,,Abhandlungen d. K. Gesell. d. Wiss. zu Göttingen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch10,202,journal,,Journal für die reine und angewandte Mathematik,,66,,,"Crelle, lxvi",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch10,202,journal,,Journal für die reine und angewandte Mathematik,,75,,,"Crelle, lxxv",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch10,202,journal,,Journal für die reine und angewandte Mathematik,,66,,,"Crelle, LXVI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch10,202,journal,,Journal für die reine und angewandte Mathematik,,75,,,"Crelle, LXXV",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,202,book,schlesinger,Handbuch der linearen Differentialgleichungen,,,,,Handbuch der linearen Differentialgleichungen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch10,202,journal,,Journal für die reine und angewandte Mathematik,,76,,,"Crelle, lxxvi",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch10,202,journal,,Journal für die reine und angewandte Mathematik,,76,,,"Crelle, LXXVI",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,202,book,riemann,Ges. Math. Werke,,,,p. 67,"Ges. Math. Werke, pp. 6787",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,202,book,klein,Ueber lineare Differentialgleichungen der zweiter Ordnung,,,,,Ueber lineare Differentialgleichungen der zweiter Ordnung,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,202,book,forsyth,Theory of Differential Equations,,,,,Theory of Differential Equations,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch10,202,book,craig,Differential Equations,,,,,Differential Equations,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch11,206,book,bocher,Camb. Math. Tracts,,,,art 10,"Camb. Math. Tracts, No. 10",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch11,206,journal,,Bulletin des sciences mathématiques,2,17,,,"Bulletin des Sciences Math. sér. 2, t. xvii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch11,206,book,panton,Theory of Equations,,2,,p. 40,"Theory of Equations, Vol. ii. p. 40",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch11,207,book,fredholm,Proceedings of the Swedish Academy,,57,1900,,"Proceedings of the Swedish Academy, Vol. lvii. (1900).",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch11,207,journal,,Acta Mathematica,,27,1903,,"Acta Mathematica, Vol. xxvii. (1903)",acta-mathematica-1903-v27,fredholm-1903,linked
+whittaker-watson-modern-analysis-1915,ch11,206,journal,,Bulletin des sciences mathématiques,2,17,,,"Bulletin des Sciences Math. sér. 2, t. XVII",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch11,206,book,panton,Theory of Equations,,2,,p. 40,"Theory of Equations, Vol. II. p. 40",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch11,207,book,fredholm,Proceedings of the Swedish Academy,,57,1900,,"Proceedings of the Swedish Academy, Vol. LVII. (1900).",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch11,207,journal,,Acta Mathematica,,27,1903,,"Acta Mathematica, Vol. XXVII. (1903)",acta-mathematica-1903-v27,fredholm-1903,linked
 whittaker-watson-modern-analysis-1915,ch11,207,book,hilbert,Gött. Nach,,,1904,,Gött. Nach. 1904),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch11,215,journal,,Journal de mathématiques pures et appliquées,,2,1837,,"Liouville's Journal, ii. (1837)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch11,215,journal,,Journal de mathématiques pures et appliquées,,2,1837,,"Liouville's Journal, II. (1837)",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch11,215,book,neumann,Untersuchungen über das logarithmische und Newton'sche Potential,,,,,Untersuchungen über das logarithmische und Newton'sche Potential,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch11,217,journal,,Rendiconti del Circolo Matematico di Palermo,,22,,,"Palermo Rendiconti, xxii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch11,218,journal,,Philosophical Transactions of the Royal Society,,4,,,"Camb. Phil. Trans., Vols. iv",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch11,217,journal,,Rendiconti del Circolo Matematico di Palermo,,22,,,"Palermo Rendiconti, XXII",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch11,218,journal,,Philosophical Transactions of the Royal Society,,4,,,"Camb. Phil. Trans., Vols. IV",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch11,223,book,let,Zeitschrift für Math,,,,,Zeitschrift für Math.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch11,224,book,bateman,Report to the British Association,,,1910,,"Report to the British Association, 1910.",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch11,224,book,bocher,Introduction to Integral Equations,,,,,Introduction to Integral Equations,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch11,224,book,frechet,L'Équation de Fredholm,,,,,L'Équation de Fredholm,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch11,224,book,volterra,Leçons sur les équations intégrales et les équations intégro-différentielles,,,,,Leçons sur les équations intégrales et les équations intégro-différentielles,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch11,224,book,lalesco,Introduction à la théorie des équations intégrales,,,,,Introduction à la théorie des équations intégrales,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch11,224,journal,,Acta Mathematica,,27,,p. 365,"Acta Mathematica, xxvii. pp. 365390",acta-mathematica-1903-v27,fredholm-1903,linked
+whittaker-watson-modern-analysis-1915,ch11,224,journal,,Acta Mathematica,,27,,p. 365,"Acta Mathematica, XXVII. pp. 365390",acta-mathematica-1903-v27,fredholm-1903,linked
 whittaker-watson-modern-analysis-1915,ch11,224,book,hilbert,Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen,,,,,Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch11,224,journal,,Mathematische Annalen,,63,,p. 433,"Math. Annalen, lxiii. pp. 433476",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,230,journal,,Journal für die reine und angewandte Mathematik,,51,1856,,"Crelle, li. (1856)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch11,224,journal,,Mathematische Annalen,,63,,p. 433,"Math. Annalen, LXIII. pp. 433476",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,230,journal,,Journal für die reine und angewandte Mathematik,,51,1856,,"Crelle, LI. (1856)",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,230,book,newman,Cambridge and Dublin Journal,,,,,Cambridge and Dublin Journal,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,230,journal,,Mathematische Annalen,,28,,p. 1,"Math. Annalen, Bd. xxviii. p. 1",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,230,journal,,Mathematische Annalen,,48,,p. 49,"Math. Annalen, Bd. xlviii. p. 49",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,230,journal,,Messenger of Mathematics,,29,,p. 64,"Messenger of Mathematics, Vol. xxix. p. 64",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,230,journal,,Mathematische Annalen,,28,,p. 1,"Math. Annalen, Bd. XXVIII. p. 1",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,230,journal,,Mathematische Annalen,,48,,p. 49,"Math. Annalen, Bd. XLVIII. p. 49",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,230,journal,,Messenger of Mathematics,,29,,p. 64,"Messenger of Mathematics, Vol. XXIX. p. 64",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,231,book,fuss,Corresp. Math,,,,,Corresp. Math.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,234,book,legendre,Werke,,3,,p. 149,"Werke, Bd. iii. p. 149",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,234,book,legendre,Werke,,3,,p. 149,"Werke, Bd. III. p. 149",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,236,book,schlomilch,Compendium der höheren Analysis,,,,,Compendium der höheren Analysis,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,236,book,bromwich,Infinite Series,,,,p. 459,"Infinite Series, p. 459",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,237,journal,,Zeitschrift für Mathematik und Physik,,32,,,Zeitschrift für Math. und Phys. xxxii,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,238,journal,,Mathematische Annalen,,1,,,"Math. Annalen, i",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,240,book,gamma-function,Werke,,3,,p. 159,"Werke, Bd. iii. p. 159",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,241,book,dirichlet,Werke,,1,,p. 275,"Werke, Bd. i. p. 275",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,237,journal,,Zeitschrift für Mathematik und Physik,,32,,,Zeitschrift für Math. und Phys. XXXII,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,238,journal,,Mathematische Annalen,,1,,,"Math. Annalen, I",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,240,book,gamma-function,Werke,,3,,p. 159,"Werke, Bd. III. p. 159",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,241,book,dirichlet,Werke,,1,,p. 275,"Werke, Bd. I. p. 275",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,242,book,binet,Journal de l'École Polytechnique,,,,,Journal de l'École Polytechnique,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,243,journal,,Mathematische Annalen,,31,,,"Math. Annalen, xxxi",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,247,book,legendre,Exercices de Calcul Intégral,,2,,p. 85,"Exercices de Calcul Intégral, Tome ii. p. 85",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,243,journal,,Mathematische Annalen,,31,,,"Math. Annalen, XXXI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,247,book,legendre,Exercices de Calcul Intégral,,2,,p. 85,"Exercices de Calcul Intégral, Tome II. p. 85",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,247,book,tome,Traité des fonctions elliptiques,,,1826,p. 489,"Traité des fonctions elliptiques (1826), p. 489",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,247,book,euler,Petrop. N. Comm,,,,,Petrop. N. Comm.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,247,book,legendre,Exercices,,,,,Exercices,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,250,journal,,Mathematische Annalen,,35,,p. 495,"Math. Annalen, Bd. xxxv. p. 495",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,250,journal,,Mathematische Annalen,,35,,p. 495,"Math. Annalen, Bd. XXXV. p. 495",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,252,book,dirichlet,Ges. Werke,,,,,Ges. Werke,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,253,book,nielsen,Handbuch der Gamma-funktion,,,,,Handbuch der Gamma-funktion,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,253,book,schlomilch,Compendium der höheren Analysis,,2,,,"Compendium der höheren Analysis, Bd. ii.",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,253,book,lindelof,Le Calcul des Résidus,,,,ch iv,"Le Calcul des Résidus, Ch. iv",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,253,journal,,Mathematische Annalen,,31,,,Math. Ann. xxxi,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,254,journal,,Acta Mathematica,,1,,p. 367,"Acta Mathematica, i. p. 367",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,255,journal,,Journal für die reine und angewandte Mathematik,,25,,,"Crelle, xxv",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,253,book,schlomilch,Compendium der höheren Analysis,,2,,,"Compendium der höheren Analysis, Bd. II.",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,253,book,lindelof,Le Calcul des Résidus,,,,ch iv,"Le Calcul des Résidus, Ch. IV",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,253,journal,,Mathematische Annalen,,31,,,Math. Ann. XXXI,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,254,journal,,Acta Mathematica,,1,,p. 367,"Acta Mathematica, I. p. 367",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,255,journal,,Journal für die reine und angewandte Mathematik,,25,,,"Crelle, XXV",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,257,book,binet,Journal de l'école polytechnique,,,1839,,"Journal de l'école polytechnique, 1839",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,258,book,bourguet,Bull. des Sci. Math,,,,,Bull. des Sci. Math.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,258,journal,,Acta Mathematica,,2,1883,p. 261,"Acta Math. ii. (1883), p. 261",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,258,journal,,Acta Mathematica,,2,1883,p. 261,"Acta Math. II. (1883), p. 261",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch12,258,book,schlomilch,Zeitschrift für Math,,,,,Zeitschrift für Math.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch12,258,journal,,Quarterly Journal of Mathematics,,31,,,"Quarterly Journal, xxxi",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch13,259,book,euler,Commentationes Acad. Sci. Imp. Petropolitanae,,9,1737,p. 160,"Commentationes Acad. Sci. Imp. Petropolitanae, Vol. ix. (1737), pp. 160188",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch12,258,journal,,Quarterly Journal of Mathematics,,31,,,"Quarterly Journal, XXXI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch13,259,book,euler,Commentationes Acad. Sci. Imp. Petropolitanae,,9,1737,p. 160,"Commentationes Acad. Sci. Imp. Petropolitanae, Vol. IX. (1737), pp. 160188",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch13,259,book,riemann,Ges. Werke,,,1876,p. 136,"Ges. Werke (1876), pp. 136144",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch13,259,journal,,Zeitschrift für Mathematik und Physik,,27,1882,,Zeitschrift für Math. und Phys. xxvii. (1882),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch13,262,journal,,Zeitschrift für Mathematik und Physik,,27,1882,p. 95,"Zeitschrift für Math. und Phys. xxvii. (1882), p. 95",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch13,263,journal,,Annali di matematica pura ed applicata,3,5,1901,,"Annali di Matematica, ser. iii. t. v. (1901)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch13,259,journal,,Zeitschrift für Mathematik und Physik,,27,1882,,Zeitschrift für Math. und Phys. XXVII. (1882),,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch13,262,journal,,Zeitschrift für Mathematik und Physik,,27,1882,p. 95,"Zeitschrift für Math. und Phys. XXVII. (1882), p. 95",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch13,263,journal,,Annali di matematica pura ed applicata,3,5,1901,,"Annali di Matematica, ser. III. t. V. (1901)",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch13,265,book,prague,Jahrbuch der Math,,,1893,,Jahrbuch der Math. 1893,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch13,266,journal,,Comptes rendus de l'Académie des sciences,,158,1914,p. 1012,"Comptes Rendus, t. clviii. (1914), p. 1012",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch13,266,journal,,Comptes rendus de l'Académie des sciences,,158,1914,p. 1012,"Comptes Rendus, t. CLVIII. (1914), p. 1012",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch13,270,book,landau,Primzahlen,,,,§ 237,"Primzahlen, § 237",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch13,273,book,riemann,Ges. Werke,,,,p. 145,"Ges. Werke, pp. 145155",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch13,273,book,landau,Handbuch der Primzahlen,,,,,Handbuch der Primzahlen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch13,273,book,lindelof,Le Calcul des Résidus,,,,ch iv,"Le Calcul des Résidus, Chap. iv",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch13,273,journal,,Messenger of Mathematics,,29,1899,p. 64,"Messenger of Mathematics, Vol. xxix. (1899), pp. 64128",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch13,273,book,lindelof,Le Calcul des Résidus,,,,ch iv,"Le Calcul des Résidus, Chap. IV",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch13,273,journal,,Messenger of Mathematics,,29,1899,p. 64,"Messenger of Mathematics, Vol. XXIX. (1899), pp. 64128",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch13,273,book,lerch,Kraków Rozprawy,,,,,Kraków Rozprawy,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch13,273,book,rozprawy,Jahrbuch über die Fortschritte der Math,,,1893,,Jahrbuch über die Fortschritte der Math. 1893,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch13,274,journal,,Comptes rendus de l'Académie des sciences,,87,,,"Comptes Rendus, lxxxvii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch13,274,journal,,Acta Mathematica,,11,,,"Acta Mathematica, xi",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch13,274,journal,,Comptes rendus de l'Académie des sciences,,87,,,"Comptes Rendus, LXXXVII",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch13,274,journal,,Acta Mathematica,,11,,,"Acta Mathematica, XI",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,277,book,,Acta Soc. Scient. Fennicae,,,,,Acta Soc. Scient. Fennicae,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,277,book,lectures,Ueber die hypergeometrische Funktion,,,,,Ueber die hypergeometrische Funktion,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,279,journal,,Journal für die reine und angewandte Mathematik,,15,,,"Crelle's Journal, xv",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,279,book,forsyth,Treatise on Differential Equations,,,,ch vi,"Treatise on Differential Equations, Chap. vi",forsyth-treatise-differential-equations-1888,,"in the catalog, not transcribed yet"
-whittaker-watson-modern-analysis-1915,ch14,280,journal,,Proceedings of the London Mathematical Society,2,6,,p. 141,"Proc. London Math. Soc. Ser. 2, Vol. vi. pp. 141177",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,279,journal,,Journal für die reine und angewandte Mathematik,,15,,,"Crelle's Journal, XV",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,279,book,forsyth,Treatise on Differential Equations,,,,ch vi,"Treatise on Differential Equations, Chap. VI",forsyth-treatise-differential-equations-1888,,"in the catalog, not transcribed yet"
+whittaker-watson-modern-analysis-1915,ch14,280,journal,,Proceedings of the London Mathematical Society,2,6,,p. 141,"Proc. London Math. Soc. Ser. 2, Vol. VI. pp. 141177",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,284,book,bromwich,Infinite Series,,,,§ 177,"Infinite Series, § 177",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,286,journal,,Mathematische Annalen,,35,,,Math. Ann. xxxv,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,286,journal,,Mathematische Annalen,,35,,,Math. Ann. XXXV,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,286,journal,,Philosophical Transactions of the Royal Society,,187,,,Phil. Trans. 187,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,288,book,riemann,Abhandlungen der Kön. Ges. der Wiss. zu Göttingen,,,1857,,"Abhandlungen der Kön. Ges. der Wiss. zu Göttingen, 1857",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,290,book,gauss,Ges. Werke,,3,,p. 123,"Ges. Werke, Bd. iii. pp. 123163",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,290,journal,,Journal für die reine und angewandte Mathematik,,15,,p. 39,"Crelle, Bd. xv. pp. 3983",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,290,book,gauss,Ges. Werke,,3,,p. 123,"Ges. Werke, Bd. III. pp. 123163",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,290,journal,,Journal für die reine und angewandte Mathematik,,15,,p. 39,"Crelle, Bd. XV. pp. 3983",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,290,book,riemann,Ges. Math. Werke,,,,p. 67,"Ges. Math. Werke, pp. 6784",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,290,journal,,Mathematische Annalen,,25,,p. 212,Math. Ann. Bd. xxv. pp. 212221,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,290,journal,,Proceedings of the London Mathematical Society,2,6,,p. 141,"Proc. London Math. Soc. Ser. 2, Vol. vi. pp. 141177",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,290,book,mellin,Acta Soc. Fennicae,,20,,art 12,"Acta Soc. Fennicae, Vol. xx. No. 12",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,290,journal,,Mathematische Annalen,,25,,p. 212,Math. Ann. Bd. XXV. pp. 212221,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,290,journal,,Proceedings of the London Mathematical Society,2,6,,p. 141,"Proc. London Math. Soc. Ser. 2, Vol. VI. pp. 141177",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,290,book,mellin,Acta Soc. Fennicae,,20,,art 12,"Acta Soc. Fennicae, Vol. XX. No. 12",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,291,book,,Math. Trip,,,1896,,Math. Trip. 1896.),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,291,journal,,Proceedings of the London Mathematical Society,2,5,,,"Proc. London Math. Soc. Ser. 2, Vol. v",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,292,journal,,Comptes rendus de l'Académie des sciences,,91,,,"Comptes Rendus, xci",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,292,journal,,Journal für die reine und angewandte Mathematik,,3,,,"Crelle, iii",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,291,journal,,Proceedings of the London Mathematical Society,2,5,,,"Proc. London Math. Soc. Ser. 2, Vol. V",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,292,journal,,Comptes rendus de l'Académie des sciences,,91,,,"Comptes Rendus, XCI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,292,journal,,Journal für die reine und angewandte Mathematik,,3,,,"Crelle, III",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,292,book,heymann,Zeitschrift f. Math,,,,,Zeitschrift f. Math.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,292,journal,,Philosophical Magazine,4,16,,,"Phil. Mag. Ser. 4, Vol. xvi",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,292,journal,,Philosophical Magazine,4,16,,,"Phil. Mag. Ser. 4, Vol. XVI",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,293,book,gamma,Math. Trip,,,1893,,Math. Trip. 1893.),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,294,journal,,Comptes rendus de l'Académie des sciences,,90,,,"Comptes Rendus, xc",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,294,journal,,Journal für die reine und angewandte Mathematik,,92,,,"Crelle, xcii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,295,journal,,Journal für die reine und angewandte Mathematik,,92,,,"Crelle, xcii",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,294,journal,,Comptes rendus de l'Académie des sciences,,90,,,"Comptes Rendus, XC",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,294,journal,,Journal für die reine und angewandte Mathematik,,92,,,"Crelle, XCII",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,295,journal,,Journal für die reine und angewandte Mathematik,,92,,,"Crelle, XCII",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,295,book,saalschutz,Zeitschrift f. Math,,,,,Zeitschrift f. Math.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch14,295,book,dougall,Proc. Edinburgh Math. Soc,,,,,Proc. Edinburgh Math. Soc.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,295,journal,,Proceedings of the London Mathematical Society,,35,,,Proc. London Math. Soc. xxxv,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch14,295,journal,,Proceedings of the London Mathematical Society,,34,,,Proc. London Math. Soc. xxxiv,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,295,journal,,Proceedings of the London Mathematical Society,,35,,,Proc. London Math. Soc. XXXV,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch14,295,journal,,Proceedings of the London Mathematical Society,,34,,,Proc. London Math. Soc. XXXIV,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,296,book,legendre,Mémoires par divers savans,,,,,Mémoires par divers savans,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,297,book,legendre,Corresp. sur l'école polytechnique,,,,,Corresp. sur l'école polytechnique,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,297,book,schlafli,Ueber die zwei Heine'schen Kugelfunctionen,,,,,Ueber die zwei Heine'schen Kugelfunctionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,305,book,since,Electricity,,,1833,,Electricity (1833).,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,306,book,p_n,Mécanique Céleste,,,,,Mécanique Céleste,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,308,journal,,Journal für die reine und angewandte Mathematik,,26,,,"Crelle, xxvi",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,308,journal,,Journal für die reine und angewandte Mathematik,,17,1837,p. 35,"Crelle, Bd. xvii. (1837), p. 35",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,308,journal,,Mathematische Annalen,,5,1872,p. 141,"Math. Ann. Bd. v. (1872), p. 141",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,308,journal,,Journal für die reine und angewandte Mathematik,,26,,,"Crelle, XXVI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,308,journal,,Journal für die reine und angewandte Mathematik,,17,1837,p. 35,"Crelle, Bd. XVII. (1837), p. 35",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,308,journal,,Mathematische Annalen,,5,1872,p. 141,"Math. Ann. Bd. V. (1872), p. 141",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,313,book,gauss,Werke,,,,,Werke,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,313,journal,,Journal für die reine und angewandte Mathematik,,73,,p. 16,"Crelle, lxxiii. p. 16",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,313,journal,,Journal für die reine und angewandte Mathematik,,73,,p. 16,"Crelle, LXXIII. p. 16",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,313,book,heine,Kugelfunktionen,,,,p. 147,"Kugelfunktionen, p. 147",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,314,journal,,Journal für die reine und angewandte Mathematik,,37,,p. 24,"Crelle, Bd. xxxvii. p. 24",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,314,journal,,Journal für die reine und angewandte Mathematik,,37,,p. 24,"Crelle, Bd. XXXVII. p. 24",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,315,book,heine,Kugelfunktionen,,,,,Kugelfunktionen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,315,journal,,Journal für die reine und angewandte Mathematik,,42,,p. 72,"Crelle, Bd. xlii. p. 72",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,315,journal,,Journal für die reine und angewandte Mathematik,,42,,p. 72,"Crelle, Bd. XLII. p. 72",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,316,book,neumann,Ueber die Entwickelung einer Funktion nach den Kugelfunktionen,,,,,Ueber die Entwickelung einer Funktion nach den Kugelfunktionen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,316,journal,,Journal für die reine und angewandte Mathematik,,66,,p. 337,"Crelle, Bd. lxvi. p. 337",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,317,journal,,Proceedings of the London Mathematical Society,,6,1908,p. 388,"Proc. London Math. Soc. Vol. vi. (1908), pp. 388395",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,317,book,burkhardt,München. Sitzungsberichte,,39,1909,art 10,"München. Sitzungsberichte, Bd. xxxix. (1909), No. 10",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,320,book,legendre,Calc. Int,,2,,p. 262,Calc. Int. t. ii. pp. 262269,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,316,journal,,Journal für die reine und angewandte Mathematik,,66,,p. 337,"Crelle, Bd. LXVI. p. 337",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,317,journal,,Proceedings of the London Mathematical Society,,6,1908,p. 388,"Proc. London Math. Soc. Vol. VI. (1908), pp. 388395",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,317,book,burkhardt,München. Sitzungsberichte,,39,1909,art 10,"München. Sitzungsberichte, Bd. XXXIX. (1909), No. 10",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,320,book,legendre,Calc. Int,,2,,p. 262,Calc. Int. t. II. pp. 262269,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,323,book,heine,Kugelfunktionen,,,,,Kugelfunktionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,323,book,neumann,Leipzig. Abh,,,1886,,Leipzig. Abh. 1886.),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,323,book,gegenbauer,Wien. Sitzungsberichte,,70,,,"Wien. Sitzungsberichte, Bde. lxx.",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,324,book,legendre,Calcul Intégral,,2,,,"Calcul Intégral, t. ii.",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,323,book,gegenbauer,Wien. Sitzungsberichte,,70,,,"Wien. Sitzungsberichte, Bde. LXX.",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,324,book,legendre,Calcul Intégral,,2,,,"Calcul Intégral, t. II.",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,324,book,heine,Handbuch der Kugelfunktionen,,,,,Handbuch der Kugelfunktionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,324,book,ferrers,Spherical Harmonics,,,1877,,Spherical Harmonics (1877).,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,324,book,todhunter,"Functions of Laplace, Lamé and Bessel",,,1875,,"Functions of Laplace, Lamé and Bessel (1875).",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,324,book,schlafli,Ueber die zwei Heine'schen Kugelfunktionen,,,,,Ueber die zwei Heine'schen Kugelfunktionen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,324,journal,,Quarterly Journal of Mathematics,,39,,p. 97,"Quarterly Journal, Vol. xxxix. pp. 97204",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,324,journal,,Quarterly Journal of Mathematics,,39,,p. 97,"Quarterly Journal, Vol. XXXIX. pp. 97204",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,324,book,olbricht,Studien ueber die Kugel- und Cylinder-funktionen,,,,,Studien ueber die Kugel- und Cylinder-funktionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,325,book,adams,Proc. Royal Soc,,,,,Proc. Royal Soc.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch15,325,book,heun,Gött. Nach,,,1881,,Gött. Nach. 1881.),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,326,journal,,Proceedings of the London Mathematical Society,,26,,,Proc. London Math. Soc. xxvi,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,327,journal,,Journal für die reine und angewandte Mathematik,,55,,,"Crelle, lv",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch15,329,journal,,Proceedings of the London Mathematical Society,,31,,,Proc. London Math. Soc. xxxi,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,331,journal,,Bulletin of the American Mathematical Society,,10,,,Bulletin American Math. Soc. x,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,332,journal,,Journal für die reine und angewandte Mathematik,,15,,p. 139,"Crelle, xv. p. 139",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,332,journal,,Mathematische Annalen,,56,,p. 129,Math. Ann. lvi. pp. 129154,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,326,journal,,Proceedings of the London Mathematical Society,,26,,,Proc. London Math. Soc. XXVI,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,327,journal,,Journal für die reine und angewandte Mathematik,,55,,,"Crelle, LV",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch15,329,journal,,Proceedings of the London Mathematical Society,,31,,,Proc. London Math. Soc. XXXI,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,331,journal,,Bulletin of the American Mathematical Society,,10,,,Bulletin American Math. Soc. X,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,332,journal,,Journal für die reine und angewandte Mathematik,,15,,p. 139,"Crelle, XV. p. 139",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,332,journal,,Mathematische Annalen,,56,,p. 129,Math. Ann. LVI. pp. 129154,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,332,book,barnes,Trans. Camb. Phil. Soc,,,,,Trans. Camb. Phil. Soc.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,334,journal,,Bulletin of the American Mathematical Society,,10,,,Bulletin American Math. Soc. x,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,334,journal,,Bulletin of the American Mathematical Society,,10,,,Bulletin American Math. Soc. X,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,335,book,legendre,Exercices,,,,,Exercices,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,335,book,hocevar,Zeitschrift für Math,,,,,Zeitschrift für Math.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,335,book,schlomilch,Zeitschrift für Math,,,,,Zeitschrift für Math.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,335,journal,,Journal für die reine und angewandte Mathematik,,82,,p. 165,"Crelle, lxxxii. p. 165",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,335,journal,,Journal für die reine und angewandte Mathematik,,82,,p. 165,"Crelle, LXXXII. p. 165",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,335,book,euler,Inst. Calc. Int,,,,,Inst. Calc. Int.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,335,book,soldner,Monatliche Correspondenz,,,,,Monatliche Correspondenz,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,335,book,zach,Briefwechsel zwischen Gauss und Bessel,,,1880,p. 114,"Briefwechsel zwischen Gauss und Bessel (1880), pp. 114120",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,335,book,bessel,Königsberger Archiv,,,1812,,"Königsberger Archiv, 1812",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,335,journal,,Bulletin de la Société Mathématique de France,,7,1879,,"Bulletin de la Soc. Math. de France, vii. (1879)",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,335,journal,,Annales scientifiques de l'École Normale Supérieure,3,3,,,"Ann. de l'Éc. Norm. Sup. sér. 3, t. iii",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,335,journal,,Bulletin de la Société Mathématique de France,,7,1879,,"Bulletin de la Soc. Math. de France, VII. (1879)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,335,journal,,Annales scientifiques de l'École Normale Supérieure,3,3,,,"Ann. de l'Éc. Norm. Sup. sér. 3, t. III",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,335,book,landau,Primzahlen,,,,p. 11,"Primzahlen, p. 11",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,336,book,encke,Berliner ast. Jahrbuch,,,1834,,"Berliner ast. Jahrbuch, 1834",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,336,book,burgess,Trans. Roy. Soc. Edin,,,,,Trans. Roy. Soc. Edin.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,336,book,emde,Funktiontafeln,,,,,Funktiontafeln,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,336,book,glaisher,Factor Tables,,,,,Factor Tables,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,341,journal,,Mathematische Annalen,,1,,,Math. Ann. i,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,341,journal,,Proceedings of the London Mathematical Society,,35,,,Proc. London Math. Soc. xxxv,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,344,journal,,Comptes rendus de l'Académie des sciences,,58,,p. 266,"Comptes Rendus, lviii. pp. 266273",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,345,journal,,Mathematische Annalen,,56,,p. 129,Math. Ann. Bd. lvi. pp. 129154,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,345,book,barnes,Trans. Camb. Phil. Soc,,20,,p. 253,Trans. Camb. Phil. Soc. Vol. xx. pp. 253279,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,345,journal,,Bulletin of the American Mathematical Society,,10,,p. 125,Bulletin American Math. Soc. Vol. x. pp. 125134,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,345,journal,,Mathematische Annalen,,1,,p. 1,Math. Ann. Bd. i. pp. 136,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,345,book,adamoff,Ann. de l'Institut Polytechnique de St Pétersbourg,,5,1906,p. 127,"Ann. de l'Institut Polytechnique de St Pétersbourg, t. v. (1906), pp. 127143",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,345,journal,,Proceedings of the London Mathematical Society,,35,,p. 417,Proc. London Math. Soc. Vol. xxxv. pp. 417427,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,345,journal,,Proceedings of the London Mathematical Society,2,8,,p. 393,"Proc. London Math. Soc. Ser. 2, Vol. viii. pp. 393421",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,345,journal,,Proceedings of the London Mathematical Society,2,12,,p. 236,"Proc. London Math. Soc. Ser. 2, Vol. xii. pp. 236259",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,345,book,milne,Proc. Edinburgh Math. Soc,,32,,p. 2,Proc. Edinburgh Math. Soc. Vol. xxxii. pp. 214,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,346,journal,,Giornale di matematiche,,6,,,"Giornale di Matematiche, vi",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch16,346,journal,,Mathematische Annalen,,16,,p. 41,Math. Ann. xvi. p. 41,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,341,journal,,Mathematische Annalen,,1,,,Math. Ann. I,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,341,journal,,Proceedings of the London Mathematical Society,,35,,,Proc. London Math. Soc. XXXV,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,344,journal,,Comptes rendus de l'Académie des sciences,,58,,p. 266,"Comptes Rendus, LVIII. pp. 266273",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,345,journal,,Mathematische Annalen,,56,,p. 129,Math. Ann. Bd. LVI. pp. 129154,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,345,book,barnes,Trans. Camb. Phil. Soc,,20,,p. 253,Trans. Camb. Phil. Soc. Vol. XX. pp. 253279,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,345,journal,,Bulletin of the American Mathematical Society,,10,,p. 125,Bulletin American Math. Soc. Vol. X. pp. 125134,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,345,journal,,Mathematische Annalen,,1,,p. 1,Math. Ann. Bd. I. pp. 136,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,345,book,adamoff,Ann. de l'Institut Polytechnique de St Pétersbourg,,5,1906,p. 127,"Ann. de l'Institut Polytechnique de St Pétersbourg, t. V. (1906), pp. 127143",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,345,journal,,Proceedings of the London Mathematical Society,,35,,p. 417,Proc. London Math. Soc. Vol. XXXV. pp. 417427,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,345,journal,,Proceedings of the London Mathematical Society,2,8,,p. 393,"Proc. London Math. Soc. Ser. 2, Vol. VIII. pp. 393421",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,345,journal,,Proceedings of the London Mathematical Society,2,12,,p. 236,"Proc. London Math. Soc. Ser. 2, Vol. XII. pp. 236259",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,345,book,milne,Proc. Edinburgh Math. Soc,,32,,p. 2,Proc. Edinburgh Math. Soc. Vol. XXXII. pp. 214,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,346,journal,,Giornale di matematiche,,6,,,"Giornale di Matematiche, VI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch16,346,journal,,Mathematische Annalen,,16,,p. 41,Math. Ann. XVI. p. 41,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,347,book,abel,Oeuvres,,,1881,p. 284,"Oeuvres, 1881, p. 284",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch16,347,book,pearson-cunningham,Proc. Royal Soc,,,,,Proc. Royal Soc.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,349,book,schlomilch,Zeitschrift für Math,,,,,Zeitschrift für Math.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,350,book,bessel,Untersuchung des Theils der planetarischen Störungen welcheraus der Bewegung der Sonne entsteht,,,,,Untersuchung des Theils der planetarischen Störungen welcheraus der Bewegung der Sonne entsteht,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,350,book,sonne,Berlin. Abh,,,1824,,Berlin. Abh. 1824),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,354,journal,,Bulletin of the American Mathematical Society,,4,1897,p. 206,"Bull. American Math. Soc. iv. (1897), p. 206",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,354,journal,,Bulletin of the American Mathematical Society,,4,1897,p. 206,"Bull. American Math. Soc. IV. (1897), p. 206",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,354,book,gegenbauer,Monatshefte für Math,,,,,Monatshefte für Math.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,354,journal,,Bulletin of the American Mathematical Society,,4,1898,p. 274,"Bull. American Math. Soc. iv. (1898), p. 274",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,354,journal,,Bulletin of the American Mathematical Society,,4,1898,p. 274,"Bull. American Math. Soc. IV. (1898), p. 274",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,355,book,panton,Theory of Equations,,,,,Theory of Equations,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,356,journal,,Mathematische Annalen,,3,,,Math. Ann. iii,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,357,journal,,Mathematische Annalen,,3,1871,,Math. Ann. iii. (1871),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,357,journal,,Mathematische Annalen,,16,1880,,Math. Ann. xvi. (1880),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,359,journal,,Mathematische Annalen,,1,,,Math. Ann. i,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,356,journal,,Mathematische Annalen,,3,,,Math. Ann. III,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,357,journal,,Mathematische Annalen,,3,1871,,Math. Ann. III. (1871),,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,357,journal,,Mathematische Annalen,,16,1880,,Math. Ann. XVI. (1880),,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,359,journal,,Mathematische Annalen,,1,,,Math. Ann. I,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,361,book,heine,Kugelfunktionen,,,,,Kugelfunktionen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,361,journal,,Journal für die reine und angewandte Mathematik,,68,,,"Crelle, lxviii",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,361,journal,,Journal für die reine und angewandte Mathematik,,68,,,"Crelle, LXVIII",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,362,book,poisson,Journal de l'Éc. Polytechnique,,,,,Journal de l'Éc. Polytechnique,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,362,book,jacobi,Astron. Nach,,,,,Astron. Nach.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,362,journal,,Mathematische Annalen,,1,,p. 467,Math. Ann. i. p. 467,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,362,journal,,Mathematische Annalen,,1,,p. 467,Math. Ann. I. p. 467,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,362,book,barnes,Trans. Camb. Phil. Soc,,,,,Trans. Camb. Phil. Soc.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,362,journal,,Mathematische Annalen,,67,,p. 535,Math. Ann. lxvii. pp. 535558,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,362,book,ann,München. Sitzungsberichte,,,,,München. Sitzungsberichte,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,363,journal,,Journal für die reine und angewandte Mathematik,,114,,,"Crelle, cxiv",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,363,journal,,Mathematische Annalen,,1,,p. 472,Math. Ann. i. p. 472,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,362,journal,,Mathematische Annalen,,67,,p. 535,Math. Ann. LXVII. pp. 535558,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,362,book,lxvii,München. Sitzungsberichte,,,,,München. Sitzungsberichte,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,363,journal,,Journal für die reine und angewandte Mathematik,,114,,,"Crelle, CXIV",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,363,journal,,Mathematische Annalen,,1,,p. 472,Math. Ann. I. p. 472,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,365,book,neumann,Theorie der Bessel'schen Funktionen,,,,,Theorie der Bessel'schen Funktionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,366,book,basset,Proc. Camb. Phil. Soc,,,,,Proc. Camb. Phil. Soc.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,367,book,mathews,Bessel Functions,,,,p. 68,"Bessel Functions, p. 68",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,367,journal,,Mathematische Annalen,,1,,p. 498,Math. Ann. i. p. 498,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,367,journal,,Journal für die reine und angewandte Mathematik,,67,1867,p. 310,Journal für Math. lxvii. p. 310 (1867),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,369,journal,,Zeitschrift für Mathematik und Physik,,2,1857,,"Zeitschrift für Math. u. Physik, ii. (1857)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,367,journal,,Mathematische Annalen,,1,,p. 498,Math. Ann. I. p. 498,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,367,journal,,Journal für die reine und angewandte Mathematik,,67,1867,p. 310,Journal für Math. LXVII. p. 310 (1867),,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,369,journal,,Zeitschrift für Mathematik und Physik,,2,1857,,"Zeitschrift für Math. u. Physik, II. (1857)",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,370,book,lommel,Studien über die Bessel'schen Funktionen,,,,,Studien über die Bessel'schen Funktionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,370,book,,Abh. der Akad. zu Berlin,,,1888,,"Abh. der Akad. zu Berlin, 1888)",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,370,book,akad,British Assoc. Report,,,1909,p. 33,"British Assoc. Report (1909), p. 33",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Archiv der Mathematik und Physik,,18,1911,p. 337,"Archiv der Math. und Phys. xviii. (1911), p. 337",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Messenger of Mathematics,,26,1897,p. 98,"Mess. of Math. xxvi. (1897), p. 98",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Philosophical Magazine,,45,1898,p. 106,"Phil. Mag. xlv. (1898), p. 106",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Archiv der Mathematik und Physik,,18,1911,p. 337,"Archiv der Math. und Phys. XVIII. (1911), p. 337",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Messenger of Mathematics,,26,1897,p. 98,"Mess. of Math. XXVI. (1897), p. 98",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Philosophical Magazine,,45,1898,p. 106,"Phil. Mag. XLV. (1898), p. 106",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,aldis,Proc. R. S,,,,,Proc. R. S.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Philosophical Magazine,,22,1911,p. 658,"Phil. Mag. xxii. (1911), p. 658",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Philosophical Magazine,,22,1911,p. 658,"Phil. Mag. XXII. (1911), p. 658",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,i_n,British Assoc. Reports,,,1889,p. 28,"British Assoc. Reports, (1889) p. 28",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,aldis,Proc. R. S,,,,,Proc. R. S.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,isherwood,Proc. Manchester Lit. and Phil. Soc,,,,,Proc. Manchester Lit. and Phil. Soc.,,,not in the catalog
@@ -8505,44 +8658,44 @@ whittaker-watson-modern-analysis-1915,ch17,371,book,anding,Sechsstellige Tafeln 
 whittaker-watson-modern-analysis-1915,ch17,371,book,,British Assoc. Reports,,,1889,,"British Assoc. Reports, 1889",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,kelvin,Math. and Phys. Papers,,,,,Math. and Phys. Papers,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,aldis,Proc. R. S,,,,,Proc. R. S.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Philosophical Magazine,,19,1910,p. 49,"Phil. Mag. xix. (1910), p. 49",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Philosophical Transactions of the Royal Society,,9,,,Camb. Phil. Trans. ix,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Bulletin of the American Mathematical Society,,3,1897,p. 153,"Bull. American Math. Soc. iii. (1897), p. 153",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Zeitschrift für Mathematik und Physik,,54,1907,p. 55,"Zeitschrift für Math. und Phys. liv. (1907), p. 55",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Philosophical Magazine,,19,1910,p. 49,"Phil. Mag. XIX. (1910), p. 49",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Philosophical Transactions of the Royal Society,,9,,,Camb. Phil. Trans. IX,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Bulletin of the American Mathematical Society,,3,1897,p. 153,"Bull. American Math. Soc. III. (1897), p. 153",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Zeitschrift für Mathematik und Physik,,54,1907,p. 55,"Zeitschrift für Math. und Phys. LIV. (1907), p. 55",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,bessel,British Assoc. Reports,,,1910,,"British Assoc. Reports, 1910",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,emde,Funktiontafeln,,,,,Funktiontafeln,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Journal für die reine und angewandte Mathematik,,56,1859,p. 189,"Crelle, lvi. (1859), pp. 189196",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Mathematische Annalen,,1,1869,p. 467,"Math. Ann. i. (1869), pp. 467501",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Journal für die reine und angewandte Mathematik,,56,1859,p. 189,"Crelle, LVI. (1859), pp. 189196",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Mathematische Annalen,,1,1869,p. 467,"Math. Ann. I. (1869), pp. 467501",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,neumann,Theorie der Bessel'schen Funktionen,,,,,Theorie der Bessel'schen Funktionen.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,lommel,Studien über die Bessel'schen Funktionen,,,,,Studien über die Bessel'schen Funktionen.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Mathematische Annalen,,3,,,Math. Ann. iii,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Mathematische Annalen,,3,,,Math. Ann. III,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,heine,Handbuch der Kugelfunktionen,,,,,Handbuch der Kugelfunktionen.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,olbricht,Studien über die Kugel- und Cylinder-funktionen,,,,,Studien über die Kugel- und Cylinder-funktionen.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Mathematische Annalen,,47,,,Math. Ann. xlvii,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Mathematische Annalen,,47,,,Math. Ann. XLVII,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,nielsen,Handbuch der Cylinderfunktionen,,,,,Handbuch der Cylinderfunktionen.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,371,book,mathews,A Treatise on Bessel Functions,,,,,A Treatise on Bessel Functions.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,371,journal,,Quarterly Journal of Mathematics,,42,1911,p. 216,"Quarterly Journal, xlii. (1911), pp. 216224",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,371,journal,,Quarterly Journal of Mathematics,,42,1911,p. 216,"Quarterly Journal, XLII. (1911), pp. 216224",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,372,book,bourget,Liouville,,,,,Liouville,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,373,book,lommel,Studien über die Bessel'schen Funktionen,,,,p. 69,"Studien über die Bessel'schen Funktionen, p. 69",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,374,book,dini,Serie di Fourier,,,,,Serie di Fourier,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,375,journal,,Proceedings of the London Mathematical Society,,29,,,Proc. London Math. Soc. xxix,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,376,journal,,Mathematische Annalen,,16,,,Math. Ann. xvi,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,375,journal,,Proceedings of the London Mathematical Society,,29,,,Proc. London Math. Soc. XXIX,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,376,journal,,Mathematische Annalen,,16,,,Math. Ann. XVI,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,377,book,basset,Proc. Camb. Phil. Soc,,,,,Proc. Camb. Phil. Soc.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,377,book,nielsen,Cylinderfunktionen,,,,p. 360,"Cylinderfunktionen, pp. 360363",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,378,journal,,Mathematische Annalen,,3,,,Math. Ann. iii,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch17,378,journal,,Proceedings of the London Mathematical Society,,32,,,Proc. London Math. Soc. xxxii,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,378,journal,,Mathematische Annalen,,3,,,Math. Ann. III,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch17,378,journal,,Proceedings of the London Mathematical Society,,32,,,Proc. London Math. Soc. XXXII,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch17,378,book,gegenbauer,Wien. Sitzungsberichte,,,,,Wien. Sitzungsberichte,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,379,book,,Mém. de l'Acad. des Sciences,,,1787,,"Mém. de l'Acad. des Sciences, 1787 (",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,381,book,forsyth,Theory of Functions,,,,p. 442,"Theory of Functions, pp. 442459",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch18,381,journal,,Mathematische Annalen,,57,1902,p. 333,"Math. Ann. lvii. (1902), p. 333",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch18,381,journal,,Mathematische Annalen,,57,1902,p. 333,"Math. Ann. LVII. (1902), p. 333",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,383,book,forsyth,Theory of Differential Equations,,,,,Theory of Differential Equations,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch18,384,book,forsyth,Differential Equations,,,,ch ix,"Differential Equations, Chap. ix",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch18,384,book,forsyth,Differential Equations,,,,ch ix,"Differential Equations, Chap. IX",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,387,book,tait,Natural Philosophy,,,,§ 499,"Natural Philosophy, §§ 499",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,389,book,poisson,Mém. de l'Académie,,,,,Mém. de l'Académie,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch18,389,journal,,Annales scientifiques de l'École Normale Supérieure,,3,,,"Ann. de l'École Normale, iii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch18,389,book,rayleigh,Theory of Sound,,,,ch ix,"Theory of Sound, Chapter ix",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch18,390,journal,,Mathematische Annalen,,57,,p. 342,Math. Ann. lvii. pp. 342345,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch18,390,journal,,Messenger of Mathematics,,36,,p. 98,"Messenger of Mathematics, xxxvi. pp. 98106",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch18,389,journal,,Annales scientifiques de l'École Normale Supérieure,,3,,,"Ann. de l'École Normale, III",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch18,389,book,rayleigh,Theory of Sound,,,,ch ix,"Theory of Sound, Chapter IX",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch18,390,journal,,Mathematische Annalen,,57,,p. 342,Math. Ann. LVII. pp. 342345,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch18,390,journal,,Messenger of Mathematics,,36,,p. 98,"Messenger of Mathematics, XXXVI. pp. 98106",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,392,book,fourier,Théorie Analytique de la Chaleur,,,,,Théorie Analytique de la Chaleur.,fourier-theorie-analytique-chaleur-1822,,linked
 whittaker-watson-modern-analysis-1915,ch18,392,book,tait,Natural Philosophy,,,,,Natural Philosophy.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,392,book,rayleigh,Theory of Sound,,,,,Theory of Sound.,,,not in the catalog
@@ -8550,33 +8703,33 @@ whittaker-watson-modern-analysis-1915,ch18,392,book,pockels,Über die partielle 
 whittaker-watson-modern-analysis-1915,ch18,392,book,burkhardt,Entwickelungen nach oscillirenden Funktionen,,,,,Entwickelungen nach oscillirenden Funktionen.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,392,book,bateman,Electrical and Optical Wave-motion,,,,,Electrical and Optical Wave-motion.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,392,book,whittaker,History of the Theories of Aether and Electricity,,,,,History of the Theories of Aether and Electricity.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch18,392,journal,,Proceedings of the London Mathematical Society,,30,,p. 308,Proc. London Math. Soc. xxx. pp. 308321,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch18,393,journal,,Messenger of Mathematics,,27,,,"Messenger of Mathematics, xxvii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch18,394,journal,,Journal für die reine und angewandte Mathematik,,56,,,"Crelle, lvi",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch18,392,journal,,Proceedings of the London Mathematical Society,,30,,p. 308,Proc. London Math. Soc. XXX. pp. 308321,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch18,393,journal,,Messenger of Mathematics,,27,,,"Messenger of Mathematics, XXVII",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch18,394,journal,,Journal für die reine und angewandte Mathematik,,56,,,"Crelle, LVI",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,394,book,lame,Journal de l'École Polyt,,,,,Journal de l'École Polyt.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,394,book,thomson,Camb. Math. Journal,,,,,Camb. Math. Journal,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,394,book,lamb,Hydrodynamics,,,1906,p. 141,"Hydrodynamics (1906), p. 141",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch18,394,journal,,Philosophical Transactions of the Royal Society,,172,,p. 617,Phil. Trans. clxxii. p. 617,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch18,394,journal,,Philosophical Transactions of the Royal Society,,172,,p. 617,Phil. Trans. CLXXII. p. 617,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch18,396,book,blades,Proc. Edinburgh Math. Soc,,,,,Proc. Edinburgh Math. Soc.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch19,398,journal,,Journal de mathématiques pures et appliquées,2,13,,p. 137,"Liouville's Journal, sér. 2, t. xiii. p. 137",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch19,398,journal,,Journal de mathématiques pures et appliquées,2,13,,p. 137,"Liouville's Journal, sér. 2, t. XIII. p. 137",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,398,book,lame,Sur les fonctions inverses des transcendantes,,,,,Sur les fonctions inverses des transcendantes,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,399,book,maclaurin,Trans. Camb. Phil. Soc,,,,,Trans. Camb. Phil. Soc.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,399,book,young,Proc. Edinburgh Math. Soc,,,,,Proc. Edinburgh Math. Soc.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch19,399,journal,,Acta Mathematica,,8,1886,,"Acta Mathematica, viii. (1886)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch19,399,journal,,Acta Mathematica,,8,1886,,"Acta Mathematica, VIII. (1886)",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,399,book,adams,Monthly Notices R. A. S,,,,,Monthly Notices R. A. S.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,400,book,whittaker,Proc. Int. Congress of Math,,,1912,,Proc. Int. Congress of Math. 1912.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,400,book,,Trans. Camb. Phil. Soc,,,,,Trans. Camb. Phil. Soc.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch19,410,journal,,Mathematische Annalen,,22,1883,p. 117,"Math. Ann. xxii. (1883), p. 117",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch19,410,journal,,Mathematische Annalen,,22,1883,p. 117,"Math. Ann. XXII. (1883), p. 117",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,410,book,stieltjes,Astr. Nach,,,,,Astr. Nach.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,410,book,hermite,Oeuvres,,,,,Oeuvres,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch19,411,journal,,Comptes rendus de l'Académie des sciences,,91,,,"Comptes Rendus, xci",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch19,412,journal,,Philosophical Magazine,4,5,1853,p. 446,"Phil. Mag. (4), Vol. v. (1853), p. 446",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch19,412,journal,,Journal für die reine und angewandte Mathematik,,2,,p. 22,"Crelle, ii. p. 22",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch19,414,journal,,Journal für die reine und angewandte Mathematik,,76,,p. 214,"Crelle, lxxvi. pp. 214224",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch19,411,journal,,Comptes rendus de l'Académie des sciences,,91,,,"Comptes Rendus, XCI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch19,412,journal,,Philosophical Magazine,4,5,1853,p. 446,"Phil. Mag. (4), Vol. V. (1853), p. 446",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch19,412,journal,,Journal für die reine und angewandte Mathematik,,2,,p. 22,"Crelle, II. p. 22",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch19,414,journal,,Journal für die reine und angewandte Mathematik,,76,,p. 214,"Crelle, LXXVI. pp. 214224",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,417,book,whittaker,Proc. Edinburgh Math. Soc,,,,,Proc. Edinburgh Math. Soc.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,417,book,ince,Monthly Notices of the R. A. S,,,,,Monthly Notices of the R. A. S.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch19,419,journal,,Acta Mathematica,,8,1886,p. 1,"Acta Mathematica, viii. (1886), pp. 136",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch19,419,journal,,Mathematische Annalen,,22,,p. 117,"Math. Ann., xxii. pp. 117123",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch19,419,journal,,Acta Mathematica,,8,1886,p. 1,"Acta Mathematica, VIII. (1886), pp. 136",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch19,419,journal,,Mathematische Annalen,,22,,p. 117,"Math. Ann., XXII. pp. 117123",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,419,book,stieltjes,Astronomische Nach,,,,,Astronomische Nach.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,419,book,lindstedt,Astronomische Nach,,,,,Astronomische Nach.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch19,419,book,maclaurin,Trans. Camb. Phil. Soc,,,,,Trans. Camb. Phil. Soc.,,,not in the catalog
@@ -8589,74 +8742,74 @@ whittaker-watson-modern-analysis-1915,ch19,420,book,ince,Proc. Edinburgh Math. S
 whittaker-watson-modern-analysis-1915,ch2,11,book,leathem,Camb. Math. Tracts,,,,art 1,"Camb. Math. Tracts, no. 1",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,13,book,bolzano,Paradoxien des Unendlichen,,,1851,,Paradoxien des Unendlichen (1851).,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,13,book,,Analyse Algébraique,,,,p. 125,"Analyse Algébraique, p. 125",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,14,book,gmeiner,Theoretische Arithmetik,,2,1902,p. 144,"Theoretische Arithmetik, Bd. ii. (1902), p. 144",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,14,book,gmeiner,Theoretische Arithmetik,,2,1902,p. 144,"Theoretische Arithmetik, Bd. II. (1902), p. 144",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,16,book,gauss,Disquisitiones circa seriem infinitam,,,,,Disquisitiones circa seriem infinitam,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,16,book,cauchy,Analyse Algébraique,,,,,Analyse Algébraique,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,16,book,reiff,Geschichte der unendlichen Reihen,,,,,Geschichte der unendlichen Reihen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,16,journal,,Journal für die reine und angewandte Mathematik,,1,1826,p. 311,"Crelle's Journal, Bd. i. (1826), pp. 311339",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,17,journal,,Journal de mathématiques pures et appliquées,2,7,,p. 253,"Liouville's Journal, sér. 2, t. vii. pp. 253255",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,16,journal,,Journal für die reine und angewandte Mathematik,,1,1826,p. 311,"Crelle's Journal, Bd. I. (1826), pp. 311339",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,17,journal,,Journal de mathématiques pures et appliquées,2,7,,p. 253,"Liouville's Journal, sér. 2, t. VII. pp. 253255",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,17,book,jordan,Cours d'Analyse,,,,,Cours d'Analyse,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,17,journal,,Mathematische Annalen,,25,,p. 423,Math. Ann. xxv. p. 423,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,17,journal,,Mathematische Annalen,,25,,p. 423,Math. Ann. XXV. p. 423,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,21,book,cauchy,Oeuvres Mathématiques,,,,,Oeuvres Mathématiques,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,22,book,alembert,Opuscules,,5,1768,p. 171,"Opuscules, t. v. (1768), pp. 171182",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,23,book,chrystal,Algebra,,,,ch xxvi,"Algebra, Chap. xxvi",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,22,book,alembert,Opuscules,,5,1768,p. 171,"Opuscules, t. V. (1768), pp. 171182",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,23,book,chrystal,Algebra,,,,ch xxvi,"Algebra, Chap. XXVI",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,25,book,bromwich,Infinite Series,,,,p. 202,"Infinite Series, pp. 202204",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,26,book,s_p,Ges. Werke,,,,p. 221,"Ges. Werke, p. 221",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,26,book,pringsheim,Münchener Sitzungsberichte,,,,,Münchener Sitzungsberichte,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,26,journal,,Mathematische Annalen,,53,,p. 289,Math. Ann. liii. pp. 289321,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,26,journal,,Mathematische Annalen,,53,,p. 289,Math. Ann. LIII. pp. 289321,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,26,book,bromwich,Infinite Series,,,,,Infinite Series,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,26,journal,,Proceedings of the London Mathematical Society,,1,,p. 176,Proc. London Math. Soc. i. pp. 176201,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,26,journal,,Proceedings of the London Mathematical Society,,1,,p. 176,Proc. London Math. Soc. I. pp. 176201,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,27,book,cauchy,Analyse Algébraique,,,,p. 540,"Analyse Algébraique, p. 540",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,27,journal,,Mathematische Annalen,,24,,,Math. Ann. xxiv,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,27,journal,,Mathematische Annalen,,24,,,Math. Ann. XXIV,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,29,book,,Analyse Algébraique,,,,,Analyse Algébraique,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,29,book,cauchy,Analyse Algébraique,,,,ch ix,"Analyse Algébraique, Chap. ix",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,33,journal,,Mathematische Annalen,,33,,p. 119,Math. Ann. xxxiii. pp. 119154,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,33,book,bromwich,Infinite Series,,,,ch vi,"Infinite Series, Chap. vi",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,36,journal,,Acta Mathematica,,8,1886,p. 1,"Acta Mathematica, viii. pp. 136 (1886)",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,36,journal,,Bulletin de la Société Mathématique de France,,14,1886,p. 87,"Bull. de la Soc. Math. de France, xiv. (1886), p. 87",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,36,journal,,Acta Mathematica,,16,1892,p. 217,"Acta Math. xvi. (1892), p. 217",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,38,journal,,Mathematische Annalen,,35,,,"Math. Annalen, Bd. xxxv",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,29,book,cauchy,Analyse Algébraique,,,,ch ix,"Analyse Algébraique, Chap. IX",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,33,journal,,Mathematische Annalen,,33,,p. 119,Math. Ann. XXXIII. pp. 119154,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,33,book,bromwich,Infinite Series,,,,ch vi,"Infinite Series, Chap. VI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,36,journal,,Acta Mathematica,,8,1886,p. 1,"Acta Mathematica, VIII. pp. 136 (1886)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,36,journal,,Bulletin de la Société Mathématique de France,,14,1886,p. 87,"Bull. de la Soc. Math. de France, XIV. (1886), p. 87",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,36,journal,,Acta Mathematica,,16,1892,p. 217,"Acta Math. XVI. (1892), p. 217",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,38,journal,,Mathematische Annalen,,35,,,"Math. Annalen, Bd. XXXV",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,38,book,bromwich,Theory of Infinite Series,,,,,Theory of Infinite Series,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch2,38,book,riemann,Ges. Math. Werke,,,,p. 221,"Ges. Math. Werke, pp. 221225",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,38,journal,,Mathematische Annalen,,22,,,"Math. Annalen, Bd. xxii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,38,book,pringsheim,Münchener Sitzungsberichte,,27,,,"Münchener Sitzungsberichte, Bd. xxvii.",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,38,journal,,Mathematische Annalen,,53,,,"Math. Annalen, Bd. liii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch2,38,journal,,Proceedings of the London Mathematical Society,2,1,,,"Proc. London Math. Soc., ser. 2, vol. i",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,38,journal,,Mathematische Annalen,,22,,,"Math. Annalen, Bd. XXII",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,38,book,pringsheim,Münchener Sitzungsberichte,,27,,,"Münchener Sitzungsberichte, Bd. XXVII.",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,38,journal,,Mathematische Annalen,,53,,,"Math. Annalen, Bd. LIII",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch2,38,journal,,Proceedings of the London Mathematical Society,2,1,,,"Proc. London Math. Soc., ser. 2, vol. I",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,427,book,weierstrass,Werke,,,,,Werke,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,427,book,cayley,Liouville,,,,,Liouville,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,427,journal,,Journal für die reine und angewandte Mathematik,,35,1847,,"Crelle, xxxv. (1847)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,427,journal,,Journal für die reine und angewandte Mathematik,,35,1847,,"Crelle, XXXV. (1847)",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,429,book,forsyth,Theory of Functions,,,,p. 213,"Theory of Functions, pp. 213222",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,432,journal,,Philosophical Transactions of the Royal Society,,13,,p. 5,Camb. Phil. Trans. xiii. p. 5,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,432,journal,,Philosophical Transactions of the Royal Society,,13,,p. 5,Camb. Phil. Trans. XIII. p. 5,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,435,book,abel,Oeuvres,,,,,Oeuvres,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,446,book,panton,Theory of Equations,,,,,Theory of Equations,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,448,book,salmon,Higher Plane Curves,,,,ch ii,"Higher Plane Curves, Chapter ii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,448,journal,,Journal für die reine und angewandte Mathematik,,64,,p. 210,"Crelle, lxiv. pp. 210270",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,448,book,salmon,Higher Plane Curves,,,,ch ii,"Higher Plane Curves, Chapter II",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,448,journal,,Journal für die reine und angewandte Mathematik,,64,,p. 210,"Crelle, LXIV. pp. 210270",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,448,book,forsyth,Theory of Functions,,,,p. 536,"Theory of Functions, pp. 536538",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,448,journal,,Proceedings of the London Mathematical Society,,4,,p. 347,Proc. London Math. Soc. iv. pp. 347352,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,448,journal,,Proceedings of the London Mathematical Society,,4,,p. 347,Proc. London Math. Soc. IV. pp. 347352,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,448,book,weber,Göttinger Nach,,,1886,,"Göttinger Nach., 1886)",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,448,journal,,Philosophical Transactions of the Royal Society,,192,1898,p. 1,"Phil. Trans. cxcii. pp. 132, 1898)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,448,journal,,Philosophical Transactions of the Royal Society,,192,1898,p. 1,"Phil. Trans. CXCII. pp. 132, 1898)",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,448,book,ford,Introduction to theory of Automorphic Functions,,,,,Introduction to theory of Automorphic Functions,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,448,book,weierstrass,Werke,,1,,p. 1,"Werke, Bd. i. pp. 149",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,448,book,weierstrass,Werke,,1,,p. 1,"Werke, Bd. I. pp. 149",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,448,book,bouquet,Théorie des fonctions elliptiques,,,,,Théorie des fonctions elliptiques.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,448,book,schwarz,"Formeln und Lehrsätze zum Gebrauche der elliptischen Funktionen, Nach Vorlesungen und Aufzeichnungen des Herrn Prof. K. Weierstrass",,,,,"Formeln und Lehrsätze zum Gebrauche der elliptischen Funktionen, Nach Vorlesungen und Aufzeichnungen des Herrn Prof. K. Weierstrass.",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,448,journal,,American Journal of Mathematics,,6,,p. 177,"American Journal, vi. pp. 177182",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,448,journal,,Journal für die reine und angewandte Mathematik,,80,,p. 277,"Crelle, lxxx. pp. 277311",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,448,journal,,American Journal of Mathematics,,6,,p. 177,"American Journal, VI. pp. 177182",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,448,journal,,Journal für die reine und angewandte Mathematik,,80,,p. 277,"Crelle, LXXX. pp. 277311",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,448,book,enneper,Elliptische Funktionen,,,,,Elliptische Funktionen.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,448,book,molk,Fonctions Elliptiques,,,,,Fonctions Elliptiques.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,450,book,burnside,Messenger,,,,,Messenger,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,450,book,hermite,Proc. Math. Congress,,,,,Proc. Math. Congress,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,450,book,brun,"Öfversigt af K. Vet. Akad., Stockholm",,,,,"Öfversigt af K. Vet. Akad., Stockholm",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,451,journal,,Journal für die reine und angewandte Mathematik,,82,,p. 346,"Crelle, lxxxii. p. 346",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,451,journal,,Journal für die reine und angewandte Mathematik,,83,,p. 179,"Crelle, lxxxiii. p. 179",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,451,journal,,Journal für die reine und angewandte Mathematik,,82,,p. 346,"Crelle, LXXXII. p. 346",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,451,journal,,Journal für die reine und angewandte Mathematik,,83,,p. 179,"Crelle, LXXXIII. p. 179",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,452,book,painleve,Bulletin de la Soc. Math,,,,,Bulletin de la Soc. Math.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch20,453,journal,,Journal für die reine und angewandte Mathematik,,76,,,"Crelle, lxxvi",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch20,453,journal,,Journal für die reine und angewandte Mathematik,,76,,,"Crelle, LXXVI",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch20,454,book,dolbnia,Darboux' Bulletin,,,,,Darboux' Bulletin,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,455,book,jacobi,Fundamenta Nova Theoriae Functionum Ellipticarum,,,,,Fundamenta Nova Theoriae Functionum Ellipticarum,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,455,book,ellipticarum,Ges. Werke,,,,,Ges. Werke,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,455,book,gauss,Werke,,,,,Werke,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch21,455,journal,,Comptes rendus de l'Académie des sciences,,10,,p. 179,"Comptes Rendus, x. p. 179",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch21,455,journal,,Comptes rendus de l'Académie des sciences,,10,,p. 179,"Comptes Rendus, X. p. 179",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,455,book,jackson,Proc. Royal Soc,,,,,Proc. Royal Soc.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch21,455,journal,,Philosophical Transactions of the Royal Society,,21,,,Camb. Phil. Trans. xxi,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch21,455,journal,,Philosophical Transactions of the Royal Society,,21,,,Camb. Phil. Trans. XXI,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,455,book,heine,Kugelfunktionen,,,,,Kugelfunktionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,455,book,euler,Introductio in Analysin Infinitorum,,,1748,,"Introductio in Analysin Infinitorum, 1748",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,455,book,bernoulli,Ars Conjectandi,,,1713,p. 55,"Ars Conjectandi, 1713, p. 55",,,not in the catalog
@@ -8666,17 +8819,17 @@ whittaker-watson-modern-analysis-1915,ch21,456,book,ellipticarum,Ges. Werke,,,,,
 whittaker-watson-modern-analysis-1915,ch21,456,book,jacobi,Ges. Werke,,,,,Ges. Werke,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,456,book,kronecker,Sitzungsberichte der K. Preussischen Akad. zu Berlin,,,1891,p. 653,"Sitzungsberichte der K. Preussischen Akad. zu Berlin (1891), pp. 653659",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,460,book,,Ges. Werke,,,,,Ges. Werke,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch21,461,journal,,Proceedings of the London Mathematical Society,,1,1865,,Proc. London Math. Soc. i. (1865),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch21,461,journal,,Journal für die reine und angewandte Mathematik,,102,1887,,"Crelle, cii. (1887)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch21,461,journal,,Proceedings of the London Mathematical Society,,1,1865,,Proc. London Math. Soc. I. (1865),,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch21,461,journal,,Journal für die reine und angewandte Mathematik,,102,1887,,"Crelle, CII. (1887)",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,462,book,,Fundamenta Nova,,,,p. 145,"Fundamenta Nova, p. 145",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,463,book,jacobi,Fund. Nova,,,,p. 90,"Fund. Nova, p. 90",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,463,book,jacobi,Ges. Werke,,,,,Ges. Werke,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,468,book,jacobi,Ges. Werke,,,,,Ges. Werke,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,468,book,poisson,Journal de l'École polytechnique,,,,,Journal de l'École polytechnique,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch21,468,journal,,Journal für die reine und angewandte Mathematik,,111,,,"Crelle, cxi",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch21,468,journal,,Journal für die reine und angewandte Mathematik,,111,,,"Crelle, CXI",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,472,book,,Fundamenta Nova,,,,,Fundamenta Nova,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,472,book,nova,Fundamenta Nova,,,,,Fundamenta Nova,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch21,474,book,hancock,Elliptic Functions,,1,,,"Elliptic Functions, Vol. i.",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch21,474,book,hancock,Elliptic Functions,,1,,,"Elliptic Functions, Vol. I.",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,474,book,klein,"Vorlesungen über die Theorie der elliptischen Modulfunktionen, ausgearbeitet und vervollständigt von",,,,,"Vorlesungen über die Theorie der elliptischen Modulfunktionen, ausgearbeitet und vervollständigt von",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,479,book,weierstrass,Werke,,,,,Werke,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,480,book,euler,Opera Omnia,,,,,Opera Omnia,,,not in the catalog
@@ -8687,9 +8840,9 @@ whittaker-watson-modern-analysis-1915,ch21,480,book,hermite,Oeuvres Mathématiqu
 whittaker-watson-modern-analysis-1915,ch21,480,book,klein,Vorlesungen über die Theorie der elliptischen Modulfunktionen,,,,,Vorlesungen über die Theorie der elliptischen Modulfunktionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,480,book,weber,Elliptische Funktionen und algebraische Zahlen,,,,,Elliptische Funktionen und algebraische Zahlen.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch21,480,book,molk,Fonctions Elliptiques,,,,,Fonctions Elliptiques.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,485,book,hancock,Elliptic Functions,,1,,,"Elliptic Functions, Vol. i.",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,487,journal,,Messenger of Mathematics,,11,,p. 86,"Messenger of Mathematics, xi. p. 86",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,487,journal,,Journal für die reine und angewandte Mathematik,,18,,p. 12,"Crelle, xviii. pp. 12",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,485,book,hancock,Elliptic Functions,,1,,,"Elliptic Functions, Vol. I.",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,487,journal,,Messenger of Mathematics,,11,,p. 86,"Messenger of Mathematics, XI. p. 86",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,487,journal,,Journal für die reine und angewandte Mathematik,,18,,p. 12,"Crelle, XVIII. pp. 12",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,487,book,,Fundamenta Nova,,,,p. 30,"Fundamenta Nova, p. 30",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,488,book,euler,Acta Petropolitana,,,,,Acta Petropolitana,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,488,book,legendre,Fonctions Elliptiques,,,,,Fonctions Elliptiques,,,not in the catalog
@@ -8698,9 +8851,9 @@ whittaker-watson-modern-analysis-1915,ch22,491,book,,Fundamenta Nova,,,,p. 32,"F
 whittaker-watson-modern-analysis-1915,ch22,491,book,glaisher,Messenger,,,,,Messenger,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,495,book,whittaker,Analytical Dynamics,,,,§ 44,"Analytical Dynamics, § 44",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,498,book,jacobi,Fundamenta Nova,,,,p. 34,"Fundamenta Nova, pp. 34",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,498,journal,,Journal für die reine und angewandte Mathematik,,2,,p. 104,"Crelle, ii. p. 104",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,498,journal,,Journal für die reine und angewandte Mathematik,,2,,p. 104,"Crelle, II. p. 104",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,498,book,jacobi,Werke,,,,,Werke,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,500,journal,,Philosophical Transactions of the Royal Society,,65,1775,p. 285,"Phil. Trans. lxv. (1775), p. 285",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,500,journal,,Philosophical Transactions of the Royal Society,,65,1775,p. 285,"Phil. Trans. LXV. (1775), p. 285",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,501,book,jacobi,Fundamenta Nova,,,,,Fundamenta Nova,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,501,book,klein,Vorlesungen über die Theorie der Modulfunktionen,,,,,Vorlesungen über die Theorie der Modulfunktionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,501,book,cayley,Elliptic Functions,,,,,Elliptic Functions,,,not in the catalog
@@ -8709,7 +8862,7 @@ whittaker-watson-modern-analysis-1915,ch22,502,book,,Fund. Nova,,,,p. 108,"Fund.
 whittaker-watson-modern-analysis-1915,ch22,502,book,jacobi,Fundamenta Nova,,,,p. 99,"Fundamenta Nova, p. 99",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,502,book,glaisher,Proc. Royal Soc,,,,,Proc. Royal Soc.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,503,book,jacobi,Werke,,,,,Werke,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,505,journal,,Journal für die reine und angewandte Mathematik,,2,,p. 101,"Crelle, ii. pp. 101196",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,505,journal,,Journal für die reine und angewandte Mathematik,,2,,p. 101,"Crelle, II. pp. 101196",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,505,book,schumacher,Astronomische Nach,,,,,Astronomische Nach.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,505,book,legendre,Traité des fonctions elliptiques,,,,,Traité des fonctions elliptiques,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,505,journal,,Journal für die reine und angewandte Mathematik,,80,1875,p. 205,"Crelle, lxxx. (1875), pp. 205279",,,not in the catalog
@@ -8718,10 +8871,10 @@ whittaker-watson-modern-analysis-1915,ch22,505,book,gauss,Werke,,,,,Werke,,,not 
 whittaker-watson-modern-analysis-1915,ch22,508,book,hardy,Integration of Functions of a single Variable,,,,,Integration of Functions of a single Variable,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,508,book,legendre,Exercices de Calcul Intégral,,,,,Exercices de Calcul Intégral,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,509,book,glaisher,Messenger,,,,,Messenger,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,510,journal,,Journal für die reine und angewandte Mathematik,,4,,p. 373,"Crelle, iv. p. 373",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,510,journal,,Journal für die reine und angewandte Mathematik,,4,,p. 373,"Crelle, IV. p. 373",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,510,book,crelle,Fundamenta Nova,,,,,Fundamenta Nova,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,511,book,legendre,Fonctions Elliptiques,,2,,,"Fonctions Elliptiques, t. ii.",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,512,book,forsyth,Theory of Functions,,,,ch xiii,"Theory of Functions, Chap. xiii",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,511,book,legendre,Fonctions Elliptiques,,2,,,"Fonctions Elliptiques, t. II.",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,512,book,forsyth,Theory of Functions,,,,ch xiii,"Theory of Functions, Chap. XIII",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,512,book,jacobi,Fundamenta Nova,,,,p. 161,"Fundamenta Nova, p. 161",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,513,book,legendre,Exercices de Calcul Intégral,,,,,Exercices de Calcul Intégral,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,515,book,legendre,Exercices de Calcul Intégral,,,,,Exercices de Calcul Intégral,,,not in the catalog
@@ -8745,67 +8898,67 @@ whittaker-watson-modern-analysis-1915,ch22,521,book,cayley,Elliptic Functions,,,
 whittaker-watson-modern-analysis-1915,ch22,521,book,verhulst,Traité élémentaire des fonctions elliptiques,,,,,Traité élémentaire des fonctions elliptiques,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,521,book,enneper,Elliptische Funktionen,,,,,Elliptische Funktionen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,523,book,glaisher,Messenger,,,,,Messenger,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,523,journal,,Journal für die reine und angewandte Mathematik,,41,,,"Crelle, xli",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,523,journal,,Journal für die reine und angewandte Mathematik,,41,,,"Crelle, XLI",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,523,book,cayley,Messenger,,,,,Messenger,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,524,book,forsyth,Messenger,,,,,Messenger,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,524,journal,,Journal für die reine und angewandte Mathematik,,18,,,"Crelle, xviii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,526,journal,,Journal für die reine und angewandte Mathematik,,9,,,"Crelle, ix",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,524,journal,,Journal für die reine und angewandte Mathematik,,18,,,"Crelle, XVIII",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,526,journal,,Journal für die reine und angewandte Mathematik,,9,,,"Crelle, IX",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,526,book,cayley,Proc. Camb. Phil. Soc,,,,,Proc. Camb. Phil. Soc.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,526,book,bobek,Einleitung in die Theorie der elliptischen Funktionen,,,,,Einleitung in die Theorie der elliptischen Funktionen,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,526,journal,,Quarterly Journal of Mathematics,,24,,,"Quarterly Journal, xxiv",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,526,journal,,Quarterly Journal of Mathematics,,24,,,"Quarterly Journal, XXIV",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,526,book,gauss,Werke,,,,,Werke,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,527,book,forsyth,Messenger,,,,,Messenger,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,528,journal,,Quarterly Journal of Mathematics,,45,,,"Quarterly Journal, xlv",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,528,journal,,Comptes rendus de l'Académie des sciences,,111,,,"Comptes Rendus, cxi",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,528,journal,,Comptes rendus de l'Académie des sciences,,86,,,"Comptes Rendus, lxxxvi",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,528,journal,,Quarterly Journal of Mathematics,,45,,,"Quarterly Journal, XLV",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,528,journal,,Comptes rendus de l'Académie des sciences,,111,,,"Comptes Rendus, CXI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,528,journal,,Comptes rendus de l'Académie des sciences,,86,,,"Comptes Rendus, LXXXVI",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,528,book,halphen,Mémoires par divers savants,,,,,Mémoires par divers savants,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,528,book,jacobian,Sur quelques applications des fonctions elliptiques,,,,,Sur quelques applications des fonctions elliptiques,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch22,528,journal,,Comptes rendus de l'Académie des sciences,,85,,,"Comptes Rendus, lxxxv",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch22,528,journal,,Comptes rendus de l'Académie des sciences,,85,,,"Comptes Rendus, LXXXV",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,528,book,halphen,Fonctions elliptiques,,,,,Fonctions elliptiques,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch22,528,book,forsyth,Differential Equations,,,,,Differential Equations,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,41,journal,,Zeitschrift für Mathematik und Physik,,44,1899,p. 235,"Zeitschrift für Math. u. Phys. xliv. (1899), p. 235",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch3,41,journal,,Zeitschrift für Mathematik und Physik,,44,1899,p. 235,"Zeitschrift für Math. u. Phys. XLIV. (1899), p. 235",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,43,book,mansion,Mathesis,,,,,Mathesis,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,43,book,watson,Complex Integration and Cauchy's Theorem,,,,,Complex Integration and Cauchy's Theorem,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,44,book,stokes,Collected Papers,,,,,Collected Papers,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,44,book,seidel,München Abhandlungen,,,,,München Abhandlungen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,44,book,weierstrass,Ges. Math. Werke,,,,,Ges. Math. Werke,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,45,book,bromwich,Infinite Series,,,,ch vii,"Infinite Series, Chap. vii",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch3,45,book,bromwich,Infinite Series,,,,ch vii,"Infinite Series, Chap. VII",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,49,book,weierstrass,Abhandlungen aus der Funktionenlehre,,,,p. 70,"Abhandlungen aus der Funktionenlehre, p. 70",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,49,journal,,Annals of Mathematics,,3,,p. 130,"Annals of Mathematics, Vol. iii. p. 130",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch3,49,journal,,Annals of Mathematics,,3,,p. 130,"Annals of Mathematics, Vol. III. p. 130",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,49,book,osgood,Funktionentheorie,,,,p. 462,"Funktionentheorie, p. 462",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,50,journal,,Proceedings of the London Mathematical Society,2,4,1907,p. 247,"Proc. London Math. Soc. Ser. 2, Vol. iv. (1907), pp. 247265",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,52,journal,,Journal für die reine und angewandte Mathematik,,35,,,"Crelle, xxxv",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch3,50,journal,,Proceedings of the London Mathematical Society,2,4,1907,p. 247,"Proc. London Math. Soc. Ser. 2, Vol. IV. (1907), pp. 247265",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch3,52,journal,,Journal für die reine und angewandte Mathematik,,35,,,"Crelle, XXXV",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,53,book,watson,Complex Integration and Cauchy's Theorem,,,,,Complex Integration and Cauchy's Theorem,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,53,book,hobson,Functions of a Real Variable,,,,p. 87,"Functions of a Real Variable, p. 87",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,53,journal,,Transactions of the American Mathematical Society,,1,,p. 15,Trans. American Math. Soc. Vol. i. p. 15,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,54,journal,,Journal für die reine und angewandte Mathematik,,71,,p. 361,"Crelle, lxxi. p. 361",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch3,53,journal,,Transactions of the American Mathematical Society,,1,,p. 15,Trans. American Math. Soc. Vol. I. p. 15,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch3,54,journal,,Journal für die reine und angewandte Mathematik,,71,,p. 361,"Crelle, LXXI. p. 361",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,56,book,hobson,Functions of a Real Variable,,,,,Functions of a Real Variable,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,56,book,young,Sets of Points,,,,,Sets of Points,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,57,journal,,Journal für die reine und angewandte Mathematik,,1,1826,p. 311,"Crelle's Journal, i. (1826), pp. 311339",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,58,journal,,Journal für die reine und angewandte Mathematik,,1,1826,p. 311,"Crelle's Journal, i. (1826), pp. 311339",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,59,book,bromwich,Theory of Infinite Series,,,,ch vii,"Theory of Infinite Series, Ch. vii",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch3,57,journal,,Journal für die reine und angewandte Mathematik,,1,1826,p. 311,"Crelle's Journal, I. (1826), pp. 311339",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch3,58,journal,,Journal für die reine und angewandte Mathematik,,1,1826,p. 311,"Crelle's Journal, I. (1826), pp. 311339",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch3,59,book,bromwich,Theory of Infinite Series,,,,ch vii,"Theory of Infinite Series, Ch. VII",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,59,book,goursat,Cours d'Analyse,,,,,Cours d'Analyse,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,59,book,poussin,Cours d'Analyse Infinitésimale,,,,,Cours d'Analyse Infinitésimale,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch3,59,book,hardy,A course of Pure Mathematics,,,,ch v,"A course of Pure Mathematics, Ch. v",hardy-course-pure-mathematics-1908,,linked
+whittaker-watson-modern-analysis-1915,ch3,59,book,hardy,A course of Pure Mathematics,,,,ch v,"A course of Pure Mathematics, Ch. V",hardy-course-pure-mathematics-1908,,a link may not stand there
 whittaker-watson-modern-analysis-1915,ch3,59,book,osgood,Lehrbuch der Funktionentheorie,,,,,Lehrbuch der Funktionentheorie,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch3,59,book,watson,Complex Integration and Cauchy's Theorem,,,,,Complex Integration and Cauchy's Theorem,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,61,book,goursat,Cours d'Analyse,,,,ch iv,"Cours d'Analyse, Chapter iv",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,61,journal,,Annales scientifiques de l'École Normale Supérieure,2,4,,,"Annales de l'École norm. sup. sér. 2, t. iv",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,61,book,goursat,Cours d'Analyse,,,,ch iv,"Cours d'Analyse, Chapter IV",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,61,journal,,Annales scientifiques de l'École Normale Supérieure,2,4,,,"Annales de l'École norm. sup. sér. 2, t. IV",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,63,book,riemann,Ges. Math. Werke,,,,p. 239,"Ges. Math. Werke, p. 239",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,63,book,ser,Leçons sur l'intégration,,,,,Leçons sur l'intégration,lebesgue-integration-1904,,linked
+whittaker-watson-modern-analysis-1915,ch4,63,book,vii,Leçons sur l'intégration,,,,,Leçons sur l'intégration,lebesgue-integration-1904,,linked
 whittaker-watson-modern-analysis-1915,ch4,64,book,netto,Zeitschrift für Math,,,,,Zeitschrift für Math.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,66,journal,,Journal de mathématiques pures et appliquées,,14,1849,p. 249,"Liouville's Journal, Vol. xiv. (1849), p. 249",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,66,journal,,Journal de mathématiques pures et appliquées,,14,1849,p. 249,"Liouville's Journal, Vol. XIV. (1849), p. 249",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,67,book,hobson,Functions of a Real Variable,,,,p. 599,"Functions of a Real Variable, p. 599",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,69,journal,,Proceedings of the London Mathematical Society,,34,,p. 16,Proc. London Math. Soc. Vol. xxxiv. p. 16,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,71,journal,,Journal für die reine und angewandte Mathematik,,17,,,"Crelle, Bd. xvii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,71,book,maclaurin,Fluxions,,1,,p. 289,"Fluxions, Vol. i. pp. 289",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,69,journal,,Proceedings of the London Mathematical Society,,34,,p. 16,Proc. London Math. Soc. Vol. XXXIV. p. 16,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,71,journal,,Journal für die reine und angewandte Mathematik,,17,,,"Crelle, Bd. XVII",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,71,book,maclaurin,Fluxions,,1,,p. 289,"Fluxions, Vol. I. pp. 289",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,71,book,cauchy,Collected Works,,,,,Collected Works,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,71,journal,,Journal de mathématiques pures et appliquées,,7,,p. 38,"Liouville's Journal, t. vii. pp. 38",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,72,journal,,Journal de mathématiques pures et appliquées,,18,1853,,"Liouville's Journal, t. xviii. (1853)",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,72,book,poussin,Ann. de la Soc. Scientifique de Bruxelles,,16,,p. 150,"Ann. de la Soc. Scientifique de Bruxelles, t. xvi. pp. 150180",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,71,journal,,Journal de mathématiques pures et appliquées,,7,,p. 38,"Liouville's Journal, t. VII. pp. 38",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,72,journal,,Journal de mathématiques pures et appliquées,,18,1853,,"Liouville's Journal, t. XVIII. (1853)",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,72,book,poussin,Ann. de la Soc. Scientifique de Bruxelles,,16,,p. 150,"Ann. de la Soc. Scientifique de Bruxelles, t. XVI. pp. 150180",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,75,book,pierpont,Functions of a Real Variable,,,,,Functions of a Real Variable,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,75,book,bromwich,Infinite Series,,,,§ 164,"Infinite Series, § 164",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,76,journal,,Annals of Mathematics,,9,1908,p. 183,"Annals of Mathematics, Vol. ix (1908), p. 183",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,76,journal,,Annals of Mathematics,,9,1908,p. 183,"Annals of Mathematics, Vol. IX (1908), p. 183",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,77,book,cauchy,Leçons sur le calc. inf,,,1823,,Leçons sur le calc. inf. 1823,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,77,book,dirichlet,Vorlesungen,,,1904,p. 39,"Vorlesungen, 1904, p. 39",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,77,book,watson,Complex Integration and Cauchy's Theorem,,,,,Complex Integration and Cauchy's Theorem,,,not in the catalog
@@ -8813,43 +8966,43 @@ whittaker-watson-modern-analysis-1915,ch4,80,book,riemann,Ges. Math. Werke,,,,p.
 whittaker-watson-modern-analysis-1915,ch4,80,book,lejeune-dirichlet,Vorlesungen,,,,,Vorlesungen.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,80,book,meyer,Bestimmte Integrale,,,,,Bestimmte Integrale.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,80,book,goursat,Cours d'Analyse,,,,,Cours d'Analyse,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,80,book,poussin,Cours d'Analyse Infinitésimale,,,,ch vi,"Cours d'Analyse Infinitésimale, Chapter vi",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch4,80,book,hobson,Functions of a Real Variable,,,,ch v,"Functions of a Real Variable, Chapter v",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,80,book,poussin,Cours d'Analyse Infinitésimale,,,,ch vi,"Cours d'Analyse Infinitésimale, Chapter VI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch4,80,book,hobson,Functions of a Real Variable,,,,ch v,"Functions of a Real Variable, Chapter V",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch4,80,book,bromwich,Theory of Infinite Series,,,,,Theory of Infinite Series,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch5,85,book,,Mémoire sur les intégrales définies prises entre des limites imaginaires,,,1825,,Mémoire sur les intégrales définies prises entre des limites imaginaires (1825).,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch5,85,book,goursat,Cours d'Analyse,,2,,,"Cours d'Analyse, t. ii.).",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch5,85,book,goursat,Cours d'Analyse,,2,,,"Cours d'Analyse, t. II.).",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch5,93,book,taylor,Methodus Incrementorum,,,,,Methodus Incrementorum,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch5,94,book,maclaurin,Fluxions,,,,,Fluxions,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch5,97,journal,,Proceedings of the London Mathematical Society,,35,1903,p. 388,"Proc. London Math. Soc. Vol. xxxv. (1903), pp. 388",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch5,99,journal,,Comptes rendus de l'Académie des sciences,,17,,,"Comptes Rendus, t. xvii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch5,105,journal,,Comptes rendus de l'Académie des sciences,,19,,,"Comptes Rendus, xix",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch5,97,journal,,Proceedings of the London Mathematical Society,,35,1903,p. 388,"Proc. London Math. Soc. Vol. XXXV. (1903), pp. 388",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch5,99,journal,,Comptes rendus de l'Académie des sciences,,17,,,"Comptes Rendus, t. XVII",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch5,105,journal,,Comptes rendus de l'Académie des sciences,,19,,,"Comptes Rendus, XIX",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch5,108,book,goursat,Cours d'Analyse,,,,,Cours d'Analyse,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch5,108,book,hadamard,La Série de Taylor et son prolongement analytique,,,,,La Série de Taylor et son prolongement analytique,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch5,108,book,lindelof,Le Calcul des Résidus,,,,,Le Calcul des Résidus,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch5,108,book,poussin,Cours d'Analyse Infinitésimale,,,,ch x,"Cours d'Analyse Infinitésimale, Ch. x",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch5,108,book,poussin,Cours d'Analyse Infinitésimale,,,,ch x,"Cours d'Analyse Infinitésimale, Ch. X",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch5,108,book,borel,Leçons sur les Fonctions Entières,,,,,Leçons sur les Fonctions Entières,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch5,108,book,watson,Complex Integration and Cauchy's Theorem,,,,,Complex Integration and Cauchy's Theorem,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch5,110,journal,,Monatshefte für Mathematik und Physik,,8,,,Monatshefte für Math. und Phys. viii,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch6,115,book,jordan,Cours d'Analyse,,2,,§ 270,"Cours d'Analyse, t. ii. § 270",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch6,121,journal,,Proceedings of the London Mathematical Society,,29,1898,,Proc. London Math. Soc. xxix. (1898),,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch6,121,book,jordan,Cours d'Analyse,,2,,ch vi,"Cours d'Analyse, t. ii. Chap. vi",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch6,121,book,goursat,Cours d'Analyse,,,,ch xiv,"Cours d'Analyse, Chap. xiv",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch6,121,book,lindelof,Le Calcul des Résidus,,,,ch ii,"Le Calcul des Résidus, Chap. ii",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch5,110,journal,,Monatshefte für Mathematik und Physik,,8,,,Monatshefte für Math. und Phys. VIII,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch6,115,book,jordan,Cours d'Analyse,,2,,§ 270,"Cours d'Analyse, t. II. § 270",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch6,121,journal,,Proceedings of the London Mathematical Society,,29,1898,,Proc. London Math. Soc. XXIX. (1898),,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch6,121,book,jordan,Cours d'Analyse,,2,,ch vi,"Cours d'Analyse, t. II. Chap. VI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch6,121,book,goursat,Cours d'Analyse,,,,ch xiv,"Cours d'Analyse, Chap. XIV",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch6,121,book,lindelof,Le Calcul des Résidus,,,,ch ii,"Le Calcul des Résidus, Chap. II",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch6,123,book,grace,Proc. Camb. Phil. Soc,,,,,Proc. Camb. Phil. Soc.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch6,124,book,jacobi,Ges. Werke,,,,,Ges. Werke,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch6,124,journal,,Journal für die reine und angewandte Mathematik,,111,,,"Crelle, cxi",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch6,124,journal,,Journal für die reine und angewandte Mathematik,,111,,,"Crelle, CXI",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch7,126,book,bernoulli,Ars Conjectandi,,,,,Ars Conjectandi,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch7,126,book,adams,Brit. Ass. Rep,,,1877,,Brit. Ass. Rep. 1877.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch7,126,journal,,Monatshefte für Mathematik und Physik,,5,1894,p. 321,"Monatshefte für Math. und Phys. v. (1894), pp. 3214",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch7,126,journal,,Journal für die reine und angewandte Mathematik,,42,1851,p. 348,"Journal für Math. Bd. xlii. (1851), p. 348",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch7,128,journal,,Proceedings of the London Mathematical Society,2,3,,p. 253,"Proc. London Math. Soc. Ser. 2, Vol. iii. p. 253",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch7,126,journal,,Monatshefte für Mathematik und Physik,,5,1894,p. 321,"Monatshefte für Math. und Phys. V. (1894), pp. 3214",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch7,126,journal,,Journal für die reine und angewandte Mathematik,,42,1851,p. 348,"Journal für Math. Bd. XLII. (1851), p. 348",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch7,128,journal,,Proceedings of the London Mathematical Society,2,3,,p. 253,"Proc. London Math. Soc. Ser. 2, Vol. III. p. 253",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch7,129,book,burmann,Mémoires de l'Institut,,,,,Mémoires de l'Institut,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch7,131,journal,,Journal für die reine und angewandte Mathematik,,122,1900,p. 97,"Crelle's Journal, cxxii. (1900), pp. 97123",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch7,133,book,lagrange,Mém. de l'Acad. de Berlin,,24,,,"Mém. de l'Acad. de Berlin, t. xxiv.",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch7,133,book,acad,Oeuvres,,2,,p. 25,"Oeuvres, t. ii. p. 25",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch7,134,book,mittag-leffler,Acta Soc. Fennicae,,11,,p. 273,"Acta Soc. Fennicae, Vol. xi. p. 273",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch7,137,book,weierstrass,Math. Werke,,2,,p. 77,"Math. Werke, Bd. ii. pp. 77124",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch7,140,book,let,Leçons sur les séries divergentes,,,,ch iii,"Leçons sur les séries divergentes, Ch. iii",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch7,131,journal,,Journal für die reine und angewandte Mathematik,,122,1900,p. 97,"Crelle's Journal, CXXII. (1900), pp. 97123",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch7,133,book,lagrange,Mém. de l'Acad. de Berlin,,24,,,"Mém. de l'Acad. de Berlin, t. XXIV.",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch7,133,book,xxiv,Oeuvres,,2,,p. 25,"Oeuvres, t. II. p. 25",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch7,134,book,mittag-leffler,Acta Soc. Fennicae,,11,,p. 273,"Acta Soc. Fennicae, Vol. XI. p. 273",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch7,137,book,weierstrass,Math. Werke,,2,,p. 77,"Math. Werke, Bd. II. pp. 77124",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch7,140,book,let,Leçons sur les séries divergentes,,,,ch iii,"Leçons sur les séries divergentes, Ch. III",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch7,141,book,borel,Leçons sur les séries divergentes,,,,p. 122,"Leçons sur les séries divergentes, pp. 122129",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch7,142,book,schlomilch,Compendium der höheren Analysis,,,,,Compendium der höheren Analysis,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch7,142,journal,,Comptes rendus de l'Académie des sciences,,133,,p. 134,"Comptes Rendus, Vols. 133, 134",,,not in the catalog
@@ -8861,38 +9014,38 @@ whittaker-watson-modern-analysis-1915,ch7,144,book,bromwich,Theory of Infinite S
 whittaker-watson-modern-analysis-1915,ch7,144,book,schlomilch,Compendium der höheren Analysis,,,,,Compendium der höheren Analysis,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch7,147,book,wronski,Philosophie de la Technie,,,,,Philosophie de la Technie,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch7,148,book,gambioli,Bologna Memorie,,,1892,,"Bologna Memorie, 1892.)",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch8,151,journal,,Acta Mathematica,,8,1886,p. 295,"Acta Mathematica, viii. (1886), pp. 295344",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch8,151,journal,,Acta Mathematica,,8,1886,p. 295,"Acta Mathematica, VIII. (1886), pp. 295344",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch8,154,journal,,Philosophical Transactions of the Royal Society,,213,,,Phil. Trans. 213,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch8,154,book,borel,Leçons sur les Séries Divergentes,,,,,Leçons sur les Séries Divergentes,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch8,155,book,euler,Instit. Calc. Diff,,,1755,,Instit. Calc. Diff. (1755).,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch8,155,journal,,Bulletin des sciences mathématiques,2,14,,p. 114,"Bulletin des Sciences Math. sér. 2, t. xiv. p. 114",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch8,155,journal,,Bulletin des sciences mathématiques,2,14,,p. 114,"Bulletin des Sciences Math. sér. 2, t. XIV. p. 114",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch8,156,book,bromwich,Infinite Series,,,,§ 122,"Infinite Series, § 122",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch8,156,journal,,Comptes rendus de l'Académie des sciences,,149,,p. 18,"Comptes Rendus, cxlix. pp. 1821",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch8,156,journal,,Proceedings of the London Mathematical Society,2,8,,p. 302,"Proc. London Math. Soc. ser. 2, vol. viii. pp. 302304",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch8,159,journal,,Acta Mathematica,,8,1886,p. 295,"Acta Mathematica, vol. viii. (1886), pp. 295344",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch8,156,journal,,Comptes rendus de l'Académie des sciences,,149,,p. 18,"Comptes Rendus, CXLIX. pp. 1821",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch8,156,journal,,Proceedings of the London Mathematical Society,2,8,,p. 302,"Proc. London Math. Soc. ser. 2, vol. VIII. pp. 302304",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch8,159,journal,,Acta Mathematica,,8,1886,p. 295,"Acta Mathematica, vol. VIII. (1886), pp. 295344",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch8,159,book,borel,Leçons sur les Séries Divergentes,,,,,Leçons sur les Séries Divergentes,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch8,159,book,bromwich,Theory of Infinite Series,,,,ch xi,"Theory of Infinite Series, Ch. xi",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch8,159,journal,,Proceedings of the London Mathematical Society,2,11,,p. 1,"Proc. London Math. Soc. ser. 2, vol. xi. pp. 116",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch8,159,journal,,Proceedings of the London Mathematical Society,2,9,,p. 369,"Proc. London Math. Soc. ser. 2, vol. ix. pp. 369409",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch8,159,book,bromwich,Theory of Infinite Series,,,,ch xi,"Theory of Infinite Series, Ch. XI",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch8,159,journal,,Proceedings of the London Mathematical Society,2,11,,p. 1,"Proc. London Math. Soc. ser. 2, vol. XI. pp. 116",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch8,159,journal,,Proceedings of the London Mathematical Society,2,9,,p. 369,"Proc. London Math. Soc. ser. 2, vol. IX. pp. 369409",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch9,160,book,hobson,Functions of a Real Variable,,,,,Functions of a Real Variable.,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch9,160,book,fourier,Théorie de la Chaleur,,,,,Théorie de la Chaleur,fourier-theorie-analytique-chaleur-1822,,linked
-whittaker-watson-modern-analysis-1915,ch9,161,journal,,Journal für die reine und angewandte Mathematik,,4,,,"Crelle's Journal, Bd. iv",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch9,161,journal,,Journal für die reine und angewandte Mathematik,,4,,,"Crelle's Journal, Bd. IV",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch9,161,book,bonnet,Mémoires des Savants étrangers,,,,,Mémoires des Savants étrangers,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch9,161,book,hobson,Functions of a Real Variable,,,,,Functions of a Real Variable.,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch9,164,journal,,Mathematische Annalen,,58,,p. 51,"Math. Annalen, Bd. lviii. pp. 5169",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch9,164,journal,,Mathematische Annalen,,58,,p. 51,"Math. Annalen, Bd. LVIII. pp. 5169",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch9,166,book,let,Ges. Math. Werke,,,,p. 241,"Ges. Math. Werke, p. 241",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch9,167,book,let,Séries Trigonométriques,,,,ch iii,"Séries Trigonométriques, Chapter iii",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch9,175,journal,,Mathematische Annalen,,57,1903,p. 426,"Math. Annalen, lvii. (1903), p. 426",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch9,177,journal,,Journal für die reine und angewandte Mathematik,,72,,,Journal für Math. lxxii,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch9,177,journal,,Mathematische Annalen,,4,,,"Math. Annalen, iv",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch9,180,journal,,Journal für die reine und angewandte Mathematik,,72,,,Journal für Math. lxxii,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch9,181,journal,,Journal für die reine und angewandte Mathematik,,72,,,Journal für Math. lxxii,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch9,182,book,fourier,Théorie Analytique de la Chaleur,,,,ch ix,"Théorie Analytique de la Chaleur, Ch. ix",fourier-theorie-analytique-chaleur-1822,,linked
+whittaker-watson-modern-analysis-1915,ch9,167,book,let,Séries Trigonométriques,,,,ch iii,"Séries Trigonométriques, Chapter III",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch9,175,journal,,Mathematische Annalen,,57,1903,p. 426,"Math. Annalen, LVII. (1903), p. 426",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch9,177,journal,,Journal für die reine und angewandte Mathematik,,72,,,Journal für Math. LXXII,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch9,177,journal,,Mathematische Annalen,,4,,,"Math. Annalen, IV",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch9,180,journal,,Journal für die reine und angewandte Mathematik,,72,,,Journal für Math. LXXII,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch9,181,journal,,Journal für die reine und angewandte Mathematik,,72,,,Journal für Math. LXXII,,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch9,182,book,fourier,Théorie Analytique de la Chaleur,,,,ch ix,"Théorie Analytique de la Chaleur, Ch. IX",fourier-theorie-analytique-chaleur-1822,,a link may not stand there
 whittaker-watson-modern-analysis-1915,ch9,184,book,hobson,Functions of a Real Variable,,,,§ 492,"Functions of a Real Variable, §§ 492",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch9,184,book,riemann,Ges. Werke,,,,p. 213,"Ges. Werke, pp. 213250",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch9,184,book,hobson,Functions of a Real Variable,,,,ch vii,"Functions of a Real Variable, Chap. vii",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch9,184,book,hobson,Functions of a Real Variable,,,,ch vii,"Functions of a Real Variable, Chap. VII",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch9,184,book,lebesgue,Leçons sur les Séries Trigonométriques,,,,,Leçons sur les Séries Trigonométriques,,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch9,184,book,poussin,Cours d'Analyse,,2,,ch iv,"Cours d'Analyse, t. ii. Chap. iv",,,not in the catalog
+whittaker-watson-modern-analysis-1915,ch9,184,book,poussin,Cours d'Analyse,,2,,ch iv,"Cours d'Analyse, t. II. Chap. IV",,,not in the catalog
 whittaker-watson-modern-analysis-1915,preface,v,book,when,Course of Modern Analysis,,,,,Course of Modern Analysis,,,not in the catalog
 whittaker-watson-modern-analysis-1915,preface,v,book,hardy,Course of Pure Mathematics,,,,,Course of Pure Mathematics,hardy-course-pure-mathematics-1908,,linked
 whittaker-watson-modern-analysis-1915,preface,v,book,bromwich,Theory of Infinite Series,,,,,Theory of Infinite Series,,,not in the catalog
