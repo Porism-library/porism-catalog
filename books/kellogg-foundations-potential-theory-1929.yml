@@ -26,7 +26,7 @@ contents:
     kind: front-matter
     title: "Preface"
     pages: "v"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
@@ -38,85 +38,85 @@ contents:
     number: "II"
     title: "Fields of Force"
     pages: "28-48"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
     title: "The Potential"
     pages: "48-84"
-    status: wanted
+    status: listed
   - id: ch4
     kind: chapter
     number: "IV"
     title: "The Divergence Theorem"
     pages: "84-121"
-    status: wanted
+    status: listed
   - id: ch5
     kind: chapter
     number: "V"
     title: "Properties of Newtonian Potentials at Points of Free Space"
     pages: "121-146"
-    status: wanted
+    status: listed
   - id: ch6
     kind: chapter
     number: "VI"
     title: "Properties of Newtonian Potentials at Points Occupied by Masses"
     pages: "146-175"
-    status: wanted
+    status: listed
   - id: ch7
     kind: chapter
     number: "VII"
     title: "Potentials as Solutions of Laplace's Equation; Electrostatics"
     pages: "175-211"
-    status: wanted
+    status: listed
   - id: ch8
     kind: chapter
     number: "VIII"
     title: "Harmonic Functions"
     pages: "211-228"
-    status: wanted
+    status: listed
   - id: ch9
     kind: chapter
     number: "IX"
     title: "Electric Images; Green's Function"
     pages: "228-248"
-    status: wanted
+    status: listed
   - id: ch10
     kind: chapter
     number: "X"
     title: "Sequences of Harmonic Functions"
     pages: "248-277"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
     title: "Fundamental Existence Theorems"
     pages: "277-338"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
     title: "The Logarithmic Potential"
     pages: "338-376"
-    status: wanted
+    status: listed
   - id: bibliographical-notes
     kind: appendix
     title: "Bibliographical Notes"
     pages: "377-378"
-    status: wanted
+    status: listed
   - id: index
     kind: appendix
     title: "Index"
     pages: "379-384"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/kellogg-foundations-potential-theory-1929
     html: https://porism-library.org/kellogg-foundations-potential-theory-1929/
     pdf: https://porism-library.org/kellogg-foundations-potential-theory-1929/kellogg-foundations-potential-theory-1929.pdf
     made_with: worker
-    covers: [ch1]
+    covers: [preface, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, bibliographical-notes, index]
     review:
       tier: ai-reviewed
-      release: "f29df37"
+      release: "f71d7b0"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-27"
+      date: "2026-12-28"

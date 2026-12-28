@@ -3,6 +3,7 @@ type: book
 title: "Disquisitiones Arithmeticae"
 authors: [Carl Friedrich Gauss]
 published: {year: 1801, place: Leipzig, publisher: Fleischer}
+cited_as: {titles: ["Disq. Arith.", "Disquis. Arith.", "Disquisitiones Arith."], holds: [labels]}
 language: la
 subjects: ["11"]
 identifiers: {}

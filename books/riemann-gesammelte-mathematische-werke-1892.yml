@@ -1,0 +1,26 @@
+id: riemann-gesammelte-mathematische-werke-1892
+type: book
+title: Bernhard Riemann's Gesammelte mathematische Werke und wissenschaftlicher Nachlass
+subtitle: Edited by Heinrich Weber with Richard Dedekind. Supplement (Nachträge) edited by M. Noether and W. Wirtinger
+edition: 2nd edition
+authors:
+  - Bernhard Riemann
+published:
+  year: 1892
+  place: Leipzig
+  publisher: B. G. Teubner
+language: de
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1892 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1624; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: gesammeltemathem00riemuoft
+request:
+  issue: 1624
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []

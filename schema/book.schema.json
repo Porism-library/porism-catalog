@@ -34,6 +34,29 @@
         "wikidata": { "$ref": "#/definitions/qid" }
       }
     },
+    "cited_as": {
+      "description": "How other books cite this one, so that their citations can link to it (scripts/link-references.mjs). A citation always leads to the book; it leads to the page or article it names only where that is sure.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "titles": {
+          "description": "Other titles it goes by, as books print them (Disq. Arith.). Each must mean this book by itself, without the author's name.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "holds": {
+          "description": "What a citation that names no edition may be trusted for: pages (a page number is this edition's, because there was no other) or labels (article and section numbers, which are the same in every edition).",
+          "type": "array",
+          "items": { "enum": ["pages", "labels"] },
+          "uniqueItems": true
+        },
+        "until": {
+          "description": "The last year in which `holds` is true of a citing book: the year before another edition appeared.",
+          "type": "integer"
+        }
+      }
+    },
     "published": {
       "type": "object",
       "additionalProperties": false,

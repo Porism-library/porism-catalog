@@ -5,8 +5,8 @@
 // redrawn and reviewed, or left as the crop after the worker's tries (see porism-worker,
 // theon/jobs/figures.py).  The book repository's `figures.yml`, written by the worker,
 // says where they stand; before it exists, the survey's list of figures (tables left out)
-// gives the count.  Figures never hold back an entry or a listing, and they come after
-// all transcription (scripts/priority.mjs).
+// gives the count.  Figures never hold back an entry or a listing.  A big set is redrawn in
+// batches, each its own turn of the same job, and scripts/priority.mjs says which move up when.
 import * as yaml from "js-yaml";
 
 // The survey's figures that are drawings (its tables are transcribed, not redrawn).

@@ -3,6 +3,7 @@ type: book
 title: "Théorie analytique de la chaleur"
 authors: [Joseph Fourier]
 published: {year: 1822, place: Paris, publisher: 'Firmin Didot, père et fils'}
+cited_as: {titles: ["Théorie de la chaleur"], holds: [labels]}
 language: fr
 subjects: ["80", "35", "42"]
 identifiers: {}
@@ -26,7 +27,7 @@ contents:
     kind: front-matter
     title: "Discours préliminaire"
     pages: "i-xxii"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
@@ -85,20 +86,20 @@ contents:
     kind: appendix
     title: "Table des matières contenues dans cet ouvrage"
     pages: "602-637"
-    status: wanted
+    status: listed
   - id: errata
     kind: appendix
     title: "Errata"
     pages: "638-639"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/fourier-theorie-analytique-chaleur-1822
     html: https://porism-library.org/fourier-theorie-analytique-chaleur-1822/
     pdf: https://porism-library.org/fourier-theorie-analytique-chaleur-1822/fourier-theorie-analytique-chaleur-1822.pdf
     made_with: worker
-    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9]
+    covers: [discours, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, table, errata]
     review:
       tier: ai-reviewed
-      release: "743d5f8"
+      release: "7997359"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-27"
+      date: "2026-12-28"

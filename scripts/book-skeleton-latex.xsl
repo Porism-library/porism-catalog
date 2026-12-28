@@ -224,9 +224,16 @@
     <xsl:text>\pagestyle{headings}&#xa;</xsl:text>
 </xsl:template>
 
-<!-- Uncertain readings (see porism-html.xsl): a footnote marked [?] that takes no number. -->
+<!-- Our own notes (see porism-html.xsl): footnotes marked [?] or [corrected] that take no number. -->
 <xsl:template match="fn[contains(@xml:id, '-reading-')]">
     <xsl:text>\begingroup\renewcommand{\thefootnote}{[?]}\footnote{\textbf{Uncertain reading (Porism note, not in the original).} </xsl:text>
+    <xsl:apply-templates/>
+    <xsl:apply-templates select="." mode="label"/>
+    <xsl:text>}\endgroup\addtocounter{footnote}{-1}</xsl:text>
+</xsl:template>
+
+<xsl:template match="fn[contains(@xml:id, '-corrected-')]">
+    <xsl:text>\begingroup\renewcommand{\thefootnote}{[corrected]}\footnote{\textbf{Corrected (Porism note, not in the original).} </xsl:text>
     <xsl:apply-templates/>
     <xsl:apply-templates select="." mode="label"/>
     <xsl:text>}\endgroup\addtocounter{footnote}{-1}</xsl:text>

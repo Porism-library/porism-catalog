@@ -1,0 +1,25 @@
+id: euclid-thirteen-books-elements-v2-1908
+type: book
+title: The Thirteen Books of Euclid's Elements, Volume II
+subtitle: Translated with introduction and commentary by T. L. Heath
+edition: 1st edition
+authors:
+  - Euclid
+published:
+  year: 1908
+  publisher: Cambridge University Press
+language: en
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1908 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1625; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: thirteenbookseu00heibgoog
+request:
+  issue: 1625
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []
