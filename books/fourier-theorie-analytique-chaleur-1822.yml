@@ -3,6 +3,7 @@ type: book
 title: "Théorie analytique de la chaleur"
 authors: [Joseph Fourier]
 published: {year: 1822, place: Paris, publisher: 'Firmin Didot, père et fils'}
+cited_as: {titles: ["Théorie de la chaleur"], holds: [labels]}
 language: fr
 subjects: ["80", "35", "42"]
 identifiers: {}

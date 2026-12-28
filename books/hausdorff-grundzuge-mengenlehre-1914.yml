@@ -3,6 +3,7 @@ type: book
 title: "Grundzüge der Mengenlehre"
 authors: [Felix Hausdorff]
 published: {year: 1914, place: Leipzig, publisher: Veit & Comp.}
+cited_as: {holds: [pages, labels]}
 language: de
 subjects: ["03", "54", "28"]
 identifiers: {}

@@ -5,6 +5,7 @@ import { entryElement } from "./book-skeleton.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
+import { readCsv } from "./csv.mjs";
 import { reportRepo } from "./reports.mjs";
 import { figuresJob } from "./figures.mjs";
 
@@ -65,6 +66,7 @@ export function loadRaw() {
     sources: readYaml("sources.yml"),
     curated: readYaml("curated.yml") || [],
     cited: readYaml("cited.yml") || [],
+    often: readCsv(path.join(ROOT, "often-cited.csv")),
     msc: readYaml("msc.yml"),
     site: readYaml("site.yml"),
     priority: fs.existsSync(path.join(ROOT, "priority.yml")) ? readYaml("priority.yml") : null,
@@ -105,14 +107,23 @@ const citedIndex = (record, cited) => {
   return cited.findIndex((c) => c.record === record.id || (c.scans || []).some((id) => scans.has(id)));
 };
 
+// The place in often-cited.csv of the work a record's scan was found for, or -1.
+export const oftenIndex = (record, often) => {
+  const scans = new Set((record.scans || []).map((s) => s.provider_id));
+  return often.findIndex((w) => w.scan && scans.has(w.scan));
+};
+
 // A book's rank, highest first: the maintainers' most-wanted list (curated.yml), then
-// works still cited today (cited.yml), then votes on the request.  It orders the jobs within one
+// works still cited today (cited.yml), then works that several of our own books cite
+// (often-cited.csv), then votes on the request.  It orders the jobs within one
 // step of the queue (scripts/priority.mjs).
-export function priorityOf(record, curated, cited = []) {
+export function priorityOf(record, curated, cited = [], often = []) {
   const rank = curated.indexOf(record.id);
   if (rank >= 0) return 1000 - rank;           // curated picks first
   const citedRank = citedIndex(record, cited);
   if (citedRank >= 0) return 500 - citedRank;  // then still-cited works, in cited.yml order
+  const oftenRank = oftenIndex(record, often);
+  if (oftenRank >= 0) return Math.max(100, 300 - oftenRank);  // then works our books cite often
   return record.request?.votes ?? 0;           // then votes
 }
 
@@ -194,7 +205,7 @@ export function enrich(record, raw) {
     })),
     editions: (record.editions || []).map((ed) => ({ ...ed, tierLabel: TIER_LABEL[ed.review.tier], superseded: superseded(record, ed) })),
     listedEntries: contents.filter((e) => e.status === "listed").length,
-    priority: priorityOf(record, curated, cited),
+    priority: priorityOf(record, curated, cited, raw.often || []),
     curated: curated.includes(record.id),
     articleRank: articleRank(record, curated),
     stillCited: cited[citedIndex(record, cited)] || null,

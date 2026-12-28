@@ -1,11 +1,14 @@
 // Whether two versions of an entry differ only by links between entries, as the worker's
 // `theon xrefs` makes them: an XREF comment removed, the printed words wrapped in
 // <xref ... text="custom">, an id "<entry>-eq-<number>" on a display that is linked to, and
-// line breaks.  No word or formula that a reader sees has changed then.
+// line breaks; or by links from citations to other books of the library, as `theon citations`
+// makes them: the words wrapped in <url href="https://porism-library.org/..." visual="">, and an id
+// "<entry>-page-<number>" where a cited page begins.  No word or formula that a reader sees has changed then.
 const plain = (xml) => xml
   .replace(/<!--\s*XREF:[\s\S]*?-->/g, "")
   .replace(/<xref\s[^<>]*\btext="custom"[^<>]*(?<!\/)>([\s\S]*?)<\/xref>/g, "$1")
-  .replace(/\s+xml:id="[a-z0-9-]+-eq-[a-z0-9-]+"/g, "")
+  .replace(/<url href="https:\/\/porism-library\.org\/[a-z0-9._#\/-]*" visual="">([\s\S]*?)<\/url>/gi, "$1")
+  .replace(/\s+xml:id="[A-Za-z0-9-]+-(?:eq|page)-[a-z0-9-]+"/g, "")
   .replace(/\s+/g, " ");
 
 export const onlyLinksDiffer = (a, b) => plain(a) === plain(b);
