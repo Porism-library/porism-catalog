@@ -52,14 +52,14 @@ contents:
     authors:
       - "Werner Schmeidler"
     pages: "56-75"
-    status: wanted
+    status: listed
   - id: konig-1918
     kind: article
     title: "Die Reduktions- und Reziprozitätstheoreme bei den Riemannschen Transzendenten"
     authors:
       - "Robert König"
     pages: "76-135"
-    status: wanted
+    status: listed
   - id: bohr-1918
     kind: article
     title: "Zur Theorie der allgemeinen Dirichletschen Reihen"
@@ -100,9 +100,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1918-v79-1-2/
     pdf: https://porism-library.org/mathematische-annalen-1918-v79-1-2/mathematische-annalen-1918-v79-1-2.pdf
     made_with: worker
-    covers: [bernstein-1918, berliner-1918, dingler-1918, bohr-1918, hausdorff-1918, reye-1918, gross-1918]
+    covers: [bernstein-1918, berliner-1918, dingler-1918, schmeidler-1918, konig-1918, bohr-1918, hausdorff-1918, reye-1918, gross-1918]
     review:
       tier: ai-reviewed
-      release: "0d3212a"
+      release: "f5b2ca7"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"
