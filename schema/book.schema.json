@@ -141,6 +141,10 @@
     },
     "status": { "$ref": "#/definitions/status" },
     "listed_on": { "description": "The day the volume was first listed. The landing page's shelf shows the newest ones.", "type": "string", "format": "date" },
+    "first_chapter": {
+      "description": "The number PreTeXt gives the book's first chapter, 1 if absent. 0 for a book that opens with an unnumbered chapter (an Introduction) before its Chapter I, so that the numbered chapters keep their printed numbers.",
+      "enum": [0, 1]
+    },
     "contents": {
       "type": "array",
       "items": {

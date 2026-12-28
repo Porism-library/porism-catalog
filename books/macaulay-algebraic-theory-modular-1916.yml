@@ -19,6 +19,7 @@ scans:
     quality: {gate: pass}
 survey: {done: true, issue: 876}
 status: scan-ready
+first_chapter: 0
 contents:
   - id: preface
     kind: front-matter
