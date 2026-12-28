@@ -253,6 +253,14 @@
         <script src="{$html.js.dir}/diagcess/diagcess.js"></script>
         <style>.ChemAccess-element { color: #000; }</style>
     </xsl:if>
+    <!-- Small capitals for init, as in the PDF: a book writes the Roman   -->
+    <!-- numerals its citations print in small capitals (Crelle, LVI.) as  -->
+    <!-- init, and PreTeXt's own style leaves them as full capitals.  A    -->
+    <!-- smaller size, not font-variant: the text font has only some small -->
+    <!-- capitals, and XXVII. came out in two heights.                     -->
+    <xsl:if test="$document-root//init">
+        <style>.initialism { font-size: 0.82em; }</style>
+    </xsl:if>
 </xsl:template>
 
 <!-- ================================================================== -->
