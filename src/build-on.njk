@@ -4,7 +4,6 @@ title: Build on our books
 description: "Porism's editions are free to copy, change, and republish. Annotate one, translate it, or adopt an old textbook and make a new edition of it."
 permalink: /build-on/
 ---
-{% set contact %}{% if catalog.site.contact %}<a href="mailto:{{ catalog.site.contact }}">write to us</a>{% else %}<a href="https://github.com/{{ catalog.site.repo }}/issues/new?template=idea.yml">tell us on GitHub</a>{% endif %}{% endset %}
 <h1>Build on our books</h1>
 <p class="lede">Our editions reproduce old books as they were printed. We hope that is only the beginning! If you know a book, its subject, or its history well, take our edition and make something new from it. You don't need our permission.</p>
 <p>A scan is hard to build on. A PreTeXt edition is a set of text files that you can edit, and from them PreTeXt makes both a website and a PDF. The slow work of typing up the text and its formulas is already done, so you can start with the part that needs an expert.</p>
@@ -50,5 +49,5 @@ permalink: /build-on/
 
 <section class="callout" aria-labelledby="tell-h">
   <h2 id="tell-h">Tell us about it</h2>
-  <p>If you are making something from one of our books, or thinking about it, please {{ contact | safe }}. We would love to hear about it, and to link to your edition from ours. If you know the mathematics but have never used GitHub or PreTeXt, get in touch anyway!</p>
+  <p>If you are making something from one of our books, or thinking about it, please write to <a href="mailto:{{ catalog.site.contact }}">{{ catalog.site.contact }}</a>. We would love to hear about it, and to link to your edition from ours. If you know the mathematics but have never used GitHub or PreTeXt, get in touch anyway!</p>
 </section>
