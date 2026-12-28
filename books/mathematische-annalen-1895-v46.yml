@@ -98,7 +98,7 @@ contents:
     authors:
       - "Émile Picard"
     pages: "161-166"
-    status: wanted
+    status: listed
   - id: runge-1895
     kind: article
     title: "Ueber die numerische Auflösung von Differentialgleichungen"
@@ -258,9 +258,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1895-v46/
     pdf: https://porism-library.org/mathematische-annalen-1895-v46/mathematische-annalen-1895-v46.pdf
     made_with: worker
-    covers: [contents, weber-1895, baur-1895, schilling-1895, klein-1895, hilbert-1895, voss-1895, voss-1895-2, schroder-1895, winston-1895, runge-1895, enriques-1895, ritter-1895, rethy-1895, hurwitz-1895, kohn-1895, netto-1895, jablonowski-1895, holder-1895, reye-1895, krazer-1895, noether-1895, cantor-1895, stackel-1895, picard-1895-2, schilling-1895-2, hoyer-1895, noether-1895-2, beke-1895, taber-1895, pochhammer-1895, gordan-1895]
+    covers: [contents, weber-1895, baur-1895, schilling-1895, klein-1895, hilbert-1895, voss-1895, voss-1895-2, schroder-1895, winston-1895, picard-1895, runge-1895, enriques-1895, ritter-1895, rethy-1895, hurwitz-1895, kohn-1895, netto-1895, jablonowski-1895, holder-1895, reye-1895, krazer-1895, noether-1895, cantor-1895, stackel-1895, picard-1895-2, schilling-1895-2, hoyer-1895, noether-1895-2, beke-1895, taber-1895, pochhammer-1895, gordan-1895]
     review:
       tier: ai-reviewed
-      release: "0e6b313"
+      release: "dbeca24"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-27"
+      date: "2026-12-28"
