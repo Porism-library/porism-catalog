@@ -14,7 +14,7 @@ The site is live at [porism-library.org](https://porism-library.org/). Its
 | `books/<id>.yml` | One record per volume: a book or one journal volume. Chapters or articles are entries in `contents`. |
 | `schema/book.schema.json` | The record format, with a description of every field. |
 | `sources.yml` | The scan providers workers may use, each `fetch: auto` or `fetch: manual`. |
-| `curated.yml` | The maintainers' most-wanted list, highest first. |
+| `curated.yml` | The maintainers' most-wanted list, highest first: whole volumes, or single articles of a journal volume. |
 | `priority.yml` | How much work to keep ready at each stage, which orders the queue. |
 | `cited.yml` | Works before the cutoff that are still cited today, most cited first, with what each is cited for. |
 | `msc.yml` | Names of the top-level MSC2020 subjects, for browsing. |
@@ -94,14 +94,15 @@ workers take the highest first, whatever the kind of job:
 | 5000 to 5999 | Readers' reports on listed editions, answered questions, and the reviews of their fixes |
 | 4000 to 4999 | Reviews of submitted entries |
 | 3000 to 3999 | Transcription of partly listed volumes, before the day set by `finish_partial_books_until` |
-| 2000 to 2999 | Surveys, as many as it takes to fill the gap, while fewer than `chapters_to_transcribe` chapters are ready |
+| 2000 to 2999 | Surveys of the most-wanted books, and others, as many as it takes to fill the gap, while fewer than `chapters_to_transcribe` chapters are ready |
 | 1000 to 1999 | Scout batches, as many as it takes to fill the gap, while fewer than `books_to_survey` books are ready |
 | 0 to 999 | Other transcription |
 | -2000 to -1001 | Other surveys |
 | -3000 to -2001 | Figures |
 | -4000 to -3001 | Other scout batches |
 
-Within a step, the book's rank decides: the most-wanted list, then books still cited today, then votes. "Ready" means not
+Within a step, the book's rank decides: the most-wanted list, then books still cited today, then votes. When `curated.yml` names one article
+(`volume` and `article`, its title), the volume's survey and that article get the rank, and its other articles keep their own. "Ready" means not
 claimed. Books in open scout pull requests count as ready to survey, since more scouting would not help while they wait
 for a person.
 
