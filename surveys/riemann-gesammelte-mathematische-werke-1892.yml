@@ -1,0 +1,470 @@
+book_id: riemann-gesammelte-mathematische-werke-1892
+surveyed: '2026-12-29T13:50:40Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.97
+  tokens:
+  minutes: 10.9
+scan:
+  provider: internet-archive
+  provider_id: gesammeltemathem00riemuoft
+  file: gesammeltemathem00riemuoft.pdf
+  sha256: 55f149d350e4541d0c536222b4a26d74ce5f751a2f0ef97c3b8d3559894de358
+  bytes: 41598678
+  url: https://archive.org/download/gesammeltemathem00riemuoft/gesammeltemathem00riemuoft.pdf
+ocr:
+  prose_pages: 675
+  median_prose_confidence: 94.1
+  weak_pages:
+    - 472
+checks:
+  facts:
+    page_numbers_found: 609 of 692
+    page_numbers_not_found:
+      - 7
+      - 8
+      - 9
+      - 12
+      - 13
+      - 14
+      - 17
+      - 18
+      - 19
+      - 36
+      - 60
+      - 62
+      - 65
+      - 71
+      - 79
+      - 83
+      - 88
+      - 100
+      - 102
+      - 104
+      - 159
+      - 161
+      - 170
+      - 172
+      - 192
+      - 195
+      - 198
+      - 207
+      - 209
+      - 228
+      - 241
+      - 242
+      - 243
+      - 281
+      - 282
+      - 288
+      - 304
+      - 305
+      - 310
+      - 314
+    conventions: 8
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: titled
+    entries: 49
+    figures: 17
+    uncertain: 6
+  warnings:
+    - 'contents[2] (abtheilung-1): its title is not found near the top of PDF page 17 in the OCR text (match 0.31); check the start page'
+    - 'contents[14] (abtheilung-2): its title is not found near the top of PDF page 241 in the OCR text (match 0.23); check the start page'
+    - 'contents[36] (anhang): its title is not found near the top of PDF page 521 in the OCR text (match 0.00); check the start page'
+    - 'contents[41] (lebenslauf): its title is not found near the top of PDF page 555 in the OCR text (match 0.00); check the start page'
+    - PDF pages 14-18 between vorrede-2 and ch1 belong to no entry
+    - PDF pages 241-242 between ch11 and ch12 belong to no entry
+    - PDF pages 367-368 between ch18 and ch19 belong to no entry
+    - PDF pages 521-522 between ch31 and anhang-einleitung belong to no entry
+    - PDF pages 575-576 between lebenslauf and nachtraege-vorrede belong to no entry
+    - PDF pages 581-582 between nachtraege-vorrede and nachtraege-1 belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: ε (lunate); Π (Gamma function)'
+pdf_pages: 702
+title_page: 7
+contents_pages: [14, 15, 16, 581, 582]
+page_map:
+  # PDF 1-5: cover, endpaper and blank flyleaves; PDF 6: frontispiece portrait (plate, unnumbered)
+  - {pdf_first: 7, pdf_last: 16, printed_first: "I", style: roman}
+  - {pdf_first: 17, pdf_last: 574, printed_first: "1", style: arabic}
+  # Nachträge (1902), bound in with its own title page and pagination
+  - {pdf_first: 575, pdf_last: 582, printed_first: "I", style: roman}
+  - {pdf_first: 583, pdf_last: 698, printed_first: "1", style: arabic}
+  # PDF 699-700: blank leaves; PDF 701: library pocket; PDF 702: back cover
+contents:
+  - id: vorrede-1
+    kind: front-matter
+    title: "Vorrede zur ersten Auflage"
+    pages: "III-V"
+    pdf_pages: "9-11"
+    note: "Signed H. Weber, Königsberg, März 1876."
+  - id: vorrede-2
+    kind: front-matter
+    title: "Vorrede zur zweiten Auflage"
+    pages: "VI-VII"
+    pdf_pages: "12-13"
+    note: "Signed H. Weber, Marburg, Juli 1892. The Inhalt follows on VIII-X (PDF 14-16) and is not an entry."
+  - id: abtheilung-1
+    kind: part
+    title: "Erste Abtheilung: Abhandlungen, die von Riemann selbst veröffentlicht sind"
+    pages: "1-2"
+    pdf_pages: "17-18"
+    note: "Half-title reads only 'Erste Abtheilung.'; the subtitle is taken from the Inhalt. p. 2 blank."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse"
+    pages: "3-48"
+    pdf_pages: "19-64"
+    note: "Inauguraldissertation, Göttingen 1851. Includes the dissertation's own Inhalt (pp. 44-45) and the editors' Anmerkungen (pp. 46-48)."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Ueber die Gesetze der Vertheilung von Spannungselectricität in ponderablen Körpern, wenn diese nicht als vollkommene Leiter oder Nichtleiter, sondern als dem Enthalten von Spannungselectricität mit endlicher Kraft widerstrebend betrachtet werden"
+    pages: "49-54"
+    pdf_pages: "65-70"
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Zur Theorie der Nobili'schen Farbenringe"
+    pages: "55-66"
+    pdf_pages: "71-82"
+    note: "Includes Anmerkungen (pp. 63-66)."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Beiträge zur Theorie der durch die Gauss'sche Reihe F(α, β, γ, x) darstellbaren Functionen"
+    pages: "67-83"
+    pdf_pages: "83-99"
+    note: "The Anmerkungen to IV come after V (pp. 86-87) and are included in entry ch5."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Selbstanzeige der vorstehenden Abhandlung"
+    pages: "84-87"
+    pdf_pages: "100-103"
+    note: "Selbstanzeige pp. 84-85; then 'Anmerkungen zur Abhandlung IV' pp. 86-87 (PDF 102-103), which belong to IV and might be moved there."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Theorie der Abel'schen Functionen"
+    pages: "88-144"
+    pdf_pages: "104-160"
+    note: "Four titled parts (1. p. 88, 2. p. 91, 3. p. 96, 4. p. 100), with 'Erste Abtheilung' (p. 102) and 'Zweite Abtheilung' (p. 127) subheads inside part 4, which has numbered articles. Anmerkungen pp. 143-144."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"
+    pages: "145-155"
+    pdf_pages: "161-171"
+    note: "Includes Anmerkungen (pp. 154-155)."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Ueber die Fortpflanzung ebener Luftwellen von endlicher Schwingungsweite"
+    pages: "156-175"
+    pdf_pages: "172-191"
+    note: "Heading is on p. 156 (PDF 172); the Inhalt says 157. Its Anmerkungen come after IX and are in entry ch9."
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Selbstanzeige der vorstehenden Abhandlung"
+    pages: "176-181"
+    pdf_pages: "192-197"
+    note: "Selbstanzeige pp. 176-178; then 'Anmerkungen' to VIII pp. 179-181 (PDF 195-197)."
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Ein Beitrag zu den Untersuchungen über die Bewegung eines flüssigen gleichartigen Ellipsoides"
+    pages: "182-211"
+    pdf_pages: "198-227"
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Ueber das Verschwinden der Theta-Functionen"
+    pages: "212-224"
+    pdf_pages: "228-240"
+  - id: abtheilung-2
+    kind: part
+    title: "Zweite Abtheilung: Abhandlungen, die nach Riemann's Tode bereits herausgegeben sind"
+    pages: "225-226"
+    pdf_pages: "241-242"
+    note: "Half-title reads only 'Zweite Abtheilung.'; p. 226 blank."
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Ueber die Darstellbarkeit einer Function durch eine trigonometrische Reihe"
+    pages: "227-271"
+    pdf_pages: "243-287"
+    note: "Habilitationsschrift 1854, with Dedekind's prefatory footnote. Includes its own Inhalt (p. 265) and Anmerkungen (pp. 266-271)."
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Ueber die Hypothesen, welche der Geometrie zu Grunde liegen"
+    pages: "272-287"
+    pdf_pages: "288-303"
+    note: "Includes its own Uebersicht (pp. 286-287)."
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Ein Beitrag zur Electrodynamik"
+    pages: "288-293"
+    pdf_pages: "304-309"
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "Beweis des Satzes, dass eine einwerthige mehr als 2nfach periodische Function von n Veränderlichen unmöglich ist"
+    pages: "294-297"
+    pdf_pages: "310-313"
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "Estratto di una lettera scritta in lingua Italiana il dì 21. Gennaio 1864 al Sig. Professore Enrico Betti"
+    pages: "298-300"
+    pdf_pages: "314-316"
+    note: "In Italian."
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Ueber die Fläche vom kleinsten Inhalt bei gegebener Begrenzung"
+    pages: "301-337"
+    pdf_pages: "317-353"
+    note: "Revised by K. Hattendorff. Includes Anmerkungen (pp. 334-337)."
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Mechanik des Ohres"
+    pages: "338-350"
+    pdf_pages: "354-366"
+  - id: abtheilung-3
+    kind: part
+    title: "Dritte Abtheilung: Nachlass"
+    pages: "351-352"
+    pdf_pages: "367-368"
+    note: "Half-title reads only 'Dritte Abtheilung.'; p. 352 blank."
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "Versuch einer allgemeinen Auffassung der Integration und Differentiation"
+    pages: "353-366"
+    pdf_pages: "369-382"
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "Neue Theorie des Rückstandes in electrischen Bindungsapparaten"
+    pages: "367-378"
+    pdf_pages: "383-394"
+  - id: ch21
+    kind: chapter
+    number: "XXI"
+    title: "Zwei allgemeine Lehrsätze über lineare Differentialgleichungen mit algebraischen Coefficienten"
+    pages: "379-390"
+    pdf_pages: "395-406"
+  - id: ch22
+    kind: chapter
+    number: "XXII"
+    title: "Commentatio mathematica, qua respondere tentatur quaestioni ab Ill^ma Academia Parisiensi propositae"
+    pages: "391-423"
+    pdf_pages: "407-439"
+    note: "In Latin (Pars prima, Pars secunda), with the prize question quoted in French. Includes Weber's German Anmerkungen (pp. 405-423)."
+  - id: ch23
+    kind: chapter
+    number: "XXIII"
+    title: "Sullo svolgimento del quoziente di due serie ipergeometriche in frazione continua infinita"
+    pages: "424-430"
+    pdf_pages: "440-446"
+    note: "Italian text, worked up by H. A. Schwarz, with German editorial insertions in square brackets."
+  - id: ch24
+    kind: chapter
+    number: "XXIV"
+    title: "Ueber das Potential eines Ringes"
+    pages: "431-436"
+    pdf_pages: "447-452"
+  - id: ch25
+    kind: chapter
+    number: "XXV"
+    title: "Verbreitung der Wärme im Ellipsoid"
+    pages: "437-439"
+    pdf_pages: "453-455"
+  - id: ch26
+    kind: chapter
+    number: "XXVI"
+    title: "Gleichgewicht der Electricität auf Cylindern mit kreisförmigem Querschnitt und parallelen Axen. Conforme Abbildung von durch Kreise begrenzten Figuren"
+    pages: "440-444"
+    pdf_pages: "456-460"
+  - id: ch27
+    kind: chapter
+    number: "XXVII"
+    title: "Beispiele von Flächen kleinsten Inhalts bei gegebener Begrenzung"
+    pages: "445-454"
+    pdf_pages: "461-470"
+  - id: ch28
+    kind: chapter
+    number: "XXVIII"
+    title: "Fragmente über die Grenzfälle der elliptischen Modulfunctionen"
+    pages: "455-478"
+    pdf_pages: "471-494"
+    note: "Riemann's fragments are in Latin (pp. 455-465); then 'Erläuterungen zu den vorstehenden Fragmenten' by R. Dedekind, in German (pp. 466-478, PDF 482-494). Riemann's formulas are numbered (48)-(68), continuing the Fundamenta numbering."
+  - id: ch29
+    kind: chapter
+    number: "XXIX"
+    title: "Fragment aus der Analysis Situs"
+    pages: "479-482"
+    pdf_pages: "495-498"
+  - id: ch30
+    kind: chapter
+    number: "XXX"
+    title: "Convergenz der p-fach unendlichen Theta-Reihe"
+    pages: "483-486"
+    pdf_pages: "499-502"
+  - id: ch31
+    kind: chapter
+    number: "XXXI"
+    title: "Zur Theorie der Abel'schen Functionen"
+    pages: "487-504"
+    pdf_pages: "503-520"
+  - id: anhang
+    kind: part
+    title: "Anhang: Fragmente philosophischen Inhalts"
+    pages: "505-506"
+    pdf_pages: "521-522"
+    note: "Half-title reads only 'Anhang.'; p. 506 blank."
+  - id: anhang-einleitung
+    kind: chapter
+    title: "Fragmente philosophischen Inhalts"
+    pages: "507-508"
+    pdf_pages: "523-524"
+    note: "The editors' introduction to the philosophical fragments, printed under the heading 'Fragmente philosophischen Inhalts.' before fragment I; not listed separately in the Inhalt."
+  - id: anhang-1
+    kind: chapter
+    number: "I"
+    title: "Zur Psychologie und Metaphysik"
+    pages: "509-520"
+    pdf_pages: "525-536"
+    note: "Opens with a Latin motto; includes the two-column 'Antinomien' (Thesis / Antithesis) on pp. 518-519."
+  - id: anhang-2
+    kind: chapter
+    number: "II"
+    title: "Erkenntnisstheoretisches"
+    pages: "521-525"
+    pdf_pages: "537-541"
+  - id: anhang-3
+    kind: chapter
+    number: "III"
+    title: "Naturphilosophie"
+    pages: "526-538"
+    pdf_pages: "542-554"
+  - id: lebenslauf
+    kind: appendix
+    title: "Bernhard Riemann's Lebenslauf"
+    pages: "539-558"
+    pdf_pages: "555-574"
+    note: "By R. Dedekind (per the first preface). Half-title p. 539, blank p. 540, text pp. 541-558."
+  - id: nachtraege
+    kind: part
+    title: "Nachträge"
+    pages: "I-II"
+    pdf_pages: "575-576"
+    note: "Separately published supplement (Leipzig: Teubner, 1902), edited by M. Noether and W. Wirtinger, bound in after the 1892 volume. It has its own title page, roman front matter (Vorrede III-VI, Inhalt VII-VIII, PDF 581-582) and arabic pagination 1-116."
+  - id: nachtraege-vorrede
+    kind: chapter
+    title: "Vorrede"
+    pages: "III-VI"
+    pdf_pages: "577-580"
+    note: "Preface to the Nachträge, signed M. Noether and W. Wirtinger, Erlangen und Innsbruck, Mai 1902."
+  - id: nachtraege-1
+    kind: chapter
+    number: "I"
+    title: "Vorlesungen über die allgemeine Theorie der Integrale algebraischer Differentialien"
+    pages: "1-66"
+    pdf_pages: "583-648"
+    note: "Wintersemester 1861/62; dated lecture sections with titled subheads (see the Inhalt, PDF 581). Anmerkungen pp. 59-66."
+  - id: nachtraege-2
+    kind: chapter
+    number: "II"
+    title: "Die Integrale einer linearen Differentialgleichung zweiter Ordnung in einem Verzweigungspunkt"
+    pages: "67-68"
+    pdf_pages: "649-650"
+    note: "From a lecture of Wintersemester 1856/57; includes an Anmerkung on p. 68."
+  - id: nachtraege-3
+    kind: chapter
+    number: "III"
+    title: "Vorlesungen über die hypergeometrische Reihe"
+    pages: "69-94"
+    pdf_pages: "651-676"
+    note: "Wintersemester 1858/59. Parts A (p. 69, Anmerkungen p. 74) and B (p. 76, Anmerkungen p. 94)."
+  - id: nachtraege-4
+    kind: chapter
+    number: "IV"
+    title: "Mathematische Noten"
+    pages: "95-108"
+    pdf_pages: "677-690"
+    note: "Notes A-G drawn from the Nachlass, each with its own title, some with an Anmerkung."
+  - id: nachtraege-5
+    kind: chapter
+    number: "V"
+    title: "Berichte"
+    pages: "109-116"
+    pdf_pages: "691-698"
+    note: "Reports on the Bezold notes of 1859 and on Akten Nr. 19, 25, 26, 4; Verzeichnis der von Riemann angekündigten Vorlesungen (p. 114) with Anmerkungen (p. 115)."
+notation:
+  - "Language: German throughout, except XVI and XXIII (Italian), XXII and Riemann's part of XXVIII (Latin, with the French prize question quoted in XXII), and the Latin motto of Anhang I. Keep each text in its own language and the spelling of its time."
+  - "Spelling of the 1892 volume (pp. 1-558): Function, Werth, Theil, giebt, Coefficient, Electricität, Abtheilung, Grösse, dass (ss, not ß), Ueber (capital Umlaut written Ue). The 1902 Nachträge (PDF 575-698) use the reformed spelling: Funktion, Wert, Teil, gibt, Koeffizient, daß, Über. Keep each as printed; never normalize."
+  - "Each paper is headed by a roman numeral (I-XXXI, in the Nachträge I-V) and its title, followed by a source note in parentheses, e.g. '(Aus Borchardt's Journal ... Bd. 54. 1857.)'. Running heads give the number and a short title."
+  - "Articles inside a paper are numbered with centred arabic numerals '1.', '2.', ... that restart in each paper (and in each of the four parts of VI). They are cited as 'Art. 4' and, in VI and XI, as '§. 22' (with a point after §). Some papers have centred unnumbered titled subheads in bold or spaced type."
+  - "Equations are numbered (1), (2), ... at the left margin, restarting in each paper or section; some use letters or roman numerals: (I), (II) on PDF 212; (A), (B) on PDF 92; Greek letters (α), (β), (γ) on PDF 205; primed numbers (4'), (10'). XXVIII continues Riemann's Fundamenta numbering, (48)-(68)."
+  - "Footnotes are marked *), **), ***) and signed by the editor where editorial ('W.' Weber, 'D.' or 'R. Dedekind', 'N.' Noether, 'W.' Wirtinger in the Nachträge). The editors' Anmerkungen after a paper are keyed by superscript (1), (2), ... in the text and begin '(1) (Zu Seite 3.)'."
+  - "Editorial insertions in the Nachlass texts and the Nachträge are set in square brackets [ ... ] (e.g. PDF 442, 597); keep the brackets."
+  - "Italic is used for variables and for emphasised theorems (often whole sentences in italic, e.g. 'Lehrsatz' statements in I); spaced type (Sperrsatz) is used for emphasis and for personal names (Dirichlet, Gauss, Riemann); write spaced names as emphasis or as plain text consistently across entries."
+  - 'Theta functions use the script theta ϑ (\vartheta), e.g. ϑ(v_1, ..., v_p) on PDF 229; characteristics are written as two-row columns in parentheses or brackets (PDF 589, 610).'
+  - 'The Gamma function is written Π(s) (Gauss''s notation; \Pi), e.g. Π(s/2 - 1) on PDF 161-162; the logarithmic integral is Li(x) (PDF 171). Riemann writes ξ(t) and ζ(s) on PDF 163.'
+  - "Riemann's P-function is written P{a b c; α β γ; α' β' γ' x} as a three-row array in a large brace (PDF 84-85)."
+  - 'Sums sometimes carry their limits as a pair set under the sign (e.g. Σ with "1, ∞" below, PDF 171); keep them as printed (\sum_{1,\infty}).'
+  - "Sums are written Σ, products Π; i is the imaginary unit, set italic; log, sin, cos are upright."
+  - 'Old-style square roots: a long-tailed radical with an overbar, e.g. √(1 - x^2) (OCR often reads it as V); write \sqrt{...}.'
+conventions:
+  - {glyphs: "a / α", rule: "Italic a has a closed upper bowl and a short tail on the right at the baseline; α is a rounder open loop whose right side ends in two small spurs, looking like a fish with no top stroke. On PDF 85 a, b, c (branch values) and α, β, γ (exponents) are each defined in words in the same paragraph.", latex: 'a, \alpha', reference_pdf_pages: [85], settled: true, crops: [{pdf_page: 85, box: [220, 435, 350, 62], shows: 'x \text{ die Veränderliche, } a, b, c \text{ … und } \alpha, \alpha''; \beta, \beta''; \gamma, \gamma'''}, {pdf_page: 85, box: [300, 608, 100, 75], shows: '\begin{Bmatrix} a & b & c & \\ \alpha & \beta & \gamma & x \\ \alpha'' & \beta'' & \gamma'' & \end{Bmatrix}'}]}
+  - {glyphs: "v / ν", rule: "Italic v (a variable, the theta arguments v_1, ..., v_p) is narrow, with a sharp, pointed bottom; ν (an index, as in K_ν, u_ν, du_ν') is shorter and wider, with a rounded bottom and a hooked left stroke. On PDF 229 both are on the same page: v for the variables, ν for subscripts.", latex: 'v, \nu', reference_pdf_pages: [229], settled: true, crops: [{pdf_page: 229, box: [362, 148, 235, 30], shows: '\vartheta(v_1, v_2, \ldots, v_p)'}, {pdf_page: 229, box: [140, 672, 350, 50], shows: '2K_\nu = \sum \frac{1}{\pi i} \int (u_\nu^+ + u_\nu^-)\, du_{\nu''}'}]}
+  - {glyphs: "n / η", rule: "η has a long descender on the right stem below the baseline; italic n sits on the baseline. PDF 229 has 'Punkten η unabhängig', with η the points and n, u in the same words.", latex: 'n, \eta', reference_pdf_pages: [229], settled: true, crops: [{pdf_page: 229, box: [160, 604, 200, 30], shows: '\text{Punkten } \eta \text{ unabhängig}'}]}
+  - {glyphs: "≦ / ≧ (double-barred inequality)", rule: 'Non-strict inequalities are printed with a doubled bar under the sign (≦, ≧), not with the single-bar ≤ ≥. Write \leqq and \geqq. Strict < and > have no bar.', latex: '\leqq, \geqq', reference_pdf_pages: [212], settled: true, crops: [{pdf_page: 212, box: [360, 220, 150, 45], shows: '\frac{b+c}{2} \leqq a \leqq b'}]}
+  - {glyphs: "ζ / ξ", rule: "Both are on PDF 163, in the same formula. ζ (zeta, the function ζ(s) of s) has one curved stroke: a small cap at the top, then one bow down to a tail below the line. ξ (xi, the function ξ(t) of t) is taller, with an extra bulge in the middle, so it zigzags in three curves before the tail. The argument also tells them apart: ζ goes with s, ξ with t.", latex: '\zeta, \xi', reference_pdf_pages: [163], settled: true, crops: [{pdf_page: 163, box: [250, 706, 320, 48], shows: '\Pi\left(\frac{s}{2}\right)(s-1)\,\pi^{-\frac{s}{2}}\zeta(s) = \xi(t)'}]}
+  - {glyphs: "ϑ / θ", rule: 'The theta function is always set with the script form ϑ (open loop, with a tail curling to the right); no upright θ was seen in the 1892 volume. Write \vartheta.', latex: '\vartheta', reference_pdf_pages: [229], settled: true, crops: [{pdf_page: 229, box: [362, 148, 235, 30], shows: '\vartheta(v_1, v_2, \ldots, v_p)'}]}
+  - {glyphs: "ε (lunate)", rule: 'Epsilon is the rounded, open form ε (as in ε_ν π i on PDF 229); write \varepsilon. The set-membership sign ∈ does not occur.', latex: '\varepsilon', reference_pdf_pages: [229], settled: true}
+  - {glyphs: "Π (Gamma function)", rule: 'Π(s) is Gauss''s factorial function, Π(s) = Γ(s+1), not a product; keep Π as printed (\Pi) and do not convert to Γ.', latex: '\Pi(s)', reference_pdf_pages: [161, 162], settled: true}
+html_chunking: {level: 1, section_list: titled, reason: "a collection of 31 papers plus supplements, mostly 3-20 pages long and divided into short numbered articles; one page per paper (VI, XII, XXII and Nachträge I are longer but have few titled sections)"}
+figures:
+  - {entry: ch1, pdf_page: 62, label: "", caption: "Unlabelled drawing in the Anmerkungen (p. 46): a shaded region with an inner hole and marked cuts, for the note on a multiply connected surface."}
+  - {entry: ch5, pdf_page: 103, label: "", caption: "Anmerkungen zur Abhandlung IV, note 2: the quadrilateral 0, ∞, 1, x with arrows for the integrations that define the branches P^α, P^α', ... (nebenstehende Figur)."}
+  - {entry: ch5, pdf_page: 103, label: "", caption: "Anmerkungen zur Abhandlung IV, note 3: Pochhammer's double loop around two branch points a, b."}
+  - {entry: ch6, pdf_page: 111, label: "", caption: "Einfach zusammenhängende Fläche."}
+  - {entry: ch6, pdf_page: 112, label: "", caption: "Zweifach zusammenhängende Fläche."}
+  - {entry: ch6, pdf_page: 112, label: "", caption: "Dreifach zusammenhängende Fläche (two drawings, with lettered cross-cuts a, b, c)."}
+  - {entry: ch20, pdf_page: 389, label: "", caption: "Four voltage curves A, B, C, D, with key: 1) Spannungscurve der Gesammtladung, 2) der disponiblen Ladung, 3) des Rückstandes; Gesammtladung = ac, disponible Ladung = ab, Rückstand = bc."}
+  - {entry: ch23, pdf_page: 444, label: "", caption: "Integration paths around the points 0, 1 and ∞ (from Riemann's sketches, per the bracketed editorial text)."}
+  - {entry: nachtraege-3, pdf_page: 651, label: "Fig. 1", caption: "Loop integration path around 0 and 1 (III A)."}
+  - {entry: nachtraege-3, pdf_page: 656, label: "Fig. 2", caption: "Double loop integration path (Anmerkungen to III A)."}
+  - {entry: nachtraege-3, pdf_page: 665, label: "Fig. 3", caption: "Spherical quadrilateral ABCD divided into triangles about O."}
+  - {entry: nachtraege-3, pdf_page: 666, label: "Fig. 4", caption: "Equilateral spherical triangle ABC divided by its angle bisectors."}
+  - {entry: nachtraege-3, pdf_page: 666, label: "Fig. 5", caption: "Right isosceles spherical triangle ABC, subdivided."}
+  - {entry: nachtraege-3, pdf_page: 675, label: "Fig. 6", caption: "Half-plane tessellated by semicircular arcs (modular figure)."}
+  - {entry: nachtraege-4, pdf_page: 683, label: "Fig. 7", caption: "Four rows (labelled α, β, γ, δ) of branch cuts and integration loops on the doubly covered plane (Note E; the Inhalt calls it 'Mit 1 Tafel')."}
+  - {entry: nachtraege-4, pdf_page: 686, label: "Fig. 8", caption: "Parallelogram with an inner parallelogram cut out, and a looping path (Note F)."}
+  - {entry: nachtraege-4, pdf_page: 688, label: "Fig. 9", caption: "Row of parallelograms joined along cuts (Note G)."}
+scan_problems:
+  - {pdf_page: 6, problem: "Frontispiece portrait of Riemann (plate, unnumbered); its tissue guard and verso are not scanned separately."}
+  - {pdf_page: 8, problem: "Verso of the title page: blank but with show-through and library stamp and call number ('QA 3 R54 1892'); no printed number."}
+  - {pdf_page: 172, problem: "Printed contents give VIII as starting on p. 157, but its heading is on p. 156 (PDF 172); the page sequence itself is unbroken."}
+  - {pdf_page: 207, problem: "Dark smudge/fold shadow in the top right corner on PDF 207-209; the text is not obscured."}
+  - {pdf_page: 699, problem: "PDF 699-700 are blank endleaves, PDF 701 a library pocket (University of Toronto Library), PDF 702 the back cover; PDF 1-5 are the front cover and blank flyleaves."}
+uncertain:
+  - {pdf_page: 555, what: "Kind of the Lebenslauf: entered as 'appendix' because it stands outside the four Abtheilungen, but the Nachträge part (PDF 575-698) follows it in the volume. If parts may not follow appendices, either move Lebenslauf to back matter after the Nachträge, or make Lebenslauf and the Nachträge back matter."}
+  - {pdf_page: 575, what: "The Nachträge (1902) are a separately published supplement bound into this scan. They are entered as a part with their own chapters; they could instead be split off as a book of their own."}
+  - {pdf_page: 575, what: "The Nachträge title page says 'Mit 9 Figuren im Text', which matches Fig. 1-9 in the text. The Inhalt calls Note IV E 'Mit 1 Tafel', but the scan has no separate plate: the figure for IV E is Fig. 7, printed in the text on PDF 683 and counted among the 9. Probably nothing is missing."}
+  - {pdf_page: 102, what: "The Anmerkungen to IV (pp. 86-87) and to VIII (pp. 179-181) are printed after the Selbstanzeigen V and IX and are included in those entries. A later job may prefer to attach them to IV and VIII."}
+  - {pdf_page: 62, what: "Captions for the unlabelled figures on PDF 62, 103 and 444 are described from the contact sheet and the surrounding text, not read from a caption."}
+  - {pdf_page: 523, what: "The editors' introduction to the philosophical fragments (pp. 507-508) has no line of its own in the Inhalt; its chapter title is the printed heading 'Fragmente philosophischen Inhalts'."}
+summary: "Riemann's Gesammelte mathematische Werke, 2nd edition (Weber, with Dedekind; Teubner 1892), 558 pages, with the 1902 Nachträge (Noether and Wirtinger, 116 pages) bound in. Surveyed as 49 entries: 2 prefaces, 5 parts (three Abtheilungen, the Anhang and the Nachträge), 31 papers, 4 Anhang chapters, the Lebenslauf, and the Nachträge preface with its 5 chapters. The scan is complete and clean: printed page = PDF - 16 in the main volume and PDF - 582 in the Nachträge, with no missing pages; the only discrepancy is a contents misprint for VIII."
