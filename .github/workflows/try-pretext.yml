@@ -1,0 +1,73 @@
+name: Try a PreTeXt version
+# Builds ten varied books with the version they use now and with a new one, web and PDF, and
+# compares the results (README, "Upgrading PreTeXt").  Changes no book.  On a pull request that
+# changes pretext-version.json, the new version is the one it names; on one that changes only
+# this comparison, it is the newest release, as a test.  The report is on the run's page.
+on:
+  pull_request:
+    paths: [pretext-version.json, scripts/try-pretext.py, .github/workflows/try-pretext.yml]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "PreTeXt version to try; empty for the newest release"
+        required: false
+      prefig:
+        description: "PreFigure version to try; empty for the books' own"
+        required: false
+      books:
+        description: "Book repositories to build, separated by spaces; empty for the usual ten"
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: try-pretext-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install TeX Live, jing and the fonts
+        run: |
+          get="apt-get update -q && apt-get install -y -q --no-install-recommends jing texlive-xetex texlive-latex-extra \
+            texlive-latex-recommended texlive-fonts-recommended texlive-science texlive-pictures lmodern fonts-lmodern \
+            fonts-cmu fonts-stix fonts-freefont-otf librsvg2-bin"
+          sudo timeout 180 bash -c "${get/install -y/install -y --download-only}" ||
+            sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/' /etc/apt/apt-mirrors.txt
+          sudo bash -c "$get" > /dev/null
+      - name: Build and compare
+        env:
+          VERSION: ${{ inputs.version }}
+          PREFIG: ${{ inputs.prefig }}
+          BOOKS: ${{ inputs.books }}
+        run: |
+          pin() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
+          # On a pull request the checkout is its merge with main, so HEAD^1 is main.
+          git show HEAD^1:pretext-version.json > "$RUNNER_TEMP/old.json" 2> /dev/null || cp pretext-version.json "$RUNNER_TEMP/old.json"
+          [ "$GITHUB_EVENT_NAME" = pull_request ] || cp pretext-version.json "$RUNNER_TEMP/old.json"
+          old=$(pin pretext < "$RUNNER_TEMP/old.json"); oldfig=$(pin prefig < "$RUNNER_TEMP/old.json")
+          new=${VERSION:-$(pin pretext < pretext-version.json)}; newfig=${PREFIG:-$(pin prefig < pretext-version.json)}
+          if [ "$new $newfig" = "$old $oldfig" ]; then
+            new=$(curl -fsS https://pypi.org/pypi/pretext/json | python3 -c 'import json,sys; print(json.load(sys.stdin)["info"]["version"])')
+          fi
+          echo "Comparing PreTeXt $old and $new, PreFigure $oldfig and $newfig"
+          read -r -a books <<< "$BOOKS"
+          export CHROMIUM=$(command -v google-chrome || command -v chromium)
+          python3 scripts/try-pretext.py --old "$old" --old-prefig "$oldfig" --new "$new" --new-prefig "$newfig" \
+            --new-xsl scripts --out "$RUNNER_TEMP/try" ${books:+--books "${books[@]}"}
+      - name: Show the report
+        if: always()
+        run: head -c 900000 "$RUNNER_TEMP/try/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparison
+          path: |
+            ${{ runner.temp }}/try/report.md
+            ${{ runner.temp }}/try/results.json
+            ${{ runner.temp }}/try/pictures
+            ${{ runner.temp }}/try/logs

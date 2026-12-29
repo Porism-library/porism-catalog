@@ -361,8 +361,8 @@ copies this repository's **Protect main** ruleset onto it: main cannot be delete
 changes only through pull requests, with the same people allowed to bypass, plus the App so later seeds
 can still add files. The merge bots only merge pull requests, so the ruleset does not stop them.
 
-Every book repository starts with its own checks and builds, copied from `scripts/book-template/` (the
-PreTeXt version is `PRETEXT_VERSION` in `scripts/book-skeleton.mjs`):
+Every book repository starts with its own checks and builds, copied from `scripts/book-template/` (with
+the PreTeXt and PreFigure versions in `pretext-version.json`; see "Upgrading PreTeXt"):
 
 - `.github/workflows/check.yml` runs on every pull request (`pull_request`, since GitHub blocks
   `pull_request_target` in public repositories by default from December 2026). It takes the rules from
@@ -466,3 +466,22 @@ once):
 
 If a later feature needs more permissions, GitHub asks an owner to approve the change.
 
+### Upgrading PreTeXt
+
+Every book builds with the versions of PreTeXt and PreFigure in `pretext-version.json`, and nothing upgrades by itself.
+The worker reads the same file and checks transcriptions with the commit of PreTeXt (`core`) that this release of
+the PreTeXt CLI contains, so changing the file changes the books and the worker together. To upgrade:
+
+1. `python3 scripts/try-pretext.py --pin 2.60.0` (add `--new-prefig` for a new PreFigure), and open a pull request with
+   that change alone.
+2. The **Try a PreTeXt version** workflow (`.github/workflows/try-pretext.yml`) builds ten varied books with the old and
+   the new version, web and PDF, and compares them: validation, the words and markup of every web page, pages seen
+   in a browser, and every PDF page. The report is on the run's page, its pictures in the run's `comparison`
+   download. It fails only when something that built before no longer does; the other differences are for a
+   person to judge. If our own style sheets (`scripts/book-skeleton-*.xsl`) need a change for the new version, make it in the
+   same pull request: the comparison uses them.
+3. Merging the pull request upgrades every book, through the template sync (above): the canary first, the rest once its
+   build passes. Workers follow at their next job.
+
+To look at a version without a pull request, run the workflow by hand (Actions → Try a PreTeXt version), or
+`scripts/try-pretext.py` on your own machine.

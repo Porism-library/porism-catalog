@@ -42,7 +42,7 @@ export function templateHash(dir = SCRIPTS) {
     }
   };
   walk(path.join(dir, "book-template"));
-  files.push(...["book-skeleton.mjs", "book-skeleton-html.xsl", "book-skeleton-latex.xsl", "book-themes.mjs", "template.mjs"].map((f) => path.join(dir, f)));
+  files.push(...["book-skeleton.mjs", "book-skeleton-html.xsl", "book-skeleton-latex.xsl", "book-themes.mjs", "template.mjs", "../pretext-version.json"].map((f) => path.join(dir, f)));
   const h = crypto.createHash("sha1");
   for (const f of files) h.update(path.relative(dir, f)).update("\0").update(fs.readFileSync(f)).update("\0");
   return h.digest("hex").slice(0, 12);

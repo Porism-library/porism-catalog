@@ -177,7 +177,16 @@ test("a book starts with its checks and builds, filled in for that book", async 
   // the build only warns about schema errors, so the check validates first
   assert.match(files[".github/workflows/check.yml"], /pretext validate web[\s\S]*pretext build web/);
   assert.match(files[".github/workflows/check.yml"], /\n  pdf:\n[\s\S]*pretext build print/);
-  for (const f of Object.keys(files).filter((f) => f.startsWith(".github/"))) assert.ok(!/__(PRETEXT_VERSION|BOOK_ID)__/.test(files[f]), f);
+  for (const f of Object.keys(files).filter((f) => f.startsWith(".github/"))) assert.ok(!/__(PRETEXT_VERSION|PREFIG_VERSION|BOOK_ID)__/.test(files[f]), f);
+});
+
+test("the pinned PreTeXt names a release, its commit and a PreFigure release", async () => {
+  const fs = await import("node:fs");
+  const pin = JSON.parse(fs.readFileSync("pretext-version.json", "utf8"));
+  // the worker reads this file: these three names and forms are the agreement with it
+  assert.match(pin.pretext, /^\d+\.\d+\.\d+$/);
+  assert.match(pin.core, /^[0-9a-f]{40}$/);
+  assert.match(pin.prefig, /^\d+\.\d+\.\d+$/);
 });
 
 test("the server-side check holds an entry pull request to its own files and ids", async () => {
