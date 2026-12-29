@@ -351,3 +351,12 @@ test("an unnumbered Introduction before Chapter I is Chapter 0, so printed chapt
   assert.match(pub([ch("introduction"), ch("ch1", "I")]), /<divisions level="2" chapter-start="0"\/>/);
   assert.match(pub([ch("ch1", "I")]), /<divisions level="2"\/>/);
 });
+
+test("a front-matter Introduction is a preface with that title: PreTeXt has no introduction there", async () => {
+  const { entryElement, placeholder, placeholders } = await import("../scripts/book-skeleton.mjs");
+  const e = { id: "introduction", kind: "front-matter", title: "Introduction", pages: "iii-v", status: "wanted" };
+  assert.equal(entryElement(e), "preface");
+  assert.match(placeholder(e, "preface"), /<preface xml:id="introduction"[^>]*>\n    <title>Introduction<\/title>/);
+  assert.ok(placeholders(e, "preface").includes(placeholder(e, "introduction")), "books seeded earlier still count as untranscribed");
+  assert.equal(placeholders({ ...e, title: "Preface" }, "preface").some((t) => t.includes("<introduction")), false);
+});

@@ -59,7 +59,7 @@ export function entryElement(entry) {
   if (entry.kind === "part") return "part";
   if (entry.kind === "front-matter") {
     if (GENERATED.test(entry.title.trim())) return null;
-    if (/^introduction$/i.test(entry.title.trim())) return "introduction";
+    // An Introduction too: PreTeXt has no such division in a frontmatter, and stops the build.
     if (/acknowledg/i.test(entry.title)) return "acknowledgement";
     if (/^(foreword)$/i.test(entry.title.trim())) return "foreword";
     return "preface";
@@ -92,7 +92,9 @@ ${authors}    <p>
 // marks and curly apostrophes left in their titles.
 export function placeholders(entry, element) {
   const old = (s) => seededInline(esc(s));
-  return [entry, { ...entry, authors: [] }].flatMap((e) => [placeholder(e, element), placeholder(e, element, old)]);
+  // Before 2026-12-29 a front-matter Introduction was seeded as an <introduction>.
+  const elements = element === "preface" && /^introduction$/i.test(entry.title.trim()) ? [element, "introduction"] : [element];
+  return elements.flatMap((el) => [entry, { ...entry, authors: [] }].flatMap((e) => [placeholder(e, el), placeholder(e, el, old)]));
 }
 
 // The book repository's "Report a problem" form, which every web page links to.
