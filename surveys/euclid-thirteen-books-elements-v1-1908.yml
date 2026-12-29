@@ -1,0 +1,419 @@
+book_id: euclid-thirteen-books-elements-v1-1908
+surveyed: '2026-12-29T13:10:11Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.53
+  tokens:
+  minutes: 9.9
+scan:
+  provider: internet-archive
+  provider_id: bub_gb_UhgPAAAAIAAJ
+  file: bub_gb_UhgPAAAAIAAJ.pdf
+  sha256: 3348797ffd970026230a1790de42749c8a50b92896d8757a80460a6ff9345517
+  bytes: 40837211
+  url: https://archive.org/download/bub_gb_UhgPAAAAIAAJ/bub_gb_UhgPAAAAIAAJ.pdf
+ocr:
+  prose_pages: 433
+  median_prose_confidence: 94.1
+  weak_pages:
+    - 6
+    - 8
+    - 424
+    - 425
+checks:
+  facts:
+    page_numbers_found: 398 of 430
+    page_numbers_not_found:
+      - 7
+      - 10
+      - 20
+      - 32
+      - 36
+      - 42
+      - 59
+      - 77
+      - 83
+      - 88
+      - 90
+      - 103
+      - 104
+      - 124
+      - 126
+      - 127
+      - 131
+      - 165
+      - 166
+      - 208
+      - 254
+      - 255
+      - 264
+      - 272
+      - 324
+      - 325
+      - 383
+      - 384
+      - 388
+      - 424
+      - 426
+      - 427
+    conventions: 5
+    conventions_unsettled: 0
+    html_chunking: 2
+    entries: 21
+    figures: 173
+    uncertain: 6
+  warnings:
+    - 'contents[12] (book-1-definitions): its title is not found near the top of PDF page 166 in the OCR text (match 0.57); check the start page'
+    - PDF pages 165-165 between ch9 and book-1-definitions belong to no entry
+    - "html_chunking level 2 differs from what the entry lengths suggest (1); check the reason: Book I's notes (86 pp.) and propositions (129 pp.) and Book II's propositions are long, with many substantial sections (each definition, postulate or proposition with its commentary). Chapter IX's § 1-§ 7 also read better as separate pages; the shorter introduction chapters are divided by their own run-in headings."
+pdf_pages: 439
+title_page: 3
+contents_pages: [7, 8]
+page_map:
+  - {pdf_first: 7, pdf_last: 8, printed_first: "ix", style: roman}
+  - {pdf_first: 10, pdf_last: 13, printed_first: "v", style: roman}
+  - {pdf_first: 14, pdf_last: 437, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-viii"
+    pdf_pages: "10-13"
+    note: "First page (v) carries no number; vi-viii are printed. Signed T. L. H., November, 1908. Not listed in the contents. The preface mentions the frontispiece (PDF 6), a page of the Bodleian manuscript."
+  - id: introduction
+    kind: part
+    title: "Introduction"
+    pages: "1"
+    pdf_pages: "14"
+    note: "Heading only, printed above Chapter I on p. 1."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Euclid and the traditions about him"
+    pages: "1-6"
+    pdf_pages: "14-19"
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Euclid's other works"
+    pages: "7-18"
+    pdf_pages: "20-31"
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Greek commentators on the Elements other than Proclus"
+    pages: "19-28"
+    pdf_pages: "32-41"
+    note: "The contents has 'Greek commentators other than Proclus'; the heading has 'on the Elements'."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Proclus and his sources"
+    pages: "29-45"
+    pdf_pages: "42-58"
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "The text"
+    pages: "46-63"
+    pdf_pages: "59-76"
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "The scholia"
+    pages: "64-74"
+    pdf_pages: "77-87"
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Euclid in Arabia"
+    pages: "75-90"
+    pdf_pages: "88-103"
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Principal translations and editions of the Elements"
+    pages: "91-113"
+    pdf_pages: "104-126"
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Chapter IX"
+    pages: "114-151"
+    pdf_pages: "127-164"
+    note: "The chapter has no title of its own, only numbered sections: § 1 On the nature of elements (p. 114), § 2 Elements anterior to Euclid's (116), § 3 First principles: definitions, postulates, and axioms (117), § 4 Theorems and problems (124), § 5 The formal divisions of a proposition (129), § 6 Other technical terms (132), § 7 The definitions (143). P. 152 (PDF 165) is blank."
+  - id: book-1
+    kind: part
+    number: "I"
+    title: "Book I"
+    pages: "153"
+    pdf_pages: "166"
+    note: "The contents groups Books I and II under the heading 'The Elements', which is not printed in the text: p. 153 begins 'BOOK I. DEFINITIONS.' Since parts cannot nest, the Books are the parts and 'The Elements' is only a heading. Book I's three chapters follow the contents."
+  - id: book-1-definitions
+    kind: chapter
+    title: "Definitions, postulates, common notions"
+    pages: "153-155"
+    pdf_pages: "166-168"
+    note: "Euclid's text: Definitions 1-23, Postulates 1-5, Common Notions 1-5. It ends a third of the way down p. 155 (PDF 168), where the notes begin with 'DEFINITION 1.'; that page is shared with the next entry."
+  - id: book-1-notes
+    kind: chapter
+    title: "Notes on definitions etc."
+    pages: "155-240"
+    pdf_pages: "168-253"
+    note: "Starts at 'DEFINITION 1.' a third of the way down p. 155 (PDF 168). Includes the notes on the postulates (Note on Postulate 5 runs pp. 202-220), 'Notes on the Common Notions' (p. 221), 'Other axioms introduced after Euclid's time', 'Principle of continuity' and 'Applications of Dedekind's postulate' (to p. 240). The running head 'DEFINITIONS ETC.' on p. 155 is the source of the title."
+  - id: book-1-propositions
+    kind: chapter
+    title: "Book I. Propositions"
+    pages: "241-369"
+    pdf_pages: "254-382"
+    note: "Propositions 1-48, each followed by Heath's commentary. Starts on a fresh page."
+  - id: book-2
+    kind: part
+    number: "II"
+    title: "Book II"
+    pages: "370"
+    pdf_pages: "383"
+  - id: book-2-definitions
+    kind: chapter
+    title: "Definitions"
+    pages: "370-372"
+    pdf_pages: "383-385"
+    note: "Euclid's Definitions 1-2 with notes on them (including the gnomon). Ends partway down p. 372 (PDF 385), where 'GEOMETRICAL ALGEBRA.' begins; that page is shared with the next entry. The contents gives no page numbers for Book II (they are cut off the scan, PDF 7); they were read from the text."
+  - id: book-2-geometrical-algebra
+    kind: chapter
+    title: "Geometrical algebra"
+    pages: "372-374"
+    pdf_pages: "385-387"
+    note: "The contents has 'Note on geometrical algebra'. Begins partway down p. 372."
+  - id: book-2-propositions
+    kind: chapter
+    title: "Book II. Propositions"
+    pages: "375-410"
+    pdf_pages: "388-423"
+    note: "Propositions 1-14, each with commentary."
+  - id: greek-index
+    kind: appendix
+    title: "Index of Greek words and forms"
+    pages: "411-412"
+    pdf_pages: "424-425"
+    note: "Two columns. Blue hyperlink underlining from the digitizer on the page numbers."
+  - id: english-index
+    kind: appendix
+    title: "English index"
+    pages: "413-424"
+    pdf_pages: "426-437"
+    note: "Two columns. Printer's colophon at the foot of p. 424 ('Cambridge: printed by John Clay, M.A. at the University Press'). Blue hyperlink underlining from the digitizer on many page numbers."
+notation:
+  - "Language: English of 1908, British spelling (connexion, recognised, shew in quotations); much quoted Greek (polytonic, e.g. Euclid's Greek definitions at the head of each note, PDF 168 ff.), Latin, German, French and Italian. The Greek must be read from the image: the OCR turns it into nonsense."
+  - "Old-style (hanging) figures throughout: 1 looks like small-capital I, 2 looks like z, 3, 4, 5, 7, 9 descend. The OCR often misreads them (2 as z or a, 1 as I or ı). The superscript 2 in squares can look like a 3 (PDF 386)."
+  - "Citations: Book numbers are small-capital roman with a period, followed by the proposition number: 'I. 47', 'II. 14', 'Eucl. I. 32', 'Book VI.'. Euclid's own first principles are cited 'Def. 15', 'Post. 1', 'C.N. 1'. In the propositions, justifications go flush right in square brackets: '[I. 4]', '[Post. 1]', '[C.N. 1]', '[Def. 15]'. Running heads cite the place too, e.g. '[I. Def. 1', 'I. Post. 5]'."
+  - "The propositions in Books I and II are numbered within each Book (Proposition 1 to 48 in Book I, 1 to 14 in Book II). Each has a centred 'PROPOSITION n.' heading, an italic enunciation, a proof in roman type ending 'Q. E. D.' or 'Q. E. F.', then Heath's commentary in smaller type."
+  - "In Euclid's translated text (definitions, postulates, propositions) line numbers 5, 10, 15 ... are printed in the left margin, and the footnotes to the text cite them by line ('1. let AB be the given finite straight line' style notes, in smaller type under the proposition, e.g. PDF 255)."
+  - "Points and lines are italic capitals in the text (AB, ABC, 'the angle BAC'), but the letters in the figures are upright capitals (PDF 295: B, C, D). Lengths and quantities in commentary are italic lower case (a, b, x, y, z); coefficients are Greek α, β, γ (PDF 385-386)."
+  - "Introduction chapters are divided by small-capital or italic run-in headings, sometimes numbered (1., (a), (i)). Chapter IX has numbered sections '§ 1.' to '§ 7.'. These § numbers restart and are internal to Chapter IX."
+  - "Footnotes are numbered from 1 on each page with superscript figures, in smaller type. Proclus is cited by page and line of Friedlein's edition ('Proclus, p. 68, 6-20'). Ranges use an en dash or a long dash ('pp. 26-7', '1752—1833')."
+  - "There is little symbolic mathematics: relations are mostly written in words ('is greater than'). Where symbols occur (notes on Postulate 5, Dedekind's postulate, I. 47, Book II) they are =, <, >, +, −, fractions, square roots (√2 in the notes on I. 47, PDF 375) and exponents."
+  - "Typeset classification diagrams (trees of kinds of lines, angles and quadrilaterals, with braces) appear on PDF 173, 174, 191, 202. They are typeset text with rules, not drawings; transcribe them as figures (or tables) all the same way."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a slants, with a straight right-hand stem and a small foot; α is upright, rounder and heavier, with no stem: its right side is two short curved strokes meeting at a point. The book uses α, β, γ for coefficients and italic a, b for lines, often in the same formula.", latex: 'a, \alpha', reference_pdf_pages: [385, 386], settled: true, crops: [{pdf_page: 385, box: [480, 1135, 240, 50], shows: '\alpha x + a = b'}, {pdf_page: 386, box: [480, 262, 320, 72], shows: '(2a + b)b + a^2 = (a + b)^2, \text{ or } (\alpha + \beta)(\beta - \alpha) + \alpha^2 = \beta^2'}]}
+  - {glyphs: "b / β, y / γ, z", rule: "β is upright, with a tall looped stem descending below the line; italic b is lower case without a descender. γ is upright with a loop at the bottom; italic y slants, with a straight tail. Italic z has a long curled descender and looks like ʒ, not like the old-style figure 2.", latex: 'b, \beta, y, \gamma, z', reference_pdf_pages: [385, 386], settled: true, crops: [{pdf_page: 385, box: [425, 1060, 300, 40], shows: '\alpha x + \beta y + \gamma z + \dots = d'}]}
+  - {glyphs: "o / σ", rule: "σ has a flat stroke from the top to the right; italic o is a plain closed oval. σ is used for a small length in the notes on Dedekind's postulate.", latex: 'o, \sigma', reference_pdf_pages: [251], settled: true, crops: [{pdf_page: 251, box: [600, 312, 200, 36], shows: '\text{length) } \sigma \text{ less}'}]}
+  - {glyphs: "π / Δ / <", rule: "π here is italic and small, set with a flat top bar; Δ is an upright capital delta (area of a triangle). The less-than sign is small and sits on the x-height, not a ≤ or ≺; it is used with italic capitals (OM < R).", latex: '\pi, \Delta, <', reference_pdf_pages: [226, 251], settled: true, crops: [{pdf_page: 226, box: [545, 205, 270, 40], shows: '\Delta = k(\pi - A - B - C)'}, {pdf_page: 251, box: [420, 285, 110, 26], shows: 'OM < R'}]}
+  - {glyphs: "I (small capital) / 1 (old-style)", rule: "The small-capital roman I used for Book numbers in citations and running heads ('[I. 34]', '[I. Def. 1') is the same height and shape as the old-style figure 1 at this resolution. Tell them apart by position: the Book numeral comes before the period, the proposition, definition or postulate number after it ('Post. 1', '[I. 29]'). Line numbers and footnote numbers are always figures.", latex: 'I, 1', reference_pdf_pages: [393], settled: true, crops: [{pdf_page: 393, box: [965, 130, 100, 36], shows: '[\text{I}. 34]'}]}
+html_chunking: {level: 2, reason: "Book I's notes (86 pp.) and propositions (129 pp.) and Book II's propositions are long, with many substantial sections (each definition, postulate or proposition with its commentary). Chapter IX's § 1-§ 7 also read better as separate pages; the shorter introduction chapters are divided by their own run-in headings."}
+figures:
+  - {entry: preface, pdf_page: 6, label: "", caption: "Frontispiece, unnumbered plate: facsimile of a page of the Bodleian Greek manuscript of the Elements (end of III. 4 and III. 5, with a circle figure). No printed caption; described in the preface, p. viii."}
+  - {entry: ch2, pdf_page: 24, label: "", caption: "Figure for a porism of Pappus, in the footnotes (p. 11)"}
+  - {entry: ch9, pdf_page: 155, label: "", caption: "Circle with tangent, for the worked example of analysis and synthesis (p. 142)"}
+  - {entry: book-1-notes, pdf_page: 173, label: "", caption: "Typeset classification of lines (Heron/Geminus) and a figure of curves (p. 160)"}
+  - {entry: book-1-notes, pdf_page: 174, label: "", caption: "Typeset tree: Geminus' second classification of lines (p. 161)"}
+  - {entry: book-1-notes, pdf_page: 177, label: "", caption: "The cissoid (p. 164)"}
+  - {entry: book-1-notes, pdf_page: 186, label: "", caption: "Figures in the note on Definition 7 (p. 173)"}
+  - {entry: book-1-notes, pdf_page: 187, label: "", caption: "Figures in the note on Definition 7 (p. 174)"}
+  - {entry: book-1-notes, pdf_page: 188, label: "", caption: "Figure in the note on Definition 7 (p. 175)"}
+  - {entry: book-1-notes, pdf_page: 191, label: "", caption: "Typeset tree: classification of angles (p. 178)"}
+  - {entry: book-1-notes, pdf_page: 193, label: "", caption: "Veronese's cluster of rays, in the notes on Definitions 8, 9 (p. 180)"}
+  - {entry: book-1-notes, pdf_page: 194, label: "", caption: "Figure in the notes on Definitions 9-12 (p. 181)"}
+  - {entry: book-1-notes, pdf_page: 199, label: "", caption: "Circle figure in the notes on Definitions 17, 18 (p. 186)"}
+  - {entry: book-1-notes, pdf_page: 201, label: "", caption: "Small figure (angle-less figure?) in the notes on Definitions 19-22 (p. 188)"}
+  - {entry: book-1-notes, pdf_page: 202, label: "", caption: "Typeset tree: classification of quadrilaterals (p. 189)"}
+  - {entry: book-1-notes, pdf_page: 209, label: "", caption: "Figure in the notes on Postulates 1, 2 (p. 196)"}
+  - {entry: book-1-notes, pdf_page: 210, label: "", caption: "Figure in the notes on Postulates 1, 2 (p. 197)"}
+  - {entry: book-1-notes, pdf_page: 212, label: "", caption: "Figure in the notes on Postulates 2, 3 (p. 199)"}
+  - {entry: book-1-notes, pdf_page: 213, label: "", caption: "Figure in the note on Postulate 4 (p. 200)"}
+  - {entry: book-1-notes, pdf_page: 214, label: "", caption: "Figure in the notes on Postulates 4, 5 (p. 201)"}
+  - {entry: book-1-notes, pdf_page: 217, label: "", caption: "Figure, Ptolemy's attempt on Postulate 5 (p. 204)"}
+  - {entry: book-1-notes, pdf_page: 218, label: "", caption: "Figure in the note on Postulate 5 (p. 205)"}
+  - {entry: book-1-notes, pdf_page: 219, label: "", caption: "Figures in the note on Postulate 5, Proclus (p. 206)"}
+  - {entry: book-1-notes, pdf_page: 220, label: "", caption: "Figures in the note on Postulate 5 (p. 207)"}
+  - {entry: book-1-notes, pdf_page: 221, label: "", caption: "Figures in the note on Postulate 5, Nasiraddin (p. 208)"}
+  - {entry: book-1-notes, pdf_page: 222, label: "", caption: "Figure in the note on Postulate 5 (p. 209)"}
+  - {entry: book-1-notes, pdf_page: 223, label: "", caption: "Figures in the note on Postulate 5, Wallis (p. 210)"}
+  - {entry: book-1-notes, pdf_page: 224, label: "", caption: "Figure in the note on Postulate 5, Saccheri (p. 211)"}
+  - {entry: book-1-notes, pdf_page: 227, label: "", caption: "Figure in the note on Postulate 5, Legendre (p. 214)"}
+  - {entry: book-1-notes, pdf_page: 228, label: "", caption: "Figures in the note on Postulate 5, Legendre (p. 215)"}
+  - {entry: book-1-notes, pdf_page: 229, label: "", caption: "Figure in the note on Postulate 5 (p. 216)"}
+  - {entry: book-1-notes, pdf_page: 230, label: "", caption: "Figures in the note on Postulate 5 (p. 217)"}
+  - {entry: book-1-notes, pdf_page: 231, label: "", caption: "Figure in the note on Postulate 5 (p. 218)"}
+  - {entry: book-1-notes, pdf_page: 232, label: "", caption: "Figure in the note on Postulate 5 (p. 219)"}
+  - {entry: book-1-notes, pdf_page: 235, label: "", caption: "Small figure in the notes on the Common Notions (p. 222)"}
+  - {entry: book-1-notes, pdf_page: 237, label: "", caption: "Figure in the note on Common Notion 4 (p. 224)"}
+  - {entry: book-1-notes, pdf_page: 242, label: "", caption: "Figure, Hilbert's postulates (p. 229)"}
+  - {entry: book-1-notes, pdf_page: 243, label: "", caption: "Figure (p. 230)"}
+  - {entry: book-1-notes, pdf_page: 244, label: "", caption: "Figures in the note on Common Notion 4 (p. 231)"}
+  - {entry: book-1-notes, pdf_page: 250, label: "", caption: "Figure, applications of Dedekind's postulate (p. 237)"}
+  - {entry: book-1-notes, pdf_page: 251, label: "", caption: "Figures, intersection of two circles (p. 238)"}
+  - {entry: book-1-notes, pdf_page: 252, label: "", caption: "Figures, applications of Dedekind's postulate (p. 239)"}
+  - {entry: book-1-notes, pdf_page: 253, label: "", caption: "Figure (p. 240)"}
+  - {entry: book-1-propositions, pdf_page: 254, label: "", caption: "Proposition 1 (p. 241)"}
+  - {entry: book-1-propositions, pdf_page: 256, label: "", caption: "Figures in the commentary on Prop. 1 (p. 243)"}
+  - {entry: book-1-propositions, pdf_page: 257, label: "", caption: "Proposition 2 (p. 244)"}
+  - {entry: book-1-propositions, pdf_page: 258, label: "", caption: "Figures, commentary on Prop. 2 (p. 245)"}
+  - {entry: book-1-propositions, pdf_page: 259, label: "", caption: "Proposition 3 (p. 246)"}
+  - {entry: book-1-propositions, pdf_page: 260, label: "", caption: "Proposition 4 (p. 247)"}
+  - {entry: book-1-propositions, pdf_page: 261, label: "", caption: "Prop. 4 (p. 248)"}
+  - {entry: book-1-propositions, pdf_page: 264, label: "", caption: "Proposition 5 (p. 251)"}
+  - {entry: book-1-propositions, pdf_page: 266, label: "", caption: "Commentary on Prop. 5 (p. 253)"}
+  - {entry: book-1-propositions, pdf_page: 267, label: "", caption: "Commentary on Prop. 5 (p. 254)"}
+  - {entry: book-1-propositions, pdf_page: 268, label: "", caption: "Proposition 6 (p. 255)"}
+  - {entry: book-1-propositions, pdf_page: 270, label: "", caption: "Commentary on Prop. 6 (p. 257)"}
+  - {entry: book-1-propositions, pdf_page: 271, label: "", caption: "Proposition 7 (p. 258)"}
+  - {entry: book-1-propositions, pdf_page: 272, label: "", caption: "Prop. 7 (p. 259)"}
+  - {entry: book-1-propositions, pdf_page: 273, label: "", caption: "Commentary on Prop. 7 (p. 260)"}
+  - {entry: book-1-propositions, pdf_page: 274, label: "", caption: "Proposition 8 (p. 261)"}
+  - {entry: book-1-propositions, pdf_page: 276, label: "", caption: "Commentary on Prop. 8, Philo's proof (p. 263)"}
+  - {entry: book-1-propositions, pdf_page: 277, label: "", caption: "Proposition 9 (p. 264)"}
+  - {entry: book-1-propositions, pdf_page: 278, label: "", caption: "Commentary on Prop. 9 (p. 265)"}
+  - {entry: book-1-propositions, pdf_page: 279, label: "", caption: "Trisection of an angle; quadratrix (p. 266)"}
+  - {entry: book-1-propositions, pdf_page: 280, label: "", caption: "Proposition 10 (p. 267)"}
+  - {entry: book-1-propositions, pdf_page: 281, label: "", caption: "Commentary on Prop. 10 (p. 268)"}
+  - {entry: book-1-propositions, pdf_page: 282, label: "", caption: "Proposition 11 (p. 269)"}
+  - {entry: book-1-propositions, pdf_page: 283, label: "", caption: "Commentary on Prop. 11 (p. 270)"}
+  - {entry: book-1-propositions, pdf_page: 284, label: "", caption: "Proposition 12 (p. 271)"}
+  - {entry: book-1-propositions, pdf_page: 285, label: "", caption: "Commentary on Prop. 12 (p. 272)"}
+  - {entry: book-1-propositions, pdf_page: 286, label: "", caption: "Commentary on Prop. 12 (p. 273)"}
+  - {entry: book-1-propositions, pdf_page: 287, label: "", caption: "Commentary on Prop. 12 (p. 274)"}
+  - {entry: book-1-propositions, pdf_page: 288, label: "", caption: "Proposition 13 (p. 275)"}
+  - {entry: book-1-propositions, pdf_page: 289, label: "", caption: "Proposition 14 (p. 276)"}
+  - {entry: book-1-propositions, pdf_page: 290, label: "", caption: "Proposition 15 (p. 277)"}
+  - {entry: book-1-propositions, pdf_page: 292, label: "", caption: "Proposition 16 (p. 279)"}
+  - {entry: book-1-propositions, pdf_page: 294, label: "", caption: "Commentary on Prop. 16; Proposition 17 (p. 281)"}
+  - {entry: book-1-propositions, pdf_page: 295, label: "", caption: "Prop. 17 (p. 282)"}
+  - {entry: book-1-propositions, pdf_page: 296, label: "", caption: "Proposition 18 (p. 283)"}
+  - {entry: book-1-propositions, pdf_page: 297, label: "", caption: "Proposition 19 (p. 284)"}
+  - {entry: book-1-propositions, pdf_page: 298, label: "", caption: "Lemma, commentary on Prop. 19 (p. 285)"}
+  - {entry: book-1-propositions, pdf_page: 299, label: "", caption: "Proposition 20 (p. 286)"}
+  - {entry: book-1-propositions, pdf_page: 300, label: "", caption: "Commentary on Prop. 20 (p. 287)"}
+  - {entry: book-1-propositions, pdf_page: 301, label: "", caption: "Commentary on Prop. 20 (p. 288)"}
+  - {entry: book-1-propositions, pdf_page: 302, label: "", caption: "Proposition 21 (p. 289)"}
+  - {entry: book-1-propositions, pdf_page: 303, label: "", caption: "Commentary on Prop. 21 (p. 290)"}
+  - {entry: book-1-propositions, pdf_page: 304, label: "", caption: "Commentary on Prop. 21 (p. 291)"}
+  - {entry: book-1-propositions, pdf_page: 305, label: "", caption: "Proposition 22 (p. 292)"}
+  - {entry: book-1-propositions, pdf_page: 307, label: "", caption: "Proposition 23 (p. 294)"}
+  - {entry: book-1-propositions, pdf_page: 308, label: "", caption: "Commentary on Prop. 23 (p. 295)"}
+  - {entry: book-1-propositions, pdf_page: 309, label: "", caption: "Proposition 24 (p. 296)"}
+  - {entry: book-1-propositions, pdf_page: 310, label: "", caption: "Commentary on Prop. 24 (p. 297)"}
+  - {entry: book-1-propositions, pdf_page: 311, label: "", caption: "Commentary on Prop. 24 (p. 298)"}
+  - {entry: book-1-propositions, pdf_page: 312, label: "", caption: "Proposition 25 (p. 299)"}
+  - {entry: book-1-propositions, pdf_page: 313, label: "", caption: "Proof by Menelaus (p. 300)"}
+  - {entry: book-1-propositions, pdf_page: 314, label: "", caption: "Heron's proof (p. 301)"}
+  - {entry: book-1-propositions, pdf_page: 315, label: "", caption: "Proposition 26 (p. 302)"}
+  - {entry: book-1-propositions, pdf_page: 317, label: "", caption: "Commentary on Prop. 26 (p. 304)"}
+  - {entry: book-1-propositions, pdf_page: 318, label: "", caption: "Commentary on Prop. 26, Thales' method for the distance of a ship (p. 305)"}
+  - {entry: book-1-propositions, pdf_page: 319, label: "", caption: "The ambiguous case (p. 306)"}
+  - {entry: book-1-propositions, pdf_page: 320, label: "", caption: "Proposition 27 (p. 307)"}
+  - {entry: book-1-propositions, pdf_page: 323, label: "", caption: "Proposition 28 (p. 310)"}
+  - {entry: book-1-propositions, pdf_page: 324, label: "", caption: "Proposition 29 (p. 311)"}
+  - {entry: book-1-propositions, pdf_page: 325, label: "", caption: "Prop. 29; proof by Playfair's axiom (p. 312)"}
+  - {entry: book-1-propositions, pdf_page: 326, label: "", caption: "Commentary on Prop. 29 (p. 313)"}
+  - {entry: book-1-propositions, pdf_page: 327, label: "", caption: "Proposition 30 (p. 314)"}
+  - {entry: book-1-propositions, pdf_page: 328, label: "", caption: "Commentary on Prop. 30 (p. 315)"}
+  - {entry: book-1-propositions, pdf_page: 329, label: "", caption: "Proposition 31 (p. 316)"}
+  - {entry: book-1-propositions, pdf_page: 330, label: "", caption: "Proposition 32 (p. 317)"}
+  - {entry: book-1-propositions, pdf_page: 331, label: "", caption: "Commentary on Prop. 32 (p. 318)"}
+  - {entry: book-1-propositions, pdf_page: 332, label: "", caption: "Commentary on Prop. 32 (p. 319)"}
+  - {entry: book-1-propositions, pdf_page: 333, label: "", caption: "Commentary on Prop. 32, the Pythagorean proof (p. 320)"}
+  - {entry: book-1-propositions, pdf_page: 334, label: "", caption: "Commentary on Prop. 32, Thibaut's method (p. 321)"}
+  - {entry: book-1-propositions, pdf_page: 335, label: "", caption: "Extension to polygons; Proposition 33 (p. 322)"}
+  - {entry: book-1-propositions, pdf_page: 336, label: "", caption: "Prop. 33 (p. 323)"}
+  - {entry: book-1-propositions, pdf_page: 337, label: "", caption: "Prop. 34 (p. 324)"}
+  - {entry: book-1-propositions, pdf_page: 339, label: "", caption: "Commentary on Prop. 34; Proposition 35 (p. 326)"}
+  - {entry: book-1-propositions, pdf_page: 340, label: "", caption: "Prop. 35 (p. 327)"}
+  - {entry: book-1-propositions, pdf_page: 344, label: "", caption: "Proposition 36 (p. 331)"}
+  - {entry: book-1-propositions, pdf_page: 345, label: "", caption: "Proposition 37 (p. 332)"}
+  - {entry: book-1-propositions, pdf_page: 346, label: "", caption: "Proposition 38 (p. 333)"}
+  - {entry: book-1-propositions, pdf_page: 347, label: "", caption: "Commentary on Prop. 38 (p. 334)"}
+  - {entry: book-1-propositions, pdf_page: 348, label: "", caption: "Commentary on Prop. 38 (p. 335)"}
+  - {entry: book-1-propositions, pdf_page: 349, label: "", caption: "Proposition 39 (p. 336)"}
+  - {entry: book-1-propositions, pdf_page: 350, label: "", caption: "[Proposition 40] (p. 337)"}
+  - {entry: book-1-propositions, pdf_page: 351, label: "", caption: "Proposition 41 (p. 338)"}
+  - {entry: book-1-propositions, pdf_page: 352, label: "", caption: "Proposition 42 (p. 339)"}
+  - {entry: book-1-propositions, pdf_page: 353, label: "", caption: "Proposition 43 (p. 340)"}
+  - {entry: book-1-propositions, pdf_page: 354, label: "", caption: "Commentary on Prop. 43 (p. 341)"}
+  - {entry: book-1-propositions, pdf_page: 355, label: "", caption: "Proposition 44 (p. 342)"}
+  - {entry: book-1-propositions, pdf_page: 358, label: "", caption: "Proposition 45 (p. 345)"}
+  - {entry: book-1-propositions, pdf_page: 360, label: "", caption: "Proposition 46 (p. 347)"}
+  - {entry: book-1-propositions, pdf_page: 361, label: "", caption: "Commentary on Prop. 46 (p. 348)"}
+  - {entry: book-1-propositions, pdf_page: 362, label: "", caption: "Proposition 47 (p. 349)"}
+  - {entry: book-1-propositions, pdf_page: 365, label: "", caption: "Figures in the commentary on Prop. 47 (p. 352)"}
+  - {entry: book-1-propositions, pdf_page: 366, label: "", caption: "Figure in the commentary on Prop. 47 (p. 353)"}
+  - {entry: book-1-propositions, pdf_page: 367, label: "", caption: "Figures in the commentary on Prop. 47 (p. 354)"}
+  - {entry: book-1-propositions, pdf_page: 368, label: "", caption: "Figures in the commentary on Prop. 47 (p. 355)"}
+  - {entry: book-1-propositions, pdf_page: 369, label: "", caption: "Figure in the commentary on Prop. 47 (p. 356)"}
+  - {entry: book-1-propositions, pdf_page: 372, label: "", caption: "Dot diagrams (gnomons of square numbers) in the commentary on Prop. 47 (p. 359)"}
+  - {entry: book-1-propositions, pdf_page: 373, label: "", caption: "Dot diagrams (square plus gnomon) in the commentary on Prop. 47 (p. 360)"}
+  - {entry: book-1-propositions, pdf_page: 378, label: "", caption: "Alternative proofs of Prop. 47 (p. 365)"}
+  - {entry: book-1-propositions, pdf_page: 379, label: "", caption: "Pappus' extension of Prop. 47 (p. 366)"}
+  - {entry: book-1-propositions, pdf_page: 380, label: "", caption: "Commentary on Prop. 47 (p. 367)"}
+  - {entry: book-1-propositions, pdf_page: 381, label: "", caption: "Commentary on Prop. 47; Proposition 48 (p. 368)"}
+  - {entry: book-1-propositions, pdf_page: 382, label: "", caption: "Commentary on Prop. 48 (p. 369)"}
+  - {entry: book-2-definitions, pdf_page: 384, label: "", caption: "Gnomon figures in the note on Definition 2 (p. 371)"}
+  - {entry: book-2-propositions, pdf_page: 388, label: "", caption: "Proposition 1 (p. 375)"}
+  - {entry: book-2-propositions, pdf_page: 390, label: "", caption: "Proposition 2 (p. 377)"}
+  - {entry: book-2-propositions, pdf_page: 391, label: "", caption: "Proposition 3 (p. 378)"}
+  - {entry: book-2-propositions, pdf_page: 392, label: "", caption: "Proposition 4 (p. 379)"}
+  - {entry: book-2-propositions, pdf_page: 395, label: "", caption: "Proposition 5 (p. 382)"}
+  - {entry: book-2-propositions, pdf_page: 396, label: "", caption: "Commentary on Prop. 5 (p. 383)"}
+  - {entry: book-2-propositions, pdf_page: 397, label: "", caption: "Commentary on Prop. 5 (p. 384)"}
+  - {entry: book-2-propositions, pdf_page: 398, label: "", caption: "Proposition 6 (p. 385)"}
+  - {entry: book-2-propositions, pdf_page: 399, label: "", caption: "Prop. 6 (p. 386)"}
+  - {entry: book-2-propositions, pdf_page: 400, label: "", caption: "Commentary on Prop. 6 (p. 387)"}
+  - {entry: book-2-propositions, pdf_page: 401, label: "", caption: "Proposition 7 (p. 388)"}
+  - {entry: book-2-propositions, pdf_page: 403, label: "", caption: "Proposition 8 (p. 390)"}
+  - {entry: book-2-propositions, pdf_page: 404, label: "", caption: "Commentary on Prop. 8 (p. 391)"}
+  - {entry: book-2-propositions, pdf_page: 405, label: "", caption: "Proposition 9 (p. 392)"}
+  - {entry: book-2-propositions, pdf_page: 407, label: "", caption: "Commentary on Prop. 9 (p. 394)"}
+  - {entry: book-2-propositions, pdf_page: 408, label: "", caption: "Proposition 10 (p. 395)"}
+  - {entry: book-2-propositions, pdf_page: 410, label: "", caption: "Commentary on Prop. 10 (p. 397)"}
+  - {entry: book-2-propositions, pdf_page: 411, label: "", caption: "Commentary on Prop. 10 (p. 398)"}
+  - {entry: book-2-propositions, pdf_page: 413, label: "", caption: "Commentary on Prop. 10 (p. 400)"}
+  - {entry: book-2-propositions, pdf_page: 414, label: "", caption: "Commentary on Prop. 10 (p. 401)"}
+  - {entry: book-2-propositions, pdf_page: 415, label: "", caption: "Proposition 11 (p. 402)"}
+  - {entry: book-2-propositions, pdf_page: 417, label: "", caption: "Proposition 12 (p. 404)"}
+  - {entry: book-2-propositions, pdf_page: 418, label: "", caption: "Commentary on Prop. 12 (p. 405)"}
+  - {entry: book-2-propositions, pdf_page: 419, label: "", caption: "Proposition 13 (p. 406)"}
+  - {entry: book-2-propositions, pdf_page: 420, label: "", caption: "Commentary on Prop. 13 (p. 407)"}
+  - {entry: book-2-propositions, pdf_page: 421, label: "", caption: "Commentary on Prop. 13 (p. 408)"}
+  - {entry: book-2-propositions, pdf_page: 422, label: "", caption: "Proposition 14 (p. 409)"}
+scan_problems:
+  - {pdf_page: 1, problem: "Modern digitizer's cover ('Introduction and Books 1,2'), not part of the book. PDF 2 is the inside of the binding, with a tab."}
+  - {pdf_page: 3, problem: "Front matter is scanned out of order: title page (PDF 3) before the half-title (PDF 4); then the publisher's imprint page (PDF 5), the frontispiece plate (PDF 6), Contents pp. ix-x (PDF 7-8), an errata slip (PDF 9), and only then the Preface pp. v-viii (PDF 10-13). The leaves PDF 3-6 carry no numbers and, because of the disorder, cannot be given inferred numbers; they are in no page-map segment. The verso of the title page (normally p. iv) seems to be missing, or it is PDF 5."}
+  - {pdf_page: 7, problem: "Contents p. ix: the Book II entries (Definitions, Note on geometrical algebra, Propositions) are printed in full, but their dotted leaders break off and no page numbers follow; the page below them is blank, not cut off. They were taken from the text (370, 372, 375). The digitizer drew blue hyperlink underlines over the entries on PDF 7-8."}
+  - {pdf_page: 8, problem: "Contents p. x lists Volumes II and III, which are not in this scan."}
+  - {pdf_page: 9, problem: "Inserted errata slip for all three volumes (Vol. I corrections for pp. 19, 105, 106, 182, 415). Unnumbered and not part of any entry; the OCR is poor."}
+  - {pdf_page: 165, problem: "Blank page (p. 152), the verso before Book I."}
+  - {pdf_page: 295, problem: "Pen marks over the text below the figure (p. 282, I. 17): 'ABC, BCA' and 'also less than' are partly covered, but they can be read from context."}
+  - {pdf_page: 14, problem: "Stanford library stamps overprint the margins of some pages (PDF 3, 6, 14, 114); the text is unaffected."}
+  - {pdf_page: 438, problem: "Library 'Date due' leaf (Stanford University Libraries), not part of the book; PDF 439 is the back cover."}
+uncertain:
+  - {pdf_page: 254, what: "The figure list for the Notes on Definitions and for the propositions of Books I and II (PDF 168-423) was made from contact sheets. Almost every page there has unlabelled geometric diagrams, and a few small figures may be missed or miscounted. The figures job should check the pages either side of each listed one. The captions give the proposition from the page's position, not from a printed caption: Euclid's figures have no labels or captions."}
+  - {pdf_page: 201, what: "Whether the small mark on p. 188 is a figure (angle-less figure, Def. 19-22 note) or a printer's ornament was not checked on the page image."}
+  - {pdf_page: 224, what: "Figures on PDF 224 and 225 (notes on Postulate 5) were seen only on the contact sheet."}
+  - {pdf_page: 9, what: "Errata slip: not entered as an entry; a later job may want its Vol. I corrections (p. 19 line 17, p. 105 line 10, p. 106 line 1, p. 182 line 21, p. 415) applied or noted."}
+  - {pdf_page: 166, what: "Book I and Book II are divided into chapters from the contents' sub-entries. Pages 155 (PDF 168) and 372 (PDF 385) are each shared by two entries, with the cut partway down the page. Another reading would make each Book one chapter (Book I would then be 217 pages)."}
+  - {pdf_page: 127, what: "Chapter IX has no title of its own in the heading or the contents. 'Chapter IX' is used as its title; '§ 1. On the nature of elements' is its first section, not its title."}
+summary: "Volume I (Introduction and Books I, II) of Heath's 1908 translation of Euclid's Elements with commentary (Cambridge University Press): preface, nine introductory chapters, Books I and II (each a part, with definitions, notes and propositions as chapters) and the Greek and English indexes. That is 21 entries: 3 parts, 15 chapters, a front-matter preface and 2 index appendices. The Google/Stanford scan is complete for pp. 1-424 (PDF page = printed + 13), with no missing pages. The front matter is scanned out of order, Book II's page numbers are cut off the contents, and the digitizer's hyperlink marks appear on the contents and indexes."
