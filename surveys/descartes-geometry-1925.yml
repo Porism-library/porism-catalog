@@ -1,0 +1,212 @@
+book_id: descartes-geometry-1925
+surveyed: '2026-12-29T11:38:21Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.16
+  tokens:
+  minutes: 8.3
+scan:
+  provider: internet-archive
+  provider_id: geometryofrenede0000davi_t0j4
+  file: geometryofrenede0000davi_t0j4.pdf
+  sha256: 0279f877a4243586e7294bfd034dc4649b9ff76e19550bb1c1f81adf83de5060
+  bytes: 10429983
+  url: https://archive.org/download/geometryofrenede0000davi_t0j4/geometryofrenede0000davi_t0j4.pdf
+ocr:
+  prose_pages: 249
+  median_prose_confidence: 85.3
+  weak_pages:
+    - 19
+    - 21
+    - 41
+    - 42
+    - 75
+    - 76
+    - 83
+    - 96
+    - 99
+    - 119
+    - 128
+    - 131
+    - 155
+    - 203
+    - 207
+    - 208
+    - 211
+    - 259
+    - 267
+checks:
+  facts:
+    page_numbers_found: 236 of 254
+    page_numbers_not_found:
+      - 17
+      - 18
+      - 23
+      - 26
+      - 28
+      - 30
+      - 34
+      - 58
+      - 60
+      - 61
+      - 66
+      - 74
+      - 97
+      - 143
+      - 172
+      - 173
+      - 194
+      - 266
+    conventions: 7
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: "no"
+    entries: 6
+    figures: 50
+    uncertain: 5
+  warnings:
+    - 'contents[1] (ch1): its title is not found near the top of PDF page 23 in the OCR text (match 0.07); check the start page'
+    - 'contents[2] (ch2): its title is not found near the top of PDF page 61 in the OCR text (match 0.15); check the start page'
+    - 'contents[3] (ch3): its title is not found near the top of PDF page 173 in the OCR text (match 0.19); check the start page'
+    - PDF pages 14-22 between preface and ch1 belong to no entry
+    - PDF pages 60-60 between ch1 and ch2 belong to no entry
+    - PDF pages 172-172 between ch2 and ch3 belong to no entry
+    - PDF pages 266-266 between privilege and index belong to no entry
+    - 'html_chunking level 1 differs from what the entry lengths suggest (2); check the reason: three Books of 37-111 pages whose English text has no section headings at all, so no division below the Book exists to make pages from'
+pdf_pages: 274
+title_page: 9
+contents_pages: [14, 15, 16, 17, 18, 19, 20, 21]
+page_map:
+  # PDF 1 and 274 are the library binding; 2-7 are endpapers and library leaves; PDF 8 is the
+  # frontispiece plate (no number); PDF 22 is a blank verso after the contents (no number);
+  # PDF 269-273 are blank endpapers and the library card pocket.
+  - {pdf_first: 9, pdf_last: 13, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 14, pdf_last: 21, printed_first: "vi", style: roman}
+  - {pdf_first: 23, pdf_last: 268, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "[v]"
+    pdf_pages: "13"
+    note: "One page, no folio printed. The bilingual table of contents (English on vi, viii, x, xii; the 1637 French table in facsimile on vii, ix, xi, xiii) follows on PDF 14-21 and is not an entry; it cites the 1637 page numbers (297-413), not this edition's."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Problems the construction of which requires only straight lines and circles"
+    pages: "1-37"
+    pdf_pages: "23-59"
+    note: "PDF 23 (p. 1) is the divisional title 'BOOK FIRST'; the English heading ('The Geometry of René Descartes / Book I') is on PDF 24 (p. 2), the facsimile 'La Geometrie. Livre premier.' (1637 p. 297) on PDF 25 (p. 3). English translation and the 1637 facsimile alternate roughly page for page (facsimile pages carry the 1637 number at the head and the new folio at the foot). PDF 60 (p. 38) is blank and ends the Book."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "On the nature of curved lines"
+    pages: "39-149"
+    pdf_pages: "61-171"
+    note: "PDF 61 (p. 39) is the divisional title 'BOOK SECOND'; English heading 'Geometry / Book II' on PDF 62 (p. 40); facsimile 'Livre second' (1637 p. 315) on PDF 63. PDF 172 (p. 150) is blank."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "On the construction of solid and supersolid problems"
+    pages: "151-241"
+    pdf_pages: "173-263"
+    note: "PDF 173 (p. 151) is the divisional title 'BOOK THIRD'; English heading 'Geometry / Book III' on PDF 174 (p. 152); facsimile 'Livre troisiesme' (1637 p. 369) on PDF 175. The English ends '[The End]' on PDF 262 (p. 240); the facsimile ends 'FIN.' on PDF 263 (p. 241, 1637 p. 413). The English contents (PDF 18) says 'Solid or Supersolid'; the heading on PDF 174 says 'Solid and Supersolid', used here."
+  - id: privilege
+    kind: appendix
+    title: "Privilege"
+    pages: "242-243"
+    pdf_pages: "264-265"
+    note: "No heading printed: the royal privilege of 1637, in facsimile (French, PDF 264) and in translation (PDF 265, beginning 'By the grace and privilege'). Title supplied. PDF 266 (p. 244) is blank."
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "245-246"
+    pdf_pages: "267-268"
+    note: "Two-column index; refers to the folios of this edition, not the 1637 numbers."
+notation:
+  - "The volume is bilingual: the Smith-Latham English translation, with the translators' footnotes, alternates with a facsimile of the 1637 French first edition. Facsimile pages print the 1637 page number (297-413) at the head and this edition's folio at the foot. The translators refer to the original by its 1637 page ('See original, page 299, line 9', PDF 27); the index uses this edition's folios."
+  - "The English text has no section headings. The section titles exist only as marginal notes in the facsimile (and as the lines of the table of contents, which cite 1637 pages). No numbered sections, articles or equations."
+  - "Translators' footnotes are marked by superscript bracketed numerals, [1], [2], ..., numbered continuously through the whole volume, never restarting: Book I begins at [1] (PDF 24) and ends with [58] (PDF 59); Book II begins at [59] (PDF 62); Book III runs on (e.g. [179]-[180] on PDF 177, [234]-[235] on PDF 230)."
+  - "English mathematics: geometric points and the segments named by them are upright roman capitals (BD, GH, IC = IP, PDF 27, 257); lengths and unknowns are italic lowercase (a, b, x, y, z). Some translators' notes also name points with italic lowercase letters distinct from the capitals of the same letter (footnote [235], PDF 230: mk, Ak, gk beside GK, figure labels k beside K); case carries meaning there and K/k, M/m, G/g must be kept apart. Equality is '=', minus a long dash. Descartes's habit of writing aa beside a^2, aabb, etc. is kept as printed (footnote [4], PDF 27)."
+  - "Radicals in the English are ordinary vinculum radicals, with an index for higher roots (\\sqrt[3]{a^3-b^3+ab^2}, PDF 27). Descartes's own cube-root notation, quoted in footnotes, is a radical over 'C.' (\\sqrt{C.\\,a^3-b^3+abb}, PDF 27, footnote [5])."
+  - "Facsimile (1637) conventions, if the facsimile text is ever transcribed: Descartes's equality sign is a reversed-ae/infinity-like sign (PDF 33); minus is a short double dash '--' (PDF 33, 255); exponents may be set as small figures over or after the letter (z with 3 over it, PDF 33; x^6, PDF 259); asterisks stand in the place of missing terms of an equation (x^6 * * * * ..., PDF 259); long s, the ct and st ligatures, u/v and i/j interchange, and old-style figures throughout."
+  - "Language: English of 1925, American spelling ('center'); 'coördinates' with diaeresis (index, PDF 267). Translators' notes quote Latin and French; book titles in italics."
+  - "Figures are unnumbered and uncaptioned; text refers to them by their lettered points ('the figure', 'the line AB')."
+conventions:
+  - {glyphs: "u / n (English italic)", rule: "italic u is open at the top with a short tail at the foot of its right stroke; italic n is open at the bottom with an arch at the top. Both occur in the same formulas in Book III (p\\sqrt{u} over n^2). The English prints u where the facsimile has v in the same quantity; transcribe what the English prints.", latex: 'u, n', reference_pdf_pages: [245, 257], settled: true, crops: [{pdf_page: 257, box: [405, 298, 90, 52], shows: '+\frac{p\sqrt{u}}{n^2}'}, {pdf_page: 245, box: [235, 240, 150, 58], shows: '\sqrt{\frac{t}{\sqrt{u}}+\dots}\ \dots\ \text{by } n'}]}
+  - {glyphs: "Cartesian equality sign (facsimile)", rule: "In the 1637 facsimile equality is a sign like an infinity sign open on the left (reversed ae ligature), not '='. Write it as \\propto unless the book defines a macro for it; the English translation uses '='.", latex: '\propto', reference_pdf_pages: [33, 259], settled: true, crops: [{pdf_page: 33, box: [100, 400, 220, 50], shows: 'z \propto b'}]}
+  - {glyphs: "facsimile minus '--' and plus", rule: "In the facsimile minus is two short dashes '--' set close together; plus is an ordinary cross. Transcribe '--' as a minus sign.", latex: '-, +', reference_pdf_pages: [33, 255], settled: true, crops: [{pdf_page: 255, box: [470, 914, 170, 32], shows: '+\ \&\ -'}]}
+  - {glyphs: "asterisk for a missing term (facsimile)", rule: "Descartes writes * in the place of each missing power of an equation; keep the asterisks.", latex: '*', reference_pdf_pages: [259], settled: true, crops: [{pdf_page: 259, box: [100, 874, 110, 30], shows: 'x^6 * * * *'}]}
+  - {glyphs: "Descartes's cube root sqrt C.", rule: "A radical sign over 'C.' followed by the radicand means cube root (Descartes's notation, quoted in the translators' notes). Keep as printed, not as \\sqrt[3].", latex: '\sqrt{C.\,a^3-b^3+abb}', reference_pdf_pages: [27], settled: true, crops: [{pdf_page: 27, box: [50, 940, 500, 45], shows: '\sqrt{C.\,a^3 - b^3 + abb}'}]}
+  - {glyphs: "old-style 5 / long s (facsimile)", rule: "In the 1637 facsimile the old-style figure 5 has a descender and looks like an italic long s; read it as 5 in coefficients and exponents (15 aay^4, y^5, x^5 on PDF 259), as long s only inside words.", latex: '5', reference_pdf_pages: [259], settled: true, crops: [{pdf_page: 259, box: [100, 870, 620, 110], shows: 'y^6 - 6ay^5 + 15aay^4 - 20a^3y^3 + 15a^4yy'}]}
+  - {glyphs: "z / old-style 3 (facsimile)", rule: "The facsimile italic z is a tailed z shaped like a 3 (or yogh), and old-style 3 also descends (3a, PDF 259; small exponent figures 3 over z, PDF 33). A letter in an unknown is z; a figure in a coefficient or exponent is 3.", latex: 'z, 3', reference_pdf_pages: [33, 259], settled: true, crops: [{pdf_page: 33, box: [100, 400, 220, 50], shows: 'z \propto b'}]}
+html_chunking: {level: 1, section_list: "no", reason: "three Books of 37-111 pages whose English text has no section headings at all, so no division below the Book exists to make pages from"}
+figures:
+  - {entry: preface, pdf_page: 8, label: "", caption: "Frontispiece: engraved portrait of Descartes, lettered 'Ren. Cartesius' (plate facing the title page; belongs to the front matter, not to the preface)"}
+  - {entry: ch1, pdf_page: 26, label: "", caption: "Facsimile p. 298: two figures, multiplication by similar triangles (A, B, C, D, E) and square root by a semicircle (F, G, H, I, K)"}
+  - {entry: ch1, pdf_page: 34, label: "", caption: "Facsimile p. 302: circle with right triangle NLM, construction of the root of z^2 = az + bb"}
+  - {entry: ch1, pdf_page: 37, label: "", caption: "Facsimile p. 303: circle and lines NL, LM, MQR for z^2 = az - bb"}
+  - {entry: ch1, pdf_page: 49, label: "", caption: "Facsimile p. 309: Pappus problem, given lines AB, AD, EF, GH and point C"}
+  - {entry: ch1, pdf_page: 53, label: "", caption: "Facsimile p. 311: Pappus problem figure repeated"}
+  - {entry: ch1, pdf_page: 55, label: "", caption: "Small figure in a translators' footnote (English p. 33)"}
+  - {entry: ch2, pdf_page: 68, label: "", caption: "Facsimile p. 318: Descartes's instrument of sliding rulers on axis YZ (mean proportionals)"}
+  - {entry: ch2, pdf_page: 72, label: "", caption: "Facsimile p. 320: curve EC described by ruler GL and figure CNK"}
+  - {entry: ch2, pdf_page: 75, label: "", caption: "Facsimile p. 321: same construction repeated"}
+  - {entry: ch2, pdf_page: 77, label: "", caption: "Two small figures in a translators' footnote (English p. 55)"}
+  - {entry: ch2, pdf_page: 83, label: "", caption: "Facsimile p. 325: Pappus problem in four lines with conic through C"}
+  - {entry: ch2, pdf_page: 87, label: "", caption: "Facsimile p. 327: Pappus problem figure"}
+  - {entry: ch2, pdf_page: 91, label: "", caption: "Facsimile p. 329: Pappus problem figure"}
+  - {entry: ch2, pdf_page: 95, label: "", caption: "Facsimile p. 331: Pappus problem figure (hyperbola case)"}
+  - {entry: ch2, pdf_page: 100, label: "", caption: "Facsimile p. 334: Pappus problem figure (circle case)"}
+  - {entry: ch2, pdf_page: 104, label: "", caption: "Facsimile p. 336: five-line problem, parallels and parabola"}
+  - {entry: ch2, pdf_page: 108, label: "", caption: "Facsimile p. 338: five-line problem figure repeated"}
+  - {entry: ch2, pdf_page: 116, label: "", caption: "Facsimile p. 342: normal to a curve, points C, P, A, F (marginal figure)"}
+  - {entry: ch2, pdf_page: 119, label: "", caption: "Facsimile p. 343: two figures, ellipse and parabola, normals"}
+  - {entry: ch2, pdf_page: 120, label: "", caption: "Facsimile p. 344: oval of the second class, normal"}
+  - {entry: ch2, pdf_page: 124, label: "", caption: "Facsimile p. 346: circle cutting the curve at C and E"}
+  - {entry: ch2, pdf_page: 127, label: "", caption: "Facsimile p. 347: figure with semicircle and lines"}
+  - {entry: ch2, pdf_page: 131, label: "", caption: "Facsimile p. 349: oval with points K, L, F, G, A"}
+  - {entry: ch2, pdf_page: 132, label: "", caption: "Facsimile p. 350: normal construction, points P, A, M, F"}
+  - {entry: ch2, pdf_page: 134, label: "", caption: "Two small figures in a translators' footnote (English p. 112)"}
+  - {entry: ch2, pdf_page: 135, label: "", caption: "Facsimile p. 351: conchoid and its normal"}
+  - {entry: ch2, pdf_page: 136, label: "", caption: "Facsimile p. 352: first oval, construction with circles"}
+  - {entry: ch2, pdf_page: 140, label: "", caption: "Facsimile p. 354: ovals of the second to fourth classes"}
+  - {entry: ch2, pdf_page: 143, label: "", caption: "Facsimile p. 355: two figures of ovals described with circles"}
+  - {entry: ch2, pdf_page: 144, label: "", caption: "Facsimile p. 356: oval described with a string and a hand holding a pencil"}
+  - {entry: ch2, pdf_page: 148, label: "", caption: "Facsimile p. 358: reflection and refraction by the ovals"}
+  - {entry: ch2, pdf_page: 152, label: "", caption: "Facsimile p. 360: normal to the oval, points C, P, M, Q"}
+  - {entry: ch2, pdf_page: 159, label: "", caption: "Facsimile p. 363: lens (two surfaces) focusing rays"}
+  - {entry: ch2, pdf_page: 160, label: "", caption: "Facsimile p. 364: lens figure"}
+  - {entry: ch2, pdf_page: 164, label: "", caption: "Facsimile p. 366: lens of given convexity ratio"}
+  - {entry: ch3, pdf_page: 176, label: "", caption: "Facsimile p. 370: the instrument XYZ for mean proportionals, repeated"}
+  - {entry: ch3, pdf_page: 211, label: "", caption: "Facsimile p. 387: Pappus's problem of the inserted line (square ABCD, points N, E, F)"}
+  - {entry: ch3, pdf_page: 216, label: "", caption: "Facsimile p. 390: parabola and circle, construction of solid problems"}
+  - {entry: ch3, pdf_page: 219, label: "", caption: "Facsimile p. 391: parabola and circle"}
+  - {entry: ch3, pdf_page: 220, label: "", caption: "Facsimile p. 392: two figures, auxiliary circles"}
+  - {entry: ch3, pdf_page: 224, label: "", caption: "Facsimile p. 394: parabola and circle with points H, A, K, E"}
+  - {entry: ch3, pdf_page: 227, label: "", caption: "Facsimile p. 395: two mean proportionals by parabola and circle"}
+  - {entry: ch3, pdf_page: 228, label: "", caption: "Facsimile p. 396: two figures, trisection of an angle"}
+  - {entry: ch3, pdf_page: 230, label: "", caption: "Small figure in a translators' footnote (English p. 208): circle with points A, G, M, K, k, E, B, F, N, L"}
+  - {entry: ch3, pdf_page: 235, label: "", caption: "Facsimile p. 399: two figures, circle and parabola construction (roots of cubic equations)"}
+  - {entry: ch3, pdf_page: 244, label: "", caption: "Facsimile p. 404: parabola moved along BK with ruler, curve of the second class"}
+  - {entry: ch3, pdf_page: 248, label: "", caption: "Facsimile p. 406: curve ACN, sixth-degree construction"}
+  - {entry: ch3, pdf_page: 252, label: "", caption: "Facsimile p. 408: same construction"}
+  - {entry: ch3, pdf_page: 256, label: "", caption: "Facsimile p. 410: same construction"}
+scan_problems:
+  - {pdf_page: 1, problem: "Binding cover (also PDF 274); PDF 2-7 are endpapers and library leaves with a library label; PDF 269-273 blank endpapers and card pocket. Not part of the book."}
+  - {pdf_page: 9, problem: "Library accession stamp and pencilled shelf mark on the title page."}
+  - {pdf_page: 14, problem: "The English contents prints '293' for the second item; the facsimile table (PDF 15) and the text give 298. A misprint in the book, not the scan."}
+  - {pdf_page: 22, problem: "Blank verso (would be xiv), unnumbered; also blank pages PDF 60 (p. 38), 172 (p. 150), 266 (p. 244), carrying no folio."}
+  - {pdf_page: 25, problem: "Handwritten ownership inscription 'Des minimes de Paris' above 'LA GEOMETRIE' on the facsimile title of Book I (1637 p. 297), reproduced from the copy photographed. Not printed text; do not transcribe it as such."}
+  - {pdf_page: 255, problem: "The text layer of facsimile pages is poor (17th-century type, long s, dense formulas); use the page images, not original.txt, for the facsimile."}
+uncertain:
+  - {pdf_page: 264, what: "The privilege (PDF 264-265) has no heading or contents line; entered as an appendix with a supplied title. It could instead be read as the end of Book III."}
+  - {pdf_page: 25, what: "Whether the facsimile pages are to be transcribed or shown as page images is not decided here; the ranges of ch1-ch3 include both facsimile and translation pages, interleaved."}
+  - {pdf_page: 27, what: "No Greek letters were seen on the pages opened or on the contact sheets, so no Latin/Greek look-alike pairs are listed; the text could not be searched for Greek exhaustively."}
+  - {pdf_page: 33, what: "The LaTeX for Descartes's equality sign (\\propto here) is a choice of rendering; a maintainer may prefer a dedicated macro."}
+  - {pdf_page: 9, what: "Front-matter numbering i-v inferred by counting back from the printed vi on PDF 14 (title page = i); PDF 11 is a fly-title, not a half-title before the title."}
+summary: "The 1925 Open Court edition of Descartes's La Géométrie, translated by David Eugene Smith and Marcia L. Latham, with a facsimile of the 1637 first edition interleaved page for page. Six entries: preface, the three Books, the 1637 privilege and the index. The scan is complete and in order (printed = PDF - 22 throughout the text), with binding and library leaves at both ends."
