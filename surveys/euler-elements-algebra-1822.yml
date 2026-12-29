@@ -1,0 +1,738 @@
+book_id: euler-elements-algebra-1822
+surveyed: '2026-12-29T15:44:22Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.65
+  tokens:
+  minutes: 11.0
+scan:
+  provider: internet-archive
+  provider_id: elementsofalgebr00euleuoft
+  file: elementsofalgebr00euleuoft.pdf
+  sha256: 52391d816f6d1edff7a9e0bd77864983fe2320f172bd31e3dc50e2b654b73dc7
+  bytes: 34727803
+  url: https://archive.org/download/elementsofalgebr00euleuoft/elementsofalgebr00euleuoft.pdf
+ocr:
+  prose_pages: 619
+  median_prose_confidence: 94.2
+  weak_pages:
+    - 561
+    - 562
+checks:
+  facts:
+    page_numbers_found: 549 of 624
+    page_numbers_not_found:
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 16
+      - 17
+      - 21
+      - 22
+      - 27
+      - 29
+      - 30
+      - 31
+      - 32
+      - 35
+      - 41
+      - 45
+      - 47
+      - 85
+      - 102
+      - 147
+      - 178
+      - 181
+      - 186
+      - 248
+      - 258
+      - 259
+      - 271
+      - 272
+      - 281
+      - 307
+      - 311
+      - 315
+      - 333
+      - 341
+      - 342
+    conventions: 9
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 97
+    figures: 3
+    uncertain: 6
+  warnings:
+    - 'contents[14] (s1-ch10): its title is not found near the top of PDF page 64 in the OCR text (match 0.47); check the start page'
+    - 'contents[19] (s1-ch15): its title is not found near the top of PDF page 80 in the OCR text (match 0.53); check the start page'
+    - 'contents[20] (s1-ch16): its title is not found near the top of PDF page 82 in the OCR text (match 0.45); check the start page'
+    - 'contents[25] (s1-ch21): its title is not found near the top of PDF page 97 in the OCR text (match 0.67); check the start page'
+    - 'contents[26] (s1-ch22): its title is not found near the top of PDF page 100 in the OCR text (match 0.61); check the start page'
+    - 'contents[27] (s1-ch23): its title is not found near the top of PDF page 103 in the OCR text (match 0.53); check the start page'
+    - 'contents[30] (s2-ch3): its title is not found near the top of PDF page 113 in the OCR text (match 0.45); check the start page'
+    - 'contents[32] (s2-ch5): its title is not found near the top of PDF page 122 in the OCR text (match 0.20); check the start page'
+    - 'contents[33] (s2-ch6): its title is not found near the top of PDF page 131 in the OCR text (match 0.46); check the start page'
+    - 'contents[36] (s2-ch9): its title is not found near the top of PDF page 141 in the OCR text (match 0.55); check the start page'
+    - 'contents[41] (s3-ch1): its title is not found near the top of PDF page 160 in the OCR text (match 0.44); check the start page'
+    - 'contents[50] (s3-ch10): its title is not found near the top of PDF page 193 in the OCR text (match 0.43); check the start page'
+    - 'contents[65] (s4-ch12): its title is not found near the top of PDF page 296 in the OCR text (match 0.46); check the start page'
+    - 'contents[68] (s4-ch15): its title is not found near the top of PDF page 316 in the OCR text (match 0.51); check the start page'
+    - 'contents[85] (p2-ch15): its title is not found near the top of PDF page 483 in the OCR text (match 0.42); check the start page'
+    - 'contents[88] (add-ch1): its title is not found near the top of PDF page 499 in the OCR text (match 0.59); check the start page'
+    - 'contents[89] (add-ch2): its title is not found near the top of PDF page 529 in the OCR text (match 0.52); check the start page'
+    - PDF pages 31-34 between advertisement-bernoulli and s1-ch1 belong to no entry
+pdf_pages: 632
+title_page: 5
+contents_pages: [31, 32, 33, 34]
+page_map:
+  # PDF 1 front cover, 2 blank, 3 Internet Archive leaf, 4 blank: no segment.
+  - {pdf_first: 5, pdf_last: 34, printed_first: "i", style: roman}
+  - {pdf_first: 35, pdf_last: 628, printed_first: "1", style: arabic}
+  # PDF 629-630 blank endleaves, 631 library pocket, 632 back cover: no segment.
+contents:
+  - id: advertisement
+    kind: front-matter
+    title: "Advertisement"
+    pages: "iii-vii"
+    pdf_pages: "7-11"
+    note: "By the translator John Hewlett, signed Hunter-street, March, 1822. p. iii carries no number (signature a 2); iv is the first printed number."
+  - id: memoir
+    kind: front-matter
+    title: "Memoir of the Life and Character of Euler, by the late Francis Horner, Esq. M.P."
+    pages: "viii-xxii"
+    pdf_pages: "12-26"
+  - id: advertisement-german-editors
+    kind: front-matter
+    title: "Advertisement by the Editors of the Original, in German"
+    pages: "xxiii-xxiv"
+    pdf_pages: "27-28"
+  - id: advertisement-bernoulli
+    kind: front-matter
+    title: "Advertisement by M. Bernoulli, the French Translator"
+    pages: "xxv-xxvi"
+    pdf_pages: "29-30"
+  - id: part-1
+    kind: part
+    number: "I"
+    title: "Containing the Analysis of Determinate Quantities"
+    pages: "1-298"
+    pdf_pages: "35-332"
+    note: "Heading on p. 1 under the half-title ELEMENTS OF ALGEBRA; Part I ends with END OF PART I. on p. 298. Part I is divided into four numbered Sections, each only a heading (no text of its own); chapter numbers restart in each Section."
+  - id: s1-ch1
+    kind: chapter
+    number: "I"
+    title: "Of Mathematics in general"
+    pages: "1-2"
+    pdf_pages: "35-36"
+    note: "Section I, Of the different Methods of calculating Simple Quantities, is only a heading, printed above this chapter. Articles are numbered straight through Part I (Art. 1 here to Art. 801)."
+  - id: s1-ch2
+    kind: chapter
+    number: "II"
+    title: "Explanation of the Signs + Plus and − Minus"
+    pages: "3-6"
+    pdf_pages: "37-40"
+  - id: s1-ch3
+    kind: chapter
+    number: "III"
+    title: "Of the Multiplication of Simple Quantities"
+    pages: "6-10"
+    pdf_pages: "40-44"
+  - id: s1-ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the nature of whole Numbers, or Integers, with respect to their Factors"
+    pages: "10-12"
+    pdf_pages: "44-46"
+  - id: s1-ch5
+    kind: chapter
+    number: "V"
+    title: "Of the Division of Simple Quantities"
+    pages: "13-15"
+    pdf_pages: "47-49"
+  - id: s1-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the Properties of Integers, with respect to their Divisors"
+    pages: "16-19"
+    pdf_pages: "50-53"
+  - id: s1-ch7
+    kind: chapter
+    number: "VII"
+    title: "Of Fractions in general"
+    pages: "20-23"
+    pdf_pages: "54-57"
+  - id: s1-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Of the Properties of Fractions"
+    pages: "24-27"
+    pdf_pages: "58-61"
+  - id: s1-ch9
+    kind: chapter
+    number: "IX"
+    title: "Of the Addition and Subtraction of Fractions"
+    pages: "27-30"
+    pdf_pages: "61-64"
+  - id: s1-ch10
+    kind: chapter
+    number: "X"
+    title: "Of the Multiplication and Division of Fractions"
+    pages: "30-35"
+    pdf_pages: "64-69"
+  - id: s1-ch11
+    kind: chapter
+    number: "XI"
+    title: "Of Square Numbers"
+    pages: "36-38"
+    pdf_pages: "70-72"
+  - id: s1-ch12
+    kind: chapter
+    number: "XII"
+    title: "Of Square Roots, and of Irrational Numbers resulting from them"
+    pages: "38-42"
+    pdf_pages: "72-76"
+  - id: s1-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Of Impossible, or Imaginary Quantities, which arise from the same source"
+    pages: "42-44"
+    pdf_pages: "76-78"
+  - id: s1-ch14
+    kind: chapter
+    number: "XIV"
+    title: "Of Cubic Numbers"
+    pages: "45-46"
+    pdf_pages: "79-80"
+  - id: s1-ch15
+    kind: chapter
+    number: "XV"
+    title: "Of Cube Roots, and of Irrational Numbers resulting from them"
+    pages: "46-48"
+    pdf_pages: "80-82"
+  - id: s1-ch16
+    kind: chapter
+    number: "XVI"
+    title: "Of Powers in general"
+    pages: "48-52"
+    pdf_pages: "82-86"
+  - id: s1-ch17
+    kind: chapter
+    number: "XVII"
+    title: "Of the Calculation of Powers"
+    pages: "52-54"
+    pdf_pages: "86-88"
+  - id: s1-ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Of Roots with relation to Powers in general"
+    pages: "54-55"
+    pdf_pages: "88-89"
+  - id: s1-ch19
+    kind: chapter
+    number: "XIX"
+    title: "Of the Method of representing Irrational Numbers by Fractional Exponents"
+    pages: "56-60"
+    pdf_pages: "90-94"
+  - id: s1-ch20
+    kind: chapter
+    number: "XX"
+    title: "Of the different Methods of Calculation, and of their mutual Connexion"
+    pages: "60-63"
+    pdf_pages: "94-97"
+  - id: s1-ch21
+    kind: chapter
+    number: "XXI"
+    title: "Of Logarithms in general"
+    pages: "63-66"
+    pdf_pages: "97-100"
+  - id: s1-ch22
+    kind: chapter
+    number: "XXII"
+    title: "Of the Logarithmic Tables now in use"
+    pages: "66-69"
+    pdf_pages: "100-103"
+  - id: s1-ch23
+    kind: chapter
+    number: "XXIII"
+    title: "Of the Method of expressing Logarithms"
+    pages: "69-75"
+    pdf_pages: "103-109"
+  - id: s2-ch1
+    kind: chapter
+    number: "I"
+    title: "Of the Addition of Compound Quantities"
+    pages: "76-78"
+    pdf_pages: "110-112"
+    note: "Section II, Of the different Methods of calculating Compound Quantities, is only a heading, printed above this chapter at the top of p. 76."
+  - id: s2-ch2
+    kind: chapter
+    number: "II"
+    title: "Of the Subtraction of Compound Quantities"
+    pages: "78-79"
+    pdf_pages: "112-113"
+  - id: s2-ch3
+    kind: chapter
+    number: "III"
+    title: "Of the Multiplication of Compound Quantities"
+    pages: "79-84"
+    pdf_pages: "113-118"
+  - id: s2-ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the Division of Compound Quantities"
+    pages: "84-88"
+    pdf_pages: "118-122"
+  - id: s2-ch5
+    kind: chapter
+    number: "V"
+    title: "Of the Resolution of Fractions into Infinite Series"
+    pages: "88-97"
+    pdf_pages: "122-131"
+  - id: s2-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the Squares of Compound Quantities"
+    pages: "97-100"
+    pdf_pages: "131-134"
+  - id: s2-ch7
+    kind: chapter
+    number: "VII"
+    title: "Of the Extraction of Roots applied to Compound Quantities"
+    pages: "100-104"
+    pdf_pages: "134-138"
+  - id: s2-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Of the Calculation of Irrational Quantities"
+    pages: "104-107"
+    pdf_pages: "138-141"
+  - id: s2-ch9
+    kind: chapter
+    number: "IX"
+    title: "Of Cubes, and of the Extraction of Cube Roots"
+    pages: "107-109"
+    pdf_pages: "141-143"
+  - id: s2-ch10
+    kind: chapter
+    number: "X"
+    title: "Of the higher Powers of Compound Quantities"
+    pages: "110-115"
+    pdf_pages: "144-149"
+  - id: s2-ch11
+    kind: chapter
+    number: "XI"
+    title: "Of the Transposition of the Letters, on which the demonstration of the preceding Rule is founded"
+    pages: "115-120"
+    pdf_pages: "149-154"
+  - id: s2-ch12
+    kind: chapter
+    number: "XII"
+    title: "Of the Expression of Irrational Powers by Infinite Series"
+    pages: "120-122"
+    pdf_pages: "154-156"
+  - id: s2-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Of the Resolution of Negative Powers"
+    pages: "123-126"
+    pdf_pages: "157-160"
+  - id: s3-ch1
+    kind: chapter
+    number: "I"
+    title: "Of Arithmetical Ratio, or of the Difference between two Numbers"
+    pages: "126-128"
+    pdf_pages: "160-162"
+    note: "Section III, Of Ratios and Proportions, is only a heading, printed above this chapter in the lower half of p. 126."
+  - id: s3-ch2
+    kind: chapter
+    number: "II"
+    title: "Of Arithmetical Proportion"
+    pages: "129-131"
+    pdf_pages: "163-165"
+  - id: s3-ch3
+    kind: chapter
+    number: "III"
+    title: "Of Arithmetical Progressions"
+    pages: "131-134"
+    pdf_pages: "165-168"
+  - id: s3-ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the Summation of Arithmetical Progressions"
+    pages: "135-139"
+    pdf_pages: "169-173"
+  - id: s3-ch5
+    kind: chapter
+    number: "V"
+    title: "Of Figurate, or Polygonal Numbers"
+    pages: "139-145"
+    pdf_pages: "173-179"
+  - id: s3-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of Geometrical Ratio"
+    pages: "146-148"
+    pdf_pages: "180-182"
+  - id: s3-ch7
+    kind: chapter
+    number: "VII"
+    title: "Of the greatest Common Divisor of two given Numbers"
+    pages: "148-151"
+    pdf_pages: "182-185"
+  - id: s3-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Of Geometrical Proportions"
+    pages: "152-155"
+    pdf_pages: "186-189"
+  - id: s3-ch9
+    kind: chapter
+    number: "IX"
+    title: "Observations on the Rules of Proportion and their Utility"
+    pages: "155-159"
+    pdf_pages: "189-193"
+  - id: s3-ch10
+    kind: chapter
+    number: "X"
+    title: "Of Compound Relations"
+    pages: "159-164"
+    pdf_pages: "193-198"
+  - id: s3-ch11
+    kind: chapter
+    number: "XI"
+    title: "Of Geometrical Progressions"
+    pages: "164-170"
+    pdf_pages: "198-204"
+  - id: s3-ch12
+    kind: chapter
+    number: "XII"
+    title: "Of Infinite Decimal Fractions"
+    pages: "171-176"
+    pdf_pages: "205-210"
+  - id: s3-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Of the Calculation of Interest"
+    pages: "177-185"
+    pdf_pages: "211-219"
+  - id: s4-ch1
+    kind: chapter
+    number: "I"
+    title: "Of the Solution of Problems in general"
+    pages: "186-189"
+    pdf_pages: "220-223"
+    note: "Section IV, Of Algebraic Equations, and of the Resolution of those Equations, is only a heading, printed above this chapter at the top of p. 186."
+  - id: s4-ch2
+    kind: chapter
+    number: "II"
+    title: "Of the Resolution of Simple Equations, or Equations of the First Degree"
+    pages: "189-194"
+    pdf_pages: "223-228"
+  - id: s4-ch3
+    kind: chapter
+    number: "III"
+    title: "Of the Solution of Questions relating to the preceding Chapter"
+    pages: "194-206"
+    pdf_pages: "228-240"
+  - id: s4-ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the Resolution of two or more Equations of the First Degree"
+    pages: "206-216"
+    pdf_pages: "240-250"
+  - id: s4-ch5
+    kind: chapter
+    number: "V"
+    title: "Of the Resolution of Pure Quadratic Equations"
+    pages: "216-222"
+    pdf_pages: "250-256"
+  - id: s4-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the Resolution of Mixt Equations of the Second Degree"
+    pages: "222-229"
+    pdf_pages: "256-263"
+  - id: s4-ch7
+    kind: chapter
+    number: "VII"
+    title: "Of the Extraction of the Roots of Polygonal Numbers"
+    pages: "230-234"
+    pdf_pages: "264-268"
+  - id: s4-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Of the Extraction of the Square Roots of Binomials"
+    pages: "234-243"
+    pdf_pages: "268-277"
+  - id: s4-ch9
+    kind: chapter
+    number: "IX"
+    title: "Of the Nature of Equations of the Second Degree"
+    pages: "244-248"
+    pdf_pages: "278-282"
+    note: "The contents gives p. 241; the heading is at the top of p. 244 (PDF 278)."
+  - id: s4-ch10
+    kind: chapter
+    number: "X"
+    title: "Of Pure Equations of the Third Degree"
+    pages: "248-252"
+    pdf_pages: "282-286"
+  - id: s4-ch11
+    kind: chapter
+    number: "XI"
+    title: "Of the Resolution of Complete Equations of the Third Degree"
+    pages: "253-262"
+    pdf_pages: "287-296"
+  - id: s4-ch12
+    kind: chapter
+    number: "XII"
+    title: "Of the Rule of Cardan, or of Scipio Ferreo"
+    pages: "262-271"
+    pdf_pages: "296-305"
+  - id: s4-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Of the Resolution of Equations of the Fourth Degree"
+    pages: "272-278"
+    pdf_pages: "306-312"
+  - id: s4-ch14
+    kind: chapter
+    number: "XIV"
+    title: "Of the Rule of Bombelli for reducing the Resolution of Equations of the Fourth Degree to that of Equations of the Third Degree"
+    pages: "278-282"
+    pdf_pages: "312-316"
+  - id: s4-ch15
+    kind: chapter
+    number: "XV"
+    title: "Of a new Method of resolving Equations of the Fourth Degree"
+    pages: "282-288"
+    pdf_pages: "316-322"
+  - id: s4-ch16
+    kind: chapter
+    number: "XVI"
+    title: "Of the Resolution of Equations by Approximation"
+    pages: "289-298"
+    pdf_pages: "323-332"
+    note: "Ends with Questions for Practice and END OF PART I. on p. 298."
+  - id: part-2
+    kind: part
+    number: "II"
+    title: "Containing the Analysis of Indeterminate Quantities"
+    pages: "299-462"
+    pdf_pages: "333-496"
+    note: "Heading on p. 299 under the half-title ELEMENTS OF ALGEBRA. Articles restart at Art. 1 and run straight through Part II (to Art. 250)."
+  - id: p2-ch1
+    kind: chapter
+    number: "I"
+    title: "Of the Resolution of Equations of the First Degree, which contain more than one unknown Quantity"
+    pages: "299-312"
+    pdf_pages: "333-346"
+  - id: p2-ch2
+    kind: chapter
+    number: "II"
+    title: "Of the Rule which is called Regula Cœci, for determining, by means of two Equations, three or more Unknown Quantities"
+    pages: "312-317"
+    pdf_pages: "346-351"
+  - id: p2-ch3
+    kind: chapter
+    number: "III"
+    title: "Of Compound Indeterminate Equations, in which one of the Unknown Quantities does not exceed the First Degree"
+    pages: "317-321"
+    pdf_pages: "351-355"
+  - id: p2-ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the Method of rendering Surd Quantities of the form √(a + bx + cx²) Rational"
+    pages: "322-335"
+    pdf_pages: "356-369"
+  - id: p2-ch5
+    kind: chapter
+    number: "V"
+    title: "Of the Cases in which the Formula a + bx + cx² can never become a Square"
+    pages: "335-342"
+    pdf_pages: "369-376"
+  - id: p2-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the Cases in Integer Numbers, in which the Formula ax² + b becomes a Square"
+    pages: "342-350"
+    pdf_pages: "376-384"
+  - id: p2-ch7
+    kind: chapter
+    number: "VII"
+    title: "Of a particular Method, by which the Formula an² + 1 becomes a Square in Integers"
+    pages: "351-360"
+    pdf_pages: "385-394"
+    note: "p. 359 (PDF 393) holds two lines ending the last article (supposed a = 83 ... m = 82*.) and then a long footnote signed B.; p. 360 (PDF 394) is a full-page table."
+  - id: p2-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Of the Method of rendering the Irrational Formula √(a + bx + cx² + dx³) Rational"
+    pages: "361-368"
+    pdf_pages: "395-402"
+  - id: p2-ch9
+    kind: chapter
+    number: "IX"
+    title: "Of the Method of rendering Rational the incommensurable Formula √(a + bx + cx² + dx³ + ex⁴)"
+    pages: "368-379"
+    pdf_pages: "402-413"
+  - id: p2-ch10
+    kind: chapter
+    number: "X"
+    title: "Of the Method of rendering rational the irrational Formula ∛(a + bx + cx² + dx³)"
+    pages: "379-386"
+    pdf_pages: "413-420"
+  - id: p2-ch11
+    kind: chapter
+    number: "XI"
+    title: "Of the Resolution of the Formula ax² + bxy + cy² into its Factors"
+    pages: "387-396"
+    pdf_pages: "421-430"
+  - id: p2-ch12
+    kind: chapter
+    number: "XII"
+    title: "Of the Transformation of the Formula ax² + cy² into Squares, and higher Powers"
+    pages: "396-405"
+    pdf_pages: "430-439"
+  - id: p2-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Of some Expressions of the Form ax⁴ + by⁴, which are not reducible to Squares"
+    pages: "405-413"
+    pdf_pages: "439-447"
+  - id: p2-ch14
+    kind: chapter
+    number: "XIV"
+    title: "Solution of some Questions that belong to this part of Algebra"
+    pages: "413-449"
+    pdf_pages: "447-483"
+  - id: p2-ch15
+    kind: chapter
+    number: "XV"
+    title: "Solutions of some Questions in which Cubes are required"
+    pages: "449-462"
+    pdf_pages: "483-496"
+    note: "Ends with Questions for Practice on p. 462."
+  - id: additions
+    kind: part
+    title: "Additions by M. de la Grange"
+    pages: "463-593"
+    pdf_pages: "497-627"
+    note: "Lagrange's Additions, with their own Advertisement and chapters numbered I-IX; articles restart at 1. Running head ADDITIONS. Each chapter after the first carries a bracketed note tying it to a chapter of Part II, e.g. [APPENDIX TO CHAP. I.]. Ends with THE END. on p. 593."
+  - id: additions-advertisement
+    kind: chapter
+    title: "Advertisement"
+    pages: "463-465"
+    pdf_pages: "497-499"
+    note: "Text printed under the Additions heading on p. 463; Chapter I begins lower on p. 465."
+  - id: add-ch1
+    kind: chapter
+    number: "I"
+    title: "On Continued Fractions"
+    pages: "465-495"
+    pdf_pages: "499-529"
+    note: "The contents gives the title as Of Continued Fractions; the heading reads CHAPTER I. ON CONTINUED FRACTIONS."
+  - id: add-ch2
+    kind: chapter
+    number: "II"
+    title: "Solution of some curious and new Arithmetical Problems"
+    pages: "495-529"
+    pdf_pages: "529-563"
+    note: "The contents has Solution of some New and Curious Arithmetical Problems. pp. 525-529 (PDF 559-563) are tables of continued fractions for square roots."
+  - id: add-ch3
+    kind: chapter
+    number: "III"
+    title: "Of the Resolution, in Integer Numbers, of Equations of the first Degree, containing two unknown Quantities"
+    pages: "530-534"
+    pdf_pages: "564-568"
+  - id: add-ch4
+    kind: chapter
+    number: "IV"
+    title: "General method for resolving, in Integer Numbers, Equations of two unknown Quantities, of which one does not exceed the first Degree"
+    pages: "534-537"
+    pdf_pages: "568-571"
+  - id: add-ch5
+    kind: chapter
+    number: "V"
+    title: "A direct and general Method for finding the values of x, that will render Rational Quantities of the form √(a + bx + cx²), and for resolving, in Rational Numbers, the indeterminate Equations of the second Degree, which have two unknown Quantities, when they admit of Solutions of this kind"
+    pages: "537-547"
+    pdf_pages: "571-581"
+    note: "Includes the subsection Resolution of the Equation Ap² + Bq² = z² in Integer Numbers (p. 539)."
+  - id: add-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of Double and Triple Equalities"
+    pages: "547-549"
+    pdf_pages: "581-583"
+  - id: add-ch7
+    kind: chapter
+    number: "VII"
+    title: "A direct and general Method for finding all the values of y expressed in Integer Numbers, by which we may render Quantities of the form √(Ay² + B) rational; A and B being given Integer Numbers; and also for finding all the possible Solutions, in Integer Numbers, of indeterminate Quadratic Equations of two unknown Quantities"
+    pages: "550-577"
+    pdf_pages: "584-611"
+    note: "Subsections with headings: Resolution of the Equation Cy² − 2nyz + Bz² = 1 in Integer Numbers (p. 552); First Method (p. 552); Second Method (p. 555); Of the manner of finding all the possible Solutions of the Equation Cy² − 2nyz + Bz² = 1, when we know only one of them (p. 559); Of the manner of finding all the possible Solutions, in whole Numbers, of indeterminate Quadratic Equations of two unknown Quantities (p. 565)."
+  - id: add-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Remarks on Equations of the form p² = Aq² + 1, and on the common Method of resolving them in whole Numbers"
+    pages: "578-583"
+    pdf_pages: "612-617"
+  - id: add-ch9
+    kind: chapter
+    number: "IX"
+    title: "Of the manner of finding Algebraic Functions of all Degrees, which, when multiplied together, may always produce similar Functions"
+    pages: "583-593"
+    pdf_pages: "617-627"
+    note: "Ends with THE END. on p. 593."
+notation:
+  - "Language: English, translated from the French (1822), with the spelling and usage of the period: shew, shewn, connexion, mixt, formulæ, phænomena, Cœci, &c. for etc., 1st/2dly/3dly, ib. Keep the spelling, italics and small capitals as printed."
+  - "Structure: Part I (Sections I-IV, chapters numbered again from I in each Section), Part II (Chapters I-XV), and Lagrange's Additions (Advertisement and Chapters I-IX). Running heads: CHAP. N. / OF ALGEBRA. / ELEMENTS / SECT. N. (Part I), PART II. (Part II), ADDITIONS. / CHAP. N. (Additions)."
+  - "Articles are numbered paragraphs, starting with a bold numeral ('125. Hence we conclude...'); the first in each Part is headed ARTICLE I. They run straight through each Part: Part I Art. 1-801, Part II Art. 1-250, Additions Art. 1 to about 94. Cross-references read 'Art. 176', 'See Art. 83 and 84', 'Arts. 176, 177', and refer to the Part they are in unless the text says otherwise ('Art. 4 of the Additions', 'Chap. IV. Art. 57. of the preceding Treatise')."
+  - "Equations are not numbered. Formulas within an article are sometimes numbered 1., 2., 3. or I., II., III. in lists of cases."
+  - "Exercises: chapters often end with QUESTIONS FOR PRACTICE (small-capital heading), numbered questions each with its answer in italics after 'Ans.' set right. The Additions use italic headings Scholium, Corollary, Problem, Example, Remark."
+  - "Footnotes are marked *, †, ‡ and signed by their authors: 'F. T.' (the French translator, Bernoulli), 'B.' or 'Bernoulli' (in the Additions), and editorial notes by Hewlett. Keep the signatures."
+  - "Letters: italic lower-case for quantities (a, b, x, y). Lagrange's Additions also use SMALL CAPITAL letters (A, B, C, D, E, L, M, N, P, Q, T, V) for given or auxiliary quantities, distinct from italic letters (e.g. t = Tt′ + AVu′, PDF 596), and Greek α, β, γ, δ, μ, θ, ξ, ψ, ρ (PDF 500, 545, 591)."
+  - "Primes: in the Additions primes are often set above the letter when the letter also has an exponent (Q with prime above, squared = (Q′)², PDF 545; t with prime above, squared, PDF 596). Superscript Greek indices are also used (D^ρ, θ^ρ+1, PDF 591)."
+  - "Signs: + plus, − minus, × for multiplication (also juxtaposition and a raised dot), = equals, ± and ∓. Proportion is written a : b :: c : d (PDF 186); ratios a : b. The book's own greater-than and less-than signs, a 7-like sign and ∠ (defined in a footnote on PDF 386), appear in Part II and the Additions. □ means 'a square' (PDF 401), also in □ = … equations."
+  - "Radicals: √ followed by a bracketed radicand, √(3n² + 1), more often than a vinculum; higher roots carry an index (∛, ∜); 'surd' is used for an irrational root. Fractional exponents appear from Part I Chap. XIX on."
+  - "Numbers: decimals have a raised point, 0·25, 2·0000000 (PDF 206); long and short division are laid out with a closing parenthesis, 3)2·0000000; logarithms are written log. or Log. (log. 2 = 0·3010300). Money in £ s. d., l. for pounds sterling, also crowns, florins, ducats, rubles."
+  - "Tables: many tables (divisors PDF 53, powers PDF 83, figurate numbers PDF 179, Pell-type table PDF 394, factors PDF 472, continued-fraction tables PDF 559-563), sometimes with rotated calculations (PDF 555-556)."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a is a narrow italic with a closed bowl and an upturned tail; α is wider and lower, an open fish shape whose right stroke crosses out to the right. α appears only in the Additions (also β, γ, δ), where both occur together, e.g. a − α.", latex: 'a, \alpha', reference_pdf_pages: [500], settled: true, crops: [{pdf_page: 500, box: [105, 1040, 200, 50], shows: '\frac{1}{a-\alpha} = b'}]}
+  - {glyphs: "small capital A, B, P, Q, T, V / italic letters", rule: "The Additions set certain letters as upright small capitals, the height of a lower-case x and slightly wider (A, B, C, P, Q, T, V, E, D, L, M, N). They stand for quantities distinct from the italic lower-case letters (T beside italic t, V beside italic u and v). Keep them distinct, and write each the same way throughout.", latex: '\mathrm{A}, \mathrm{T} (small capitals) vs a, t (italic)', reference_pdf_pages: [545, 596], settled: true, crops: [{pdf_page: 596, box: [120, 80, 560, 70], shows: 't = \mathrm{T}t^{\prime} + \mathrm{AV}u^{\prime}, \quad u = \mathrm{T}u^{\prime} + \mathrm{V}t^{\prime}'}, {pdf_page: 545, box: [60, 478, 640, 35], shows: '\mathrm{Q}^{\prime 2} - \mathrm{P}^{\prime} = (\mu^{\prime}\mathrm{A} + \tfrac{1}{2}\mathrm{B})^{2} - \mathrm{A}(\mu^{\prime 2}\mathrm{A} + \mu^{\prime}\mathrm{B} + \mathrm{C})'}]}
+  - {glyphs: "prime set above the letter", rule: "When a primed letter also has an exponent, the Additions put the prime(s) above the letter and the exponent at the right; this means the primed quantity raised to the power, (Q′)². Write it as an ordinary prime with the exponent.", latex: '\mathrm{Q}^{\prime 2}, t^{\prime 2}', reference_pdf_pages: [545, 588, 596], settled: true, crops: [{pdf_page: 545, box: [60, 478, 640, 35], shows: '\mathrm{Q}^{\prime 2} - \mathrm{P}^{\prime} = \ldots'}]}
+  - {glyphs: "7-like sign / ∠ (greater / less)", rule: "The book's own inequality signs: a sign shaped like a 7 (a horizontal stroke and a slanting stroke) means 'is greater than'; ∠, the angle turned the other way, means 'is less than' (footnote, PDF 386). They are distinct from the ordinary angle and from the digit 7 by context: always between two quantities. Transcribe them by their meaning.", latex: '>, <', reference_pdf_pages: [386, 588], settled: true, crops: [{pdf_page: 386, box: [60, 990, 400, 30], shows: '\text{This sign, } > \text{ (printed as a 7-like sign), placed between}'}, {pdf_page: 588, box: [460, 115, 230, 60], shows: '\mu^{\prime\prime} < \frac{-\mathrm{Q}^{\prime\prime} \pm \sqrt{\mathrm{A}}}{\mathrm{P}^{\prime\prime\prime}}'}]}
+  - {glyphs: "× / x", rule: "The multiplication sign × is upright, a symmetric cross set on the line of the minus sign; italic x has curled, unequal strokes and sits on the baseline.", latex: '\times, x', reference_pdf_pages: [401], settled: true, crops: [{pdf_page: 401, box: [300, 128, 340, 24], shows: '(1 + x) \times (1 - x)'}]}
+  - {glyphs: "□ (a square)", rule: "A small open square standing for 'a square number' ('as it must be a □ [square]'), also in equations like 1 + x = □.", latex: '\square', reference_pdf_pages: [401], settled: true, crops: [{pdf_page: 401, box: [60, 190, 640, 22], shows: '\text{a } \square\ [\textit{square}]\text{, and as a } \square'}]}
+  - {glyphs: "raised decimal point", rule: "Decimals are printed with a point raised to mid-height, 0·25. Keep it as a centred dot inside a number.", latex: '0{\cdot}6666666', reference_pdf_pages: [206], settled: true, crops: [{pdf_page: 206, box: [280, 160, 200, 55], shows: '3)2{\cdot}0000000 \quad 0{\cdot}6666666'}]}
+  - {glyphs: "√( ) radical with bracketed radicand", rule: "The radical sign is usually printed without a vinculum and followed by a parenthesised radicand, √(3n² + 1); sometimes a short vinculum is used instead. A reviewer should choose one way to write the bracketed form (\\surd(3n^2+1) to keep the print, or \\sqrt{3n^2+1}) for all entries.", latex: '\surd(3n^{2}+1) or \sqrt{3n^{2}+1}', reference_pdf_pages: [387], settled: false, crops: [{pdf_page: 387, box: [60, 340, 240, 25], shows: '\surd(3n^{2} + 1) = 2'}]}
+  - {glyphs: "ρ / p, θ, ψ, ξ (Greek in the Additions)", rule: "Greek ρ is used as a superscript index (D^ρ, D^{ρ+1}, θ^ρ) in Additions Chap. VII; it has a rounder bowl and a straight tail that descends from the left of the bowl, while italic p has a slanting stem and serif. θ, ψ, ξ also occur here.", latex: '\rho, p, \theta, \psi, \xi', reference_pdf_pages: [591], settled: true, crops: [{pdf_page: 591, box: [60, 150, 640, 25], shows: '\mathrm{D}^{\rho+1} = \mathrm{M},\ \text{and}\ \theta^{\rho} = \psi,\ \theta^{\rho+1} = \xi,\ \text{or}\ \mathrm{D}^{\rho} = \mathrm{M},\ \mathrm{D}^{\rho+1} = \mathrm{L}'}]}
+html_chunking: {level: 1, section_list: titled, section_numbers: printed, reason: "chapters of 2-36 pages made of short numbered articles with few titled subdivisions; articles run straight through each Part and are cited as Art. N"}
+figures:
+  - {entry: s3-ch5, pdf_page: 174, label: "", caption: "Triangular numbers 1, 3, 6, 10, 15 shown as triangles of dots (Art. 426)"}
+  - {entry: s3-ch5, pdf_page: 175, label: "", caption: "Dot triangle labelled Side and Triangle (Art. 427-428)"}
+  - {entry: s3-ch5, pdf_page: 176, label: "", caption: "Square numbers 1, 4, 9, 16, 25 shown as squares of dots (Art. 430)"}
+scan_problems:
+  - {pdf_page: 6, problem: "Library shelfmark and accession number handwritten on the verso of the title page; no loss of text."}
+  - {pdf_page: 355, problem: "Handwritten pencil notes in the lower margin under the Questions for Practice; the printed text is clear."}
+  - {pdf_page: 555, problem: "Calculations printed sideways (rotated 90°) on pp. 521-522 (PDF 555-556); the transcriber must read them rotated."}
+  - {pdf_page: 588, problem: "Printing defect, not a scan problem: in the second row the μ is missing before ″P″ (reads Q‴ = ″P″ + Q″); the denominator of the first row's fraction reads P‴. Transcribe as printed and note it."}
+uncertain:
+  - {pdf_page: 5, what: "Roman pages i-iii (title, its verso, first page of the Advertisement) carry no printed number; i is counted from the title page (there is no half-title) so that the printed iv falls on PDF 8. They are part of a printed roman sequence, so the segment is not marked inferred."}
+  - {pdf_page: 278, what: "The contents gives p. 241 for Part I Sect. IV Chap. IX; the heading is on p. 244. The printed heading page is used."}
+  - {pdf_page: 174, what: "The figurate-number dot arrays (PDF 174-176) are typeset dots, not engraved figures; they are listed as figures because they cannot be transcribed as text. The figures job should decide whether to redraw them or set them as arrays."}
+  - {pdf_page: 499, what: "Many chapters start partway down a page; an entry's last page is then the page where the next one starts, so neighbouring entries share that page."}
+  - {pdf_page: 529, what: "Additions chapter titles are given as in the headings where I read them (Chaps. I and II differ slightly in wording from the contents); the longer titles of Chaps. III-IX follow the contents and were checked only roughly against the headings."}
+  - {pdf_page: 628, what: "The printer's imprint leaf (PDF 628) is counted as p. 594 in the arabic segment; it carries no number."}
+summary: "Euler's Elements of Algebra in Hewlett's English translation (3rd ed., London 1822), with Bernoulli's notes, Lagrange's Additions and Horner's memoir of Euler. The survey lists 4 front-matter pieces, 3 parts (Part I, Part II, the Additions) and 90 chapters (97 entries in all): 23+13+13+16 in Part I's four sections, 15 in Part II, and the Advertisement plus 9 chapters in the Additions. The University of Toronto scan is complete and clean, with no missing or out-of-order pages; page n is PDF n+34 throughout."
