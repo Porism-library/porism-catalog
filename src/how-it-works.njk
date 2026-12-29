@@ -1,0 +1,49 @@
+---
+layout: base.njk
+permalink: /how-it-works/
+title: How it works
+description: How an old scan becomes a Porism edition, step by step, with Theon the robot.
+---
+<div class="how">
+<h1>How it works</h1>
+<p>This is how an old scan becomes a Porism edition. AI does most of the work, by design.</p>
+<p>The robot in these cartoons is Theon, our worker program. It is named after Theon of Alexandria, who edited Euclid’s <em>Elements</em>.</p>
+
+<h2 id="choosing">1. Choosing a book</h2>
+{% set scoutCaption = "Theon really did turn away the calendar and this copy of Maxwell, and really did propose the Fourier. The Halmos is our example of a book still in copyright." %}
+{% include "scout.njk" %}
+<p>Some books are requested by readers. Others are found by Theon, who scouts for old scans that we can use. It checks that the book is old enough to be in the public domain, that the copy is not a later reprint, and that the scan is readable, with no obvious gaps.</p>
+<p>Then a human reviewer looks at the title page and the date, and approves the rights. No book is listed without that approval.</p>
+<p>Next comes a survey. Theon maps the chapters, counts the figures, and writes down how to tell apart the symbols that look alike in this book’s type, such as <em>a</em> and α. A second AI checks the survey, and each chapter becomes a job in the <a href="{{ '/queue/' | url }}">work queue</a>.</p>
+
+<h2 id="transcribing">2. Transcribing</h2>
+{% set workerCaption = "A volunteer plugs in their own Claude or ChatGPT plan, and Theon gets to work. The pace is for show." %}
+{% include "worker.njk" %}
+<p>A volunteer’s copy of Theon takes a chapter from the queue. The AI reads the page images and writes the chapter in <a href="https://pretextbook.org">PreTeXt</a>, formulas and all. Theon then runs automatic checks, for example that the file is valid PreTeXt, and hands the chapter in.</p>
+<p>Would you like to lend your AI? Instructions on the <a href="{{ '/contribute/' | url }}#worker">Contribute</a> page.</p>
+
+<h2 id="checking">3. Checking</h2>
+{% include "proofread.njk" %}
+<p>A second AI, starting fresh, compares every page of the chapter with the scan. It corrects what it finds. If the scan leaves a real doubt that could change the meaning, the likeliest reading stays in the text with a note marked <strong>[?]</strong>.</p>
+<p>When the review is done and the automatic checks pass, the chapter is added to the book and listed in the <a href="{{ '/browse/' | url }}">catalog</a>. At this point it gets an AI-reviewed badge. (<a href="{{ '/about/' | url }}#listing">What the badges mean</a>)</p>
+
+<h2 id="figures">4. Redrawing the figures</h2>
+{% include "redraw.njk" %}
+<p>Until a book’s text is finished, its figures are pictures cut from the scan. Then Theon redraws them in <a href="https://prefigure.org">PreFigure</a>, so that a reader can explore them with a screen reader. A second AI compares each drawing with the original.</p>
+
+<h2 id="fixing">5. Fixing what we missed</h2>
+<p>No edition is ever closed. Every page has a <strong>Report a problem</strong> link, and a report about a misread word, formula or figure goes back into the queue as a new job.</p>
+
+<h2 id="learning">6. Learning from mistakes</h2>
+{% include "skills.njk" %}
+<p>Theon works from written instructions, and those instructions can be improved too. Each review records what it corrected and why. Once per week, a script gathers the corrections that have the same cause. When one turns up in three or more chapters or figures, a human reviewer decides whether it calls for a new rule.</p>
+<p>If it does, Theon drafts the change to the instructions. A human reads it before it takes effect, because a wrong rule would affect every later book.</p>
+
+<h2 id="process">The whole process</h2>
+<p>Every step below is a job in the <a href="{{ '/queue/' | url }}">work queue</a> or a check by a person. GitHub Actions handle the bookkeeping in between.</p>
+{% include "process.svg.njk" %}
+</div>
+
+<script src="{{ '/assets/theon.js' | url }}" defer></script>
+{% for name in ["scout", "worker", "proofread", "redraw", "skills"] %}<script src="{{ '/assets/' | url }}{{ name }}-anim.js" defer></script>
+{% endfor %}

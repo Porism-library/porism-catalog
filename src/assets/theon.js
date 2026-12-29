@@ -1,5 +1,5 @@
 /* Theon, the robot who works for Porism, and the library it works in: drawing code shared by the
-   animations (worker-anim.js, proofread-anim.js). Load this script before them. Every function draws into
+   animations (the *-anim.js files). Load this script once, before them. Every function draws into
    the canvas context last given to `Theon.on(ctx)`. */
 window.Theon = (() => {
 let c = null, mirrored = false;                 // drawing target; mirrored: the scene is flipped, so keep lettering readable
@@ -189,8 +189,25 @@ function robot(serial, o) {
   if (o.arms) o.arms();
   c.restore();
 }
+// --- one at a time
+// Say whether an animation is playing; the others wait for it.
+function mark(cv, on) {
+  if (on === 'playing' in cv.dataset) return;
+  if (on) cv.dataset.playing = ''; else { delete cv.dataset.playing; cv.dispatchEvent(new Event('ended')); }
+}
+// Start an animation once most of it is in view, but not while another (or the wordmark) is playing on the same
+// screen: two at once is distracting. It then starts when that one ends, is paused or scrolls away.
+function autoplay(cv, start) {
+  const inView = (el, part) => { const r = el.getBoundingClientRect(); return r.height > 0 && Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= part * r.height; };
+  const check = () => {
+    if (!inView(cv, 0.6) || [...document.querySelectorAll('canvas[data-playing]')].some(o => o !== cv && inView(o, 0.25))) return;
+    seen.disconnect(); removeEventListener('scroll', check); document.removeEventListener('ended', check, true); start();
+  };
+  const seen = new IntersectionObserver(check, {threshold: [0, 0.6, 0.65]});
+  seen.observe(cv); addEventListener('scroll', check, {passive: true}); document.addEventListener('ended', check, true);
+}
 return {
-  VW, VH, FLOOR, SINK, TAU, clamp, lerp, seg, rnd, INK, TIN, BLUE, MONO, SERIF, SANS, rr, poly, disc, line, text, tube, elbow, library, lampShade, lightCone, arm, cartridge, robot,
+  mark, autoplay, VW, VH, FLOOR, SINK, TAU, clamp, lerp, seg, rnd, INK, TIN, BLUE, MONO, SERIF, SANS, rr, poly, disc, line, text, tube, elbow, library, lampShade, lightCone, arm, cartridge, robot,
   on(ctx, flip = false) { c = ctx; mirrored = flip; return ctx; }
 };
 })();

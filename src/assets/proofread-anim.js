@@ -282,7 +282,7 @@ function size() {
   L = box.height > box.width ? TALL : WIDE;
   const dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(box.width * dpr); cv.height = Math.round(box.height * dpr);
 }
-function label() { if (!btn) return; btn.hidden = !pages; btn.textContent = playing ? 'Pause' : now >= END ? 'Play again' : 'Play'; }
+function label() { window.Theon.mark(cv, playing); if (!btn) return; btn.hidden = !pages; btn.textContent = playing ? 'Pause' : now >= END ? 'Play again' : 'Play'; }
 function tick(ts) {
   if (!playing) return;
   now = Math.min(END, now + Math.min(0.1, (ts - last) / 1000)); last = ts; draw(now);
@@ -306,12 +306,8 @@ async function load() {                              // the pictures come only w
     ...[`500 24px ${SERIF}`, `500 21px ${MONO}`].map(f => document.fonts.load(f, 'Theon 0').catch(() => {}))]);
   pages = list; if (reduce) now = STILL; size(); draw(now); label();
   new ResizeObserver(() => { size(); draw(now); }).observe(cv);
-  if (wanted) play();
+  if (wanted) play(); else if (!reduce) window.Theon.autoplay(cv, () => { if (fresh) { fresh = false; play(); } });
 }
 const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near.disconnect(); load().catch(e => console.error('proofread-anim:', e)); } }, {rootMargin: '600px'});
 near.observe(cv);
-if (!reduce) {
-  const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen.disconnect(); if (fresh) { fresh = false; play(); } } }, {threshold: 0.6});
-  seen.observe(cv);
-}
 })();
