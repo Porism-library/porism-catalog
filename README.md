@@ -481,8 +481,9 @@ the PreTeXt CLI contains, so changing the file changes the books and the worker 
    that change alone.
 2. The **Try a PreTeXt version** workflow (`.github/workflows/try-pretext.yml`) builds ten varied books with the old and
    the new version, web and PDF, and compares them: validation, the words and markup of every web page, pages seen
-   in a browser, and every PDF page. The report is on the run's page, its pictures in the run's `comparison`
-   download. It fails only when something that built before no longer does; the other differences are for a
+   in a browser, and every PDF page. Beside that it builds and validates every book, and lists those with new errors,
+   warnings or deprecated markup, and where: the books whose source the upgrade needs changed. Both reports are on the
+   run's page, the pictures in its `ten books compared` download. It fails only when something that built before no longer does; the other differences are for a
    person to judge. If our own style sheets (`scripts/book-skeleton-*.xsl`) need a change for the new version, make it in the
    same pull request: the comparison uses them.
 3. Merging the pull request upgrades every book, through the template sync (above): the canary first, the rest once its

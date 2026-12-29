@@ -9,6 +9,12 @@ page.  Nothing here uses AI, and no book is changed.
     python3 scripts/try-pretext.py --new 2.60.0 --out /tmp/try
     python3 scripts/try-pretext.py --new 2.60.0 --out /tmp/try --books hardy-orders-infinity-1910
 
+    python3 scripts/try-pretext.py --new 2.60.0 --out /tmp/every --every
+
+builds and validates every book there is, and reports only what the new version complains of that
+the old one did not: failures, warnings, deprecated markup.  That says which books' source an
+upgrade needs changed; the ten above show what it changes on the page.
+
 --old and --old-prefig default to pretext-version.json, the versions the books build with now.
 It needs git, jing and TeX Live with the fonts pages.yml installs, and Chromium for the
 screenshots (`<out>/env-new/bin/playwright install chromium`, or CHROMIUM naming a program);
@@ -109,7 +115,7 @@ def offline_services(home: Path) -> None:
             shutil.copy(f, f.with_name("rs_services.xml"))
 
 
-def build(out: Path, side: str, book: str, env: dict, xsl: "Path | None", pdf: bool) -> dict:
+def build(out: Path, side: str, book: str, env: dict, xsl: "Path | None", pdf: bool, clean: bool = False) -> dict:
     d = out / side / book
     shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(out / "books" / book, d, ignore=shutil.ignore_patterns(".git"))
@@ -132,6 +138,8 @@ def build(out: Path, side: str, book: str, env: dict, xsl: "Path | None", pdf: b
         lost = sorted(set(re.findall(r"Missing character: There is no (.+?) in font", text)))
         res["pdf"] = {"ok": code == 0 and (d / "output/print/main.pdf").exists(), "seconds": secs,
                       "messages": messages(text), "lost": lost}
+    if clean:       # only the messages are wanted, and dozens of built books fill a disk
+        shutil.rmtree(d, ignore_errors=True)
     print(f"  {side} {book}: " + ", ".join(f"{k} {'ok' if v['ok'] else 'FAILED'}" for k, v in res.items()), flush=True)
     return res
 
@@ -139,9 +147,15 @@ def build(out: Path, side: str, book: str, env: dict, xsl: "Path | None", pdf: b
 def messages(text: str) -> list:
     """The warnings and errors of a build, without what changes from run to run."""
     text = re.sub(r"\x1b\[[0-9;]*m", "", text)
-    got = [re.sub(r"\S*/(old|new)/", "", l.strip()) for l in text.splitlines()
-           if re.match(r"\s*(warning|error|critical|fatal|\* PTX:\w+|PTX:\w+|! )", l, re.I)]
-    return [l for l in got if "rs services file" not in l and "new version" not in l.lower()]
+    got = []
+    for l in text.splitlines():
+        if re.match(r"\s*(warning|error|critical|fatal|\* PTX:\w+|PTX:\w+|! )", l, re.I):
+            got.append(re.sub(r"\S*/(old|new)/", "", l.strip()))
+        elif got and (m := re.match(r'\*\s+located within: "([^"]+)"', l.strip())) and "[in " not in got[-1]:
+            got[-1] += f" [in {m.group(1)}]"      # the place comes on a line of its own
+    # the schema's messages are read from its own report, so its summary here is left out
+    skip = r"rs services file|new version|schema validation|schema-errors|schema-assembled|`pretext validate`"
+    return [l for l in got if not re.search(skip, l, re.I)]
 
 
 # ---------------------------------------------------------------- the web edition
@@ -267,29 +281,29 @@ def look(out: Path, book: str, web: dict) -> dict:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
             for p in chosen:
-                pics, errors, math = {}, {}, {}
-                for side in ("old", "new"):
+                pics, errors, math, typeset = {}, {}, {}, True
+
+                def photograph(side):
                     page = browser.new_page(viewport={"width": 1200, "height": 900})
-                    errors[side] = []
-                    page.on("pageerror", lambda e, s=side: errors[s].append(str(e)[:200]))
-                    lost = []
-                    page.on("requestfailed", lambda q, l=lost: l.append(q.url))
+                    errors[side], lost = [], []
+                    page.on("pageerror", lambda e: errors[side].append(str(e)[:200]))
+                    page.on("requestfailed", lambda q: lost.append(q.url))
                     page.goto(f"http://127.0.0.1:{server.server_port}/{side}/{book}/output/web/{p}", wait_until="load", timeout=120000)
-                    typeset = not any("mathjax" in u.lower() for u in lost)
-                    try:
-                        if typeset:
-                            page.wait_for_function("window.MathJax && MathJax.startup && MathJax.startup.promise", timeout=20000)
-                            page.evaluate("Promise.race([MathJax.startup.promise, new Promise(r => setTimeout(r, 60000))]).then(() => 0)")
-                    except Exception:
-                        pass
-                    page.wait_for_timeout(500)
+                    settle(page)
                     math[side] = page.evaluate("[document.querySelectorAll('mjx-container').length, document.querySelectorAll('mjx-merror, [data-mjx-error]').length]")
                     height = min(6000, page.evaluate("document.documentElement.scrollHeight"))
                     page.set_viewport_size({"width": 1200, "height": height})
-                    page.wait_for_timeout(300)
-                    pics[side] = page.screenshot()
+                    settle(page)
+                    pics.setdefault(side, []).append(page.screenshot())
                     page.close()
-                share, joined = differ(pics["old"], pics["new"])
+                    return not any("mathjax" in u.lower() for u in lost)
+                for side in ("old", "new"):
+                    typeset = photograph(side) and typeset
+                share, joined = differ(pics["old"][0], pics["new"][0])
+                if share:      # a slow font or formula can do that: look again before saying so
+                    photograph("old")
+                    photograph("new")
+                    share, joined = min((differ(o, n) for o in pics["old"] for n in pics["new"]), key=lambda x: x[0])
                 res.append({"page": p, "share": share, "errors": errors, "math": math, "typeset": typeset})
                 if share and sum(1 for r in res if r.get("picture")) < PICTURES:
                     name = f"{book}--{Path(p).stem}.png"
@@ -299,6 +313,19 @@ def look(out: Path, book: str, web: dict) -> dict:
     finally:
         server.shutdown()
     return {"looked": res}
+
+
+def settle(page, most: int = 60) -> None:
+    """Wait until formulas, fonts and layout have not changed for two seconds."""
+    seen, same = None, 0
+    for _ in range(2 * most):
+        now = page.evaluate("[document.querySelectorAll('mjx-container').length, document.documentElement.scrollHeight, "
+                            "document.documentElement.scrollWidth, document.fonts.status]")
+        same = same + 1 if now == seen else 0
+        seen = now
+        if same >= 4 and now[3] == "loaded":
+            return
+        page.wait_for_timeout(500)
 
 
 def differ(old: bytes, new: bytes):
@@ -359,6 +386,57 @@ def compare_pdf(out: Path, book: str) -> dict:
                     joined.save(out / "pictures" / name)
                     res["pictures"].append(f"pictures/{name}")
     return res
+
+
+# ---------------------------------------------------------------- every book
+
+def every_book() -> list:
+    """The books that have a repository: the surveyed ones."""
+    return sorted(p.stem for p in (ROOT / "surveys").glob("*.yml") if (ROOT / "books" / p.name).exists())
+
+
+def complaints(r: dict) -> list:
+    """What the new version says of a book that the old one did not: (kind, place) pairs."""
+    out = []
+    for k in r["new"]:
+        old, new = r["old"][k], r["new"][k]
+        if old["ok"] and not new["ok"]:
+            out.append((f"**{k} fails**", ""))
+        for m in (Counter(new["messages"]) - Counter(old["messages"])).elements():
+            cols = m.split("\t")
+            if len(cols) >= 5:            # the schema's report: file, place, line, check, message
+                out.append((re.sub(r";.*", "", cols[4]), cols[0]))
+            else:
+                place = re.search(r" \[in ([^]]+)\]$", m)
+                out.append((re.sub(r" \[in [^]]+\]$| \(\d+ times?\)", "", m), place.group(1) if place else ""))
+        gained = sorted(set(new.get("lost", [])) - set(old.get("lost", [])))
+        if gained:
+            out.append((f"the PDF leaves characters blank: {', '.join(gained)}", ""))
+    return out
+
+
+def report_every(built: dict, versions: str) -> str:
+    kinds, books = defaultdict(lambda: defaultdict(Counter)), set()
+    for b, r in built.items():
+        for kind, place in complaints(r):
+            kinds[kind][b][place] += 1
+            books.add(b)
+    both = {b: [k for k in r["new"] if not r["new"][k]["ok"] and not r["old"][k]["ok"]] for b, r in built.items()}
+    out = [f"# {versions}: every book", ""]
+    if not books:
+        out.append(f"**The new version has no new complaint about any of the {len(built)} books.**")
+    else:
+        out += [f"**{len(books)} of {len(built)} books have new errors, warnings or deprecated markup.**", "",
+                "| Message | Books | Where |", "|---|---|---|"]
+        for kind, where in sorted(kinds.items(), key=lambda x: -len(x[1])):
+            text = kind if kind.startswith("**") else code(kind, 300)
+            places = "; ".join(f"{b} {', '.join(p for p, _ in c.most_common(3) if p)}{' …' if len(c) > 3 else ''}".strip()
+                               for b, c in list(where.items())[:12])
+            out.append(f"| {text} | {len(where)} | {places}{' …' if len(where) > 12 else ''} |")
+    if any(both.values()):
+        out += ["", "Failing with both versions, so not the upgrade's doing: "
+                + "; ".join(f"{b} ({', '.join(k)})" for b, k in both.items() if k)]
+    return "\n".join(out) + "\n"
 
 
 # ---------------------------------------------------------------- the report
@@ -495,6 +573,7 @@ def main() -> int:
     ap.add_argument("--new-prefig", help="default: the same as --old-prefig")
     ap.add_argument("--books", nargs="+", default=list(SAMPLE), help="repository names (default: a varied ten)")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--every", action="store_true", help="every book, and only the new version's messages about it")
     ap.add_argument("--pin", help="write this version into pretext-version.json, and do nothing else")
     ap.add_argument("--new-xsl", type=Path, help="a scripts/ folder whose book-skeleton-*.xsl the new side uses, "
                     "for an upgrade that needs our style sheets changed too")
@@ -520,12 +599,19 @@ def main() -> int:
         (out / "compared" / f"{a.one}.json").write_text(json.dumps(compare(out, a.one, built, not a.no_pdf)))
         return 0
     out.mkdir(parents=True, exist_ok=True)
+    if a.every:
+        a.books = every_book()
     for b in a.books:
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", b):
             ap.error(f"not a book repository's name: {b}")
     if not a.compare_only:
         prepare_and_build(a)
     built = json.loads((out / "built.json").read_text())
+    versions = f"PreTeXt {a.old} and {a.new}" + (f", PreFigure {a.old_prefig} and {a.new_prefig}" if a.old_prefig != a.new_prefig else "")
+    if a.every:
+        (out / "report.md").write_text(report_every(built, versions))
+        print(f"Report: {out / 'report.md'}")
+        return int(any(o["ok"] and not r["new"][k]["ok"] for r in built.values() for k, o in r["old"].items()))
     shutil.rmtree(out / "pictures", ignore_errors=True)
     print("Comparing", flush=True)
     args = [str(out / "env-new/bin/python"), __file__, "--new", a.new, "--out", str(out)] + (["--no-pdf"] if a.no_pdf else [])
@@ -533,7 +619,6 @@ def main() -> int:
         list(ex.map(lambda b: subprocess.run(args + ["--one", b], check=True), a.books))
     results = {b: json.loads((out / "compared" / f"{b}.json").read_text()) for b in a.books}
     (out / "results.json").write_text(json.dumps(results, indent=1, ensure_ascii=False))
-    versions = f"PreTeXt {a.old} and {a.new}" + (f", PreFigure {a.old_prefig} and {a.new_prefig}" if a.old_prefig != a.new_prefig else "")
     (out / "report.md").write_text(report(results, a, versions))
     print(f"Report: {out / 'report.md'}")
     # Differences are for a person to judge; only a build that used to work fails the run.
@@ -551,7 +636,7 @@ def prepare_and_build(a) -> None:
     print("Building", flush=True)
     built = {b: {} for b in a.books}
     todo = [(s, b) for b in a.books for s in ("old", "new")]
-    one = lambda t: build(out, t[0], t[1], envs[t[0]], a.new_xsl if t[0] == "new" else None, not a.no_pdf)
+    one = lambda t: build(out, t[0], t[1], envs[t[0]], a.new_xsl if t[0] == "new" else None, not a.no_pdf, a.every)
     # The first book by itself: PreTeXt unpacks its files on the first build.
     with cf.ThreadPoolExecutor(2) as ex:
         for (s, b), r in zip(todo[:2], ex.map(one, todo[:2])):
