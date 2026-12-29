@@ -54,7 +54,7 @@ contents:
     number: "II"
     title: "The Resolvent"
     pages: "18-28"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "III"
@@ -77,9 +77,9 @@ editions:
     html: https://porism-library.org/macaulay-algebraic-theory-modular-1916/
     pdf: https://porism-library.org/macaulay-algebraic-theory-modular-1916/macaulay-algebraic-theory-modular-1916.pdf
     made_with: worker
-    covers: [introduction, ch1]
+    covers: [introduction, ch1, ch2]
     review:
       tier: ai-reviewed
-      release: "5055532"
+      release: "6cecbbd"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-29"
