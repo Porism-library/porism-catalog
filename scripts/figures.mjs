@@ -4,14 +4,20 @@
 // the book gets one figures job, `<book>/figures`, until each of its figures is settled:
 // redrawn and reviewed, or left as the crop after the worker's tries (see porism-worker,
 // theon/jobs/figures.py).  The book repository's `figures.yml`, written by the worker,
-// says where they stand; before it exists, the survey's list of figures (tables left out)
-// gives the count.  Figures never hold back an entry or a listing.  A big set is redrawn in
+// says where they stand; before it exists, the crops in the repository give the count, and
+// failing that the survey's list of figures (tables left out).  Figures never hold back an entry or a listing.  A big set is redrawn in
 // batches, each its own turn of the same job, and scripts/priority.mjs says which move up when.
 import * as yaml from "js-yaml";
 
 // The survey's figures that are drawings (its tables are transcribed, not redrawn).
 export function surveyFigureCount(survey) {
   return (survey?.figures || []).filter((f) => !/^\s*table/i.test(String(f?.label ?? ""))).length;
+}
+
+// How many crops a book's repository holds, from its file names (github.mjs repoFiles).  The survey
+// can be wrong: it may split one figure in two, or list a table that was then set as a table.
+export function cropCount(files) {
+  return Object.keys(files).filter((f) => /^assets\/.+-figure-[^/.]+\.pdf$/.test(f)).length;
 }
 
 // { count, settled } from the text of a book's figures.yml, or null when there is none.

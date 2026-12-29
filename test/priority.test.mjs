@@ -197,3 +197,11 @@ test("priority.yml: the figures settings", () => {
   assert.equal(read({ small_set: 5, daily_batch: 0 }).errors.length, 1);
   assert.equal(read({ small_set: 5 }).errors.length, 1);
 });
+
+test("a figures job a worker gave back does not hold up the daily batch", () => {
+  const jobs = () => [set("small", 1), set("a", 50, 5), set("b", 50, 4)];
+  assert.deepEqual(up(jobs(), { days: days() }), []);
+  assert.deepEqual(up(jobs(), { days: days({ givenBack: new Set(["small/figures"]) }) }), ["a/figures"]);
+  const stuck = { raised: { "a/figures": "2026-12-28" }, givenBack: new Set(["small/figures", "a/figures"]) };
+  assert.deepEqual(up(jobs(), { days: days(stuck) }), ["a/figures", "b/figures"]);
+});

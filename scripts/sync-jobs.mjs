@@ -4,14 +4,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, bookSite, loadRaw, enrich, buildQueue, jobBase, publicDomainCutoff } from "./lib.mjs";
-import { repoFromEnv, gh, ghAll, issueComments } from "./github.mjs";
+import { repoFromEnv, gh, ghAll, issueComments, repoFiles } from "./github.mjs";
 import { replay, claimRule, LEASE_HOURS, who } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
 import { prioritize, readTargets, entriesPerSurvey, toFinish } from "./priority.mjs";
 import { openScoutPrs, currentAttention, attentionReasons, toldReasons, syncAttention, stuckJobs, firstLine } from "./attention.mjs";
 import { reviewJobs, reviewTarget, scoutAgain, submission, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
-import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
+import { readyForFigures, figureStateFrom, cropCount, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
 import { openListingPrs, readAllEntries, newlyListable } from "./listing.mjs";
 import { syncReleases } from "./releases.mjs";
 import { syncQuestions, answeredQuestions, QUESTION_LABEL } from "./questions.mjs";
@@ -26,7 +26,7 @@ const raw = loadRaw();
 const books = raw.records.map(({ data }) => enrich(data, raw));
 
 // Where each book's figures stand: its repository's figures.yml (read with the organization
-// App's token, BOOK_TOKEN), or before that, the survey's list of figures.  The texts feed both
+// App's token, BOOK_TOKEN), or before that, the crops in it or the survey's list of figures.  The texts feed both
 // the figures jobs (finished books only) and figures.json, which the site shows for every book
 // with a worker edition.
 async function figureTexts() {
@@ -34,7 +34,7 @@ async function figureTexts() {
   const org = raw.site?.book_org;
   for (const b of books) {
     if (!workerEdition(b, org)) continue;
-    let text = null, unreadable = false;
+    let text = null, unreadable = false, crops = null;
     if (!dryRun && org) {
       try {
         const file = await gh("GET", `/repos/${org}/${b.id}/contents/figures.yml`, undefined, process.env.BOOK_TOKEN || undefined);
@@ -45,10 +45,18 @@ async function figureTexts() {
           unreadable = true;
         }
       }
+      if (!text && !unreadable && readyForFigures(b, org)) {
+        try {
+          const files = await repoFiles(`${org}/${b.id}`, process.env.BOOK_TOKEN || undefined);
+          if (files) crops = cropCount(files);
+        } catch (e) {
+          console.log(`::warning::${b.id}: its figures cannot be counted (${String(e.message).slice(0, 100)})`);
+        }
+      }
     }
     const surveyPath = path.join(ROOT, "surveys", `${b.id}.yml`);
     const survey = fs.existsSync(surveyPath) ? yaml.load(fs.readFileSync(surveyPath, "utf8")) : null;
-    out[b.id] = { text, unreadable, survey };
+    out[b.id] = { text, unreadable, survey, crops };
   }
   return out;
 }
@@ -58,16 +66,16 @@ function figureStates() {
   const out = {};
   for (const b of books) {
     if (!readyForFigures(b, raw.site?.book_org) || !texts[b.id]) continue;
-    const { text, unreadable, survey } = texts[b.id];
+    const { text, unreadable, survey, crops } = texts[b.id];
     if (unreadable) { out[b.id] = { count: 0, settled: 0 }; continue; }
-    out[b.id] = figureStateFrom(text) || { count: surveyFigureCount(survey), settled: 0 };
+    out[b.id] = figureStateFrom(text) || { count: crops ?? surveyFigureCount(survey), settled: 0 };
   }
   return out;
 }
 
 // figures.json: each book's figure status for the site (scripts/figures.mjs figureStatus).
 const figureStatuses = Object.fromEntries(Object.entries(texts)
-  .filter(([, t]) => !t.unreadable)
+  .filter(([, t]) => !t.unreadable && t.crops !== 0)
   .map(([id, t]) => [id, figureStatus(t.text, t.survey)])
   .filter(([, s]) => s));
 
@@ -265,12 +273,14 @@ async function reopen(jobId, why) {
 
 // Reads a job's claim from its issue.
 const claims = {};
+const givenBack = new Set();     // open jobs somebody released, or let lapse after a release
 async function readClaim(job) {
   const issue = byJob.get(job.job_id);
   // An issue nobody has commented on is open: no request needed.  (The bot's status comment
   // only appears after a first command, so unclaimed jobs, which are most of them, cost nothing.)
   const comments = !issue || issue.comments === 0 ? [] : await issueComments(r, issue.number);
   const { state } = replay(comments.filter((c) => !c.isBot), new Date(), LEASE_HOURS, claimRule(job.kind, raw.reviewers));
+  if (state.status === "open" && state.note) givenBack.add(job.job_id);
   claims[job.job_id] = {
     issue: issue?.number ?? null,
     claim: state.status === "open" ? null : { by: state.by, status: state.status, lease_expires: state.expires, pr: state.pr },
@@ -331,7 +341,7 @@ async function figureDays() {
   } catch (e) {
     console.log(`::warning::could not tell whether today's batch of figures has moved up: ${String(e.message).slice(0, 120)}`);
   }
-  return { today, taken, raised };
+  return { today, taken, raised, givenBack };
 }
 const { targets, finishUntil } = readTargets(raw.priority);
 const supply = prioritize(all, {
