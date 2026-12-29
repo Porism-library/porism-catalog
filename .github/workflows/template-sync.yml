@@ -13,7 +13,7 @@ on:
   push:
     branches: [main]
     paths: ["scripts/book-template/**", "scripts/book-skeleton.mjs", "scripts/book-skeleton-*.xsl",
-            "scripts/book-themes.mjs", "scripts/template.mjs", "scripts/template-sync.mjs", ".github/workflows/template-sync.yml"]
+            "scripts/book-themes.mjs", "pretext-version.json", "scripts/template.mjs", "scripts/template-sync.mjs", ".github/workflows/template-sync.yml"]
   schedule:
     - cron: "17 * * * *"   # hourly (GitHub runs it every few hours): carries on a rollout one run could not finish
   workflow_dispatch:

@@ -13,8 +13,10 @@ const LATEX_XSL = fs.readFileSync(new URL("./book-skeleton-latex.xsl", import.me
 // PreTeXt's HTML with Porism's additions (chapter section lists, the per-page "Report a problem" link), named by the web target.
 const HTML_XSL = fs.readFileSync(new URL("./book-skeleton-html.xsl", import.meta.url), "utf8");
 
-// The PreTeXt CLI release every book builds with, in its checks and on Pages.
-export const PRETEXT_VERSION = "2.59.0";
+// The PreTeXt CLI and PreFigure releases every book builds with, in its checks and on Pages.  The
+// worker reads the same file, so its checks use the same PreTeXt (README, "Upgrading PreTeXt").
+export const { pretext: PRETEXT_VERSION, prefig: PREFIG_VERSION } =
+  JSON.parse(fs.readFileSync(new URL("../pretext-version.json", import.meta.url), "utf8"));
 // Workflows and the server-side check a book repository starts with (scripts/book-template/).
 const TEMPLATE = new URL("./book-template/", import.meta.url);
 export const TEMPLATE_FILES = [".github/workflows/check.yml", ".github/workflows/pages.yml",
@@ -23,7 +25,8 @@ export function templateFiles(record) {
   const out = {};
   for (const f of TEMPLATE_FILES) {
     out[f] = fs.readFileSync(new URL(f, TEMPLATE), "utf8")
-      .replaceAll("__PRETEXT_VERSION__", PRETEXT_VERSION).replaceAll("__BOOK_ID__", record.id);
+      .replaceAll("__PRETEXT_VERSION__", PRETEXT_VERSION)
+      .replaceAll("__PREFIG_VERSION__", PREFIG_VERSION).replaceAll("__BOOK_ID__", record.id);
   }
   return out;
 }
