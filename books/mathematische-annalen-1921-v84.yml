@@ -135,7 +135,7 @@ contents:
     authors:
       - "O. Mühlendyck"
     pages: "228-231"
-    status: wanted
+    status: listed
   - id: szego-1921
     kind: article
     title: "Über die Randwerte einer analytischen Funktion"
@@ -183,9 +183,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1921-v84/
     pdf: https://porism-library.org/mathematische-annalen-1921-v84/mathematische-annalen-1921-v84.pdf
     made_with: worker
-    covers: [perron-1921, hilb-1921, hilb-1921-2, jung-1921, baule-1921, bonnesen-1921, doetsch-1921, alexandrow-1921, bessel-hagen-1921, kneser-1921]
+    covers: [perron-1921, hilb-1921, hilb-1921-2, jung-1921, baule-1921, bonnesen-1921, muhlendyck-1921, doetsch-1921, alexandrow-1921, bessel-hagen-1921, kneser-1921]
     review:
       tier: ai-reviewed
-      release: "1f89f20"
+      release: "4e78fea"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-29"
