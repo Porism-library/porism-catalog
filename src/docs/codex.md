@@ -37,6 +37,8 @@ theon work --loop
 
 - **Your limit works the same way,** with the same `--max` and `--pace`. `theon usage --agent codex` shows where you stand.
   If your plan charges credits for heavier models, the worker cannot see those, so keep an eye on them yourself.
+- **We have no cost figures.** Codex reports tokens, not dollars, so the dollar figures on the [costs
+  page](/docs/costs-plans-models/#what-a-chapter-costs-with-claude) are for Claude only.
 - **It never switches models on you.** If OpenAI answers with a different model from the one you named, the worker stops.
 - **Codex can read more of your computer.** It cannot change files outside the job's folder or use the network, but it can
   read files elsewhere. If that worries you, read [What the AI can do on your computer](/contribute/#safety) first.

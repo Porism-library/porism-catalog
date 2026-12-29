@@ -56,12 +56,16 @@ theon work --loop --api --budget 20/day
   Your bill is on the [Claude Console](https://platform.claude.com/), where you can also set a spending limit of your own.
 - **If the key is refused or the credit runs out,** the worker stops.
 
-## What a chapter costs
+## What a chapter costs with Claude
 
-On a plan, you do not get a bill for this. The figures below are what the work costs at Anthropic's public prices, which is
-also what you pay with an API key. They come from our own worker in December 2026.
+**These figures are for Claude only.** We have none for Codex, because it tells the worker how many tokens it used but not what
+they cost. Please do not carry Claude's figures over to a ChatGPT plan. (OpenAI's [rate
+card](https://help.openai.com/en/articles/20001106-codex-rate-card) says how Codex counts usage.)
 
-| Job | At public prices |
+On a Claude plan, you do not get a bill for this. The figures are what the work costs at Anthropic's public prices, which is
+also what you pay with an Anthropic API key. They come from our own worker in December 2026.
+
+| Job | With Claude, at public prices |
 | --- | --- |
 | A short chapter, with its review and corrections | about $1 to $3 |
 | A long chapter, transcription only | about $8 to $12 |
