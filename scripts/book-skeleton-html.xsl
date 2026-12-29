@@ -43,6 +43,13 @@
     </xsl:choose>
 </xsl:template>
 
+<!-- The key holds each chapter's blocks whose title is a numeral, which   -->
+<!-- take no number of their own.  Looking back over the whole volume with -->
+<!-- "preceding::" for them made the time grow with the square of its      -->
+<!-- length (20 minutes for a long one).  Comparing @pi:serial relies on   -->
+<!-- blocks being numbered through the chapter in a journal volume.        -->
+<xsl:key name="porism-label-block" match="*[self::theorem or self::lemma or self::proposition or self::corollary or self::claim or self::fact or self::conjecture or self::axiom or self::principle or self::definition or self::example or self::remark][normalize-space(title) != '' and translate(normalize-space(title), 'IVXLC', '') = '']" use="generate-id(ancestor::chapter[1])"/>
+
 <!-- The blocks that share the one block counter (the figure-like ones -->
 <!-- have their own, distinct counter in a journal volume).             -->
 <xsl:template name="porism-is-label-block">
@@ -59,9 +66,8 @@
             <xsl:value-of select="normalize-space(title)"/>
         </xsl:when>
         <xsl:when test="$porism.numbering = 'article' and ancestor::chapter and not(@pi:serial = '')">
-            <xsl:variable name="chapter" select="generate-id(ancestor::chapter[1])"/>
-            <xsl:variable name="before" select="preceding::*[self::theorem or self::lemma or self::proposition or self::corollary or self::claim or self::fact or self::conjecture or self::axiom or self::principle or self::definition or self::example or self::remark][generate-id(ancestor::chapter[1]) = $chapter][normalize-space(title) != ''][translate(normalize-space(title), 'IVXLC', '') = '']"/>
-            <xsl:value-of select="@pi:serial - count($before)"/>
+            <xsl:variable name="labelled" select="key('porism-label-block', generate-id(ancestor::chapter[1]))"/>
+            <xsl:value-of select="@pi:serial - count($labelled[@pi:serial &lt; current()/@pi:serial])"/>
         </xsl:when>
         <xsl:otherwise>
             <xsl:apply-imports/>
