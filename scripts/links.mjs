@@ -12,3 +12,8 @@ const plain = (xml) => xml
   .replace(/\s+/g, " ");
 
 export const onlyLinksDiffer = (a, b) => plain(a) === plain(b);
+
+// The same, or an <em> that became a <term> where the book defines a word (or back): the words
+// are the reviewed ones, and only how a definition is marked has changed.
+const unmarked = (xml) => plain(xml).replace(/<(\/?)term>/g, "<$1em>");
+export const wordsUnchanged = (a, b) => unmarked(a) === unmarked(b);
