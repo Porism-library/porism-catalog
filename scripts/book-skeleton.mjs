@@ -114,6 +114,15 @@ export function levelsFor(chunking, hasParts) {
   return { chunking: (chunking === 1 ? 1 : 2) + o, divisions: 2 + o, blocks: 1 + o, equations: 1 + o, figures: 1 + o };
 }
 
+// PreTeXt numbers every chapter, so an unnumbered Introduction before Chapter I would push each
+// printed number up by one.  Such a book starts at 0 instead: the Introduction is Chapter 0 and
+// Chapter I is 1.  Not in a book with parts, where printed numbers may restart in each part.
+export function firstChapter(record) {
+  const [first, second] = (record.contents || []).filter((e) => entryElement(e) === "chapter");
+  const one = /^(I|1)$/.test(String(second?.number ?? "").trim());
+  return record.type !== "journal-volume" && !hasParts(record) && first && !first.number && one ? 0 : 1;
+}
+
 export function hasParts(record) {
   return (record.contents || []).some((e) => entryElement(e) === "part");
 }
@@ -264,8 +273,6 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
   if (reportUrl) html.push(
     "        <!-- A link at the foot of every page; xsl/porism-html.xsl adds the page and its entry to it. -->",
     `        <feedback href="${esc(reportUrl)}">Report a problem</feedback>`);
-  // first_chapter: 0 in the record keeps the printed chapter numbers of a book that opens with an
-  // unnumbered Introduction: the Introduction becomes Chapter 0, and Chapter I is 1.
   files["publication/publication.ptx"] = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Publication file.  The numbering mimics the original's levels where PreTeXt allows it. -->
 <publication>
@@ -278,7 +285,7 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
         <chunking level="${lv.chunking}"/>
     </common>
     <numbering>
-        <divisions level="${lv.divisions}"${record.first_chapter === 0 ? ` chapter-start="0"` : ""}/>
+        <divisions level="${lv.divisions}"${firstChapter(record) === 0 ? ` chapter-start="0"` : ""}/>
         <blocks level="${lv.blocks}"/>
         <equations level="${lv.equations}"/>
         <figures level="${lv.figures}" distinct="yes"/>
