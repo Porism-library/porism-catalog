@@ -16,10 +16,128 @@ rights:
 scans:
   - provider: internet-archive
     provider_id: bub_gb_UhgPAAAAIAAJ
+    sha256: 3348797ffd970026230a1790de42749c8a50b92896d8757a80460a6ff9345517
+    pages: 439
+    quality: {gate: pass}
 request:
   issue: 1625
-survey:
-  done: false
+survey: {done: true, issue: 2431}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-viii"
+    status: wanted
+  - id: introduction
+    kind: part
+    title: "Introduction"
+    pages: "1"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Euclid and the traditions about him"
+    pages: "1-6"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Euclid's other works"
+    pages: "7-18"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Greek commentators on the Elements other than Proclus"
+    pages: "19-28"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Proclus and his sources"
+    pages: "29-45"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "The text"
+    pages: "46-63"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "The scholia"
+    pages: "64-74"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Euclid in Arabia"
+    pages: "75-90"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Principal translations and editions of the Elements"
+    pages: "91-113"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Chapter IX"
+    pages: "114-151"
+    status: wanted
+  - id: book-1
+    kind: part
+    number: "I"
+    title: "Book I"
+    pages: "153"
+    status: wanted
+  - id: book-1-definitions
+    kind: chapter
+    title: "Definitions, postulates, common notions"
+    pages: "153-155"
+    status: wanted
+  - id: book-1-notes
+    kind: chapter
+    title: "Notes on definitions etc."
+    pages: "155-240"
+    status: wanted
+  - id: book-1-propositions
+    kind: chapter
+    title: "Book I. Propositions"
+    pages: "241-369"
+    status: wanted
+  - id: book-2
+    kind: part
+    number: "II"
+    title: "Book II"
+    pages: "370"
+    status: wanted
+  - id: book-2-definitions
+    kind: chapter
+    title: "Definitions"
+    pages: "370-372"
+    status: wanted
+  - id: book-2-geometrical-algebra
+    kind: chapter
+    title: "Geometrical algebra"
+    pages: "372-374"
+    status: wanted
+  - id: book-2-propositions
+    kind: chapter
+    title: "Book II. Propositions"
+    pages: "375-410"
+    status: wanted
+  - id: greek-index
+    kind: appendix
+    title: "Index of Greek words and forms"
+    pages: "411-412"
+    status: wanted
+  - id: english-index
+    kind: appendix
+    title: "English index"
+    pages: "413-424"
+    status: wanted
 editions: []

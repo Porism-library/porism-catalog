@@ -1,0 +1,270 @@
+book_id: mathematische-annalen-1921-v83
+surveyed: '2026-12-29T12:06:15Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.36
+  tokens:
+  minutes: 8.4
+scan:
+  provider: internet-archive
+  provider_id: sim_mathematische-annalen_1921_83
+  file: sim_mathematische-annalen_1921_83.pdf
+  sha256: 8e76b6de7ebf1b6a235b7468b30c965afb78a7edbccdac0238390b24a44b7819
+  bytes: 46983622
+  url: https://archive.org/download/sim_mathematische-annalen_1921_83/sim_mathematische-annalen_1921_83.pdf
+ocr:
+  prose_pages: 323
+  median_prose_confidence: 93.3
+  weak_pages:
+    - 1
+    - 3
+    - 282
+checks:
+  facts:
+    page_numbers_found: 269 of 321
+    page_numbers_not_found:
+      - 22
+      - 26
+      - 28
+      - 30
+      - 41
+      - 45
+      - 49
+      - 51
+      - 55
+      - 67
+      - 69
+      - 73
+      - 76
+      - 79
+      - 80
+      - 83
+      - 85
+      - 87
+      - 91
+      - 95
+      - 97
+      - 98
+      - 99
+      - 101
+      - 105
+      - 117
+      - 119
+      - 122
+      - 125
+      - 129
+      - 132
+      - 134
+      - 141
+      - 151
+      - 157
+      - 165
+      - 169
+      - 177
+      - 178
+      - 181
+    conventions: 8
+    conventions_unsettled: 3
+    html_chunking: 1
+    section_list: titled
+    entries: 22
+    figures: 8
+    uncertain: 4
+  warnings:
+    - PDF pages 6-6 between contents and noether-1921 belong to no entry
+pdf_pages: 331
+title_page: 3
+contents_pages: [5]
+page_map:
+  - {pdf_first: 3, pdf_last: 6, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 7, pdf_last: 145, printed_first: "1", style: arabic}
+  - {pdf_first: 146, pdf_last: 327, printed_first: "138", style: arabic}
+contents:
+  - id: contents
+    kind: front-matter
+    title: "Inhalt des dreiundachtzigsten Bandes"
+    pages: "[iii]"
+    pdf_pages: "5"
+    note: "List of the 21 articles in alphabetical order of author, with page numbers; no printed page number."
+  - id: noether-1921
+    kind: article
+    title: "Hieronymus Georg Zeuthen"
+    authors: ["M. Noether"]
+    pages: "1-23"
+    pdf_pages: "7-29"
+    note: "Obituary; ends with a numbered list of Zeuthen's writings (Schriftenverzeichnis), cited in the text as [23]."
+  - id: noether-1921-2
+    kind: article
+    title: "Idealtheorie in Ringbereichen"
+    authors: ["Emmy Noether"]
+    pages: "24-66"
+    pdf_pages: "30-72"
+    note: "Opens with its own table of contents (Inhaltsverzeichnis: Einleitung, § 1 to § 12) on the first page."
+  - id: ludwig-1921
+    kind: article
+    title: "Ein neues Fundamentalsystem für symmetrische Funktionen"
+    authors: ["Bernhard von Ludwig"]
+    pages: "67-69"
+    pdf_pages: "73-75"
+    note: "The volume's contents list the author as 'von Ludwig, B.' under L; id uses the surname without the particle."
+  - id: bauer-1921
+    kind: article
+    title: "Über relativ Galoissche Zahlkörper"
+    authors: ["Michael Bauer"]
+    pages: "70-73"
+    pdf_pages: "76-79"
+  - id: bauer-1921-2
+    kind: article
+    title: "Über die Differente eines algebraischen Zahlkörpers"
+    authors: ["Michael Bauer"]
+    pages: "74-76"
+    pdf_pages: "80-82"
+  - id: perron-1921
+    kind: article
+    title: "Über diophantische Approximationen"
+    authors: ["Oskar Perron"]
+    pages: "77-84"
+    pdf_pages: "83-90"
+  - id: kamke-1921
+    kind: article
+    title: "Verallgemeinerungen des Waring-Hilbertschen Satzes"
+    authors: ["E. Kamke"]
+    pages: "85-112"
+    pdf_pages: "91-118"
+    note: "Dedication under the byline: 'Dem Andenken an meinen Freund Dr. Detlef Cauer, gefallen am Kemmel-Berg 26. 4. 1918.'"
+  - id: radon-1921
+    kind: article
+    title: "Mengen konvexer Körper, die einen gemeinsamen Punkt enthalten"
+    authors: ["Johann Radon"]
+    pages: "113-115"
+    pdf_pages: "119-121"
+  - id: reidemeister-1921
+    kind: article
+    title: "Über die singulären Randpunkte eines konvexen Körpers"
+    authors: ["K. Reidemeister"]
+    pages: "116-118"
+    pdf_pages: "122-124"
+  - id: hake-1921
+    kind: article
+    title: "Über de la Vallée Poussins Ober- und Unterfunktionen einfacher Integrale und die Integraldefinition von Perron"
+    authors: ["Heinrich Hake"]
+    pages: "119-142"
+    pdf_pages: "125-150"
+    note: "Printed pages 138-139 are scanned twice (PDF 144-145 and again PDF 146-147); transcribe them once, from PDF 146-147 or whichever copy reads better."
+  - id: schur-1921
+    kind: article
+    title: "Über die Schwarzsche Extremaleigenschaft des Kreises unter den Kurven konstanter Krümmung"
+    authors: ["Axel Schur"]
+    pages: "143-148"
+    pdf_pages: "151-156"
+  - id: boehm-1921
+    kind: article
+    title: "Der Unabhängigkeitssatz für Doppelintegrale"
+    authors: ["K. Boehm"]
+    pages: "149-156"
+    pdf_pages: "157-164"
+  - id: boehm-1921-2
+    kind: article
+    title: "Über eine Eigenschaft der Minimalflächen"
+    authors: ["K. Boehm"]
+    pages: "157-160"
+    pdf_pages: "165-168"
+  - id: hilbert-1921
+    kind: article
+    title: "Adolf Hurwitz"
+    authors: ["D. Hilbert"]
+    pages: "161-172"
+    pdf_pages: "169-180"
+    note: "Obituary; ends with 'Verzeichnis der Veröffentlichungen von Adolf Hurwitz' (PDF 177-180)."
+  - id: schoenflies-1921
+    kind: article
+    title: "Zur Axiomatik der Mengenlehre"
+    authors: ["A. Schoenflies"]
+    pages: "173-200"
+    pdf_pages: "181-208"
+  - id: brouwer-1921
+    kind: article
+    title: "Besitzt jede reelle Zahl eine Dezimalbruchentwicklung?"
+    authors: ["L. E. J. Brouwer"]
+    pages: "201-210"
+    pdf_pages: "209-218"
+  - id: reinhardt-1921
+    kind: article
+    title: "Über Abbildungen durch analytische Funktionen zweier Veränderlicher"
+    authors: ["Karl Reinhardt"]
+    pages: "211-255"
+    pdf_pages: "219-263"
+    note: "Divided into an Einleitung and three Teile (I. Der analytische Raum; II. Die Übertragung des Schwarzschen Lemmas und des Spiegelungsprinzips; III. Die Abbildungsprobleme), each with its own § 1, § 2, ..."
+  - id: windau-1921
+    kind: article
+    title: "Über lineare Differentialgleichungen vierter Ordnung mit Singularitäten und die dazugehörigen Darstellungen willkürlicher Funktionen"
+    authors: ["Willi Windau"]
+    pages: "256-279"
+    pdf_pages: "264-287"
+    note: "Einleitung, then Erster Teil (Die Greensche Funktion) and Zweiter Teil (Darstellung willkürlicher Funktionen), with numbered sections 1., 2., ..."
+  - id: koschmieder-1921
+    kind: article
+    title: "Beweis des kubischen Reziprozitätsgesetzes mit Hilfe der elliptischen Funktionen"
+    authors: ["Lothar Koschmieder"]
+    pages: "280-285"
+    pdf_pages: "288-293"
+  - id: baule-1921
+    kind: article
+    title: "Über Kreise und Kugeln im Riemannschen Raum (Erste Mitteilung)"
+    authors: ["B. Baule"]
+    pages: "286-310"
+    pdf_pages: "294-318"
+    note: "'(Erste Mitteilung.)' is printed on its own line under the title. The article opens with its own Inhalt (I. Zweidimensionale Mannigfaltigkeiten, § 1-5; II. Mehrdimensionale Mannigfaltigkeiten, § 6-11)."
+  - id: pal-1921
+    kind: article
+    title: "Ein Minimumproblem für Ovale"
+    authors: ["Julius Pál"]
+    pages: "311-319"
+    pdf_pages: "319-327"
+notation:
+  - "German of 1920-21 in the old orthography (daß, muß, Integralfunktion, Teil, Mitteilung); keep the spelling as printed. Emphasis is by letterspacing (gesperrt) in roman text and by italics; theorem statements are set in italics."
+  - "Each article begins with title, 'Von', author 'in <place>', a short rule; it ends with place and date in some cases and always with '(Eingegangen am <date>.)' in small type."
+  - "Footnotes are numbered afresh in each article with a superscript numeral and closing parenthesis ('¹)'); some pages use asterisks ('*)')."
+  - "Sections: most articles use centred headings '§ 1.' (often with a title below), restarting in each article (and in Reinhardt's article in each Teil). Bauer, Boehm, Pál and others number paragraphs '1.', '2.' in bold at the start of the paragraph. Cite as printed: '§ 3', 'Nr. 5', 'S. 225'."
+  - "Equation numbers are at the left margin in parentheses: (1), (2), (14a), (4'), (4₁). Perron numbers his opening inequalities with roman numerals (I), (II), (III). Theorems are 'Satz 1.', 'Hilfssatz', 'Definition', 'Zusatz' in spaced bold or roman."
+  - "M. Noether's obituary cites Zeuthen's writings by number in square brackets ([23], [23'])."
+  - "E. Noether: ideals and modules in Fraktur capitals (𝔐, 𝔄, 𝔅, 𝔇, 𝔈, 𝔔, 𝔓, ...), ring elements in italic lower case; least common multiple written [𝔄, 𝔅], greatest common divisor (𝔄, 𝔅) (PDF 41)."
+  - "Schoenflies: sets as italic capitals M, N, P; relations between sets written with italic small letters between them (M a M, M d M, M N P) and equivalence with ∼ ('M′ ∼ M', PDF 187)."
+  - "Hake: closed intervals in angle brackets ⟨a, b⟩ ('\\langle a, b\\rangle', PDF 148), open intervals in parentheses (a, b); derivates D⁺, D₊ etc.; point sets in Fraktur (𝔐, 𝔖, ℭ, 𝔗); transfinite integrals with a left superscript ordinal (ᵞL)."
+  - "Reinhardt: complex conjugates written with a bar (z̄₁, z̄₂), PDF 224."
+  - "Inequalities: Perron, Kamke, Hake set ≦ and ≧ with the double bar (\\leqq, \\geqq). Keep that form wherever the page shows the double bar."
+  - "Roots with an index are set as ∜q-style surds with the index above the hook (Perron, PDF 83-85: '\\sqrt[n]{q}')."
+html_chunking: {level: 1, section_list: titled, reason: "journal volume: one page per article"}
+conventions:
+  - {glyphs: "a / α", rule: "Italic a has a small closed bowl and an upright stem ending in a short tail at the right (Reinhardt's a₁, Kamke's a_ν); α is a rounder open loop whose right side crosses into two short tails, with no stem (Perron's α_ν).", latex: 'a, \alpha', reference_pdf_pages: [83, 85, 92, 224], settled: true, crops: [{pdf_page: 85, box: [270, 168, 270, 56], shows: '\left|\alpha_\nu - \frac{p_\nu}{q}\right| < \frac{\delta}{q\sqrt[n]{q}} \quad (\nu = 1'}, {pdf_page: 92, box: [330, 130, 200, 62], shows: 'f(x) = \sum_{\nu=0}^{n} a_\nu x^\nu'}, {pdf_page: 224, box: [300, 1015, 160, 40], shows: 'a_1 \cdot z_1 + c_1 \cdot \bar z_1'}]}
+  - {glyphs: "v / ν", rule: "ν is used as a summation index and subscript (Perron, Kamke): its left stroke curves down to a pointed base. No italic v was compared at close range; distinguish by use (ν as index, v as a variable or function) and check the image.", latex: 'v, \nu', reference_pdf_pages: [83, 92], settled: false, crops: [{pdf_page: 92, box: [330, 130, 200, 62], shows: 'f(x) = \sum_{\nu=0}^{n} a_\nu x^\nu'}]}
+  - {glyphs: "≦ / ≤ ; ≧ / ≥", rule: "The volume's inequality signs have two bars under the angle (≦, ≧), clearly distinct from < and >; write \\leqq and \\geqq. If an article shows a single bar, keep \\leq there and note it.", latex: '\leqq, \geqq', reference_pdf_pages: [85, 92, 148], settled: true, crops: [{pdf_page: 85, box: [198, 436, 98, 36], shows: '|k_\nu| \leqq \sqrt[n]{q}'}, {pdf_page: 92, box: [665, 142, 85, 32], shows: '(n \geqq 2)'}]}
+  - {glyphs: "0 / O", rule: "In Hake the digit 0 and the italic letter O (Oberfunktion O(x)) look almost alike at this resolution; decide by meaning (a bound or value is 0, the function is O).", latex: '0, O', reference_pdf_pages: [148], settled: false, crops: [{pdf_page: 148, box: [372, 176, 245, 44], shows: '0 \leqq O(x) - F(x) < \frac{\varepsilon}{2}'}]}
+  - {glyphs: "ε", rule: "Epsilon is the open, lunate form (like ϵ written loosely); write \\varepsilon throughout for consistency. No ∈ sign was seen in the volume.", latex: '\varepsilon', reference_pdf_pages: [148], settled: true, crops: [{pdf_page: 148, box: [372, 176, 245, 44], shows: '0 \leqq O(x) - F(x) < \frac{\varepsilon}{2}'}]}
+  - {glyphs: "∼", rule: "Schoenflies's equivalence of sets is a single tilde on the axis, between italic capitals.", latex: '\sim', reference_pdf_pages: [187], settled: true, crops: [{pdf_page: 187, box: [225, 372, 270, 34], shows: 'M'' \sim M \text{ und kein } M_1 \sim M'}]}
+  - {glyphs: "⟨ ⟩", rule: "Hake's closed interval brackets are angle brackets, not < >.", latex: '\langle a, b\rangle', reference_pdf_pages: [148], settled: true, crops: [{pdf_page: 148, box: [598, 136, 64, 30], shows: '\langle a, b\rangle'}]}
+  - {glyphs: "Fraktur 𝔅 / 𝔇 / 𝔒 / 𝔔 ; 𝔈 / ℭ", rule: "E. Noether's Fraktur capitals are heavy and small at 150 dpi; 𝔐 and 𝔄 are clear, but 𝔇 against 𝔒/𝔔 and 𝔈 against ℭ cannot be told apart with certainty from the scan. 𝔅 and 𝔇 stand side by side as two decompositions (𝔐 = [𝔅₁ … 𝔅ₖ] = [𝔇₁ … 𝔇ₗ], PDF 41) and the OCR mixes them; zoomed, 𝔅 has a hooked, two-part upper bowl and 𝔇 a single closed round body. Keep the two families apart. A reviewer should settle them from a sharper copy or the article's own definitions.", latex: '\mathfrak{B}, \mathfrak{D}, \mathfrak{O}, \mathfrak{Q}, \mathfrak{E}, \mathfrak{C}', reference_pdf_pages: [41], settled: false, crops: [{pdf_page: 41, box: [268, 1004, 300, 30], shows: '\mathfrak{M} = [\mathfrak{D}_1, \mathfrak{E}_1],\ \mathfrak{E}_1 = [\mathfrak{D}_2, \mathfrak{E}_{12}]'}, {pdf_page: 41, box: [185, 1029, 470, 26], shows: '\mathfrak{M} = [\mathfrak{A}_i, \mathfrak{M}] = [\mathfrak{A}_i, \mathfrak{D}_1, \mathfrak{E}_1] = [[\mathfrak{A}_i, \mathfrak{D}_1], [\mathfrak{A}_i, \mathfrak{E}_1]].'}, {pdf_page: 41, box: [255, 870, 310, 30], shows: '\mathfrak{M} = [\mathfrak{B}_1 \ldots \mathfrak{B}_k] = [\mathfrak{D}_1 \ldots \mathfrak{D}_l].'}]}
+figures:
+  - {entry: reinhardt-1921, pdf_page: 236, label: "Fig. 1", caption: "Leitbereich of a Kreisbereich in an absolute plane (quadrants shaded); no caption beyond the label"}
+  - {entry: reinhardt-1921, pdf_page: 241, label: "Fig. 2", caption: "Kreisbereich with the 'Schale' through an inner point P and the plane E; no caption beyond the label"}
+  - {entry: windau-1921, pdf_page: 265, label: "Fig. 1", caption: "Integration path W over the segments C A B in the complex plane; no caption beyond the label"}
+  - {entry: windau-1921, pdf_page: 284, label: "Fig. 2", caption: "Integration path in the complex plane (sector with segments); no caption beyond the label"}
+  - {entry: pal-1921, pdf_page: 321, label: "Fig. 1", caption: "Oval G with inscribed circle g and the triangles PQR and P1Q1R1, pieces I-IV"}
+  - {entry: pal-1921, pdf_page: 323, label: "Fig. 2", caption: "Fujiwara triangle A1B1C1 with circle g and the figure F"}
+  - {entry: pal-1921, pdf_page: 325, label: "Fig. 3", caption: "Non-convex Jordan region inside the Fujiwara triangle bounded by three circular arcs"}
+  - {entry: pal-1921, pdf_page: 327, label: "Fig. 4", caption: "Circular-arc two-gon (Zweieck) in the equilateral triangle"}
+scan_problems:
+  - {pdf_page: 1, problem: "Front wrapper of the volume (title-page text on card); PDF 2 is its blank inside. Not part of the book; no segment."}
+  - {pdf_page: 146, problem: "Printed pages 138-139 (Hake) are scanned twice: PDF 144-145 and PDF 146-147 show the same two pages. All later PDF pages are therefore 8 ahead of the printed number instead of 6."}
+  - {pdf_page: 147, problem: "Equation (39) is set or scanned skewed; the text layer reads it as sideways text. Read it from the image (or from the other copy, PDF 145)."}
+  - {pdf_page: 328, problem: "Blank page after the last article (presumably the unnumbered verso, p. [320]); PDF 329-331 are the back wrapper and a black frame. Left out of the page map."}
+uncertain:
+  - {pdf_page: 41, what: "Fraktur capitals in E. Noether's article (𝔅 vs 𝔇 in the OCR, 𝔇 vs 𝔒/𝔔, 𝔈 vs ℭ) not reliably distinguishable at 150 dpi."}
+  - {pdf_page: 148, what: "Digit 0 vs italic O in Hake's formulas (Oberfunktion O(x))."}
+  - {pdf_page: 104, what: "Small marks in the outer margins of several Kamke pages (PDF 104-111) on the contact sheet; probably show-through or marginal equation fragments read sideways by OCR. Check the image when transcribing those pages."}
+  - {pdf_page: 72, what: "E. Noether's article ends with 'Erlangen, Oktober 1920' although the byline says Göttingen; recorded as printed."}
+summary: "Mathematische Annalen, Band 83 (Berlin: Springer, 1921): a journal volume of 21 articles (printed pp. 1-319), including obituaries of Zeuthen (M. Noether) and Hurwitz (Hilbert), E. Noether's 'Idealtheorie in Ringbereichen' and Brouwer's paper on decimal expansions, plus the volume's contents page. The 150-dpi scan is complete and legible, with printed pp. 138-139 scanned twice (PDF 144-147) and wrappers at both ends; eight figures, in Reinhardt, Windau and Pál."
