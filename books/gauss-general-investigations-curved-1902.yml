@@ -38,7 +38,7 @@ contents:
     kind: chapter
     title: "Gauss's Abstract of the Disquisitiones generales circa superficies curvas, presented to the Royal Society of Göttingen"
     pages: "45-49"
-    status: wanted
+    status: listed
   - id: notes-1827
     kind: chapter
     title: "Notes"
@@ -69,9 +69,9 @@ editions:
     html: https://porism-library.org/gauss-general-investigations-curved-1902/
     pdf: https://porism-library.org/gauss-general-investigations-curved-1902/gauss-general-investigations-curved-1902.pdf
     made_with: worker
-    covers: [paper-1827]
+    covers: [paper-1827, abstract-1827]
     review:
       tier: ai-reviewed
-      release: "48a90e8"
+      release: "42e8405"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-29"
