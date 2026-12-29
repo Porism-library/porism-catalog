@@ -78,6 +78,17 @@ export function submission({ url, repo, pr, now = Date.now() }) {
   return { state: "wait" };
 }
 
+// A scout's batch is done when its pull request is merged, but a book whose scan could not be
+// downloaded just then stays `new` in backlog.csv.  When that is the book the batch is named after,
+// the same job is wanted again, and its submitted issue has no way back.  Returns why it starts over, or
+// null.  A run that began before the merge still sees the old backlog, so give it a while.  A pull
+// request closed without merging is a person's no, and stays one.
+export const MERGED_FOR_MS = 20 * 60 * 1000;
+export function scoutAgain(pr, now = Date.now()) {
+  return pr?.merged && now - Date.parse(pr.merged_at) > MERGED_FOR_MS
+    ? `${pr.html_url} was merged and left some of its books for later` : null;
+}
+
 // Whether the bot merges, and if not, why.  Everything it looks at is passed in:
 //   job           { book_id, entry_id } of the review job; for a fix's review also branch and record
 //                 (reviewTarget), which default to an entry's

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { reviewJobs, mergeDecision, mergeComment, parsePr } from "../scripts/reviews.mjs";
+import { reviewJobs, mergeDecision, mergeComment, parsePr, scoutAgain } from "../scripts/reviews.mjs";
 
 const PR = "https://github.com/porism-library/some-book-1900/pull/7";
 const site = { book_org: "porism-library" };
@@ -147,4 +147,13 @@ test("a submission that can never be merged sends its job back to the queue", as
   assert.equal(at({ state: "closed", merged: false, closed_at: "2026-12-24T10:00:00Z" }), "reopen");
   assert.equal(at(null), "reopen");
   assert.equal(at({ state: "open" }, "https://github.com/ann/some-book/pull/2"), "reopen");
+});
+
+test("a merged scout batch that is still wanted starts over, a refused one does not", () => {
+  const now = Date.parse("2027-01-02T12:00:00Z");
+  const pr = { html_url: PR, state: "closed", merged: true, merged_at: "2027-01-02T11:00:00Z" };
+  assert.match(scoutAgain(pr, now), /left some of its books for later/);
+  assert.equal(scoutAgain({ ...pr, merged_at: "2027-01-02T11:55:00Z" }, now), null); // this run may have an older backlog
+  assert.equal(scoutAgain({ ...pr, merged: false, merged_at: null }, now), null);
+  assert.equal(scoutAgain({ ...pr, state: "open", merged: false, merged_at: null }, now), null);
 });
