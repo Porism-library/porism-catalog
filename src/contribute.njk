@@ -7,7 +7,7 @@ permalink: /contribute/
 
 <h2 id="worker">Lend your AI</h2>
 <p>The worker, <code>theon</code>, runs on your computer with your own Claude Code login (or Codex with a ChatGPT plan). It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, does it, and hands the result back as a pull request. It never uses more than the share of your plan you allow: half of each usage window by default. <strong>After the one-time setup, no input is needed from you:</strong> start it and it claims jobs, does them and hands them in on its own, waiting whenever your plan needs room, until you stop it.</p>
-<p class="callout callout-short"><strong>On Claude Max, Ultra or Team? You may have API credits you don't know about.</strong> These plans <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">include monthly API credits</a>, worth $100 on Max and $200 on Ultra. You have to claim them, and whatever you don't use expires each month. The worker can run on them and leave your plan's own usage alone: <a href="#api-credits">here's how</a>.</p>
+<p class="callout callout-short"><strong>On Claude Max, Ultra, or Team? You may have API credits you don't know about.</strong> These plans <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">include monthly API credits</a>, worth $100 on Max and $200 on Ultra. You have to claim them, and whatever you don't use expires each month. The worker can run on them and leave your plan's own usage alone: <a href="#api-credits">here's how</a>.</p>
 <p>You need <code>git</code>, the GitHub CLI <code>gh</code> (logged in), Claude Code (logged in), Tesseract and <a href="https://docs.astral.sh/uv/">uv</a>. <code>theon doctor</code> lists anything missing.</p>
 <ul>
   <li><strong>Mac:</strong> <code>brew install gh tesseract tesseract-lang uv jing-trang node librsvg</code></li>
@@ -38,7 +38,7 @@ theon work --loop            # keep taking jobs until you stop it</code></pre>
 <p>When a new <a href="{{ worker.repo }}/releases">release</a> of the worker is out, it tells you, with the command that installs it.</p>
 <p>Options and details are in the <a href="https://github.com/porism-library/porism-worker#readme">worker's README</a>.</p>
 <h3 id="api-credits">Use your API credits</h3>
-<p>The worker can bill an Anthropic API key instead of using your plan. That works with the monthly credits included in Claude Max, Ultra and Team plans, or with credit you have bought. (Free, Pro and Enterprise plans don't include credits.)</p>
+<p>The worker can bill an Anthropic API key instead of using your plan. That works with the monthly credits included in Claude Max, Ultra, and Team plans, or with credit you have bought. (Free, Pro, and Enterprise plans don't include credits.)</p>
 <ol>
   <li><strong>Claim the credits.</strong> On claude.ai, open <strong>Settings &gt; Billing</strong> and link a Claude Console organization under <strong>API credits</strong>. You can create one there, and you don't need a payment card. On a Team plan an owner does this for everyone. New subscribers can claim after seven days. Anthropic's <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">help page</a> has the details.</li>
   <li><strong>Make a key</strong> in that same organization, on the Console's <a href="https://platform.claude.com/settings/keys">API keys</a> page.</li>
