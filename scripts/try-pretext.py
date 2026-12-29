@@ -413,7 +413,8 @@ def report(results: dict, a, versions: str) -> str:
             "" if not web else "same" if not web["words"] and not web["gone"] and not web["added"] else
             f"{plural(len(web['words']), 'place')}, {len(web['added'])} pages added, {len(web['gone'])} gone",
             "" if not web else "not looked at" if looked is None else
-            f"{len(seen)} of {plural(len(looked), 'page')} differ" if seen else f"same ({plural(len(looked), 'page')})",
+            (f"{len(seen)} of {plural(len(looked), 'page')} differ" if seen else f"same ({plural(len(looked), 'page')})")
+            + f", {sum(x['math']['new'][0] for x in looked)} formulas typeset",
             cell(o["validate"]["ok"], n["validate"]["ok"], va == vb, f"{plural(new_v, 'new message')}, {sum((va - vb).values())} fewer"),
             pcell]) + " |")
         for k in (web or {}).get("kinds", []):

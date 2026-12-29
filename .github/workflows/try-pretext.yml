@@ -61,7 +61,7 @@ jobs:
             --new-xsl scripts --out "$RUNNER_TEMP/try" ${books:+--books "${books[@]}"}
       - name: Show the report
         if: always()
-        run: head -c 900000 "$RUNNER_TEMP/try/report.md" >> "$GITHUB_STEP_SUMMARY"
+        run: head -c 900000 "$RUNNER_TEMP/try/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
