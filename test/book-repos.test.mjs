@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { seedFiles, bookRepoName } from "../scripts/book-repos.mjs";
+import { skeleton as renderSkeleton } from "../scripts/book-skeleton.mjs";
 import { buildQueue } from "../scripts/lib.mjs";
 
 const record = {
@@ -334,4 +335,10 @@ test("the colophon has wording for every rights basis, and refuses one it does n
   assert.match(text("us-not-renewed"), /we found no renewal of its copyright/);
   assert.doesNotMatch(text("us-not-renewed"), /has expired/);
   assert.throws(() => text("us-no-notice"), /no wording for the rights basis/);
+});
+
+test("a book that opens with an unnumbered chapter can number its chapters from 0", () => {
+  const pub = (extra) => renderSkeleton({ id: "some-book-1900", type: "book", title: "X", authors: ["A"], published: { year: 1900 }, language: "en", rights: { basis: "us-public-domain-by-age" }, contents: [], ...extra })["publication/publication.ptx"];
+  assert.match(pub({ first_chapter: 0 }), /<divisions level="2" chapter-start="0"\/>/);
+  assert.match(pub({}), /<divisions level="2"\/>/);
 });

@@ -264,6 +264,8 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
   if (reportUrl) html.push(
     "        <!-- A link at the foot of every page; xsl/porism-html.xsl adds the page and its entry to it. -->",
     `        <feedback href="${esc(reportUrl)}">Report a problem</feedback>`);
+  // first_chapter: 0 in the record keeps the printed chapter numbers of a book that opens with an
+  // unnumbered Introduction: the Introduction becomes Chapter 0, and Chapter I is 1.
   files["publication/publication.ptx"] = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Publication file.  The numbering mimics the original's levels where PreTeXt allows it. -->
 <publication>
@@ -276,7 +278,7 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
         <chunking level="${lv.chunking}"/>
     </common>
     <numbering>
-        <divisions level="${lv.divisions}"/>
+        <divisions level="${lv.divisions}"${record.first_chapter === 0 ? ` chapter-start="0"` : ""}/>
         <blocks level="${lv.blocks}"/>
         <equations level="${lv.equations}"/>
         <figures level="${lv.figures}" distinct="yes"/>
