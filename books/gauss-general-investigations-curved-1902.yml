@@ -53,7 +53,7 @@ contents:
     kind: chapter
     title: "Notes"
     pages: "111-114"
-    status: wanted
+    status: listed
   - id: bibliography
     kind: appendix
     title: "Bibliography"
@@ -69,9 +69,9 @@ editions:
     html: https://porism-library.org/gauss-general-investigations-curved-1902/
     pdf: https://porism-library.org/gauss-general-investigations-curved-1902/gauss-general-investigations-curved-1902.pdf
     made_with: worker
-    covers: [introduction, paper-1827, abstract-1827, bibliography, corrigenda]
+    covers: [introduction, paper-1827, abstract-1827, notes-1825, bibliography, corrigenda]
     review:
       tier: ai-reviewed
-      release: "3f74bc5"
+      release: "b84f868"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-29"
