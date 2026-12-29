@@ -34,6 +34,7 @@ theon setup                  # gets scan-to-pretext and PreTeXt
 theon work --once --dry-run  # a trial run: no claim, no pull request
 theon work --loop            # keep taking jobs until you stop it</code></pre>
 <p>Transcribing needs a strong model: Claude Opus 5.5 or later, or GPT-6.1 Sol or later with Codex. If your plan starts Claude Code on a lighter one, the worker says so before it takes a job; add <code>--model opus</code> to both <code>theon work</code> lines.</p>
+<p><strong>No plan, but API credit?</strong> The worker can bill Claude Code to an Anthropic API key instead, up to a budget you name: set <code>ANTHROPIC_API_KEY</code> and run <code>theon work --loop --api --budget 20/day</code>. A long chapter can cost $15, a short article one to three dollars. It never uses a key unless you add <code>--api</code>. <a href="https://github.com/porism-library/porism-worker#an-api-key-instead-of-a-plan">How the budget works</a>.</p>
 <p>When a new <a href="{{ worker.repo }}/releases">release</a> of the worker is out, it tells you, with the command that installs it.</p>
 <p>Options and details are in the <a href="https://github.com/porism-library/porism-worker#readme">worker's README</a>.</p>
 <h3 id="safety">What the AI can do on your computer</h3>
