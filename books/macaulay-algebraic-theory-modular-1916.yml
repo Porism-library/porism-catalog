@@ -22,7 +22,6 @@ scans:
 survey: {done: true, issue: 876}
 status: listed
 listed_on: "2026-12-29"
-first_chapter: 0
 contents:
   - id: preface
     kind: front-matter

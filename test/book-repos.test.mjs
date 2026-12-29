@@ -2,7 +2,6 @@ import fs from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { seedFiles, bookRepoName } from "../scripts/book-repos.mjs";
-import { skeleton as renderSkeleton } from "../scripts/book-skeleton.mjs";
 import { buildQueue } from "../scripts/lib.mjs";
 
 const record = {
@@ -337,8 +336,27 @@ test("the colophon has wording for every rights basis, and refuses one it does n
   assert.throws(() => text("us-no-notice"), /no wording for the rights basis/);
 });
 
-test("a book that opens with an unnumbered chapter can number its chapters from 0", () => {
-  const pub = (extra) => renderSkeleton({ id: "some-book-1900", type: "book", title: "X", authors: ["A"], published: { year: 1900 }, language: "en", rights: { basis: "us-public-domain-by-age" }, contents: [], ...extra })["publication/publication.ptx"];
-  assert.match(pub({ first_chapter: 0 }), /<divisions level="2" chapter-start="0"\/>/);
-  assert.match(pub({}), /<divisions level="2"\/>/);
+test("an unnumbered Introduction before Chapter I is Chapter 0, so printed chapter numbers hold", async () => {
+  const { firstChapter, skeleton } = await import("../scripts/book-skeleton.mjs");
+  const ch = (id, number) => ({ id, kind: "chapter", title: id, status: "wanted", ...(number ? { number } : {}) });
+  const book = (contents, type = "book") => ({ id: "some-book-1900", type, title: "X", authors: ["A"], published: { year: 1900 }, language: "en", rights: { basis: "us-public-domain-by-age" }, contents });
+  const preface = { id: "preface", kind: "front-matter", title: "Preface", status: "wanted" };
+  assert.equal(firstChapter(book([preface, ch("introduction"), ch("ch1", "I"), ch("ch2", "II")])), 0);
+  assert.equal(firstChapter(book([ch("ch1", "I"), ch("ch2", "II")])), 1);
+  assert.equal(firstChapter(book([ch("a"), ch("b"), ch("c")])), 1, "a book that numbers no chapter");
+  assert.equal(firstChapter(book([ch("introduction"), { id: "part1", kind: "part", title: "Part I", status: "wanted" }, ch("ch1", "I")])), 1, "a book with parts");
+  assert.equal(firstChapter(book([ch("a"), ch("b", "1")], "journal-volume")), 1);
+  assert.equal(firstChapter(book([])), 1);
+  const pub = (contents) => skeleton(book(contents))["publication/publication.ptx"];
+  assert.match(pub([ch("introduction"), ch("ch1", "I")]), /<divisions level="2" chapter-start="0"\/>/);
+  assert.match(pub([ch("ch1", "I")]), /<divisions level="2"\/>/);
+});
+
+test("a front-matter Introduction is a preface with that title: PreTeXt has no introduction there", async () => {
+  const { entryElement, placeholder, placeholders } = await import("../scripts/book-skeleton.mjs");
+  const e = { id: "introduction", kind: "front-matter", title: "Introduction", pages: "iii-v", status: "wanted" };
+  assert.equal(entryElement(e), "preface");
+  assert.match(placeholder(e, "preface"), /<preface xml:id="introduction"[^>]*>\n    <title>Introduction<\/title>/);
+  assert.ok(placeholders(e, "preface").includes(placeholder(e, "introduction")), "books seeded earlier still count as untranscribed");
+  assert.equal(placeholders({ ...e, title: "Preface" }, "preface").some((t) => t.includes("<introduction")), false);
 });
