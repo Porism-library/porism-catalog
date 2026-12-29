@@ -17,7 +17,265 @@ scans:
     sha256: 1f23deca2cd33a76363a4387a6d7e2eba5a6ac7242cfae08a68f648d11d94bc2
     pages: 581
     note: Internet Archive copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 483}
 status: scan-ready
-contents: []
+contents:
+  - id: inhalt
+    kind: front-matter
+    title: "Inhalt des vierundsechzigsten Bandes"
+    pages: "III-IV"
+    status: wanted
+  - id: perron-1907
+    kind: article
+    title: "Grundlagen für eine Theorie des Jacobischen Kettenbruchalgorithmus"
+    authors:
+      - "Oskar Perron"
+    pages: "1-76"
+    status: wanted
+  - id: hardy-1907
+    kind: article
+    title: "Some theorems concerning infinite series"
+    authors:
+      - "G. H. Hardy"
+    pages: "77-94"
+    status: wanted
+  - id: caratheodory-1907
+    kind: article
+    title: "Über den Variabilitätsbereich der Koeffizienten von Potenzreihen, die gegebene Werte nicht annehmen"
+    authors:
+      - "C. Carathéodory"
+    pages: "95-115"
+    status: wanted
+  - id: faber-1907
+    kind: article
+    title: "Über polynomische Entwicklungen II"
+    authors:
+      - "Georg Faber"
+    pages: "116-135"
+    status: wanted
+  - id: prasad-1907
+    kind: article
+    title: "Über eine Klasse von nichtanalytischen Flächen konstanter positiver Gaußscher Krümmung"
+    authors:
+      - "G. Prasad"
+    pages: "136-141"
+    status: wanted
+  - id: muller-1907
+    kind: article
+    title: "Über die Anziehung eines homogenen Ellipsoids"
+    authors:
+      - "J. O. Müller"
+    pages: "142-149"
+    status: wanted
+  - id: whittemore-1907
+    kind: article
+    title: "A Note on the Problem of Three Bodies"
+    authors:
+      - "J. K. Whittemore"
+    pages: "150-155"
+    status: wanted
+  - id: rethy-1907
+    kind: article
+    title: "Bemerkungen zur Note des Herrn Philip E. B. Jourdain über das Prinzip der kleinsten Aktion"
+    authors:
+      - "Moritz Réthy"
+    pages: "156-159"
+    status: wanted
+  - id: preisaufgabe-1907
+    kind: article
+    title: "Preisaufgabe der Fürstlich Jablonowskischen Gesellschaft für das Jahr 1910"
+    authors:
+      - "Fürstlich Jablonowskische Gesellschaft"
+    pages: "160"
+    status: wanted
+  - id: schmidt-1907
+    kind: article
+    title: "Zur Theorie der linearen und nicht linearen Integralgleichungen. Zweite Abhandlung: Auflösung der allgemeinen linearen Integralgleichung"
+    authors:
+      - "Erhard Schmidt"
+    pages: "161-174"
+    status: wanted
+  - id: klein-1907
+    kind: article
+    title: "Bemerkungen zur Theorie der linearen Differentialgleichungen zweiter Ordnung"
+    authors:
+      - "F. Klein"
+    pages: "175-196"
+    status: wanted
+  - id: meyer-1907
+    kind: article
+    title: "Über die Kongruenzaxiome der Geometrie"
+    authors:
+      - "Eugen Meyer"
+    pages: "197-206"
+    status: wanted
+  - id: meyer-1907-2
+    kind: article
+    title: "Flächeninhalts- und Volumengleichheit vom projektiven Standpunkte"
+    authors:
+      - "Eugen Meyer"
+    pages: "207-230"
+    status: wanted
+  - id: mollerup-1907
+    kind: article
+    title: "Die Definition des Mengenbegriffs"
+    authors:
+      - "Johannes Mollerup"
+    pages: "231-238"
+    status: wanted
+  - id: frank-1907
+    kind: article
+    title: "Über einen Satz von Routh und ein damit zusammenhängendes Problem der Variationsrechnung"
+    authors:
+      - "Philipp Frank"
+    pages: "239-247"
+    status: wanted
+  - id: perron-1907-2
+    kind: article
+    title: "Zur Theorie der Matrices"
+    authors:
+      - "Oskar Perron"
+    pages: "248-263"
+    status: wanted
+  - id: loewy-1907
+    kind: article
+    title: "Über die Gruppen linearer homogener Substitutionen vom Typus einer endlichen Gruppe"
+    authors:
+      - "Alfred Loewy"
+    pages: "264-272"
+    status: wanted
+  - id: fejer-1907
+    kind: article
+    title: "Über die Fouriersche Reihe"
+    authors:
+      - "Leopold Fejér"
+    pages: "273-288"
+    status: wanted
+  - id: brill-1907
+    kind: article
+    title: "Über algebraische Raumkurven"
+    authors:
+      - "A. Brill"
+    pages: "289-324"
+    status: wanted
+  - id: bauer-1907
+    kind: article
+    title: "Ganzzahlige Gleichungen ohne Affekt"
+    authors:
+      - "Michael Bauer"
+    pages: "325-327"
+    status: wanted
+  - id: junker-1907
+    kind: article
+    title: "Die Differentialgleichungen der Invarianten und Semiinvarianten einer binären (ternären) Form"
+    authors:
+      - "F. Junker"
+    pages: "328-343"
+    status: wanted
+  - id: miller-1907
+    kind: article
+    title: "The groups which contain less than six cyclic subgroups of the same order"
+    authors:
+      - "G. A. Miller"
+    pages: "344-356"
+    status: wanted
+  - id: taber-1907
+    kind: article
+    title: "Criteria for the irreducibility of groups of linear homogeneous transformations"
+    authors:
+      - "Henry Taber"
+    pages: "357-369"
+    status: wanted
+  - id: bolza-1907
+    kind: article
+    title: "Die Lagrangesche Multiplikatorenregel in der Variationsrechnung für den Fall von gemischten Bedingungen und die zugehörigen Grenzgleichungen bei variabeln Endpunkten"
+    authors:
+      - "Oskar Bolza"
+    pages: "370-387"
+    status: wanted
+  - id: bolza-1907-2
+    kind: article
+    title: "Berichtigung zu meinem Aufsatz: „O. Bolza, Ein Satz über eindeutige Abbildung und seine Anwendung in der Variationsrechnung“, Bd. 63, Seite 246 ff."
+    authors:
+      - "Oskar Bolza"
+    pages: "387"
+    status: wanted
+  - id: myller-lebedeff-1907
+    kind: article
+    title: "Die Theorie der Integralgleichungen in Anwendung auf einige Reihenentwicklungen"
+    authors:
+      - "Wera Myller-Lebedeff"
+    pages: "388-416"
+    status: wanted
+  - id: bernstein-1907
+    kind: article
+    title: "Über das Gaußsche Fehlergesetz"
+    authors:
+      - "Felix Bernstein"
+    pages: "417-448"
+    status: wanted
+  - id: hjelmslev-1907
+    kind: article
+    title: "Neue Begründung der ebenen Geometrie"
+    authors:
+      - "J. Hjelmslev"
+    pages: "449-474"
+    status: wanted
+  - id: jacobsthal-1907
+    kind: article
+    title: "Vertauschbarkeit transfiniter Ordnungszahlen"
+    authors:
+      - "Ernst Jacobsthal"
+    pages: "475-488"
+    status: wanted
+  - id: busche-1907
+    kind: article
+    title: "Über das Möbiussche Netz"
+    authors:
+      - "E. Busche"
+    pages: "489-494"
+    status: wanted
+  - id: losehand-1907
+    kind: article
+    title: "Über Kurven 12. und 10. Ordnung, die in der Enveloppentheorie auftreten"
+    authors:
+      - "O. Losehand"
+    pages: "495-511"
+    status: wanted
+  - id: loria-1907
+    kind: article
+    title: "Sopra certi inviluppi di cerchi"
+    authors:
+      - "Gino Loria"
+    pages: "512-516"
+    status: wanted
+  - id: hurwitz-1907
+    kind: article
+    title: "Über die Nullstellen der hypergeometrischen Funktion"
+    authors:
+      - "A. Hurwitz"
+    pages: "517-560"
+    status: wanted
+  - id: fleck-1907
+    kind: article
+    title: "Über die Darstellung ganzer Zahlen als Summen von sechsten Potenzen ganzer Zahlen"
+    authors:
+      - "Albert Fleck"
+    pages: "561-566"
+    status: wanted
+  - id: fleck-1907-2
+    kind: article
+    title: "Über die Darstellung gewisser ganzer rationalzahliger definiter Funktionen als Summen von vierten resp. sechsten Potenzen ganzer rationalzahliger Funktionen"
+    authors:
+      - "Albert Fleck"
+    pages: "567-572"
+    status: wanted
+  - id: bauer-1907-2
+    kind: article
+    title: "Über die außerwesentlichen Diskriminantenteiler einer Gattung"
+    authors:
+      - "Michael Bauer"
+    pages: "573-576"
+    status: wanted
 editions: []
