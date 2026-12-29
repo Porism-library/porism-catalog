@@ -58,7 +58,7 @@ contents:
     kind: appendix
     title: "Bibliography"
     pages: "115-126"
-    status: wanted
+    status: listed
   - id: corrigenda
     kind: appendix
     title: "Corrigenda et addenda"
@@ -69,9 +69,9 @@ editions:
     html: https://porism-library.org/gauss-general-investigations-curved-1902/
     pdf: https://porism-library.org/gauss-general-investigations-curved-1902/gauss-general-investigations-curved-1902.pdf
     made_with: worker
-    covers: [paper-1827, abstract-1827]
+    covers: [paper-1827, abstract-1827, bibliography]
     review:
       tier: ai-reviewed
-      release: "42e8405"
+      release: "f39362d"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-29"
