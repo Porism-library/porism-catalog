@@ -90,7 +90,7 @@ test("links between entries are not a change since review", async () => {
   assert.ok(wordsUnchanged(was, linked));
   assert.ok(wordsUnchanged("<p>a <em>limit point</em></p>", "<p>a <term>limit point</term></p>"));
   assert.ok(!wordsUnchanged("<p>a <em>limit point</em></p>", "<p>a <term>limit points</term></p>"));
-  assert.ok(!wordsUnchanged("<p>a limit point</p>", "<p>a <term>limit point</term></p>"));
+  assert.ok(wordsUnchanged("<p>a limit point</p>", "<p>a <term>limit point</term></p>"));
   assert.ok(!onlyLinksDiffer(was, linked.replace("x=1", "x=2")));
   assert.ok(!onlyLinksDiffer(was, linked.replace("and", 'and <xref ref="ch3"/>')));       // PreTeXt writes words there
 

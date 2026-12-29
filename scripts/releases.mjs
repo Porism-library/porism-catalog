@@ -44,8 +44,8 @@ export function changedEntries(record, before, now) {
 const RAW = "https://raw.githubusercontent.com";
 
 // { path: sha } of now, with the reviewed version's sha put back for each entry file whose only
-// change since is links between entries (scripts/link-references.mjs) or an <em> made a <term>: the
-// reviewed words stand.
+// change since is links between entries (scripts/link-references.mjs) or words marked as a <term>
+// or an <em>: the reviewed words stand.
 // Read from the public raw files, which do not count against the App's hourly limit.  A file
 // that cannot be read, or is not the version the list names, counts as changed.
 export async function withoutLinkEdits(repo, tag, before, now, token) {
