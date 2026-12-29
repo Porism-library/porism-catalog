@@ -5,7 +5,7 @@
 //   node scripts/seed-backlog.mjs [--max 1500]      at most this many new rows from each search
 import fs from "node:fs";
 import { loadRaw, publicDomainCutoff } from "./lib.mjs";
-import { BACKLOG_FILE, knownScans, loadBacklog, toCsv } from "./backlog.mjs";
+import { BACKLOG_FILE, knownScans, loadBacklog, mend, toCsv } from "./backlog.mjs";
 
 const max = Number(process.argv[process.argv.indexOf("--max") + 1]) || 1500;
 const any = (field, terms) => `${field}:(${terms.map((t) => `"${t}"`).join(" OR ")})`;
@@ -49,10 +49,12 @@ const known = knownScans(raw.records.map((r) => r.data));
 const backlog = loadBacklog();
 const rows = new Map(backlog.map((b) => [b.ia_id, b]));
 
+const plainTitle = (d) => mend(first(d.title)).replace(/\s+/g, " ").trim();
+
 // The title, with the volume when only Internet Archive's volume field gives it, so that the
 // volumes of a set can be told from copies of one book.
 function titleOf(d) {
-  const title = String(first(d.title)).replace(/\s+/g, " ").trim();
+  const title = plainTitle(d);
   const volume = String(first(d.volume)).replace(/\s+/g, " ").trim();
   return !/^\d{1,3}$/.test(volume) || /\b(vol|volume|bd|band|tome?|teil|theil|part|parte)\b/i.test(title) ? title : `${title}, vol. ${volume}`;
 }
@@ -65,7 +67,7 @@ for (const [name, what] of Object.entries(SEARCHES)) {
     for (const d of docs) {
       const row = rows.get(d.identifier);
       if (row) {
-        if (row.title === String(first(d.title)).replace(/\s+/g, " ").trim()) row.title = titleOf(d);
+        if (row.title === plainTitle(d)) row.title = titleOf(d);
         continue;
       }
       if (added >= max) continue;
@@ -73,7 +75,7 @@ for (const [name, what] of Object.entries(SEARCHES)) {
       const item = {
         ia_id: d.identifier,
         title: titleOf(d),
-        creator: String(first(d.creator)).replace(/\s+/g, " ").trim(),
+        creator: mend(first(d.creator)).replace(/\s+/g, " ").trim(),
         year: String(first(d.year)),
         language: LANG[lang] || lang,
         downloads: String(d.downloads ?? ""),
