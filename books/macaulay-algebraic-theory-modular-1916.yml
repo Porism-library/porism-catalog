@@ -48,7 +48,7 @@ contents:
     number: "I"
     title: "The Resultant"
     pages: "3-17"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
@@ -77,9 +77,9 @@ editions:
     html: https://porism-library.org/macaulay-algebraic-theory-modular-1916/
     pdf: https://porism-library.org/macaulay-algebraic-theory-modular-1916/macaulay-algebraic-theory-modular-1916.pdf
     made_with: worker
-    covers: [introduction]
+    covers: [introduction, ch1]
     review:
       tier: ai-reviewed
-      release: "0141281"
+      release: "5055532"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-29"
