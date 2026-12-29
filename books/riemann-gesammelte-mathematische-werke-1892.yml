@@ -1,0 +1,312 @@
+id: riemann-gesammelte-mathematische-werke-1892
+type: book
+title: Bernhard Riemann's Gesammelte mathematische Werke und wissenschaftlicher Nachlass
+subtitle: Edited by Heinrich Weber with Richard Dedekind. Supplement (Nachträge) edited by M. Noether and W. Wirtinger
+edition: 2nd edition
+authors:
+  - Bernhard Riemann
+published:
+  year: 1892
+  place: Leipzig
+  publisher: B. G. Teubner
+language: de
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1892 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1624; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: gesammeltemathem00riemuoft
+    sha256: 55f149d350e4541d0c536222b4a26d74ce5f751a2f0ef97c3b8d3559894de358
+    pages: 702
+    quality: {gate: pass}
+request:
+  issue: 1624
+survey: {done: true, issue: 2438}
+status: scan-ready
+contents:
+  - id: vorrede-1
+    kind: front-matter
+    title: "Vorrede zur ersten Auflage"
+    pages: "III-V"
+    status: wanted
+  - id: vorrede-2
+    kind: front-matter
+    title: "Vorrede zur zweiten Auflage"
+    pages: "VI-VII"
+    status: wanted
+  - id: abtheilung-1
+    kind: part
+    title: "Erste Abtheilung: Abhandlungen, die von Riemann selbst veröffentlicht sind"
+    pages: "1-2"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse"
+    pages: "3-48"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Ueber die Gesetze der Vertheilung von Spannungselectricität in ponderablen Körpern, wenn diese nicht als vollkommene Leiter oder Nichtleiter, sondern als dem Enthalten von Spannungselectricität mit endlicher Kraft widerstrebend betrachtet werden"
+    pages: "49-54"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Zur Theorie der Nobili'schen Farbenringe"
+    pages: "55-66"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Beiträge zur Theorie der durch die Gauss'sche Reihe F(α, β, γ, x) darstellbaren Functionen"
+    pages: "67-83"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Selbstanzeige der vorstehenden Abhandlung"
+    pages: "84-87"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Theorie der Abel'schen Functionen"
+    pages: "88-144"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"
+    pages: "145-155"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Ueber die Fortpflanzung ebener Luftwellen von endlicher Schwingungsweite"
+    pages: "156-175"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Selbstanzeige der vorstehenden Abhandlung"
+    pages: "176-181"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Ein Beitrag zu den Untersuchungen über die Bewegung eines flüssigen gleichartigen Ellipsoides"
+    pages: "182-211"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Ueber das Verschwinden der Theta-Functionen"
+    pages: "212-224"
+    status: wanted
+  - id: abtheilung-2
+    kind: part
+    title: "Zweite Abtheilung: Abhandlungen, die nach Riemann's Tode bereits herausgegeben sind"
+    pages: "225-226"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Ueber die Darstellbarkeit einer Function durch eine trigonometrische Reihe"
+    pages: "227-271"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "XIII"
+    title: "Ueber die Hypothesen, welche der Geometrie zu Grunde liegen"
+    pages: "272-287"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "XIV"
+    title: "Ein Beitrag zur Electrodynamik"
+    pages: "288-293"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    number: "XV"
+    title: "Beweis des Satzes, dass eine einwerthige mehr als 2nfach periodische Function von n Veränderlichen unmöglich ist"
+    pages: "294-297"
+    status: wanted
+  - id: ch16
+    kind: chapter
+    number: "XVI"
+    title: "Estratto di una lettera scritta in lingua Italiana il dì 21. Gennaio 1864 al Sig. Professore Enrico Betti"
+    pages: "298-300"
+    status: wanted
+  - id: ch17
+    kind: chapter
+    number: "XVII"
+    title: "Ueber die Fläche vom kleinsten Inhalt bei gegebener Begrenzung"
+    pages: "301-337"
+    status: wanted
+  - id: ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Mechanik des Ohres"
+    pages: "338-350"
+    status: wanted
+  - id: abtheilung-3
+    kind: part
+    title: "Dritte Abtheilung: Nachlass"
+    pages: "351-352"
+    status: wanted
+  - id: ch19
+    kind: chapter
+    number: "XIX"
+    title: "Versuch einer allgemeinen Auffassung der Integration und Differentiation"
+    pages: "353-366"
+    status: wanted
+  - id: ch20
+    kind: chapter
+    number: "XX"
+    title: "Neue Theorie des Rückstandes in electrischen Bindungsapparaten"
+    pages: "367-378"
+    status: wanted
+  - id: ch21
+    kind: chapter
+    number: "XXI"
+    title: "Zwei allgemeine Lehrsätze über lineare Differentialgleichungen mit algebraischen Coefficienten"
+    pages: "379-390"
+    status: wanted
+  - id: ch22
+    kind: chapter
+    number: "XXII"
+    title: "Commentatio mathematica, qua respondere tentatur quaestioni ab Ill^ma Academia Parisiensi propositae"
+    pages: "391-423"
+    status: wanted
+  - id: ch23
+    kind: chapter
+    number: "XXIII"
+    title: "Sullo svolgimento del quoziente di due serie ipergeometriche in frazione continua infinita"
+    pages: "424-430"
+    status: wanted
+  - id: ch24
+    kind: chapter
+    number: "XXIV"
+    title: "Ueber das Potential eines Ringes"
+    pages: "431-436"
+    status: wanted
+  - id: ch25
+    kind: chapter
+    number: "XXV"
+    title: "Verbreitung der Wärme im Ellipsoid"
+    pages: "437-439"
+    status: wanted
+  - id: ch26
+    kind: chapter
+    number: "XXVI"
+    title: "Gleichgewicht der Electricität auf Cylindern mit kreisförmigem Querschnitt und parallelen Axen. Conforme Abbildung von durch Kreise begrenzten Figuren"
+    pages: "440-444"
+    status: wanted
+  - id: ch27
+    kind: chapter
+    number: "XXVII"
+    title: "Beispiele von Flächen kleinsten Inhalts bei gegebener Begrenzung"
+    pages: "445-454"
+    status: wanted
+  - id: ch28
+    kind: chapter
+    number: "XXVIII"
+    title: "Fragmente über die Grenzfälle der elliptischen Modulfunctionen"
+    pages: "455-478"
+    status: wanted
+  - id: ch29
+    kind: chapter
+    number: "XXIX"
+    title: "Fragment aus der Analysis Situs"
+    pages: "479-482"
+    status: wanted
+  - id: ch30
+    kind: chapter
+    number: "XXX"
+    title: "Convergenz der p-fach unendlichen Theta-Reihe"
+    pages: "483-486"
+    status: wanted
+  - id: ch31
+    kind: chapter
+    number: "XXXI"
+    title: "Zur Theorie der Abel'schen Functionen"
+    pages: "487-504"
+    status: wanted
+  - id: anhang
+    kind: part
+    title: "Anhang: Fragmente philosophischen Inhalts"
+    pages: "505-506"
+    status: wanted
+  - id: anhang-einleitung
+    kind: chapter
+    title: "Fragmente philosophischen Inhalts"
+    pages: "507-508"
+    status: wanted
+  - id: anhang-1
+    kind: chapter
+    number: "I"
+    title: "Zur Psychologie und Metaphysik"
+    pages: "509-520"
+    status: wanted
+  - id: anhang-2
+    kind: chapter
+    number: "II"
+    title: "Erkenntnisstheoretisches"
+    pages: "521-525"
+    status: wanted
+  - id: anhang-3
+    kind: chapter
+    number: "III"
+    title: "Naturphilosophie"
+    pages: "526-538"
+    status: wanted
+  - id: lebenslauf
+    kind: appendix
+    title: "Bernhard Riemann's Lebenslauf"
+    pages: "539-558"
+    status: wanted
+  - id: nachtraege
+    kind: part
+    title: "Nachträge"
+    pages: "I-II"
+    status: wanted
+  - id: nachtraege-vorrede
+    kind: chapter
+    title: "Vorrede"
+    pages: "III-VI"
+    status: wanted
+  - id: nachtraege-1
+    kind: chapter
+    number: "I"
+    title: "Vorlesungen über die allgemeine Theorie der Integrale algebraischer Differentialien"
+    pages: "1-66"
+    status: wanted
+  - id: nachtraege-2
+    kind: chapter
+    number: "II"
+    title: "Die Integrale einer linearen Differentialgleichung zweiter Ordnung in einem Verzweigungspunkt"
+    pages: "67-68"
+    status: wanted
+  - id: nachtraege-3
+    kind: chapter
+    number: "III"
+    title: "Vorlesungen über die hypergeometrische Reihe"
+    pages: "69-94"
+    status: wanted
+  - id: nachtraege-4
+    kind: chapter
+    number: "IV"
+    title: "Mathematische Noten"
+    pages: "95-108"
+    status: wanted
+  - id: nachtraege-5
+    kind: chapter
+    number: "V"
+    title: "Berichte"
+    pages: "109-116"
+    status: wanted
+editions: []

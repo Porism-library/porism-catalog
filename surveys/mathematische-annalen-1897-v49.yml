@@ -1,0 +1,380 @@
+book_id: mathematische-annalen-1897-v49
+surveyed: '2026-12-27T06:04:47Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.63
+  tokens:
+  minutes: 9.7
+scan:
+  provider: internet-archive
+  provider_id: sim_mathematische-annalen_1897_49
+  file: sim_mathematische-annalen_1897_49.pdf
+  sha256: feec8e83c0f4cdb3f25917c1ec1a1a3500f782c193a9f875bceb2ea6f50af95a
+  bytes: 84921554
+  url: https://archive.org/download/sim_mathematische-annalen_1897_49/sim_mathematische-annalen_1897_49.pdf
+ocr:
+  prose_pages: 602
+  median_prose_confidence: 92.9
+  weak_pages:
+    - 386
+    - 550
+checks:
+  facts:
+    page_numbers_found: 544 of 604
+    page_numbers_not_found:
+      - 1
+      - 2
+      - 3
+      - 11
+      - 25
+      - 27
+      - 28
+      - 41
+      - 43
+      - 53
+      - 55
+      - 75
+      - 77
+      - 80
+      - 87
+      - 97
+      - 105
+      - 110
+      - 111
+      - 117
+      - 137
+      - 145
+      - 149
+      - 152
+      - 153
+      - 166
+      - 197
+      - 211
+      - 223
+      - 225
+      - 227
+      - 235
+      - 239
+      - 247
+      - 249
+      - 251
+      - 257
+      - 259
+      - 263
+      - 275
+    conventions: 7
+    conventions_unsettled: 2
+    html_chunking: 1
+    section_list: titled
+    entries: 30
+    figures: 57
+    uncertain: 9
+  warnings: []
+pdf_pages: 605
+title_page: 1
+contents_pages: [3, 4]
+page_map:
+  - {pdf_first: 1, pdf_last: 4, printed_first: "I", style: roman}
+  - {pdf_first: 5, pdf_last: 604, printed_first: "1", style: arabic}
+contents:
+  - id: enriques-1897
+    kind: article
+    title: "Sulle irrazionalità da cui può farsi dipendere la risoluzione d'un' equazione algebrica f(xyz) = 0 con funzioni razionali di due parametri"
+    authors: ["Federigo Enriques"]
+    pages: "1-23"
+    pdf_pages: "5-27"
+    note: "In Italian."
+  - id: bouwman-1897
+    kind: article
+    title: "Die Plücker'schen Zahlen der Abweichungscurve"
+    authors: ["W. Bouwman"]
+    pages: "24-38"
+    pdf_pages: "28-42"
+  - id: hoyer-1897
+    kind: article
+    title: "Anwendungen der Theorie des Zusammenhanges in Reihen auf die Theorie der Substitutionengruppen"
+    authors: ["P. Hoyer"]
+    pages: "39-48"
+    pdf_pages: "43-52"
+  - id: hirsch-1897
+    kind: article
+    title: "Ueber eine charakteristische Eigenschaft der Differentialgleichungen der Variationsrechnung"
+    authors: ["Arthur Hirsch"]
+    pages: "49-72"
+    pdf_pages: "53-76"
+  - id: baur-1897
+    kind: article
+    title: "Ueber den Zusammenhang zwischen der Dedekind-Weber'schen Normalbasis und dem Hensel'schen absoluten Fundamentalsystem"
+    authors: ["Ludwig Baur"]
+    pages: "73-82"
+    pdf_pages: "77-86"
+  - id: weber-1897
+    kind: article
+    title: "Ueber Zahlengruppen in algebraischen Körpern (Zweite Abhandlung)"
+    authors: ["H. Weber"]
+    pages: "83-100"
+    pdf_pages: "87-104"
+    note: "Heinrich Weber (Strassburg). '(Zweite Abhandlung.)' is printed under the heading; the contents omits it. The first part is in vol. 48."
+  - id: heffter-1897
+    kind: article
+    title: "Ueber Tripelsysteme"
+    authors: ["Lothar Heffter"]
+    pages: "101-112"
+    pdf_pages: "105-116"
+  - id: bochert-1897
+    kind: article
+    number: "III"
+    title: "Ueber die Zahl der verschiedenen Werthe, die eine Function gegebener Buchstaben durch Vertauschung derselben erlangen kann"
+    authors: ["Alfred Bochert"]
+    pages: "113-132"
+    pdf_pages: "117-136"
+    note: "'III.' is printed below the author's name: the third part of a series begun in earlier volumes; the contents does not show the number."
+  - id: bochert-1897-2
+    kind: article
+    number: "II"
+    title: "Ueber die Classe der transitiven Substitutionengruppen"
+    authors: ["Alfred Bochert"]
+    pages: "133-144"
+    pdf_pages: "137-148"
+    note: "'II.' is printed below the author's name (second part; the first is in vol. 40)."
+  - id: staeckel-1897
+    kind: article
+    title: "Ueber die Integration der Hamilton'schen Differentialgleichung mittels Separation der Variabeln"
+    authors: ["Paul Stäckel"]
+    pages: "145-147"
+    pdf_pages: "149-151"
+  - id: netto-1897
+    kind: article
+    title: "Eine arithmetische Formel"
+    authors: ["E. Netto"]
+    pages: "148"
+    pdf_pages: "152"
+    note: "Heading adds '(Mitgetheilt von E. Study.)'."
+  - id: staeckel-1897-2
+    kind: article
+    title: "Gauss, die beiden Bolyai und die nichteuklidische Geometrie"
+    authors: ["Paul Stäckel", "Friedrich Engel"]
+    pages: "149-206"
+    pdf_pages: "153-210"
+    note: "Contains letters between Gauss and W. Bolyai, W. Bolyai's Latin 'Theoria parallelarum' (from p. 168, PDF 172) with a German version 'Theorie der Parallelen' (from p. 169, PDF 173), 'Ad theoriam parallelarum supplementum' and 'Nachtrag zu der Theorie der Parallelen' (p. 190-191, PDF 194-195), and a table 'Briefwechsel zwischen Gauss und W. Bolyai' (p. 206, PDF 210). Mostly German with long Latin passages; many figures."
+  - id: cantor-1897
+    kind: article
+    title: "Beiträge zur Begründung der transfiniten Mengenlehre (Zweiter Artikel)"
+    authors: ["Georg Cantor"]
+    pages: "207-246"
+    pdf_pages: "211-250"
+    note: "Paragraphs continue the numbering of the first article (begins with § 12)."
+  - id: basset-1897
+    kind: article
+    title: "A Theory of Magnetic Action upon Light"
+    authors: ["A. B. Basset"]
+    pages: "247-254"
+    pdf_pages: "251-258"
+    note: "In English."
+  - id: staeckel-1897-3
+    kind: article
+    title: "Biegungen und conjugirte Systeme"
+    authors: ["Paul Stäckel"]
+    pages: "255-310"
+    pdf_pages: "259-314"
+    note: "Ends '(Schluss folgt.)': continued in a later volume."
+  - id: ahrens-1897
+    kind: article
+    title: "Ueber das Gleichungssystem einer Kirchhoff'schen galvanischen Stromverzweigung"
+    authors: ["W. Ahrens"]
+    pages: "311-324"
+    pdf_pages: "315-328"
+  - id: pincherle-1897
+    kind: article
+    title: "Mémoire sur le calcul fonctionnel distributif"
+    authors: ["S. Pincherle"]
+    pages: "325-382"
+    pdf_pages: "329-386"
+    note: "In French. Divided into Introduction and Chapitres I-IV with numbered subsections; its own 'Table des Matières' on pp. 381-382 (PDF 385-386)."
+  - id: kneser-1897
+    kind: article
+    title: "Einige Sätze über die asymptotische Darstellung von Integralen linearer Differentialgleichungen"
+    authors: ["Adolf Kneser"]
+    pages: "383-399"
+    pdf_pages: "387-403"
+  - id: krazer-1897
+    kind: article
+    title: "Ueber die Convergenz der Thetareihe"
+    authors: ["A. Krazer"]
+    pages: "400-416"
+    pdf_pages: "404-420"
+  - id: sonin-1897
+    kind: article
+    title: "Ueber die Integration der partiellen Differentialgleichungen zweiter Ordnung"
+    authors: ["N. J. Sonin"]
+    pages: "417-447"
+    pdf_pages: "421-451"
+    note: "Translated from the Russian by Friedrich Engel (named in the heading). Page numbers of the Russian original are printed in the margins."
+  - id: loewy-1897
+    kind: article
+    number: "II"
+    title: "Zur Theorie der linearen Substitutionen. II"
+    authors: ["Alfred Loewy"]
+    pages: "448-452"
+    pdf_pages: "452-456"
+    note: "Ends with a short list of misprints in part I (vol. 48), p. 452."
+  - id: horn-1897
+    kind: article
+    number: "I"
+    title: "Verwendung asymptotischer Darstellungen zur Untersuchung der Integrale einer speciellen linearen Differentialgleichung. I"
+    authors: ["J. Horn"]
+    pages: "453-472"
+    pdf_pages: "457-476"
+  - id: horn-1897-2
+    kind: article
+    number: "II"
+    title: "Verwendung asymptotischer Darstellungen zur Untersuchung der Integrale einer speciellen linearen Differentialgleichung. II"
+    authors: ["J. Horn"]
+    pages: "473-496"
+    pdf_pages: "477-500"
+    note: "Not in the volume's contents, which lists only part I (at p. 453); part II has its own heading on p. 473."
+  - id: study-1897
+    kind: article
+    title: "Das Apollonische Problem"
+    authors: ["E. Study"]
+    pages: "497-542"
+    pdf_pages: "501-546"
+    note: "Ends with its own 'Inhalt' (list of §§ 1-19) on p. 542 (PDF 546)."
+  - id: weber-1897-2
+    kind: article
+    title: "Theorie der Involutionssysteme partieller Differentialgleichungen erster Ordnung in beliebig vielen abhängigen und unabhängigen Variabeln (Erste Abhandlung)"
+    authors: ["E. v. Weber"]
+    pages: "543-572"
+    pdf_pages: "547-576"
+    note: "Eduard von Weber (München); id has -2 because H. Weber also has an article in this volume. Divided into Capitel I-IV."
+  - id: beke-1897
+    kind: article
+    title: "Zur Gruppentheorie der homogenen linearen Differentialgleichungen"
+    authors: ["Emanuel Beke"]
+    pages: "573-580"
+    pdf_pages: "577-584"
+  - id: beke-1897-2
+    kind: article
+    title: "Ueber die Einfachheit der alternirenden Gruppe"
+    authors: ["Emanuel Beke"]
+    pages: "581-582"
+    pdf_pages: "585-586"
+  - id: gubler-1897
+    kind: article
+    title: "Beweis einer Formel des Herrn Sonine"
+    authors: ["E. Gubler"]
+    pages: "583-584"
+    pdf_pages: "587-588"
+    note: "Heading spells 'Sonine'; the contents spells 'Sonin'."
+  - id: reye-1897
+    kind: article
+    title: "Neue Eigenschaften des Strahlencomplexes zweiten Grades"
+    authors: ["Th. Reye"]
+    pages: "585-595"
+    pdf_pages: "589-599"
+  - id: morley-1897
+    kind: article
+    title: "A construction by the ruler of a point covariant with five given points"
+    authors: ["F. Morley"]
+    pages: "596-600"
+    pdf_pages: "600-604"
+    note: "In English. The contents misprints the title as 'ruler of of a point'."
+notation:
+  - "A journal volume: each article numbers itself. Most divide into '§ 1.', '§ 2.' (centred, often with a bold title below); Cantor continues his first article's numbering (§ 12 ff.); Enriques, Pincherle, Bouwman and others use numbered paragraphs '1.', '2.' in bold at the start of a paragraph; Pincherle and E. v. Weber have 'Chapitre'/'Capitel' I-IV; Bochert and Horn put the part number (II, III) under the author line."
+  - "Equations are numbered at the left margin, (1), (2), ..., restarting in each article; also lettered (A), (B) and primed (1'), (II'), and roman (I), (II) in Stäckel. Cite as printed: 'Gleichung (8)'."
+  - "Footnotes are marked *), **), ***) and restart on each page."
+  - "Running heads: author on even pages, short title on odd pages; page number outside. Not to be transcribed."
+  - "Mathematics is set in a heavy italic (Teubner); Greek lower case is likewise heavy and sloped; capital Greek (Ω, Δ, Φ) is upright. Bold upright capitals are not used for vectors."
+  - "Lower-case italic z has a descender (ʒ-like form), e.g. Pincherle p. 341 (PDF 345); it is plain z."
+  - 'Overlined capitals denote groups in H. Weber: \overline{O}, \overline{E} (p. 83, PDF 87).'
+  - 'Cantor uses curved order signs ≺ ≻ (\prec, \succ) for rank, distinct from < >, e.g. p. 208 (PDF 212).'
+  - "Square brackets [x] denote the integer part (Gauss bracket) in Bochert (pp. 113-144), e.g. PDF 121-125 (seen on contact sheets; confirm on the page)."
+  - "Sonin's translated article prints the page numbers of the Russian original in the outer margins (e.g. PDF 422, 426); keep them out of the running text (a note or a margin mark)."
+  - "Spelling of the 1890s: Werth, Theil, Function, Classe, Coefficient, Curve, -iren (transformiren), Variabeln, 'Ueber' for Über, ss for ß in many places; keep as printed. Spaced type (Sperrsatz) marks personal names and emphasis; italic marks theorems."
+  - "Languages: German (most), Italian (Enriques), French (Pincherle), English (Basset, Morley), Latin (Bolyai texts in Stäckel-Engel)."
+conventions:
+  - {glyphs: "a / α", rule: "Latin a is the italic two-storey-looking a with a closed bowl and a short hook at the foot; α is wider, open on the right, its stroke crossing into a tail, with no hook", latex: 'a, \alpha', reference_pdf_pages: [457, 390], settled: true, crops: [{pdf_page: 457, box: [485, 555, 200, 32], shows: '\alpha^2 + a_1\alpha + a_2 = 0'}, {pdf_page: 390, box: [385, 482, 215, 28], shows: 'a > 0,\ a_1 > 0,\ \varrho > 0'}]}
+  - {glyphs: "o / σ", rule: "σ is a round bowl with a short horizontal stroke out to the right at the top; italic o is a plain closed oval", latex: 'o, \sigma', reference_pdf_pages: [390], settled: true, crops: [{pdf_page: 390, box: [380, 580, 230, 32], shows: '2a + c > 2a + \sigma_m > 2a'}, {pdf_page: 390, box: [440, 547, 115, 28], shows: '0 < \sigma_m < c'}]}
+  - {glyphs: "< / ≺ and > / ≻", rule: "Cantor's rank signs ≺ ≻ have concave, curved arms; ordinary < > have straight arms", latex: '<, \prec, >, \succ', reference_pdf_pages: [212, 390], settled: true, crops: [{pdf_page: 212, box: [445, 672, 85, 52], shows: 'M \prec N,\quad M \succ N'}, {pdf_page: 390, box: [440, 547, 115, 28], shows: '0 < \sigma_m < c'}]}
+  - {glyphs: "x / ϰ", rule: "Cantor's κ (the open ϰ form, introduced in words as a finite number) looks almost exactly like italic x, especially as a subscript; the scan does not show the difference reliably. Decide by context (Cantor § 19 uses ϰ)", latex: 'x, \varkappa', reference_pdf_pages: [245], settled: false, crops: [{pdf_page: 245, box: [340, 828, 140, 40], shows: '\beta_{\varkappa-1} = \beta_{\varkappa}^{\varrho_\varkappa}'}]}
+  - {glyphs: "v / ν", rule: "ν appears in Greek company (μ und ν) as a heavy v-shape with a curved right stroke; no Latin italic v was found close by to compare, so the difference is unconfirmed", latex: 'v, \nu', reference_pdf_pages: [245, 212], settled: false, crops: [{pdf_page: 245, box: [315, 905, 135, 36], shows: '\alpha = \gamma^{\mu},\quad \beta = \gamma^{\nu}'}, {pdf_page: 212, box: [265, 572, 105, 22], shows: 'a_\nu \text{ und } b_\mu'}]}
+  - {glyphs: "z (tailed form)", rule: "italic z is set with a descender, looking like ʒ; it is ordinary z", latex: 'z', reference_pdf_pages: [345], settled: true, crops: [{pdf_page: 345, box: [205, 423, 170, 30], shows: 'a_m(t - z_1)'}]}
+  - {glyphs: "overlined capitals", rule: "H. Weber writes groups as italic capitals with a bar: Ō, Ē", latex: '\overline{O}, \overline{E}', reference_pdf_pages: [87], settled: true, crops: [{pdf_page: 87, box: [200, 755, 40, 32], shows: '\overline{O}'}]}
+html_chunking: {level: 1, section_list: titled, reason: "journal volume: one page per article"}
+figures:
+  - {entry: bouwman-1897, pdf_page: 29, label: "Fig. 1", caption: ""}
+  - {entry: bouwman-1897, pdf_page: 30, label: "Fig. 2", caption: ""}
+  - {entry: bouwman-1897, pdf_page: 31, label: "Fig. 3", caption: ""}
+  - {entry: bouwman-1897, pdf_page: 32, label: "Fig. 4", caption: ""}
+  - {entry: bouwman-1897, pdf_page: 32, label: "Fig. 5", caption: "second drawing on the page; label not read"}
+  - {entry: bouwman-1897, pdf_page: 33, label: "Fig. 6a", caption: ""}
+  - {entry: bouwman-1897, pdf_page: 33, label: "Fig. 6b", caption: ""}
+  - {entry: bouwman-1897, pdf_page: 34, label: "Fig. 7a", caption: ""}
+  - {entry: bouwman-1897, pdf_page: 34, label: "Fig. 7b", caption: ""}
+  - {entry: bouwman-1897, pdf_page: 35, label: "Fig. 8", caption: ""}
+  - {entry: staeckel-1897-2, pdf_page: 163, label: "unread", caption: "geometric figure in a letter"}
+  - {entry: staeckel-1897-2, pdf_page: 165, label: "unread", caption: "geometric figure in a letter"}
+  - {entry: staeckel-1897-2, pdf_page: 167, label: "unread", caption: "two figures (triangle, curved figure)"}
+  - {entry: staeckel-1897-2, pdf_page: 168, label: "unread", caption: "curvilinear triangle figure"}
+  - {entry: staeckel-1897-2, pdf_page: 169, label: "unread", caption: "triangle with dashed curves"}
+  - {entry: staeckel-1897-2, pdf_page: 172, label: "Fig. 1", caption: "Theoria parallelarum (Latin)"}
+  - {entry: staeckel-1897-2, pdf_page: 173, label: "Fig. 1", caption: "Theorie der Parallelen (German)"}
+  - {entry: staeckel-1897-2, pdf_page: 174, label: "unread", caption: ""}
+  - {entry: staeckel-1897-2, pdf_page: 175, label: "unread", caption: ""}
+  - {entry: staeckel-1897-2, pdf_page: 176, label: "unread", caption: "several figures"}
+  - {entry: staeckel-1897-2, pdf_page: 177, label: "unread", caption: "several figures"}
+  - {entry: staeckel-1897-2, pdf_page: 178, label: "unread", caption: "several figures"}
+  - {entry: staeckel-1897-2, pdf_page: 179, label: "unread", caption: "several figures"}
+  - {entry: staeckel-1897-2, pdf_page: 182, label: "unread", caption: "circle figure"}
+  - {entry: staeckel-1897-2, pdf_page: 183, label: "unread", caption: "circle figure"}
+  - {entry: staeckel-1897-2, pdf_page: 184, label: "unread", caption: "triangles"}
+  - {entry: staeckel-1897-2, pdf_page: 185, label: "unread", caption: "triangles"}
+  - {entry: staeckel-1897-2, pdf_page: 186, label: "unread", caption: "several figures"}
+  - {entry: staeckel-1897-2, pdf_page: 187, label: "unread", caption: ""}
+  - {entry: staeckel-1897-2, pdf_page: 188, label: "unread", caption: "several figures"}
+  - {entry: staeckel-1897-2, pdf_page: 189, label: "unread", caption: "several figures"}
+  - {entry: staeckel-1897-2, pdf_page: 190, label: "unread", caption: "several figures"}
+  - {entry: staeckel-1897-2, pdf_page: 191, label: "unread", caption: "several figures"}
+  - {entry: staeckel-1897-2, pdf_page: 194, label: "unread", caption: ""}
+  - {entry: staeckel-1897-2, pdf_page: 195, label: "Fig. 15", caption: "with Lehrsatz 7"}
+  - {entry: staeckel-1897-2, pdf_page: 196, label: "unread", caption: "Fig. 5 and Fig. 6 (labels as seen on contact sheet, unconfirmed)"}
+  - {entry: staeckel-1897-2, pdf_page: 197, label: "unread", caption: ""}
+  - {entry: staeckel-1897-2, pdf_page: 198, label: "unread", caption: "several figures"}
+  - {entry: staeckel-1897-2, pdf_page: 199, label: "unread", caption: ""}
+  - {entry: staeckel-1897-2, pdf_page: 200, label: "unread", caption: "large circle construction"}
+  - {entry: staeckel-1897-2, pdf_page: 201, label: "unread", caption: "large circle construction"}
+  - {entry: staeckel-1897-2, pdf_page: 202, label: "unread", caption: ""}
+  - {entry: staeckel-1897-2, pdf_page: 203, label: "unread", caption: "large figure in § XIII (German version of the one on PDF 202)"}
+  - {entry: staeckel-1897-2, pdf_page: 204, label: "unread", caption: ""}
+  - {entry: staeckel-1897-2, pdf_page: 205, label: "unread", caption: ""}
+  - {entry: staeckel-1897-2, pdf_page: 206, label: "unread", caption: "small inline arc drawing in § XIX"}
+  - {entry: ahrens-1897, pdf_page: 323, label: "", caption: "block diagram of the determinant D (fields I-IV)"}
+  - {entry: ahrens-1897, pdf_page: 325, label: "", caption: "schematic of a determinant's block structure"}
+  - {entry: horn-1897, pdf_page: 459, label: "unread", caption: "integration path"}
+  - {entry: horn-1897, pdf_page: 460, label: "unread", caption: "integration path"}
+  - {entry: horn-1897, pdf_page: 462, label: "unread", caption: "circle with path"}
+  - {entry: horn-1897, pdf_page: 465, label: "unread", caption: "integration path"}
+  - {entry: horn-1897, pdf_page: 467, label: "unread", caption: "integration path"}
+  - {entry: horn-1897, pdf_page: 468, label: "unread", caption: "integration paths"}
+  - {entry: horn-1897, pdf_page: 469, label: "unread", caption: "loop paths"}
+  - {entry: horn-1897, pdf_page: 471, label: "unread", caption: "integration path"}
+  - {entry: horn-1897, pdf_page: 472, label: "unread", caption: "two integration paths"}
+scan_problems:
+  - {pdf_page: 2, problem: "blank verso of the title page (counts as printed page II)."}
+  - {pdf_page: 605, problem: "dark leaf after the last printed page (end of scan / cover); not part of the book."}
+  - {pdf_page: 3, problem: "text layer of the contents is badly garbled (dot leaders read as junk); read from the image."}
+uncertain:
+  - {pdf_page: 4, what: "Front matter: only 'IV' is printed (PDF 4); I-III on PDF 1-3 are implied by it."}
+  - {pdf_page: 477, what: "Horn part II (p. 473) is missing from the volume's contents; entered as a separate article horn-1897-2."}
+  - {pdf_page: 153, what: "Stäckel-Engel figure labels (PDF 163-205) were not read; pages located from contact sheets only. Some pages may hold more than one figure."}
+  - {pdf_page: 459, what: "Horn I figure labels not read; PDF 462 figure seen on contact sheet only."}
+  - {pdf_page: 588, what: "Gubler: a small drawn contour (loop) appears inside a displayed formula; it may need treating as a figure."}
+  - {pdf_page: 323, what: "Ahrens's block diagrams of determinants may be better set as tables/arrays than as figures."}
+  - {pdf_page: 245, what: "x vs ϰ not separable at scan resolution in Cantor."}
+  - {pdf_page: 507, what: "Study uses signs such as (ΦX) / (⊕X) for invariant brackets; the exact glyph was not zoomed."}
+  - {pdf_page: 117, what: "Bochert's 'III.' under the author line read as the part number; could also be read as a section number."}
+summary: "Mathematische Annalen vol. 49 (Teubner, Leipzig 1897): a title leaf, two pages of alphabetical contents (pp. III-IV), and 600 pages of 30 articles (29 in the contents plus Horn's part II), in German, Italian, French, English and Latin. The scan is complete and in order, PDF page = printed page + 4 throughout (PDF 5-604 = pp. 1-600), with no plates; figures are concentrated in Bouwman, Stäckel-Engel and Horn."

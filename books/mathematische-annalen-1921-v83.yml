@@ -1,0 +1,177 @@
+id: mathematische-annalen-1921-v83
+type: journal-volume
+title: Mathematische Annalen, Band 83
+periodical:
+  title: Mathematische Annalen
+  volume: '83'
+published:
+  year: 1921
+language: de
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1921 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1629; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: sim_mathematische-annalen_1921_83
+    sha256: 8e76b6de7ebf1b6a235b7468b30c965afb78a7edbccdac0238390b24a44b7819
+    pages: 331
+    quality: {gate: pass}
+request:
+  issue: 1629
+survey: {done: true, issue: 2436}
+status: scan-ready
+contents:
+  - id: contents
+    kind: front-matter
+    title: "Inhalt des dreiundachtzigsten Bandes"
+    pages: "[iii]"
+    status: wanted
+  - id: noether-1921
+    kind: article
+    title: "Hieronymus Georg Zeuthen"
+    authors:
+      - "M. Noether"
+    pages: "1-23"
+    status: wanted
+  - id: noether-1921-2
+    kind: article
+    title: "Idealtheorie in Ringbereichen"
+    authors:
+      - "Emmy Noether"
+    pages: "24-66"
+    status: wanted
+  - id: ludwig-1921
+    kind: article
+    title: "Ein neues Fundamentalsystem für symmetrische Funktionen"
+    authors:
+      - "Bernhard von Ludwig"
+    pages: "67-69"
+    status: wanted
+  - id: bauer-1921
+    kind: article
+    title: "Über relativ Galoissche Zahlkörper"
+    authors:
+      - "Michael Bauer"
+    pages: "70-73"
+    status: wanted
+  - id: bauer-1921-2
+    kind: article
+    title: "Über die Differente eines algebraischen Zahlkörpers"
+    authors:
+      - "Michael Bauer"
+    pages: "74-76"
+    status: wanted
+  - id: perron-1921
+    kind: article
+    title: "Über diophantische Approximationen"
+    authors:
+      - "Oskar Perron"
+    pages: "77-84"
+    status: wanted
+  - id: kamke-1921
+    kind: article
+    title: "Verallgemeinerungen des Waring-Hilbertschen Satzes"
+    authors:
+      - "E. Kamke"
+    pages: "85-112"
+    status: wanted
+  - id: radon-1921
+    kind: article
+    title: "Mengen konvexer Körper, die einen gemeinsamen Punkt enthalten"
+    authors:
+      - "Johann Radon"
+    pages: "113-115"
+    status: wanted
+  - id: reidemeister-1921
+    kind: article
+    title: "Über die singulären Randpunkte eines konvexen Körpers"
+    authors:
+      - "K. Reidemeister"
+    pages: "116-118"
+    status: wanted
+  - id: hake-1921
+    kind: article
+    title: "Über de la Vallée Poussins Ober- und Unterfunktionen einfacher Integrale und die Integraldefinition von Perron"
+    authors:
+      - "Heinrich Hake"
+    pages: "119-142"
+    status: wanted
+  - id: schur-1921
+    kind: article
+    title: "Über die Schwarzsche Extremaleigenschaft des Kreises unter den Kurven konstanter Krümmung"
+    authors:
+      - "Axel Schur"
+    pages: "143-148"
+    status: wanted
+  - id: boehm-1921
+    kind: article
+    title: "Der Unabhängigkeitssatz für Doppelintegrale"
+    authors:
+      - "K. Boehm"
+    pages: "149-156"
+    status: wanted
+  - id: boehm-1921-2
+    kind: article
+    title: "Über eine Eigenschaft der Minimalflächen"
+    authors:
+      - "K. Boehm"
+    pages: "157-160"
+    status: wanted
+  - id: hilbert-1921
+    kind: article
+    title: "Adolf Hurwitz"
+    authors:
+      - "D. Hilbert"
+    pages: "161-172"
+    status: wanted
+  - id: schoenflies-1921
+    kind: article
+    title: "Zur Axiomatik der Mengenlehre"
+    authors:
+      - "A. Schoenflies"
+    pages: "173-200"
+    status: wanted
+  - id: brouwer-1921
+    kind: article
+    title: "Besitzt jede reelle Zahl eine Dezimalbruchentwicklung?"
+    authors:
+      - "L. E. J. Brouwer"
+    pages: "201-210"
+    status: wanted
+  - id: reinhardt-1921
+    kind: article
+    title: "Über Abbildungen durch analytische Funktionen zweier Veränderlicher"
+    authors:
+      - "Karl Reinhardt"
+    pages: "211-255"
+    status: wanted
+  - id: windau-1921
+    kind: article
+    title: "Über lineare Differentialgleichungen vierter Ordnung mit Singularitäten und die dazugehörigen Darstellungen willkürlicher Funktionen"
+    authors:
+      - "Willi Windau"
+    pages: "256-279"
+    status: wanted
+  - id: koschmieder-1921
+    kind: article
+    title: "Beweis des kubischen Reziprozitätsgesetzes mit Hilfe der elliptischen Funktionen"
+    authors:
+      - "Lothar Koschmieder"
+    pages: "280-285"
+    status: wanted
+  - id: baule-1921
+    kind: article
+    title: "Über Kreise und Kugeln im Riemannschen Raum (Erste Mitteilung)"
+    authors:
+      - "B. Baule"
+    pages: "286-310"
+    status: wanted
+  - id: pal-1921
+    kind: article
+    title: "Ein Minimumproblem für Ovale"
+    authors:
+      - "Julius Pál"
+    pages: "311-319"
+    status: wanted
+editions: []

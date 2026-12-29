@@ -8,8 +8,18 @@ subjects: ["03"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Published 1919.
-scans: []
-status: wanted
+  evidence: >-
+    The back of the title page (PDF p. 8) says "First published in 1919" and lists no later impression.
+scans:
+  - provider: internet-archive
+    provider_id: introductiontoma0000unse_d7i4
+    sha256: 5fce55ad585f39c3b3ff0c9c61714ef7a2d5854ce8736e0ee94665de64c66003
+    pages: 224
+    note: >-
+      Printed page n is PDF page n + 12. Do not use introductiontoma00russ, introductiontoma0000bert_n2s9 or
+      introductiontoma0000bert_x7j5 instead: the Internet Archive dates them 1919, but they are much later
+      impressions.
+survey: {done: false}
+status: scan-ready
 contents: []
 editions: []

@@ -1,0 +1,60 @@
+id: descartes-geometry-1925
+type: book
+title: The Geometry of René Descartes
+subtitle: Translated by David Eugene Smith and Marcia L. Latham
+authors:
+  - René Descartes
+published:
+  year: 1925
+  place: Chicago and London
+  publisher: Open Court
+language: en
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1925 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1631; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: geometryofrenede0000davi_t0j4
+    sha256: 0279f877a4243586e7294bfd034dc4649b9ff76e19550bb1c1f81adf83de5060
+    pages: 274
+    quality: {gate: pass}
+request:
+  issue: 1631
+survey: {done: true, issue: 2430}
+status: scan-ready
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "[v]"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Problems the construction of which requires only straight lines and circles"
+    pages: "1-37"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "On the nature of curved lines"
+    pages: "39-149"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "On the construction of solid and supersolid problems"
+    pages: "151-241"
+    status: wanted
+  - id: privilege
+    kind: appendix
+    title: "Privilege"
+    pages: "242-243"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "245-246"
+    status: wanted
+editions: []

@@ -4,6 +4,7 @@ title: "Die Lehre von den Kegelschnitten im Altertum"
 edition: Deutsche Ausgabe
 authors: [H. G. Zeuthen]
 published: {year: 1886, place: Kopenhagen, publisher: Andr. Fred. Höst & Sohn}
+cited_as: {titles: ["Die Lehre von den Kegelschnitten"], holds: [pages]}
 language: de
 subjects: ["01", "51"]
 identifiers: {oclc: '65853818'}
@@ -171,15 +172,15 @@ contents:
     number: "II"
     title: "Pappus' Mitteilungen über Apollonius' acht Bücher über die Kegelschnitte"
     pages: "506-507"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/zeuthen-lehre-von-den-1886
     html: https://porism-library.org/zeuthen-lehre-von-den-1886/
     pdf: https://porism-library.org/zeuthen-lehre-von-den-1886/zeuthen-lehre-von-den-1886.pdf
     made_with: worker
-    covers: [preface, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch20, ch21, ch22, appendix-1]
+    covers: [preface, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18, ch19, ch20, ch21, ch22, appendix-1, appendix-2]
     review:
       tier: ai-reviewed
-      release: "faccb8a"
+      release: "accf924"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-27"

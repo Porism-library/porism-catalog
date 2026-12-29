@@ -1,0 +1,26 @@
+id: newton-principia-1846
+type: book
+title: 'Newton''s Principia: The Mathematical Principles of Natural Philosophy'
+subtitle: Translated by Andrew Motte; with a life of the author by N. W. Chittenden
+edition: First American edition
+authors:
+  - Isaac Newton
+published:
+  year: 1846
+  place: New York
+  publisher: Daniel Adee
+language: en
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1846 according to the request. Proposed from request #1626; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: newtonspmathema00newtrich
+request:
+  issue: 1626
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []

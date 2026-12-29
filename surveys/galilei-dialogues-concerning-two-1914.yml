@@ -1,0 +1,314 @@
+book_id: galilei-dialogues-concerning-two-1914
+surveyed: '2026-12-29T12:34:30Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.01
+  tokens:
+  minutes: 8.0
+scan:
+  provider: internet-archive
+  provider_id: dialoguesconcern00galiuoft
+  file: dialoguesconcern00galiuoft.pdf
+  sha256: aa505592518249579b88878757c8419a5ebed3fdc18a86ab8baacfecb098b564
+  bytes: 31834071
+  url: https://archive.org/download/dialoguesconcern00galiuoft/dialoguesconcern00galiuoft.pdf
+ocr:
+  prose_pages: 316
+  median_prose_confidence: 95.7
+  weak_pages:
+    - 31
+checks:
+  facts:
+    page_numbers_found: 298 of 326
+    page_numbers_not_found:
+      - 7
+      - 8
+      - 11
+      - 12
+      - 13
+      - 16
+      - 17
+      - 22
+      - 23
+      - 24
+      - 25
+      - 27
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 35
+      - 45
+      - 134
+      - 143
+      - 145
+      - 176
+      - 187
+      - 278
+      - 329
+      - 330
+      - 331
+    conventions: 6
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: titled
+    entries: 11
+    figures: 128
+    uncertain: 3
+  warnings:
+    - 'contents[2] (facsimile-title-page): its title is not found near the top of PDF page 23 in the OCR text (match 0.37); check the start page'
+    - 'contents[7] (ch3): its title is not found near the top of PDF page 187 in the OCR text (match 0.56); check the start page'
+    - 'contents[8] (ch4): its title is not found near the top of PDF page 278 in the OCR text (match 0.60); check the start page'
+    - 'contents[10] (index): its title is not found near the top of PDF page 331 in the OCR text (match 0.60); check the start page'
+    - PDF pages 16-16 between preface and introduction belong to no entry
+    - PDF pages 22-22 between introduction and facsimile-title-page belong to no entry
+    - PDF pages 24-24 between facsimile-title-page and dedication belong to no entry
+    - PDF pages 30-34 between publisher-to-reader and ch1 belong to no entry
+    - PDF pages 330-330 between appendix and index belong to no entry
+    - 'html_chunking level 1 differs from what the entry lengths suggest (2); check the reason: four long Days of continuous dialogue with no numbered or titled sections to split on (apart from a few headings in the Third and Fourth Days); one page per Day'
+pdf_pages: 340
+title_page: 11
+contents_pages: [31]
+page_map:
+  # PDF 1-6: cover and endpapers; PDF 9-10: frontispiece plate (blank recto, portrait) outside the count.
+  - {pdf_first: 7, pdf_last: 8, printed_first: "i", style: roman}
+  - {pdf_first: 11, pdf_last: 34, printed_first: "iii", style: roman}
+  - {pdf_first: 35, pdf_last: 334, printed_first: "1", style: arabic}
+  # PDF 335-338: blank end leaves; 339: library pocket; 340: back cover.
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Translators' preface"
+    pages: "v-vii"
+    pdf_pages: "13-15"
+    note: "Opens with an epigraph from Lagrange (in French). Signed H. C., A. de S., Evanston, 15 February 1914. PDF 16 (viii) blank."
+  - id: introduction
+    kind: front-matter
+    title: "Introduction"
+    pages: "ix-xiii"
+    pdf_pages: "17-21"
+    note: "By Antonio Favaro, dated University of Padua, 27 October 1913. PDF 22 (xiv) blank."
+  - id: facsimile-title-page
+    kind: front-matter
+    title: "Facsimile of the title page of the Leyden edition of 1638"
+    pages: "xv"
+    pdf_pages: "23"
+    note: "A reproduction of the Italian title page (Discorsi e dimostrazioni matematiche, Leida, Elsevirii, 1638) with the printer's device; best treated as a single image (see figures). PDF 24 (xvi) blank."
+  - id: dedication
+    kind: front-matter
+    title: "To the most illustrious lord Count of Noailles"
+    pages: "xvii-xviii"
+    pdf_pages: "25-26"
+    note: "Galileo's dedication, signed Arcetri, 6 March 1638. National Edition page marks [43], [44]."
+  - id: publisher-to-reader
+    kind: front-matter
+    title: "The publisher to the reader"
+    pages: "xix-xxi"
+    pdf_pages: "27-29"
+    note: "PDF 30 (xxii) blank; PDF 31 (xxiii) is the table of contents, PDF 33 (xxv) a half-title, PDF 34 blank."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "First Day"
+    pages: "1-108"
+    pdf_pages: "35-142"
+    note: "Heading 'First Day / Interlocutors: Salviati, Sagredo and Simplicio'. Contents title: 'First new science, treating of the resistance which solid bodies offer to fracture'. Ends 'End of the First Day.'"
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Second Day"
+    pages: "109-152"
+    pdf_pages: "143-186"
+    note: "Heading 'Second Day' with National Edition mark [151]. Contents title: 'Concerning the cause of cohesion'. Propositions numbered in Roman numerals, headings in small capitals. Ends 'End of Second Day.'"
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Third Day"
+    pages: "153-243"
+    pdf_pages: "187-277"
+    note: "Heading 'Third Day / [190] / Change of Position. [De Motu Locali]'. Contents title: 'Second new science, treating of motion [movimenti locali]'. The contents also lists two sections, both starting mid-page: 'Uniform motion' (p. 154, PDF 188) and 'Naturally accelerated motion' (p. 160, PDF 194); they are sections of this chapter, not separate entries. Ends 'End of the Third Day.'"
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Fourth Day"
+    pages: "244-294"
+    pdf_pages: "278-328"
+    note: "Contents title: 'Violent motions. Projectiles'. Section heading 'The motion of projectiles' on the first page. Ends 'End of Fourth Day.'"
+  - id: appendix
+    kind: appendix
+    number: "V"
+    title: "Appendix"
+    pages: "295"
+    pdf_pages: "329"
+    note: "Only a heading, a one-sentence description ('Containing some theorems, and their proofs, dealing with centers of gravity of solid bodies, written by the same Author at an earlier date'), a footnote saying the Appendix is omitted, and '[Finis]'. PDF 330 (296) blank."
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "297-300"
+    pdf_pages: "331-334"
+    note: "Two-column index, not listed in the contents."
+notation:
+  - "Language: English translation of 1914 (American spelling, some older forms: 'to-day', 'to-morrow', 'momenta'). Italian and Latin terms of the original are given in italics inside square brackets, e.g. '[vasta mole]'; plain square brackets hold words added by the translators. Keep both kinds of bracket as printed."
+  - "The National Edition's page numbers are printed in square brackets on their own line in the middle of the text column, e.g. '[50]' (PDF 36). They mark page breaks of the Italian edition and should be kept as markers, not as text of the sentence."
+  - "Dialogue: each speech begins with the speaker's name abbreviated in small capitals, 'Salv.', 'Sagr.', 'Simp.' (Salviati, Sagredo, Simplicio). The first speech of a Day spells the name out under a decorated initial (PDF 35, 278)."
+  - "Days are not divided into numbered sections. The Second, Third and Fourth Days contain the Author's Latin treatise, read aloud, set as enunciations in a narrower measure, with headings in small capitals: 'Proposition I' (Second Day), 'Theorem I, Proposition I', 'Problem I, Proposition XIII', 'Corollary I', 'Scholium', 'Lemma', 'Definition', 'Axiom I', 'Caution'. Propositions are numbered with Roman numerals, theorems and problems each with their own count beside a running proposition count ('Problem XVI, Proposition XXXVIII'). The count restarts in each part of the treatise: Uniform motion (Theorem I, Proposition I to Proposition VI, PDF 189-194), Naturally accelerated motion (Theorem I, Proposition I again on PDF 207, to Proposition XXXVIII, PDF 275), and the Fourth Day (Theorem I, Proposition I, PDF 279). The Second Day has its own Propositions I-. Proofs end 'Q. E. D.' or 'Q. E. F.', set flush right."
+  - "Cross references are to propositions ('[Prop. IV]', 'Corollary I of Prop. VII'), to pages of this translation ('p. 175 below'), and to figures ('Fig. 40')."
+  - "Points and lines are named with roman capitals in the First to Third Days (AB, CD, 'the line AB') and with italic lower-case letters in much of the Fourth Day (bo, gi, 'the parabola bd'). Keep the case and the italic as printed; write italic letters as mathematics."
+  - "Proportions are written with colons, 'FC:CG = CD:DA' (PDF 231), with words 'ex aequali', 'permutando', 'componendo', 'convertendo' in italics (with the ligatures æ, œ: 'ex æquali'). Write the ratio colon as ':' in LaTeX."
+  - 'A square on a line is printed with a bar over the two letters and the exponent outside: DA² with an overline over DA (PDF 231, 309). Write \overline{DA}^2.'
+  - "Fractions are set as a raised numerator, a slash and a lowered denominator: ¹/₂ (PDF 211 footnote). Degrees with ° (45°, PDF 309)."
+  - "Figures are oldstyle; the figure one is a short heavy I at x-height (see conventions)."
+  - "Footnotes are marked *, † and are mostly translators' notes ending '[Trans.]'."
+  - "Tables of amplitudes, altitudes and sublimities of semi-parabolas, by angle of elevation, PDF 318-319 and 321-322; they are tables, not figures."
+  - "Typographic ligatures: the swash ct ligature (projectile, subject, PDF 187, 278, 309) is ordinary 'ct'; transcribe as plain 'ct'. 'æ' and 'œ' in Latin words are kept as printed."
+conventions:
+  - {glyphs: "1 / I", rule: "Figures are oldstyle: the digit 1 is a short, heavy stroke with a flat foot, only x-height tall; the capital I (Roman numerals, the letter I) is full capital height and lighter. Read a short x-height I among figures or in page and figure numbers as the digit 1", latex: '1, I', reference_pdf_pages: [31, 211], settled: true, crops: [{pdf_page: 31, box: [345, 333, 40, 30], shows: 'I'}, {pdf_page: 31, box: [655, 400, 35, 28], shows: '1'}, {pdf_page: 211, box: [232, 1000, 125, 26], shows: 't_2 - t_1 = 1'}]}
+  - {glyphs: "italic l / 1", rule: "In the Fourth Day the italic letter l (a point named by a letter, 'gl') is a tall slanted stroke reaching ascender height; the digit 1 is short and upright (oldstyle). Read tall slanted strokes among italic letters as l", latex: 'l, 1', reference_pdf_pages: [309], settled: true, crops: [{pdf_page: 309, box: [360, 508, 165, 30], shows: 'hg:gk = gk:gl'}]}
+  - {glyphs: "overlined square", rule: "A bar printed over a pair of letters with a superscript 2 outside it is the square on that line, not a separate sign; the bar covers just the two letters", latex: '\overline{DA}^2', reference_pdf_pages: [231, 309], settled: true, crops: [{pdf_page: 231, box: [20, 346, 120, 30], shows: '\overline{DA}^2 : \overline{CG}^2'}, {pdf_page: 309, box: [200, 533, 160, 30], shows: 'gk:gl = \overline{gk}^2 : \overline{gm}^2'}]}
+  - {glyphs: "t with sub- and superscript", rule: "In the translators' footnote formula a letter carries both an index and an exponent, the exponent set over the index (t²₂); write the index as subscript and the exponent as superscript", latex: 't_2^2', reference_pdf_pages: [211], settled: true, crops: [{pdf_page: 211, box: [150, 948, 330, 32], shows: 's = \tfrac{1}{2} g (t_2^2 - t_1^2) = \tfrac{g}{2} (t_2 + t_1)(t_2 - t_1)'}]}
+  - {glyphs: "0 / o", rule: "Figures are oldstyle: the digit 0 is a round ring of x-height, the same shape and size as the roman lower-case o (compare '10000' with the o of 'computed', PDF 321). Read a round x-height ring inside a number (tables, amplitudes such as 10000, page and figure numbers) as the digit 0; read it as the letter o only within words, or where it is italic (slanted) among the italic point letters of the Fourth Day ('bo', 'ob', PDF 327)", latex: '0, o', reference_pdf_pages: [321, 327], settled: true, crops: [{pdf_page: 321, box: [360, 195, 80, 30], shows: '10000'}, {pdf_page: 327, box: [65, 166, 45, 26], shows: 'bo'}]}
+  - {glyphs: "> / <", rule: "Only the plain inequality signs are printed, between italic or roman letters (c>d); no curly or slanted variants occur", latex: '>, <', reference_pdf_pages: [327], settled: true, crops: [{pdf_page: 327, box: [80, 218, 100, 28], shows: 'c > d'}]}
+html_chunking: {level: 1, section_list: titled, reason: "four long Days of continuous dialogue with no numbered or titled sections to split on (apart from a few headings in the Third and Fourth Days); one page per Day"}
+figures:
+  - {entry: preface, pdf_page: 10, label: "Frontispiece (plate facing the title page, before the preface; the image is on PDF 10, outside the preface's pdf_pages 13-15, and must be taken from PDF 10)", caption: "Galileo Galilei. Subterman's portrait, painted about 1640; now in the Galleria de' Pitti at Florence."}
+  - {entry: facsimile-title-page, pdf_page: 23, label: "", caption: "Facsimile of the 1638 Leyden title page, with the Elzevir printer's device (a man under a tree)"}
+  - {entry: ch1, pdf_page: 41, label: "Fig. 1", caption: ""}
+  - {entry: ch1, pdf_page: 43, label: "Fig. 2", caption: ""}
+  - {entry: ch1, pdf_page: 44, label: "Fig. 3", caption: ""}
+  - {entry: ch1, pdf_page: 48, label: "Fig. 4", caption: ""}
+  - {entry: ch1, pdf_page: 55, label: "Fig. 5", caption: ""}
+  - {entry: ch1, pdf_page: 62, label: "Fig. 6", caption: ""}
+  - {entry: ch1, pdf_page: 72, label: "Fig. 7", caption: ""}
+  - {entry: ch1, pdf_page: 79, label: "Fig. 8", caption: ""}
+  - {entry: ch1, pdf_page: 84, label: "Fig. 9", caption: ""}
+  - {entry: ch1, pdf_page: 88, label: "Fig. 10", caption: ""}
+  - {entry: ch1, pdf_page: 90, label: "Fig. 11", caption: ""}
+  - {entry: ch1, pdf_page: 92, label: "Fig. 12", caption: ""}
+  - {entry: ch1, pdf_page: 139, label: "Fig. 13", caption: ""}
+  - {entry: ch2, pdf_page: 145, label: "Fig. 14", caption: ""}
+  - {entry: ch2, pdf_page: 147, label: "Fig. 15", caption: ""}
+  - {entry: ch2, pdf_page: 148, label: "Fig. 16", caption: ""}
+  - {entry: ch2, pdf_page: 150, label: "Fig. 17", caption: ""}
+  - {entry: ch2, pdf_page: 151, label: "Fig. 18", caption: ""}
+  - {entry: ch2, pdf_page: 153, label: "Fig. 19", caption: ""}
+  - {entry: ch2, pdf_page: 154, label: "Fig. 20", caption: ""}
+  - {entry: ch2, pdf_page: 156, label: "Fig. 21", caption: ""}
+  - {entry: ch2, pdf_page: 157, label: "Fig. 22", caption: ""}
+  - {entry: ch2, pdf_page: 158, label: "Fig. 23", caption: ""}
+  - {entry: ch2, pdf_page: 161, label: "Fig. 24", caption: ""}
+  - {entry: ch2, pdf_page: 162, label: "Fig. 25", caption: ""}
+  - {entry: ch2, pdf_page: 163, label: "Fig. 26", caption: ""}
+  - {entry: ch2, pdf_page: 165, label: "Fig. 27", caption: ""}
+  - {entry: ch2, pdf_page: 168, label: "Fig. 28", caption: ""}
+  - {entry: ch2, pdf_page: 169, label: "Fig. 29", caption: ""}
+  - {entry: ch2, pdf_page: 171, label: "Fig. 30", caption: ""}
+  - {entry: ch2, pdf_page: 172, label: "Fig. 31", caption: ""}
+  - {entry: ch2, pdf_page: 174, label: "Fig. 32", caption: ""}
+  - {entry: ch2, pdf_page: 175, label: "Fig. 33", caption: ""}
+  - {entry: ch2, pdf_page: 176, label: "Fig. 34", caption: ""}
+  - {entry: ch2, pdf_page: 177, label: "Fig. 35", caption: ""}
+  - {entry: ch2, pdf_page: 179, label: "Fig. 36", caption: ""}
+  - {entry: ch2, pdf_page: 184, label: "Fig. 37", caption: ""}
+  - {entry: ch2, pdf_page: 185, label: "Fig. 38", caption: ""}
+  - {entry: ch2, pdf_page: 186, label: "Fig. 39", caption: ""}
+  - {entry: ch3, pdf_page: 189, label: "Fig. 40", caption: ""}
+  - {entry: ch3, pdf_page: 191, label: "Fig. 41", caption: ""}
+  - {entry: ch3, pdf_page: 192, label: "Fig. 42", caption: ""}
+  - {entry: ch3, pdf_page: 192, label: "Fig. 43", caption: ""}
+  - {entry: ch3, pdf_page: 193, label: "Fig. 44", caption: ""}
+  - {entry: ch3, pdf_page: 204, label: "Fig. 45", caption: ""}
+  - {entry: ch3, pdf_page: 205, label: "Fig. 46", caption: ""}
+  - {entry: ch3, pdf_page: 207, label: "Fig. 47", caption: ""}
+  - {entry: ch3, pdf_page: 208, label: "Fig. 48", caption: ""}
+  - {entry: ch3, pdf_page: 210, label: "Fig. 49", caption: ""}
+  - {entry: ch3, pdf_page: 214, label: "Fig. 50", caption: ""}
+  - {entry: ch3, pdf_page: 215, label: "Fig. 51", caption: ""}
+  - {entry: ch3, pdf_page: 218, label: "Fig. 52", caption: ""}
+  - {entry: ch3, pdf_page: 220, label: "Fig. 53", caption: ""}
+  - {entry: ch3, pdf_page: 221, label: "Fig. 54", caption: ""}
+  - {entry: ch3, pdf_page: 222, label: "Fig. 55", caption: ""}
+  - {entry: ch3, pdf_page: 223, label: "Fig. 56", caption: ""}
+  - {entry: ch3, pdf_page: 224, label: "Fig. 57", caption: ""}
+  - {entry: ch3, pdf_page: 225, label: "Fig. 58", caption: ""}
+  - {entry: ch3, pdf_page: 227, label: "Fig. 59", caption: ""}
+  - {entry: ch3, pdf_page: 228, label: "Fig. 60", caption: ""}
+  - {entry: ch3, pdf_page: 229, label: "Fig. 61", caption: ""}
+  - {entry: ch3, pdf_page: 230, label: "Fig. 62", caption: ""}
+  - {entry: ch3, pdf_page: 231, label: "Fig. 63", caption: ""}
+  - {entry: ch3, pdf_page: 232, label: "Fig. 64", caption: ""}
+  - {entry: ch3, pdf_page: 232, label: "Fig. 65", caption: ""}
+  - {entry: ch3, pdf_page: 233, label: "Fig. 66", caption: ""}
+  - {entry: ch3, pdf_page: 234, label: "Fig. 67", caption: ""}
+  - {entry: ch3, pdf_page: 235, label: "Fig. 68", caption: ""}
+  - {entry: ch3, pdf_page: 236, label: "Fig. 69", caption: ""}
+  - {entry: ch3, pdf_page: 237, label: "Fig. 70", caption: ""}
+  - {entry: ch3, pdf_page: 238, label: "Fig. 71", caption: ""}
+  - {entry: ch3, pdf_page: 239, label: "Fig. 72", caption: ""}
+  - {entry: ch3, pdf_page: 240, label: "Fig. 73", caption: ""}
+  - {entry: ch3, pdf_page: 241, label: "Fig. 74", caption: ""}
+  - {entry: ch3, pdf_page: 242, label: "Fig. 75", caption: ""}
+  - {entry: ch3, pdf_page: 243, label: "Fig. 76", caption: ""}
+  - {entry: ch3, pdf_page: 243, label: "Fig. 77", caption: ""}
+  - {entry: ch3, pdf_page: 244, label: "Fig. 78", caption: ""}
+  - {entry: ch3, pdf_page: 245, label: "Fig. 79", caption: ""}
+  - {entry: ch3, pdf_page: 246, label: "Fig. 80", caption: ""}
+  - {entry: ch3, pdf_page: 247, label: "Fig. 81", caption: ""}
+  - {entry: ch3, pdf_page: 249, label: "Fig. 82", caption: ""}
+  - {entry: ch3, pdf_page: 250, label: "Fig. 83", caption: ""}
+  - {entry: ch3, pdf_page: 251, label: "Fig. 84", caption: ""}
+  - {entry: ch3, pdf_page: 252, label: "Fig. 85", caption: ""}
+  - {entry: ch3, pdf_page: 254, label: "Fig. 86", caption: ""}
+  - {entry: ch3, pdf_page: 255, label: "Fig. 87", caption: ""}
+  - {entry: ch3, pdf_page: 256, label: "Fig. 88", caption: ""}
+  - {entry: ch3, pdf_page: 256, label: "Fig. 89", caption: ""}
+  - {entry: ch3, pdf_page: 257, label: "Fig. 90", caption: ""}
+  - {entry: ch3, pdf_page: 259, label: "Fig. 91", caption: ""}
+  - {entry: ch3, pdf_page: 260, label: "Fig. 92", caption: ""}
+  - {entry: ch3, pdf_page: 261, label: "Fig. 93", caption: ""}
+  - {entry: ch3, pdf_page: 262, label: "Fig. 94", caption: ""}
+  - {entry: ch3, pdf_page: 263, label: "Fig. 95", caption: ""}
+  - {entry: ch3, pdf_page: 265, label: "Fig. 96", caption: ""}
+  - {entry: ch3, pdf_page: 267, label: "Fig. 97", caption: ""}
+  - {entry: ch3, pdf_page: 268, label: "Fig. 98", caption: ""}
+  - {entry: ch3, pdf_page: 269, label: "Fig. 99", caption: ""}
+  - {entry: ch3, pdf_page: 269, label: "Fig. 100", caption: ""}
+  - {entry: ch3, pdf_page: 270, label: "Fig. 101", caption: "two drawings (quadrant greater and less than a quadrant) under one label"}
+  - {entry: ch3, pdf_page: 271, label: "Fig. 102", caption: ""}
+  - {entry: ch3, pdf_page: 273, label: "Fig. 103", caption: ""}
+  - {entry: ch3, pdf_page: 274, label: "Fig. 104", caption: ""}
+  - {entry: ch3, pdf_page: 276, label: "Fig. 105", caption: ""}
+  - {entry: ch4, pdf_page: 280, label: "Fig. 106", caption: ""}
+  - {entry: ch4, pdf_page: 281, label: "Fig. 107", caption: ""}
+  - {entry: ch4, pdf_page: 283, label: "Fig. 108", caption: ""}
+  - {entry: ch4, pdf_page: 291, label: "Fig. 109", caption: ""}
+  - {entry: ch4, pdf_page: 293, label: "Fig. 110", caption: ""}
+  - {entry: ch4, pdf_page: 294, label: "Fig. 111", caption: ""}
+  - {entry: ch4, pdf_page: 297, label: "Fig. 112", caption: ""}
+  - {entry: ch4, pdf_page: 299, label: "Fig. 113", caption: ""}
+  - {entry: ch4, pdf_page: 300, label: "Fig. 114", caption: ""}
+  - {entry: ch4, pdf_page: 302, label: "Fig. 115", caption: ""}
+  - {entry: ch4, pdf_page: 306, label: "Fig. 116", caption: ""}
+  - {entry: ch4, pdf_page: 307, label: "Fig. 117", caption: ""}
+  - {entry: ch4, pdf_page: 308, label: "Fig. 118", caption: ""}
+  - {entry: ch4, pdf_page: 311, label: "Fig. 119", caption: ""}
+  - {entry: ch4, pdf_page: 312, label: "Fig. 120", caption: ""}
+  - {entry: ch4, pdf_page: 312, label: "Fig. 121", caption: ""}
+  - {entry: ch4, pdf_page: 313, label: "Fig. 122", caption: ""}
+  - {entry: ch4, pdf_page: 314, label: "Fig. 123", caption: ""}
+  - {entry: ch4, pdf_page: 316, label: "Fig. 124", caption: ""}
+  - {entry: ch4, pdf_page: 320, label: "Fig. 125", caption: ""}
+  - {entry: ch4, pdf_page: 326, label: "Fig. 126", caption: ""}
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1-6 are the front cover and blank endpapers; PDF 335-338 blank end leaves, 339 the library's pocket and slip, 340 the back cover. None belongs to the book's numbering."}
+  - {pdf_page: 9, problem: "PDF 9 (blank) and 10 (frontispiece portrait) form an unnumbered plate between ii and iii."}
+  - {pdf_page: 248, problem: "Right edge of the text block slightly cut off in the scan (last letters of some lines lost, e.g. 'th', 'tim'); the same tight cropping at the right edge on PDF 278 and 328. Read lost letters from context."}
+uncertain:
+  - {pdf_page: 23, what: "Whether the facsimile of the 1638 title page should be an entry of its own or only an image attached to the front matter; listed as a front-matter entry."}
+  - {pdf_page: 34, what: "Unnumbered pages PDF 7-8 and 11-34 counted in the roman sequence (i-ii, iii-xxvi) from the printed numbers vi-xxi; PDF 33 (half-title) is taken as xxv and PDF 34 as xxvi."}
+  - {pdf_page: 41, what: "Figure labels were read on contact sheets and checked in the text layer only on a few pages (186, 243, 249, 270); the sequence Fig. 1-126 is continuous as listed, but a figures job should confirm each label on the image."}
+summary: "Crew and de Salvio's 1914 English translation of Galileo's Two New Sciences (Macmillan), with Favaro's introduction: 11 entries (five front-matter pieces, the four Days as chapters, the one-page Appendix notice and the Index), 126 numbered figures and a few tables. The scan is clean and complete (pp. i-xxvi with a frontispiece plate, 1-300), with slight cropping at the right edge of a few pages."

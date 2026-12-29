@@ -8,7 +8,9 @@ subjects: ["11"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1916 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); to be confirmed by a person.
+  evidence: Dated 1916 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-21"
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1916_77_3
@@ -17,7 +19,8 @@ scans:
     note: Internet Archive copy.
     quality: {gate: pass}
 survey: {done: true, issue: 275}
-status: scan-ready
+status: listed
+listed_on: "2026-12-27"
 contents:
   - id: weyl-1916
     kind: article
@@ -25,68 +28,78 @@ contents:
     authors:
       - "Hermann Weyl"
     pages: "313-352"
-    status: wanted
+    status: listed
   - id: bauer-1916
     kind: article
     title: "Zur Theorie der algebraischen Zahlkörper"
     authors:
       - "Michael Bauer"
     pages: "353-356"
-    status: wanted
+    status: listed
   - id: bauer-1916-2
     kind: article
     title: "Über zusammengesetzte Zahlkörper"
     authors:
       - "Michael Bauer"
     pages: "357-361"
-    status: wanted
+    status: listed
   - id: ludwig-1916
     kind: article
     title: "Über eindeutige Umkehrbarkeit Abelscher Integrale"
     authors:
       - "Bernhard von Ludwig"
     pages: "362-389"
-    status: wanted
+    status: listed
   - id: blumenthal-1916
     kind: article
     title: "Einige Minimums-Sätze über trigonometrische und rationale Polynome"
     authors:
       - "Otto Blumenthal"
     pages: "390-403"
-    status: wanted
+    status: listed
   - id: muehlendyck-1916
     kind: article
     title: "Über die regulären eindimensionalen analytischen Somenmannigfaltigkeiten"
     authors:
       - "Otto Mühlendyck"
     pages: "404-415"
-    status: wanted
+    status: listed
   - id: sz-nagy-1916
     kind: article
     title: "Über die reellen Züge algebraischer ebener und Raum-Kurven"
     authors:
       - "Julius v. Sz. Nagy"
     pages: "416-429"
-    status: wanted
+    status: listed
   - id: hausdorff-1916
     kind: article
     title: "Die Mächtigkeit der Borelschen Mengen"
     authors:
       - "F. Hausdorff"
     pages: "430-437"
-    status: wanted
+    status: listed
   - id: knopp-1916
     kind: article
     title: "Bemerkungen zur Struktur einer linearen perfekten nirgends dichten Punktmenge"
     authors:
       - "Konrad Knopp"
     pages: "438-451"
-    status: wanted
+    status: listed
   - id: mittag-leffler-1916
     kind: article
     title: "Mathematischer Preis des Königs Gustav V."
     authors:
       - "G. Mittag-Leffler"
     pages: "452"
-    status: wanted
-editions: []
+    status: listed
+editions:
+  - repo: https://github.com/porism-library/mathematische-annalen-1916-v77-3
+    html: https://porism-library.org/mathematische-annalen-1916-v77-3/
+    pdf: https://porism-library.org/mathematische-annalen-1916-v77-3/mathematische-annalen-1916-v77-3.pdf
+    made_with: worker
+    covers: [weyl-1916, bauer-1916, bauer-1916-2, ludwig-1916, blumenthal-1916, muehlendyck-1916, sz-nagy-1916, hausdorff-1916, knopp-1916, mittag-leffler-1916]
+    review:
+      tier: ai-reviewed
+      release: "833af6c"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"

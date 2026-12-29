@@ -1,0 +1,149 @@
+book_id: gauss-general-investigations-curved-1902
+surveyed: '2026-12-29T10:42:06Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.03
+  tokens:
+  minutes: 8.1
+scan:
+  provider: internet-archive
+  provider_id: generalinvestiga00gausuoft
+  file: generalinvestiga00gausuoft.pdf
+  sha256: 275200ce5d89c624e3d35295f9d233346f264d5f68582501cbd6be9c5dda4827
+  bytes: 7981936
+  url: https://archive.org/download/generalinvestiga00gausuoft/generalinvestiga00gausuoft.pdf
+ocr:
+  prose_pages: 125
+  median_prose_confidence: 95.0
+  weak_pages:
+    - 74
+    - 79
+checks:
+  facts:
+    page_numbers_found: 118 of 134
+    page_numbers_not_found:
+      - 7
+      - 8
+      - 9
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 17
+      - 64
+      - 93
+      - 94
+      - 95
+      - 129
+      - 130
+      - 131
+    conventions: 8
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: all
+    entries: 8
+    figures: 5
+    uncertain: 4
+  warnings:
+    - 'contents[1] (paper-1827): its title is not found near the top of PDF page 15 in the OCR text (match 0.51); check the start page'
+    - 'contents[4] (paper-1825): its title is not found near the top of PDF page 93 in the OCR text (match 0.34); check the start page'
+    - PDF pages 12-14 between introduction and paper-1827 belong to no entry
+    - PDF pages 64-64 between abstract-1827 and notes-1827 belong to no entry
+pdf_pages: 148
+title_page: 7
+contents_pages: [13]
+page_map:
+  - {pdf_first: 7, pdf_last: 14, printed_first: "i", style: roman}
+  - {pdf_first: 15, pdf_last: 140, printed_first: "1", style: arabic}
+  - {pdf_first: 141, pdf_last: 142, printed_first: "127", style: arabic, inferred: true}
+contents:
+  - id: introduction
+    kind: front-matter
+    title: "Introduction"
+    pages: "iii-v"
+    pdf_pages: "9-11"
+    note: "Signed H. D. Thompson, Mathematical Seminary, Princeton, January 29, 1902. Page iii carries no printed number (iv and v do). PDF 12 (p. vi) is blank; the contents (p. vii, PDF 13) is not an entry."
+  - id: paper-1827
+    kind: chapter
+    title: "General Investigations of Curved Surfaces"
+    pages: "1-44"
+    pdf_pages: "15-58"
+    note: "Gauss's Paper of 1827. p. 1 (PDF 15) is a facsimile Latin title page (Disquisitiones generales circa superficies curvas ... Gottingae MDCCCXXVIII), p. 2 blank; the English heading 'General Investigations of Curved Surfaces, by Karl Friedrich Gauss, presented to the Royal Society, October 8, 1827' is on p. 3 (PDF 17). Articles 1-29."
+  - id: abstract-1827
+    kind: chapter
+    title: "Gauss's Abstract of the Disquisitiones generales circa superficies curvas, presented to the Royal Society of Göttingen"
+    pages: "45-49"
+    pdf_pages: "59-63"
+    note: "p. 50 (PDF 64) is blank. Ends with a translators' footnote on p. 49."
+  - id: notes-1827
+    kind: chapter
+    title: "Notes"
+    pages: "51-78"
+    pdf_pages: "65-92"
+    note: "Notes on the Paper of 1827, keyed 'Art. N, p. P, l. L.' to the translation."
+  - id: paper-1825
+    kind: chapter
+    title: "New General Investigations of Curved Surfaces [1825]"
+    pages: "79-110"
+    pdf_pages: "93-124"
+    note: "p. 79 (PDF 93) is a German title page 'Neue allgemeine Untersuchungen über die krummen Flächen [1825]', published posthumously in Gauss's Werke vol. VIII, pp. 408-443; p. 80 blank; English heading on p. 81 (PDF 95). Its articles are numbered from 1 again."
+  - id: notes-1825
+    kind: chapter
+    title: "Notes"
+    pages: "111-114"
+    pdf_pages: "125-128"
+    note: "Notes on the Paper of 1825."
+  - id: bibliography
+    kind: appendix
+    title: "Bibliography"
+    pages: "115-126"
+    pdf_pages: "129-140"
+    note: "Bibliography of the General Theory of Surfaces. p. 115 (PDF 129) is a divisional title 'Bibliography', p. 116 blank; the list with its introductory paragraph starts on p. 117 (PDF 131). Two columns, alphabetical by author."
+  - id: corrigenda
+    kind: appendix
+    title: "Corrigenda et addenda"
+    pages: "[127]"
+    pdf_pages: "141"
+    note: "Unnumbered leaf after the bibliography; its verso (PDF 142) is blank. Not listed in the contents."
+notation:
+  - "Each paper is divided into articles numbered with a bare centred numeral ('1.', '2.', ...); the Paper of 1827 has Arts. 1-29, and the Paper of 1825 numbers its own articles from 1 again. Articles have no titles. They are cited 'Art. 11', 'Arts. 11, 18'; the Notes cite 'Art. 2, p. 4, l. 14' or 'l. 3 fr. bot.' by page and line of this edition."
+  - "Equation numbers: the 1827 paper tags some displays at the right with (1), (2), ... (in Art. 22 with dot leaders: PDF 48), and from Art. 24 tags series at the left with bracketed numbers [1], [2], ... (PDF 50-58), cited as 'formula [1]'. Notes and the 1825 paper use the same two styles (e.g. [9] page 107)."
+  - "Points on the auxiliary sphere: (1), (2), (3) for the axis directions; direction cosines written cos (1)L, cos (2)L, cos (3)L (PDF 18); arcs written LL', angles at a point by the letter."
+  - 'Multiplication is often shown by a low period: "ds . cos (1)λ", "dp . dq", "∂p . ∂q" (PDF 21, 30, 40). Keep it as a centred dot (\cdot) or as printed ".", consistently.'
+  - "Partial derivatives use the round ∂ (∂x/∂p); differentials use italic d; variations use upright δ (δs, δp, d δp, PDF 40)."
+  - 'Old-style surd: the radical sign is printed without a vinculum, followed by a letter or a parenthesis: √E, √(EG − F²) (PDF 40). Write \sqrt{E}, \sqrt{EG-F^2}.'
+  - 'Series coefficients with superscript degree-like circle and primes: f°, f'', f'''' (PDF 49); f°² means (f°)². Write f^\circ, f^{\circ 2}.'
+  - 'Greek letters in the formulae are bold-looking upright faces (λ, α, β, γ, θ, ω, δ); φ is the straight-stroke form (\phi), ψ, ξ, η, ζ also occur (PDF 48, 113).'
+  - 'A Fraktur capital 𝔏 (\mathfrak{L}) names a point on the auxiliary sphere in the 1825 paper (PDF 113); the figures on PDF 116-117 and 128 label points with a script/Fraktur L as well.'
+  - "'Theorem.' and 'Demonstration.' are set in small capitals / italics with the statement in italics (PDF 18, 29). Footnotes are marked with an asterisk."
+  - "Language: American English of 1902 with Latin and German titles quoted; spellings 'formulæ' (æ ligature), 'centre', 'Göttingen'. Translators' additions in the 1825 paper are in square brackets."
+conventions:
+  - {glyphs: "a / α", rule: "Very close at this resolution: α (second derivatives α, α', α'' and the 𝔏-row α, β, γ) is a heavier, more upright, rounder letter; italic a (first derivatives a, a', a'') leans and ends in a small tail. Context decides reliably: α, β, γ are always a family with β, γ; a, b, c are a family with b, c.", latex: 'a, \alpha', reference_pdf_pages: [30, 113], settled: false, crops: [{pdf_page: 30, box: [520, 790, 420, 75], shows: '\frac{\partial^2 x}{\partial p^2}=\alpha,\ \frac{\partial^2 x}{\partial p\,\partial q}=\alpha'',\ \frac{\partial^2 x}{\partial q^2}=\alpha'''''}, {pdf_page: 30, box: [625, 1020, 170, 95], shows: 'bc''-cb''=A,\ ca''-ac''=B,\ ab''-ba''=C'}, {pdf_page: 113, box: [395, 370, 270, 140], shows: 'L\ X\ Y\ Z;\ \lambda\ \xi\ \eta\ \zeta;\ \lambda''\ \xi''\ \eta''\ \zeta'';\ \mathfrak{L}\ \alpha\ \beta\ \gamma'}]}
+  - {glyphs: "d / ∂ / δ", rule: "Italic d (differential) has an upright ascender; ∂ (partial) is the round, backward-curling form; δ (variation) is an upright Greek with a looped top. All three in one line on PDF 40.", latex: 'd, \partial, \delta', reference_pdf_pages: [40], settled: true, crops: [{pdf_page: 40, box: [800, 1070, 285, 50], shows: '(2E\,dp+2F\,dq)\,d\,\delta p'}, {pdf_page: 30, box: [520, 790, 420, 75], shows: '\frac{\partial^2 x}{\partial p^2}'}]}
+  - {glyphs: "w / ω, θ", rule: 'ω is a bold, round, upright Greek omega with two bowls; θ is a closed oval with a bar (\theta, not \vartheta). Neither is confusable with italic w here.', latex: '\omega, \theta', reference_pdf_pages: [40, 48], settled: true, crops: [{pdf_page: 40, box: [385, 600, 400, 80], shows: '\cos\theta\,.\,ds=\sqrt{E}\,.\,dp+\sqrt{G}\,.\,\cos\omega\,.\,dq'}, {pdf_page: 48, box: [378, 182, 300, 72], shows: 'E\,.\,\sin(\psi-\omega)=m\,.\,\frac{\partial\phi}{\partial p}'}]}
+  - {glyphs: "g / q", rule: "Italic g has a closed lower loop curling back left; q has a straight vertical descender. Both are used constantly (q a coordinate, g a series coefficient); the OCR confuses them, and the Corrigenda (PDF 141) fixes a printed g for q, so read them from the image.", latex: 'g, q', reference_pdf_pages: [49], settled: true, crops: [{pdf_page: 49, box: [365, 1076, 320, 44], shows: 'n=1+fq^2+gq^3+hq^4+\text{etc.}'}]}
+  - {glyphs: "λ / A", rule: 'λ (a direction point on the sphere) is an upright bold Greek lambda, distinct from italic capital A (a point on the surface); OCR often reads λ as A or a backslash.', latex: '\lambda, A', reference_pdf_pages: [21, 113], settled: true, crops: [{pdf_page: 113, box: [395, 370, 270, 140], shows: '\lambda,\ \lambda'''}, {pdf_page: 21, box: [300, 155, 250, 60], shows: 'let \lambda\ be ... AA'''}]}
+  - {glyphs: "Fraktur 𝔏", rule: 'A Fraktur capital L names the fourth point on the sphere in the 1825 paper (90° from λ and λ''); write \mathfrak{L}. Distinct from italic L.', latex: '\mathfrak{L}', reference_pdf_pages: [113], settled: true, crops: [{pdf_page: 113, box: [395, 370, 270, 140], shows: '\mathfrak{L}\ \alpha\ \beta\ \gamma'}]}
+  - {glyphs: "old-style surd", rule: 'Radical without vinculum, argument a single letter or in parentheses; write \sqrt{...} over the argument.', latex: '\sqrt{E},\ \sqrt{EG-F^2}', reference_pdf_pages: [40], settled: true, crops: [{pdf_page: 40, box: [385, 600, 400, 80], shows: '\sqrt{E}\,.\,dp+\sqrt{G}'}]}
+  - {glyphs: "z / 2, x", rule: 'Italic z in this face has a curled, 2-like form with a small tail; the OCR reads it as the digit 2 (or 3) and sometimes swaps it with x (PDF 31, 61). Context settles it: x, y, z are the Cartesian coordinates, and a digit almost never stands among them. Read from the image.', latex: 'z', reference_pdf_pages: [31], settled: true, crops: [{pdf_page: 31, box: [425, 200, 60, 55], shows: '\frac{\partial z}{\partial x}'}]}
+html_chunking: {level: 1, section_list: all, reason: "two papers of 30-45 pages made of many short untitled numbered articles (1-2 pages each) that the Notes cite by number; one page per paper with a list of articles"}
+figures:
+  - {entry: notes-1827, pdf_page: 65, label: "", caption: "Two unlabelled figures side by side, introduced as showing the points and lines of Theorems VI and VII (note on Art. 2, pp. 4-6); spherical arcs"}
+  - {entry: notes-1827, pdf_page: 69, label: "", caption: "Unlabelled figure introduced as representing the lines and angles mentioned in Art. 23 and the following articles (note on Art. 23, p. 35)"}
+  - {entry: paper-1825, pdf_page: 116, label: "", caption: "Three small diagrams in a row: element LL' of the line on the sphere over arc PP' of the great circle (2)(1), with point (3) and sign + or − of the area"}
+  - {entry: paper-1825, pdf_page: 117, label: "", caption: "Figure in the right margin of Art. 15: points L, L', L'_1 above P, P', P'_1 on the great circle"}
+  - {entry: notes-1825, pdf_page: 128, label: "", caption: "Figure at top right: points L, L', L'_1 and P, P' for the geodesic triangle of Art. 15"}
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover (dark); PDF 2-6 are endpapers, the Internet Archive leaf (PDF 4) and blank leaves; not part of the book."}
+  - {pdf_page: 143, problem: "PDF 143-146 are blank end leaves, PDF 147 the library card pocket, PDF 148 the back cover; not part of the book."}
+uncertain:
+  - {pdf_page: 30, what: "Italic a and α are nearly identical in shape at 150-300 dpi; the rule given relies mainly on context (families α, β, γ vs a, b, c). Reviewer to confirm."}
+  - {pdf_page: 116, what: 'The figure labels for points on the sphere are in a script/Fraktur L (as on PDF 117 and 128) while the running text writes italic L; whether to keep \mathfrak{L} in the figures or match the text''s L.'}
+  - {pdf_page: 141, what: "Corrigenda leaf carries no number; given the inferred number [127] continuing the arabic sequence."}
+  - {pdf_page: 7, what: "The title page carries no number; the roman count i is taken from it because p. iv falls on PDF 10 (there is no half-title)."}
+summary: "Morehead and Hiltebeitel's 1902 Princeton translation of Gauss's papers of 1827 and 1825 on curved surfaces, with Gauss's Abstract, translators' notes, a bibliography and a corrigenda leaf: 8 entries (introduction, two papers, abstract, two sets of notes, bibliography, corrigenda). The scan is complete and clean, with printed page = PDF page − 14 throughout the body (1-126 on PDF 15-140) and roman front matter i-viii on PDF 7-14; covers and library leaves surround it."

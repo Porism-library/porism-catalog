@@ -1,0 +1,232 @@
+book_id: kellogg-foundations-potential-theory-1929
+surveyed: '2026-12-27T06:19:57Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.73
+  tokens:
+  minutes: 10.2
+scan:
+  provider: internet-archive
+  provider_id: foundationsofpot033485mbp
+  file: foundationsofpot033485mbp.pdf
+  sha256: 768d900d95132a5308f31acbd688a29b99beb2f4cf3cc7ce843943c9f521db87
+  bytes: 18112015
+  url: https://archive.org/download/foundationsofpot033485mbp/foundationsofpot033485mbp.pdf
+ocr:
+  prose_pages: 391
+  median_prose_confidence: 94.2
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 382 of 392
+    page_numbers_not_found:
+      - 7
+      - 8
+      - 9
+      - 10
+      - 12
+      - 14
+      - 53
+      - 273
+      - 391
+      - 393
+    conventions: 11
+    conventions_unsettled: 0
+    html_chunking: 2
+    entries: 15
+    figures: 34
+    uncertain: 4
+  warnings:
+    - 'contents[11] (ch11): its title is not found near the top of PDF page 291 in the OCR text (match 0.47); check the start page'
+    - PDF pages 10-14 between preface and ch1 belong to no entry
+pdf_pages: 406
+title_page: 7
+contents_pages: [10, 11, 12, 13]
+page_map:
+  # Front matter: the title leaf is III-IV (no half-title in the scan); numbers are printed
+  # only on PDF 11-13 (VII, VIII, IX), the rest are implied by them.
+  - {pdf_first: 7, pdf_last: 14, printed_first: "iii", style: roman}
+  - {pdf_first: 15, pdf_last: 398, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v"
+    pdf_pages: "9"
+    note: "Page number not printed; implied by the contents leaves (PDF 11 = VII). Signed O. D. Kellogg, Cambridge, Mass., August, 1929."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "The Force of Gravity"
+    pages: "1-28"
+    pdf_pages: "15-42"
+    note: "11 sections. Chapter II begins lower on its last page (p. 28, PDF 42)."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Fields of Force"
+    pages: "28-48"
+    pdf_pages: "42-62"
+    note: "9 sections. Begins mid-page on p. 28; Chapter III begins lower on p. 48 (PDF 62)."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The Potential"
+    pages: "48-84"
+    pdf_pages: "62-98"
+    note: "12 sections. Begins mid-page on p. 48; Chapter IV begins lower on p. 84 (PDF 98)."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The Divergence Theorem"
+    pages: "84-121"
+    pdf_pages: "98-135"
+    note: "12 sections. Begins mid-page on p. 84; Chapter V begins lower on p. 121 (PDF 135)."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Properties of Newtonian Potentials at Points of Free Space"
+    pages: "121-146"
+    pdf_pages: "135-160"
+    note: "8 sections. Begins mid-page on p. 121; Chapter VI begins lower on p. 146 (PDF 160)."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Properties of Newtonian Potentials at Points Occupied by Masses"
+    pages: "146-175"
+    pdf_pages: "160-189"
+    note: "7 sections. Begins mid-page on p. 146; Chapter VII begins lower on p. 175 (PDF 189)."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Potentials as Solutions of Laplace's Equation; Electrostatics"
+    pages: "175-211"
+    pdf_pages: "189-225"
+    note: "9 sections. Begins mid-page on p. 175; Chapter VIII begins lower on p. 211 (PDF 225)."
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Harmonic Functions"
+    pages: "211-228"
+    pdf_pages: "225-242"
+    note: "7 sections. Begins mid-page on p. 211; Chapter IX begins lower on p. 228 (PDF 242)."
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Electric Images; Green's Function"
+    pages: "228-248"
+    pdf_pages: "242-262"
+    note: "5 sections. Begins mid-page on p. 228; Chapter X begins lower on p. 248 (PDF 262)."
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Sequences of Harmonic Functions"
+    pages: "248-277"
+    pdf_pages: "262-291"
+    note: "9 sections. Begins mid-page on p. 248; Chapter XI begins lower on p. 277 (PDF 291)."
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Fundamental Existence Theorems"
+    pages: "277-338"
+    pdf_pages: "291-352"
+    note: "20 sections. Begins mid-page on p. 277; Chapter XII begins lower on p. 338 (PDF 352)."
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "The Logarithmic Potential"
+    pages: "338-376"
+    pdf_pages: "352-390"
+    note: "13 sections. Begins mid-page on p. 338; ends at the foot of p. 376."
+  - id: bibliographical-notes
+    kind: appendix
+    title: "Bibliographical Notes"
+    pages: "377-378"
+    pdf_pages: "391-392"
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "379-384"
+    pdf_pages: "393-398"
+    note: "Two columns. The printer's line (Oscar Brandstetter, Leipzig) is at the foot of p. 384."
+notation:
+  - "Chapters are numbered in roman (Chapter I to XII); sections are numbered 1, 2, ... afresh in each chapter, with bold run-in titles ('1. The Subject Matter of Potential Theory.'). Cross-references read '§ 3', '§ 7, Chapter IV', 'Chapter IV, § 8, p. 100', 'Exercise 4, § 3 (p. 19)': keep the printed page numbers in such references as text."
+  - "Displayed equations carry numbers at the left margin, (1), (2), ..., restarting in each chapter (Chapter I reaches (10) by p. 25; Chapter II starts again at (1), p. 29). Green's identities in Chapter VIII are numbered with roman numerals (I), (II), (III). References in text read 'equation (12)', '(12), p. 60'."
+  - "Theorems are numbered in roman within each chapter (Theorem I, ..., Theorem XIV), set as bold 'Theorem I.' followed by an italic statement; lemmas likewise (Lemma I ... Lemma VI). A theorem cited from another chapter reads 'Theorem XIII, Chapter VIII'."
+  - "Each section may end with 'Exercises.' (or 'Exercise.') in bold italic, followed by numbered exercises in small type; answers are given inline as 'Answer, ...'. Exercises are cited as 'Exercise 4, § 3'."
+  - "Footnotes are numbered with superscript arabic numerals restarting on each page."
+  - "Personal names in text are set in caps-and-small-caps (NEWTON, GAUSS, POINCARÉ); keep them in ordinary case with the small-caps markup the project uses for names."
+  - "Italic for all Latin letters as variables, including the bold-ish Springer italic: points P, Q; regions R, T, V; surfaces S, Σ; potentials U, V; density ϰ (curly kappa, see conventions), surface density σ, moment μ; ϑ (script theta) for polar angle alongside φ."
+  - "Vector notation: bold upright letters for vectors (F, V, n in vector formulas); 'grad U', 'div V', 'curl V' upright; gradient and Laplacian written with the nabla ∇ (∇U, ∇²U, ∇U·∇V), dot product with a centred dot. Δ (italic capital delta) for increments: ΔS, ΔV, ΔF."
+  - "Normal derivative written ∂U/∂n (n = normal), also ∂U/∂n_+ and ∂U/∂n_- for the two sides (PDF 177-178)."
+  - "Inequality signs are the double-barred ≦ and ≧ (PDF 21: 0 ≦ z < a)."
+  - "Old-style surd: a tall slanted stroke with a bar over the radicand, e.g. √3 on PDF 118, √(α/sin α) on PDF 23; write it as an ordinary square root (see conventions)."
+  - "Multiple integrals are written with repeated integral signs and the region set below them (∭_V, ∬_S); iterated integrals with limits."
+  - "Determinants and Fredholm minors with large parentheses: K(p_1, ..., p_n; q_1, ..., q_n) set as two rows in parentheses (PDF 305)."
+  - "Language: English of 1929, American spelling ('center', 'behavior'), with the diaeresis in 'coördinates', 'coöperation'; keep these as printed. Abbreviations 'i. e.', 'e. g.', 'l. c.' with spaces."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a is the single-storey round italic a; α is wider, rounder and fish-shaped, its tail crossing out to the right at the bottom. PDF 23 defines both in one sentence: 'a is the radius of the arc and 2α is the angle'.", latex: 'a, \alpha', reference_pdf_pages: [23], settled: true, crops: [{pdf_page: 23, box: [110, 960, 100, 50], shows: '\sqrt{\frac{\alpha}{\sin\alpha}}'}, {pdf_page: 23, box: [350, 965, 330, 30], shows: 'a \text{ is the radius of the arc and } 2\alpha'}]}
+  - {glyphs: "x / ϰ", rule: "The density is a curly kappa ϰ (varkappa), which at this size looks like an italic x. ϰ is small, heavy and symmetrical with closed curls at the ends of its strokes; italic x is lighter with two thin crossing strokes and open ends. Context settles it: ϰ is the volume density throughout (PDF 21 'Let ϰ denote the constant ratio ... the density'), and (ξ - x), (η - y), (ζ - z) are coordinate differences.", latex: '\varkappa, x', reference_pdf_pages: [21, 29], settled: true, crops: [{pdf_page: 29, box: [185, 1132, 80, 35], shows: '\frac{\varkappa(\xi - x)}{r^3}'}, {pdf_page: 21, box: [190, 1120, 120, 28], shows: '\text{Let } \varkappa \text{ denote}'}]}
+  - {glyphs: "r / γ", rule: "Italic r sits on the baseline, small, with a hooked left foot; γ is taller, V-shaped, and descends below the baseline into a small loop. Both on PDF 23 in cos γ = (ζ_k - z)/r_k.", latex: 'r, \gamma', reference_pdf_pages: [23], settled: true, crops: [{pdf_page: 23, box: [520, 272, 130, 55], shows: '\cos\gamma = \frac{\zeta_k - z}{r_k}'}]}
+  - {glyphs: "y / ν / v", rule: "In this print the descender of italic y is often faint or lost, so y can look like ν (PDF 23: η_k - y reads like η_k - ν). Greek ν does occur: it is the third ellipsoidal coördinate (λ, μ, ν) in Chapter VII (PDF 200: 'ν-surfaces', 'λ, μ, ν', (s - λ)(s - μ)(s - ν)), printed as a small V shape close to italic v and to a y that has lost its descender. Shape does not settle it; read by context: coordinate differences ξ - x, η - y, ζ - z and the variable y are y; a letter going with λ, μ as an ellipsoidal coördinate is ν; the small region v, v' (PDF 32) is v.", latex: 'y, \nu, v', reference_pdf_pages: [23, 29, 200], settled: true, crops: [{pdf_page: 23, box: [415, 272, 70, 55], shows: '\frac{\eta_k - y}{r_k}'}]}
+  - {glyphs: "v / υ", rule: "Italic v (used for a small region, PDF 32) has a curled left arm and a rounded bottom, so it resembles υ; the book uses it as Latin v (region v, v'). Write v.", latex: 'v', reference_pdf_pages: [32], settled: true, crops: [{pdf_page: 32, box: [215, 288, 190, 24], shows: '\text{as } v \text{ shrinks down on } P,\ v'}]}
+  - {glyphs: "ε (open epsilon)", rule: "The epsilon of the test number is the open, rounded form ε (varepsilon). The element sign ∈ is not used in this book.", latex: '\varepsilon', reference_pdf_pages: [32], settled: true, crops: [{pdf_page: 32, box: [690, 362, 95, 26], shows: '\text{number } \varepsilon'}]}
+  - {glyphs: "ϑ / θ", rule: "The polar angle is the script theta ϑ, open at the top right with a curl (vartheta), never the closed θ.", latex: '\vartheta', reference_pdf_pages: [21], settled: true, crops: [{pdf_page: 21, box: [610, 758, 70, 28], shows: '\vartheta = 0'}]}
+  - {glyphs: "≦ / ≤ and < / >", rule: "Non-strict inequalities are printed with a double bar under the angle (≦, ≧); strict ones are plain < and >. Use leqq and geqq to keep the printed form.", latex: '\leqq, \geqq, <, >', reference_pdf_pages: [21], settled: true, crops: [{pdf_page: 21, box: [500, 880, 90, 32], shows: '0 \leqq z < a'}, {pdf_page: 21, box: [640, 790, 140, 28], shows: 'z > a'}]}
+  - {glyphs: "∇ / V", rule: "At this resolution the nabla and the italic capital V are practically the same glyph, a slanted V shape with serifed arms; no closing top bar can be seen. Context settles it: ∇ is an operator standing before a function (∇U, ∇²U, ∇λ, ∇U·∇V), V is a function or the volume element dV. Both together in Green's first identity, PDF 226: ∭_R V∇²U dV + ∭_R (∇U·∇V) dV.", latex: '\nabla, V', reference_pdf_pages: [226], settled: true, crops: [{pdf_page: 226, box: [120, 450, 380, 50], shows: '\iiint_R V\nabla^2 U\,dV + \iiint_R (\nabla U\cdot\nabla V)\,dV'}]}
+  - {glyphs: "old-style surd", rule: "Square roots are a long slanted stroke with a bar over the radicand (no hook at the foot); write an ordinary square root.", latex: '\sqrt{3}', reference_pdf_pages: [23, 118], settled: true, crops: [{pdf_page: 23, box: [110, 960, 100, 50], shows: '\sqrt{\frac{\alpha}{\sin\alpha}}'}]}
+  - {glyphs: "italic z", rule: "Italic z has a descending tail (a z with a hook below the baseline), so it can be mistaken for ʒ or a 3; it is always z.", latex: 'z', reference_pdf_pages: [21], settled: true, crops: [{pdf_page: 21, box: [500, 880, 90, 32], shows: '0 \leqq z < a'}]}
+html_chunking: {level: 2, reason: "chapters of 17-61 pages, each with 5-20 titled sections of a few pages; one web page per section reads best"}
+figures:
+  - {entry: ch1, pdf_page: 18, label: "Fig. 1", caption: "no caption; a wire along the x-axis divided at ξ_0, ..., ξ_k, ξ_{k+1}, with point P"}
+  - {entry: ch1, pdf_page: 19, label: "Fig. 2", caption: "no caption; the point P on the perpendicular bisector of a straight wire"}
+  - {entry: ch1, pdf_page: 20, label: "Fig. 3", caption: "no caption; a spherical shell with an element ΔS and the attracted point P"}
+  - {entry: ch1, pdf_page: 27, label: "Fig. 4", caption: "no caption; a curved lamina of revolution cut by meridian planes and parallel circles"}
+  - {entry: ch1, pdf_page: 36, label: "Fig. 5", caption: "no caption; an ellipsoidal homoeoid, two similar ellipses with chord AB through P"}
+  - {entry: ch2, pdf_page: 48, label: "Fig. 6", caption: "no caption; a flow field with a cylinder and elliptical cross-sections"}
+  - {entry: ch2, pdf_page: 55, label: "Fig. 7", caption: "no caption; a tube of force with end sections S_1, S_2"}
+  - {entry: ch3, pdf_page: 73, label: "Fig. 8", caption: "no caption; a homogeneous circumference and the point P"}
+  - {entry: ch3, pdf_page: 74, label: "Fig. 9", caption: "no caption; a circle in the plane with radii and angle"}
+  - {entry: ch3, pdf_page: 81, label: "Fig. 10", caption: "no caption; a magnetic shell, a cone of rays from P"}
+  - {entry: ch3, pdf_page: 85, label: "Fig. 11", caption: "no caption; surface S with closed curve C about P and normal n"}
+  - {entry: ch3, pdf_page: 85, label: "Fig. 12", caption: "no caption; a square in the (y, z)-plane with sides at y = ±a, z = ±a"}
+  - {entry: ch3, pdf_page: 88, label: "Fig. 13", caption: "no caption; a torus with a diaphragm (concentric circles)"}
+  - {entry: ch4, pdf_page: 99, label: "Fig. 14", caption: "no caption; a normal region, a polyhedron-like solid projected on the (x, y)-plane"}
+  - {entry: ch4, pdf_page: 116, label: "Fig. 15a", caption: "no caption; triangulation of a regular region, circles about vertices (first of three panels in a row)"}
+  - {entry: ch4, pdf_page: 116, label: "Fig. 15b", caption: "no caption; second panel"}
+  - {entry: ch4, pdf_page: 116, label: "Fig. 15c", caption: "no caption; third panel"}
+  - {entry: ch4, pdf_page: 117, label: "Fig. 15d", caption: "no caption; a curved boundary with a row of rhombuses"}
+  - {entry: ch4, pdf_page: 118, label: "Fig. 16a", caption: "no caption; region between y = f(x) and y = φ(x), 0 to x = a"}
+  - {entry: ch4, pdf_page: 118, label: "Fig. 16b", caption: "no caption; curve y = f(x) under the lines y = x/√3 and y = (a - x)/√3"}
+  - {entry: ch4, pdf_page: 120, label: "Fig. 17", caption: "no caption; curve with a cusp, y = φ(x) and tangent"}
+  - {entry: ch4, pdf_page: 124, label: "Fig. 18", caption: "no caption; a surface element over the (ξ, η)-plane with a projected cylinder"}
+  - {entry: ch5, pdf_page: 138, label: "Fig. 19", caption: "no caption; triangle O, P, Q with distances ρ, r and angle γ"}
+  - {entry: ch6, pdf_page: 165, label: "Fig. 20", caption: "no caption; a small sphere about P_0 with points P, Q"}
+  - {entry: ch6, pdf_page: 174, label: "Fig. 21", caption: "no caption; a surface S with tangent plane and normal at p"}
+  - {entry: ch6, pdf_page: 182, label: "Fig. 22", caption: "no caption; a double layer on S with normal through p, points P, q"}
+  - {entry: ch7, pdf_page: 193, label: "Fig. 23", caption: "no caption; three coordinate surfaces q_1, q_2, q_3 = const meeting at a point"}
+  - {entry: ch7, pdf_page: 199, label: "Fig. 24", caption: "no caption; graph of the cubic f(θ) for confocal quadrics, with asymptotes"}
+  - {entry: ch7, pdf_page: 224, label: "Fig. 25", caption: "no caption; lines of force refracted at a plane between two dielectrics"}
+  - {entry: ch8, pdf_page: 238, label: "Fig. 26", caption: "no caption; a cylinder with spheres, for the converse of Gauss' theorem"}
+  - {entry: ch9, pdf_page: 248, label: "Fig. 27", caption: "no caption; inversion in a sphere, plane Π and charges at P_1, P_1'"}
+  - {entry: ch11, pdf_page: 316, label: "Fig. 28", caption: "no caption; concentric circles about p on the tangent plane, with point q"}
+  - {entry: ch12, pdf_page: 376, label: "Fig. 29", caption: "no caption; mapping of the z-plane strip onto the ζ-plane (two panels, labelled z-plane and ζ-plane)"}
+  - {entry: ch12, pdf_page: 378, label: "Fig. 30", caption: "no caption; equipotential lines g = μ about poles, with point Q"}
+scan_problems:
+  - {pdf_page: 1, problem: "Library target sheet ('The book was drenched'), not part of the book."}
+  - {pdf_page: 2, problem: "Universal Library / OU_160967 leaf, not part of the book."}
+  - {pdf_page: 3, problem: "PDF 3-4 and 6 are blank leaves; PDF 5 is the Osmania University Library date slip. None is part of the book."}
+  - {pdf_page: 7, problem: "No half-title (pp. i-ii) in the scan: the title page is the first leaf of the book. It may have been lost or never printed; the numbering from III is inferred from VII on PDF 11."}
+  - {pdf_page: 11, problem: "Pencil ticks and marks on the contents pages (PDF 11, 13) and pencil underlining in the text (e.g. PDF 15, 69); they are not part of the print."}
+  - {pdf_page: 399, problem: "PDF 399-400 are the publisher's advertisement (Die Grundlehren der mathematischen Wissenschaften), unnumbered; not an entry."}
+  - {pdf_page: 401, problem: "PDF 401-406 are blank."}
+uncertain:
+  - {pdf_page: 7, what: "Front matter roman numbers iii-vi are implied, not printed (only VII-IX appear, on PDF 11-13); the preface is taken as p. v and the contents as pp. vi-ix."}
+  - {pdf_page: 200, what: "Greek ν occurs as the ellipsoidal coördinate in Chapter VII (seen on PDF 200); where else it is used was not mapped. y, ν and v are told apart by context, not shape (y's descender fades in this print)."}
+  - {pdf_page: 15, what: "Chapter starts were confirmed on contact-sheet images and running heads (every chapter after the first begins mid-page, so chapters share their boundary page); Chapters II-V were also zoomed at full size, the rest read on the contact sheets only."}
+  - {pdf_page: 18, what: "Figure descriptions were read from contact sheets and are rough; the figures carry labels only, no captions. Labels 15a-c (PDF 116) and 16a-b (PDF 118) were checked at full size."}
+summary: "Kellogg's Foundations of Potential Theory (Springer, Berlin, 1929): preface, twelve chapters, Bibliographical Notes and Index, 15 entries, with 30 figures. The Osmania University scan is complete and clean (pp. III-IX and 1-384, no missing pages seen), apart from library leaves at the front, light pencil marks, and blank leaves at the end; the half-title is not in the scan."

@@ -10,14 +10,194 @@ subjects: ["30", "14", "34"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1903 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1903 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: actamathematica27upps
     sha256: 849b0a63f4991a721acf0006caa5bfb800b6cbef6da661689375e5885fcc8575
     pages: 814
     note: Mathematical Sciences - University of Toronto copy.
-survey: {done: false}
-status: scan-ready
-contents: []
-editions: []
+    quality: {gate: pass}
+survey: {done: true, issue: 478}
+status: listed
+listed_on: "2026-12-27"
+contents:
+  - id: painleve-1903
+    kind: article
+    title: "Sur les fonctions qui admettent un théorème d'addition"
+    authors:
+      - "Paul Painlevé"
+    pages: "1-54"
+    status: listed
+  - id: liouville-1903
+    kind: article
+    title: "Sur une équation différentielle du premier ordre"
+    authors:
+      - "R. Liouville"
+    pages: "55-78"
+    status: listed
+  - id: koch-1903
+    kind: article
+    title: "Sur le prolongement analytique d'une série de Taylor"
+    authors:
+      - "Helge von Koch"
+    pages: "79-104"
+    status: listed
+  - id: volterra-1903
+    kind: article
+    title: "Sur la stratification d'une masse fluide en équilibre"
+    authors:
+      - "Vito Volterra"
+    pages: "105-124"
+    status: listed
+  - id: stackel-1903
+    kind: article
+    title: "Beweis eines Satzes von Abel über die Gleichung xⁿ + yⁿ + zⁿ = 0"
+    authors:
+      - "P. Stäckel"
+    pages: "125-128"
+    status: listed
+  - id: goursat-1903
+    kind: article
+    title: "Sur un problème d'inversion résolu par Abel"
+    authors:
+      - "E. Goursat"
+    pages: "129-134"
+    status: listed
+  - id: baker-1903
+    kind: article
+    title: "On a system of differential equations leading to periodic functions"
+    authors:
+      - "H. F. Baker"
+    pages: "135-156"
+    status: listed
+  - id: berry-1903
+    kind: article
+    title: "A generalisation of a theorem of M. Picard with regard to integrals of the first kind of total differentials"
+    authors:
+      - "Arthur Berry"
+    pages: "157-162"
+    status: listed
+  - id: wiman-1903
+    kind: article
+    title: "Über die metacyklischen Gleichungen von Primzahlgrad"
+    authors:
+      - "A. Wiman"
+    pages: "163-176"
+    status: listed
+  - id: hadamard-1903
+    kind: article
+    title: "Deux théorèmes d'Abel sur la convergence des séries"
+    authors:
+      - "M. Hadamard"
+    pages: "177-184"
+    status: listed
+  - id: stormer-1903
+    kind: article
+    title: "Quelques propriétés arithmétiques des intégrales elliptiques et leurs applications à la théorie des fonctions entières transcendantes"
+    authors:
+      - "Carl Störmer"
+    pages: "185-208"
+    status: listed
+  - id: hobson-1903
+    kind: article
+    title: "On the integration of series"
+    authors:
+      - "E. W. Hobson"
+    pages: "209-216"
+    status: listed
+  - id: burnside-1903
+    kind: article
+    title: "On soluble irreducible groups of linear substitutions in a prime number of variables"
+    authors:
+      - "W. Burnside"
+    pages: "217-224"
+    status: listed
+  - id: weber-1903
+    kind: article
+    title: "Über Abel's Summation endlicher Differenzenreihen"
+    authors:
+      - "Heinrich Weber"
+    pages: "225-234"
+    status: listed
+  - id: schottky-1903
+    kind: article
+    title: "Über die Moduln der Thetafunctionen"
+    authors:
+      - "F. Schottky"
+    pages: "235-288"
+    status: listed
+  - id: gram-1903
+    kind: article
+    title: "Note sur les zéros de la fonction ζ(s) de Riemann"
+    authors:
+      - "J.-P. Gram"
+    pages: "289-304"
+    status: listed
+  - id: lindelof-1903
+    kind: article
+    title: "Sur une formule sommatoire générale"
+    authors:
+      - "Ernst Lindelöf"
+    pages: "305-312"
+    status: listed
+  - id: borel-1903
+    kind: article
+    title: "Sur les périodes des intégrales abéliennes et sur un nouveau problème très général"
+    authors:
+      - "Emile Borel"
+    pages: "313-316"
+    status: listed
+  - id: bendixson-1903
+    kind: article
+    title: "Détermination des équations résolubles algébriquement"
+    authors:
+      - "Ivar Bendixson"
+    pages: "317-328"
+    status: listed
+  - id: kapteyn-1903
+    kind: article
+    title: "Sur l'intégration des différentielles binômes"
+    authors:
+      - "W. Kapteyn"
+    pages: "329-338"
+    status: listed
+  - id: lerch-1903
+    kind: article
+    title: "Sur un point de la théorie des fonctions génératrices d'Abel"
+    authors:
+      - "M. Lerch"
+    pages: "339-352"
+    status: listed
+  - id: mansion-1903
+    kind: article
+    title: "Sur la méthode d'Abel pour l'inversion de la première intégrale elliptique, dans le cas où le module a une valeur imaginaire complexe"
+    authors:
+      - "P. Mansion"
+    pages: "353-364"
+    status: listed
+  - id: fredholm-1903
+    kind: article
+    title: "Sur une classe d'équations fonctionnelles"
+    authors:
+      - "Ivar Fredholm"
+    pages: "365-390"
+    status: listed
+  - id: abel-facsimile
+    kind: appendix
+    title: "Fac-similé d'une lettre d'Abel"
+    pages: "391"
+    status: listed
+editions:
+  - repo: https://github.com/porism-library/acta-mathematica-1903-v27
+    html: https://porism-library.org/acta-mathematica-1903-v27/
+    pdf: https://porism-library.org/acta-mathematica-1903-v27/acta-mathematica-1903-v27.pdf
+    made_with: worker
+    covers: [painleve-1903, liouville-1903, koch-1903, volterra-1903, stackel-1903, goursat-1903, baker-1903, berry-1903, wiman-1903, hadamard-1903, stormer-1903, hobson-1903, burnside-1903, weber-1903, schottky-1903, gram-1903, lindelof-1903, borel-1903, bendixson-1903, kapteyn-1903, lerch-1903, mansion-1903, fredholm-1903, abel-facsimile]
+    review:
+      tier: ai-reviewed
+      release: "4d9da97"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-27"

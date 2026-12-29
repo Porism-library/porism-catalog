@@ -10,14 +10,182 @@ subjects: ["11", "30", "34"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1921 in the scan (date printed on PDF p. 1; title page on PDF p. 3, its back on PDF p. 4); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1921 in the scan (date printed on PDF p. 1; title page on PDF p. 3, its back on PDF p. 4); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-23"
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1921_84
     sha256: c642ea49d5d483dff08d6f9044924a7afa77bafe6593892c797406f66084a881
     pages: 329
     note: Internet Archive copy.
-survey: {done: false}
-status: scan-ready
-contents: []
-editions: []
+    quality: {gate: pass}
+survey: {done: true, issue: 874}
+status: listed
+listed_on: "2026-12-27"
+contents:
+  - id: perron-1921
+    kind: article
+    title: "Über Summengleichungen und Poincarésche Differenzengleichungen"
+    authors:
+      - "Oskar Perron"
+    pages: "1-15"
+    status: listed
+  - id: hilb-1921
+    kind: article
+    title: "Lineare Differentialgleichungen unendlich hoher Ordnung mit ganzen rationalen Koeffizienten (2. Mitteilung)"
+    authors:
+      - "Emil Hilb"
+    pages: "16-30"
+    status: listed
+  - id: perron-1921-2
+    kind: article
+    title: "Lineare Differentialgleichungen unendlich hoher Ordnung mit ganzen rationalen Koeffizienten"
+    authors:
+      - "Oskar Perron"
+    pages: "31-42"
+    status: listed
+  - id: hilb-1921-2
+    kind: article
+    title: "Lineare Differentialgleichungen unendlich hoher Ordnung mit ganzen rationalen Koeffizienten (3. Mitteilung)"
+    authors:
+      - "Emil Hilb"
+    pages: "43-52"
+    status: listed
+  - id: van-der-corput-1921
+    kind: article
+    title: "Zahlentheoretische Abschätzungen"
+    authors:
+      - "J. G. van der Corput"
+    pages: "53-79"
+    status: listed
+  - id: siegel-1921
+    kind: article
+    title: "Über Näherungswerte algebraischer Zahlen"
+    authors:
+      - "Carl Siegel"
+    pages: "80-99"
+    status: listed
+  - id: tschakaloff-1921
+    kind: article
+    title: 'Arithmetische Eigenschaften der unendlichen Reihe $\sum_{\nu=0}^{\infty} x^{\nu} a^{-\frac{\nu(\nu-1)}{2}}$ (2. Abhandlung)'
+    authors:
+      - "Ljubomir Tschakaloff"
+    pages: "100-114"
+    status: listed
+  - id: razmadze-1921
+    kind: article
+    title: "Über das Fundamentallemma der Variationsrechnung"
+    authors:
+      - "A. Razmadzé"
+    pages: "115-116"
+    status: listed
+  - id: neder-1921
+    kind: article
+    title: "Zur Theorie der trigonometrischen Reihen"
+    authors:
+      - "Ludwig Neder"
+    pages: "117-136"
+    status: listed
+  - id: schauffler-1921
+    kind: article
+    title: "Über wiederholbare Funktionen"
+    authors:
+      - "Rudolf Schauffler"
+    pages: "137-142"
+    status: listed
+  - id: poschl-1921
+    kind: article
+    title: "Ebene Bipotentiale, die nur von einer Veränderlichen abhängen"
+    authors:
+      - "Theodor Pöschl"
+    pages: "143-148"
+    status: wanted
+  - id: polya-1921
+    kind: article
+    title: "Über eine Aufgabe der Wahrscheinlichkeitsrechnung betreffend die Irrfahrt im Straßennetz"
+    authors:
+      - "Georg Pólya"
+    pages: "149-160"
+    status: listed
+  - id: jung-1921
+    kind: article
+    title: "Singuläre Punkte ebener algebraischer Kurven"
+    authors:
+      - "Heinrich W. E. Jung"
+    pages: "161-201"
+    status: listed
+  - id: baule-1921
+    kind: article
+    title: "Über Kreise und Kugeln im Riemannschen Raum. II"
+    authors:
+      - "B. Baule"
+    pages: "202-215"
+    status: listed
+  - id: bonnesen-1921
+    kind: article
+    title: "Über eine Verschärfung der isoperimetrischen Ungleichheit des Kreises in der Ebene und auf der Kugeloberfläche nebst einer Anwendung auf eine Minkowskische Ungleichheit für konvexe Körper"
+    authors:
+      - "T. Bonnesen"
+    pages: "216-227"
+    status: listed
+  - id: muhlendyck-1921
+    kind: article
+    title: "Über eine Beziehung zwischen dreidimensionalen Somenmannigfaltigkeiten und Vektorfeldern"
+    authors:
+      - "O. Mühlendyck"
+    pages: "228-231"
+    status: listed
+  - id: szego-1921
+    kind: article
+    title: "Über die Randwerte einer analytischen Funktion"
+    authors:
+      - "G. Szegö"
+    pages: "232-244"
+    status: listed
+  - id: doetsch-1921
+    kind: article
+    title: "Über die Summabilität von Potenzreihen auf dem Rande des Borelschen Summabilitätspolygons"
+    authors:
+      - "Gustav Doetsch"
+    pages: "245-251"
+    status: listed
+  - id: alexandrow-1921
+    kind: article
+    title: "Über die Ausdehnung eines Lemmas von Fejér auf die einfach unbestimmten Integrale"
+    authors:
+      - "W. Alexandrow"
+    pages: "252-257"
+    status: listed
+  - id: bessel-hagen-1921
+    kind: article
+    title: "Über die Erhaltungssätze der Elektrodynamik"
+    authors:
+      - "Erich Bessel-Hagen"
+    pages: "258-276"
+    status: listed
+  - id: kneser-1921
+    kind: article
+    title: "Untersuchungen zur Quantentheorie"
+    authors:
+      - "Hellmuth Kneser"
+    pages: "277-302"
+    status: listed
+  - id: schmeidler-1921
+    kind: article
+    title: "Über die Singularitäten algebraischer Gebilde (Zweite Abhandlung)"
+    authors:
+      - "Werner Schmeidler"
+    pages: "303-320"
+    status: listed
+editions:
+  - repo: https://github.com/porism-library/mathematische-annalen-1921-v84
+    html: https://porism-library.org/mathematische-annalen-1921-v84/
+    pdf: https://porism-library.org/mathematische-annalen-1921-v84/mathematische-annalen-1921-v84.pdf
+    made_with: worker
+    covers: [perron-1921, hilb-1921, perron-1921-2, hilb-1921-2, van-der-corput-1921, siegel-1921, tschakaloff-1921, razmadze-1921, neder-1921, schauffler-1921, polya-1921, jung-1921, baule-1921, bonnesen-1921, muhlendyck-1921, szego-1921, doetsch-1921, alexandrow-1921, bessel-hagen-1921, kneser-1921, schmeidler-1921]
+    review:
+      tier: ai-reviewed
+      release: "86b8e8c"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-29"

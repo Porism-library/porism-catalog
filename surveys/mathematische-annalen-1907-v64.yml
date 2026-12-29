@@ -141,9 +141,11 @@ contents:
   - id: preisaufgabe-1907
     kind: article
     title: "Preisaufgabe der Fürstlich Jablonowskischen Gesellschaft für das Jahr 1910"
+    authors:
+      - "Fürstlich Jablonowskische Gesellschaft"
     pages: "160"
     pdf_pages: "164"
-    note: "Prize announcement, one page, no author."
+    note: "Prize announcement, one page, unsigned; the society is credited as author."
   - id: schmidt-1907
     kind: article
     title: "Zur Theorie der linearen und nicht linearen Integralgleichungen. Zweite Abhandlung: Auflösung der allgemeinen linearen Integralgleichung"

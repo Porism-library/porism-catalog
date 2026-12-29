@@ -15,7 +15,328 @@ scans:
     sha256: f7fc26e13db42f47bf3562cb9f47ea5672c797c5b6701ad76f4b4a6f37b9a993
     pages: 333
     note: Osmania University copy.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 97}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-vi"
+    status: wanted
+  - id: riders-book-1
+    kind: part
+    title: "Riders on Book I"
+    pages: "1"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    title: "Angles at a point"
+    pages: "1-4"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    title: "Angles and parallel lines"
+    pages: "5-8"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    title: "Angles of a triangle and other rectilineal figures"
+    pages: "9-14"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    title: "Isosceles triangles and congruent triangles (first section)"
+    pages: "15-20"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    title: "Congruent triangles (second section), parallelograms, squares, etc."
+    pages: "21-24"
+    status: wanted
+  - id: riders-book-2
+    kind: part
+    title: "Riders on Book II"
+    pages: "25"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    title: "Areas"
+    pages: "25-36"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    title: "Pythagoras' theorem"
+    pages: "37-42"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    title: "Extensions of Pythagoras' theorem"
+    pages: "43-45"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    title: "Relations between segments of a straight line"
+    pages: "46-47"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    title: "Inequalities"
+    pages: "48-50"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    title: "The intercept theorem"
+    pages: "51-55"
+    status: wanted
+  - id: riders-book-3
+    kind: part
+    title: "Riders on Book III"
+    pages: "56"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    title: "Symmetrical properties of a circle"
+    pages: "56-59"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    title: "Angle properties of a circle (1)"
+    pages: "60-66"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    title: "Angle properties of a circle (2)"
+    pages: "67-70"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    title: "Properties of equal arcs and equal circles"
+    pages: "71-75"
+    status: wanted
+  - id: ch16
+    kind: chapter
+    title: "Lengths of tangents and contact of circles"
+    pages: "76-81"
+    status: wanted
+  - id: ch17
+    kind: chapter
+    title: "Converse properties"
+    pages: "82-85"
+    status: wanted
+  - id: ch18
+    kind: chapter
+    title: "Mensuration"
+    pages: "86-92"
+    status: wanted
+  - id: ch19
+    kind: chapter
+    title: "Loci"
+    pages: "93-96"
+    status: wanted
+  - id: ch20
+    kind: chapter
+    title: "The triangle: concurrency properties"
+    pages: "97-103"
+    status: wanted
+  - id: riders-book-4
+    kind: part
+    title: "Riders on Book IV"
+    pages: "105"
+    status: wanted
+  - id: ch21
+    kind: chapter
+    title: "Proportion"
+    pages: "105-110"
+    status: wanted
+  - id: ch22
+    kind: chapter
+    title: "Similar triangles"
+    pages: "111-119"
+    status: wanted
+  - id: ch23
+    kind: chapter
+    title: "Rectangle properties of a circle"
+    pages: "120-125"
+    status: wanted
+  - id: ch24
+    kind: chapter
+    title: "Areas and volumes"
+    pages: "126-130"
+    status: wanted
+  - id: ch25
+    kind: chapter
+    title: "The bisector of the vertical angle of a triangle"
+    pages: "131-134"
+    status: wanted
+  - id: constructions-book-1
+    kind: part
+    title: "Examples on the constructions of Book I"
+    pages: "135"
+    status: wanted
+  - id: ch26
+    kind: chapter
+    title: "Use of instruments"
+    pages: "135-144"
+    status: wanted
+  - id: ch27
+    kind: chapter
+    title: "Drawing to scale"
+    pages: "145-147"
+    status: wanted
+  - id: ch28
+    kind: chapter
+    title: "Miscellaneous constructions—I"
+    pages: "148-149"
+    status: wanted
+  - id: ch29
+    kind: chapter
+    title: "Construction of triangles, parallelograms, etc."
+    pages: "150-152"
+    status: wanted
+  - id: ch30
+    kind: chapter
+    title: "Miscellaneous constructions—II"
+    pages: "153-154"
+    status: wanted
+  - id: constructions-book-2
+    kind: part
+    title: "Examples on the constructions of Book II"
+    pages: "155"
+    status: wanted
+  - id: ch31
+    kind: chapter
+    title: "Areas"
+    pages: "155-158"
+    status: wanted
+  - id: ch32
+    kind: chapter
+    title: "Subdivision of a line"
+    pages: "158-159"
+    status: wanted
+  - id: constructions-book-3
+    kind: part
+    title: "Examples on the constructions of Book III"
+    pages: "161"
+    status: wanted
+  - id: ch33
+    kind: chapter
+    title: "Construction of circles, etc."
+    pages: "161-171"
+    status: wanted
+  - id: ch34
+    kind: chapter
+    title: "Miscellaneous constructions—III"
+    pages: "172-174"
+    status: wanted
+  - id: constructions-book-4
+    kind: part
+    title: "Examples on the constructions of Book IV"
+    pages: "175"
+    status: wanted
+  - id: ch35
+    kind: chapter
+    title: "Proportion and similar figures"
+    pages: "175-178"
+    status: wanted
+  - id: ch36
+    kind: chapter
+    title: "The mean proportional"
+    pages: "178-180"
+    status: wanted
+  - id: ch37
+    kind: chapter
+    title: "Miscellaneous constructions—IV"
+    pages: "180"
+    status: wanted
+  - id: revision-papers
+    kind: part
+    title: "Revision papers"
+    pages: "181"
+    status: wanted
+  - id: ch38
+    kind: chapter
+    title: "Book I"
+    pages: "181-186"
+    status: wanted
+  - id: ch39
+    kind: chapter
+    title: "Books I, II"
+    pages: "186-192"
+    status: wanted
+  - id: ch40
+    kind: chapter
+    title: "Books I-III"
+    pages: "192-197"
+    status: wanted
+  - id: ch41
+    kind: chapter
+    title: "Books I-IV"
+    pages: "197-203"
+    status: wanted
+  - id: proofs-of-theorems
+    kind: part
+    title: "Proofs of theorems"
+    pages: "205"
+    status: wanted
+  - id: ch42
+    kind: chapter
+    title: "Book I"
+    pages: "204-218"
+    status: wanted
+  - id: ch43
+    kind: chapter
+    title: "Book II"
+    pages: "218-233"
+    status: wanted
+  - id: ch44
+    kind: chapter
+    title: "Book III"
+    pages: "234-253"
+    status: wanted
+  - id: ch45
+    kind: chapter
+    title: "Book IV"
+    pages: "254-265"
+    status: wanted
+  - id: proofs-of-constructions
+    kind: part
+    title: "Proofs of construction"
+    pages: "267"
+    status: wanted
+  - id: ch46
+    kind: chapter
+    title: "Constructions for Book I"
+    pages: "267-275"
+    status: wanted
+  - id: ch47
+    kind: chapter
+    title: "Constructions for Book II"
+    pages: "276-279"
+    status: wanted
+  - id: ch48
+    kind: chapter
+    title: "Constructions for Book III"
+    pages: "280-288"
+    status: wanted
+  - id: ch49
+    kind: chapter
+    title: "Constructions for Book IV"
+    pages: "289-304"
+    status: wanted
+  - id: notes
+    kind: appendix
+    title: "Notes"
+    pages: "305-312"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Glossary and index"
+    pages: "313-314"
+    status: wanted
+  - id: answers
+    kind: appendix
+    title: "Answers"
+    pages: "315-319"
+    status: wanted
 editions: []

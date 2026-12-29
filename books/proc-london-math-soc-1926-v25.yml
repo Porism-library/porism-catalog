@@ -8,9 +8,17 @@ subjects: ["03"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Volume 25 of the second series is dated 1926.
-scans: []
-status: wanted
+  evidence: >-
+    The title page (PDF p. 5) is dated 1926.
+scans:
+  - provider: internet-archive
+    provider_id: london-mathematical-society-proceedings_1926_25
+    sha256: ec0675741aeac34e09fc4488eebca014fc4cb61713e259664681c6b5f26e101b
+    pages: 562
+    note: >-
+      Printed page n is PDF page n + 8.
+survey: {done: false}
+status: scan-ready
 contents:
   - id: ramsey-1926
     kind: article

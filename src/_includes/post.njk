@@ -6,6 +6,13 @@ layout: base.njk
   <p class="crumbs"><a href="{{ '/blog/' | url }}">Blog</a></p>
   <h1>{{ title }}</h1>
   <p class="post-meta">{{ author }} · <time datetime="{{ page.date | day }}">{{ page.date | longDate }}</time>{% if draft %} · <strong>Draft</strong>{% endif %}</p>
-  {{ html | safe }}
+  {%- set proofread %}{% include "proofread.njk" %}{% endset %}
+  {%- set scout %}{% include "scout.njk" %}{% endset %}
+  {{ html | replace("<!-- proofreading animation -->", proofread) | replace("<!-- scouting animation -->", scout) | safe }}
 </article>
+{%- set hasProofread = "<!-- proofreading animation -->" in html %}
+{%- set hasScout = "<!-- scouting animation -->" in html %}
+{% if hasProofread or hasScout %}<script src="{{ '/assets/theon.js' | url }}" defer></script>{% endif %}
+{% if hasProofread %}<script src="{{ '/assets/proofread-anim.js' | url }}" defer></script>{% endif %}
+{% if hasScout %}<script src="{{ '/assets/scout-anim.js' | url }}" defer></script>{% endif %}
 {% if html | hasMath %}<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>{% endif %}

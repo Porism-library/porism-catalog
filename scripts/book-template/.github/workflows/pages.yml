@@ -36,10 +36,17 @@ jobs:
       - name: Install TeX Live
         continue-on-error: true
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends texlive-xetex texlive-latex-extra \
-            texlive-latex-recommended texlive-fonts-recommended texlive-science texlive-pictures lmodern fonts-lmodern \
-            fonts-cmu fonts-stix librsvg2-bin
+          # GitHub's machines use Azure's copy of the Ubuntu packages, which now and then sends them
+          # at 50 kB/s: an hour for these.  After two minutes, go on from Ubuntu's own server.
+          apt="apt-get -q -o Acquire::Retries=3 -o Acquire::http::Timeout=30"
+          get="$apt update && $apt install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-latex-recommended \
+            texlive-fonts-recommended texlive-science texlive-pictures lmodern fonts-lmodern fonts-cmu fonts-stix \
+            fonts-freefont-otf librsvg2-bin"
+          sudo timeout 120 bash -c "$get --download-only" || {
+            echo; echo "::notice::The Ubuntu mirror is slow or down; using archive.ubuntu.com."
+            sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/' /etc/apt/apt-mirrors.txt
+          }
+          sudo bash -c "$get"
       - name: Build the PDF
         id: pdf
         continue-on-error: true
@@ -56,7 +63,7 @@ jobs:
       - name: Say so if the PDF lacks characters
         if: steps.pdf.outcome == 'success'
         run: |
-          for font in "CMU Serif" "STIX Two Text" "STIX Two Math"; do
+          for font in "CMU Serif" "STIX Two Text" "STIX Two Math" "FreeSerif"; do
             fc-list -q "$font" || echo "::warning title=Fallback font not installed::xsl/porism-latex.xsl looks for the font $font, and it is not here."
           done
           missing=$(grep -aoP 'Missing character: There is no \K.+?(?= in font)' "$RUNNER_TEMP/print.log" | sort -u | paste -sd ',' | sed 's/,/, /g' || true)

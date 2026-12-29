@@ -8,8 +8,16 @@ subjects: ["05"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Published 1916.
-scans: []
-status: wanted
+  evidence: >-
+    The title page (PDF p. 9) is dated 1916; its back (PDF p. 10) is blank.
+scans:
+  - provider: internet-archive
+    provider_id: combinatoryanaly02macmuoft
+    sha256: 0b8c4ef09e24c992703b45b0c67752a31929504fd741ba842dd7416b9ebd4360
+    pages: 370
+    note: >-
+      University of Toronto copy. Printed page n is PDF page n + 24.
+survey: {done: false}
+status: scan-ready
 contents: []
 editions: []

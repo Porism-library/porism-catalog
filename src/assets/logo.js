@@ -262,7 +262,7 @@ let start = 0, playing = false, now = TOTAL;
 function frame(ts) {
   now = Math.min(TOTAL, (ts - start) / 1000);
   draw(now);
-  if (now < TOTAL) requestAnimationFrame(frame); else playing = false;
+  if (now < TOTAL) requestAnimationFrame(frame); else { playing = false; delete cv.dataset.playing; cv.dispatchEvent(new Event('ended')); }
 }
 
 function rebuild() { buildLayers(); if (!playing) draw(now); }
@@ -277,6 +277,6 @@ Promise.all([
   buildLayers();
   ro.observe(cv);
   if (reduce) { now = TOTAL; draw(TOTAL); }
-  else { now = 0; playing = true; start = performance.now(); requestAnimationFrame(frame); }
+  else { now = 0; playing = true; cv.dataset.playing = ''; start = performance.now(); requestAnimationFrame(frame); }
 });
 })();

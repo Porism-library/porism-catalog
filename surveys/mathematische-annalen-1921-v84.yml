@@ -1,0 +1,255 @@
+book_id: mathematische-annalen-1921-v84
+surveyed: '2026-12-27T13:25:45Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.12
+  tokens:
+  minutes: 7.1
+scan:
+  provider: internet-archive
+  provider_id: sim_mathematische-annalen_1921_84
+  file: sim_mathematische-annalen_1921_84.pdf
+  sha256: c642ea49d5d483dff08d6f9044924a7afa77bafe6593892c797406f66084a881
+  bytes: 39751199
+  url: https://archive.org/download/sim_mathematische-annalen_1921_84/sim_mathematische-annalen_1921_84.pdf
+ocr:
+  prose_pages: 322
+  median_prose_confidence: 93.3
+  weak_pages:
+    - 1
+    - 3
+checks:
+  facts:
+    page_numbers_found: 284 of 320
+    page_numbers_not_found:
+      - 19
+      - 20
+      - 22
+      - 36
+      - 37
+      - 49
+      - 59
+      - 82
+      - 83
+      - 86
+      - 106
+      - 117
+      - 121
+      - 123
+      - 137
+      - 143
+      - 145
+      - 149
+      - 155
+      - 167
+      - 179
+      - 189
+      - 208
+      - 210
+      - 217
+      - 222
+      - 228
+      - 234
+      - 238
+      - 240
+      - 251
+      - 258
+      - 259
+      - 264
+      - 283
+      - 309
+    conventions: 6
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 22
+    figures: 9
+    uncertain: 3
+  warnings:
+    - 'contents[6] (tschakaloff-1921): its title is not found near the top of PDF page 106 in the OCR text (match 0.69); check the start page'
+pdf_pages: 329
+title_page: 3
+contents_pages: [5]
+page_map:
+  - {pdf_first: 3, pdf_last: 6, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 7, pdf_last: 326, printed_first: "1", style: arabic}
+contents:
+  - id: perron-1921
+    kind: article
+    title: "Über Summengleichungen und Poincarésche Differenzengleichungen"
+    authors: ["Oskar Perron"]
+    pages: "1-15"
+    pdf_pages: "7-21"
+  - id: hilb-1921
+    kind: article
+    title: "Lineare Differentialgleichungen unendlich hoher Ordnung mit ganzen rationalen Koeffizienten (2. Mitteilung)"
+    authors: ["Emil Hilb"]
+    pages: "16-30"
+    pdf_pages: "22-36"
+  - id: perron-1921-2
+    kind: article
+    title: "Lineare Differentialgleichungen unendlich hoher Ordnung mit ganzen rationalen Koeffizienten"
+    authors: ["Oskar Perron"]
+    pages: "31-42"
+    pdf_pages: "37-48"
+  - id: hilb-1921-2
+    kind: article
+    title: "Lineare Differentialgleichungen unendlich hoher Ordnung mit ganzen rationalen Koeffizienten (3. Mitteilung)"
+    authors: ["Emil Hilb"]
+    pages: "43-52"
+    pdf_pages: "49-58"
+  - id: van-der-corput-1921
+    kind: article
+    title: "Zahlentheoretische Abschätzungen"
+    authors: ["J. G. van der Corput"]
+    pages: "53-79"
+    pdf_pages: "59-85"
+  - id: siegel-1921
+    kind: article
+    title: "Über Näherungswerte algebraischer Zahlen"
+    authors: ["Carl Siegel"]
+    pages: "80-99"
+    pdf_pages: "86-105"
+  - id: tschakaloff-1921
+    kind: article
+    title: 'Arithmetische Eigenschaften der unendlichen Reihe $\sum_{\nu=0}^{\infty} x^{\nu} a^{-\frac{\nu(\nu-1)}{2}}$ (2. Abhandlung)'
+    authors: ["Ljubomir Tschakaloff"]
+    pages: "100-114"
+    pdf_pages: "106-120"
+  - id: razmadze-1921
+    kind: article
+    title: "Über das Fundamentallemma der Variationsrechnung"
+    authors: ["A. Razmadzé"]
+    pages: "115-116"
+    pdf_pages: "121-122"
+  - id: neder-1921
+    kind: article
+    title: "Zur Theorie der trigonometrischen Reihen"
+    authors: ["Ludwig Neder"]
+    pages: "117-136"
+    pdf_pages: "123-142"
+    note: "Three Abschnitte (I-III), each with its own introduction; a 'Zusatz zu Abschnitt III, § 1' follows the received date on PDF 142."
+  - id: schauffler-1921
+    kind: article
+    title: "Über wiederholbare Funktionen"
+    authors: ["Rudolf Schauffler"]
+    pages: "137-142"
+    pdf_pages: "143-148"
+  - id: poschl-1921
+    kind: article
+    title: "Ebene Bipotentiale, die nur von einer Veränderlichen abhängen"
+    authors: ["Theodor Pöschl"]
+    pages: "143-148"
+    pdf_pages: "149-154"
+    note: "A 'Zusatz bei der Korrektur' follows the received date on PDF 154."
+  - id: polya-1921
+    kind: article
+    title: "Über eine Aufgabe der Wahrscheinlichkeitsrechnung betreffend die Irrfahrt im Straßennetz"
+    authors: ["Georg Pólya"]
+    pages: "149-160"
+    pdf_pages: "155-166"
+  - id: jung-1921
+    kind: article
+    title: "Singuläre Punkte ebener algebraischer Kurven"
+    authors: ["Heinrich W. E. Jung"]
+    pages: "161-201"
+    pdf_pages: "167-207"
+  - id: baule-1921
+    kind: article
+    title: "Über Kreise und Kugeln im Riemannschen Raum. II"
+    authors: ["B. Baule"]
+    pages: "202-215"
+    pdf_pages: "208-221"
+  - id: bonnesen-1921
+    kind: article
+    title: "Über eine Verschärfung der isoperimetrischen Ungleichheit des Kreises in der Ebene und auf der Kugeloberfläche nebst einer Anwendung auf eine Minkowskische Ungleichheit für konvexe Körper"
+    authors: ["T. Bonnesen"]
+    pages: "216-227"
+    pdf_pages: "222-233"
+  - id: muhlendyck-1921
+    kind: article
+    title: "Über eine Beziehung zwischen dreidimensionalen Somenmannigfaltigkeiten und Vektorfeldern"
+    authors: ["O. Mühlendyck"]
+    pages: "228-231"
+    pdf_pages: "234-237"
+  - id: szego-1921
+    kind: article
+    title: "Über die Randwerte einer analytischen Funktion"
+    authors: ["G. Szegö"]
+    pages: "232-244"
+    pdf_pages: "238-250"
+  - id: doetsch-1921
+    kind: article
+    title: "Über die Summabilität von Potenzreihen auf dem Rande des Borelschen Summabilitätspolygons"
+    authors: ["Gustav Doetsch"]
+    pages: "245-251"
+    pdf_pages: "251-257"
+  - id: alexandrow-1921
+    kind: article
+    title: "Über die Ausdehnung eines Lemmas von Fejér auf die einfach unbestimmten Integrale"
+    authors: ["W. Alexandrow"]
+    pages: "252-257"
+    pdf_pages: "258-263"
+  - id: bessel-hagen-1921
+    kind: article
+    title: "Über die Erhaltungssätze der Elektrodynamik"
+    authors: ["Erich Bessel-Hagen"]
+    pages: "258-276"
+    pdf_pages: "264-282"
+    note: "Two-column 'Tabelle der Bezeichnungen' (four-dimensional vs. three-dimensional notation) on PDF 272-274."
+  - id: kneser-1921
+    kind: article
+    title: "Untersuchungen zur Quantentheorie"
+    authors: ["Hellmuth Kneser"]
+    pages: "277-302"
+    pdf_pages: "283-308"
+    note: "Parts I and II, with an 'Anhang: Topologische Hilfssätze' (PDF 306-308)."
+  - id: schmeidler-1921
+    kind: article
+    title: "Über die Singularitäten algebraischer Gebilde (Zweite Abhandlung)"
+    authors: ["Werner Schmeidler"]
+    pages: "303-320"
+    pdf_pages: "309-326"
+notation:
+  - "Language German, spelling of 1921: daß, muß, Koeffizient, differentiierbar, Matrices, 'Teil' etc.; keep the printed spelling. Spaced-out (gesperrt) and italic text are both used for emphasis; theorem statements are italic."
+  - "Each article numbers its sections itself, usually '§ 1.' centred above a bold title (e.g. Perron PDF 7); some use '1.', '2.' paragraph numbers (Pöschl, Pólya) or Abschnitt I, II, III (Neder, Schmeidler) or Teil I, II (Kneser). Cite as printed: '§ 2', 'Abschnitt II'."
+  - "Equation numbers in parentheses at the left margin, numbered through each article: (1), (2a), (15'), (3') etc.; cited in the text as '(7)', 'wegen (6)'."
+  - "Theorems: 'Satz 1.', 'Satz II.', 'Hilfssatz 3.' (spaced bold/roman label, italic statement); proofs begin 'Beweis.'."
+  - "Footnotes numbered with superscript 1), 2), ...; follow the printed numbers, which can run through a whole article (Neder PDF 137 has 29), 30); Perron PDF 10 has 2), 3)) rather than restarting on each page; check per article; references in the style 'Math. Ann. 82 (1920), S. 1-39' and 'a. a. O.'."
+  - "Each article ends with place/date and '(Eingegangen am ...)' centred; keep these."
+  - "Running heads (author on even pages, short title on odd) and page numbers are not transcribed."
+  - 'Inequalities with the double-barred signs ≦ ≧ (\leqq, \geqq) throughout, e.g. van der Corput PDF 59; strict < > as usual.'
+  - "The type prints heavily, but math letters are ordinary italic (not bold), in text and display alike;'lim sup' with an n-th root, e.g. Perron PDF 7-8."
+  - 'Fraktur capitals for divisors and similar objects, e.g. Jung PDF 185 (\mathfrak{P}, \mathfrak{Q}); other articles also use Fraktur (check per article).'
+  - 'Congruences printed with "(mod 2)", written x \equiv 0 \pmod{2}, e.g. Pólya PDF 158.'
+conventions:
+  - {glyphs: "a / α", rule: "italic a has a closed bowl with a short tail on the right and stands upright-ish; α is a rounder, open fish-shaped loop slanting right with the crossing strokes at the right, no top hook", latex: 'a, \alpha', reference_pdf_pages: [59], settled: true, crops: [{pdf_page: 59, box: [86, 622, 72, 30], shows: '\alpha < \beta'}, {pdf_page: 59, box: [150, 755, 165, 34], shows: 'g(a, b) = \sqrt{a}'}]}
+  - {glyphs: "≦ / ≤", rule: 'the book prints the double-barred ≦ and ≧ for non-strict inequalities; write \leqq and \geqq; plain < and > are strict', latex: '\leqq, \geqq', reference_pdf_pages: [59], settled: true, crops: [{pdf_page: 59, box: [312, 622, 100, 28], shows: '\alpha \leqq u \leqq \beta'}]}
+  - {glyphs: "v / ν", rule: 'at text size italic v (as in the parameters u, v, w) has a rounded bottom and a hook at the upper right; Greek ν as a subscript (Perron''s a_{\mu\nu}, summation index ν beside μ) is too small at this resolution to tell by shape. Context (paired with μ as an index) suggests ν in Perron and Hilb; a reviewer should confirm', latex: 'v, \nu', reference_pdf_pages: [7, 234], settled: false, crops: [{pdf_page: 234, box: [318, 738, 60, 30], shows: 'u, v, w'}, {pdf_page: 7, box: [315, 800, 140, 50], shows: 'a_{\mu\nu} x_{\mu+\nu} = c_\mu'}]}
+  - {glyphs: "Fraktur P, Q", rule: 'Jung writes divisors in Fraktur capitals beside italic P, Q (P = 𝔓 s P, Q = 𝔔 s Q); write \mathfrak{P}, \mathfrak{Q}', latex: '\mathfrak{P}, \mathfrak{Q}', reference_pdf_pages: [185], settled: true, crops: [{pdf_page: 185, box: [262, 336, 215, 34], shows: 'P = \mathfrak{P} s P, \quad Q = \mathfrak{Q} s Q'}]}
+  - {glyphs: "Fraktur B / P (and K)", rule: 'Jung also writes curves 𝔅_i and the canonical divisor 𝔎 beside 𝔓, 𝔔 (PDF 184). Fraktur 𝔅 sits on the baseline with two closed bowls stacked; 𝔓 has a stem that descends below the baseline and a single open upper bowl. The canonical-divisor letter is 𝔎 (not 𝔑). Neder (𝔗(x), PDF 137) and other articles also use Fraktur; check per article', latex: '\mathfrak{B}, \mathfrak{P}, \mathfrak{K}', reference_pdf_pages: [184], settled: true, crops: [{pdf_page: 184, box: [425, 203, 175, 32], shows: '\mathfrak{B}_i) - 2 = (\mathfrak{B}_i, \mathfrak{B}_i \mathfrak{K})'}, {pdf_page: 184, box: [400, 658, 175, 28], shows: '(P, Q) = (\mathfrak{P}, Q'')'}]}
+  - {glyphs: "φ / ϕ, θ / ϑ", rule: 'the book prints the open, curly phi (write \varphi, not \phi) and the closed plain theta (write \theta, not \vartheta), e.g. Razmadzé PDF 122, Szegö PDF 240', latex: '\varphi, \theta', reference_pdf_pages: [122, 240], settled: true, crops: [{pdf_page: 240, box: [300, 302, 220, 30], shows: '\varphi(\theta) = a_0 + 2 \sum (a_\nu \cos'}]}
+html_chunking: {level: 1, section_list: titled, reason: "journal volume: one page per article"}
+figures:
+  - {entry: van-der-corput-1921, pdf_page: 83, label: "Fig. 1", caption: "region bounded by the curve and axes (no caption beyond label)"}
+  - {entry: van-der-corput-1921, pdf_page: 83, label: "Fig. 2", caption: "region BCDE divided by verticals through the points P (no caption beyond label)"}
+  - {entry: van-der-corput-1921, pdf_page: 85, label: "Fig. 3", caption: "region G divided into subregions H_1, ..., H_n (no caption beyond label)"}
+  - {entry: bonnesen-1921, pdf_page: 224, label: "Fig. 1", caption: "polygon ABCDEFGHA with its largest inscribed circle"}
+  - {entry: bonnesen-1921, pdf_page: 225, label: "Fig. 2", caption: "polygon inscribed in its smallest circumscribed circle, with rectangles on the sides"}
+  - {entry: bonnesen-1921, pdf_page: 226, label: "Fig. 3", caption: "part A_1...A_6 of the polygon with rectangles and sectors outside the circle"}
+  - {entry: bonnesen-1921, pdf_page: 227, label: "Fig. 4", caption: "double sector contained in a trapezium"}
+  - {entry: doetsch-1921, pdf_page: 253, label: "Fig. 1", caption: "Borel summability polygon: circle over OJ as diameter"}
+  - {entry: doetsch-1921, pdf_page: 256, label: "Fig. 2", caption: "circle over OQ as diameter with singular point A"}
+scan_problems:
+  - {pdf_page: 1, problem: "front cover (wrapper) bearing the title page text; PDF 2 is its blank inside; not part of the book"}
+  - {pdf_page: 5, problem: "contents page smudged on the left: the author names Doetsch, Hilb (twice) and Jung are partly illegible; confirmed from the article headings"}
+  - {pdf_page: 327, problem: "PDF 327-329 are the back wrapper and a dark end leaf; not part of the book"}
+uncertain:
+  - {pdf_page: 7, what: "v / ν in small subscripts cannot be told apart by shape at 150 dpi (see conventions)"}
+  - {pdf_page: 158, what: "footnote ends with triangular arrays of numbers (values of 4^m P_m) set as a small table; treated as typeset numbers, not a figure"}
+  - {pdf_page: 83, what: "van der Corput's figures carry only the labels Fig. 1-3, no captions; captions given here are descriptions"}
+summary: "Mathematische Annalen, Band 84 (Berlin: Julius Springer, 1921): title page, alphabetical contents, and 22 articles on pp. 1-320 (PDF 7-326), all in German. The scan is complete and clean, with covers at both ends; nine line figures occur in three articles."

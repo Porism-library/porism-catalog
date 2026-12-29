@@ -11,8 +11,9 @@ body:
     attributes:
       value: |
         Thank you. Each report is checked against the scan of the original before anything changes.
-        This edition reproduces the original as printed, so if the original itself has a mistake,
-        say so: it is kept, and a note may be added.
+        If the original itself has a typo or a misprint, tell us that too: we correct a clear one, with
+        a note that gives what was printed. A mistake in the author's mathematics is kept, and a note
+        may be added.
   - type: dropdown
     id: kind
     attributes:

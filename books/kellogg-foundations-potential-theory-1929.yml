@@ -8,14 +8,115 @@ subjects: ["31"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1929 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1929 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-22"
 scans:
   - provider: internet-archive
     provider_id: foundationsofpot033485mbp
     sha256: 768d900d95132a5308f31acbd688a29b99beb2f4cf3cc7ce843943c9f521db87
     pages: 406
     note: Osmania University copy.
-survey: {done: false}
-status: scan-ready
-contents: []
-editions: []
+    quality: {gate: pass}
+survey: {done: true, issue: 480}
+status: listed
+listed_on: "2026-12-27"
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v"
+    status: listed
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "The Force of Gravity"
+    pages: "1-28"
+    status: listed
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Fields of Force"
+    pages: "28-48"
+    status: listed
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The Potential"
+    pages: "48-84"
+    status: listed
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The Divergence Theorem"
+    pages: "84-121"
+    status: listed
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Properties of Newtonian Potentials at Points of Free Space"
+    pages: "121-146"
+    status: listed
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Properties of Newtonian Potentials at Points Occupied by Masses"
+    pages: "146-175"
+    status: listed
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "Potentials as Solutions of Laplace's Equation; Electrostatics"
+    pages: "175-211"
+    status: listed
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Harmonic Functions"
+    pages: "211-228"
+    status: listed
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "Electric Images; Green's Function"
+    pages: "228-248"
+    status: listed
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Sequences of Harmonic Functions"
+    pages: "248-277"
+    status: listed
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Fundamental Existence Theorems"
+    pages: "277-338"
+    status: listed
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "The Logarithmic Potential"
+    pages: "338-376"
+    status: listed
+  - id: bibliographical-notes
+    kind: appendix
+    title: "Bibliographical Notes"
+    pages: "377-378"
+    status: listed
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "379-384"
+    status: listed
+editions:
+  - repo: https://github.com/porism-library/kellogg-foundations-potential-theory-1929
+    html: https://porism-library.org/kellogg-foundations-potential-theory-1929/
+    pdf: https://porism-library.org/kellogg-foundations-potential-theory-1929/kellogg-foundations-potential-theory-1929.pdf
+    made_with: worker
+    covers: [preface, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, bibliographical-notes, index]
+    review:
+      tier: ai-reviewed
+      release: "f71d7b0"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-28"

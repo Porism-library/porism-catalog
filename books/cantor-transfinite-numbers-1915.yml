@@ -9,8 +9,18 @@ subjects: ["03", "01"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Published 1915. Covers the translation and Jourdain's introduction and notes.
-scans: []
-status: wanted
+  evidence: >-
+    The title page (PDF p. 9) is dated 1915 and its back (PDF p. 10) says only "Copyright in Great Britain under
+    the Act of 1911"; no later printing is named. Covers the translation and Jourdain's introduction and notes.
+scans:
+  - provider: internet-archive
+    provider_id: contributionstof00cant_0
+    sha256: 63ceafdb69a72bc08658d0f005608cbba6eb91c3a22db7de66bc6f644af36218
+    pages: 232
+    note: >-
+      University of Illinois copy, an original Open Court printing. Printed page n is PDF page n + 16. Do not use
+      contributionstof00cant or contributionstot003626mbp instead: they are Dover reprints.
+survey: {done: false}
+status: scan-ready
 contents: []
 editions: []

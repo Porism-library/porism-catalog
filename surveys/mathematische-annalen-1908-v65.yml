@@ -1,0 +1,327 @@
+book_id: mathematische-annalen-1908-v65
+surveyed: '2026-12-27T13:50:16Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.25
+  tokens:
+  minutes: 10.5
+scan:
+  provider: internet-archive
+  provider_id: sim_mathematische-annalen_1908_65
+  file: sim_mathematische-annalen_1908_65.pdf
+  sha256: 50a0253ef1907b789eef59573157fcc0c77a1a1a16159e074d374d935cb6837b
+  bytes: 82434150
+  url: https://archive.org/download/sim_mathematische-annalen_1908_65/sim_mathematische-annalen_1908_65.pdf
+ocr:
+  prose_pages: 577
+  median_prose_confidence: 93.6
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 486 of 580
+    page_numbers_not_found:
+      - 1
+      - 2
+      - 3
+      - 5
+      - 6
+      - 10
+      - 11
+      - 17
+      - 18
+      - 19
+      - 21
+      - 30
+      - 35
+      - 37
+      - 43
+      - 44
+      - 52
+      - 71
+      - 72
+      - 74
+      - 75
+      - 77
+      - 78
+      - 80
+      - 81
+      - 85
+      - 87
+      - 91
+      - 96
+      - 97
+      - 100
+      - 105
+      - 108
+      - 109
+      - 111
+      - 151
+      - 193
+      - 201
+      - 220
+      - 224
+    conventions: 11
+    conventions_unsettled: 1
+    html_chunking: 2
+    entries: 28
+    figures: 22
+    uncertain: 5
+  warnings:
+    - 'html_chunking level 2 differs from what the entry lengths suggest (1); check the reason: journal volume: articles split at their titled §§; most articles are 2-30 pages, but Hölder (100 pp.), Hertz (86 pp.), Hausdorff (71 pp.) and Landsberg (37 pp.) would be far too long as single pages'
+pdf_pages: 581
+title_page: 1
+contents_pages: [3, 4]
+page_map:
+  # PDF 1 title page (i, unnumbered), 2 its blank back (ii), 3 contents (iii, unnumbered), 4 contents (IV printed)
+  - {pdf_first: 1, pdf_last: 4, printed_first: "i", style: roman}
+  # constant offset of 4 checked on PDF 5, 25, 45, 65, 90-92, 111, 125, 133, 145, 163-165, 185, 205, 225, 245,
+  # 265, 286, 303, 313-314, 317, 330, 345, 354, 374, 391, 404, 425, 436, 455, 475, 495, 509, 525, 551, 570, 579
+  # PDF 580 is the printer's imprint page (implied 576, no number printed); PDF 581 is not a page of the book
+  - {pdf_first: 5, pdf_last: 580, printed_first: "1", style: arabic}
+contents:
+  - id: contents
+    kind: front-matter
+    title: "Inhalt des fünfundsechzigsten Bandes"
+    pages: "iii-iv"
+    pdf_pages: "3-4"
+    note: "List of articles in alphabetical order of authors, with page numbers; page iii prints no number, page iv prints IV."
+  - id: hertz-1908
+    kind: article
+    title: "Die Bewegung eines Elektrons unter dem Einflusse einer stets gleich gerichteten Kraft"
+    authors: ["Paul Hertz"]
+    pages: "1-86"
+    pdf_pages: "5-90"
+    note: "Opens with its own Inhalt (Einleitung, I. Teil § 1-8, II. Teil § 9-16). 10 figures. Ends on p. 86 with the author's 'Berichtigung und Druckfehlerverzeichnis' to this article, which belongs to it."
+  - id: herglotz-1908
+    kind: article
+    title: "Über die Integralgleichungen der Elektronentheorie"
+    authors: ["G. Herglotz"]
+    pages: "87-106"
+    pdf_pages: "91-110"
+  - id: zermelo-1908
+    kind: article
+    title: "Neuer Beweis für die Möglichkeit einer Wohlordnung"
+    authors: ["E. Zermelo"]
+    pages: "107-128"
+    pdf_pages: "111-132"
+  - id: loewy-1908
+    kind: article
+    title: "Die Rationalitätsgruppe einer linearen homogenen Differentialgleichung"
+    authors: ["Alfred Loewy"]
+    pages: "129-160"
+    pdf_pages: "133-164"
+    note: "Ends in the upper part of p. 160 (dated Freiburg i. Br., März 1906); the Jacobsthal Berichtigung follows on the same page."
+  - id: jacobsthal-1908
+    kind: article
+    title: "Berichtigung zu der Arbeit von E. Jacobsthal: Vertauschbarkeit transfiniter Ordnungstypen, Math. Ann. Bd. 64, S. 475-488"
+    authors: ["E. Jacobsthal"]
+    pages: "160"
+    pdf_pages: "164"
+    note: "A short list of misprints at the foot of p. 160, below the end of Loewy's article; the contents lists it as 'Berichtigung von E. Jacobsthal'."
+  - id: hoelder-1908
+    kind: article
+    title: "Die Zahlenskala auf der projektiven Geraden und die independente Geometrie dieser Geraden"
+    authors: ["O. Hölder"]
+    pages: "161-260"
+    pdf_pages: "165-264"
+    note: "Opens with an Inhaltsverzeichnis (Einleitung; four Abschnitte, § 1-37; Zusammenstellung der Postulate und Namenserklärungen). Numbered statements 1)-122) run through the article and are cited by number. 5 figures."
+  - id: zermelo-1908-2
+    kind: article
+    title: "Untersuchungen über die Grundlagen der Mengenlehre. I"
+    authors: ["E. Zermelo"]
+    pages: "261-281"
+    pdf_pages: "265-285"
+  - id: curtiss-1908
+    kind: article
+    title: "The Vanishing of the Wronskian and the Problem of Linear Dependence"
+    authors: ["D. R. Curtiss"]
+    pages: "282-298"
+    pdf_pages: "286-302"
+  - id: meyer-1908
+    kind: article
+    title: "Über eine Konfiguration von geraden Linien im Raume"
+    authors: ["Eugen Meyer"]
+    pages: "299-309"
+    pdf_pages: "303-313"
+    note: "Contains large tables of permutations (PDF 306, 312)."
+  - id: timpe-1908
+    kind: article
+    title: "Über die Umkehrbarkeit der Differentiationsordnung"
+    authors: ["A. Timpe"]
+    pages: "310-312"
+    pdf_pages: "314-316"
+  - id: landsberg-1908
+    kind: article
+    title: "Über die Krümmung in der Variationsrechnung"
+    authors: ["Georg Landsberg"]
+    pages: "313-349"
+    pdf_pages: "317-353"
+    note: "Opens with an Inhaltsverzeichnis of five roman-numbered sections (I-V). 6 figures."
+  - id: bromwich-1908
+    kind: article
+    title: "On the limits of certain infinite series and integrals"
+    authors: ["T. J. I'A. Bromwich"]
+    pages: "350-369"
+    pdf_pages: "354-373"
+  - id: schmidt-1908
+    kind: article
+    title: "Zur Theorie der linearen und nichtlinearen Integralgleichungen. III. Teil: Über die Auflösung der nichtlinearen Integralgleichung und die Verzweigung ihrer Lösungen"
+    authors: ["Erhard Schmidt"]
+    pages: "370-399"
+    pdf_pages: "374-403"
+    note: "The heading prints the series title, then 'III. Teil.', then the part's own title. The OCR text layer misreads 'III.' as 'II.'."
+  - id: loeffler-1908
+    kind: article
+    title: "Zum Noetherschen Fundamentalsatz"
+    authors: ["Eugen Löffler"]
+    pages: "400-412"
+    pdf_pages: "404-416"
+  - id: fejer-1908
+    kind: article
+    title: "Über die Wurzel vom kleinsten absoluten Betrage einer algebraischen Gleichung"
+    authors: ["Leopold Fejér"]
+    pages: "413-423"
+    pdf_pages: "417-427"
+  - id: hurwitz-1908
+    kind: article
+    title: "Über die Darstellung der ganzen Zahlen als Summen von nten Potenzen ganzer Zahlen"
+    authors: ["A. Hurwitz"]
+    pages: "424-427"
+    pdf_pages: "428-431"
+    note: "The title prints n with a superscript 'ten' (n-ten)."
+  - id: hurwitz-1908-2
+    kind: article
+    title: "Über die diophantische Gleichung x³y + y³z + z³x = 0"
+    authors: ["A. Hurwitz"]
+    pages: "428-430"
+    pdf_pages: "432-434"
+  - id: schoenflies-1908
+    kind: article
+    title: "Bemerkung zu meinem zweiten Beitrag zur Theorie der Punktmengen"
+    authors: ["A. Schoenflies"]
+    pages: "431-432"
+    pdf_pages: "435-436"
+  - id: vondermuehll-1908
+    kind: article
+    title: "Zum Andenken an Adolph Mayer (1839-1908)"
+    authors: ["K. VonderMühll"]
+    pages: "433-434"
+    pdf_pages: "437-438"
+    note: "Obituary; both pages printed inside a black mourning border."
+  - id: hausdorff-1908
+    kind: article
+    title: "Grundzüge einer Theorie der geordneten Mengen"
+    authors: ["F. Hausdorff"]
+    pages: "435-505"
+    pdf_pages: "439-509"
+    note: "Prints its own Inhaltsverzeichnis (§ 1-29) and an alphabetical Register on pp. 437-438 (PDF 441-442). 1 figure."
+  - id: jourdain-1908
+    kind: article
+    title: "The Multiplication of Alephs"
+    authors: ["Philip E. B. Jourdain"]
+    pages: "506-512"
+    pdf_pages: "510-516"
+  - id: jourdain-1908-2
+    kind: article
+    title: "On those Principles of Mechanics which depend upon Processes of Variation"
+    authors: ["Philip E. B. Jourdain"]
+    pages: "513-527"
+    pdf_pages: "517-531"
+    note: "The first footnote is an editorial note in German, closing the Jourdain-Réthy discussion."
+  - id: kowalewski-1908
+    kind: article
+    title: "Eine neue partikuläre Lösung der Differentialgleichungen der Bewegung eines schweren starren Körpers um einen festen Punkt"
+    authors: ["Nicolaus Kowalewski"]
+    pages: "528-537"
+    pdf_pages: "532-541"
+  - id: staeckel-1908
+    kind: article
+    title: "Ausgezeichnete Bewegungen des schweren unsymmetrischen Kreisels"
+    authors: ["Paul Stäckel"]
+    pages: "538-555"
+    pdf_pages: "542-559"
+  - id: bohl-1908
+    kind: article
+    title: "Zur Theorie der trinomischen Gleichungen"
+    authors: ["P. Bohl"]
+    pages: "556-566"
+    pdf_pages: "560-570"
+  - id: pasch-1908
+    kind: article
+    title: "Über binäre bilineare Formen"
+    authors: ["M. Pasch"]
+    pages: "567-569"
+    pdf_pages: "571-573"
+  - id: mason-1908
+    kind: article
+    title: "On the linear differential equation of hyperbolic type"
+    authors: ["Max Mason"]
+    pages: "570-575"
+    pdf_pages: "574-579"
+notation:
+  - "A journal volume of 27 independent articles. Each article restarts its own numbering of sections, equations and footnotes; nothing is numbered across the volume. Articles are in German except Curtiss, Bromwich, Jourdain (two) and Mason, which are in English."
+  - "Sections: most articles use centred '§ 1.' headings, often with a bold title under them (Hertz, Herglotz, Zermelo, Hölder, Meyer, Hausdorff, Stäckel, Bohl, Mason). Cited in the text as '§ 2' or '§§ 3, 4'. Some use roman-numbered sections (Herglotz I.-IV., Landsberg I.-V.), numbered parts ('I. Teil', 'II. Teil' in Hertz; 'Erster Abschnitt' to 'Vierter Abschnitt' in Hölder; 'I. Kapitel' to 'III. Kapitel' in Löffler), or plain numbered paragraphs '1.', '2.' (Hurwitz, Pasch, Zermelo's Grundlagen, where numbered items 1-35 are cited by number)."
+  - "Equations are numbered on the left in parentheses: (1), (2), (13a), (II), (D). Cited in the text as '(4)' or 'Gleichung (13)'. Hölder numbers his statements 1), 2), ... 122) (a single closing parenthesis) and cites them that way. Fejér and Stäckel also number some equations on the right."
+  - "Footnotes are marked *), **), ***), †), ††) and restart on each page."
+  - "Theorems and statements (Satz, Theorem, Lehrsatz, Axiom, Postulat) are set in italics; the label is letter-spaced or in roman ('Satz XXVII.', 'Theorem B', 'Postulat I.'). Proper names in the running text are often letter-spaced (Sperrsatz) for emphasis. Author names in headings are set in small capitals."
+  - 'Fraktur capitals are used for sets, domains and curves: Zermelo (𝔅 Bereich, 𝔎 Klasse, 𝔐, 𝔘(M) the set of subsets: PDF 266 ff.), Landsberg (𝔐₁, 𝔐₂ minimal curves, 𝔄, 𝔏, 𝔇, 𝔊, 𝔑: PDF 350, 352), Hausdorff (PDF 451 ff.), Hölder. Write \mathfrak{B} and so on.'
+  - 'Alephs (Jourdain PDF 510 ff., Hausdorff, Zermelo) are printed with a Hebrew aleph: write \aleph_0, \aleph_\gamma.'
+  - 'Hölder uses upright Greek capitals Ξ, Η, Ζ for points beside italic Latin X, Y, Z (PDF 213): write \Xi, \mathrm{H}, \mathrm{Z}.'
+  - '≠ is printed in the German way: an equals sign crossed by a short vertical stroke, so it looks like a heavy + with a doubled bar (Zermelo PDF 266 "a ≠ b"; Fejér PDF 417 "a₁ ≠ 0"). Write \neq, never +.'
+  - '≤ and ≥ are printed with a doubled horizontal bar (≦, ≧): Fejér PDF 417, Bromwich, Hausdorff. Write \leqq and \geqq.'
+  - "Zermelo's Grundlagen writes membership as 'a ε b' with a small Greek epsilon (PDF 266 ff.), not ∈."
+  - "Spelling is that of the time: German 'daß', 'muß', 'Teil', 'Funktion', 'Koeffizient', 'Differentialgleichung'; also older forms such as 'Integrabilität', 'gesetzt' and 'Inbegriff'. English articles use British forms ('shews', 'generalise', 'aggregate'). Keep the spelling as printed."
+  - "Running heads give the author and a short title (e.g. 'Bewegung eines Elektrons.'). They are not part of the text."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a has a small upright bowl with a straight stem and a tail kicking right; α is wider and open on the right, a loop whose two strokes cross and end in a short hook, with no stem. Bohl prints both side by side: 'Moduln |a|, |b|, |c|; α, β, γ sollen die Argumente von a, b, c'.", latex: 'a, \alpha', reference_pdf_pages: [560], settled: true, crops: [{pdf_page: 560, box: [384, 690, 168, 28], shows: '|a|, |b|, |c|; \alpha, \beta, \gamma'}, {pdf_page: 560, box: [165, 712, 70, 26], shows: 'a, b, c'}]}
+  - {glyphs: "r / τ", rule: "Bohl's gcd τ is a Greek tau: a short flat top bar with a stem hanging from its middle and curling right at the foot, sitting on the x-height. It is not an italic r, which has no top bar crossing the stem. The OCR reads it as 'r'.", latex: '\tau', reference_pdf_pages: [560], settled: true, crops: [{pdf_page: 560, box: [255, 760, 120, 26], shows: '\text{mit } \tau \text{ bezeichnen}'}, {pdf_page: 560, box: [470, 798, 80, 28], shows: '\tau\text{-fache}'}]}
+  - {glyphs: "v / ν", rule: "At this resolution italic v and Greek ν look nearly alike and cannot be told apart by shape. Decide by context: Jourdain prints ν beside μ for pairs of integers (μ, ν), so read Greek ν there; Bromwich's v_n is read as italic v. The pair was not found together on one page.", latex: 'v, \nu', reference_pdf_pages: [510, 354], settled: false, crops: [{pdf_page: 510, box: [146, 584, 150, 26], shows: '\mu \text{ and } \nu'}, {pdf_page: 354, box: [630, 590, 82, 30], shows: '\sum n^k |v_n|'}]}
+  - {glyphs: "+ / ≠", rule: "+ has one horizontal bar crossed by a vertical bar. ≠ is printed as an equals sign (two bars) crossed by a vertical stroke, so it looks like a '+' with a doubled crossbar. Read every doubled-bar cross as ≠ ('a₁ ≠ 0 ist', 'im entgegengesetzten Falle a ≠ b').", latex: '+, \neq', reference_pdf_pages: [417, 266], settled: true, crops: [{pdf_page: 417, box: [308, 580, 180, 28], shows: 'a_0 + a_1 x + a_n x^n = 0'}, {pdf_page: 417, box: [130, 617, 66, 28], shows: 'a_1 \neq 0'}, {pdf_page: 266, box: [572, 684, 56, 26], shows: 'a \neq b'}, {pdf_page: 266, box: [290, 684, 56, 26], shows: 'a = b'}]}
+  - {glyphs: "≤ / ≦, ≥ / ≧", rule: "The inequality signs with equality are set with a doubled horizontal bar under the angle (≦, ≧), as was usual in German printing; no single-bar ≤ was seen. Strict < and > have no bar.", latex: '\leqq, \geqq', reference_pdf_pages: [417], settled: true, crops: [{pdf_page: 417, box: [330, 643, 126, 30], shows: '|x| \leqq \varrho(a_0, a_1)'}, {pdf_page: 417, box: [533, 580, 72, 28], shows: '(n \geqq 2)'}]}
+  - {glyphs: "ε / ∈ (Zermelo)", rule: "Zermelo's relation of membership is a small, round Greek epsilon set between letters, 'a ε b'. It is the same glyph as an ordinary ε, not the larger, set-theoretic ∈. Transcribe it as a relation epsilon so that spacing is right.", latex: 'a \mathrel{\varepsilon} b', reference_pdf_pages: [266], settled: true, crops: [{pdf_page: 266, box: [322, 798, 50, 28], shows: 'a \mathrel{\varepsilon} b'}]}
+  - {glyphs: "Fraktur capitals", rule: "Black-letter capitals stand for domains, classes and sets (Zermelo's 𝔅 'Bereich' and 𝔎 'Klasse'; Landsberg's 𝔐₁, 𝔐₂, 𝔄, 𝔏, 𝔇; Hausdorff). Read each one by its Fraktur shape, not as an ordinary capital.", latex: '\mathfrak{B}, \mathfrak{K}, \mathfrak{M}', reference_pdf_pages: [266, 352], settled: true, crops: [{pdf_page: 266, box: [599, 622, 28, 30], shows: '\mathfrak{B}'}, {pdf_page: 266, box: [436, 728, 30, 28], shows: '\mathfrak{K}'}]}
+  - {glyphs: "aleph", rule: "The cardinal sign is a Hebrew aleph (a slanted stroke with two short arms), printed with subscripts.", latex: '\aleph_\gamma', reference_pdf_pages: [510], settled: true, crops: [{pdf_page: 510, box: [383, 456, 126, 30], shows: '\aleph_\gamma \cdot \aleph_\gamma = \aleph_\gamma'}]}
+  - {glyphs: "Η / H, Ζ / Z (Hölder)", rule: "Hölder pairs italic Latin points X, Y, Z with upright Greek capitals Ξ, Η, Ζ (the Greek points sit beside the Latin ones in the same construction). Upright, unslanted H and Z in his text are Greek Eta and Zeta; the Greek points Ξ, Η, Ζ are set in a sans-serif face. Slanted (serifed) H, Z are Latin italic.", latex: '\mathrm{H}, \mathrm{Z}, \Xi \text{ vs } H, Z', reference_pdf_pages: [213], settled: true, crops: [{pdf_page: 213, box: [472, 583, 126, 26], shows: '\mathrm{H} \text{ von } \Xi \text{ und } \mathrm{Z}'}, {pdf_page: 213, box: [285, 555, 140, 26], shows: 'Y \text{ von } X \text{ und } Z'}]}
+  - {glyphs: "z / ʒ, s, ε", rule: "Italic lower-case z in this face has a descending tail, so it looks like ʒ, a long s or ε (Hölder '2y = x + z', PDF 213). Read it as z.", latex: 'z', reference_pdf_pages: [213], settled: true, crops: [{pdf_page: 213, box: [250, 466, 92, 28], shows: '2y = x + z'}]}
+  - {glyphs: "ρ / ϱ", rule: "The rho used in this typeface is the curled form ϱ (Fejér's radius ϱ(a₀, a₁)). No straight ρ was seen beside it.", latex: '\varrho', reference_pdf_pages: [417], settled: true, crops: [{pdf_page: 417, box: [330, 643, 126, 30], shows: '|x| \leqq \varrho(a_0, a_1)'}]}
+html_chunking: {level: 2, section_list: titled, reason: "journal volume: articles split at their titled §§; most articles are 2-30 pages, but Hölder (100 pp.), Hertz (86 pp.), Hausdorff (71 pp.) and Landsberg (37 pp.) would be far too long as single pages"}
+figures:
+  - {entry: hertz-1908, pdf_page: 13, label: "Fig. 1", caption: "regions I-VI of the (x, y) plane bounded by lines through O (OA, OB, OC, OD)"}
+  - {entry: hertz-1908, pdf_page: 23, label: "Fig. 2", caption: "zigzag of lines between characteristic directions"}
+  - {entry: hertz-1908, pdf_page: 26, label: "Fig. 3", caption: "regions bounded by curves from O, labelled U, V, W"}
+  - {entry: hertz-1908, pdf_page: 34, label: "Fig. 4", caption: "family of curves V₁, V₂ from a point on the axis"}
+  - {entry: hertz-1908, pdf_page: 53, label: "Fig. 5", caption: "graph of a curve K with horizontal level lines"}
+  - {entry: hertz-1908, pdf_page: 54, label: "Fig. 6", caption: "family of curves Z₁, Z₂, ... in the plane"}
+  - {entry: hertz-1908, pdf_page: 58, label: "Fig. 7", caption: "shaded region between two curves"}
+  - {entry: hertz-1908, pdf_page: 60, label: "Fig. 8", caption: "fan of curves from a point, lower left of the page"}
+  - {entry: hertz-1908, pdf_page: 61, label: "Fig. 9", caption: "triangle-like figure with lines from a vertex"}
+  - {entry: hertz-1908, pdf_page: 72, label: "Fig. 10", caption: "square region with a shaded triangle (integration domain)"}
+  - {entry: hoelder-1908, pdf_page: 188, label: "Fig. 1", caption: "points A (B'), M, A' (B) on a line, arrow to N (text: 'die nebenstehende Figur 1')"}
+  - {entry: hoelder-1908, pdf_page: 197, label: "Fig. 2", caption: "harmonic sequence A_0, A_{2ν}, A_{2ν+1}, A_{2ν+2} on a line"}
+  - {entry: hoelder-1908, pdf_page: 206, label: "Fig. 3", caption: "points M', M₁, M, G', G, G'', N, N₂, N'' on a line, F the Fluchtpunkt"}
+  - {entry: hoelder-1908, pdf_page: 206, label: "Fig. 4", caption: "points G', G, G₁₂ on a line, F the Fluchtpunkt"}
+  - {entry: hoelder-1908, pdf_page: 213, label: "Fig. 5", caption: "points Ξ, X, Η, Y', Y, Ζ, Z on a line, F the Fluchtpunkt"}
+  - {entry: landsberg-1908, pdf_page: 321, label: "Fig. 1", caption: "curvilinear quadrilateral ABCD formed by curves"}
+  - {entry: landsberg-1908, pdf_page: 342, label: "Fig. 2", caption: "extremals from A, B, Γ meeting the curve 𝔗 at 𝔄, 𝔅, ℭ"}
+  - {entry: landsberg-1908, pdf_page: 350, label: "Fig. 3", caption: "oval boundary crossed by two minimal curves at A, B and A', B'"}
+  - {entry: landsberg-1908, pdf_page: 350, label: "Fig. 4", caption: "oval with a minimal curve and a dashed curve meeting at S"}
+  - {entry: landsberg-1908, pdf_page: 350, label: "Fig. 5", caption: "boundary touched by minimal curves (lower figure)"}
+  - {entry: landsberg-1908, pdf_page: 352, label: "Fig. 6", caption: "the angle Θ about the point 𝔇 with directions 𝔄, 𝔏, 𝔐₁, 𝔐₂ and values ±∞, ±∞ + πi/2"}
+  - {entry: hausdorff-1908, pdf_page: 489, label: "Fig. 1", caption: "grid of squares with the diagonal shaded (counting species)"}
+scan_problems:
+  - {pdf_page: 2, problem: "Back of the title page, blank (page ii)."}
+  - {pdf_page: 3, problem: "Contents page iii is faint; the page number of Hölder's article reads like '181' or '161' with a blurred middle digit. The article begins on p. 161."}
+  - {pdf_page: 580, problem: "Printer's imprint only ('Druck von B. G. Teubner in Leipzig'); no page number."}
+  - {pdf_page: 581, problem: "Black, empty frame (back board or end of scan); not a page of the volume."}
+  - {pdf_page: 437, problem: "Pages 433-434 (PDF 437-438) are printed inside a black mourning border; not a scan fault."}
+uncertain:
+  - {pdf_page: 3, what: "Contents page number for Hölder: blurred middle digit (161 vs 181). The heading and running heads confirm p. 161 (PDF 165)."}
+  - {pdf_page: 23, what: "Hertz figure labels Fig. 2-10 were taken as numbered in page order from contact sheets. Only the count (10, as the contents says) and Fig. 1 (text 'Figur 1', PDF 13) were checked against the text. Hertz figure captions are descriptions, not printed captions; the figures carry only 'Fig. n'."}
+  - {pdf_page: 188, what: "Hölder's figure on PDF 188 is cited in the text as 'Figur 1', but its printed label was not seen in the zoom (it may sit lower). Fig. 2-5 (PDF 197, 206, 213) were read on the page."}
+  - {pdf_page: 350, what: "Landsberg Fig. 5 is the lower figure on PDF 350; its label was not read at zoom, but Figs. 3, 4 (same page) and 6 (PDF 352) were."}
+  - {pdf_page: 51, what: "Hertz PDF 51 has a typeset tree diagram classifying kinds of motion. It is not counted as a figure (the volume claims 22, which are all accounted for), but it may need a table or graphic in transcription."}
+summary: "Mathematische Annalen vol. 65 (Leipzig: Teubner, 1908): title page, two pages of contents (iii-iv), and 575 numbered pages holding 27 articles (one a short Berichtigung, one an obituary), with 22 figures, as the title page states. The scan is complete and clean, with a constant offset (printed p = PDF p - 4) and no missing or doubled pages. PDF 581 is an empty black frame."

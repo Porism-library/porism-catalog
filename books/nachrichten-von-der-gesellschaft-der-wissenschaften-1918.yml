@@ -1,0 +1,23 @@
+id: nachrichten-von-der-gesellschaft-der-wissenschaften-1918
+type: journal-volume
+title: Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse, 1918
+periodical:
+  title: Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse
+  volume: '1918'
+published:
+  year: 1918
+language: de
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1918 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1630; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: akademie-der-wissenschaften-zu-goettingen-nachrichten-2_1918
+request:
+  issue: 1630
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []

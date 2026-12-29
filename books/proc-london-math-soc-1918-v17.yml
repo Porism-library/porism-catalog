@@ -8,9 +8,18 @@ subjects: ["11", "05"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Volume 17 of the second series is dated 1918.
-scans: []
-status: wanted
+  evidence: >-
+    The title page (PDF p. 5) is dated 1918.
+scans:
+  - provider: internet-archive
+    provider_id: london-mathematical-society-proceedings_1918-1919_17
+    sha256: cfd9bc094e4005318a0aaf12c9ca883e13015ebe49e91bc007b4601c9ce3e06d
+    pages: 436
+    note: >-
+      Printed page n of the papers is PDF page n + 54; the records of meetings before them have their own numbers.
+      The title page is scanned twice (PDF pp. 5 and 7).
+survey: {done: false}
+status: scan-ready
 contents:
   - id: hardy-ramanujan-1918
     kind: article

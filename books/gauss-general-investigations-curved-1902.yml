@@ -1,0 +1,64 @@
+id: gauss-general-investigations-curved-1902
+type: book
+title: General Investigations of Curved Surfaces
+authors:
+  - Karl Friedrich Gauss
+published:
+  year: 1902
+language: en
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1902 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1621; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: generalinvestiga00gausuoft
+    sha256: 275200ce5d89c624e3d35295f9d233346f264d5f68582501cbd6be9c5dda4827
+    pages: 148
+    quality: {gate: pass}
+request:
+  issue: 1621
+survey: {done: true, issue: 2435}
+status: scan-ready
+contents:
+  - id: introduction
+    kind: front-matter
+    title: "Introduction"
+    pages: "iii-v"
+    status: wanted
+  - id: paper-1827
+    kind: chapter
+    title: "General Investigations of Curved Surfaces"
+    pages: "1-44"
+    status: wanted
+  - id: abstract-1827
+    kind: chapter
+    title: "Gauss's Abstract of the Disquisitiones generales circa superficies curvas, presented to the Royal Society of Göttingen"
+    pages: "45-49"
+    status: wanted
+  - id: notes-1827
+    kind: chapter
+    title: "Notes"
+    pages: "51-78"
+    status: wanted
+  - id: paper-1825
+    kind: chapter
+    title: "New General Investigations of Curved Surfaces [1825]"
+    pages: "79-110"
+    status: wanted
+  - id: notes-1825
+    kind: chapter
+    title: "Notes"
+    pages: "111-114"
+    status: wanted
+  - id: bibliography
+    kind: appendix
+    title: "Bibliography"
+    pages: "115-126"
+    status: wanted
+  - id: corrigenda
+    kind: appendix
+    title: "Corrigenda et addenda"
+    pages: "[127]"
+    status: wanted
+editions: []

@@ -10,8 +10,18 @@ subjects: ["03", "06"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Published 1917. The first version appeared in the Annals of Mathematics in 1905.
-scans: []
-status: wanted
+  evidence: >-
+    The title page (PDF p. 7) says second edition and is dated 1917; its back (PDF p. 8) says "Copyright, 1917".
+    The first version appeared in the Annals of Mathematics in 1905.
+scans:
+  - provider: internet-archive
+    provider_id: continuum00hunt
+    sha256: 2624b2dea06073c5a87eba29724fe3ed27b96c933e0502ba0ae12b15c7789eed
+    pages: 104
+    note: >-
+      University of California copy, an original Harvard printing. Printed page n is PDF page n + 14. Do not use
+      continuumotherty00huntuoft instead: it is a Dover reprint.
+survey: {done: false}
+status: scan-ready
 contents: []
 editions: []

@@ -85,6 +85,8 @@ contents:
   - id: preisaufgabe-1907
     kind: article
     title: "Preisaufgabe der Fürstlich Jablonowskischen Gesellschaft für das Jahr 1910"
+    authors:
+      - "Fürstlich Jablonowskische Gesellschaft"
     pages: "160"
     status: wanted
   - id: schmidt-1907

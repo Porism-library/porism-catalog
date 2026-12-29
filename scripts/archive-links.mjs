@@ -3,8 +3,9 @@
 //
 //   node scripts/archive-links.mjs                   show what would be posted; changes nothing
 //   node scripts/archive-links.mjs --post [id ...]   post it, for every finished volume or only these
+//   node scripts/archive-links.mjs --daily           post the next few (DAILY), well apart
 //
-// A maintainer runs this by hand.  Volunteers' workers and the workflows never do, so the account's
+// It runs once a day on a maintainer's computer.  Volunteers' workers and the workflows never do, so the account's
 // keys stay on one computer, in their own file (CONFIG), apart from any personal Archive account.
 // It needs the Archive's `ia` tool (uv tool install internetarchive).  README, "Links from the
 // Internet Archive", has the setup.
@@ -17,6 +18,8 @@ import { loadRaw, enrich } from "./lib.mjs";
 
 export const CONFIG = path.join(os.homedir(), ".config", "porism", "ia.ini");
 const PAUSE_MS = 5000; // between volumes, as the Archive asks of automated tools
+// The Archive refused our posts for hours after five within about ten minutes (2026-12-24).
+const DAILY = { posts: 4, pauseMs: 10 * 60 * 1000 };
 
 const CHECKED = {
   "ai-reviewed": "AI transcribed it from this scan, and a separate AI review compared every page with the scan. Mistakes may remain",
@@ -54,6 +57,16 @@ export function upToDate(review, current) {
   return Boolean(current) && flat(current.reviewtitle) === flat(review.title) && flat(current.reviewbody) === flat(review.body);
 }
 
+// What to post, in order: reviews that are up but out of date, then missing ones.
+// items: [{ review, current }]
+export function toPost(items) {
+  const due = items.filter(({ review, current }) => !upToDate(review, current));
+  return [...due.filter((x) => x.current), ...due.filter((x) => !x.current)];
+}
+
+// Whether an error means the Archive is refusing requests for now, so that the run should stop.
+export const refused = (message) => /\b(503|429)\b/.test(message);
+
 // Runs `ia` with the project's keys only: IA_* variables could name another account.
 function ia(...args) {
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("IA_")));
@@ -70,11 +83,14 @@ function ourReview(item) {
   return out ? JSON.parse(out).value ?? null : null;
 }
 
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
 async function main(args) {
-  const post = args.includes("--post");
-  const ids = args.filter((a) => a !== "--post");
-  const unknownFlag = ids.find((a) => a.startsWith("-"));
+  const unknownFlag = args.find((a) => a.startsWith("-") && !["--post", "--daily"].includes(a));
   if (unknownFlag) throw new Error(`Unknown option ${unknownFlag}`);
+  const daily = args.includes("--daily");
+  const post = daily || args.includes("--post");
+  const ids = args.filter((a) => !a.startsWith("-"));
   const raw = loadRaw();
   let reviews = raw.records.map(({ data }) => reviewFor(enrich(data, raw), raw.site)).filter(Boolean);
   const missing = ids.filter((id) => !reviews.some((r) => r.id === id));
@@ -85,15 +101,30 @@ async function main(args) {
   if (post && !signedIn) throw new Error(`No Archive sign-in at ${CONFIG}. See README, "Links from the Internet Archive".`);
   if (!signedIn) console.log("Not signed in, so this cannot tell which reviews are already up.\n");
 
-  for (const [i, r] of reviews.entries()) {
-    if (signedIn && i) await new Promise((done) => setTimeout(done, PAUSE_MS));
-    const page = `https://archive.org/details/${r.item}`;
-    const current = signedIn ? ourReview(r.item) : null;
-    if (upToDate(r, current)) { console.log(`${r.id}: already up, ${page}`); continue; }
-    if (!post) { console.log(`${r.id}: would ${current ? "update" : "post"} on ${page}\n\n${r.title}\n\n${r.body}\n`); continue; }
-    ia("reviews", r.item, "--title", r.title, "--body", r.body);
-    console.log(`${r.id}: ${current ? "updated" : "posted"}, ${page}`);
+  const items = [];
+  for (const review of reviews) {
+    if (signedIn && items.length) await wait(PAUSE_MS);
+    items.push({ review, current: signedIn ? ourReview(review.item) : null });
   }
+  const due = toPost(items);
+  console.log(`${new Date().toISOString()}: ${items.length - due.length} of ${items.length} up to date, ${due.length} to post`);
+
+  let failed = 0;
+  for (const [i, { review: r, current }] of due.slice(0, daily ? DAILY.posts : Infinity).entries()) {
+    const page = `https://archive.org/details/${r.item}`;
+    if (!post) { console.log(`${r.id}: would ${current ? "update" : "post"} on ${page}\n\n${r.title}\n\n${r.body}\n`); continue; }
+    if (i) await wait(daily ? DAILY.pauseMs : PAUSE_MS);
+    try {
+      ia("reviews", r.item, "--title", r.title, "--body", r.body);
+      console.log(`${r.id}: ${current ? "updated" : "posted"}, ${page}`);
+    } catch (e) {
+      if (refused(e.message)) throw new Error(`${r.id}: the Archive is refusing posts, so this run stops. Try again tomorrow. ${e.message}`);
+      // A fault of this one scan does not hold up the others.
+      failed += 1;
+      console.error(`${r.id}: not posted. ${e.message}`);
+    }
+  }
+  if (failed) process.exitCode = 1;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -1,0 +1,271 @@
+book_id: richardson-weather-prediction-by-1922
+surveyed: '2026-12-27T05:43:29Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 2.54
+  tokens:
+  minutes: 9.3
+scan:
+  provider: internet-archive
+  provider_id: weatherpredictio00richrich
+  file: weatherpredictio00richrich.pdf
+  sha256: 5814ae4590c4beddfd1e3e5dabf000e09cc51a80b78dfd84ebd5aa8ceea0baba
+  bytes: 25966991
+  url: https://archive.org/download/weatherpredictio00richrich/weatherpredictio00richrich.pdf
+ocr:
+  prose_pages: 244
+  median_prose_confidence: 94.3
+  weak_pages:
+    - 26
+    - 80
+    - 102
+    - 148
+    - 203
+    - 207
+    - 208
+    - 209
+    - 210
+    - 211
+    - 212
+    - 214
+    - 215
+    - 216
+    - 217
+    - 218
+    - 219
+    - 220
+    - 221
+    - 222
+    - 223
+    - 224
+    - 225
+    - 226
+    - 227
+    - 228
+checks:
+  facts:
+    page_numbers_found: 224 of 248
+    page_numbers_not_found:
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 10
+      - 11
+      - 14
+      - 15
+      - 22
+      - 27
+      - 34
+      - 39
+      - 120
+      - 133
+      - 143
+      - 167
+      - 174
+      - 195
+      - 199
+      - 232
+      - 235
+      - 241
+      - 248
+    conventions: 19
+    conventions_unsettled: 5
+    html_chunking: 2
+    entries: 18
+    figures: 10
+    uncertain: 4
+  warnings:
+    - 'contents[0] (frontispiece): its title is not found near the top of PDF page 8 in the OCR text (match 0.24); check the start page'
+    - 'contents[3] (errata): its title is not found near the top of PDF page 16 in the OCR text (match 0.67); check the start page'
+    - 'contents[17] (index-subjects): its title is not found near the top of PDF page 249 in the OCR text (match 0.46); check the start page'
+    - PDF pages 9-10 between frontispiece and preface belong to no entry
+    - PDF pages 15-15 between guiding-signs and errata belong to no entry
+    - PDF pages 18-18 between errata and ch1 belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: ϕ; ∂ / δ / d; Clarendon vectors'
+    - 'html_chunking level 2 differs from what the entry lengths suggest (1); check the reason: chapters very uneven: Ch. IV is 94 pages with long sections (4/7 is 19 pages, 4/8 29 pages), VI, VIII and IX 24-33 pages; one page per section keeps pages readable, and short chapters without sections (I, II, X) stay single pages'
+pdf_pages: 258
+title_page: 9
+contents_pages: [15, 16]
+page_map:
+  - {pdf_first: 5, pdf_last: 16, printed_first: "i", style: roman}
+  - {pdf_first: 19, pdf_last: 254, printed_first: "1", style: arabic}
+contents:
+  - id: frontispiece
+    kind: front-matter
+    title: "Frontispiece: arrangement of meteorological stations"
+    pages: "iv"
+    pdf_pages: "8"
+    note: "A plate: chequer-board map of Europe with station names and a long caption (references 'page 9, and Chapters 3 and 7' and 'p. 184'). No printed number; iv by count (half-title i on PDF 5, title v on PDF 9, preface vii on PDF 11). Mostly a figure; the caption is the only text."
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "vii-ix"
+    pdf_pages: "11-13"
+    note: "Signed L. F. R., London, 1921 Oct. 10. Ends at the top of PDF 13; the rest of that page is blank."
+  - id: guiding-signs
+    kind: front-matter
+    title: "Guiding signs"
+    pages: "x"
+    pdf_pages: "14"
+    note: "Explains the citation scheme Ch. 9/12/3, the mark # for numbered equations, and the units. Short (one page)."
+  - id: errata
+    kind: front-matter
+    title: "Errata"
+    pages: "xii"
+    pdf_pages: "16-17"
+    note: "The Errata list is printed below the second page of the contents (p. xii, PDF 16). PDF 17 is a separate 'Additional errata' slip (tipped in, unnumbered), photographed lying over p. 1; it carries mathematics. The contents themselves (pp. xi-xii, PDF 15-16) are not an entry."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Summary"
+    pages: "1-3"
+    pdf_pages: "19-21"
+    note: "PDF 17 and 18 are earlier photographs of p. 1 and p. xii with the errata slip lying on them; transcribe p. 1 from PDF 19."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Introductory example"
+    pages: "4-15"
+    pdf_pages: "22-33"
+    note: "No numbered sections. Sideways tables on PDF 26 and 29. The Additional errata slip (PDF 17) corrects p. 9, equation 8."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The choice of coordinate differences"
+    pages: "16-20"
+    pdf_pages: "34-38"
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "The fundamental equations"
+    pages: "21-114"
+    pdf_pages: "39-132"
+    note: "94 pages, sections 4/0 to 4/10, many with subdivisions (4/7/13 etc.). Large tables, several sideways (PDF 80, 102). Bibliographies inside sections (e.g. PDF 75, 82, 110-112). The Additional errata slip (PDF 17) corrects p. 42 (eq. 13), p. 77 (eq. 22 and footnote) and p. 89."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Finding the vertical velocity"
+    pages: "115-124"
+    pdf_pages: "133-142"
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Special treatment for the stratosphere"
+    pages: "125-148"
+    pdf_pages: "143-166"
+    note: "Two full-page graphs (PDF 147, 148). The Additional errata slip (PDF 17) corrects equations on pp. 136-138 (Ch. 6/6 #8, 9, 10, 22) and says the change carries through Ch. 6/6 #11, 17, 18, 22, 23 and Ch. 6/7/2 #15A, 18. The same slip also corrects p. 9 (Ch. 2), pp. 42, 77, 89 (Ch. 4) and form P XIV on p. 201 (Ch. 9)."
+  - id: ch7
+    kind: chapter
+    number: "VII"
+    title: "The arrangement of points and instants"
+    pages: "149-155"
+    pdf_pages: "167-173"
+  - id: ch8
+    kind: chapter
+    number: "VIII"
+    title: "Review of operations in sequence"
+    pages: "156-180"
+    pdf_pages: "174-198"
+    note: "8/2 is subdivided deeply (8/2/1, 8/2/2, ... at least to 8/2/15 and beyond), each small heading in small capitals."
+  - id: ch9
+    kind: chapter
+    number: "IX"
+    title: "An example worked on computing forms"
+    pages: "181-213"
+    pdf_pages: "199-231"
+    note: "Most of PDF 206-228 are the filled-in Computing Forms P I-P XVI and M I-M IV, set sideways: dense ruled tables with formulae in the headings. Some forms are upright (e.g. PDF 213, Form P VIII), and PDF 229 is an upright prose summary page, not a form. Table of initial distribution on PDF 203. The Additional errata slip (PDF 17) corrects form P XIV on p. 201 (PDF 219)."
+  - id: ch10
+    kind: chapter
+    number: "X"
+    title: "Smoothing the initial data"
+    pages: "214-216"
+    pdf_pages: "232-234"
+    note: "No numbered sections; lettered paragraphs A-E."
+  - id: ch11
+    kind: chapter
+    number: "XI"
+    title: "Some remaining problems"
+    pages: "217-222"
+    pdf_pages: "235-240"
+    note: "11/2 contains the 'forecast-factory' passage (running head on PDF 237)."
+  - id: ch12
+    kind: chapter
+    number: "XII"
+    title: "Units and notation"
+    pages: "223-229"
+    pdf_pages: "241-247"
+    note: "12/2 is a four-page, three-column table of symbols (symbol, English, Ido, reference), PDF 242-245; it includes Coptic letters and invented signs (see conventions)."
+  - id: index-persons
+    kind: appendix
+    title: "Index of persons"
+    pages: "230-231"
+    pdf_pages: "248-249"
+    note: "Ends about two-thirds of the way down PDF 249; the subject index begins below it on the same page."
+  - id: index-subjects
+    kind: appendix
+    title: "Index of subsidiary subjects"
+    pages: "231-236"
+    pdf_pages: "249-254"
+    note: "Begins near the foot of PDF 249 (p. 231), with an italic note referring to the contents. Printer's imprint at the foot of PDF 254."
+notation:
+  - "Divisions are cited by chapter and subdivision with slashes: 'Ch. 4/7/2' is the 2nd subdivision of the 7th division of Ch. IV. Headings print as 'Ch. 4/7/2. TITLE' in small capitals; running heads carry the current number on the outer side. Divisions start at 0 in many chapters (4/0, 5/0, 6/0, 7/0, 8/0, 9/0, 11/0) but at 1 in Ch. 3 and Ch. 12; keep the printed numbers in headings and citations, not PreTeXt's own."
+  - "Chapter numbers are roman in headings (CHAPTER IV) but arabic in citations (Ch. 4, Ch. 4/5)."
+  - "Equations are numbered (1), (2), ... in the right margin after a dotted leader, the count restarting in each (sub)division. They are cited with the mark #: 'Ch. 9/12/3 #16' or '#16' alone; the # is often omitted. Keep the # citation form as printed."
+  - "Decimal point is raised: 8·41, 0·729211 × 10⁻⁴; angles like 54°·7; temperatures in degrees absolute (273°). Dates as 1910 May 20d 7h G.M.T. (d and h small, raised or in small capitals)."
+  - "Symbols (full list Ch. 12/2, PDF 242-245): ϕ latitude, λ longitude eastwards, h height, p pressure, ρ density, θ absolute temperature, v velocity, m momentum per volume, M_E, M_N momentum per area of stratum, R mass per area, μ water per mass of atmosphere, σ entropy per mass, τ potential temperature, ω angular velocity of earth, a radius of earth, g gravity, c eddy-viscosity."
+  - "Differentials: d and ∂ (round ∂) for infinitesimals, δ (Greek delta) for finite differences, D for the derivative following the motion (Dρ/Dt), Δ for 'increase of'. ∂e = a cos ϕ ∂λ and ∂n = a ∂ϕ are distances east and north, so ∂/∂e and ∂/∂n are common; the book warns ∂²/∂n∂e ≠ ∂²/∂e∂n."
+  - "Subscripts E, N, H (eastward, northward, upward); heights indexed 0, 2, 4, 6, 8 (Ch. 12/4); G for ground, S for stratosphere; computing forms named P I ... P XVI and M I ... M IV with small-capital roman numerals."
+  - 'Vectors are in Clarendon (bold) type (Ch. 12/5): write \mathbf{v}. Nabla and vector products occur in Ch. 4/4.'
+  - "Smoothed means are marked by an overbar and deviations by a prime (Ch. 4/9, e.g. PDF 114)."
+  - "Footnotes marked *, †, ‡, §, restarting on each page. References to papers in the text by author and journal abbreviation (Q. J. R. Met. Soc., Phil. Trans. A)."
+  - "Language: English of 1922, British spelling (vapour, centre, realise; but 'centered' in the contents). The list of symbols gives each name also in Ido. Units c.g.s.; energy in ergs."
+conventions:
+  - {glyphs: "a / α", rule: "Latin italic a is the single-storey Modern italic form: a round bowl with a stem on the right, no top arch; α has no stem, its loop open at the right with a short tail flicking up. At small sizes (subscripts, the table on PDF 244) the two are very close, so let meaning decide. α is a coefficient (α_p, α_ρ, α_μ, Ch. 4/5); a is the earth's radius.", latex: 'a, \alpha', reference_pdf_pages: [60, 242, 244], settled: true, crops: [{pdf_page: 60, box: [185, 152, 180, 34], shows: '(10)\ \alpha_p,\ \alpha_\rho,\ \alpha_\mu'}, {pdf_page: 242, box: [140, 420, 170, 30], shows: '\equiv a\,.\cos\phi\,.\,\partial\lambda'}]}
+  - {glyphs: "p / ρ", rule: "p (pressure) is an italic p with a serifed straight descender; ρ (density) is round with a curved descender and no serif. Both often subscripts side by side.", latex: 'p, \rho', reference_pdf_pages: [60], settled: true, crops: [{pdf_page: 60, box: [185, 152, 180, 34], shows: '\alpha_p,\ \alpha_\rho'}]}
+  - {glyphs: "v / ν", rule: "v (velocity) is the Modern italic v with a rounded, curled right arm; ν (liquid water per mass) is narrower, upright, with a straight sharp-pointed left stroke. γ_v uses Latin v.", latex: 'v, \nu', reference_pdf_pages: [242, 244], settled: true, crops: [{pdf_page: 244, box: [50, 285, 65, 30], shows: '\gamma_v, \gamma_p'}, {pdf_page: 244, box: [70, 755, 200, 32], shows: '\nu\ \text{Mass of liquid}'}, {pdf_page: 242, box: [100, 1138, 150, 30], shows: 'v\ \text{Velocity}'}]}
+  - {glyphs: "u / υ", rule: "u (thermal capacity per volume, Ch. 4/10) has a right-hand stem with a serif foot; υ (internal energy per mass, Ch. 4/5) is a smooth open cup with no stem, curled at the right top.", latex: 'u, \upsilon', reference_pdf_pages: [242, 244], settled: true, crops: [{pdf_page: 244, box: [70, 1090, 240, 30], shows: '\upsilon\ \text{Internal energy per}'}, {pdf_page: 242, box: [100, 1098, 50, 150], shows: 'u,\ v,\ w,\ x'}]}
+  - {glyphs: "v / υ", rule: "In this type υ (internal energy per mass, Ch. 4/5) and italic Latin v (velocity) are almost the same shape: both rounded at the bottom and curled at the top right. They stand side by side in the energy equations of Ch. 4/5 and Ch. 5 (e.g. PDF 56, eqs (8)-(10): '½v² + ψ + υ', 'ρυ'), so shape will not separate them; decide by meaning: a scalar internal energy per mass added to ½v² + ψ, or multiplied by ρ as energy per volume, is υ; velocity components (v_x, v_y) and γ_v are Latin v; the velocity vector is Clarendon (bold) v. Greek ν (liquid water per mass) has a pointed bottom and is easy to tell from both.", latex: 'v, \upsilon', reference_pdf_pages: [56, 242, 244], settled: true, crops: [{pdf_page: 56, box: [295, 680, 200, 40], shows: '\tfrac12\mathbf{v}^2+\psi+\upsilon'}, {pdf_page: 244, box: [70, 1090, 240, 30], shows: '\upsilon\ \text{Internal energy per}'}, {pdf_page: 242, box: [100, 1138, 150, 30], shows: 'v\ \text{Velocity}'}]}
+  - {glyphs: "w / ω", rule: "w (mass of water-substance per volume) has pointed bottoms and a curled left top; ω (angular velocity of earth) is rounded at the bottom, its two lobes open at the top.", latex: 'w, \omega', reference_pdf_pages: [242, 244], settled: true, crops: [{pdf_page: 242, box: [100, 1098, 50, 150], shows: 'u,\ v,\ w,\ x'}, {pdf_page: 244, box: [70, 1236, 230, 124], shows: '\chi,\ \psi,\ \omega'}]}
+  - {glyphs: "x / χ", rule: "x is the curly Modern italic x (two arcs back to back); χ (theory of stirring, Ch. 4/8/0) is upright with straight crossing strokes, one descending below the line.", latex: 'x, \chi', reference_pdf_pages: [242, 244], settled: true, crops: [{pdf_page: 244, box: [70, 1236, 230, 124], shows: '\chi,\ \psi,\ \omega'}]}
+  - {glyphs: "ϵ / e", rule: "Energy per mass is a lunate epsilon (ϵ: open crescent with a middle bar), not ε and not ∈; e (base of logarithms) is a closed-eye italic e. No set-membership sign ∈ was seen in the book.", latex: '\epsilon, e', reference_pdf_pages: [244, 242], settled: true, crops: [{pdf_page: 244, box: [70, 385, 200, 30], shows: '\epsilon\ \text{Energy per mass}'}]}
+  - {glyphs: "k / κ", rule: "k (thermal conductivity) has a tall ascender; κ (molecular diffusivity, Ch. 4/9/8) is x-height only.", latex: 'k, \kappa', reference_pdf_pages: [242, 244], settled: true, crops: [{pdf_page: 244, box: [70, 592, 220, 30], shows: '\kappa\ \text{Molecular diffusivity}'}]}
+  - {glyphs: "σ / o", rule: "σ (entropy per mass) has a horizontal tail at the top right; no italic o is used as a variable.", latex: '\sigma', reference_pdf_pages: [244], settled: true, crops: [{pdf_page: 244, box: [70, 970, 200, 30], shows: '\sigma\ \text{Entropy per mass}'}]}
+  - {glyphs: "ϕ", rule: 'Latitude is the closed-loop phi with a vertical stroke (ϕ): \phi in LaTeX, not \varphi.', latex: '\phi', reference_pdf_pages: [242, 244], settled: true}
+  - {glyphs: "∂ / δ / d", rule: "∂ round differential, δ finite-difference operator (Greek delta, closed loop with a hooked top), d upright-stem italic d; all three occur, often in one formula.", latex: '\partial, \delta, d', reference_pdf_pages: [242, 244], settled: true}
+  - {glyphs: "𝔪", rule: "Mass of molecule is a black-letter (Fraktur) m, distinct from italic m (momentum per volume); cited to p. 37 (PDF 55).", latex: '\mathfrak{m}', reference_pdf_pages: [242, 55], settled: true, crops: [{pdf_page: 242, box: [95, 772, 40, 34], shows: '\mathfrak{m}'}]}
+  - {glyphs: "Clarendon vectors", rule: "Vectors in heavy (Clarendon) type, Ch. 12/5.", latex: '\mathbf{v}', reference_pdf_pages: [247], settled: true}
+  - {glyphs: "Coptic letters dalda, mi, shai, janja", rule: "Ch. 12/2 names these as Coptic letters (dalda: correction to surface temperature, Ch. 8/2/15; mi: flux of heat at the interface, Ch. 4/8/4; shai: conductivity of soil to soil-water; janja: porosity of soil to vapour, Ch. 4/10/2). Write them as Unicode Coptic in a text box: ⲇ (U+2C87), ⲙ (U+2C99), ϣ (U+03E3), ϫ (U+03EB); a macro per letter is advised so the choice can be changed in one place.", latex: '\text{ⲇ}, \text{ⲙ}, \text{ϣ}, \text{ϫ}', reference_pdf_pages: [245], settled: false, crops: [{pdf_page: 245, box: [60, 840, 100, 272], shows: '\text{ⲇ (dalda), ⲙ (mi), he, ϣ (shai), ϫ (janja)}'}]}
+  - {glyphs: "capital Greek of Ch. 12/2", rule: "The upper part of Ch. 12/2 (PDF 245) lists upright capitals Γ, Δ, Θ, Λ, Π, Ξ, Σ, Ψ, Φ, Υ, Ω (Δ 'increase of', distinct from δ the finite-difference operator). Υ (with Φ, relating to vertical velocity in the stratosphere, Ch. 6/6 #22) is printed with curled arms (the ϒ form): write it as Upsilon, never Latin Y. Ψ (pressure in water in soil, Ch. 4/10/2) also has curled arms and looks much like it; write it as Psi. Which of the two curled signs is which has been read only at page scale: check them at zoom against their uses in Ch. 4/10/2 and Ch. 6/6 before settling.", latex: '\Gamma, \Delta, \Theta, \Lambda, \Pi, \Xi, \Sigma, \Psi, \Phi, \Upsilon, \Omega', reference_pdf_pages: [245], settled: false, crops: [{pdf_page: 245, box: [105, 585, 40, 100], shows: '\Psi,\ \Phi,\ \Upsilon'}]}
+  - {glyphs: "Coptic 'he'", rule: "Latent heat of evaporation per mass; a bold hooked sign like a small ɤ, named 'he' in the book. Its Unicode/Coptic identity is not certain (perhaps Coptic hori ϩ in an old form).", latex: '?', reference_pdf_pages: [245], settled: false}
+  - {glyphs: "invented signs of Ch. 12/2", rule: "Vapour density in soil: an F with curved hooks (script F); rate of evaporation from leaf: a small leaf/heart-shaped sign with a stem; partition coefficient of W. Schmidt: three stacked wavy lines (≋); Stefan's constant: a reversed C (Ↄ); absorptivity per density: a small-capital Λ; scatterivity per density: a struck-through script f; emissivity of the interface: a ȣ-like loop sign. LaTeX forms to be chosen by a reviewer (one macro per sign advised).", latex: 'undecided (macros)', reference_pdf_pages: [245], settled: false, crops: [{pdf_page: 245, box: [100, 750, 50, 110], shows: '\text{script F, leaf sign}'}, {pdf_page: 245, box: [60, 1105, 100, 215], shows: '\text{≋, Ↄ, small-capital }\Lambda\text{, struck f, ȣ-like sign}'}]}
+  - {glyphs: "raised decimal point", rule: 'Numbers print with a raised decimal point (8·41). Decide once whether to keep it (8{\cdot}41 in math, 8·41 in text) or to modernise to 8.41.', latex: '8{\cdot}41', reference_pdf_pages: [60], settled: false}
+html_chunking: {level: 2, reason: "chapters very uneven: Ch. IV is 94 pages with long sections (4/7 is 19 pages, 4/8 29 pages), VI, VIII and IX 24-33 pages; one page per section keeps pages readable, and short chapters without sections (I, II, X) stay single pages"}
+figures:
+  - {entry: frontispiece, pdf_page: 8, label: "Frontispiece", caption: "Arrangement of meteorological stations designed to fit with the chief mechanical properties of the atmosphere (chequer-board over Europe; pressure at shaded, velocity at white chequers)."}
+  - {entry: ch2, pdf_page: 24, label: "Fig. 1", caption: "Isopleths of sin λ cos ϕ (sin ϕ)² corresponding to the isobars of the initial distribution studied in Chapter II."}
+  - {entry: ch4, pdf_page: 65, label: "", caption: "Unlabelled: radiation curves of a full radiator at various temperatures against wave-length (microns), with percentage absorption bands below for O2 and N2, CO2, H2O and ozone."}
+  - {entry: ch4, pdf_page: 96, label: "", caption: "Unlabelled: eddy-diffusivity plotted against height (10 cm to 10 km) and an angle; symbols for τ, v, μ, CO2 and artificial smoke; 'The numbers are log10 of 10⁴c. See description on p. 79.'"}
+  - {entry: ch5, pdf_page: 140, label: "", caption: "Four distributions of vertical velocity produced by the horizontal removal of mass at equal speeds but at different heights, namely at 2, 5, 8 and 11 km."}
+  - {entry: ch6, pdf_page: 147, label: "", caption: "Observed wind-components in the stratosphere (Zürich, 1910), full page, set sideways."}
+  - {entry: ch6, pdf_page: 148, label: "", caption: "Observed wind-components in the stratosphere (Uccle), full page, set sideways."}
+  - {entry: ch7, pdf_page: 172, label: "Fig. A", caption: "Joint reducing the density of stations in ratio 4 : 1 (lattice of letters P, M, H)."}
+  - {entry: ch7, pdf_page: 172, label: "Fig. B", caption: "Joint reducing the density of stations in ratio 9 : 1. See p. 153."}
+  - {entry: ch9, pdf_page: 202, label: "", caption: "Map of points for pressure (P) and momentum (M) used in the example of Ch. 9."}
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover; PDF 2 bookplate; PDF 3-4 blank endpapers. Not part of the book."}
+  - {pdf_page: 17, problem: "Errata slip ('Additional errata') photographed lying over p. 1; PDF 18 is a second photograph of p. xii with the slip's blank back lying over its lower half. p. 1 and p. xii are photographed again cleanly at PDF 19 and PDF 16."}
+  - {pdf_page: 8, problem: "Frontispiece map: OCR text layer is garbage; read from image."}
+  - {pdf_page: 26, problem: "Sideways tables (also PDF 29, 80, 102, 206-228) with very low OCR confidence; read from images."}
+  - {pdf_page: 255, problem: "Blank leaf after the index (no number printed); PDF 256-258 library date-due slip, pocket and back cover, not part of the book."}
+uncertain:
+  - {pdf_page: 8, what: "Front-matter count assumes the frontispiece leaf (PDF 7 blank, PDF 8 plate) is counted as iii-iv; this is what makes the preface vii as the contents say."}
+  - {pdf_page: 245, what: "Exact Unicode/LaTeX for the Coptic 'he' and the invented signs of Ch. 12/2 not settled."}
+  - {pdf_page: 60, what: "Relation-sign census not made in detail: only =, <, >, ≡ were noticed in passing; no barred or curly relation signs seen."}
+  - {pdf_page: 16, what: "Errata entry spans the contents page xii (PDF 16) and the unnumbered slip (PDF 17); whether the errata should be its own entry is an editorial choice."}
+summary: "Richardson's Weather Prediction by Numerical Process (Cambridge, 1922): xii + 236 pages, twelve chapters plus preface, guiding signs, errata, frontispiece and two indexes, 18 entries in all. The scan is complete and clean, with printed page n on PDF n+18; an errata slip was photographed over p. 1 (PDF 17-18); many sideways tables and computing forms have poor OCR."

@@ -155,8 +155,10 @@ test("a PDF gets fallback fonts, and says so when a character is still missing",
   assert.ok(late.indexOf("\\porism@range{\"370}") > 0 && late.indexOf("\\porism@range{\"370}") < late.indexOf("<xsl:if"));
   // a character the book draws itself, with \newunicodechar, is left alone
   assert.ok(late.includes("\\ifnum\\catcode#1=13 \\else"));
+  // \cdots in a title would otherwise stop LaTeX when it writes the bookmark
+  assert.match(late.slice(0, late.indexOf("<xsl:if")), /pdfstringdefDisableCommands\{[^\n]*\\let\\cdots/);
   // both workflows that build the PDF install the fonts it falls back to
-  for (const [font, pkg] of [["CMU Serif", "fonts-cmu"], ["STIX Two Text", "fonts-stix"], ["STIX Two Math", "fonts-stix"]]) {
+  for (const [font, pkg] of [["CMU Serif", "fonts-cmu"], ["STIX Two Text", "fonts-stix"], ["STIX Two Math", "fonts-stix"], ["FreeSerif", "fonts-freefont-otf"]]) {
     assert.ok(late.includes(`\\IfFontExistsTF{${font}}`));
     // Ubuntu has renamed a font before: the build must say so if the name no longer matches
     assert.ok(files[".github/workflows/pages.yml"].includes(`"${font}"`), font);
@@ -332,4 +334,29 @@ test("the colophon has wording for every rights basis, and refuses one it does n
   assert.match(text("us-not-renewed"), /we found no renewal of its copyright/);
   assert.doesNotMatch(text("us-not-renewed"), /has expired/);
   assert.throws(() => text("us-no-notice"), /no wording for the rights basis/);
+});
+
+test("an unnumbered Introduction before Chapter I is Chapter 0, so printed chapter numbers hold", async () => {
+  const { firstChapter, skeleton } = await import("../scripts/book-skeleton.mjs");
+  const ch = (id, number) => ({ id, kind: "chapter", title: id, status: "wanted", ...(number ? { number } : {}) });
+  const book = (contents, type = "book") => ({ id: "some-book-1900", type, title: "X", authors: ["A"], published: { year: 1900 }, language: "en", rights: { basis: "us-public-domain-by-age" }, contents });
+  const preface = { id: "preface", kind: "front-matter", title: "Preface", status: "wanted" };
+  assert.equal(firstChapter(book([preface, ch("introduction"), ch("ch1", "I"), ch("ch2", "II")])), 0);
+  assert.equal(firstChapter(book([ch("ch1", "I"), ch("ch2", "II")])), 1);
+  assert.equal(firstChapter(book([ch("a"), ch("b"), ch("c")])), 1, "a book that numbers no chapter");
+  assert.equal(firstChapter(book([ch("introduction"), { id: "part1", kind: "part", title: "Part I", status: "wanted" }, ch("ch1", "I")])), 1, "a book with parts");
+  assert.equal(firstChapter(book([ch("a"), ch("b", "1")], "journal-volume")), 1);
+  assert.equal(firstChapter(book([])), 1);
+  const pub = (contents) => skeleton(book(contents))["publication/publication.ptx"];
+  assert.match(pub([ch("introduction"), ch("ch1", "I")]), /<divisions level="2" chapter-start="0"\/>/);
+  assert.match(pub([ch("ch1", "I")]), /<divisions level="2"\/>/);
+});
+
+test("a front-matter Introduction is a preface with that title: PreTeXt has no introduction there", async () => {
+  const { entryElement, placeholder, placeholders } = await import("../scripts/book-skeleton.mjs");
+  const e = { id: "introduction", kind: "front-matter", title: "Introduction", pages: "iii-v", status: "wanted" };
+  assert.equal(entryElement(e), "preface");
+  assert.match(placeholder(e, "preface"), /<preface xml:id="introduction"[^>]*>\n    <title>Introduction<\/title>/);
+  assert.ok(placeholders(e, "preface").includes(placeholder(e, "introduction")), "books seeded earlier still count as untranscribed");
+  assert.equal(placeholders({ ...e, title: "Preface" }, "preface").some((t) => t.includes("<introduction")), false);
 });

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { tagOf, nextTag, changedEntries, pdfAction, syncReleases, withoutLinkEdits } from "../scripts/releases.mjs";
-import { onlyLinksDiffer } from "../scripts/links.mjs";
+import { onlyLinksDiffer, wordsUnchanged } from "../scripts/links.mjs";
 import { blobSha } from "../scripts/template.mjs";
 
 const SHA = "d6d133c" + "0".repeat(33), OTHER = "f".repeat(40);
@@ -87,6 +87,10 @@ test("links between entries are not a change since review", async () => {
   const linked = '<p>by <xref ref="ch2-s5" text="custom">§ 5</xref>\n  and <me xml:id="ch1-eq-1">x=1</me></p>';
   assert.ok(onlyLinksDiffer(was, linked));
   assert.ok(!onlyLinksDiffer(was, linked.replace("§ 5<", "§ 6<")));
+  assert.ok(wordsUnchanged(was, linked));
+  assert.ok(wordsUnchanged("<p>a <em>limit point</em></p>", "<p>a <term>limit point</term></p>"));
+  assert.ok(!wordsUnchanged("<p>a <em>limit point</em></p>", "<p>a <term>limit points</term></p>"));
+  assert.ok(wordsUnchanged("<p>a limit point</p>", "<p>a <term>limit point</term></p>"));
   assert.ok(!onlyLinksDiffer(was, linked.replace("x=1", "x=2")));
   assert.ok(!onlyLinksDiffer(was, linked.replace("and", 'and <xref ref="ch3"/>')));       // PreTeXt writes words there
 

@@ -21,7 +21,7 @@ permalink: /queue/
   {% for j in catalog.queue %}
     {% if j.kind == "scout" %}
     <tr>
-      <td>{% if j.cited %}Scout still-cited works{% else %}Scout for new books{% endif %} <span class="muted">({{ j.items.length }} items from the backlog)</span></td>
+      <td>{% if j.cited %}Scout still-cited works{% elif j.often %}Scout works our books cite{% else %}Scout for new books{% endif %} <span class="muted">({{ j.items.length }} items from the backlog)</span></td>
       <td><span class="muted">From {{ j.items[0] }}</span></td>
       <td><a href="https://archive.org/details/{{ j.items[0] }}">Internet Archive</a></td>
     {% elif j.kind == "skill" %}
@@ -31,7 +31,7 @@ permalink: /queue/
       <td><a href="https://github.com/{{ catalog.site.repo }}/issues/{{ j.lesson }}">Lesson #{{ j.lesson }}</a></td>
     {% else %}
     <tr>
-      <td>{{ { survey: "Survey the volume", entry: "Convert", review: "AI review", figures: "Redraw figures", fix: "Fix an error" }[j.kind] }}{% if j.entry_title %}: <span lang="{{ j.language }}">{{ j.entry_title }}</span>{% endif %}{% if j.page_range %} <span class="muted">(pp. {{ j.page_range }})</span>{% endif %}</td>
+      <td>{{ { survey: "Survey the volume", entry: "Convert", review: "AI review", figures: "Redraw figures", fix: "Fix an error" }[j.kind] }}{% if j.entry_title %}: <span lang="{{ j.language }}">{{ j.entry_title }}</span>{% endif %}{% if j.kind == "figures" and j.figures %} <span class="muted">({% if j.figures.batch %}{{ j.figures.batch }} of {{ j.figures.count - j.figures.settled }}{% else %}{{ j.figures.count - j.figures.settled }}{% endif %} left to redraw)</span>{% endif %}{% if j.page_range %} <span class="muted">(pp. {{ j.page_range }})</span>{% endif %}</td>
       <td><a href="{{ ('/books/' + j.book_id + '/') | url }}"><cite lang="{{ j.language }}">{{ j.title }}</cite></a></td>
       <td><a href="{{ j.scan.url }}">{{ catalog.sources[j.scan.provider].name }}</a>{% if j.scan.fetch == "manual" %} <span class="muted">(manual download)</span>{% endif %}</td>
     {% endif %}
