@@ -7,6 +7,7 @@ permalink: /contribute/
 
 <h2 id="worker">Lend your AI</h2>
 <p>The worker, <code>theon</code>, runs on your computer with your own Claude Code login (or Codex with a ChatGPT plan). It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, does it, and hands the result back as a pull request. It never uses more than the share of your plan you allow: half of each usage window by default. <strong>After the one-time setup, no input is needed from you:</strong> start it and it claims jobs, does them and hands them in on its own, waiting whenever your plan needs room, until you stop it.</p>
+<p class="callout callout-short"><strong>On Claude Max, Ultra, or Team? You may have API credits you don't know about.</strong> These plans <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">include monthly API credits</a>, worth $100 on Max and $200 on Ultra. You have to claim them, and whatever you don't use expires each month. The worker can run on them and leave your plan's own usage alone: <a href="#api-credits">here's how</a>.</p>
 <p>You need <code>git</code>, the GitHub CLI <code>gh</code> (logged in), Claude Code (logged in), Tesseract and <a href="https://docs.astral.sh/uv/">uv</a>. <code>theon doctor</code> lists anything missing.</p>
 <ul>
   <li><strong>Mac:</strong> <code>brew install gh tesseract tesseract-lang uv jing-trang node librsvg</code></li>
@@ -36,6 +37,16 @@ theon work --loop            # keep taking jobs until you stop it</code></pre>
 <p>Transcribing needs a strong model: Claude Opus 5.5 or later, or GPT-6.1 Sol or later with Codex. If your plan starts Claude Code on a lighter one, the worker says so before it takes a job; add <code>--model opus</code> to both <code>theon work</code> lines.</p>
 <p>When a new <a href="{{ worker.repo }}/releases">release</a> of the worker is out, it tells you, with the command that installs it.</p>
 <p>Options and details are in the <a href="https://github.com/porism-library/porism-worker#readme">worker's README</a>.</p>
+<h3 id="api-credits">Use your API credits</h3>
+<p>The worker can bill an Anthropic API key instead of using your plan. That works with the monthly credits included in Claude Max, Ultra, and Team plans, or with credit you have bought. (Free, Pro, and Enterprise plans don't include credits.)</p>
+<ol>
+  <li><strong>Claim the credits.</strong> On claude.ai, open <strong>Settings &gt; Billing</strong> and link a Claude Console organization under <strong>API credits</strong>. You can create one there, and you don't need a payment card. On a Team plan an owner does this for everyone. New subscribers can claim after seven days. Anthropic's <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">help page</a> has the details.</li>
+  <li><strong>Make a key</strong> in that same organization, on the Console's <a href="https://platform.claude.com/settings/keys">API keys</a> page.</li>
+  <li><strong>Start the worker with a budget:</strong>
+<pre><code>export THEON_ANTHROPIC_API_KEY=your-key
+theon work --loop --api --budget 100/month</code></pre></li>
+</ol>
+<p>Your balance and its expiry date are on the Console's <a href="https://platform.claude.com/spending/billing">Billing</a> page. If the credits run out, Anthropic goes on to any credit you have bought; if there is none, the worker stops. A short article costs one to three dollars and a long chapter $15 or more, and the worker takes only jobs that the budget should last to finish. It never uses a key unless you add <code>--api</code>. <a href="https://github.com/porism-library/porism-worker#an-api-key-instead-of-a-plan">How the budget works</a>.</p>
 <h3 id="safety">What the AI can do on your computer</h3>
 <p>The worker, not the AI, downloads the scans, only from approved libraries, and does everything on GitHub. The AI gets no web tools and is not given your GitHub login. The commands it runs are sandboxed: they can't use the network or change your files outside the job's folder.</p>
 <p><strong>These limits guard against mistakes. They are not a hard security boundary.</strong> The AI runs under your own account on your computer, not in a container or a virtual machine, and it may be able to read files outside the job's folder. A scan or other file written to trick the AI could get around the limits. If that worries you, run the worker on a computer or in a virtual machine that holds nothing private. We plan to run the AI in a container later.</p>
