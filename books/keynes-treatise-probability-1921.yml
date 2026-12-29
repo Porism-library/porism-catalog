@@ -8,7 +8,9 @@ subjects: ["60", "03"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1921 in the scan (date printed on PDF p. 11; title page on PDF p. 11, its back on PDF p. 12); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1921 in the scan (date printed on PDF p. 11; title page on PDF p. 11, its back on PDF p. 12); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-23"
 scans:
   - provider: internet-archive
     provider_id: atreatiseonproba00keynuoft
@@ -17,25 +19,26 @@ scans:
     note: Robarts - University of Toronto copy.
     quality: {gate: pass}
 survey: {done: true, issue: 877}
-status: scan-ready
+status: listed
+listed_on: "2026-12-29"
 contents:
   - id: preface
     kind: front-matter
     title: "Preface"
     pages: "v-vi"
-    status: wanted
+    status: listed
   - id: part1
     kind: part
     number: "I"
     title: "Fundamental ideas"
     pages: "1-2"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
     title: "The meaning of probability"
     pages: "3-9"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
@@ -83,19 +86,19 @@ contents:
     number: "IX"
     title: "The constructive theory of Part I. summarised"
     pages: "111-112"
-    status: wanted
+    status: listed
   - id: part2
     kind: part
     number: "II"
     title: "Fundamental theorems"
     pages: "113-114"
-    status: wanted
+    status: listed
   - id: ch10
     kind: chapter
     number: "X"
     title: "Introductory"
     pages: "115-122"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
@@ -107,7 +110,7 @@ contents:
     number: "XII"
     title: "The definitions and axioms of inference and probability"
     pages: "133-138"
-    status: wanted
+    status: listed
   - id: ch13
     kind: chapter
     number: "XIII"
@@ -143,7 +146,7 @@ contents:
     number: "III"
     title: "Induction and analogy"
     pages: "215-216"
-    status: wanted
+    status: listed
   - id: ch18
     kind: chapter
     number: "XVIII"
@@ -190,7 +193,7 @@ contents:
     number: "IV"
     title: "Some philosophical applications of probability"
     pages: "279-280"
-    status: wanted
+    status: listed
   - id: ch24
     kind: chapter
     number: "XXIV"
@@ -214,7 +217,7 @@ contents:
     number: "V"
     title: "The foundations of statistical inference"
     pages: "325-326"
-    status: wanted
+    status: listed
   - id: ch27
     kind: chapter
     number: "XXVII"
@@ -261,10 +264,20 @@ contents:
     kind: appendix
     title: "Bibliography"
     pages: "429-458"
-    status: wanted
+    status: listed
   - id: index
     kind: appendix
     title: "Index"
     pages: "459-466"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/keynes-treatise-probability-1921
+    html: https://porism-library.org/keynes-treatise-probability-1921/
+    pdf: https://porism-library.org/keynes-treatise-probability-1921/keynes-treatise-probability-1921.pdf
+    made_with: worker
+    covers: [preface, part1, ch1, ch9, part2, ch10, ch12, part3, part4, part5, bibliography]
+    review:
+      tier: ai-reviewed
+      release: "9beb863"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-29"

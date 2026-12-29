@@ -1,0 +1,213 @@
+book_id: valiron-integral-functions-1923
+surveyed: '2026-12-29T17:17:05Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 1.47
+  tokens:
+  minutes: 6.2
+scan:
+  provider: internet-archive
+  provider_id: lectures-general-theory-integral-functions-1923
+  file: Valiron-Integral-Functions-1923-smaller.pdf
+  sha256: d5fb49f722721e5708b9347719ec63b544b2f33e8b2468e56f173bcaa4eea735
+  bytes: 331143110
+  url: https://archive.org/download/lectures-general-theory-integral-functions-1923/Valiron-Integral-Functions-1923-smaller.pdf
+ocr:
+  prose_pages: 212
+  median_prose_confidence: 92.4
+  weak_pages:
+    - 12
+    - 13
+    - 14
+checks:
+  facts:
+    page_numbers_found: 113 of 216
+    page_numbers_not_found:
+      - 8
+      - 10
+      - 12
+      - 13
+      - 15
+      - 16
+      - 18
+      - 22
+      - 25
+      - 26
+      - 27
+      - 29
+      - 31
+      - 35
+      - 39
+      - 42
+      - 46
+      - 49
+      - 50
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 59
+      - 60
+      - 62
+      - 63
+      - 64
+      - 65
+      - 66
+      - 68
+      - 69
+      - 71
+      - 72
+      - 74
+      - 76
+      - 78
+      - 79
+      - 81
+    conventions: 7
+    conventions_unsettled: 1
+    html_chunking: 2
+    entries: 13
+    figures: 4
+    uncertain: 3
+  warnings:
+    - 'contents[1] (avertissement): its title is not found near the top of PDF page 10 in the OCR text (match 0.54); check the start page'
+    - PDF pages 12-15 between avertissement and ch1 belong to no entry
+    - PDF pages 191-191 between ch6 and appendix-a belong to no entry
+    - the page map's numbers were read on only 113 of 216 pages, and no shifted map fits better; check a few against the page images
+    - 'html_chunking level 2 differs from what the entry lengths suggest (1); check the reason: six chapters of 15-45 pages each, divided into subdivisions I-IV of several numbered sections; one page per section keeps pages readable'
+pdf_pages: 226
+title_page: 6
+contents_pages: [12, 13, 14]
+page_map:
+  - {pdf_first: 4, pdf_last: 7, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 8, pdf_last: 15, printed_first: "v", style: roman}
+  - {pdf_first: 16, pdf_last: 223, printed_first: "1", style: arabic}
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-vi"
+    pdf_pages: "8-9"
+    note: "By W. H. Young, signed 'The Athenaeum, London, June, 1923'. Page v carries no printed number."
+  - id: avertissement
+    kind: front-matter
+    title: "Avertissement"
+    pages: "vii-viii"
+    pdf_pages: "10-11"
+    note: "Author's foreword, in French, signed 'Strasbourg, le 20 avril 1923, Georges Valiron'. Page vii carries no printed number. The table of contents (ix-xi, PDF 12-14) follows and is not an entry; PDF 15 (xii) is blank."
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Preliminary notions"
+    pages: "1-15"
+    pdf_pages: "16-30"
+    note: "Page 1 is headed 'The general theory of integral functions' above the chapter heading. Opens with an unnumbered 'Introduction' paragraph; sections 1-6."
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "The function M(r) and the coefficients in the expansion of f(z)"
+    pages: "16-47"
+    pdf_pages: "31-62"
+    note: "Divided into I, II, III (italic small-caps subdivision headings) holding sections 1-8; ends with a 'References' list (p. 47)."
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The zeros of functions of finite order and Borel's theorem"
+    pages: "48-92"
+    pdf_pages: "63-107"
+    note: "Subdivisions I-IV holding sections 1-14; ends with 'References' on p. 92."
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "On the values assumed by an integral function in the neighbourhood of points of maximum modulus"
+    pages: "93-120"
+    pdf_pages: "108-135"
+    note: "Subdivisions I-IV holding sections 1-9; ends with 'References' on p. 120."
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Asymptotic values and paths of determination"
+    pages: "121-146"
+    pdf_pages: "136-161"
+    note: "Subdivisions I-II holding sections 1-5; ends with 'References' on p. 146."
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Generalisations of Picard's theorem"
+    pages: "147-175"
+    pdf_pages: "162-190"
+    note: "Subdivisions I-III holding sections 1-11; ends with 'References' on p. 175. PDF 191 (p. 176) is blank."
+  - id: appendix-a
+    kind: appendix
+    number: "A"
+    title: "A note on algebraic functions"
+    pages: "177-181"
+    pdf_pages: "192-196"
+  - id: appendix-b
+    kind: appendix
+    number: "B"
+    title: "The genus of a function of integral order"
+    pages: "182-187"
+    pdf_pages: "197-202"
+    note: "Ends with 'References' on p. 187."
+  - id: appendix-c
+    kind: appendix
+    number: "C"
+    title: "On the zeros of functions of integral order and regular growth"
+    pages: "188-195"
+    pdf_pages: "203-210"
+    note: "Byline 'By R. C. Young' under the title (the Avertissement calls her Miss C. Young). Ends with 'References' on p. 195."
+  - id: appendix-d
+    kind: appendix
+    number: "D"
+    title: "The inverse function of an integral function f(z)"
+    pages: "196-204"
+    pdf_pages: "211-219"
+    note: "Ends with 'References' on p. 204."
+  - id: bibliography
+    kind: appendix
+    title: "Bibliography"
+    pages: "205-208"
+    pdf_pages: "220-223"
+    note: "Alphabetical by author; each author's memoirs numbered in bold (1, 2, ...), and the chapter 'References' lists cite them as 'Borel 3', 'Valiron 12'. The printer's colophon is at the foot of p. 208. There is no index."
+notation:
+  - "Language: English (British spelling of the 1920s: 'shew', 'shewn', 'connexion', 'generalisation', 'neighbourhood'). The Avertissement (PDF 10-11) is in French; bibliography titles are in French, German and English."
+  - "Sections are numbered in bold (1., 2., ...) and restart in each chapter; within a chapter they fall under subdivisions I, II, III, IV set in small capitals with italic title ('I. — The growth of the functions M(r) and A(r)'). Cross-references read '§ 4', 'chapter III', or '§ (III, 7)' for section 7 of chapter III (PDF 144)."
+  - "Displayed equations are numbered at the left by (chapter, number) with a comma and space: '(2, 10)', '(4, 15)', with an arabic chapter number; appendices use the letter: '(A, 1)', '(B, 4)', '(C, 1)', '(D, 1)'. Variants occur: '(2, 11 a)' (PDF 47), and in some proofs equations are lettered '(a)', '(b)' or numbered '(1)', '(5)' locally."
+  - "Theorems ('THEOREM 12. —', in small capitals with italic statement) are numbered straight through chapters I-VI (Theorem 1 to about 49); Lemmas and Corollaries also run through the book. The appendices number their own: Appendix B has Lemma I-III and Theorem 1-3, Appendix C has 'Theorem C 1', 'Theorem C 2'."
+  - 'In formulas, capitals for functions are set upright (roman), French style: M(r), A(r), F(z), H(n), N(r), K, B_n; lower-case variables are italic (f(z), m(r), r, z, n). Write them all as ordinary math letters ($M(r)$, $f(z)$), not \mathrm.'
+  - "The script capital in ch. IV (PDF 108 onwards) is a comparison power series, ℱ(u) = Σ e^{H(n)} u^n; see conventions."
+  - "The imaginary part is written with an upright capital I: I(ω) > 0 (PDF 163-164)."
+  - "Old-style figures: 0 looks like a small letter o and 1 like a small-capital I (ı); read them as digits by context (PDF 164: 'the points 0, 1, ∞ and I(ν)')."
+  - "The sign ≤ is printed in the slanted form ⩽ (and ≥ as ⩾); see conventions."
+  - 'Upper and lower limits are written as lim with a bar over or under it (\varlimsup, \varliminf), e.g. PDF 47-49; asymptotic equivalence uses a wavy sign (log m(r) ∼ log M(r), PDF 47).'
+  - "Footnotes are marked (¹), (²), numbered afresh on each page."
+  - "Ditto marks '»' are used in the table of genus cases (PDF 74); keep them as printed."
+  - "Each chapter (and Appendices B-D) closes with a 'References' list pointing by section to the bibliography: '§ 1. Borel 2 and 3.'"
+conventions:
+  - {glyphs: "p / ρ", rule: "ρ (the order) is upright Greek, light, with an open hooked tail and no serif; p (the genus, an integer) is a heavier italic with a foot serif on the descender", latex: 'p, \rho', reference_pdf_pages: [74, 49], settled: true, crops: [{pdf_page: 74, box: [130, 965, 170, 28], shows: '\rho_1 < \rho, \quad p \leqslant \rho_1'}, {pdf_page: 74, box: [130, 1053, 285, 30], shows: '\rho_1 = \rho, \quad p = \rho - 1, \quad q = \rho'}]}
+  - {glyphs: "ε (epsilon)", rule: "the small 'arbitrarily small' quantity is a lunate epsilon ε, set upright and small; no set-membership sign ∈ was seen in the book", latex: '\varepsilon', reference_pdf_pages: [49], settled: true, crops: [{pdf_page: 49, box: [105, 578, 290, 30], shows: 'm(r) \text{ is less than } r^{\rho+\varepsilon},\ \varepsilon'}]}
+  - {glyphs: "≤ / ⩽ and ≥ / ⩾", rule: "the book has only the slanted form (lower bar parallel to the lower stroke); there is no second form to distinguish, so write it always as leqslant / geqslant", latex: '\leqslant, \geqslant', reference_pdf_pages: [74], settled: true, crops: [{pdf_page: 74, box: [130, 965, 170, 28], shows: '\rho_1 < \rho, \quad p \leqslant \rho_1'}]}
+  - {glyphs: "w / ω and ν / v", rule: "ω (the modular variable, ch. VI) is upright and round with no points; italic w (Appendix D, w = f(z)) slants and has sharp pointed bottoms. ν in ν(x) is the same upright, Greek-style face as ω; italic v was not seen beside it", latex: 'w, \omega, \nu', reference_pdf_pages: [164, 212], settled: true, crops: [{pdf_page: 164, box: [145, 725, 125, 30], shows: '\nu(x) = \omega(y)'}, {pdf_page: 212, box: [90, 133, 240, 32], shows: 'w = f(z)'}]}
+  - {glyphs: "y / γ", rule: "γ (circle names, γ_0) is upright Greek with a looped tail; y is italic with a straight slanting descender", latex: 'y, \gamma', reference_pdf_pages: [212, 164], settled: true, crops: [{pdf_page: 212, box: [600, 295, 70, 30], shows: '\gamma_0'}, {pdf_page: 164, box: [255, 655, 200, 50], shows: 'x = \frac{4}{27}\frac{(1-y+y^2)^3}{y^2(y-1)^3}'}]}
+  - {glyphs: "1 / I and 0 / o", rule: "the digits are old-style: 1 is a short small-capital-like ı, 0 a small round o; the capital I (imaginary part I(ν)) is full height with serifs", latex: '1, 0, I', reference_pdf_pages: [164], settled: true, crops: [{pdf_page: 164, box: [370, 862, 290, 32], shows: '0, 1, \infty \text{ and } I(\nu)'}]}
+  - {glyphs: "script capital (ℱ)", rule: "the comparison series of ch. IV is a script capital with a crossbar, most likely script F; it could be a script J. A reviewer should confirm", latex: '\mathcal{F}', reference_pdf_pages: [108, 109], settled: false, crops: [{pdf_page: 108, box: [255, 975, 120, 45], shows: '\mathcal{F}(u) = \sum'}]}
+html_chunking: {level: 2, reason: "six chapters of 15-45 pages each, divided into subdivisions I-IV of several numbered sections; one page per section keeps pages readable"}
+figures:
+  - {entry: ch2, pdf_page: 44, label: "", caption: "Unlabelled: the Newton polygon π(f), with points A_n, lines D_n and axes O, x, y (p. 29)."}
+  - {entry: ch2, pdf_page: 57, label: "", caption: "Unlabelled: the polygon π(f) between the curves π_1, π_2, with points X, X_1, X_2 (p. 42)."}
+  - {entry: ch3, pdf_page: 76, label: "", caption: "Unlabelled: the contour C, a cut along the positive real axis with a small circle round the origin, arrows, points P, C, Q (p. 61)."}
+  - {entry: ch4, pdf_page: 109, label: "", caption: "Unlabelled: the polygons π(f) and π[ℱ(r/l)] with their translate, and −log k(l) marked on the y-axis (p. 94)."}
+scan_problems:
+  - {pdf_page: 1, problem: "Front cover with the library bookplate; PDF 2 (endpaper) and PDF 3 (grey flyleaf) are also outside the book. PDF 224-226 are back endpapers, a date-due slip and the back cover. None of these is in a segment."}
+  - {pdf_page: 6, problem: "Perforated 'University of Nebraska Library' stamp across the right half of the title page (it shows through on PDF 7), so the text layer is garbled there; the print is legible on the image."}
+  - {pdf_page: 12, problem: "Contents pages 12-14 are low-confidence OCR (mean 51-59) from leader dots; page numbers were read from the images."}
+uncertain:
+  - {pdf_page: 108, what: "The script capital of the ch. IV comparison series: script F or script J; settled false."}
+  - {pdf_page: 4, what: "Front matter i-iv (half-title PDF 4, blank PDF 5, title PDF 6, blank PDF 7) is counted by inference from the preface's v (PDF 8) and the printed vi on PDF 9."}
+  - {pdf_page: 100, what: "The contact sheet shows a white strip along the right edge of this page image; the text looked complete, but it was not checked at full size."}
+summary: "Valiron's Lectures on the General Theory of Integral Functions (Toulouse, Privat, 1923), translated by E. F. Collingwood, with a preface by W. H. Young: 13 entries (preface, a French Avertissement, six chapters, four appendices with Appendix C by R. C. Young, and the bibliography). The scan is clean and complete; printed page n is PDF page n + 15 throughout, with no missing or doubled pages found."

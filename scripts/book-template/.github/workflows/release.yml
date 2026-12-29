@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
       - name: Install the PreTeXt CLI, PreFigure and TeX Live
         run: |
-          pip install "pretext==__PRETEXT_VERSION__" "prefig==0.8.0"
+          pip install "pretext==__PRETEXT_VERSION__" "prefig==__PREFIG_VERSION__"
           prefig init
           # GitHub's machines use Azure's copy of the Ubuntu packages, which now and then sends them
           # at 50 kB/s: an hour for these.  After two minutes, go on from Ubuntu's own server.

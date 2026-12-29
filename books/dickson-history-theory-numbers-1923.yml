@@ -1,0 +1,23 @@
+id: dickson-history-theory-numbers-1923
+type: book
+title: "History of the theory of numbers"
+subtitle: 'Volume III: Quadratic and higher forms'
+authors: [Leonard Eugene Dickson]
+series: Carnegie Institution of Washington Publication No. 256, Vol. III
+published: {year: 1923, place: Washington, publisher: Carnegie Institution of Washington}
+language: en
+subjects: ["11", "01"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1923 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.29.1715+g4a57e7a, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: historyoftheoryo03dickuoft
+    sha256: 06c4897cce31e067f8842227615d1c44aaac7ab37bdb73077fc26ffe2c145391
+    pages: 332
+    note: Gerstein - University of Toronto copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

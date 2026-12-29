@@ -28,7 +28,7 @@ jobs:
       # with MathJax under Node.js, which `prefig init` installs.
       - name: Install the PreTeXt CLI and PreFigure
         run: |
-          pip install "pretext==__PRETEXT_VERSION__" "prefig==0.8.0"
+          pip install "pretext==__PRETEXT_VERSION__" "prefig==__PREFIG_VERSION__"
           prefig init
       - name: Build the web target
         run: pretext build web

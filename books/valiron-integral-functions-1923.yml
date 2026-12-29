@@ -23,6 +23,83 @@ scans:
     note: >-
       University of Nebraska copy, scanned and uploaded for Porism. Printed page n is PDF page n + 15; the roman-numbered
       pages v-xi are PDF pages 8-14. The PDF has no text layer.
-survey: {done: false}
+    quality: {gate: pass}
+survey: {done: true, issue: 2551}
 status: scan-ready
 editions: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Preface"
+    pages: "v-vi"
+    status: wanted
+  - id: avertissement
+    kind: front-matter
+    title: "Avertissement"
+    pages: "vii-viii"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "Preliminary notions"
+    pages: "1-15"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "The function M(r) and the coefficients in the expansion of f(z)"
+    pages: "16-47"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "The zeros of functions of finite order and Borel's theorem"
+    pages: "48-92"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "On the values assumed by an integral function in the neighbourhood of points of maximum modulus"
+    pages: "93-120"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "V"
+    title: "Asymptotic values and paths of determination"
+    pages: "121-146"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "VI"
+    title: "Generalisations of Picard's theorem"
+    pages: "147-175"
+    status: wanted
+  - id: appendix-a
+    kind: appendix
+    number: "A"
+    title: "A note on algebraic functions"
+    pages: "177-181"
+    status: wanted
+  - id: appendix-b
+    kind: appendix
+    number: "B"
+    title: "The genus of a function of integral order"
+    pages: "182-187"
+    status: wanted
+  - id: appendix-c
+    kind: appendix
+    number: "C"
+    title: "On the zeros of functions of integral order and regular growth"
+    pages: "188-195"
+    status: wanted
+  - id: appendix-d
+    kind: appendix
+    number: "D"
+    title: "The inverse function of an integral function f(z)"
+    pages: "196-204"
+    status: wanted
+  - id: bibliography
+    kind: appendix
+    title: "Bibliography"
+    pages: "205-208"
+    status: wanted

@@ -1,0 +1,22 @@
+id: hardy-general-theory-dirichlet-1915
+type: book
+title: "The general theory of Dirichlet's series"
+authors: [G. H. Hardy, Marcel Riesz]
+series: Cambridge Tracts in Mathematics and Mathematical Physics, No. 18
+published: {year: 1915, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["30", "11", "40"]
+identifiers: {oclc: '31125594'}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1915 in the scan (date printed on PDF p. 7; title page on PDF p. 11, its back on PDF p. 12); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.29.1715+g4a57e7a, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: cu31924060184441
+    sha256: 506e09782db969bbe3e2724f3a528df9b59a8bec9437141761ec9612e177cfad
+    pages: 100
+    note: Cornell University Library copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

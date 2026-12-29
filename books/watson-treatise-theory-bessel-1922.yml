@@ -1,0 +1,21 @@
+id: watson-treatise-theory-bessel-1922
+type: book
+title: "A treatise on the theory of Bessel functions"
+authors: [G. N. Watson]
+published: {year: 1922, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["33"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1922 in the scan (date printed on PDF p. 5; title page on PDF p. 5, its back on PDF p. 6); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.29.1715+g4a57e7a, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: treatiseontheory00watsuoft
+    sha256: 8ee85451df698e5a5fb4d5d043f332e47a63b41637d3fa266d7dea038f8980e9
+    pages: 816
+    note: Gerstein - University of Toronto copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

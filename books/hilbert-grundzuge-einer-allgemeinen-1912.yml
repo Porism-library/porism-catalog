@@ -1,0 +1,22 @@
+id: hilbert-grundzuge-einer-allgemeinen-1912
+type: book
+title: "Grundzüge einer allgemeinen Theorie der linearen Integralgleichungen"
+authors: [David Hilbert]
+series: Fortschritte der mathematischen Wissenschaften in Monographien, Heft 3
+published: {year: 1912, place: Leipzig und Berlin, publisher: B. G. Teubner}
+language: de
+subjects: ["45", "47"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1912 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.29.1715+g4a57e7a, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: grundzgeeinera00hilbuoft
+    sha256: 2ac418d6ce116d22a93e39b98ac9114cc4a5557e37113da258dd3eeb498f0c34
+    pages: 320
+    note: Gerstein - University of Toronto copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
