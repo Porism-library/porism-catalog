@@ -1,0 +1,21 @@
+id: lotka-elements-physical-biology-1925
+type: book
+title: "Elements of physical biology"
+authors: [Alfred J. Lotka]
+published: {year: 1925, place: Baltimore, publisher: Williams & Wilkins Company}
+language: en
+subjects: ["92", "34"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1925 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.29.1715+g4a57e7a, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: elementsofphysic017171mbp
+    sha256: 0a390f92e10a5a161c4ae4dcaace125b5b9c4cf20d5df5acb1aa6da67a125362
+    pages: 495
+    note: Indian Institute Of Science copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

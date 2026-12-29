@@ -1,0 +1,21 @@
+id: minkowski-geometrie-zahlen-1910
+type: book
+title: "Geometrie der Zahlen"
+authors: [Hermann Minkowski]
+published: {year: 1910, place: Leipzig und Berlin, publisher: B. G. Teubner}
+language: de
+subjects: ["11", "52"]
+identifiers: {oclc: '3944447'}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1910 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.29.1715+g4a57e7a, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: geometriederzahl00minkrich
+    sha256: e02fe950c09e032f47f39f6ec1b253499586cd8c7da4b41344a4dcf9f4a60c78
+    pages: 278
+    note: University of California Libraries copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
