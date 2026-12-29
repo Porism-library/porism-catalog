@@ -1,6 +1,7 @@
 name: Try a PreTeXt version
 # Builds ten varied books with the version they use now and with a new one, web and PDF, and
-# compares the results (README, "Upgrading PreTeXt").  Changes no book.  On a pull request that
+# compares the results; and beside that builds every book, for new errors, warnings and deprecated
+# markup (README, "Upgrading PreTeXt").  Changes no book.  On a pull request that
 # changes pretext-version.json, the new version is the one it names; on one that changes only
 # this comparison, it is the newest release, as a test.  The report is on the run's page.
 on:
@@ -23,7 +24,12 @@ concurrency:
   group: try-pretext-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  compare:
+  try:
+    name: ${{ matrix.what }}
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [ten books compared, every book checked]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -44,6 +50,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           PREFIG: ${{ inputs.prefig }}
           BOOKS: ${{ inputs.books }}
+          WHAT: ${{ matrix.what }}
         run: |
           pin() { python3 -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
           # On a pull request the checkout is its merge with main, so HEAD^1 is main.
@@ -56,16 +63,17 @@ jobs:
           fi
           echo "Comparing PreTeXt $old and $new, PreFigure $oldfig and $newfig"
           read -r -a books <<< "$BOOKS"
+          [ "$WHAT" = "ten books compared" ] || set_every=1
           export CHROMIUM=$(command -v google-chrome || command -v chromium)
           python3 scripts/try-pretext.py --old "$old" --old-prefig "$oldfig" --new "$new" --new-prefig "$newfig" \
-            --new-xsl scripts --out "$RUNNER_TEMP/try" ${books:+--books "${books[@]}"}
+            --new-xsl scripts --out "$RUNNER_TEMP/try" ${books:+--books "${books[@]}"} ${set_every:+--every}
       - name: Show the report
         if: always()
         run: head -c 900000 "$RUNNER_TEMP/try/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: comparison
+          name: ${{ matrix.what }}
           path: |
             ${{ runner.temp }}/try/report.md
             ${{ runner.temp }}/try/results.json
