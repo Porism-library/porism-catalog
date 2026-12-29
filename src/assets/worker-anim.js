@@ -341,7 +341,7 @@ function draw(t) {
 // --- playback
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let playing = false, last = 0;
-function label() { if (!btn) return; btn.hidden = false; btn.textContent = playing ? 'Pause' : now >= END ? 'Play again' : 'Play'; }
+function label() { window.Theon.mark(cv, playing); if (!btn) return; btn.hidden = false; btn.textContent = playing ? 'Pause' : now >= END ? 'Play again' : 'Play'; }
 function tick(ts) {
   if (!playing) return;
   now = Math.min(END, now + Math.min(0.1, (ts - last) / 1000)); last = ts; draw(now);
@@ -359,11 +359,6 @@ Promise.all([`500 24px ${SERIF}`, `500 21px ${MONO}`].map(f => document.fonts.lo
   build(); draw(now); label();
   new ResizeObserver(() => { build(); draw(now); }).observe(cv);
   if (reduce) return;
-  // Start once in view, but not while the wordmark is playing on the same screen: two at once is distracting.
-  const logo = document.getElementById('porism-logo'), shown = new Map();
-  const start = () => { if (!shown.get(cv) || (logo && 'playing' in logo.dataset && shown.get(logo))) return; seen.disconnect(); if (fresh) { fresh = false; play(); } };
-  const seen = new IntersectionObserver(es => { for (const e of es) shown.set(e.target, e.target === cv ? e.intersectionRatio >= 0.6 : e.isIntersecting); start(); }, {threshold: [0, 0.6]});
-  seen.observe(cv);
-  if (logo) { seen.observe(logo); logo.addEventListener('ended', start); }
+  window.Theon.autoplay(cv, () => { if (fresh) { fresh = false; play(); } });
 });
 })();

@@ -290,7 +290,7 @@ thead th { border-bottom: 2px solid var(--rule); font-weight: 600; }
 .software tbody th { font-weight: 400; width: 13rem; }
 @media (max-width: 40rem) { .software tbody th { width: 8.5rem; overflow-wrap: anywhere; } }
 
-/* Contribute page: the process diagram (src/_includes/process.svg.njk). */
+/* How it works page: the process diagram (src/_includes/process.svg.njk). */
 .process { margin: 1rem 0 2rem; overflow-x: auto; }
 .process-svg { width: 100%; min-width: 40rem; height: auto; display: block; font-family: var(--sans); }
 .process-svg .edges path { fill: none; stroke: var(--muted); stroke-width: 1.6; }
@@ -364,6 +364,7 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .post li { margin: 0.3rem 0; }
 .post .call { width: min(59.5rem, 100vw - 2.5rem); margin: 1.75rem 0; }
 .call canvas { display: block; width: 100%; aspect-ratio: 1600 / 900; border-radius: 8px; background: #221d29; }
-.call-scout canvas { aspect-ratio: 1600 / 640; }
-@media (max-width: 600px) { .call canvas { aspect-ratio: 760 / 1240; } .call-scout canvas { aspect-ratio: 760 / 640; } }
+.call-scout canvas, .call-redraw canvas { aspect-ratio: 1600 / 640; }
+.call-skills canvas { aspect-ratio: 1700 / 640; }
+@media (max-width: 600px) { .call canvas { aspect-ratio: 760 / 1240; } .call-scout canvas, .call-redraw canvas, .call-skills canvas { aspect-ratio: 760 / 640; } }
 .post div.math { overflow-x: auto; overflow-y: hidden; }
