@@ -26,7 +26,7 @@ contents:
     kind: front-matter
     title: "Preface"
     pages: "v"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
@@ -108,15 +108,15 @@ contents:
     kind: appendix
     title: "Index"
     pages: "379-384"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/kellogg-foundations-potential-theory-1929
     html: https://porism-library.org/kellogg-foundations-potential-theory-1929/
     pdf: https://porism-library.org/kellogg-foundations-potential-theory-1929/kellogg-foundations-potential-theory-1929.pdf
     made_with: worker
-    covers: [ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, bibliographical-notes]
+    covers: [preface, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8, ch9, ch10, ch11, ch12, bibliographical-notes, index]
     review:
       tier: ai-reviewed
-      release: "f94902d"
+      release: "f71d7b0"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-28"

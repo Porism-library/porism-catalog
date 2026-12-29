@@ -59,7 +59,7 @@ export function entryElement(entry) {
   if (entry.kind === "part") return "part";
   if (entry.kind === "front-matter") {
     if (GENERATED.test(entry.title.trim())) return null;
-    if (/^introduction$/i.test(entry.title.trim())) return "introduction";
+    // An Introduction too: PreTeXt has no such division in a frontmatter, and stops the build.
     if (/acknowledg/i.test(entry.title)) return "acknowledgement";
     if (/^(foreword)$/i.test(entry.title.trim())) return "foreword";
     return "preface";
@@ -92,7 +92,9 @@ ${authors}    <p>
 // marks and curly apostrophes left in their titles.
 export function placeholders(entry, element) {
   const old = (s) => seededInline(esc(s));
-  return [entry, { ...entry, authors: [] }].flatMap((e) => [placeholder(e, element), placeholder(e, element, old)]);
+  // Before 2026-12-29 a front-matter Introduction was seeded as an <introduction>.
+  const elements = element === "preface" && /^introduction$/i.test(entry.title.trim()) ? [element, "introduction"] : [element];
+  return elements.flatMap((el) => [entry, { ...entry, authors: [] }].flatMap((e) => [placeholder(e, el), placeholder(e, el, old)]));
 }
 
 // The book repository's "Report a problem" form, which every web page links to.
@@ -112,6 +114,15 @@ export function reportFormUrl(org, record) {
 export function levelsFor(chunking, hasParts) {
   const o = hasParts ? 1 : 0;
   return { chunking: (chunking === 1 ? 1 : 2) + o, divisions: 2 + o, blocks: 1 + o, equations: 1 + o, figures: 1 + o };
+}
+
+// PreTeXt numbers every chapter, so an unnumbered Introduction before Chapter I would push each
+// printed number up by one.  Such a book starts at 0 instead: the Introduction is Chapter 0 and
+// Chapter I is 1.  Not in a book with parts, where printed numbers may restart in each part.
+export function firstChapter(record) {
+  const [first, second] = (record.contents || []).filter((e) => entryElement(e) === "chapter");
+  const one = /^(I|1)$/.test(String(second?.number ?? "").trim());
+  return record.type !== "journal-volume" && !hasParts(record) && first && !first.number && one ? 0 : 1;
 }
 
 export function hasParts(record) {
@@ -276,7 +287,7 @@ ${back.length ? `\n        <backmatter>\n${back.join("\n")}\n        </backmatte
         <chunking level="${lv.chunking}"/>
     </common>
     <numbering>
-        <divisions level="${lv.divisions}"/>
+        <divisions level="${lv.divisions}"${firstChapter(record) === 0 ? ` chapter-start="0"` : ""}/>
         <blocks level="${lv.blocks}"/>
         <equations level="${lv.equations}"/>
         <figures level="${lv.figures}" distinct="yes"/>

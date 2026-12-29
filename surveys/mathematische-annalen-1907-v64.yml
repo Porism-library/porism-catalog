@@ -1,0 +1,384 @@
+book_id: mathematische-annalen-1907-v64
+surveyed: '2026-12-27T03:34:27Z'
+made_with:
+  worker: porism-worker 2026.12.26.1608+gc911b79
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.11
+  tokens:
+  minutes: 9.9
+scan:
+  provider: internet-archive
+  provider_id: sim_mathematische-annalen_1907_64
+  file: sim_mathematische-annalen_1907_64.pdf
+  sha256: 1f23deca2cd33a76363a4387a6d7e2eba5a6ac7242cfae08a68f648d11d94bc2
+  bytes: 74363289
+  url: https://archive.org/download/sim_mathematische-annalen_1907_64/sim_mathematische-annalen_1907_64.pdf
+ocr:
+  prose_pages: 579
+  median_prose_confidence: 93.2
+  weak_pages:
+    - 347
+checks:
+  facts:
+    page_numbers_found: 491 of 580
+    page_numbers_not_found:
+      - 1
+      - 2
+      - 3
+      - 6
+      - 22
+      - 23
+      - 25
+      - 27
+      - 28
+      - 42
+      - 43
+      - 62
+      - 63
+      - 66
+      - 75
+      - 77
+      - 79
+      - 81
+      - 91
+      - 94
+      - 97
+      - 101
+      - 105
+      - 107
+      - 110
+      - 111
+      - 113
+      - 117
+      - 120
+      - 135
+      - 140
+      - 144
+      - 145
+      - 146
+      - 160
+      - 164
+      - 165
+      - 170
+      - 173
+      - 201
+    conventions: 4
+    conventions_unsettled: 1
+    html_chunking: 1
+    section_list: titled
+    entries: 37
+    figures: 30
+    uncertain: 5
+  warnings:
+    - 'contents[9] (preisaufgabe-1907): an article with no authors'
+pdf_pages: 581
+title_page: 1
+contents_pages: [3, 4]
+page_map:            # PDF 581 is a blank leaf after p. 576 and belongs to no segment
+  - {pdf_first: 1, pdf_last: 4, printed_first: "I", style: roman}
+  - {pdf_first: 5, pdf_last: 580, printed_first: "1", style: arabic}
+contents:
+  - id: inhalt
+    kind: front-matter
+    title: "Inhalt des vierundsechzigsten Bandes"
+    pages: "III-IV"
+    pdf_pages: "3-4"
+    note: "Alphabetical list of authors (In alphabetischer Ordnung). Only IV is printed; I-III (title page, its back, first contents page) carry no number but are implied by IV."
+  - id: perron-1907
+    kind: article
+    title: "Grundlagen für eine Theorie des Jacobischen Kettenbruchalgorithmus"
+    authors: ["Oskar Perron"]
+    pages: "1-76"
+    pdf_pages: "5-80"
+    note: "Own Inhalt on p. 1; three Abschnitte (I-III) with § 1-§ 20 numbered straight through the article. A short Berichtigung (to p. 64) ends p. 76."
+  - id: hardy-1907
+    kind: article
+    title: "Some theorems concerning infinite series"
+    authors: ["G. H. Hardy"]
+    pages: "77-94"
+    pdf_pages: "81-98"
+    note: "In English; numbered paragraphs 1., 2., ..."
+  - id: caratheodory-1907
+    kind: article
+    title: "Über den Variabilitätsbereich der Koeffizienten von Potenzreihen, die gegebene Werte nicht annehmen"
+    authors: ["C. Carathéodory"]
+    pages: "95-115"
+    pdf_pages: "99-119"
+  - id: faber-1907
+    kind: article
+    title: "Über polynomische Entwicklungen II"
+    authors: ["Georg Faber"]
+    pages: "116-135"
+    pdf_pages: "120-139"
+  - id: prasad-1907
+    kind: article
+    title: "Über eine Klasse von nichtanalytischen Flächen konstanter positiver Gaußscher Krümmung"
+    authors: ["G. Prasad"]
+    pages: "136-141"
+    pdf_pages: "140-145"
+  - id: muller-1907
+    kind: article
+    title: "Über die Anziehung eines homogenen Ellipsoids"
+    authors: ["J. O. Müller"]
+    pages: "142-149"
+    pdf_pages: "146-153"
+  - id: whittemore-1907
+    kind: article
+    title: "A Note on the Problem of Three Bodies"
+    authors: ["J. K. Whittemore"]
+    pages: "150-155"
+    pdf_pages: "154-159"
+    note: "In English."
+  - id: rethy-1907
+    kind: article
+    title: "Bemerkungen zur Note des Herrn Philip E. B. Jourdain über das Prinzip der kleinsten Aktion"
+    authors: ["Moritz Réthy"]
+    pages: "156-159"
+    pdf_pages: "160-163"
+  - id: preisaufgabe-1907
+    kind: article
+    title: "Preisaufgabe der Fürstlich Jablonowskischen Gesellschaft für das Jahr 1910"
+    authors:
+      - "Fürstlich Jablonowskische Gesellschaft"
+    pages: "160"
+    pdf_pages: "164"
+    note: "Prize announcement, one page, unsigned; the society is credited as author."
+  - id: schmidt-1907
+    kind: article
+    title: "Zur Theorie der linearen und nicht linearen Integralgleichungen. Zweite Abhandlung: Auflösung der allgemeinen linearen Integralgleichung"
+    authors: ["Erhard Schmidt"]
+    pages: "161-174"
+    pdf_pages: "165-178"
+  - id: klein-1907
+    kind: article
+    title: "Bemerkungen zur Theorie der linearen Differentialgleichungen zweiter Ordnung"
+    authors: ["F. Klein"]
+    pages: "175-196"
+    pdf_pages: "179-200"
+    note: "Subtitle in parentheses under the title (a summary of his lectures). Sections numbered I.-VII. with titles, paragraphs numbered 1., 2., ... within them. 14 figures."
+  - id: meyer-1907
+    kind: article
+    title: "Über die Kongruenzaxiome der Geometrie"
+    authors: ["Eugen Meyer"]
+    pages: "197-206"
+    pdf_pages: "201-210"
+  - id: meyer-1907-2
+    kind: article
+    title: "Flächeninhalts- und Volumengleichheit vom projektiven Standpunkte"
+    authors: ["Eugen Meyer"]
+    pages: "207-230"
+    pdf_pages: "211-234"
+    note: "Own Inhaltsübersicht on p. 207."
+  - id: mollerup-1907
+    kind: article
+    title: "Die Definition des Mengenbegriffs"
+    authors: ["Johannes Mollerup"]
+    pages: "231-238"
+    pdf_pages: "235-242"
+  - id: frank-1907
+    kind: article
+    title: "Über einen Satz von Routh und ein damit zusammenhängendes Problem der Variationsrechnung"
+    authors: ["Philipp Frank"]
+    pages: "239-247"
+    pdf_pages: "243-251"
+  - id: perron-1907-2
+    kind: article
+    title: "Zur Theorie der Matrices"
+    authors: ["Oskar Perron"]
+    pages: "248-263"
+    pdf_pages: "252-267"
+  - id: loewy-1907
+    kind: article
+    title: "Über die Gruppen linearer homogener Substitutionen vom Typus einer endlichen Gruppe"
+    authors: ["Alfred Loewy"]
+    pages: "264-272"
+    pdf_pages: "268-276"
+  - id: fejer-1907
+    kind: article
+    title: "Über die Fouriersche Reihe"
+    authors: ["Leopold Fejér"]
+    pages: "273-288"
+    pdf_pages: "277-292"
+    note: "Own Inhalt on p. 274; two Teile."
+  - id: brill-1907
+    kind: article
+    title: "Über algebraische Raumkurven"
+    authors: ["A. Brill"]
+    pages: "289-324"
+    pdf_pages: "293-328"
+    note: "Numbered articles 1.-12., cited as 'Art. 5'."
+  - id: bauer-1907
+    kind: article
+    title: "Ganzzahlige Gleichungen ohne Affekt"
+    authors: ["Michael Bauer"]
+    pages: "325-327"
+    pdf_pages: "329-331"
+    note: "Subtitle in parentheses: '(Aus einem Briefe an Herrn Hilbert.)'."
+  - id: junker-1907
+    kind: article
+    title: "Die Differentialgleichungen der Invarianten und Semiinvarianten einer binären (ternären) Form"
+    authors: ["F. Junker"]
+    pages: "328-343"
+    pdf_pages: "332-347"
+  - id: miller-1907
+    kind: article
+    title: "The groups which contain less than six cyclic subgroups of the same order"
+    authors: ["G. A. Miller"]
+    pages: "344-356"
+    pdf_pages: "348-360"
+    note: "In English."
+  - id: taber-1907
+    kind: article
+    title: "Criteria for the irreducibility of groups of linear homogeneous transformations"
+    authors: ["Henry Taber"]
+    pages: "357-369"
+    pdf_pages: "361-373"
+    note: "In English."
+  - id: bolza-1907
+    kind: article
+    title: "Die Lagrangesche Multiplikatorenregel in der Variationsrechnung für den Fall von gemischten Bedingungen und die zugehörigen Grenzgleichungen bei variabeln Endpunkten"
+    authors: ["Oskar Bolza"]
+    pages: "370-387"
+    pdf_pages: "374-391"
+    note: "Ends in the upper half of p. 387 (Chicago, 17. Dezember 1906); the lower half holds the next entry."
+  - id: bolza-1907-2
+    kind: article
+    title: "Berichtigung zu meinem Aufsatz: „O. Bolza, Ein Satz über eindeutige Abbildung und seine Anwendung in der Variationsrechnung“, Bd. 63, Seite 246 ff."
+    authors: ["Oskar Bolza"]
+    pages: "387"
+    pdf_pages: "391"
+    note: "A few lines of corrections in the lower half of p. 387, below the end of bolza-1907. The contents lists it as 'Berichtigung zu Math. Ann. Bd. 63, S. 246 ff.'"
+  - id: myller-lebedeff-1907
+    kind: article
+    title: "Die Theorie der Integralgleichungen in Anwendung auf einige Reihenentwicklungen"
+    authors: ["Wera Myller-Lebedeff"]
+    pages: "388-416"
+    pdf_pages: "392-420"
+    note: "Divided into Erstes, Zweites, Drittes Kapitel, with § 1-§ 17 numbered straight through. Heading gives the author as 'in St. Petersburg'; the volume contents says 'in Bukarest'."
+  - id: bernstein-1907
+    kind: article
+    title: "Über das Gaußsche Fehlergesetz"
+    authors: ["Felix Bernstein"]
+    pages: "417-448"
+    pdf_pages: "421-452"
+    note: "Teil I-III with numbered sections; its own Inhaltsverzeichnis on its last page, p. 448. Heading gives the author as 'in Halle a. S.'; the volume contents says 'in Göttingen'."
+  - id: hjelmslev-1907
+    kind: article
+    title: "Neue Begründung der ebenen Geometrie"
+    authors: ["J. Hjelmslev"]
+    pages: "449-474"
+    pdf_pages: "453-478"
+    note: "7 figures; theorems numbered 'Satz 1' ... straight through."
+  - id: jacobsthal-1907
+    kind: article
+    title: "Vertauschbarkeit transfiniter Ordnungszahlen"
+    authors: ["Ernst Jacobsthal"]
+    pages: "475-488"
+    pdf_pages: "479-492"
+  - id: busche-1907
+    kind: article
+    title: "Über das Möbiussche Netz"
+    authors: ["E. Busche"]
+    pages: "489-494"
+    pdf_pages: "493-498"
+    note: "Sections numbered I., II., III."
+  - id: losehand-1907
+    kind: article
+    title: "Über Kurven 12. und 10. Ordnung, die in der Enveloppentheorie auftreten"
+    authors: ["O. Losehand"]
+    pages: "495-511"
+    pdf_pages: "499-515"
+  - id: loria-1907
+    kind: article
+    title: "Sopra certi inviluppi di cerchi"
+    authors: ["Gino Loria"]
+    pages: "512-516"
+    pdf_pages: "516-520"
+    note: "In Italian; subtitle '(Da una lettera al Prof. Paul Stäckel)'."
+  - id: hurwitz-1907
+    kind: article
+    title: "Über die Nullstellen der hypergeometrischen Funktion"
+    authors: ["A. Hurwitz"]
+    pages: "517-560"
+    pdf_pages: "521-564"
+  - id: fleck-1907
+    kind: article
+    title: "Über die Darstellung ganzer Zahlen als Summen von sechsten Potenzen ganzer Zahlen"
+    authors: ["Albert Fleck"]
+    pages: "561-566"
+    pdf_pages: "565-570"
+  - id: fleck-1907-2
+    kind: article
+    title: "Über die Darstellung gewisser ganzer rationalzahliger definiter Funktionen als Summen von vierten resp. sechsten Potenzen ganzer rationalzahliger Funktionen"
+    authors: ["Albert Fleck"]
+    pages: "567-572"
+    pdf_pages: "571-576"
+  - id: bauer-1907-2
+    kind: article
+    title: "Über die außerwesentlichen Diskriminantenteiler einer Gattung"
+    authors: ["Michael Bauer"]
+    pages: "573-576"
+    pdf_pages: "577-580"
+notation:
+  - "A journal volume of 34 independent articles (plus a one-page prize notice and a short Berichtigung). Each article numbers its own sections; there is no numbering across the volume."
+  - "Sections are mostly '§ 1', '§ 2', ... with a bold title under the number, restarting in each article (Perron, Schmidt, Meyer, Loewy, Fejér, Junker, Miller, Myller-Lebedeff, Hurwitz). Others use bare numbers '1.', '2.' (Hardy, Brill: cited 'Art. 5'; Bernstein), Roman numerals with titles (Klein I.-VII., Busche I.-III., Losehand I.-IV.), or higher divisions 'I. Abschnitt' (Perron), 'Teil I' (Fejér, Bernstein), 'Erstes Kapitel' (Myller-Lebedeff)."
+  - "Equations are numbered (1), (2), ... at the left margin, restarting in each article; variants such as (1'), (13a), (17*), and Greek letters (α), (β) in Perron § 1, occur. Cited in the text as '(30)' or 'Formel (30)'."
+  - "Theorems are 'Satz I', 'Satz II' (Perron, Roman) or 'Satz 1', 'Satz 2' (Hjelmslev), 'Hilfssatz 1' (Bernstein), 'Theorem 1' (Hardy, Taber), 'Lemma A' (Hardy); statements set in italic."
+  - "Footnotes are marked *), **), ***) and restart on each page; references are in the style 'Math. Ann. Bd. 63, S. 246' or 'Math. Annalen, Bd. 58, pp. 51-69' (English articles)."
+  - "The text face is a Roman serif with italic for mathematics; letter-spaced (gesperrt) words for emphasis and author names in small caps in headings and running heads."
+  - "Inequality signs are the double-barred forms ≧ and ≦ (\\geqq, \\leqq), e.g. Perron PDF 8; keep them, do not normalise to ≥ ≤."
+  - "Fraktur capitals are used for groups and special sets: Loewy writes groups as 𝔊, 𝔊_{11}, 𝔊^* (PDF 271); Carathéodory appears to write the convex body as Fraktur K (seen only on contact sheets, PDF 100 onward; check on the page); transcribe as \\mathfrak{G}, \\mathfrak{K}."
+  - "Perron writes the superscript family a_i^{(ν)}, α_i^{(ν)} with ν in parentheses; ϱ is the looped rho (\\varrho), e.g. f(ϱ) PDF 63."
+  - "Determinants and matrices are printed as arrays between vertical bars; Riemann P-symbols with large parentheses in Hurwitz (PDF 522 onward)."
+  - "Language: German in 1907 spelling (daß, läßt, Funktion, variabeln, Integralgleichung), with English articles (Hardy, Whittemore, Miller, Taber) and one in Italian (Loria). Keep spellings as printed."
+conventions:
+  - {glyphs: "a / α", rule: "italic a has a closed bowl and an upright stroke on the right ending in a small tail; α is a rounder open loop whose right side ends in two short tips, with no stem; in Perron both stand side by side in a_n^{(ν)} and α_n^{(ν)}", latex: 'a, \alpha', reference_pdf_pages: [8, 63], settled: true, crops: [{pdf_page: 8, box: [140, 1006, 126, 40], shows: 'a_n^{(\nu)} = a_1^{(\nu)}'}, {pdf_page: 8, box: [424, 1006, 92, 40], shows: '\alpha_n^{(\nu)} > \alpha_1^{(\nu)}'}]}
+  - {glyphs: "v / ν", rule: "ν (Perron's index, defined in 'für ν = 1, 2, 3, ...') has a curved left arm and pointed base. No Latin italic v was found close enough to compare at this resolution", latex: 'v, \nu', reference_pdf_pages: [8], settled: false, crops: [{pdf_page: 8, box: [600, 950, 160, 32], shows: '(\text{für } \nu = 1, 2, 3, \cdots)'}]}
+  - {glyphs: "≧ / ≥", rule: "the book sets the double-barred greater/less-or-equal sign throughout; write \\geqq and \\leqq", latex: '\geqq, \leqq', reference_pdf_pages: [8], settled: true, crops: [{pdf_page: 8, box: [196, 950, 132, 32], shows: 'a_n^{(\nu)} \geqq 1,\ a_n^{(\nu)} \geqq a_1^{(\nu)}'}]}
+  - {glyphs: "Fraktur G", rule: "Loewy's groups are a Fraktur capital G, with subscripts and asterisks; never a Roman G or 𝒢", latex: '\mathfrak{G}', reference_pdf_pages: [271], settled: true, crops: [{pdf_page: 271, box: [355, 366, 126, 32], shows: '\mathfrak{G}^* = A\mathfrak{G}A^{-1}'}]}
+html_chunking: {level: 1, section_list: titled, reason: "journal volume: one page per article"}
+figures:
+  - {entry: caratheodory-1907, pdf_page: 102, label: "Fig. 1", caption: "circle with points, tangent construction (no caption beyond label)"}
+  - {entry: caratheodory-1907, pdf_page: 103, label: "Fig. 2", caption: "triangle with interior point"}
+  - {entry: klein-1907, pdf_page: 181, label: "Fig. 1", caption: "shaded circular-arc quadrilateral"}
+  - {entry: klein-1907, pdf_page: 184, label: "Fig. 2", caption: "shaded circular-arc quadrilateral"}
+  - {entry: klein-1907, pdf_page: 184, label: "Fig. 3", caption: "chain of circles on an axis"}
+  - {entry: klein-1907, pdf_page: 185, label: "Fig. 4", caption: "shaded circular-arc quadrilateral"}
+  - {entry: klein-1907, pdf_page: 186, label: "Fig. 5", caption: "interval on an axis with points a, b, c"}
+  - {entry: klein-1907, pdf_page: 187, label: "Fig. 6", caption: "graph of a curve with asymptotes"}
+  - {entry: klein-1907, pdf_page: 188, label: "Fig. 7", caption: "shaded half-strip"}
+  - {entry: klein-1907, pdf_page: 188, label: "Fig. 8", caption: "shaded strip"}
+  - {entry: klein-1907, pdf_page: 189, label: "Fig. 9", caption: "half-plane with circular arcs"}
+  - {entry: klein-1907, pdf_page: 189, label: "Fig. 10", caption: "shaded annular region"}
+  - {entry: klein-1907, pdf_page: 190, label: "Fig. 11", caption: "half-plane with circular arcs"}
+  - {entry: klein-1907, pdf_page: 190, label: "Fig. 12", caption: "pair of overlapping circles, shaded"}
+  - {entry: klein-1907, pdf_page: 192, label: "Fig. 13", caption: "circle with labelled points"}
+  - {entry: klein-1907, pdf_page: 195, label: "Fig. 14", caption: "circle with labelled points around it"}
+  - {entry: meyer-1907, pdf_page: 205, label: "Fig. 1", caption: "conic with lines and labelled points"}
+  - {entry: meyer-1907, pdf_page: 207, label: "Fig. 2", caption: "projective configuration of lines"}
+  - {entry: meyer-1907-2, pdf_page: 218, label: "Fig.", caption: "ellipse/hyperbola with shaded triangle"}
+  - {entry: hjelmslev-1907, pdf_page: 454, label: "Fig. 1", caption: "lines reflected in points, dotted construction"}
+  - {entry: hjelmslev-1907, pdf_page: 462, label: "Fig. 2", caption: "quadrilateral construction"}
+  - {entry: hjelmslev-1907, pdf_page: 463, label: "Fig. 3", caption: "triangle construction"}
+  - {entry: hjelmslev-1907, pdf_page: 465, label: "Fig. 4", caption: "Pascal configuration"}
+  - {entry: hjelmslev-1907, pdf_page: 467, label: "Fig. 5", caption: "Pascal configuration with points P, Q, R"}
+  - {entry: hjelmslev-1907, pdf_page: 468, label: "Fig. 6", caption: "angle with lines"}
+  - {entry: hjelmslev-1907, pdf_page: 472, label: "Fig. 7", caption: "triangle with interior lines"}
+  - {entry: busche-1907, pdf_page: 495, label: "Fig. 1", caption: "lattice of points with lines (Möbius net)"}
+  - {entry: losehand-1907, pdf_page: 512, label: "Fig. 1", caption: "family of curves with cusps"}
+  - {entry: losehand-1907, pdf_page: 513, label: "Fig. 2", caption: "envelope curves with labelled branches"}
+  - {entry: hurwitz-1907, pdf_page: 542, label: "Fig. 1", caption: "closed curve around a region B with marked points"}
+scan_problems:
+  - {pdf_page: 581, problem: "blank leaf after p. 576, outside the page map"}
+  - {pdf_page: 3, problem: "library accession number written in ink at the foot of the contents page; the title page has a library number in pencil"}
+  - {pdf_page: 5, problem: "large library accession stamp '177848' at the foot of p. 1 (Perron), below the signature line; not part of the text"}
+uncertain:
+  - {pdf_page: 184, what: "figure numbers on Klein's pages 184-195 were read from contact sheets; the assignment of Fig. 2-14 to pages is inferred from the count (14) and order, not read label by label"}
+  - {pdf_page: 218, what: "label of Meyer's single figure in the second article not read (probably 'Fig. 1' or unnumbered)"}
+  - {pdf_page: 102, what: "figure captions are descriptions from the contact sheets, not printed captions; the printed captions seem to be just 'Fig. N'"}
+  - {pdf_page: 421, what: "Bernstein's affiliation differs between heading (Halle a. S.) and contents (Göttingen)"}
+  - {pdf_page: 8, what: "v / ν not compared on one page; a reviewer should check an article that uses both"}
+summary: "Mathematische Annalen, Band 64 (Leipzig: Teubner, 1907): title page, two-page alphabetical contents, and pp. 1-576 holding 34 articles, a short Berichtigung by Bolza and a one-page prize notice (37 entries with the contents). The scan is complete and in order (PDF page = printed page + 4 throughout); 30 text figures in 8 articles, matching the title page's 'Mit 30 Figuren im Text'."

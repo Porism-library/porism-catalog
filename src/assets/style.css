@@ -97,10 +97,19 @@ main { padding-bottom: 3rem; }
 .hero h1 { font-size: 2.5rem; margin-top: 2rem; }
 /* Animated wordmark (assets/logo.js). Without scripts the plain heading shows. */
 .hero h1.logo { margin: 1.5rem 0 0.75rem; line-height: 1; }
-.logo canvas { display: none; width: min(100%, 30rem); aspect-ratio: 3.2 / 1; }
+.logo canvas { display: none; width: min(100%, 46rem); aspect-ratio: 3.2 / 1; }
 .logo.logo-on canvas { display: block; margin-left: -1.2rem; }
 @media (max-width: 600px) { .logo.logo-on canvas { margin-left: -0.4rem; } }
 .logo.logo-on .logo-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Theon waves from the right: beside everything above the search box, or beside the wordmark alone on a phone. */
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 2rem; align-items: start; }
+.hero-top > .cta { margin-top: 0; }
+.mascot { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: clamp(11rem, 20vw, 15.5rem); height: auto; margin-top: 1.25rem; }
+@media (max-width: 48rem) {
+  .hero-top { column-gap: 0.5rem; }
+  .hero-top > .lede, .hero-top > .cta { grid-column: 1 / -1; }
+  .mascot { grid-row: 1; width: clamp(4rem, 19vw, 7rem); margin-top: 1rem; }
+}
 .lede { font-size: 1.15rem; max-width: 46rem; }
 .search-box { margin: 1.25rem 0 0.5rem; }
 
@@ -281,7 +290,7 @@ thead th { border-bottom: 2px solid var(--rule); font-weight: 600; }
 .software tbody th { font-weight: 400; width: 13rem; }
 @media (max-width: 40rem) { .software tbody th { width: 8.5rem; overflow-wrap: anywhere; } }
 
-/* Contribute page: the process diagram (src/_includes/process.svg.njk). */
+/* How it works page: the process diagram (src/_includes/process.svg.njk). */
 .process { margin: 1rem 0 2rem; overflow-x: auto; }
 .process-svg { width: 100%; min-width: 40rem; height: auto; display: block; font-family: var(--sans); }
 .process-svg .edges path { fill: none; stroke: var(--muted); stroke-width: 1.6; }
@@ -353,6 +362,11 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .post img { max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; }
 .post blockquote { margin: 1.25rem 0; padding: 0.1rem 0 0.1rem 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
 .post li { margin: 0.3rem 0; }
+.post .call { width: min(59.5rem, 100vw - 2.5rem); margin: 1.75rem 0; }
+.call canvas { display: block; width: 100%; aspect-ratio: 1600 / 900; border-radius: 8px; background: #221d29; }
+.call-scout canvas, .call-redraw canvas { aspect-ratio: 1600 / 640; }
+.call-skills canvas { aspect-ratio: 1700 / 640; }
+@media (max-width: 600px) { .call canvas { aspect-ratio: 760 / 1240; } .call-scout canvas, .call-redraw canvas, .call-skills canvas { aspect-ratio: 760 / 640; } }
 .post div.math { overflow-x: auto; overflow-y: hidden; }
 .to-decide { margin: 1.25rem 0; padding: 0.1rem 1rem; color: var(--warn); background: var(--warn-bg); border: 1px dashed var(--warn); border-radius: 6px; }
 .to-decide a { color: inherit; }

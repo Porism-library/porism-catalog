@@ -24,6 +24,7 @@
           <li><a href="{{ '/browse/' | url }}"{% if page.url == '/browse/' %} aria-current="page"{% endif %}>Browse</a></li>
           <li><a href="{{ '/search/' | url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>Search</a></li>
           <li><a href="{{ '/wanted/' | url }}"{% if page.url == '/wanted/' %} aria-current="page"{% endif %}>Wanted</a></li>
+          <li><a href="{{ '/how-it-works/' | url }}"{% if page.url == '/how-it-works/' %} aria-current="page"{% endif %}>How it works</a></li>
           <li><a href="{{ '/contribute/' | url }}"{% if page.url == '/contribute/' %} aria-current="page"{% endif %}>Contribute</a></li>
           {% if collections.docs.length %}<li><a href="{{ '/docs/' | url }}"{% if page.url == '/docs/' %} aria-current="page"{% endif %}>Docs</a></li>{% endif %}
           {% if collections.posts.length %}<li><a href="{{ '/blog/' | url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a></li>{% endif %}

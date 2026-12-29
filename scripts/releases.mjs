@@ -8,7 +8,7 @@
 // made with a workflow's own token would not start release.yml.
 import { gh, ghAll, repoFiles } from "./github.mjs";
 import { workerEdition } from "./figures.mjs";
-import { onlyLinksDiffer } from "./links.mjs";
+import { wordsUnchanged } from "./links.mjs";
 import { blobSha } from "./template.mjs";
 
 const missing = (e) => String(e.message).includes(": 404 ");
@@ -44,7 +44,8 @@ export function changedEntries(record, before, now) {
 const RAW = "https://raw.githubusercontent.com";
 
 // { path: sha } of now, with the reviewed version's sha put back for each entry file whose only
-// change since is links between entries (scripts/link-references.mjs): the reviewed words stand.
+// change since is links between entries (scripts/link-references.mjs) or words marked as a <term>
+// or an <em>: the reviewed words stand.
 // Read from the public raw files, which do not count against the App's hourly limit.  A file
 // that cannot be read, or is not the version the list names, counts as changed.
 export async function withoutLinkEdits(repo, tag, before, now, token) {
@@ -61,7 +62,7 @@ export async function withoutLinkEdits(repo, tag, before, now, token) {
   for (const f of files) {
     try {
       const [a, b] = await Promise.all([read(tag, f, before[f]), read(sha, f, now[f])]);
-      if (a !== null && b !== null && onlyLinksDiffer(a, b)) out[f] = before[f];
+      if (a !== null && b !== null && wordsUnchanged(a, b)) out[f] = before[f];
     } catch { /* counts as changed */ }
   }
   return out;

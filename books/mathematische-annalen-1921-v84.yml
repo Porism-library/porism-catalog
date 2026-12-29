@@ -37,155 +37,155 @@ contents:
     authors:
       - "Emil Hilb"
     pages: "16-30"
-    status: wanted
+    status: listed
   - id: perron-1921-2
     kind: article
     title: "Lineare Differentialgleichungen unendlich hoher Ordnung mit ganzen rationalen Koeffizienten"
     authors:
       - "Oskar Perron"
     pages: "31-42"
-    status: wanted
+    status: listed
   - id: hilb-1921-2
     kind: article
     title: "Lineare Differentialgleichungen unendlich hoher Ordnung mit ganzen rationalen Koeffizienten (3. Mitteilung)"
     authors:
       - "Emil Hilb"
     pages: "43-52"
-    status: wanted
+    status: listed
   - id: van-der-corput-1921
     kind: article
     title: "Zahlentheoretische Abschätzungen"
     authors:
       - "J. G. van der Corput"
     pages: "53-79"
-    status: wanted
+    status: listed
   - id: siegel-1921
     kind: article
     title: "Über Näherungswerte algebraischer Zahlen"
     authors:
       - "Carl Siegel"
     pages: "80-99"
-    status: wanted
+    status: listed
   - id: tschakaloff-1921
     kind: article
     title: 'Arithmetische Eigenschaften der unendlichen Reihe $\sum_{\nu=0}^{\infty} x^{\nu} a^{-\frac{\nu(\nu-1)}{2}}$ (2. Abhandlung)'
     authors:
       - "Ljubomir Tschakaloff"
     pages: "100-114"
-    status: wanted
+    status: listed
   - id: razmadze-1921
     kind: article
     title: "Über das Fundamentallemma der Variationsrechnung"
     authors:
       - "A. Razmadzé"
     pages: "115-116"
-    status: wanted
+    status: listed
   - id: neder-1921
     kind: article
     title: "Zur Theorie der trigonometrischen Reihen"
     authors:
       - "Ludwig Neder"
     pages: "117-136"
-    status: wanted
+    status: listed
   - id: schauffler-1921
     kind: article
     title: "Über wiederholbare Funktionen"
     authors:
       - "Rudolf Schauffler"
     pages: "137-142"
-    status: wanted
+    status: listed
   - id: poschl-1921
     kind: article
     title: "Ebene Bipotentiale, die nur von einer Veränderlichen abhängen"
     authors:
       - "Theodor Pöschl"
     pages: "143-148"
-    status: wanted
+    status: listed
   - id: polya-1921
     kind: article
     title: "Über eine Aufgabe der Wahrscheinlichkeitsrechnung betreffend die Irrfahrt im Straßennetz"
     authors:
       - "Georg Pólya"
     pages: "149-160"
-    status: wanted
+    status: listed
   - id: jung-1921
     kind: article
     title: "Singuläre Punkte ebener algebraischer Kurven"
     authors:
       - "Heinrich W. E. Jung"
     pages: "161-201"
-    status: wanted
+    status: listed
   - id: baule-1921
     kind: article
     title: "Über Kreise und Kugeln im Riemannschen Raum. II"
     authors:
       - "B. Baule"
     pages: "202-215"
-    status: wanted
+    status: listed
   - id: bonnesen-1921
     kind: article
     title: "Über eine Verschärfung der isoperimetrischen Ungleichheit des Kreises in der Ebene und auf der Kugeloberfläche nebst einer Anwendung auf eine Minkowskische Ungleichheit für konvexe Körper"
     authors:
       - "T. Bonnesen"
     pages: "216-227"
-    status: wanted
+    status: listed
   - id: muhlendyck-1921
     kind: article
     title: "Über eine Beziehung zwischen dreidimensionalen Somenmannigfaltigkeiten und Vektorfeldern"
     authors:
       - "O. Mühlendyck"
     pages: "228-231"
-    status: wanted
+    status: listed
   - id: szego-1921
     kind: article
     title: "Über die Randwerte einer analytischen Funktion"
     authors:
       - "G. Szegö"
     pages: "232-244"
-    status: wanted
+    status: listed
   - id: doetsch-1921
     kind: article
     title: "Über die Summabilität von Potenzreihen auf dem Rande des Borelschen Summabilitätspolygons"
     authors:
       - "Gustav Doetsch"
     pages: "245-251"
-    status: wanted
+    status: listed
   - id: alexandrow-1921
     kind: article
     title: "Über die Ausdehnung eines Lemmas von Fejér auf die einfach unbestimmten Integrale"
     authors:
       - "W. Alexandrow"
     pages: "252-257"
-    status: wanted
+    status: listed
   - id: bessel-hagen-1921
     kind: article
     title: "Über die Erhaltungssätze der Elektrodynamik"
     authors:
       - "Erich Bessel-Hagen"
     pages: "258-276"
-    status: wanted
+    status: listed
   - id: kneser-1921
     kind: article
     title: "Untersuchungen zur Quantentheorie"
     authors:
       - "Hellmuth Kneser"
     pages: "277-302"
-    status: wanted
+    status: listed
   - id: schmeidler-1921
     kind: article
     title: "Über die Singularitäten algebraischer Gebilde (Zweite Abhandlung)"
     authors:
       - "Werner Schmeidler"
     pages: "303-320"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/mathematische-annalen-1921-v84
     html: https://porism-library.org/mathematische-annalen-1921-v84/
     pdf: https://porism-library.org/mathematische-annalen-1921-v84/mathematische-annalen-1921-v84.pdf
     made_with: worker
-    covers: [perron-1921]
+    covers: [perron-1921, hilb-1921, perron-1921-2, hilb-1921-2, van-der-corput-1921, siegel-1921, tschakaloff-1921, razmadze-1921, neder-1921, schauffler-1921, poschl-1921, polya-1921, jung-1921, baule-1921, bonnesen-1921, muhlendyck-1921, szego-1921, doetsch-1921, alexandrow-1921, bessel-hagen-1921, kneser-1921, schmeidler-1921]
     review:
       tier: ai-reviewed
-      release: "0d95199"
+      release: "c3b86ee"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-27"
+      date: "2026-12-29"

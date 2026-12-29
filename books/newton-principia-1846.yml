@@ -17,10 +17,253 @@ rights:
 scans:
   - provider: internet-archive
     provider_id: newtonspmathema00newtrich
+    sha256: 07ff23e18f431ec812a6c954ce57c3ec1e92dbc2ea01e16f228eb22ba97de370
+    pages: 594
+    quality: {gate: pass}
 request:
   issue: 1626
-survey:
-  done: false
+survey: {done: true, issue: 2437}
 status: scan-ready
-contents: []
+contents:
+  - id: dedication
+    kind: front-matter
+    title: "Dedication"
+    pages: "iii-iv"
+    status: wanted
+  - id: introduction
+    kind: front-matter
+    title: "Introduction to the American edition"
+    pages: "v-vii"
+    status: wanted
+  - id: life
+    kind: front-matter
+    title: "Life of Sir Isaac Newton"
+    pages: "9-61"
+    status: wanted
+  - id: preface
+    kind: front-matter
+    title: "The author's preface"
+    pages: "lxvii-lxix"
+    status: wanted
+  - id: part-1
+    kind: part
+    number: "I"
+    title: "Book I. Of the motion of bodies"
+    pages: "lxxi"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    title: "Definitions"
+    pages: "73-82"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    title: "Axioms, or laws of motion"
+    pages: "83-94"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "I"
+    title: "Of the method of first and last ratios of quantities, by the help whereof we demonstrate the propositions that follow"
+    pages: "95-103"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "II"
+    title: "Of the invention of centripetal forces"
+    pages: "103-116"
+    status: wanted
+  - id: ch5
+    kind: chapter
+    number: "III"
+    title: "Of the motion of bodies in eccentric conic sections"
+    pages: "116-125"
+    status: wanted
+  - id: ch6
+    kind: chapter
+    number: "IV"
+    title: "Of the finding of elliptic, parabolic, and hyperbolic orbits, from the focus given"
+    pages: "125-131"
+    status: wanted
+  - id: ch7
+    kind: chapter
+    number: "V"
+    title: "How the orbits are to be found when neither focus is given"
+    pages: "131-153"
+    status: wanted
+  - id: ch8
+    kind: chapter
+    number: "VI"
+    title: "How the motions are to be found in given orbits"
+    pages: "153-159"
+    status: wanted
+  - id: ch9
+    kind: chapter
+    number: "VII"
+    title: "Concerning the rectilinear ascent and descent of bodies"
+    pages: "159-167"
+    status: wanted
+  - id: ch10
+    kind: chapter
+    number: "VIII"
+    title: "Of the invention of orbits wherein bodies will revolve, being acted upon by any sort of centripetal force"
+    pages: "168-172"
+    status: wanted
+  - id: ch11
+    kind: chapter
+    number: "IX"
+    title: "Of the motion of bodies in moveable orbits; and of the motion of the apsides"
+    pages: "172-182"
+    status: wanted
+  - id: ch12
+    kind: chapter
+    number: "X"
+    title: "Of the motion of bodies in given superficies; and of the reciprocal motion of funependulous bodies"
+    pages: "182-194"
+    status: wanted
+  - id: ch13
+    kind: chapter
+    number: "XI"
+    title: "Of the motions of bodies tending to each other with centripetal forces"
+    pages: "194-218"
+    status: wanted
+  - id: ch14
+    kind: chapter
+    number: "XII"
+    title: "Of the attractive forces of spherical bodies"
+    pages: "218-233"
+    status: wanted
+  - id: ch15
+    kind: chapter
+    number: "XIII"
+    title: "Of the attractive forces of bodies which are not of a spherical figure"
+    pages: "233-243"
+    status: wanted
+  - id: ch16
+    kind: chapter
+    number: "XIV"
+    title: "Of the motion of very small bodies when agitated by centripetal forces tending to the several parts of any very great body"
+    pages: "243-248"
+    status: wanted
+  - id: part-2
+    kind: part
+    number: "II"
+    title: "Book II. Of the motion of bodies"
+    pages: "249"
+    status: wanted
+  - id: ch17
+    kind: chapter
+    number: "I"
+    title: "Of the motion of bodies that are resisted in the ratio of the velocity"
+    pages: "251-258"
+    status: wanted
+  - id: ch18
+    kind: chapter
+    number: "II"
+    title: "Of the motion of bodies that are resisted in the duplicate ratio of their velocities"
+    pages: "258-278"
+    status: wanted
+  - id: ch19
+    kind: chapter
+    number: "III"
+    title: "Of the motions of bodies which are resisted partly in the ratio of the velocities, and partly in the duplicate of the same ratio"
+    pages: "279-286"
+    status: wanted
+  - id: ch20
+    kind: chapter
+    number: "IV"
+    title: "Of the circular motion of bodies in resisting mediums"
+    pages: "287-292"
+    status: wanted
+  - id: ch21
+    kind: chapter
+    number: "V"
+    title: "Of the density and compression of fluids; and of hydrostatics"
+    pages: "293-303"
+    status: wanted
+  - id: ch22
+    kind: chapter
+    number: "VI"
+    title: "Of the motion and resistance of funependulous bodies"
+    pages: "303-322"
+    status: wanted
+  - id: ch23
+    kind: chapter
+    number: "VII"
+    title: "Of the motion of fluids, and the resistance made to projected bodies"
+    pages: "323-356"
+    status: wanted
+  - id: ch24
+    kind: chapter
+    number: "VIII"
+    title: "Of motion propagated through fluids"
+    pages: "356-370"
+    status: wanted
+  - id: ch25
+    kind: chapter
+    number: "IX"
+    title: "Of the circular motion of fluids"
+    pages: "370-379"
+    status: wanted
+  - id: part-3
+    kind: part
+    number: "III"
+    title: "Book III"
+    pages: "381"
+    status: wanted
+  - id: ch26
+    kind: chapter
+    title: "Introduction to Book III"
+    pages: "383"
+    status: wanted
+  - id: ch27
+    kind: chapter
+    title: "Rules of reasoning in philosophy"
+    pages: "384-385"
+    status: wanted
+  - id: ch28
+    kind: chapter
+    title: "Phaenomena, or appearances"
+    pages: "386-389"
+    status: wanted
+  - id: ch29
+    kind: chapter
+    title: "Propositions (I-XXXIII)"
+    pages: "390-437"
+    status: wanted
+  - id: ch30
+    kind: chapter
+    title: "Of the motion of the moon's nodes"
+    pages: "437-440"
+    status: wanted
+  - id: ch31
+    kind: chapter
+    title: "Propositions (XXXIV-XLII)"
+    pages: "440-503"
+    status: wanted
+  - id: ch32
+    kind: chapter
+    title: "General scholium"
+    pages: "503-507"
+    status: wanted
+  - id: part-4
+    kind: part
+    title: "The system of the world"
+    pages: "509"
+    status: wanted
+  - id: ch33
+    kind: chapter
+    title: "The system of the world"
+    pages: "511-572"
+    status: wanted
+  - id: appendix-a
+    kind: appendix
+    title: "Contents of the system of the world"
+    pages: "573-574"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index to the Principia"
+    pages: "575-581"
+    status: wanted
 editions: []

@@ -73,7 +73,12 @@ not the files.
 A post is one Markdown file in `src/posts/`, named `YYYY-MM-DD-short-title.md`: the name gives its date and its address,
 `/blog/short-title/`. It starts with a `title` and a one-sentence `summary`, and may name an `author` (otherwise "Porism",
 set in `src/posts/posts.11tydata.js`). `src/posts/2026-12-25-sample-post.md` shows how to write links, math (LaTeX between
-dollar signs, shown by MathJax) and images, which go in `src/posts/images/` and need alt text.
+dollar signs, shown by MathJax) and images, which go in `src/posts/images/` and need alt text. The line
+`<!-- proofreading animation -->`, on its own between blank lines, puts in the animation of two Theon robots proofreading
+three real pages (`src/_includes/proofread.njk`), and `<!-- scouting animation -->` puts in the one of Theon choosing
+books (`src/_includes/scout.njk`). `<!-- figure animation -->` shows Theon redrawing a figure (`redraw.njk`), and
+`<!-- skills animation -->` shows how its instructions improve (`skills.njk`). The How it works page
+(`src/how-it-works.njk`) has them all. Feed readers do not show them.
 
 Merging a post publishes it. A post with `draft: true` stays off the site, and one dated ahead appears at the first site
 build on or after its day (UTC); both can be read in this public repository meanwhile. `npm run serve` shows them. The Blog
@@ -123,15 +128,16 @@ workers take the highest first, whatever the kind of job:
 
 | Priority | Jobs |
 | --- | --- |
-| 6000 | Accepted skill lessons |
-| 5000 to 5999 | Readers' reports on listed editions, answered questions, and the reviews of their fixes |
-| 4000 to 4999 | Reviews of submitted entries |
-| 3000 to 3999 | Transcription of partly listed volumes, before the day set by `finish_partial_books_until` |
+| 7000 | Accepted skill lessons |
+| 6000 to 6999 | Readers' reports on listed editions, answered questions, and the reviews of their fixes |
+| 5000 to 5999 | Reviews of submitted entries |
+| 4000 to 4999 | Transcription of partly listed volumes, before the day set by `finish_partial_books_until` |
+| 3000 to 3999 | Figures of finished books with `small_set` figures or fewer, and one batch a day from a bigger set |
 | 2000 to 2999 | Surveys of the most-wanted books, and others, as many as it takes to fill the gap, while fewer than `chapters_to_transcribe` chapters are ready |
 | 1000 to 1999 | Scout batches, as many as it takes to fill the gap, while fewer than `books_to_survey` books are ready |
 | 0 to 999 | Other transcription |
 | -2000 to -1001 | Other surveys |
-| -3000 to -2001 | Figures |
+| -3000 to -2001 | Other figures |
 | -4000 to -3001 | Other scout batches |
 
 Within a step, the book's rank decides: the most-wanted list, then books still cited today, then votes. When `curated.yml` names one article
@@ -221,9 +227,15 @@ Entries keep each figure as a crop of the scan. Once every entry of a book is li
 **figures job** for the book (`<book>/figures`, `scripts/figures.mjs`) until each figure is settled: redrawn in
 PreFigure, or left as the crop after two tries or because it is no line drawing. The book repository's
 `figures.yml`, written by the worker, says where they stand (read by `sync-jobs.mjs` with the App's token);
-before it exists, the survey's figures, tables left out, give the count. Figures jobs come after
-all transcription. Figures never
+before it exists, the survey's figures, tables left out, give the count. Figures never
 hold back an entry or a listing.
+
+Two settings in `priority.yml` say when figures come up. A set of `small_set` figures or fewer moves ahead of new
+surveys as soon as its book is finished. A bigger set is redrawn `daily_batch` figures at a time: the job's issue tells
+the worker how many to take (`<!-- porism-figures-limit: N -->`), and when that batch is merged a new job opens for the
+next. Once no small set waits, one batch a day (UTC) moves up, from the best-ranked book, and its issue keeps the day
+(`<!-- porism-figures-day: ... -->`), so that a finished batch still counts. A batch nobody finishes stays up, and no other
+joins it. The rest of the figures wait behind transcription and surveys, so that workers do not draw figures all day.
 
 The review is inside the job: a fresh agent compares each redraw with the crop, and the result is recorded in
 `figures.yml`. So a figures job gets no review job, and the bot merges only figures pull requests handed in by an
@@ -279,7 +291,11 @@ volume (every entry listed), linking to our edition. With `--post` it posts them
 Archive account; add record ids to post only those. Running it again skips reviews that are already up and updates
 ones whose text has changed.
 
-A maintainer runs it by hand. Workers and workflows never do, so the account's keys stay on one computer. To set up:
+`--daily` posts at most four, ten minutes apart: first the reviews whose text is out of date, then the missing ones. It
+stops if the Archive refuses a post (503 or 429), since it did so for hours after five quick posts, and the next day's run goes on.
+
+It runs once a day on a maintainer's computer (below). Workers and workflows never run it, so the account's keys stay
+on that one computer. To set up:
 
 ```sh
 uv tool install internetarchive
@@ -288,6 +304,11 @@ ia --config-file ~/.config/porism/ia.ini configure   # asks for the Porism accou
 ```
 
 That file holds the account's keys, readable only by you. A personal Archive sign-in, kept elsewhere, is not touched.
+
+The daily run is a macOS launch agent, `~/Library/LaunchAgents/org.porism-library.archive-links.plist`. At 10 AM (or when
+the Mac next wakes) it updates its own checkout of this repository, `~/ptx-experiments/archive-links-catalog`, to `main`,
+then runs `node scripts/archive-links.mjs --daily`. Its log is `~/Library/Logs/porism-archive-links.log`. To turn it off:
+`launchctl bootout gui/$(id -u)/org.porism-library.archive-links`, and delete the file.
 
 ## Releases
 
