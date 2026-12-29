@@ -85,7 +85,7 @@ We reproduce the text and the mathematics. We do not reproduce the look of the p
 - **Dropped:** line and page breaks, end-of-line hyphens, running heads and printed page numbers. The source records where each printed page begins.
 - **Restyled:** typefaces, spacing, small type, quotation marks, and long s (ſ), which becomes s.
 - **Labeled:** a statement that is plainly a theorem is marked as one, so it may gain a heading that the original lacks.
-- **Renumbered:** journal articles keep their printed numbers. Books usually take PreTeXt's numbering by chapter, and cross-references are updated to match.
+- **Renumbered:** journal articles keep their printed numbers, because later papers cite an article's theorems and equations by number, and a reader who looks up "Theorem 4" should find Theorem 4. Books usually take PreTeXt's numbering by chapter, and cross-references are updated to match.
 - **Linked:** references inside the book become links.
 
 Where one of these choices would affect the mathematics, the mathematics wins. Each book also has a public conventions file that records choices particular to it, such as which symbol stands for each unusual glyph.
