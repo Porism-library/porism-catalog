@@ -98,7 +98,7 @@ contents:
     number: "X"
     title: "Introductory"
     pages: "115-122"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "XI"
@@ -275,9 +275,9 @@ editions:
     html: https://porism-library.org/keynes-treatise-probability-1921/
     pdf: https://porism-library.org/keynes-treatise-probability-1921/keynes-treatise-probability-1921.pdf
     made_with: worker
-    covers: [part1, ch1, part2, part3, part4, part5, bibliography]
+    covers: [part1, ch1, part2, ch10, part3, part4, part5, bibliography]
     review:
       tier: ai-reviewed
-      release: "ab2eae1"
+      release: "b834ef3"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-29"
