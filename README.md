@@ -19,6 +19,7 @@ Each fact has one home, and other places link to it.
 | Place | For someone who | What goes there |
 | --- | --- | --- |
 | About page | is deciding whether to trust us | What Porism is, why, what the badges mean, rights |
+| How it works page | is curious how a book gets made | The steps from scan to edition |
 | Contribute page | is deciding whether to help | The ways to help, and the install steps |
 | Docs (`src/docs/`) | is doing something, or wants a policy in full | Step-by-step guides, costs, troubleshooting, how we treat the text |
 | The READMEs here and in the worker | reads or changes the code | How the software works and how to run it |
