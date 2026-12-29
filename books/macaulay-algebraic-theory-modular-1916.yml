@@ -9,7 +9,9 @@ subjects: ["13", "14", "12"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: Dated 1916 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+  evidence: Dated 1916 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-23"
 scans:
   - provider: internet-archive
     provider_id: algebraictheoryo00macauoft
@@ -18,7 +20,8 @@ scans:
     note: Gerstein - University of Toronto copy.
     quality: {gate: pass}
 survey: {done: true, issue: 876}
-status: scan-ready
+status: listed
+listed_on: "2026-12-29"
 contents:
   - id: preface
     kind: front-matter
@@ -39,7 +42,7 @@ contents:
     kind: chapter
     title: "Introduction"
     pages: "1-2"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
@@ -69,4 +72,14 @@ contents:
     title: "Note on the Theory of Ideals"
     pages: "101-112"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/macaulay-algebraic-theory-modular-1916
+    html: https://porism-library.org/macaulay-algebraic-theory-modular-1916/
+    pdf: https://porism-library.org/macaulay-algebraic-theory-modular-1916/macaulay-algebraic-theory-modular-1916.pdf
+    made_with: worker
+    covers: [introduction]
+    review:
+      tier: ai-reviewed
+      release: "0141281"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-29"
