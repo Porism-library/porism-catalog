@@ -14,6 +14,12 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: 'Published 1892 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1624; to be confirmed by a person.'
+people:
+  - {name: "Bernhard Riemann", died: 1866, source: "https://www.wikidata.org/wiki/Q42299"}
+  - {name: "Heinrich Martin Weber", role: editor, died: 1913, source: "https://www.wikidata.org/wiki/Q77512"}
+  - {name: "Richard Dedekind", role: editor, died: 1916, source: "https://www.wikidata.org/wiki/Q76556"}
+  - {name: "Max Noether", role: editor, died: 1921, source: "https://www.wikidata.org/wiki/Q77500"}
+  - {name: "Wilhelm Wirtinger", role: editor, died: 1945, source: "https://www.wikidata.org/wiki/Q78751"}
 scans:
   - provider: internet-archive
     provider_id: gesammeltemathem00riemuoft

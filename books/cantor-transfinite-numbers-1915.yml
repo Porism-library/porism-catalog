@@ -12,6 +12,9 @@ rights:
   evidence: >-
     The title page (PDF p. 9) is dated 1915 and its back (PDF p. 10) says only "Copyright in Great Britain under
     the Act of 1911"; no later printing is named. Covers the translation and Jourdain's introduction and notes.
+people:
+  - {name: "Georg Cantor", died: 1918, source: "https://www.wikidata.org/wiki/Q76420"}
+  - {name: "Philip Jourdain", role: translator, died: 1919, source: "https://www.wikidata.org/wiki/Q1389946"}
 scans:
   - provider: internet-archive
     provider_id: contributionstof00cant_0

@@ -14,6 +14,8 @@ rights:
     from 1 January 2026. Still in copyright in life-plus-70 countries (Lefschetz died 1972).
   checked_by: [znorwood2]
   checked_on: "2026-12-24"
+people:
+  - {name: "Solomon Lefschetz", died: 1972, source: "https://www.wikidata.org/wiki/Q371942"}
 scans:
   - provider: hathitrust
     provider_id: uc1.b4319248

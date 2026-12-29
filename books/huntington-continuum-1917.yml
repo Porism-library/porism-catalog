@@ -13,6 +13,8 @@ rights:
   evidence: >-
     The title page (PDF p. 7) says second edition and is dated 1917; its back (PDF p. 8) says "Copyright, 1917".
     The first version appeared in the Annals of Mathematics in 1905.
+people:
+  - {name: "Edward V. Huntington", died: 1952, source: "https://www.wikidata.org/wiki/Q535672"}
 scans:
   - provider: internet-archive
     provider_id: continuum00hunt

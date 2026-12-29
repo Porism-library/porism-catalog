@@ -10,6 +10,8 @@ rights:
   basis: us-public-domain-by-age
   evidence: >-
     The title page (PDF p. 1) is dated 1908.
+people:
+  - {name: "Bertrand Russell", died: 1970, source: "https://www.wikidata.org/wiki/Q33760"}
 scans:
   - provider: internet-archive
     provider_id: sim_american-journal-of-mathematics_1908_30

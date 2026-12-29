@@ -13,6 +13,35 @@ rights:
   evidence: Dated 1895 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
   checked_by: [znorwood2]
   checked_on: "2026-12-22"
+people:
+  - {name: "Georg Cantor", died: 1918, source: "https://www.wikidata.org/wiki/Q76420"}
+  - {name: "David Hilbert", died: 1943, source: "https://www.wikidata.org/wiki/Q41585"}
+  - {name: "Eduard v. Weber", died: 1934, source: "https://www.wikidata.org/wiki/Q104556"}
+  - {name: "Ludwig Baur", died: 1937, source: "https://www.wikidata.org/wiki/Q94868045"}
+  - {name: "Fritz Schilling", died: 1950, source: "https://www.wikidata.org/wiki/Q98180"}
+  - {name: "Felix Klein", died: 1925, source: "https://www.wikidata.org/wiki/Q76641"}
+  - {name: "A. Voss", died: 1931, source: "https://www.wikidata.org/wiki/Q775113"}
+  - {name: "Ernst Schröder", died: 1902, source: "https://www.wikidata.org/wiki/Q77297"}
+  - {name: "M. Winston", died: 1959, source: "https://www.wikidata.org/wiki/Q11103473"}
+  - {name: "Émile Picard", died: 1941, source: "https://www.wikidata.org/wiki/Q286375"}
+  - {name: "C. Runge", died: 1927, source: "https://www.wikidata.org/wiki/Q57564"}
+  - {name: "Federigo Enriques", died: 1946, source: "https://www.wikidata.org/wiki/Q982529"}
+  - {name: "Ernst Ritter", died: 1895, source: "https://www.wikidata.org/wiki/Q94764385"}
+  - {name: "M. Réthy", died: 1925, source: "https://www.wikidata.org/wiki/Q1253030"}
+  - {name: "A. Hurwitz", died: 1919, source: "https://www.wikidata.org/wiki/Q58809"}
+  - {name: "Gustav Kohn", died: 1921, source: "https://www.wikidata.org/wiki/Q1556097"}
+  - {name: "Eugen Netto", died: 1919, source: "https://www.wikidata.org/wiki/Q68553"}
+  - {name: "Fürstlich Jablonowski'sche Gesellschaft", died: organization}
+  - {name: "Otto Hölder", died: 1937, source: "https://www.wikidata.org/wiki/Q60895"}
+  - {name: "Th. Reye", died: 1919, source: "https://www.wikidata.org/wiki/Q110059"}
+  - {name: "A. Krazer", died: 1926, source: "https://www.wikidata.org/wiki/Q107589"}
+  - {name: "M. Noether", died: 1921, source: "https://www.wikidata.org/wiki/Q77500"}
+  - {name: "Paul Stäckel", died: 1919, source: "https://www.wikidata.org/wiki/Q72972"}
+  - {name: "P. Hoyer", died: unknown, note: "Born 1856."}
+  - {name: "Emanuel Beke", died: 1946, source: "https://www.wikidata.org/wiki/Q792124"}
+  - {name: "Henry Taber", died: 1936, source: "https://www.wikidata.org/wiki/Q59183421"}
+  - {name: "L. Pochhammer", died: 1920, source: "https://www.wikidata.org/wiki/Q65197"}
+  - {name: "Paul Gordan", died: 1912, source: "https://www.wikidata.org/wiki/Q61801"}
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1895_46

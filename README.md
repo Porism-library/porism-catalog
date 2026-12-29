@@ -300,6 +300,11 @@ Enforced by `scripts/validate.mjs`:
 - A listed volume needs a rights checker's name (`rights.checked_by`). The listing pull request writes the
   checker's GitHub login and the `checked_on` date of the sign-off. A Wikidata
   id is recommended (it links the record to library metadata) but only warns when missing.
+- `people` gives the year each author, translator and editor died, with a source, for countries where copyright
+  lasts for the author's life plus 70 years. `node scripts/life-plus-70.mjs` lists the volumes this affects, those
+  with a year nobody could find, and those whose authors have not been looked up (the survey and the scouts do not
+  fill `people` in). The years stay in the records: the
+  site and `catalog.json` leave them out.
 - Worth a look at any time: the volume's glyph sheet, `surveys/<id>-glyphs.png` (made by the worker
   with the survey): each rule the transcription follows for look-alike glyphs (a and α, ≺ and <) beside the places
   in the scan it was read from. A rule read the wrong way round is wrong all through the book, and this picture

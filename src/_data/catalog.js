@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw, enrich, buildQueue, publicDomainCutoff, newestThatFit, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
+import { ROOT, loadRaw, enrich, forSite, buildQueue, publicDomainCutoff, newestThatFit, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
 import { buildScoutJobs, loadBacklog } from "../../scripts/backlog.mjs";
 import { prioritize, readTargets, entriesPerSurvey, toFinish } from "../../scripts/priority.mjs";
 import { claimLimits } from "../../scripts/claims.mjs";
@@ -137,7 +137,7 @@ export default function () {
     upNext,
     sources: raw.sources,
     books,
-    records: raw.records.map(({ data }) => data),
+    records: raw.records.map(({ data }) => forSite(data)),
     queue,
     supply: loadSupply(),
     claimLimits: claimLimits(raw.site),

@@ -13,6 +13,11 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: 'Published 1914 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1627; to be confirmed by a person.'
+people:
+  - {name: "Galileo Galilei", died: 1642, source: "https://www.wikidata.org/wiki/Q307"}
+  - {name: "Henry Crew", role: translator, died: 1953, source: "https://www.wikidata.org/wiki/Q11168795"}
+  - {name: "Alfonso de Salvio", role: translator, died: 1938, source: "https://www.wikidata.org/wiki/Q15627402"}
+  - {name: "Antonio Favaro", role: contributor, died: 1922, source: "https://www.wikidata.org/wiki/Q1052478"}
 scans:
   - provider: internet-archive
     provider_id: dialoguesconcern00galiuoft

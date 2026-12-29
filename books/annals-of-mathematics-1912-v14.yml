@@ -11,6 +11,29 @@ rights:
   evidence: Volume 14 covers 1912 to 1913.
   checked_by: [znorwood2]
   checked_on: "2026-12-21"
+people:
+  - {name: "Hazel Hope MacGregor", died: unknown}
+  - {name: "E. J. Miles", died: 1964, source: "https://www.wikidata.org/wiki/Q102149267"}
+  - {name: "O. E. Glenn", died: 1959, source: "https://www.wikidata.org/wiki/Q7087512"}
+  - {name: "George D. Birkhoff", died: 1944, source: "https://www.wikidata.org/wiki/Q327301"}
+  - {name: "S. Lefschetz", died: 1972, source: "https://www.wikidata.org/wiki/Q371942"}
+  - {name: "H. Bateman", died: 1946, source: "https://www.wikidata.org/wiki/Q938558"}
+  - {name: "Arnold Emch", died: 1959, source: "https://www.wikidata.org/wiki/Q18070700"}
+  - {name: "T. H. Gronwall", died: 1932, source: "https://www.wikidata.org/wiki/Q2424495"}
+  - {name: "T. H. Hildebrandt", died: 1980, source: "https://www.wikidata.org/wiki/Q7782266"}
+  - {name: "Maxime Bôcher", died: 1918, source: "https://www.wikidata.org/wiki/Q339406"}
+  - {name: "Oswald Veblen", died: 1960, source: "https://www.wikidata.org/wiki/Q536558"}
+  - {name: "G. A. Miller", died: 1951, source: "https://www.wikidata.org/wiki/Q1506815"}
+  - {name: "Louis Brand", died: 1971, source: "https://www.wikidata.org/wiki/Q59531964"}
+  - {name: "R. P. Baker", died: 1937, source: "https://www.wikidata.org/wiki/Q102149269"}
+  - {name: "Elijah Swift", died: 1957, source: "https://www.wikidata.org/wiki/Q102221855"}
+  - {name: "L. H. Rice", died: unknown}
+  - {name: "William F. Osgood", died: 1943, source: "https://www.wikidata.org/wiki/Q724220"}
+  - {name: "O. Veblen", died: 1960, source: "https://www.wikidata.org/wiki/Q536558"}
+  - {name: "J. W. Alexander, II", died: 1971, source: "https://www.wikidata.org/wiki/Q723607"}
+  - {name: "H. W. Reddick", died: 1962, source: "https://www.wikidata.org/wiki/Q102194151"}
+  - {name: "Edward L. Dodd", died: 1943, source: "https://www.wikidata.org/wiki/Q94122568"}
+  - {name: "J. E. Rowe", died: unknown, note: "Born 1883."}
 scans:
   - provider: internet-archive
     provider_id: sim_annals-of-mathematics_1912-1913_14

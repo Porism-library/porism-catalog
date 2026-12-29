@@ -10,6 +10,8 @@ rights:
   basis: us-public-domain-by-age
   evidence: >-
     The title page (PDF p. 5) is dated 1926.
+people:
+  - {name: "F. P. Ramsey", died: 1930, source: "https://www.wikidata.org/wiki/Q315387"}
 scans:
   - provider: internet-archive
     provider_id: london-mathematical-society-proceedings_1926_25

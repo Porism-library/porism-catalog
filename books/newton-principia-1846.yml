@@ -14,6 +14,10 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: 'Published 1846 according to the request. Proposed from request #1626; to be confirmed by a person.'
+people:
+  - {name: "Isaac Newton", died: 1727, source: "https://www.wikidata.org/wiki/Q935"}
+  - {name: "Andrew Motte", role: translator, died: 1734, source: "https://www.wikidata.org/wiki/Q15977959"}
+  - {name: "N. W. Chittenden", role: contributor, died: unknown}
 scans:
   - provider: internet-archive
     provider_id: newtonspmathema00newtrich

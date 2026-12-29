@@ -13,6 +13,30 @@ rights:
   evidence: Dated 1903 in the scan (date printed on PDF p. 7; title page on PDF p. 7, its back on PDF p. 8); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
   checked_by: [znorwood2]
   checked_on: "2026-12-22"
+people:
+  - {name: "Paul Painlevé", died: 1933, source: "https://www.wikidata.org/wiki/Q315434"}
+  - {name: "R. Liouville", died: 1930, source: "https://www.wikidata.org/wiki/Q26970895"}
+  - {name: "Helge von Koch", died: 1924, source: "https://www.wikidata.org/wiki/Q313872"}
+  - {name: "Vito Volterra", died: 1940, source: "https://www.wikidata.org/wiki/Q216812"}
+  - {name: "P. Stäckel", died: 1919, source: "https://www.wikidata.org/wiki/Q72972"}
+  - {name: "E. Goursat", died: 1936, source: "https://www.wikidata.org/wiki/Q274322"}
+  - {name: "H. F. Baker", died: 1956, source: "https://www.wikidata.org/wiki/Q1389320"}
+  - {name: "Arthur Berry", died: 1929, source: "https://www.wikidata.org/wiki/Q19939115"}
+  - {name: "A. Wiman", died: 1959, source: "https://www.wikidata.org/wiki/Q491319"}
+  - {name: "M. Hadamard", died: 1963, source: "https://www.wikidata.org/wiki/Q164425"}
+  - {name: "Carl Störmer", died: 1957, source: "https://www.wikidata.org/wiki/Q858532"}
+  - {name: "E. W. Hobson", died: 1933, source: "https://www.wikidata.org/wiki/Q436096"}
+  - {name: "W. Burnside", died: 1927, source: "https://www.wikidata.org/wiki/Q442983"}
+  - {name: "Heinrich Weber", died: 1913, source: "https://www.wikidata.org/wiki/Q77512"}
+  - {name: "F. Schottky", died: 1935, source: "https://www.wikidata.org/wiki/Q77303"}
+  - {name: "J.-P. Gram", died: 1916, source: "https://www.wikidata.org/wiki/Q957238"}
+  - {name: "Ernst Lindelöf", died: 1946, source: "https://www.wikidata.org/wiki/Q924443"}
+  - {name: "Emile Borel", died: 1956, source: "https://www.wikidata.org/wiki/Q154356"}
+  - {name: "Ivar Bendixson", died: 1935, source: "https://www.wikidata.org/wiki/Q174998"}
+  - {name: "W. Kapteyn", died: 1927, source: "https://www.wikidata.org/wiki/Q15854599"}
+  - {name: "M. Lerch", died: 1922, source: "https://www.wikidata.org/wiki/Q78826"}
+  - {name: "P. Mansion", died: 1919, source: "https://www.wikidata.org/wiki/Q3371764"}
+  - {name: "Ivar Fredholm", died: 1927, source: "https://www.wikidata.org/wiki/Q453594"}
 scans:
   - provider: internet-archive
     provider_id: actamathematica27upps

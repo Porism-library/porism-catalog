@@ -13,6 +13,9 @@ rights:
     publisher or date, so it is probably a later photographic reprint; nothing dated after 1906 was seen in it.
     The Internet Archive and HathiTrust both date it 1906. Do not use the 1972 Chelsea reprint, which adds new
     material.
+people:
+  - {name: "W. H. Young", died: 1942, source: "https://www.wikidata.org/wiki/Q869557"}
+  - {name: "Grace Chisholm Young", died: 1944, source: "https://www.wikidata.org/wiki/Q452074"}
 scans:
   - provider: internet-archive
     provider_id: theoryofsetsofpo00youniala

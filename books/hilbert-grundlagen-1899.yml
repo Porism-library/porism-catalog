@@ -11,6 +11,8 @@ rights:
   evidence: Published 1899.
   checked_by: [znorwood2]
   checked_on: "2026-12-24"
+people:
+  - {name: "David Hilbert", died: 1943, source: "https://www.wikidata.org/wiki/Q41585"}
 scans:
   - provider: internet-archive
     provider_id: grundlagendergeo00hilb

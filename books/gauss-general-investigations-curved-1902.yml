@@ -12,6 +12,10 @@ rights:
   evidence: 'Published 1902 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1621; confirmed by the rights checker named here.'
   checked_by: [znorwood2]
   checked_on: "2026-12-28"
+people:
+  - {name: "Karl Friedrich Gauss", died: 1855, source: "https://www.wikidata.org/wiki/Q6722"}
+  - {name: "James Caddall Morehead", role: translator, died: unknown, note: "Born 1877. Some library catalogs give 1950, not confirmed."}
+  - {name: "Adam Miller Hiltebeitel", role: translator, died: unknown, note: "Born 1869."}
 scans:
   - provider: internet-archive
     provider_id: generalinvestiga00gausuoft

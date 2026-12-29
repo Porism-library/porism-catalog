@@ -14,6 +14,12 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: 'Published 1822 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1628; to be confirmed by a person.'
+people:
+  - {name: "Leonhard Euler", died: 1783, source: "https://www.wikidata.org/wiki/Q7604"}
+  - {name: "John Hewlett", role: translator, died: 1844, source: "https://www.wikidata.org/wiki/Q6239158"}
+  - {name: "Johann III Bernoulli", role: contributor, died: 1807, source: "https://www.wikidata.org/wiki/Q123984"}
+  - {name: "Joseph-Louis Lagrange", role: contributor, died: 1813, source: "https://www.wikidata.org/wiki/Q80222"}
+  - {name: "Francis Horner", role: contributor, died: 1817, source: "https://www.wikidata.org/wiki/Q5481323"}
 scans:
   - provider: internet-archive
     provider_id: elementsofalgebr00euleuoft

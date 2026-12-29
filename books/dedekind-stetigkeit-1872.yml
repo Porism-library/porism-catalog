@@ -10,6 +10,8 @@ rights:
   basis: us-public-domain-by-age
   evidence: >-
     The title page (PDF p. 7) is dated 1872, and the foreword 20 March 1872.
+people:
+  - {name: "Richard Dedekind", died: 1916, source: "https://www.wikidata.org/wiki/Q76556"}
 scans:
   - provider: internet-archive
     provider_id: rcin.org.pl.WA35_13029_4795_Stetigkeit_2281

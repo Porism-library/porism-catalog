@@ -7,6 +7,7 @@ import addFormats from "ajv-formats";
 import { checkCurated, ROOT, loadRaw, tierAtLeast, publicDomainCutoff } from "./lib.mjs";
 import { scouted } from "./listing.mjs";
 import { readTargets } from "./priority.mjs";
+import { checkPeople } from "./life-plus-70.mjs";
 import { checkPosts } from "./blog.mjs";
 import { loadBacklog, validateBacklog, validateCited } from "./backlog.mjs";
 
@@ -39,6 +40,8 @@ for (const { file, data: r } of raw.records) {
       if (e.kind === "article" && !e.authors?.length) err(file, `article "${e.id}" needs authors`);
     }
   }
+
+  for (const m of checkPeople(r)) err(file, m);
 
   for (const s of r.scans || []) {
     if (!raw.sources[s.provider]) err(file, `scan provider "${s.provider}" is not in sources.yml`);

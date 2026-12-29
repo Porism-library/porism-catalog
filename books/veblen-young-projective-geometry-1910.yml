@@ -11,6 +11,9 @@ rights:
   evidence: Published 1910.
   checked_by: [znorwood2]
   checked_on: "2026-12-21"
+people:
+  - {name: "Oswald Veblen", died: 1960, source: "https://www.wikidata.org/wiki/Q536558"}
+  - {name: "John Wesley Young", died: 1932, source: "https://www.wikidata.org/wiki/Q3956787"}
 scans:
   - provider: internet-archive
     provider_id: projectivegeomet01vebluoft

@@ -13,6 +13,8 @@ rights:
   evidence: Published 1910 (title page).
   checked_by: [znorwood2]
   checked_on: "2026-12-20"
+people:
+  - {name: "G. H. Hardy", died: 1947, source: "https://www.wikidata.org/wiki/Q184337"}
 scans:
   - provider: internet-archive
     provider_id: cu31924001523426

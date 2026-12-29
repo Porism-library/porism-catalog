@@ -14,6 +14,17 @@ rights:
   evidence: Dated 1918 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
   checked_by: [znorwood2]
   checked_on: "2026-12-22"
+people:
+  - {name: "Felix Hausdorff", died: 1942, source: "https://www.wikidata.org/wiki/Q75856"}
+  - {name: "Th. Reye", died: 1919, source: "https://www.wikidata.org/wiki/Q110059"}
+  - {name: "Serge Bernstein", died: 1968, source: "https://www.wikidata.org/wiki/Q470539"}
+  - {name: "H. Berliner", died: unknown}
+  - {name: "Hugo Dingler", died: 1954, source: "https://www.wikidata.org/wiki/Q216036"}
+  - {name: "Werner Schmeidler", died: 1969, source: "https://www.wikidata.org/wiki/Q121156"}
+  - {name: "Robert König", died: 1979, source: "https://www.wikidata.org/wiki/Q1799076"}
+  - {name: "Harald Bohr", died: 1951, source: "https://www.wikidata.org/wiki/Q310009"}
+  - {name: "Hans Mohrmann", died: 1941, source: "https://www.wikidata.org/wiki/Q12951934"}
+  - {name: "Wilhelm Gross", died: 1918, source: "https://www.wikidata.org/wiki/Q22351248"}
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1918_79_1-2

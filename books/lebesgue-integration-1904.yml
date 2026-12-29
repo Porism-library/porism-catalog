@@ -12,6 +12,8 @@ rights:
   evidence: Published 1904.
   checked_by: [znorwood2]
   checked_on: "2026-12-21"
+people:
+  - {name: "Henri Lebesgue", died: 1941, source: "https://www.wikidata.org/wiki/Q206005"}
 scans:
   - provider: internet-archive
     provider_id: leonssurlint00lebeuoft

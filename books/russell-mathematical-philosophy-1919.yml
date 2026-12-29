@@ -10,6 +10,8 @@ rights:
   basis: us-public-domain-by-age
   evidence: >-
     The back of the title page (PDF p. 8) says "First published in 1919" and lists no later impression.
+people:
+  - {name: "Bertrand Russell", died: 1970, source: "https://www.wikidata.org/wiki/Q33760"}
 scans:
   - provider: internet-archive
     provider_id: introductiontoma0000unse_d7i4

@@ -13,6 +13,10 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: 'Published 1908 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1625; to be confirmed by a person.'
+people:
+  - {name: "Euclid", died: -285, source: "https://www.wikidata.org/wiki/Q8747", note: "Approximate."}
+  - {name: "Thomas Little Heath", role: translator, died: 1940, source: "https://www.wikidata.org/wiki/Q925037"}
+  - {name: "Johan Ludvig Heiberg", role: editor, died: 1928, source: "https://www.wikidata.org/wiki/Q936503"}
 scans:
   - provider: internet-archive
     provider_id: thirteenbookseu00heibgoog

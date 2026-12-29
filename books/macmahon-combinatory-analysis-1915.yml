@@ -10,6 +10,8 @@ rights:
   basis: us-public-domain-by-age
   evidence: >-
     The title page (PDF p. 9) is dated 1915 and its back (PDF p. 10) names only the printer.
+people:
+  - {name: "Percy A. MacMahon", died: 1929, source: "https://www.wikidata.org/wiki/Q1490782"}
 scans:
   - provider: internet-archive
     provider_id: combinatoryanal01macmuoft

@@ -12,6 +12,8 @@ rights:
   evidence: >-
     The title page (PDF p. 7) is dated 1903 and its back (PDF p. 8) names only the printer. This is the first
     edition; the 1937 second edition adds a new introduction that is not in scope.
+people:
+  - {name: "Bertrand Russell", died: 1970, source: "https://www.wikidata.org/wiki/Q33760"}
 scans:
   - provider: internet-archive
     provider_id: principlesofmath01russ

@@ -15,6 +15,10 @@ rights:
     elsewhere (the translator, E. F. Collingwood, died in 1970).
   checked_by: [znorwood2]
   checked_on: "2026-12-29"
+people:
+  - {name: "Georges Valiron", died: 1955, source: "https://www.wikidata.org/wiki/Q327728"}
+  - {name: "Edward Collingwood", role: translator, died: 1970, source: "https://www.wikidata.org/wiki/Q127073"}
+  - {name: "William Henry Young", role: contributor, died: 1942, source: "https://www.wikidata.org/wiki/Q869557"}
 scans:
   - provider: internet-archive
     provider_id: lectures-general-theory-integral-functions-1923

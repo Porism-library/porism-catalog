@@ -12,6 +12,8 @@ rights:
   evidence: Published 1901 (title page).
   checked_by: [znorwood2]
   checked_on: "2026-12-21"
+people:
+  - {name: "Leonard Eugene Dickson", died: 1954, source: "https://www.wikidata.org/wiki/Q891058"}
 scans:
   - provider: internet-archive
     provider_id: lineargroupswith00dickrich

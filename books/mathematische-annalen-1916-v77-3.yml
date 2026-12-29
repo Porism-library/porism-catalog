@@ -11,6 +11,16 @@ rights:
   evidence: Dated 1916 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
   checked_by: [znorwood2]
   checked_on: "2026-12-21"
+people:
+  - {name: "Michael Bauer", died: 1945, source: "https://www.wikidata.org/wiki/Q18524014"}
+  - {name: "F. Hausdorff", died: 1942, source: "https://www.wikidata.org/wiki/Q75856"}
+  - {name: "Konrad Knopp", died: 1957, source: "https://www.wikidata.org/wiki/Q72982"}
+  - {name: "Hermann Weyl", died: 1955, source: "https://www.wikidata.org/wiki/Q71029"}
+  - {name: "Bernhard von Ludwig", died: unknown, note: "Born 1864."}
+  - {name: "Otto Blumenthal", died: 1944, source: "https://www.wikidata.org/wiki/Q68542"}
+  - {name: "Otto Mühlendyck", died: 1942, source: "https://www.wikidata.org/wiki/Q94874977"}
+  - {name: "Julius v. Sz. Nagy", died: 1953, source: "https://www.wikidata.org/wiki/Q613011"}
+  - {name: "G. Mittag-Leffler", died: 1927, source: "https://www.wikidata.org/wiki/Q357154"}
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1916_77_3
