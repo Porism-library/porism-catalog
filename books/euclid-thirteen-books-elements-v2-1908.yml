@@ -16,10 +16,64 @@ rights:
 scans:
   - provider: internet-archive
     provider_id: thirteenbookseu00heibgoog
+    sha256: eaea6a79a119ecc1545fcef45ba3f920ac246c55fa03fd5e952b94847268890e
+    pages: 456
+    quality: {gate: pass}
 request:
   issue: 1625
-survey:
-  done: false
+survey: {done: true, issue: 2432}
 status: scan-ready
-contents: []
+contents:
+  - id: book-3
+    kind: chapter
+    number: "III"
+    title: "Book III"
+    pages: "1-77"
+    status: wanted
+  - id: book-4
+    kind: chapter
+    number: "IV"
+    title: "Book IV"
+    pages: "78-111"
+    status: wanted
+  - id: book-5
+    kind: chapter
+    number: "V"
+    title: "Book V"
+    pages: "112-186"
+    status: wanted
+  - id: book-6
+    kind: chapter
+    number: "VI"
+    title: "Book VI"
+    pages: "187-276"
+    status: wanted
+  - id: book-7
+    kind: chapter
+    number: "VII"
+    title: "Book VII"
+    pages: "277-344"
+    status: wanted
+  - id: book-8
+    kind: chapter
+    number: "VIII"
+    title: "Book VIII"
+    pages: "345-383"
+    status: wanted
+  - id: book-9
+    kind: chapter
+    number: "IX"
+    title: "Book IX"
+    pages: "384-426"
+    status: wanted
+  - id: index-greek
+    kind: appendix
+    title: "Index of Greek words and forms"
+    pages: "427-430"
+    status: wanted
+  - id: index-english
+    kind: appendix
+    title: "English index"
+    pages: "431-437"
+    status: wanted
 editions: []

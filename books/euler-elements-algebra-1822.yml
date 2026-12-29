@@ -17,10 +17,588 @@ rights:
 scans:
   - provider: internet-archive
     provider_id: elementsofalgebr00euleuoft
+    sha256: 52391d816f6d1edff7a9e0bd77864983fe2320f172bd31e3dc50e2b654b73dc7
+    pages: 632
+    quality: {gate: pass}
 request:
   issue: 1628
-survey:
-  done: false
+survey: {done: true, issue: 2433}
 status: scan-ready
-contents: []
+contents:
+  - id: advertisement
+    kind: front-matter
+    title: "Advertisement"
+    pages: "iii-vii"
+    status: wanted
+  - id: memoir
+    kind: front-matter
+    title: "Memoir of the Life and Character of Euler, by the late Francis Horner, Esq. M.P."
+    pages: "viii-xxii"
+    status: wanted
+  - id: advertisement-german-editors
+    kind: front-matter
+    title: "Advertisement by the Editors of the Original, in German"
+    pages: "xxiii-xxiv"
+    status: wanted
+  - id: advertisement-bernoulli
+    kind: front-matter
+    title: "Advertisement by M. Bernoulli, the French Translator"
+    pages: "xxv-xxvi"
+    status: wanted
+  - id: part-1
+    kind: part
+    number: "I"
+    title: "Containing the Analysis of Determinate Quantities"
+    pages: "1-298"
+    status: wanted
+  - id: s1-ch1
+    kind: chapter
+    number: "I"
+    title: "Of Mathematics in general"
+    pages: "1-2"
+    status: wanted
+  - id: s1-ch2
+    kind: chapter
+    number: "II"
+    title: "Explanation of the Signs + Plus and − Minus"
+    pages: "3-6"
+    status: wanted
+  - id: s1-ch3
+    kind: chapter
+    number: "III"
+    title: "Of the Multiplication of Simple Quantities"
+    pages: "6-10"
+    status: wanted
+  - id: s1-ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the nature of whole Numbers, or Integers, with respect to their Factors"
+    pages: "10-12"
+    status: wanted
+  - id: s1-ch5
+    kind: chapter
+    number: "V"
+    title: "Of the Division of Simple Quantities"
+    pages: "13-15"
+    status: wanted
+  - id: s1-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the Properties of Integers, with respect to their Divisors"
+    pages: "16-19"
+    status: wanted
+  - id: s1-ch7
+    kind: chapter
+    number: "VII"
+    title: "Of Fractions in general"
+    pages: "20-23"
+    status: wanted
+  - id: s1-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Of the Properties of Fractions"
+    pages: "24-27"
+    status: wanted
+  - id: s1-ch9
+    kind: chapter
+    number: "IX"
+    title: "Of the Addition and Subtraction of Fractions"
+    pages: "27-30"
+    status: wanted
+  - id: s1-ch10
+    kind: chapter
+    number: "X"
+    title: "Of the Multiplication and Division of Fractions"
+    pages: "30-35"
+    status: wanted
+  - id: s1-ch11
+    kind: chapter
+    number: "XI"
+    title: "Of Square Numbers"
+    pages: "36-38"
+    status: wanted
+  - id: s1-ch12
+    kind: chapter
+    number: "XII"
+    title: "Of Square Roots, and of Irrational Numbers resulting from them"
+    pages: "38-42"
+    status: wanted
+  - id: s1-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Of Impossible, or Imaginary Quantities, which arise from the same source"
+    pages: "42-44"
+    status: wanted
+  - id: s1-ch14
+    kind: chapter
+    number: "XIV"
+    title: "Of Cubic Numbers"
+    pages: "45-46"
+    status: wanted
+  - id: s1-ch15
+    kind: chapter
+    number: "XV"
+    title: "Of Cube Roots, and of Irrational Numbers resulting from them"
+    pages: "46-48"
+    status: wanted
+  - id: s1-ch16
+    kind: chapter
+    number: "XVI"
+    title: "Of Powers in general"
+    pages: "48-52"
+    status: wanted
+  - id: s1-ch17
+    kind: chapter
+    number: "XVII"
+    title: "Of the Calculation of Powers"
+    pages: "52-54"
+    status: wanted
+  - id: s1-ch18
+    kind: chapter
+    number: "XVIII"
+    title: "Of Roots with relation to Powers in general"
+    pages: "54-55"
+    status: wanted
+  - id: s1-ch19
+    kind: chapter
+    number: "XIX"
+    title: "Of the Method of representing Irrational Numbers by Fractional Exponents"
+    pages: "56-60"
+    status: wanted
+  - id: s1-ch20
+    kind: chapter
+    number: "XX"
+    title: "Of the different Methods of Calculation, and of their mutual Connexion"
+    pages: "60-63"
+    status: wanted
+  - id: s1-ch21
+    kind: chapter
+    number: "XXI"
+    title: "Of Logarithms in general"
+    pages: "63-66"
+    status: wanted
+  - id: s1-ch22
+    kind: chapter
+    number: "XXII"
+    title: "Of the Logarithmic Tables now in use"
+    pages: "66-69"
+    status: wanted
+  - id: s1-ch23
+    kind: chapter
+    number: "XXIII"
+    title: "Of the Method of expressing Logarithms"
+    pages: "69-75"
+    status: wanted
+  - id: s2-ch1
+    kind: chapter
+    number: "I"
+    title: "Of the Addition of Compound Quantities"
+    pages: "76-78"
+    status: wanted
+  - id: s2-ch2
+    kind: chapter
+    number: "II"
+    title: "Of the Subtraction of Compound Quantities"
+    pages: "78-79"
+    status: wanted
+  - id: s2-ch3
+    kind: chapter
+    number: "III"
+    title: "Of the Multiplication of Compound Quantities"
+    pages: "79-84"
+    status: wanted
+  - id: s2-ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the Division of Compound Quantities"
+    pages: "84-88"
+    status: wanted
+  - id: s2-ch5
+    kind: chapter
+    number: "V"
+    title: "Of the Resolution of Fractions into Infinite Series"
+    pages: "88-97"
+    status: wanted
+  - id: s2-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the Squares of Compound Quantities"
+    pages: "97-100"
+    status: wanted
+  - id: s2-ch7
+    kind: chapter
+    number: "VII"
+    title: "Of the Extraction of Roots applied to Compound Quantities"
+    pages: "100-104"
+    status: wanted
+  - id: s2-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Of the Calculation of Irrational Quantities"
+    pages: "104-107"
+    status: wanted
+  - id: s2-ch9
+    kind: chapter
+    number: "IX"
+    title: "Of Cubes, and of the Extraction of Cube Roots"
+    pages: "107-109"
+    status: wanted
+  - id: s2-ch10
+    kind: chapter
+    number: "X"
+    title: "Of the higher Powers of Compound Quantities"
+    pages: "110-115"
+    status: wanted
+  - id: s2-ch11
+    kind: chapter
+    number: "XI"
+    title: "Of the Transposition of the Letters, on which the demonstration of the preceding Rule is founded"
+    pages: "115-120"
+    status: wanted
+  - id: s2-ch12
+    kind: chapter
+    number: "XII"
+    title: "Of the Expression of Irrational Powers by Infinite Series"
+    pages: "120-122"
+    status: wanted
+  - id: s2-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Of the Resolution of Negative Powers"
+    pages: "123-126"
+    status: wanted
+  - id: s3-ch1
+    kind: chapter
+    number: "I"
+    title: "Of Arithmetical Ratio, or of the Difference between two Numbers"
+    pages: "126-128"
+    status: wanted
+  - id: s3-ch2
+    kind: chapter
+    number: "II"
+    title: "Of Arithmetical Proportion"
+    pages: "129-131"
+    status: wanted
+  - id: s3-ch3
+    kind: chapter
+    number: "III"
+    title: "Of Arithmetical Progressions"
+    pages: "131-134"
+    status: wanted
+  - id: s3-ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the Summation of Arithmetical Progressions"
+    pages: "135-139"
+    status: wanted
+  - id: s3-ch5
+    kind: chapter
+    number: "V"
+    title: "Of Figurate, or Polygonal Numbers"
+    pages: "139-145"
+    status: wanted
+  - id: s3-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of Geometrical Ratio"
+    pages: "146-148"
+    status: wanted
+  - id: s3-ch7
+    kind: chapter
+    number: "VII"
+    title: "Of the greatest Common Divisor of two given Numbers"
+    pages: "148-151"
+    status: wanted
+  - id: s3-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Of Geometrical Proportions"
+    pages: "152-155"
+    status: wanted
+  - id: s3-ch9
+    kind: chapter
+    number: "IX"
+    title: "Observations on the Rules of Proportion and their Utility"
+    pages: "155-159"
+    status: wanted
+  - id: s3-ch10
+    kind: chapter
+    number: "X"
+    title: "Of Compound Relations"
+    pages: "159-164"
+    status: wanted
+  - id: s3-ch11
+    kind: chapter
+    number: "XI"
+    title: "Of Geometrical Progressions"
+    pages: "164-170"
+    status: wanted
+  - id: s3-ch12
+    kind: chapter
+    number: "XII"
+    title: "Of Infinite Decimal Fractions"
+    pages: "171-176"
+    status: wanted
+  - id: s3-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Of the Calculation of Interest"
+    pages: "177-185"
+    status: wanted
+  - id: s4-ch1
+    kind: chapter
+    number: "I"
+    title: "Of the Solution of Problems in general"
+    pages: "186-189"
+    status: wanted
+  - id: s4-ch2
+    kind: chapter
+    number: "II"
+    title: "Of the Resolution of Simple Equations, or Equations of the First Degree"
+    pages: "189-194"
+    status: wanted
+  - id: s4-ch3
+    kind: chapter
+    number: "III"
+    title: "Of the Solution of Questions relating to the preceding Chapter"
+    pages: "194-206"
+    status: wanted
+  - id: s4-ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the Resolution of two or more Equations of the First Degree"
+    pages: "206-216"
+    status: wanted
+  - id: s4-ch5
+    kind: chapter
+    number: "V"
+    title: "Of the Resolution of Pure Quadratic Equations"
+    pages: "216-222"
+    status: wanted
+  - id: s4-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the Resolution of Mixt Equations of the Second Degree"
+    pages: "222-229"
+    status: wanted
+  - id: s4-ch7
+    kind: chapter
+    number: "VII"
+    title: "Of the Extraction of the Roots of Polygonal Numbers"
+    pages: "230-234"
+    status: wanted
+  - id: s4-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Of the Extraction of the Square Roots of Binomials"
+    pages: "234-243"
+    status: wanted
+  - id: s4-ch9
+    kind: chapter
+    number: "IX"
+    title: "Of the Nature of Equations of the Second Degree"
+    pages: "244-248"
+    status: wanted
+  - id: s4-ch10
+    kind: chapter
+    number: "X"
+    title: "Of Pure Equations of the Third Degree"
+    pages: "248-252"
+    status: wanted
+  - id: s4-ch11
+    kind: chapter
+    number: "XI"
+    title: "Of the Resolution of Complete Equations of the Third Degree"
+    pages: "253-262"
+    status: wanted
+  - id: s4-ch12
+    kind: chapter
+    number: "XII"
+    title: "Of the Rule of Cardan, or of Scipio Ferreo"
+    pages: "262-271"
+    status: wanted
+  - id: s4-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Of the Resolution of Equations of the Fourth Degree"
+    pages: "272-278"
+    status: wanted
+  - id: s4-ch14
+    kind: chapter
+    number: "XIV"
+    title: "Of the Rule of Bombelli for reducing the Resolution of Equations of the Fourth Degree to that of Equations of the Third Degree"
+    pages: "278-282"
+    status: wanted
+  - id: s4-ch15
+    kind: chapter
+    number: "XV"
+    title: "Of a new Method of resolving Equations of the Fourth Degree"
+    pages: "282-288"
+    status: wanted
+  - id: s4-ch16
+    kind: chapter
+    number: "XVI"
+    title: "Of the Resolution of Equations by Approximation"
+    pages: "289-298"
+    status: wanted
+  - id: part-2
+    kind: part
+    number: "II"
+    title: "Containing the Analysis of Indeterminate Quantities"
+    pages: "299-462"
+    status: wanted
+  - id: p2-ch1
+    kind: chapter
+    number: "I"
+    title: "Of the Resolution of Equations of the First Degree, which contain more than one unknown Quantity"
+    pages: "299-312"
+    status: wanted
+  - id: p2-ch2
+    kind: chapter
+    number: "II"
+    title: "Of the Rule which is called Regula Cœci, for determining, by means of two Equations, three or more Unknown Quantities"
+    pages: "312-317"
+    status: wanted
+  - id: p2-ch3
+    kind: chapter
+    number: "III"
+    title: "Of Compound Indeterminate Equations, in which one of the Unknown Quantities does not exceed the First Degree"
+    pages: "317-321"
+    status: wanted
+  - id: p2-ch4
+    kind: chapter
+    number: "IV"
+    title: "Of the Method of rendering Surd Quantities of the form √(a + bx + cx²) Rational"
+    pages: "322-335"
+    status: wanted
+  - id: p2-ch5
+    kind: chapter
+    number: "V"
+    title: "Of the Cases in which the Formula a + bx + cx² can never become a Square"
+    pages: "335-342"
+    status: wanted
+  - id: p2-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of the Cases in Integer Numbers, in which the Formula ax² + b becomes a Square"
+    pages: "342-350"
+    status: wanted
+  - id: p2-ch7
+    kind: chapter
+    number: "VII"
+    title: "Of a particular Method, by which the Formula an² + 1 becomes a Square in Integers"
+    pages: "351-360"
+    status: wanted
+  - id: p2-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Of the Method of rendering the Irrational Formula √(a + bx + cx² + dx³) Rational"
+    pages: "361-368"
+    status: wanted
+  - id: p2-ch9
+    kind: chapter
+    number: "IX"
+    title: "Of the Method of rendering Rational the incommensurable Formula √(a + bx + cx² + dx³ + ex⁴)"
+    pages: "368-379"
+    status: wanted
+  - id: p2-ch10
+    kind: chapter
+    number: "X"
+    title: "Of the Method of rendering rational the irrational Formula ∛(a + bx + cx² + dx³)"
+    pages: "379-386"
+    status: wanted
+  - id: p2-ch11
+    kind: chapter
+    number: "XI"
+    title: "Of the Resolution of the Formula ax² + bxy + cy² into its Factors"
+    pages: "387-396"
+    status: wanted
+  - id: p2-ch12
+    kind: chapter
+    number: "XII"
+    title: "Of the Transformation of the Formula ax² + cy² into Squares, and higher Powers"
+    pages: "396-405"
+    status: wanted
+  - id: p2-ch13
+    kind: chapter
+    number: "XIII"
+    title: "Of some Expressions of the Form ax⁴ + by⁴, which are not reducible to Squares"
+    pages: "405-413"
+    status: wanted
+  - id: p2-ch14
+    kind: chapter
+    number: "XIV"
+    title: "Solution of some Questions that belong to this part of Algebra"
+    pages: "413-449"
+    status: wanted
+  - id: p2-ch15
+    kind: chapter
+    number: "XV"
+    title: "Solutions of some Questions in which Cubes are required"
+    pages: "449-462"
+    status: wanted
+  - id: additions
+    kind: part
+    title: "Additions by M. de la Grange"
+    pages: "463-593"
+    status: wanted
+  - id: additions-advertisement
+    kind: chapter
+    title: "Advertisement"
+    pages: "463-465"
+    status: wanted
+  - id: add-ch1
+    kind: chapter
+    number: "I"
+    title: "On Continued Fractions"
+    pages: "465-495"
+    status: wanted
+  - id: add-ch2
+    kind: chapter
+    number: "II"
+    title: "Solution of some curious and new Arithmetical Problems"
+    pages: "495-529"
+    status: wanted
+  - id: add-ch3
+    kind: chapter
+    number: "III"
+    title: "Of the Resolution, in Integer Numbers, of Equations of the first Degree, containing two unknown Quantities"
+    pages: "530-534"
+    status: wanted
+  - id: add-ch4
+    kind: chapter
+    number: "IV"
+    title: "General method for resolving, in Integer Numbers, Equations of two unknown Quantities, of which one does not exceed the first Degree"
+    pages: "534-537"
+    status: wanted
+  - id: add-ch5
+    kind: chapter
+    number: "V"
+    title: "A direct and general Method for finding the values of x, that will render Rational Quantities of the form √(a + bx + cx²), and for resolving, in Rational Numbers, the indeterminate Equations of the second Degree, which have two unknown Quantities, when they admit of Solutions of this kind"
+    pages: "537-547"
+    status: wanted
+  - id: add-ch6
+    kind: chapter
+    number: "VI"
+    title: "Of Double and Triple Equalities"
+    pages: "547-549"
+    status: wanted
+  - id: add-ch7
+    kind: chapter
+    number: "VII"
+    title: "A direct and general Method for finding all the values of y expressed in Integer Numbers, by which we may render Quantities of the form √(Ay² + B) rational; A and B being given Integer Numbers; and also for finding all the possible Solutions, in Integer Numbers, of indeterminate Quadratic Equations of two unknown Quantities"
+    pages: "550-577"
+    status: wanted
+  - id: add-ch8
+    kind: chapter
+    number: "VIII"
+    title: "Remarks on Equations of the form p² = Aq² + 1, and on the common Method of resolving them in whole Numbers"
+    pages: "578-583"
+    status: wanted
+  - id: add-ch9
+    kind: chapter
+    number: "IX"
+    title: "Of the manner of finding Algebraic Functions of all Degrees, which, when multiplied together, may always produce similar Functions"
+    pages: "583-593"
+    status: wanted
 editions: []

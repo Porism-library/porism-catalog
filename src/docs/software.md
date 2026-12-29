@@ -2,7 +2,6 @@
 title: What you are installing
 summary: Each program that the worker needs, who makes it, and what the worker uses it for.
 order: 4
-draft: true
 ---
 
 The [Contribute page](/contribute/#worker) asks you to install a dozen programs with one command, and it is reasonable to

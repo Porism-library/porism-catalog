@@ -2,11 +2,10 @@
 title: Costs, plans and models
 summary: What a chapter uses, how much of your plan the worker may take, and which AI models can do the work.
 order: 2
-draft: true
 ---
 
 Porism pays for nothing and charges nothing. The worker uses the Claude or ChatGPT plan that you already have, and it takes
-no new job once you reach the limit you set.
+no new job once you reach the limit you set. With Claude, you can use an [API key](#paying-with-an-api-key) instead.
 
 ## Which plan you need
 
@@ -16,16 +15,8 @@ no new job once you reach the limit you set.
 - **ChatGPT:** a plan that includes Codex and a model from the list [below](#which-models-can-do-the-work). [OpenAI's
   help page](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) lists the plans.
 
-<div class="to-decide">
-
-**To decide: is the smallest plan enough?** We have not tried a whole chapter on a Claude Pro or ChatGPT Plus plan. We also
-do not know how a chapter's cost in dollars (below) turns into a share of a plan's limit. One short chapter on a Pro account
-would answer both. Do you know someone who could try it?
-
-</div>
-
-If you have an API key in your environment (`ANTHROPIC_API_KEY`), Claude Code uses it instead of your plan, and you
-pay for what you use. If you did not mean to, remove the key before you start the worker.
+We have not yet tried a whole chapter on the smallest plans (Claude Pro and ChatGPT Plus). If you have one of them, start with
+a short chapter, and please [tell us how it went]({{ catalog.site.discussions }}/categories/q-a)!
 
 ## How much of your plan it uses
 
@@ -45,25 +36,38 @@ over the line. If you need your plan for something else this afternoon, stop the
 
 If the worker cannot read your usage, it treats the limit as reached and waits.
 
+## Paying with an API key
+
+The worker can bill an Anthropic API key instead of using your plan. It never does this unless you add `--api` and set a
+budget. (If you happen to have a key in your environment, the worker leaves it alone.) Claude Max, Ultra, and Team plans
+include monthly API credits that many people never claim, and the Contribute page shows [how to claim and use
+them](/contribute/#api-credits). This works with Claude Code only.
+
+```
+theon work --loop --api --budget 20/day
+```
+
+- **The budget** can be per day, week, or month (`20/day`, `100/week`, `300/month`), which means the last 24 hours, 7 days, or
+  30 days. A plain number such as `50` is a total: when it is spent, the worker stops.
+- **A job starts only if the budget should last to its end,** because a chapter cut off halfway is money wasted. The worker
+  keeps free about the most that such a job has cost: $2 plus 65 cents a page for a chapter ($15 for 20 pages), $11 for a survey, and
+  $3 for looking for new books. Most jobs cost less. If a job is too big for what is left, the worker takes a smaller one or waits.
+- **To see what you have spent,** run `theon usage --api --budget 20/day`. It counts only what the worker spent on this computer.
+  Your bill is on the [Claude Console](https://platform.claude.com/), where you can also set a spending limit of your own.
+- **If the key is refused or the credit runs out,** the worker stops.
+
 ## What a chapter costs
 
-You do not get a bill for this. The figures below are what the same work would cost at Anthropic's public prices, which is
-the only measure we have. They come from our own worker in December 2026.
+On a plan, you do not get a bill for this. The figures below are what the work costs at Anthropic's public prices, which is
+also what you pay with an API key. They come from our own worker in December 2026.
 
 | Job | At public prices |
 | --- | --- |
 | A short chapter, with its review and corrections | about $1 to $3 |
 | A long chapter, transcription only | about $8 to $12 |
+| A long chapter, with its review and corrections | $15 or more |
 | A survey of a whole book, before work starts | about $1.40 to $4.40 |
 | Redrawing one figure | usually about $1.30, and far more for a difficult one |
-
-<div class="to-decide">
-
-**To decide: do we publish these figures?** They come from a few dozen jobs on one account, and the worker has become
-cheaper since. I would publish them, because it is the first thing people will ask. If you prefer, this section can say only
-that a short chapter is a small job and a long one is not.
-
-</div>
 
 ## How long a chapter takes
 
@@ -86,15 +90,24 @@ Transcribing and reviewing need a strong model:
 - with Claude Code, **Claude Opus 5.5** or later, or **Claude Fable 5** or later;
 - with Codex, **GPT-6.1 Sol** or later, or **GPT-6 Astra** or later.
 
-Lighter models are cheaper and look fine at first. The trouble is that they confuse symbols that look alike, such as α and a,
-or ≻ and >, and no automatic check can catch that. In one trial chapter, a lighter model made six mistakes that changed the
-meaning.
+Lighter models are cheaper and look fine at first. The trouble is that they can confuse symbols that look alike, such as α and
+a, or ≻ and >, and no automatic check can catch that. In one trial chapter, a lighter model made six mistakes that changed
+the meaning.
 
 If Claude Code starts on a lighter model, the worker says so before it takes a job. Add `--model opus`:
 
 ```
 theon work --loop --model opus
 ```
+
+**To spend less,** let Claude Sonnet (5.6 or later) write the transcription, and keep Opus for everything else:
+
+```
+theon work --loop --model opus --transcriber sonnet
+```
+
+The reviewer is told that Sonnet wrote it, and looks more closely. In our trial on two chapters, Sonnet read as well as Opus, and the whole
+job cost 22% less. In a third chapter it mixed up a and α in places, which is why the closer review matters.
 
 With Codex you always name the model ([more about Codex](/docs/codex/)):
 

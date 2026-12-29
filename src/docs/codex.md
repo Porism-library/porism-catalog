@@ -2,7 +2,6 @@
 title: Using Codex instead of Claude
 summary: How to run the worker with Codex and a ChatGPT plan.
 order: 5
-draft: true
 ---
 
 The worker uses Claude Code unless you say otherwise. If you have a ChatGPT plan, it can use OpenAI's Codex instead. Set up

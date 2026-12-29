@@ -2,7 +2,6 @@
 title: Books scanned at HathiTrust
 summary: How to give the worker a scan that only a person can download.
 order: 6
-draft: true
 ---
 
 Most of our scans come from the Internet Archive, and the worker downloads those by itself. Some books are only at

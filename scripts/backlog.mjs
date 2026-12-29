@@ -19,6 +19,19 @@ export const OFTEN_OPEN = 1; // batches of works our own books cite often, on to
 
 export { parseCsv };
 
+// The Internet Archive holds some titles and names whose accents were stored as UTF-8 and read back
+// as Latin-1, once or twice over ("hÃ¶here" for "höhere").  This puts them right and drops control
+// characters, which newer versions of GitHub's `gh` refuse to print.  Other text stays as it is.
+export function mend(text) {
+  let s = String(text ?? "");
+  for (let i = 0; i < 2; i++) {
+    s = s.replace(/(?:\xc3[\x80-\xbf]|[\xc4\xc5\xca-\xcd][\x80-\xaa\xac-\xba\xbc-\xbf]|\xc2[\x80-\xbf]|\xe2[\x80-\x9f][\x80-\xbf])+/g,
+      (m) => Buffer.from(m, "latin1").toString("utf8"));
+  }
+  if (s !== String(text ?? "")) s = s.normalize("NFC");
+  return s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/g, "");
+}
+
 export function toCsv(items) {
   return [COLUMNS.join(","), ...items.map((it) => COLUMNS.map((c) => cell(it[c])).join(","))].join("\n") + "\n";
 }

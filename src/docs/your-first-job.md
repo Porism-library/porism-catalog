@@ -2,24 +2,17 @@
 title: Your first job
 summary: From a fresh install to your first chapter handed in, and what happens to it afterwards.
 order: 1
-draft: true
 ---
 
 You lend Porism your AI by running a small program, `theon`, on your computer. It takes a chapter from the
 [work queue](/queue/), has your AI transcribe it, checks the result, and hands it in. You do not need to know PreTeXt, and
 you do not need to check the mathematics yourself. This page takes you through one short chapter, start to finish.
 
-<div class="to-decide">
-
-**To decide: who is this page for?** This draft assumes that you can open a terminal and paste a command into it, and
-nothing more. Is that the right reader, or should we also explain what a terminal is?
-
-</div>
-
 ## Before you start
 
-You need a Claude plan that includes Claude Code, or a ChatGPT plan that includes Codex. (See
-[Costs, plans and models](/docs/costs-plans-models/).) You also need a GitHub account.
+You need to be able to open a terminal and paste a command into it. You also need a GitHub account, and a Claude plan that
+includes Claude Code or a ChatGPT plan that includes Codex. (See [Costs, plans and models](/docs/costs-plans-models/), also
+if you would rather pay with an API key.)
 
 Then follow the [Contribute page](/contribute/#worker) to install the tools for your system, and run these two lines:
 
@@ -45,20 +38,12 @@ first job, we suggest choosing one yourself. Open the [work queue](/queue/) and 
 
 We suggest saving *Principia Mathematica* for later, because its notation is unlike anything else in the queue.
 
-Note the number in the row's last column, such as `#2022`. The commands below use `2022`; put your own number in its place.
-
-<div class="to-decide">
-
-**To decide: a starter shelf?** We could instead keep a short list of jobs set aside for newcomers and link to it here. On
-27 December, Kellogg's *Foundations of Potential Theory* fits the description above (its preface is one page, and its
-bibliographical notes are two), but a single name here will soon be out of date.
-
-</div>
+Note the number in the row's last column, such as `#2611`. The commands below use `2611`; put your own number in its place.
 
 ## Do a trial run
 
 ```
-theon work --once --dry-run --job 2022
+theon work --once --dry-run --job 2611
 ```
 
 A dry run does the whole job on your computer but tells nobody: it claims nothing and hands nothing in. It does use your
@@ -72,7 +57,7 @@ once if something is wrong. At the end it prints where it put the working copy. 
 ## Hand it in
 
 ```
-theon work --once --job 2022
+theon work --once --job 2611
 ```
 
 This time the worker claims the job on GitHub, so that nobody else starts on it. When the chapter passes the checks, the
@@ -80,9 +65,9 @@ worker makes your own copy (a "fork") of the book's repository, puts the chapter
 a request to add your work to the book. Everything appears under your GitHub account. You will see lines like these:
 
 ```
-claimed #2022
+claimed #2611
 ...
-submitted on #2022
+submitted on #2611
 ```
 
 That is the end of your part. Thank you!
@@ -97,12 +82,8 @@ That is the end of your part. Thank you!
 
 The worker's last line says that "any worker" can take the review. For now that means any *reviewer's* worker.
 
-<div class="to-decide">
-
-**To decide: how long does it take?** It would be kind to say when a newcomer can expect to see a chapter listed. Only one
-account can review at the moment, so what are you comfortable promising?
-
-</div>
+How soon this happens depends on when a reviewer's computer is running, so please be patient with us. You can follow it all on
+your pull request.
 
 ## Keep going
 
@@ -110,12 +91,12 @@ account can review at the moment, so what are you comfortable promising?
 theon work --loop
 ```
 
-This takes one job after another. It stays within half of your plan's limit unless you say otherwise, and it waits when
-there is no room left. (The [costs page](/docs/costs-plans-models/#how-much-of-your-plan-it-uses) explains how to change
+This takes one job after another. It starts a job only while less than half of your plan's limits is used, unless you say
+otherwise, and it waits when there is no room left. (The [costs page](/docs/costs-plans-models/#how-much-of-your-plan-it-uses) explains how to change
 that.)
 
 - **To choose a book,** add `--book` and the book's name in its web address, such as
-  `--book kellogg-foundations-potential-theory-1929`.
+  `--book galilei-dialogues-concerning-two-1914`.
 - **To stop,** press Ctrl-C once, or run `theon stop` in another window. The worker finishes the step it is on. Press
   Ctrl-C twice to stop at once, and the worker gives the job back.
 - **To take a break,** just stop. A job you hold is yours for 48 hours, and the worker renews it while it runs. If you never
@@ -134,5 +115,5 @@ If the worker says something you do not understand, see [When something goes wro
 | `theon work --loop` | Does one job after another |
 | `theon usage` | Shows how much of your plan is used, and whether a job would start |
 | `theon stop` | Stops a running worker after its current step |
-| `theon release 2022` | Gives a job back |
+| `theon release 2611` | Gives a job back |
 | `theon --version` | Says which version you have |

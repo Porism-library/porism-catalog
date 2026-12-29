@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildScoutJobs, isSchoolBook, parseCsv, scoutOrder, toCsv, validateBacklog, validateCited } from "../scripts/backlog.mjs";
+import { buildScoutJobs, isSchoolBook, mend, parseCsv, scoutOrder, toCsv, validateBacklog, validateCited } from "../scripts/backlog.mjs";
 
 const row = (ia_id, status = "new", extra = {}) => ({ ia_id, title: "T", creator: "", year: "1900", language: "en",
   downloads: "1", status, record: "", note: "", ...extra });
@@ -9,6 +9,16 @@ test("csv round trip keeps commas, quotes and newlines", () => {
   const items = [row("a", "new", { title: 'Tables, "four figure"\nand more' })];
   const [head, r] = parseCsv(toCsv(items));
   assert.equal(r[head.indexOf("title")], 'Tables, "four figure"\nand more');
+});
+
+test("accents garbled by the Internet Archive are put right, and other text is left alone", () => {
+  assert.equal(mend("die h\u00c3\u00b6here geometrie"), "die höhere geometrie");
+  assert.equal(mend("Vorlesungen u\u00cc\u0088ber"), "Vorlesungen über");
+  assert.equal(mend("Unterstu\u00c3\u008c\u00c2\u0088tzung"), "Unterstützung"); // garbled twice
+  assert.equal(mend("\u00c5\u0092uvres comple\u00cc\u0080tes"), "Œuvres complètes");
+  assert.equal(mend("Pafnutii\u00cc\u0086 L\u00ca\u00b9vovich"), "Pafnutiĭ L\u02b9vovich");
+  assert.equal(mend("u\u0098ber"), "uber"); // the accent itself is lost
+  for (const s of ["Encyklopädie", "Œuvres complètes", "théorie générale", "«À É»", "ELÉMENTS", "Go\u0308ttingen", "Größe", ""]) assert.equal(mend(s), s);
 });
 
 test("scout jobs take new rows in order, skip known scans, and open at most three", () => {

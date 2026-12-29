@@ -2,7 +2,6 @@
 title: When something goes wrong
 summary: What the worker's messages mean, and what to do about each one.
 order: 3
-draft: true
 ---
 
 Start with `theon doctor`. It checks your tools and your logins, and it finds most problems by itself. If it is happy, look
@@ -39,7 +38,12 @@ queue.
 - **`pausing … minutes`**. Your plan has reached the limit you set. The worker continues when there is room. To allow more,
   see [How much of your plan it uses](/docs/costs-plans-models/#how-much-of-your-plan-it-uses).
 - **`usage cannot be read (counts as full)`**. The worker cannot see how much of your plan is used, so it waits. Run `claude`
-  (or `codex`) once and check that you are logged in with your plan, not with an API key.
+  (or `codex`) once and check that you are logged in with your plan. If you have only an API key, add `--api` and a
+  [budget](/docs/costs-plans-models/#paying-with-an-api-key).
+- **`--api needs a key`**, or the API turned the key down. Copy the key again from the
+  [Claude Console](https://platform.claude.com/settings/keys), and check that its organization has credit.
+- **`it may cost $…, more than the budget … allows`**. The job is too big for your budget, so the worker leaves it to others. Raise
+  the budget if you want it.
 - **`the catalog turned down the claim`**. You hold as many jobs as one account may
   ({{ catalog.claimLimits.jobs_per_account }}). With `--loop`, the worker tries again in an hour.
 - **`not ours`**. Someone else claimed the job first, or our bot did not answer in time. Choose another job, or try again in
@@ -81,12 +85,5 @@ For a job that failed, the worker also prints the name of a `traceback` file in 
 The board is public, so take out anything that you would rather not share. (File paths often contain your name.)
 
 Post them in [Q&A]({{ catalog.site.discussions }}/categories/q-a) on our discussion board. No question is too small.
-
-<div class="to-decide">
-
-**To decide: how soon can we promise an answer?** The discussion board is new, so this may be a line like "we usually answer
-within a few days", or nothing at all.
-
-</div>
 
 If the problem is a mistake in a *book*, use the **Report a problem** link on that page of the book.

@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, loadRaw, publicDomainCutoff } from "./lib.mjs";
-import { BACKLOG_FILE, isSerial, knownScans, loadBacklog, toCsv } from "./backlog.mjs";
+import { BACKLOG_FILE, isSerial, knownScans, loadBacklog, mend, toCsv } from "./backlog.mjs";
 import { cell, readCsv } from "./csv.mjs";
 
 export const CITATIONS_FILE = path.join(ROOT, "citations.csv");
@@ -140,7 +140,7 @@ async function main() {
       w.scan = d.identifier;
       taken.add(d.identifier);
       if (!inBacklog.has(d.identifier)) {
-        const one = (v) => [v ?? ""].flat()[0];
+        const one = (v) => mend([v ?? ""].flat()[0]);
         const row = { ia_id: d.identifier, title: one(d.title) + (w.volume && !/\bvol/i.test(one(d.title)) ? `, vol. ${w.volume}` : ""), creator: one(d.creator),
           year: String(d.year || ""), language: language(d), downloads: String(d.downloads || 0), status: "new", record: "", note: "" };
         backlog.push(row);
