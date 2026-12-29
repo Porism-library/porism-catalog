@@ -13,6 +13,10 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: 'Published 1925 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1631; to be confirmed by a person.'
+people:
+  - {name: "René Descartes", died: 1650, source: "https://www.wikidata.org/wiki/Q9191"}
+  - {name: "David Eugene Smith", role: translator, died: 1944, source: "https://www.wikidata.org/wiki/Q1174369"}
+  - {name: "Marcia L. Latham", role: translator, died: unknown}
 scans:
   - provider: internet-archive
     provider_id: geometryofrenede0000davi_t0j4

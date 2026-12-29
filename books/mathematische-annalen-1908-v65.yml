@@ -11,6 +11,31 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Dated 1908 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+people:
+  - {name: "A. Hurwitz", died: 1919, source: "https://www.wikidata.org/wiki/Q58809"}
+  - {name: "Paul Stäckel", died: 1919, source: "https://www.wikidata.org/wiki/Q72972"}
+  - {name: "Alfred Loewy", died: 1935, source: "https://www.wikidata.org/wiki/Q95665"}
+  - {name: "Erhard Schmidt", died: 1959, source: "https://www.wikidata.org/wiki/Q61766"}
+  - {name: "Eugen Meyer", died: unknown, note: "Perhaps the Eugen Meyer born 1861, doctorate Halle."}
+  - {name: "Leopold Fejér", died: 1959, source: "https://www.wikidata.org/wiki/Q963663"}
+  - {name: "Paul Hertz", died: 1940, source: "https://www.wikidata.org/wiki/Q2060151"}
+  - {name: "G. Herglotz", died: 1953, source: "https://www.wikidata.org/wiki/Q73015"}
+  - {name: "E. Zermelo", died: 1953, source: "https://www.wikidata.org/wiki/Q57248"}
+  - {name: "E. Jacobsthal", died: 1965, source: "https://www.wikidata.org/wiki/Q77918"}
+  - {name: "O. Hölder", died: 1937, source: "https://www.wikidata.org/wiki/Q60895"}
+  - {name: "D. R. Curtiss", died: 1953, source: "https://www.wikidata.org/wiki/Q5238928"}
+  - {name: "A. Timpe", died: 1959, source: "https://www.wikidata.org/wiki/Q105383"}
+  - {name: "Georg Landsberg", died: 1912, source: "https://www.wikidata.org/wiki/Q1505116"}
+  - {name: "T. J. I'A. Bromwich", died: 1929, source: "https://www.wikidata.org/wiki/Q2425131"}
+  - {name: "Eugen Löffler", died: 1979, source: "https://www.wikidata.org/wiki/Q1372741"}
+  - {name: "A. Schoenflies", died: 1928, source: "https://www.wikidata.org/wiki/Q61748"}
+  - {name: "K. VonderMühll", died: 1912, source: "https://www.wikidata.org/wiki/Q19721024"}
+  - {name: "F. Hausdorff", died: 1942, source: "https://www.wikidata.org/wiki/Q75856"}
+  - {name: "Philip E. B. Jourdain", died: 1919, source: "https://www.wikidata.org/wiki/Q1389946"}
+  - {name: "Nicolaus Kowalewski", died: unknown}
+  - {name: "P. Bohl", died: 1921, source: "https://www.wikidata.org/wiki/Q506711"}
+  - {name: "M. Pasch", died: 1930, source: "https://www.wikidata.org/wiki/Q61759"}
+  - {name: "Max Mason", died: 1961, source: "https://www.wikidata.org/wiki/Q339393"}
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1908_65

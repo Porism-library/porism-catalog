@@ -14,6 +14,9 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: 'Published 1914 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1632; to be confirmed by a person.'
+people:
+  - {name: "Nicholas Lobachevski", died: 1856, source: "https://www.wikidata.org/wiki/Q129199"}
+  - {name: "George Bruce Halsted", role: translator, died: 1922, source: "https://www.wikidata.org/wiki/Q442260"}
 scans:
   - provider: internet-archive
     provider_id: cu31924001167513

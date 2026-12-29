@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Volume 10 is dated 1924.
+people:
+  - {name: "J. W. Alexander", died: 1971, source: "https://www.wikidata.org/wiki/Q723607"}
 scans: []
 status: wanted
 contents:

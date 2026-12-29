@@ -12,6 +12,8 @@ rights:
   evidence: Dated 1916 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
   checked_by: [znorwood2]
   checked_on: "2026-12-23"
+people:
+  - {name: "F. S. Macaulay", died: 1937, source: "https://www.wikidata.org/wiki/Q381355"}
 scans:
   - provider: internet-archive
     provider_id: algebraictheoryo00macauoft

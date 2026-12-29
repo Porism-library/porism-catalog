@@ -11,6 +11,8 @@ rights:
   evidence: Dated 1921 in the scan (date printed on PDF p. 11; title page on PDF p. 11, its back on PDF p. 12); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
   checked_by: [znorwood2]
   checked_on: "2026-12-23"
+people:
+  - {name: "John Maynard Keynes", died: 1946, source: "https://www.wikidata.org/wiki/Q9317"}
 scans:
   - provider: internet-archive
     provider_id: atreatiseonproba00keynuoft

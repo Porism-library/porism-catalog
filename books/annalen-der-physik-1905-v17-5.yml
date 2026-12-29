@@ -11,6 +11,23 @@ rights:
   evidence: "Heft 5 of Band 17 was issued on 26 September 1905 (cover: \"Ausgegeben am 26. September 1905\")."
   checked_by: [znorwood2]
   checked_on: "2026-12-21"
+people:
+  - {name: "P. Ewers", died: 1914, source: "https://www.wikidata.org/wiki/Q15726696", note: "Matched by name and field."}
+  - {name: "E. Madelung", died: 1972, source: "https://www.wikidata.org/wiki/Q72626"}
+  - {name: "A. Einstein", died: 1955, source: "https://www.wikidata.org/wiki/Q937"}
+  - {name: "H. Greinacher", died: 1974, source: "https://www.wikidata.org/wiki/Q105128"}
+  - {name: "K. Herrmann", died: 1947, source: "https://www.wikidata.org/wiki/Q107173734", note: "Matched by name and field."}
+  - {name: "R. Reiger", died: 1943, source: "https://www.wikidata.org/wiki/Q19226037", note: "Matched by name and field."}
+  - {name: "E. Aschkinass", died: 1908, source: "https://www.wikidata.org/wiki/Q94778689"}
+  - {name: "E. Warburg", died: 1931, source: "https://www.wikidata.org/wiki/Q65466"}
+  - {name: "K. Olszewski", died: 1915, source: "https://www.wikidata.org/wiki/Q909150"}
+  - {name: "Edmund Wiersch", died: unknown}
+  - {name: "F. Himstedt", died: 1933, source: "https://www.wikidata.org/wiki/Q126384"}
+  - {name: "G. Meyer", died: 1950, source: "https://www.wikidata.org/wiki/Q94821235", note: "Matched by name and field."}
+  - {name: "Georg W. A. Kahlbaum", died: 1905, source: "https://www.wikidata.org/wiki/Q55842924"}
+  - {name: "Carl Forch", died: 1955, source: "https://www.wikidata.org/wiki/Q55842775", note: "Matched by name and field."}
+  - {name: "W. Nernst", died: 1941, source: "https://www.wikidata.org/wiki/Q57125"}
+  - {name: "H. Hausrath", died: 1960, source: "https://www.wikidata.org/wiki/Q55851518"}
 scans:
   - provider: internet-archive
     provider_id: sim_annalen-der-physik_1905_17_5

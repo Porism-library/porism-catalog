@@ -12,6 +12,8 @@ rights:
   evidence: Published 1801.
   checked_by: [znorwood2]
   checked_on: "2026-12-22"
+people:
+  - {name: "Carl Friedrich Gauss", died: 1855, source: "https://www.wikidata.org/wiki/Q6722"}
 scans:
   - provider: internet-archive
     provider_id: disquisitionesa00gaus

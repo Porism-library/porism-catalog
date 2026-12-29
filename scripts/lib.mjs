@@ -158,6 +158,12 @@ export function checkCurated(curated, records) {
   return { errors, warnings };
 }
 
+// A record as the site publishes it: without the death years, which are for our own copyright
+// checks (scripts/life-plus-70.mjs).
+export function forSite({ people, ...record }) {
+  return record;
+}
+
 // Everything the site needs about one record, computed once.
 export function enrich(record, raw) {
   const { sources, curated, msc } = raw;
@@ -182,7 +188,7 @@ export function enrich(record, raw) {
   const authors = record.authors || [];
   const articleAuthors = [...new Set(contents.flatMap((e) => e.authors || []))];
   return {
-    ...record,
+    ...forSite(record),
     authors,
     articleAuthors,
     contents,

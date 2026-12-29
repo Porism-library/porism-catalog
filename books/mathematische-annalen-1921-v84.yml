@@ -13,6 +13,27 @@ rights:
   evidence: Dated 1921 in the scan (date printed on PDF p. 1; title page on PDF p. 3, its back on PDF p. 4); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
   checked_by: [znorwood2]
   checked_on: "2026-12-23"
+people:
+  - {name: "Oskar Perron", died: 1975, source: "https://www.wikidata.org/wiki/Q65189"}
+  - {name: "Werner Schmeidler", died: 1969, source: "https://www.wikidata.org/wiki/Q121156"}
+  - {name: "B. Baule", died: 1976, source: "https://www.wikidata.org/wiki/Q824738"}
+  - {name: "Emil Hilb", died: 1929, source: "https://www.wikidata.org/wiki/Q89071"}
+  - {name: "J. G. van der Corput", died: 1975, source: "https://www.wikidata.org/wiki/Q449106"}
+  - {name: "Carl Siegel", died: 1981, source: "https://www.wikidata.org/wiki/Q61721"}
+  - {name: "Ljubomir Tschakaloff", died: 1963, source: "https://www.wikidata.org/wiki/Q6660963"}
+  - {name: "A. Razmadzé", died: 1929, source: "https://www.wikidata.org/wiki/Q4388634"}
+  - {name: "Ludwig Neder", died: 1960, source: "https://www.wikidata.org/wiki/Q94871944"}
+  - {name: "Rudolf Schauffler", died: 1968, source: "https://www.wikidata.org/wiki/Q70484311"}
+  - {name: "Theodor Pöschl", died: 1955, source: "https://www.wikidata.org/wiki/Q90314"}
+  - {name: "Georg Pólya", died: 1985, source: "https://www.wikidata.org/wiki/Q296259"}
+  - {name: "Heinrich W. E. Jung", died: 1953, source: "https://www.wikidata.org/wiki/Q92329"}
+  - {name: "T. Bonnesen", died: 1935, source: "https://www.wikidata.org/wiki/Q2440936"}
+  - {name: "O. Mühlendyck", died: 1942, source: "https://www.wikidata.org/wiki/Q94874977"}
+  - {name: "G. Szegö", died: 1985, source: "https://www.wikidata.org/wiki/Q215974"}
+  - {name: "Gustav Doetsch", died: 1977, source: "https://www.wikidata.org/wiki/Q110424"}
+  - {name: "W. Alexandrow", died: unknown, note: "Waldemar Alexandrow; doctorate Zürich 1915."}
+  - {name: "Erich Bessel-Hagen", died: 1946, source: "https://www.wikidata.org/wiki/Q1351957"}
+  - {name: "Hellmuth Kneser", died: 1973, source: "https://www.wikidata.org/wiki/Q77517"}
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1921_84

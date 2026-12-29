@@ -21,6 +21,25 @@
       "type": "array",
       "items": { "type": "string" }
     },
+    "people": {
+      "description": "When the people who wrote the volume died, for countries where copyright lasts for years after the author's death (scripts/life-plus-70.mjs lists the volumes this affects). For a book: its authors, and the translators, editors and writers of prefaces or notes that the record or title page names. For a journal volume: the authors of its articles. Kept out of the site and catalog.json.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "died"],
+        "properties": {
+          "name": { "description": "For an author, exactly as in `authors`.", "type": "string", "minLength": 1 },
+          "role": { "description": "Left out for an author.", "enum": ["translator", "editor", "contributor"] },
+          "died": {
+            "description": "The year, negative for BC. unknown: looked for and not found. organization: the author is not a person.",
+            "anyOf": [{ "type": "integer", "minimum": -1000, "maximum": 2100 }, { "enum": ["unknown", "organization"] }]
+          },
+          "source": { "description": "A page that gives the year.", "type": "string", "format": "uri" },
+          "note": { "type": "string" }
+        }
+      }
+    },
     "series": { "type": "string" },
     "periodical": {
       "type": "object",

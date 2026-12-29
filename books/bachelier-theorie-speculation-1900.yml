@@ -11,6 +11,8 @@ rights:
   evidence: Dated 1900 in the scan (date printed on PDF p. 7; title page on PDF p. 11, its back on PDF p. 12); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
   checked_by: [znorwood2]
   checked_on: "2026-12-21"
+people:
+  - {name: "L. Bachelier", died: 1946, source: "https://www.wikidata.org/wiki/Q560823"}
 scans:
   - provider: internet-archive
     provider_id: bachelier-theorie-de-la-speculation

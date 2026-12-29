@@ -10,6 +10,9 @@ rights:
   basis: us-public-domain-by-age
   evidence: >-
     The title page (PDF p. 5) is dated 1918.
+people:
+  - {name: "G. H. Hardy", died: 1947, source: "https://www.wikidata.org/wiki/Q184337"}
+  - {name: "S. Ramanujan", died: 1920, source: "https://www.wikidata.org/wiki/Q83163"}
 scans:
   - provider: internet-archive
     provider_id: london-mathematical-society-proceedings_1918-1919_17

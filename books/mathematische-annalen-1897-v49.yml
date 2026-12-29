@@ -13,6 +13,33 @@ rights:
   evidence: Dated 1897 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); confirmed by the rights checker named here.
   checked_by: [znorwood2]
   checked_on: "2026-12-22"
+people:
+  - {name: "Georg Cantor", died: 1918, source: "https://www.wikidata.org/wiki/Q76420"}
+  - {name: "Ludwig Baur", died: 1937, source: "https://www.wikidata.org/wiki/Q94868045"}
+  - {name: "Federigo Enriques", died: 1946, source: "https://www.wikidata.org/wiki/Q982529"}
+  - {name: "Th. Reye", died: 1919, source: "https://www.wikidata.org/wiki/Q110059"}
+  - {name: "A. Krazer", died: 1926, source: "https://www.wikidata.org/wiki/Q107589"}
+  - {name: "Paul Stäckel", died: 1919, source: "https://www.wikidata.org/wiki/Q72972"}
+  - {name: "P. Hoyer", died: unknown, note: "Born 1856."}
+  - {name: "Emanuel Beke", died: 1946, source: "https://www.wikidata.org/wiki/Q792124"}
+  - {name: "W. Bouwman", died: unknown}
+  - {name: "Arthur Hirsch", died: 1948, source: "https://www.wikidata.org/wiki/Q37733620"}
+  - {name: "H. Weber", died: 1913, source: "https://www.wikidata.org/wiki/Q77512"}
+  - {name: "Lothar Heffter", died: 1962, source: "https://www.wikidata.org/wiki/Q73667"}
+  - {name: "Alfred Bochert", died: unknown, note: "Doctorate Breslau 1877."}
+  - {name: "E. Netto", died: 1919, source: "https://www.wikidata.org/wiki/Q68553"}
+  - {name: "Friedrich Engel", died: 1941, source: "https://www.wikidata.org/wiki/Q70905"}
+  - {name: "A. B. Basset", died: 1930, source: "https://www.wikidata.org/wiki/Q4722294"}
+  - {name: "W. Ahrens", died: 1927, source: "https://www.wikidata.org/wiki/Q108616"}
+  - {name: "S. Pincherle", died: 1936, source: "https://www.wikidata.org/wiki/Q574624"}
+  - {name: "Adolf Kneser", died: 1930, source: "https://www.wikidata.org/wiki/Q68519"}
+  - {name: "N. J. Sonin", died: 1915, source: "https://www.wikidata.org/wiki/Q3300234"}
+  - {name: "Alfred Loewy", died: 1935, source: "https://www.wikidata.org/wiki/Q95665"}
+  - {name: "J. Horn", died: 1946, source: "https://www.wikidata.org/wiki/Q11112890"}
+  - {name: "E. Study", died: 1930, source: "https://www.wikidata.org/wiki/Q68551"}
+  - {name: "E. v. Weber", died: 1934, source: "https://www.wikidata.org/wiki/Q104556"}
+  - {name: "E. Gubler", died: 1921, source: "https://www.wikidata.org/wiki/Q37732861"}
+  - {name: "F. Morley", died: 1937, source: "https://www.wikidata.org/wiki/Q1384903"}
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1897_49

@@ -11,6 +11,32 @@ rights:
   evidence: Dated 1910 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, claude-opus-5-5); confirmed by the rights checker named here.
   checked_by: [znorwood2]
   checked_on: "2026-12-21"
+people:
+  - {name: "Helge von Koch", died: 1924, source: "https://www.wikidata.org/wiki/Q313872"}
+  - {name: "Felix Klein", died: 1925, source: "https://www.wikidata.org/wiki/Q76641"}
+  - {name: "Th. Reye", died: 1919, source: "https://www.wikidata.org/wiki/Q110059"}
+  - {name: "Georg Faber", died: 1966, source: "https://www.wikidata.org/wiki/Q1504181"}
+  - {name: "A. Brill", died: 1935, source: "https://www.wikidata.org/wiki/Q91386"}
+  - {name: "Georg Landsberg", died: 1912, source: "https://www.wikidata.org/wiki/Q1505116"}
+  - {name: "Paul Koebe", died: 1945, source: "https://www.wikidata.org/wiki/Q72117"}
+  - {name: "Serge Bernstein", died: 1968, source: "https://www.wikidata.org/wiki/Q470539"}
+  - {name: "M. Dehn", died: 1952, source: "https://www.wikidata.org/wiki/Q61732"}
+  - {name: "L. E. J. Brouwer", died: 1966, source: "https://www.wikidata.org/wiki/Q155887"}
+  - {name: "Wilhelm Blaschke", died: 1962, source: "https://www.wikidata.org/wiki/Q79078"}
+  - {name: "Peter Field", died: 1949, source: "https://www.wikidata.org/wiki/Q102147675"}
+  - {name: "Artur Rosenthal", died: 1959, source: "https://www.wikidata.org/wiki/Q105005"}
+  - {name: "Konrad Knopp", died: 1957, source: "https://www.wikidata.org/wiki/Q72982"}
+  - {name: "Ernst Hellinger", died: 1950, source: "https://www.wikidata.org/wiki/Q91663"}
+  - {name: "Otto Toeplitz", died: 1940, source: "https://www.wikidata.org/wiki/Q61763"}
+  - {name: "Alfred Haar", died: 1933, source: "https://www.wikidata.org/wiki/Q551909"}
+  - {name: "Konrad Zindler", died: 1934, source: "https://www.wikidata.org/wiki/Q90242"}
+  - {name: "Friedrich Riesz", died: 1956, source: "https://www.wikidata.org/wiki/Q380366"}
+  - {name: "E. Holmgren", died: 1943, source: "https://www.wikidata.org/wiki/Q4241873"}
+  - {name: "Leon Lichtenstein", died: 1933, source: "https://www.wikidata.org/wiki/Q87550"}
+  - {name: "Maximilian Hafen", died: unknown}
+  - {name: "E. Salkowski", died: 1943, source: "https://www.wikidata.org/wiki/Q1326891"}
+  - {name: "A. R. Schweitzer", died: 1957, source: "https://www.wikidata.org/wiki/Q102149335"}
+  - {name: "A. Bilimowitsch", died: 1970, source: "https://www.wikidata.org/wiki/Q4086698"}
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1910_69

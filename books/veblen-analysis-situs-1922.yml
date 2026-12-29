@@ -13,6 +13,8 @@ rights:
   evidence: >-
     The title page (PDF p. 5) is dated 1922 and names no later edition. Use the first edition; the second edition
     (1931) is not yet in the US public domain.
+people:
+  - {name: "Oswald Veblen", died: 1960, source: "https://www.wikidata.org/wiki/Q536558"}
 scans:
   - provider: internet-archive
     provider_id: Cambricoll191602amerrich

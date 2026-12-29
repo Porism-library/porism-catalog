@@ -11,6 +11,38 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Dated 1907 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 0.1.0, Claude Code 2.1.354 (claude-opus-5-5)); to be confirmed by a person.
+people:
+  - {name: "G. A. Miller", died: 1951, source: "https://www.wikidata.org/wiki/Q1506815"}
+  - {name: "G. H. Hardy", died: 1947, source: "https://www.wikidata.org/wiki/Q184337"}
+  - {name: "A. Hurwitz", died: 1919, source: "https://www.wikidata.org/wiki/Q58809"}
+  - {name: "Henry Taber", died: 1936, source: "https://www.wikidata.org/wiki/Q59183421"}
+  - {name: "Alfred Loewy", died: 1935, source: "https://www.wikidata.org/wiki/Q95665"}
+  - {name: "Oskar Perron", died: 1975, source: "https://www.wikidata.org/wiki/Q65189"}
+  - {name: "C. Carathéodory", died: 1950, source: "https://www.wikidata.org/wiki/Q65332"}
+  - {name: "Georg Faber", died: 1966, source: "https://www.wikidata.org/wiki/Q1504181"}
+  - {name: "G. Prasad", died: 1935, source: "https://www.wikidata.org/wiki/Q5520849"}
+  - {name: "J. O. Müller", died: 1940, source: "https://www.wikidata.org/wiki/Q65965544"}
+  - {name: "J. K. Whittemore", died: unknown}
+  - {name: "Moritz Réthy", died: 1925, source: "https://www.wikidata.org/wiki/Q1253030"}
+  - {name: "Fürstlich Jablonowskische Gesellschaft", died: organization}
+  - {name: "Erhard Schmidt", died: 1959, source: "https://www.wikidata.org/wiki/Q61766"}
+  - {name: "F. Klein", died: 1925, source: "https://www.wikidata.org/wiki/Q76641"}
+  - {name: "Eugen Meyer", died: unknown, note: "Perhaps the Eugen Meyer born 1861, doctorate Halle."}
+  - {name: "Johannes Mollerup", died: 1937, source: "https://www.wikidata.org/wiki/Q1698051"}
+  - {name: "Philipp Frank", died: 1966, source: "https://www.wikidata.org/wiki/Q79177"}
+  - {name: "Leopold Fejér", died: 1959, source: "https://www.wikidata.org/wiki/Q963663"}
+  - {name: "A. Brill", died: 1935, source: "https://www.wikidata.org/wiki/Q91386"}
+  - {name: "Michael Bauer", died: 1945, source: "https://www.wikidata.org/wiki/Q18524014"}
+  - {name: "F. Junker", died: 1923, source: "https://www.wikidata.org/wiki/Q102224219"}
+  - {name: "Oskar Bolza", died: 1942, source: "https://www.wikidata.org/wiki/Q78105"}
+  - {name: "Wera Myller-Lebedeff", died: 1970, source: "https://www.wikidata.org/wiki/Q12743306"}
+  - {name: "Felix Bernstein", died: 1956, source: "https://www.wikidata.org/wiki/Q77523"}
+  - {name: "J. Hjelmslev", died: 1950, source: "https://www.wikidata.org/wiki/Q936255"}
+  - {name: "Ernst Jacobsthal", died: 1965, source: "https://www.wikidata.org/wiki/Q77918"}
+  - {name: "E. Busche", died: 1916, source: "https://www.wikidata.org/wiki/Q95008167"}
+  - {name: "O. Losehand", died: unknown}
+  - {name: "Gino Loria", died: 1954, source: "https://www.wikidata.org/wiki/Q926791"}
+  - {name: "Albert Fleck", died: 1943, source: "https://www.deutsche-biographie.de/sfz045_00099_1.html"}
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1907_64

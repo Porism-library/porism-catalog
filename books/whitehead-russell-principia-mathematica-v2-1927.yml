@@ -12,6 +12,9 @@ rights:
   evidence: Dated 1927 in the scan (title page on PDF p. 7; its back on PDF p. 8 gives no edition dates); no later printing, edition or copyright date on either page.
   checked_by: [znorwood2]
   checked_on: "2026-12-23"
+people:
+  - {name: "Bertrand Russell", died: 1970, source: "https://www.wikidata.org/wiki/Q33760"}
+  - {name: "Alfred North Whitehead", died: 1947, source: "https://www.wikidata.org/wiki/Q183372"}
 scans:
   - provider: internet-archive
     provider_id: in.ernet.dli.2015.221192

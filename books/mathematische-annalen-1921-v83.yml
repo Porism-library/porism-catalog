@@ -11,6 +11,26 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: 'Published 1921 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1629; to be confirmed by a person.'
+people:
+  - {name: "M. Noether", died: 1921, source: "https://www.wikidata.org/wiki/Q77500"}
+  - {name: "Oskar Perron", died: 1975, source: "https://www.wikidata.org/wiki/Q65189"}
+  - {name: "Michael Bauer", died: 1945, source: "https://www.wikidata.org/wiki/Q18524014"}
+  - {name: "A. Schoenflies", died: 1928, source: "https://www.wikidata.org/wiki/Q61748"}
+  - {name: "L. E. J. Brouwer", died: 1966, source: "https://www.wikidata.org/wiki/Q155887"}
+  - {name: "Bernhard von Ludwig", died: unknown, note: "Born 1864."}
+  - {name: "Emmy Noether", died: 1935, source: "https://www.wikidata.org/wiki/Q7099"}
+  - {name: "E. Kamke", died: 1961, source: "https://www.wikidata.org/wiki/Q85660"}
+  - {name: "Johann Radon", died: 1956, source: "https://www.wikidata.org/wiki/Q78580"}
+  - {name: "K. Reidemeister", died: 1971, source: "https://www.wikidata.org/wiki/Q65221"}
+  - {name: "Heinrich Hake", died: unknown, note: "Born 1891."}
+  - {name: "Axel Schur", died: 1930, source: "https://www.wikidata.org/wiki/Q792353"}
+  - {name: "K. Boehm", died: 1958, source: "https://www.wikidata.org/wiki/Q20742612"}
+  - {name: "D. Hilbert", died: 1943, source: "https://www.wikidata.org/wiki/Q41585"}
+  - {name: "Karl Reinhardt", died: 1941, source: "https://www.wikidata.org/wiki/Q101749"}
+  - {name: "Willi Windau", died: unknown, note: "Born 1889."}
+  - {name: "Lothar Koschmieder", died: 1974, source: "https://www.wikidata.org/wiki/Q15435050"}
+  - {name: "B. Baule", died: 1976, source: "https://www.wikidata.org/wiki/Q824738"}
+  - {name: "Julius Pál", died: 1946, source: "https://www.wikidata.org/wiki/Q5625591"}
 scans:
   - provider: internet-archive
     provider_id: sim_mathematische-annalen_1921_83

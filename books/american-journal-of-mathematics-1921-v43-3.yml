@@ -10,6 +10,8 @@ rights:
   basis: us-public-domain-by-age
   evidence: >-
     The cover (PDF p. 1) is dated July 1921.
+people:
+  - {name: "Emil L. Post", died: 1954, source: "https://www.wikidata.org/wiki/Q351366"}
 scans:
   - provider: internet-archive
     provider_id: sim_american-journal-of-mathematics_1921-07_43_3
