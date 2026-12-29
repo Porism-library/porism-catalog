@@ -106,7 +106,7 @@ contents:
     number: "XI"
     title: "The theory of groups, with special reference to logical consistence, inference, and logical priority"
     pages: "123-132"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
@@ -277,9 +277,9 @@ editions:
     html: https://porism-library.org/keynes-treatise-probability-1921/
     pdf: https://porism-library.org/keynes-treatise-probability-1921/keynes-treatise-probability-1921.pdf
     made_with: worker
-    covers: [preface, part1, ch1, ch9, part2, ch10, ch12, part3, part4, part5, bibliography]
+    covers: [preface, part1, ch1, ch9, part2, ch10, ch11, ch12, part3, part4, part5, bibliography]
     review:
       tier: ai-reviewed
-      release: "9beb863"
+      release: "3c83c3a"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-29"
