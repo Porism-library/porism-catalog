@@ -1,0 +1,439 @@
+book_id: euclid-thirteen-books-elements-v2-1908
+surveyed: '2026-12-29T16:59:50Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 2
+  cost_usd: 2.55
+  tokens:
+  minutes: 9.4
+scan:
+  provider: internet-archive
+  provider_id: thirteenbookseu00heibgoog
+  file: thirteenbookseu00heibgoog.pdf
+  sha256: eaea6a79a119ecc1545fcef45ba3f920ac246c55fa03fd5e952b94847268890e
+  bytes: 8442899
+  url: https://archive.org/download/thirteenbookseu00heibgoog/thirteenbookseu00heibgoog.pdf
+ocr:
+  prose_pages: 436
+  median_prose_confidence: 94.4
+  weak_pages:
+    - 92
+    - 149
+    - 440
+    - 441
+    - 442
+checks:
+  facts:
+    page_numbers_found: 395 of 437
+    page_numbers_not_found:
+      - 19
+      - 54
+      - 63
+      - 84
+      - 85
+      - 91
+      - 93
+      - 103
+      - 125
+      - 127
+      - 132
+      - 135
+      - 144
+      - 151
+      - 154
+      - 160
+      - 164
+      - 200
+      - 204
+      - 224
+      - 290
+      - 304
+      - 307
+      - 309
+      - 311
+      - 314
+      - 358
+      - 364
+      - 383
+      - 397
+      - 401
+      - 404
+      - 408
+      - 423
+      - 424
+      - 428
+      - 438
+      - 439
+      - 440
+      - 443
+    conventions: 5
+    conventions_unsettled: 0
+    html_chunking: 2
+    entries: 9
+    figures: 253
+    uncertain: 5
+  warnings: []
+pdf_pages: 456
+title_page: 10
+contents_pages: [12]
+page_map:
+  - {pdf_first: 10, pdf_last: 13, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 14, pdf_last: 450, printed_first: "1", style: arabic}
+contents:
+  - id: book-3
+    kind: chapter
+    number: "III"
+    title: "Book III"
+    pages: "1-77"
+    pdf_pages: "14-90"
+    note: "Definitions (p. 1, PDF 14) and Propositions 1-37 (p. 6, PDF 19), each with Heath's commentary."
+  - id: book-4
+    kind: chapter
+    number: "IV"
+    title: "Book IV"
+    pages: "78-111"
+    pdf_pages: "91-124"
+    note: "Definitions (p. 78) and Propositions 1-16 (p. 80, PDF 93)."
+  - id: book-5
+    kind: chapter
+    number: "V"
+    title: "Book V"
+    pages: "112-186"
+    pdf_pages: "125-199"
+    note: "Introductory note (p. 112), Definitions with long notes (p. 113, PDF 126), Propositions 1-25 (p. 138, PDF 151)."
+  - id: book-6
+    kind: chapter
+    number: "VI"
+    title: "Book VI"
+    pages: "187-276"
+    pdf_pages: "200-289"
+    note: "Introductory note (p. 187), Definitions (p. 188, PDF 201), Propositions 1-33 (p. 191, PDF 204), including Simson's added Propositions B, C, D in the notes."
+  - id: book-7
+    kind: chapter
+    number: "VII"
+    title: "Book VII"
+    pages: "277-344"
+    pdf_pages: "290-357"
+    note: "Definitions with notes (p. 277), a 'Historical note' (p. 295, PDF 308) not listed in the contents, Propositions 1-39 (p. 296, PDF 309)."
+  - id: book-8
+    kind: chapter
+    number: "VIII"
+    title: "Book VIII"
+    pages: "345-383"
+    pdf_pages: "358-396"
+    note: "Propositions 1-27; no definitions."
+  - id: book-9
+    kind: chapter
+    number: "IX"
+    title: "Book IX"
+    pages: "384-426"
+    pdf_pages: "397-439"
+    note: "Propositions 1-36. Text ends on p. 425 (PDF 438); p. 426 (PDF 439) is blank and unnumbered."
+  - id: index-greek
+    kind: appendix
+    title: "Index of Greek words and forms"
+    pages: "427-430"
+    pdf_pages: "440-443"
+    note: "Contents calls it 'Greek index to Vol. II'. Two columns. Text ends on p. 429 (PDF 442); p. 430 (PDF 443) is blank and unnumbered."
+  - id: index-english
+    kind: appendix
+    title: "English index"
+    pages: "431-437"
+    pdf_pages: "444-450"
+    note: "Contents calls it 'English index to Vol. II'. Two columns. Ends on p. 436 (PDF 449) with the printer's imprint; p. 437 (PDF 450) is blank and unnumbered."
+notation:
+  - "Structure: each Book opens with 'BOOK III.' and a 'DEFINITIONS.' heading. Then comes Euclid's text (numbered definitions, then 'PROPOSITION 1.' and so on), each part followed by Heath's commentary in smaller type. Commentary on definitions is headed 'DEFINITION 1.' etc. and usually begins with the Greek text of the definition."
+  - "Propositions restart at 1 in every Book. Enunciations are set in italic. A proof ends with 'Q. E. D.' (theorems) or 'Q. E. F.' (constructions). A porism is introduced by 'PORISM.' (in small capitals)."
+  - "Cross-references are in square brackets at the right margin of a proof line: '[III. 16]', '[I. 47]', '[III. 16, Por.]', '[v. Def. 5]', '[VII. Def. 20]', '[Post. 1]'. In the text: 'III. 7', 'v. 18', 'VI. 23'. Book numbers are roman numerals in small capitals (lowercase-looking: 'iii.', 'vii.'); proposition numbers are arabic. Keep this form."
+  - "Running heads give the Book and propositions in brackets ('III. 8, 9]' on PDF 34). They are not part of the text."
+  - "The translation carries marginal line numbers (5, 10, 15, ...) beside each proposition and definition (e.g. PDF 19, 20). Heath's textual footnotes are keyed to them ('2. ...', '10. ...'). Keep the numbers as references for these notes."
+  - "Defined terms in the Definitions are in bold (PDF 14: 'touch a circle', 'equally distant')."
+  - "Points and magnitudes are italic capitals (ABC, the angle DEF, the circle ABC). In the commentary, algebraic restatements use lowercase italics (a, b, c, d, m, n, p, q, r, s, x, y) and ratios are written with a colon: 'a : b = c : d', '1 : a = b : ab' (PDF 330)."
+  - "Abbreviations in the commentary: 'rect. AB, BC' and 'sq. on AB' (rectangle, square); 'ex aequali', 'componendo', 'separando', 'convertendo', 'alternately', 'inversely' (Latin in italics)."
+  - "Mathematical signs: =, <, >; run-together alternatives '> = <' and '< = >' meaning 'greater, equal or less' (PDF 138, 144); centred dot for multiplication and radicals with vinculum in Book VI notes (PDF 280); old-style surd without vinculum on single digits (PDF 444: √3)."
+  - "Greek-language quotations are frequent (Greek of each definition, words of the text, quotations from Proclus, Aristotle and others) in a Greek type with accents and breathings. Transcribe them as Greek text, not mathematics. Greek letters as mathematical symbols: α, β, γ in an Aristotle quotation (PDF 144), α for an irrational number (PDF 138), and as number variables beside lowercase italics in Heath's algebraic notes on the arithmetical Books (PDF 371: 'Let α, β, γ, ..., δ be the least possible terms in the same ratio as a, c, d, ... b'; 'α : δ = a : b'; 'mα, mβ, mγ, ... mδ')."
+  - "Old-style numerals throughout: 1 looks like a small-capital I, 0 like o, and 3, 4, 5, 7, 9 descend. The OCR often misreads them ('IQ!' for 191 in the contents)."
+  - "The Books V and VII-IX diagrams are labelled straight lines (A———, B———). Some proofs set small arrays of letters in a box (PDF 193, 196: 'A B C D / E F G H'); these are tables of terms, not figures."
+  - "Language: English of 1908, British spelling ('connexion', 'centre'). Latin and German titles of works are cited in italics."
+conventions:
+  - {glyphs: "a / α", rule: "Italic a slopes strongly and has a hooked tail at the lower right, like a script a; Greek α is upright, rounder and wider, with the stroke crossing at the right like a fish tail. Both on PDF 138: a/b in the fraction, α for Dedekind's irrational number. The Book VIII-IX notes mix a and α in one line (PDF 371: 'α : δ = a : b'); the cue holds there at full resolution but is hard to see at 150 dpi, so also read by context (α, β, γ, δ as a series).", latex: 'a, \alpha', reference_pdf_pages: [138, 144, 371], settled: true, crops: [{pdf_page: 138, box: [275, 222, 180, 55], shows: 'let \frac{a}{b} \text{ be } < = > \frac{c}{d}'}, {pdf_page: 138, box: [270, 295, 200, 30], shows: '\text{irrational number } \alpha'}, {pdf_page: 371, box: [480, 782, 150, 28], shows: '\alpha : \delta = a : b'}]}
+  - {glyphs: "> = < run-together", rule: "Three separate signs side by side (greater, equal, less), meaning 'according as ... is greater, equal or less'. They are not stacked. Write them in sequence, not as a single stacked sign.", latex: '> = <', reference_pdf_pages: [144, 138], settled: true, crops: [{pdf_page: 144, box: [315, 248, 270, 30], shows: 'X > = < Y, \quad rX > ='}]}
+  - {glyphs: "italic p (flag-topped)", rule: "Italic p in this type has a hooked lead-in at the top of the stem that makes it look like þ or a Greek ϕ; it is plain italic p (OCR reads it as ¢ or #). Greek ρ and φ are not used as symbols.", latex: 'p', reference_pdf_pages: [144], settled: true, crops: [{pdf_page: 144, box: [400, 374, 210, 28], shows: '< nqB, \quad npC > nqD'}]}
+  - {glyphs: "surd sign and π", rule: "Old-style surd: on a single digit the radical has no bar (√3); on longer numbers a bar covers them (√4500). Write both with sqrt (see latex). Italic π in the index is the Greek letter pi.", latex: '\sqrt{3}, \sqrt{4500}, \pi', reference_pdf_pages: [444, 280], settled: true, crops: [{pdf_page: 444, box: [170, 974, 110, 26], shows: '\sqrt{3}'}, {pdf_page: 444, box: [110, 1008, 290, 28], shows: '\pi \text{ (Archimedes) 119: to } \sqrt{4500}'}]}
+  - {glyphs: "small-capital roman book numbers / old-style 1", rule: "Book numbers in references and running heads are small-capital roman numerals (iii., vii.) and are written as capitals (III. 8). The old-style arabic 1 looks like a small-capital I; between them read by context (proposition numbers are arabic).", latex: 'III. 8, 9', reference_pdf_pages: [34], settled: true, crops: [{pdf_page: 34, box: [150, 132, 100, 28], shows: '\text{III. } 8, 9]'}]}
+html_chunking: {level: 2, reason: "Books are long (34-90 pages) and divide into Definitions and some 16-39 propositions, each with 1-5 pages of commentary; one web page per section reads best"}
+figures:
+  - {entry: book-3, pdf_page: 18, label: "", caption: "unlabelled diagram in notes on Def. 10/11"}
+  - {entry: book-3, pdf_page: 19, label: "", caption: "unlabelled diagram, Prop. III. 1"}
+  - {entry: book-3, pdf_page: 20, label: "", caption: "unlabelled diagram, notes on III. 1"}
+  - {entry: book-3, pdf_page: 21, label: "", caption: "unlabelled diagram, Prop. III. 2"}
+  - {entry: book-3, pdf_page: 22, label: "", caption: "unlabelled diagram, notes on III. 2"}
+  - {entry: book-3, pdf_page: 23, label: "", caption: "unlabelled diagram, Prop. III. 3"}
+  - {entry: book-3, pdf_page: 24, label: "", caption: "unlabelled diagram, Prop. III. 4"}
+  - {entry: book-3, pdf_page: 25, label: "", caption: "unlabelled diagram, Prop. III. 5"}
+  - {entry: book-3, pdf_page: 26, label: "", caption: "unlabelled diagram, Prop. III. 6"}
+  - {entry: book-3, pdf_page: 27, label: "", caption: "unlabelled diagram, Prop. III. 7"}
+  - {entry: book-3, pdf_page: 29, label: "", caption: "unlabelled diagram, notes on III. 7"}
+  - {entry: book-3, pdf_page: 30, label: "", caption: "2 unlabelled diagrams, notes on III. 7"}
+  - {entry: book-3, pdf_page: 31, label: "", caption: "unlabelled diagram, Prop. III. 8"}
+  - {entry: book-3, pdf_page: 33, label: "", caption: "unlabelled diagram, notes on III. 8"}
+  - {entry: book-3, pdf_page: 35, label: "", caption: "2 unlabelled diagrams, Prop. III. 9 and notes"}
+  - {entry: book-3, pdf_page: 36, label: "", caption: "unlabelled diagram, Prop. III. 10"}
+  - {entry: book-3, pdf_page: 37, label: "", caption: "2 unlabelled diagrams, notes on III. 10 and Prop. III. 11"}
+  - {entry: book-3, pdf_page: 39, label: "", caption: "unlabelled diagram, notes on III. 11"}
+  - {entry: book-3, pdf_page: 40, label: "", caption: "2 unlabelled diagrams, notes on III. 11 and Prop. III. 12"}
+  - {entry: book-3, pdf_page: 41, label: "", caption: "unlabelled diagram, III. 12"}
+  - {entry: book-3, pdf_page: 42, label: "", caption: "unlabelled diagram, notes on III. 12"}
+  - {entry: book-3, pdf_page: 43, label: "", caption: "unlabelled diagram, notes on III. 12"}
+  - {entry: book-3, pdf_page: 44, label: "", caption: "2 unlabelled diagrams, notes on III. 12"}
+  - {entry: book-3, pdf_page: 45, label: "", caption: "3 unlabelled diagrams, notes on III. 12 and Prop. III. 13"}
+  - {entry: book-3, pdf_page: 47, label: "", caption: "unlabelled diagram, notes on III. 13"}
+  - {entry: book-3, pdf_page: 48, label: "", caption: "unlabelled diagram, Prop. III. 14"}
+  - {entry: book-3, pdf_page: 49, label: "", caption: "unlabelled diagram, Prop. III. 15"}
+  - {entry: book-3, pdf_page: 51, label: "", caption: "unlabelled diagram, Prop. III. 16"}
+  - {entry: book-3, pdf_page: 56, label: "", caption: "unlabelled diagram, Prop. III. 17"}
+  - {entry: book-3, pdf_page: 57, label: "", caption: "unlabelled diagram, Prop. III. 18"}
+  - {entry: book-3, pdf_page: 58, label: "", caption: "unlabelled diagram, Prop. III. 19"}
+  - {entry: book-3, pdf_page: 59, label: "", caption: "unlabelled diagram, Prop. III. 20"}
+  - {entry: book-3, pdf_page: 61, label: "", caption: "unlabelled diagram, III. 20"}
+  - {entry: book-3, pdf_page: 62, label: "", caption: "unlabelled diagram, Prop. III. 21"}
+  - {entry: book-3, pdf_page: 63, label: "", caption: "2 unlabelled diagrams, notes on III. 21"}
+  - {entry: book-3, pdf_page: 65, label: "", caption: "2 unlabelled diagrams, Props. III. 22, 23"}
+  - {entry: book-3, pdf_page: 67, label: "", caption: "2 unlabelled diagrams, III. 24"}
+  - {entry: book-3, pdf_page: 68, label: "", caption: "2 unlabelled diagrams, Prop. III. 25"}
+  - {entry: book-3, pdf_page: 70, label: "", caption: "2 unlabelled diagrams, Prop. III. 26"}
+  - {entry: book-3, pdf_page: 71, label: "", caption: "2 unlabelled diagrams, Prop. III. 27"}
+  - {entry: book-3, pdf_page: 72, label: "", caption: "2 unlabelled diagrams, Prop. III. 28"}
+  - {entry: book-3, pdf_page: 73, label: "", caption: "2 unlabelled diagrams, Prop. III. 29"}
+  - {entry: book-3, pdf_page: 74, label: "", caption: "unlabelled diagram, Prop. III. 30"}
+  - {entry: book-3, pdf_page: 75, label: "", caption: "unlabelled diagram, Prop. III. 31"}
+  - {entry: book-3, pdf_page: 76, label: "", caption: "unlabelled diagram, notes on III. 31"}
+  - {entry: book-3, pdf_page: 77, label: "", caption: "unlabelled diagram, notes on III. 31"}
+  - {entry: book-3, pdf_page: 78, label: "", caption: "unlabelled diagram, Prop. III. 32"}
+  - {entry: book-3, pdf_page: 79, label: "", caption: "unlabelled diagram, III. 32"}
+  - {entry: book-3, pdf_page: 80, label: "", caption: "unlabelled diagram, Prop. III. 33"}
+  - {entry: book-3, pdf_page: 81, label: "", caption: "2 unlabelled diagrams, III. 33"}
+  - {entry: book-3, pdf_page: 82, label: "", caption: "unlabelled diagram, III. 33"}
+  - {entry: book-3, pdf_page: 84, label: "", caption: "2 unlabelled diagrams, Prop. III. 34"}
+  - {entry: book-3, pdf_page: 85, label: "", caption: "unlabelled diagram, Prop. III. 35"}
+  - {entry: book-3, pdf_page: 87, label: "", caption: "unlabelled diagram, Prop. III. 36"}
+  - {entry: book-3, pdf_page: 89, label: "", caption: "unlabelled diagram, Prop. III. 37"}
+  - {entry: book-4, pdf_page: 93, label: "", caption: "unlabelled diagram, Prop. IV. 1"}
+  - {entry: book-4, pdf_page: 94, label: "", caption: "2 unlabelled diagrams, notes on IV. 1 and Prop. IV. 2"}
+  - {entry: book-4, pdf_page: 95, label: "", caption: "2 unlabelled diagrams, IV. 2"}
+  - {entry: book-4, pdf_page: 97, label: "", caption: "unlabelled diagram, Prop. IV. 3"}
+  - {entry: book-4, pdf_page: 98, label: "", caption: "unlabelled diagram, Prop. IV. 4"}
+  - {entry: book-4, pdf_page: 100, label: "", caption: "unlabelled diagram, notes on IV. 4"}
+  - {entry: book-4, pdf_page: 101, label: "", caption: "3 unlabelled diagrams, Prop. IV. 5"}
+  - {entry: book-4, pdf_page: 104, label: "", caption: "unlabelled diagram, Prop. IV. 6"}
+  - {entry: book-4, pdf_page: 105, label: "", caption: "unlabelled diagram, Prop. IV. 7"}
+  - {entry: book-4, pdf_page: 107, label: "", caption: "unlabelled diagram, Prop. IV. 8"}
+  - {entry: book-4, pdf_page: 108, label: "", caption: "unlabelled diagram, Prop. IV. 9"}
+  - {entry: book-4, pdf_page: 109, label: "", caption: "unlabelled diagram, Prop. IV. 10"}
+  - {entry: book-4, pdf_page: 111, label: "", caption: "2 unlabelled diagrams (square with diagonals; pentagram), notes on IV. 10"}
+  - {entry: book-4, pdf_page: 113, label: "", caption: "2 unlabelled diagrams, Prop. IV. 11"}
+  - {entry: book-4, pdf_page: 115, label: "", caption: "2 unlabelled diagrams, notes on IV. 11 and Prop. IV. 12"}
+  - {entry: book-4, pdf_page: 118, label: "", caption: "unlabelled diagram, Prop. IV. 13"}
+  - {entry: book-4, pdf_page: 119, label: "", caption: "unlabelled diagram, Prop. IV. 14"}
+  - {entry: book-4, pdf_page: 120, label: "", caption: "unlabelled diagram, Prop. IV. 15"}
+  - {entry: book-4, pdf_page: 123, label: "", caption: "unlabelled diagram, Prop. IV. 16"}
+  - {entry: book-5, pdf_page: 135, label: "", caption: "unlabelled diagram (railings/columns illustration), notes on V. Def. 5"}
+  - {entry: book-5, pdf_page: 137, label: "", caption: "unlabelled diagram, notes on V. Def. 5"}
+  - {entry: book-5, pdf_page: 140, label: "", caption: "unlabelled line diagram, notes on V. Def. 5 (Simson's Prop. C)"}
+  - {entry: book-5, pdf_page: 141, label: "", caption: "unlabelled line diagram, notes on V. Def. 5"}
+  - {entry: book-5, pdf_page: 142, label: "", caption: "unlabelled line diagram, notes on V. Def. 5-7"}
+  - {entry: book-5, pdf_page: 151, label: "", caption: "unlabelled line diagram, Prop. V. 1"}
+  - {entry: book-5, pdf_page: 152, label: "", caption: "unlabelled line diagram, Prop. V. 2"}
+  - {entry: book-5, pdf_page: 154, label: "", caption: "unlabelled line diagram, Prop. V. 3"}
+  - {entry: book-5, pdf_page: 155, label: "", caption: "unlabelled line diagram, Prop. V. 4"}
+  - {entry: book-5, pdf_page: 158, label: "", caption: "unlabelled line diagram, Prop. V. 5"}
+  - {entry: book-5, pdf_page: 159, label: "", caption: "unlabelled line diagram, notes on V. 5"}
+  - {entry: book-5, pdf_page: 160, label: "", caption: "unlabelled line diagram, Prop. V. 6"}
+  - {entry: book-5, pdf_page: 161, label: "", caption: "unlabelled line diagram, Prop. V. 7"}
+  - {entry: book-5, pdf_page: 163, label: "", caption: "unlabelled line diagram, Prop. V. 8"}
+  - {entry: book-5, pdf_page: 164, label: "", caption: "unlabelled line diagram, Prop. V. 8"}
+  - {entry: book-5, pdf_page: 167, label: "", caption: "unlabelled line diagram, Prop. V. 9"}
+  - {entry: book-5, pdf_page: 168, label: "", caption: "unlabelled line diagram, Prop. V. 10"}
+  - {entry: book-5, pdf_page: 171, label: "", caption: "unlabelled line diagram, Prop. V. 11"}
+  - {entry: book-5, pdf_page: 172, label: "", caption: "unlabelled line diagram, Prop. V. 12"}
+  - {entry: book-5, pdf_page: 173, label: "", caption: "unlabelled line diagram, Prop. V. 13"}
+  - {entry: book-5, pdf_page: 174, label: "", caption: "unlabelled line diagram, V. 13"}
+  - {entry: book-5, pdf_page: 175, label: "", caption: "unlabelled line diagram, Prop. V. 14"}
+  - {entry: book-5, pdf_page: 176, label: "", caption: "unlabelled line diagram, Prop. V. 15"}
+  - {entry: book-5, pdf_page: 177, label: "", caption: "unlabelled line diagram, Prop. V. 16"}
+  - {entry: book-5, pdf_page: 179, label: "", caption: "2 unlabelled diagrams (rectangles), notes on V. 16"}
+  - {entry: book-5, pdf_page: 180, label: "", caption: "unlabelled line diagram, Prop. V. 17"}
+  - {entry: book-5, pdf_page: 182, label: "", caption: "unlabelled line diagram, Prop. V. 18"}
+  - {entry: book-5, pdf_page: 186, label: "", caption: "unlabelled diagram (rectangles), notes on V. 18"}
+  - {entry: book-5, pdf_page: 187, label: "", caption: "unlabelled line diagram, Prop. V. 19"}
+  - {entry: book-5, pdf_page: 189, label: "", caption: "unlabelled line diagram, Prop. V. 20"}
+  - {entry: book-5, pdf_page: 191, label: "", caption: "unlabelled line diagram, Prop. V. 21"}
+  - {entry: book-5, pdf_page: 193, label: "", caption: "unlabelled line diagram, Prop. V. 22"}
+  - {entry: book-5, pdf_page: 194, label: "", caption: "unlabelled line diagram, Prop. V. 23"}
+  - {entry: book-5, pdf_page: 197, label: "", caption: "unlabelled line diagram, Prop. V. 24"}
+  - {entry: book-5, pdf_page: 198, label: "", caption: "unlabelled line diagram, Prop. V. 25"}
+  - {entry: book-6, pdf_page: 204, label: "", caption: "unlabelled diagram, Prop. VI. 1"}
+  - {entry: book-6, pdf_page: 206, label: "", caption: "unlabelled diagram, notes on VI. 1"}
+  - {entry: book-6, pdf_page: 207, label: "", caption: "unlabelled diagram, Prop. VI. 2"}
+  - {entry: book-6, pdf_page: 209, label: "", caption: "unlabelled diagram, Prop. VI. 3"}
+  - {entry: book-6, pdf_page: 210, label: "", caption: "unlabelled diagram, notes on VI. 3"}
+  - {entry: book-6, pdf_page: 211, label: "", caption: "unlabelled diagram, notes on VI. 3"}
+  - {entry: book-6, pdf_page: 212, label: "", caption: "unlabelled diagram(s), notes on VI. 3"}
+  - {entry: book-6, pdf_page: 214, label: "", caption: "unlabelled diagram, Prop. VI. 4"}
+  - {entry: book-6, pdf_page: 216, label: "", caption: "unlabelled diagram, Prop. VI. 5"}
+  - {entry: book-6, pdf_page: 218, label: "", caption: "2 unlabelled diagrams, Prop. VI. 6"}
+  - {entry: book-6, pdf_page: 219, label: "", caption: "unlabelled diagram, Prop. VI. 7"}
+  - {entry: book-6, pdf_page: 220, label: "", caption: "unlabelled diagram, VI. 7"}
+  - {entry: book-6, pdf_page: 221, label: "", caption: "unlabelled diagram, notes on VI. 7"}
+  - {entry: book-6, pdf_page: 222, label: "", caption: "2 unlabelled diagrams, notes on VI. 7"}
+  - {entry: book-6, pdf_page: 223, label: "", caption: "unlabelled diagram, Prop. VI. 8"}
+  - {entry: book-6, pdf_page: 225, label: "", caption: "2 unlabelled diagrams, Prop. VI. 9 and notes"}
+  - {entry: book-6, pdf_page: 227, label: "", caption: "2 unlabelled diagrams, Props. VI. 10, 11"}
+  - {entry: book-6, pdf_page: 228, label: "", caption: "2 unlabelled diagrams, Prop. VI. 12 and notes"}
+  - {entry: book-6, pdf_page: 229, label: "", caption: "unlabelled diagram, Prop. VI. 13"}
+  - {entry: book-6, pdf_page: 230, label: "", caption: "unlabelled diagram, Prop. VI. 14"}
+  - {entry: book-6, pdf_page: 231, label: "", caption: "unlabelled diagram, notes on VI. 14"}
+  - {entry: book-6, pdf_page: 233, label: "", caption: "unlabelled diagram, Prop. VI. 15"}
+  - {entry: book-6, pdf_page: 234, label: "", caption: "unlabelled diagram, Prop. VI. 16"}
+  - {entry: book-6, pdf_page: 236, label: "", caption: "3 unlabelled diagrams, Simson's Prop. B (notes on VI. 16)"}
+  - {entry: book-6, pdf_page: 237, label: "", caption: "unlabelled diagrams (2-3), Simson's Props. B, C"}
+  - {entry: book-6, pdf_page: 238, label: "", caption: "unlabelled diagram, Simson's Prop. D"}
+  - {entry: book-6, pdf_page: 239, label: "", caption: "2 unlabelled diagrams, notes on VI. 16"}
+  - {entry: book-6, pdf_page: 240, label: "", caption: "unlabelled diagram, notes on VI. 16"}
+  - {entry: book-6, pdf_page: 242, label: "", caption: "2 unlabelled diagrams, Props. VI. 17, 18"}
+  - {entry: book-6, pdf_page: 244, label: "", caption: "2 unlabelled diagrams, notes on VI. 18"}
+  - {entry: book-6, pdf_page: 245, label: "", caption: "2 unlabelled diagrams, notes on VI. 18 and Prop. VI. 19"}
+  - {entry: book-6, pdf_page: 248, label: "", caption: "unlabelled diagram, Prop. VI. 20"}
+  - {entry: book-6, pdf_page: 251, label: "", caption: "unlabelled diagram, notes on VI. 20"}
+  - {entry: book-6, pdf_page: 253, label: "", caption: "3 unlabelled diagrams (figures A, B, C), Prop. VI. 21"}
+  - {entry: book-6, pdf_page: 254, label: "", caption: "several unlabelled diagrams, Prop. VI. 22"}
+  - {entry: book-6, pdf_page: 257, label: "", caption: "unlabelled line diagram, notes on VI. 22"}
+  - {entry: book-6, pdf_page: 262, label: "", caption: "unlabelled diagram, notes on VI. 23"}
+  - {entry: book-6, pdf_page: 263, label: "", caption: "unlabelled diagram, notes on VI. 23"}
+  - {entry: book-6, pdf_page: 264, label: "", caption: "unlabelled diagram, Prop. VI. 24"}
+  - {entry: book-6, pdf_page: 266, label: "", caption: "unlabelled diagram, Prop. VI. 25"}
+  - {entry: book-6, pdf_page: 268, label: "", caption: "unlabelled diagram, Prop. VI. 26"}
+  - {entry: book-6, pdf_page: 269, label: "", caption: "unlabelled diagram, notes on VI. 26"}
+  - {entry: book-6, pdf_page: 270, label: "", caption: "unlabelled diagram, Prop. VI. 27"}
+  - {entry: book-6, pdf_page: 271, label: "", caption: "unlabelled diagram, notes on VI. 27"}
+  - {entry: book-6, pdf_page: 272, label: "", caption: "unlabelled diagram(s), notes on VI. 27"}
+  - {entry: book-6, pdf_page: 273, label: "", caption: "unlabelled diagram, Prop. VI. 28"}
+  - {entry: book-6, pdf_page: 274, label: "", caption: "several unlabelled diagrams, VI. 28"}
+  - {entry: book-6, pdf_page: 277, label: "", caption: "unlabelled diagram, notes on VI. 28"}
+  - {entry: book-6, pdf_page: 278, label: "", caption: "unlabelled diagram(s), Prop. VI. 29"}
+  - {entry: book-6, pdf_page: 280, label: "", caption: "unlabelled diagram, Prop. VI. 30"}
+  - {entry: book-6, pdf_page: 282, label: "", caption: "unlabelled diagram, Prop. VI. 31"}
+  - {entry: book-6, pdf_page: 284, label: "", caption: "unlabelled diagram, Prop. VI. 32"}
+  - {entry: book-6, pdf_page: 285, label: "", caption: "3 unlabelled diagrams, notes on VI. 32"}
+  - {entry: book-6, pdf_page: 286, label: "", caption: "unlabelled diagram, notes on VI. 32"}
+  - {entry: book-6, pdf_page: 287, label: "", caption: "2 unlabelled diagrams, Prop. VI. 33"}
+  - {entry: book-7, pdf_page: 309, label: "", caption: "unlabelled line diagram, Prop. VII. 1"}
+  - {entry: book-7, pdf_page: 311, label: "", caption: "unlabelled line diagram, Prop. VII. 2"}
+  - {entry: book-7, pdf_page: 313, label: "", caption: "unlabelled line diagram, Prop. VII. 3"}
+  - {entry: book-7, pdf_page: 316, label: "", caption: "unlabelled line diagram, Prop. VII. 4"}
+  - {entry: book-7, pdf_page: 317, label: "", caption: "unlabelled line diagram, Prop. VII. 5"}
+  - {entry: book-7, pdf_page: 318, label: "", caption: "unlabelled line diagram, Prop. VII. 6"}
+  - {entry: book-7, pdf_page: 319, label: "", caption: "unlabelled line diagram, Prop. VII. 7"}
+  - {entry: book-7, pdf_page: 320, label: "", caption: "unlabelled line diagram, Prop. VII. 8"}
+  - {entry: book-7, pdf_page: 322, label: "", caption: "unlabelled line diagram, Prop. VII. 9"}
+  - {entry: book-7, pdf_page: 323, label: "", caption: "unlabelled line diagram, Prop. VII. 10"}
+  - {entry: book-7, pdf_page: 324, label: "", caption: "unlabelled line diagram, Prop. VII. 11"}
+  - {entry: book-7, pdf_page: 325, label: "", caption: "unlabelled line diagram, Prop. VII. 12"}
+  - {entry: book-7, pdf_page: 326, label: "", caption: "unlabelled line diagram(s), Props. VII. 13, 14"}
+  - {entry: book-7, pdf_page: 328, label: "", caption: "unlabelled line diagram, Prop. VII. 15"}
+  - {entry: book-7, pdf_page: 329, label: "", caption: "unlabelled line diagram, Prop. VII. 16"}
+  - {entry: book-7, pdf_page: 330, label: "", caption: "unlabelled line diagram, Prop. VII. 17"}
+  - {entry: book-7, pdf_page: 331, label: "", caption: "unlabelled line diagram, Prop. VII. 18"}
+  - {entry: book-7, pdf_page: 332, label: "", caption: "unlabelled line diagram, Prop. VII. 19"}
+  - {entry: book-7, pdf_page: 333, label: "", caption: "unlabelled line diagram, Prop. VII. 20"}
+  - {entry: book-7, pdf_page: 335, label: "", caption: "unlabelled line diagram, Prop. VII. 21"}
+  - {entry: book-7, pdf_page: 336, label: "", caption: "unlabelled line diagram, Prop. VII. 22"}
+  - {entry: book-7, pdf_page: 337, label: "", caption: "unlabelled line diagram, Prop. VII. 23"}
+  - {entry: book-7, pdf_page: 338, label: "", caption: "unlabelled line diagram, Prop. VII. 24"}
+  - {entry: book-7, pdf_page: 339, label: "", caption: "unlabelled line diagram, Prop. VII. 25"}
+  - {entry: book-7, pdf_page: 340, label: "", caption: "unlabelled line diagram, Prop. VII. 26"}
+  - {entry: book-7, pdf_page: 341, label: "", caption: "unlabelled line diagram, Prop. VII. 27"}
+  - {entry: book-7, pdf_page: 342, label: "", caption: "unlabelled line diagram, Prop. VII. 28"}
+  - {entry: book-7, pdf_page: 343, label: "", caption: "unlabelled line diagram, Prop. VII. 29"}
+  - {entry: book-7, pdf_page: 344, label: "", caption: "unlabelled line diagram, Prop. VII. 30"}
+  - {entry: book-7, pdf_page: 345, label: "", caption: "unlabelled line diagram, Prop. VII. 31"}
+  - {entry: book-7, pdf_page: 346, label: "", caption: "unlabelled line diagrams, Props. VII. 32, 33"}
+  - {entry: book-7, pdf_page: 349, label: "", caption: "unlabelled line diagram, Prop. VII. 34"}
+  - {entry: book-7, pdf_page: 350, label: "", caption: "unlabelled line diagram, VII. 34"}
+  - {entry: book-7, pdf_page: 352, label: "", caption: "unlabelled line diagrams, Props. VII. 35, 36"}
+  - {entry: book-7, pdf_page: 353, label: "", caption: "unlabelled line diagrams, VII. 36"}
+  - {entry: book-7, pdf_page: 354, label: "", caption: "unlabelled line diagram, Prop. VII. 37"}
+  - {entry: book-7, pdf_page: 355, label: "", caption: "unlabelled line diagram, Prop. VII. 38"}
+  - {entry: book-7, pdf_page: 356, label: "", caption: "unlabelled line diagram, Prop. VII. 39"}
+  - {entry: book-8, pdf_page: 358, label: "", caption: "unlabelled line diagram, Prop. VIII. 1"}
+  - {entry: book-8, pdf_page: 359, label: "", caption: "unlabelled line diagram, Prop. VIII. 2"}
+  - {entry: book-8, pdf_page: 361, label: "", caption: "unlabelled line diagram, Prop. VIII. 3"}
+  - {entry: book-8, pdf_page: 363, label: "", caption: "unlabelled line diagram, Prop. VIII. 4"}
+  - {entry: book-8, pdf_page: 364, label: "", caption: "unlabelled line diagram, VIII. 4"}
+  - {entry: book-8, pdf_page: 367, label: "", caption: "unlabelled line diagram, Prop. VIII. 5"}
+  - {entry: book-8, pdf_page: 368, label: "", caption: "unlabelled line diagram, Prop. VIII. 6"}
+  - {entry: book-8, pdf_page: 369, label: "", caption: "unlabelled line diagram, Prop. VIII. 7"}
+  - {entry: book-8, pdf_page: 370, label: "", caption: "unlabelled line diagram, Prop. VIII. 8"}
+  - {entry: book-8, pdf_page: 372, label: "", caption: "unlabelled line diagram, Prop. VIII. 9"}
+  - {entry: book-8, pdf_page: 374, label: "", caption: "unlabelled line diagram, Prop. VIII. 10"}
+  - {entry: book-8, pdf_page: 376, label: "", caption: "unlabelled line diagram, Prop. VIII. 11"}
+  - {entry: book-8, pdf_page: 377, label: "", caption: "unlabelled line diagram, Prop. VIII. 12"}
+  - {entry: book-8, pdf_page: 379, label: "", caption: "unlabelled line diagram, Prop. VIII. 13"}
+  - {entry: book-8, pdf_page: 380, label: "", caption: "unlabelled line diagram, Prop. VIII. 14"}
+  - {entry: book-8, pdf_page: 382, label: "", caption: "unlabelled line diagram, Prop. VIII. 15"}
+  - {entry: book-8, pdf_page: 383, label: "", caption: "unlabelled line diagrams, Props. VIII. 16, 17"}
+  - {entry: book-8, pdf_page: 384, label: "", caption: "unlabelled line diagram, Prop. VIII. 18"}
+  - {entry: book-8, pdf_page: 386, label: "", caption: "unlabelled line diagram, Prop. VIII. 19"}
+  - {entry: book-8, pdf_page: 389, label: "", caption: "unlabelled line diagram, Prop. VIII. 20"}
+  - {entry: book-8, pdf_page: 390, label: "", caption: "unlabelled line diagram, Prop. VIII. 21"}
+  - {entry: book-8, pdf_page: 392, label: "", caption: "unlabelled line diagrams, Props. VIII. 22, 23"}
+  - {entry: book-8, pdf_page: 393, label: "", caption: "unlabelled line diagram, Prop. VIII. 24"}
+  - {entry: book-8, pdf_page: 394, label: "", caption: "unlabelled line diagrams, Props. VIII. 25, 26"}
+  - {entry: book-8, pdf_page: 395, label: "", caption: "unlabelled line diagram, Prop. VIII. 27"}
+  - {entry: book-9, pdf_page: 397, label: "", caption: "unlabelled line diagram, Prop. IX. 1"}
+  - {entry: book-9, pdf_page: 398, label: "", caption: "unlabelled line diagram, Prop. IX. 2"}
+  - {entry: book-9, pdf_page: 399, label: "", caption: "unlabelled line diagram, Prop. IX. 3"}
+  - {entry: book-9, pdf_page: 400, label: "", caption: "unlabelled line diagrams, Props. IX. 4, 5"}
+  - {entry: book-9, pdf_page: 401, label: "", caption: "unlabelled line diagram, Prop. IX. 6"}
+  - {entry: book-9, pdf_page: 402, label: "", caption: "unlabelled line diagram, Prop. IX. 7"}
+  - {entry: book-9, pdf_page: 403, label: "", caption: "unlabelled line diagram, Prop. IX. 8"}
+  - {entry: book-9, pdf_page: 405, label: "", caption: "unlabelled line diagram, Prop. IX. 9"}
+  - {entry: book-9, pdf_page: 407, label: "", caption: "unlabelled line diagram, Prop. IX. 10"}
+  - {entry: book-9, pdf_page: 409, label: "", caption: "unlabelled line diagram, Prop. IX. 11"}
+  - {entry: book-9, pdf_page: 410, label: "", caption: "unlabelled line diagram, Prop. IX. 12"}
+  - {entry: book-9, pdf_page: 412, label: "", caption: "unlabelled line diagram, Prop. IX. 13"}
+  - {entry: book-9, pdf_page: 416, label: "", caption: "unlabelled line diagram, Prop. IX. 14"}
+  - {entry: book-9, pdf_page: 417, label: "", caption: "unlabelled line diagram, Prop. IX. 15"}
+  - {entry: book-9, pdf_page: 419, label: "", caption: "unlabelled line diagrams, Props. IX. 16, 17"}
+  - {entry: book-9, pdf_page: 421, label: "", caption: "unlabelled line diagram, Prop. IX. 18"}
+  - {entry: book-9, pdf_page: 422, label: "", caption: "unlabelled line diagram, Prop. IX. 19"}
+  - {entry: book-9, pdf_page: 425, label: "", caption: "unlabelled line diagram, Prop. IX. 20"}
+  - {entry: book-9, pdf_page: 427, label: "", caption: "unlabelled line diagrams, Props. IX. 21-24"}
+  - {entry: book-9, pdf_page: 428, label: "", caption: "unlabelled line diagrams, Props. IX. 25, 26"}
+  - {entry: book-9, pdf_page: 429, label: "", caption: "unlabelled line diagrams, Props. IX. 27-29"}
+  - {entry: book-9, pdf_page: 430, label: "", caption: "unlabelled line diagrams, Props. IX. 30, 31"}
+  - {entry: book-9, pdf_page: 431, label: "", caption: "unlabelled line diagram, Prop. IX. 32"}
+  - {entry: book-9, pdf_page: 432, label: "", caption: "unlabelled line diagrams, Props. IX. 33, 34"}
+  - {entry: book-9, pdf_page: 433, label: "", caption: "unlabelled line diagram, Prop. IX. 35"}
+  - {entry: book-9, pdf_page: 435, label: "", caption: "unlabelled line diagram, Prop. IX. 36"}
+scan_problems:
+  - {pdf_page: 1, problem: "Google Books notice page, not part of the book"}
+  - {pdf_page: 2, problem: "front cover; PDF 3 is a library bookplate and PDF 4-9 are blank endpapers, all outside the book"}
+  - {pdf_page: 11, problem: "library stamp (Stanford) on the title verso; stamps also on PDF 14 and 15, partly over the text margin"}
+  - {pdf_page: 91, problem: "show-through of the facing page at the head; the Book heading itself is clear"}
+  - {pdf_page: 406, problem: "left edge of the text block cropped off (p. 393, IX. 8-10): every line loses its first 1-3 letters ('nd A is cube', 'or the same reason', 'herefore'), and line-initial words and symbols in the algebraic note are lost; restore from context or another copy"}
+  - {pdf_page: 413, problem: "grey shading/stain over the right part of the text block; text still legible but faint"}
+  - {pdf_page: 427, problem: "grey shading over the upper right of the text (also PDF 429, 435)"}
+  - {pdf_page: 437, problem: "grey rectangle over part of the running head and first lines"}
+  - {pdf_page: 441, problem: "grey shading over the right column of the Greek index (also PDF 445, 447, 449 in the English index)"}
+  - {pdf_page: 451, problem: "PDF 451-454 blank leaves, 455 library date-due slip and barcode, 456 back cover; outside the book"}
+uncertain:
+  - {pdf_page: 10, what: "No half-title in the scan; the front-matter count starts at the title page as [i] (title [i], verso [ii], contents [iii], blank [iv]). The printed book may have had a half-title, which would make the title p. [iii]."}
+  - {pdf_page: 18, what: "Figure list built from contact sheets: small line diagrams in Books V and VII-IX may have been missed or miscounted; captions give the proposition the diagram seems to belong to, read from position on the page, and must be checked against the running head"}
+  - {pdf_page: 339, what: "Not sure the line diagrams on PDF 339, 347, 377 and 381 are present (347 and 381 not listed; 339 and 377 listed)"}
+  - {pdf_page: 153, what: "Possible small line diagram on PDF 153 (Prop. V. 3) not listed; check"}
+  - {pdf_page: 308, what: "The 'Historical note' (p. 295) in Book VII is not in the table of contents; kept inside book-7"}
+summary: "Volume II (Books III-IX) of Heath's 1908 translation of Euclid's Elements with commentary, Cambridge University Press: 7 Books plus the Greek and English indexes, 9 entries. Printed page = PDF page - 13 from p. 1 (PDF 14) to p. 437 (PDF 450). The Google scan is clean and complete apart from library leaves and some grey shading near the end; about 330 pages carry unlabelled diagrams."
