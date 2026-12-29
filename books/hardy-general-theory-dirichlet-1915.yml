@@ -10,6 +10,9 @@ identifiers: {oclc: '31125594'}
 rights:
   basis: us-public-domain-by-age
   evidence: Dated 1915 in the scan (date printed on PDF p. 7; title page on PDF p. 11, its back on PDF p. 12); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.29.1715+g4a57e7a, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+people:
+  - {name: "G. H. Hardy", died: 1947, source: "https://www.wikidata.org/wiki/Q184337"}
+  - {name: "Marcel Riesz", died: 1969, source: "https://www.wikidata.org/wiki/Q45099"}
 scans:
   - provider: internet-archive
     provider_id: cu31924060184441

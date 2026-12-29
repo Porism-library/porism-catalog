@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Dated 1922 in the scan (date printed on PDF p. 5; title page on PDF p. 5, its back on PDF p. 6); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.29.1715+g4a57e7a, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+people:
+  - {name: "G. N. Watson", died: 1965, source: "https://www.wikidata.org/wiki/Q924510"}
 scans:
   - provider: internet-archive
     provider_id: treatiseontheory00watsuoft

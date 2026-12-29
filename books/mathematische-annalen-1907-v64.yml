@@ -40,7 +40,7 @@ people:
   - {name: "J. Hjelmslev", died: 1950, source: "https://www.wikidata.org/wiki/Q936255"}
   - {name: "Ernst Jacobsthal", died: 1965, source: "https://www.wikidata.org/wiki/Q77918"}
   - {name: "E. Busche", died: 1916, source: "https://www.wikidata.org/wiki/Q95008167"}
-  - {name: "O. Losehand", died: unknown}
+  - {name: "O. Losehand", died: unknown, note: "Born 1881."}
   - {name: "Gino Loria", died: 1954, source: "https://www.wikidata.org/wiki/Q926791"}
   - {name: "Albert Fleck", died: 1943, source: "https://www.deutsche-biographie.de/sfz045_00099_1.html"}
 scans:

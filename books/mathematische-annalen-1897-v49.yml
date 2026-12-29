@@ -26,7 +26,7 @@ people:
   - {name: "Arthur Hirsch", died: 1948, source: "https://www.wikidata.org/wiki/Q37733620"}
   - {name: "H. Weber", died: 1913, source: "https://www.wikidata.org/wiki/Q77512"}
   - {name: "Lothar Heffter", died: 1962, source: "https://www.wikidata.org/wiki/Q73667"}
-  - {name: "Alfred Bochert", died: unknown, note: "Doctorate Breslau 1877."}
+  - {name: "Alfred Bochert", died: unknown, note: "Born 1852."}
   - {name: "E. Netto", died: 1919, source: "https://www.wikidata.org/wiki/Q68553"}
   - {name: "Friedrich Engel", died: 1941, source: "https://www.wikidata.org/wiki/Q70905"}
   - {name: "A. B. Basset", died: 1930, source: "https://www.wikidata.org/wiki/Q4722294"}
