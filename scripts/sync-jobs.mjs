@@ -9,7 +9,7 @@ import { replay, claimRule, LEASE_HOURS, who } from "./claims.mjs";
 import { buildScoutJobs, loadBacklog } from "./backlog.mjs";
 import { prioritize, readTargets, entriesPerSurvey, toFinish } from "./priority.mjs";
 import { openScoutPrs, currentAttention, attentionReasons, toldReasons, syncAttention, stuckJobs, firstLine } from "./attention.mjs";
-import { reviewJobs, reviewTarget, submission, parsePr } from "./reviews.mjs";
+import { reviewJobs, reviewTarget, scoutAgain, submission, parsePr } from "./reviews.mjs";
 import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } from "./reports.mjs";
 import { readyForFigures, figureStateFrom, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
 import { openListingPrs, readAllEntries, newlyListable } from "./listing.mjs";
@@ -289,6 +289,20 @@ for (const job of reviewJobs(queue, claims)) {
   if (state !== "open") continue;
   reviews.push(job);
   await readClaim(job);
+}
+
+// A merged scout batch that is still wanted starts over on a new issue.
+for (const job of queue) {
+  const claim = claims[job.job_id]?.claim;
+  if (dryRun || job.kind !== "scout" || claim?.status !== "submitted") continue;
+  const p = parsePr(claim.pr);
+  if (!p || `${p.owner}/${p.repo}` !== `${r.owner}/${r.repo}`.toLowerCase()) continue;
+  try {
+    const why = scoutAgain(await gh("GET", `/repos/${p.owner}/${p.repo}/pulls/${p.number}`));
+    if (why) await reopen(job.job_id, why);
+  } catch (e) {
+    console.log(`::warning::could not read ${claim.pr}: ${String(e.message).slice(0, 100)}`);
+  }
 }
 
 // The order of the queue (scripts/priority.mjs) depends on what is waiting, so it comes after
