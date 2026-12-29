@@ -1,0 +1,640 @@
+book_id: newton-principia-1846
+surveyed: '2026-12-29T14:50:44Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.3
+  tokens:
+  minutes: 15.0
+scan:
+  provider: internet-archive
+  provider_id: newtonspmathema00newtrich
+  file: newtonspmathema00newtrich.pdf
+  sha256: 07ff23e18f431ec812a6c954ce57c3ec1e92dbc2ea01e16f228eb22ba97de370
+  bytes: 60451456
+  url: https://archive.org/download/newtonspmathema00newtrich/newtonspmathema00newtrich.pdf
+ocr:
+  prose_pages: 563
+  median_prose_confidence: 94.6
+  weak_pages: []
+checks:
+  facts:
+    page_numbers_found: 484 of 577
+    page_numbers_not_found:
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 16
+      - 17
+      - 32
+      - 52
+      - 59
+      - 70
+      - 73
+      - 74
+      - 75
+      - 76
+      - 77
+      - 78
+      - 79
+      - 81
+      - 84
+      - 86
+      - 87
+      - 93
+      - 120
+      - 156
+      - 157
+      - 158
+      - 164
+      - 167
+      - 174
+      - 185
+      - 186
+      - 187
+      - 190
+      - 192
+      - 196
+      - 205
+      - 214
+      - 217
+    conventions: 9
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: "no"
+    entries: 43
+    figures: 214
+    uncertain: 7
+  warnings:
+    - 'contents[4] (part-1): its title is not found near the top of PDF page 77 in the OCR text (match 0.33); check the start page'
+    - 'contents[8] (ch4): its title is not found near the top of PDF page 109 in the OCR text (match 0.53); check the start page'
+    - 'contents[12] (ch8): its title is not found near the top of PDF page 159 in the OCR text (match 0.51); check the start page'
+    - 'contents[13] (ch9): its title is not found near the top of PDF page 165 in the OCR text (match 0.47); check the start page'
+    - 'contents[16] (ch12): its title is not found near the top of PDF page 188 in the OCR text (match 0.55); check the start page'
+    - 'contents[19] (ch15): its title is not found near the top of PDF page 239 in the OCR text (match 0.53); check the start page'
+    - 'contents[21] (part-2): its title is not found near the top of PDF page 255 in the OCR text (match 0.37); check the start page'
+    - 'contents[32] (ch26): its title is not found near the top of PDF page 389 in the OCR text (match 0.58); check the start page'
+    - 'contents[37] (ch31): its title is not found near the top of PDF page 446 in the OCR text (match 0.52); check the start page'
+    - 'contents[38] (ch32): its title is not found near the top of PDF page 509 in the OCR text (match 0.56); check the start page'
+    - PDF pages 16-16 between introduction and life belong to no entry
+    - PDF pages 70-72 between life and preface belong to no entry
+    - PDF pages 76-78 between preface and ch1 belong to no entry
+    - PDF pages 255-256 between ch16 and ch17 belong to no entry
+    - PDF pages 386-388 between ch25 and ch26 belong to no entry
+    - PDF pages 514-516 between ch32 and ch33 belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: decimal comma; full stops in tables (sexagesimal)'
+pdf_pages: 594
+title_page: 9
+contents_pages: []
+page_map:
+  - {pdf_first: 9, pdf_last: 16, printed_first: "i", style: roman}
+  - {pdf_first: 17, pdf_last: 70, printed_first: "9", style: arabic}
+  - {pdf_first: 73, pdf_last: 78, printed_first: "lxvii", style: roman}
+  - {pdf_first: 79, pdf_last: 587, printed_first: "73", style: arabic}
+contents:
+  - id: dedication
+    kind: front-matter
+    title: "Dedication"
+    pages: "iii-iv"
+    pdf_pages: "11-12"
+    note: "To the Teachers of the Normal School of the State of New-York; signed N. W. Chittenden. Page iv is printed '4'."
+  - id: introduction
+    kind: front-matter
+    title: "Introduction to the American edition"
+    pages: "v-vii"
+    pdf_pages: "13-15"
+    note: "PDF 16 (p. viii) is blank."
+  - id: life
+    kind: front-matter
+    title: "Life of Sir Isaac Newton"
+    pages: "9-61"
+    pdf_pages: "17-69"
+    note: "By N. W. Chittenden. The first page carries no number. PDF 70 (p. 62) is blank."
+  - id: preface
+    kind: front-matter
+    title: "The author's preface"
+    pages: "lxvii-lxix"
+    pdf_pages: "73-75"
+    note: "Newton's preface, dated 1686, followed on the same page by his short notes on the second and third editions. Before it, PDF 71 is an unnumbered half-title 'The Principia.' with a blank verso (PDF 72). PDF 76 is blank."
+  - id: part-1
+    kind: part
+    number: "I"
+    title: "Book I. Of the motion of bodies"
+    pages: "lxxi"
+    pdf_pages: "77"
+    note: "A half-title 'BOOK I.' (PDF 77, verso blank) stands before the Definitions and Axioms in this binding, so those are entered here as Book I's first chapters. The heading 'BOOK I. OF THE MOTION OF BODIES.' itself is printed on PDF 101 above Section I."
+  - id: ch1
+    kind: chapter
+    title: "Definitions"
+    pages: "73-82"
+    pdf_pages: "79-88"
+    note: "Headed 'The Mathematical Principles of Natural Philosophy. Definitions.' Definitions I-VIII and the Scholium on time, space, place and motion."
+  - id: ch2
+    kind: chapter
+    title: "Axioms, or laws of motion"
+    pages: "83-94"
+    pdf_pages: "89-100"
+    note: "Laws I-III, Corollaries I-VI, Scholium."
+  - id: ch3
+    kind: chapter
+    number: "I"
+    title: "Of the method of first and last ratios of quantities, by the help whereof we demonstrate the propositions that follow"
+    pages: "95-103"
+    pdf_pages: "101-109"
+    note: "Lemmas I-XI. Section II starts lower down p. 103."
+  - id: ch4
+    kind: chapter
+    number: "II"
+    title: "Of the invention of centripetal forces"
+    pages: "103-116"
+    pdf_pages: "109-122"
+    note: "Props. I-X, Lemma XII. Section III starts lower down p. 116."
+  - id: ch5
+    kind: chapter
+    number: "III"
+    title: "Of the motion of bodies in eccentric conic sections"
+    pages: "116-125"
+    pdf_pages: "122-131"
+    note: "Props. XI-XVII, Lemmas XIII-XIV."
+  - id: ch6
+    kind: chapter
+    number: "IV"
+    title: "Of the finding of elliptic, parabolic, and hyperbolic orbits, from the focus given"
+    pages: "125-131"
+    pdf_pages: "131-137"
+    note: "Lemmas XV-XVI, Props. XVIII-XXI."
+  - id: ch7
+    kind: chapter
+    number: "V"
+    title: "How the orbits are to be found when neither focus is given"
+    pages: "131-153"
+    pdf_pages: "137-159"
+    note: "Lemmas XVII-XXVII, Props. XXII-XXIX."
+  - id: ch8
+    kind: chapter
+    number: "VI"
+    title: "How the motions are to be found in given orbits"
+    pages: "153-159"
+    pdf_pages: "159-165"
+    note: "Props. XXX-XXXI, Lemma XXVIII."
+  - id: ch9
+    kind: chapter
+    number: "VII"
+    title: "Concerning the rectilinear ascent and descent of bodies"
+    pages: "159-167"
+    pdf_pages: "165-173"
+    note: "Props. XXXII-XXXIX."
+  - id: ch10
+    kind: chapter
+    number: "VIII"
+    title: "Of the invention of orbits wherein bodies will revolve, being acted upon by any sort of centripetal force"
+    pages: "168-172"
+    pdf_pages: "174-178"
+    note: "Props. XL-XLII."
+  - id: ch11
+    kind: chapter
+    number: "IX"
+    title: "Of the motion of bodies in moveable orbits; and of the motion of the apsides"
+    pages: "172-182"
+    pdf_pages: "178-188"
+    note: "Props. XLIII-XLV."
+  - id: ch12
+    kind: chapter
+    number: "X"
+    title: "Of the motion of bodies in given superficies; and of the reciprocal motion of funependulous bodies"
+    pages: "182-194"
+    pdf_pages: "188-200"
+    note: "Props. XLVI-LVI."
+  - id: ch13
+    kind: chapter
+    number: "XI"
+    title: "Of the motions of bodies tending to each other with centripetal forces"
+    pages: "194-218"
+    pdf_pages: "200-224"
+    note: "Props. LVII-LXIX, including Prop. LXVI with its 22 corollaries on the lunar theory."
+  - id: ch14
+    kind: chapter
+    number: "XII"
+    title: "Of the attractive forces of spherical bodies"
+    pages: "218-233"
+    pdf_pages: "224-239"
+    note: "Props. LXX-LXXXIV, Lemma XXIX."
+  - id: ch15
+    kind: chapter
+    number: "XIII"
+    title: "Of the attractive forces of bodies which are not of a spherical figure"
+    pages: "233-243"
+    pdf_pages: "239-249"
+    note: "Props. LXXXV-XCIII."
+  - id: ch16
+    kind: chapter
+    number: "XIV"
+    title: "Of the motion of very small bodies when agitated by centripetal forces tending to the several parts of any very great body"
+    pages: "243-248"
+    pdf_pages: "249-254"
+    note: "Props. XCIV-XCVIII. Book I ends on p. 248."
+  - id: part-2
+    kind: part
+    number: "II"
+    title: "Book II. Of the motion of bodies"
+    pages: "249"
+    pdf_pages: "255"
+    note: "Half-title 'BOOK II.' (PDF 255, verso blank). The heading is repeated on PDF 257 above Section I."
+  - id: ch17
+    kind: chapter
+    number: "I"
+    title: "Of the motion of bodies that are resisted in the ratio of the velocity"
+    pages: "251-258"
+    pdf_pages: "257-264"
+    note: "Props. I-IV, Lemma I."
+  - id: ch18
+    kind: chapter
+    number: "II"
+    title: "Of the motion of bodies that are resisted in the duplicate ratio of their velocities"
+    pages: "258-278"
+    pdf_pages: "264-284"
+    note: "Props. V-X, Lemma II (moments, Newton's fluxions)."
+  - id: ch19
+    kind: chapter
+    number: "III"
+    title: "Of the motions of bodies which are resisted partly in the ratio of the velocities, and partly in the duplicate of the same ratio"
+    pages: "279-286"
+    pdf_pages: "285-292"
+    note: "Props. XI-XIV."
+  - id: ch20
+    kind: chapter
+    number: "IV"
+    title: "Of the circular motion of bodies in resisting mediums"
+    pages: "287-292"
+    pdf_pages: "293-298"
+    note: "Lemma III, Props. XV-XVIII."
+  - id: ch21
+    kind: chapter
+    number: "V"
+    title: "Of the density and compression of fluids; and of hydrostatics"
+    pages: "293-303"
+    pdf_pages: "299-309"
+    note: "The definition of a fluid; Props. XIX-XXIII."
+  - id: ch22
+    kind: chapter
+    number: "VI"
+    title: "Of the motion and resistance of funependulous bodies"
+    pages: "303-322"
+    pdf_pages: "309-328"
+    note: "Props. XXIV-XXXI and a General Scholium on pendulum experiments, with tables."
+  - id: ch23
+    kind: chapter
+    number: "VII"
+    title: "Of the motion of fluids, and the resistance made to projected bodies"
+    pages: "323-356"
+    pdf_pages: "329-362"
+    note: "Props. XXXII-XL, Lemmas IV-VII, and many tables of falling-body experiments."
+  - id: ch24
+    kind: chapter
+    number: "VIII"
+    title: "Of motion propagated through fluids"
+    pages: "356-370"
+    pdf_pages: "362-376"
+    note: "Props. XLI-L."
+  - id: ch25
+    kind: chapter
+    number: "IX"
+    title: "Of the circular motion of fluids"
+    pages: "370-379"
+    pdf_pages: "376-385"
+    note: "Hypothesis; Props. LI-LIII. Book II ends on p. 379; PDF 386 (p. 380) is blank."
+  - id: part-3
+    kind: part
+    number: "III"
+    title: "Book III"
+    pages: "381"
+    pdf_pages: "387"
+    note: "Half-title 'BOOK III.' (PDF 387, verso blank). The heading on PDF 389 is only 'BOOK III.', with no subtitle."
+  - id: ch26
+    kind: chapter
+    title: "Introduction to Book III"
+    pages: "383"
+    pdf_pages: "389"
+    note: "Text printed under the heading 'BOOK III.' with no title of its own ('In the preceding Books I have laid down the principles of philosophy ...'); the title here is supplied."
+  - id: ch27
+    kind: chapter
+    title: "Rules of reasoning in philosophy"
+    pages: "384-385"
+    pdf_pages: "390-391"
+    note: "Rules I-IV."
+  - id: ch28
+    kind: chapter
+    title: "Phaenomena, or appearances"
+    pages: "386-389"
+    pdf_pages: "392-395"
+    note: "Phaenomena I-VI, with tables of satellite and planetary periods. The heading prints the æ ligature: 'PHÆNOMENA'."
+  - id: ch29
+    kind: chapter
+    title: "Propositions (I-XXXIII)"
+    pages: "390-437"
+    pdf_pages: "396-443"
+    note: "The heading 'PROPOSITIONS.' stands on p. 390; Book III's propositions run on without sections to Prop. XLII. They are cut into three entries here because of their length (114 pages). This entry runs from Prop. I to the Scholium after Prop. XXXIII, which ends at the top of p. 437."
+  - id: ch30
+    kind: chapter
+    title: "Of the motion of the moon's nodes"
+    pages: "437-440"
+    pdf_pages: "443-446"
+    note: "John Machin's treatment, which Newton's Scholium to Prop. XXXIII introduces and prints inside quotation marks: Propositions I-II, a Corollary and a Scholium of its own. It ends partway down p. 440."
+  - id: ch31
+    kind: chapter
+    title: "Propositions (XXXIV-XLII)"
+    pages: "440-503"
+    pdf_pages: "446-509"
+    note: "Book III resumes at Prop. XXXIV on p. 440. This entry covers the moon, tides, precession (Lemmas I-III, Hypothesis II, Props. XXXIV-XXXIX) and the comets (Lemmas IV-XI, Props. XL-XLII), with many observation tables. The General Scholium starts lower down p. 503."
+  - id: ch32
+    kind: chapter
+    title: "General scholium"
+    pages: "503-507"
+    pdf_pages: "509-513"
+    note: "Ends with 'END OF THE MATHEMATICAL PRINCIPLES.' Has footnotes on p. 505. PDF 514 (p. 508) is blank."
+  - id: part-4
+    kind: part
+    title: "The system of the world"
+    pages: "509"
+    pdf_pages: "515"
+    note: "Half-title (PDF 515, verso blank)."
+  - id: ch33
+    kind: chapter
+    title: "The system of the world"
+    pages: "511-572"
+    pdf_pages: "517-578"
+    note: "Continuous text with no section headings, cross-referenced to the Principia by page ('p. 386'). Near its end are Lemmas I-V and Problems I-II on comet orbits (pp. 567-572). Ends 'END OF THE SYSTEM OF THE WORLD.' Its paragraph topics are listed in the Contents (appendix-a)."
+  - id: appendix-a
+    kind: appendix
+    title: "Contents of the system of the world"
+    pages: "573-574"
+    pdf_pages: "579-580"
+    note: "A list of the System's topics with page numbers (dot leaders). This is the volume's only table of contents; the Principia itself has none."
+  - id: index
+    kind: appendix
+    title: "Index to the Principia"
+    pages: "575-581"
+    pdf_pages: "581-587"
+    note: "Two columns with dot leaders. A reader has pencilled marks in the margins."
+notation:
+  - "Language: English of Motte's 1729 translation, revised 1846. Keep the spelling and punctuation of the time: centripetal, ellipsis (for ellipse), apsides, superficies, mediums, funependulous, favour, honour, 'sub-duplicate', 'sesquiplicate', 'subtriplicate', 'reciprocally', 'Phænomena' (æ ligature), 'Q.E.D.', 'Q.E.F.' and 'Q.E.I.' at the ends of demonstrations, constructions and investigations."
+  - "Structure inside each chapter: Lemmas, Propositions, Hypotheses and Rules in roman numerals; each Proposition is also numbered as a Theorem or a Problem ('PROPOSITION XI. PROBLEM VI.'). Propositions are numbered straight through each Book: Book I runs I-XCVIII, Book II I-LIII, Book III I-XLII. Lemmas also run on through each Book. Under them come 'Cor. 1.' ... (corollaries in arabic numerals), 'Case 1.', 'Scholium.' and 'The same otherwise.' The statement of each Lemma or Proposition is set in italic."
+  - "Citations are abbreviated: '(by Cor. 2, Prop. XIII)', '(Lem. XI)', '(Prop. XXXIX, Book I)', '(by Cor. 1, Theor. III)', 'Sect. II', 'Law III', 'Cor. IV of the Laws'. In the System of the World, citations are to pages of this edition: '(p. 386)'."
+  - "No equations are numbered. Displays are rare: most algebra runs in the text."
+  - "Fonts: points and lines in figures, and quantities named after them, are upright roman capitals (AB, SP, VCP); lowercase letters for points or quantities are italic (p, q, b, c, m, n). The same letter can mark two different points in its capital and lowercase forms (VCP and VCp on p. 180, PDF 186), so keep the case exactly. Superscripts are set small and upright (A^m, A^3)."
+  - "Algebra: multiplication is shown by '×' or by juxtaposition (SP × QT, AT × CT). Powers are superscripts, often fractional ('A^{m/n}', '1/2'). The surd sign √ is printed without a vinculum in front of a fraction or quantity (p. 180, PDF 186); write \\sqrt{...} over the argument the context implies. Fractions are built up, or set inline with a slash or a horizontal bar. The '+' and '−' signs are usual; 'the ratio of A to B' is generally in words."
+  - "Numbers: the decimal separator is the comma ('10759,275', '0,0002' on pp. 388-389, PDF 394-395), as are thousands separators in some tables. Keep the comma as printed: write '10759{,}275' in math."
+  - "Angles and times: degrees, minutes, seconds and thirds as 19° 18' 1'' 23''' (thirds appear on p. 440, PDF 446); hours as a superscript h ('17^h. 2''', p. 479, PDF 485); 'deg.' is also spelled out."
+  - "Astronomical signs: the planet signs ♄ ♃ ♂ ♁ ♀ ☿ head table columns (pp. 387-389, PDF 393-395), and the zodiac signs (♈ ... ♓) give longitudes in the comet tables and text (pp. 474-500, PDF 480-506, and the System of the World). Greek letters appear only as Bayer star names (σ, τ, p. 479, PDF 485)."
+  - "Tables: many tables of observations and experiments, especially Book II Sect. VI-VII (pp. 316-354) and Book III on comets (pp. 474-501). Columns hold degrees and minutes, sometimes with zodiac signs; ditto marks are printed as '\"'."
+  - "Footnotes are marked with *, †, ‡ (e.g. General Scholium, p. 505)."
+  - "Running heads alternate: 'THE MATHEMATICAL PRINCIPLES [Book I.' and 'Sec. II.] OF NATURAL PHILOSOPHY.' Do not transcribe them. Signature marks at the feet of pages (e.g. '8', '13', '27') are not text either."
+conventions:
+  - {glyphs: "P / p (point labels)", rule: "Capitals are upright roman with serifs (P, C); the lowercase letter is a smaller sloping italic p with a descender. Both forms of one letter name different points ('VCP' and 'VCp' a line apart), so the case and italic must be kept.", latex: 'VCP, VCp (write \mathrm{VCP} in math or keep the upright capitals as the book does)', reference_pdf_pages: [186], settled: true, crops: [{pdf_page: 186, box: [558, 95, 50, 28], shows: 'VCp'}, {pdf_page: 186, box: [72, 152, 42, 26], shows: 'VCP'}]}
+  - {glyphs: "√ surd without vinculum", rule: "The radical sign is printed in front of a built-up fraction or a quantity with no bar over it; its reach is the fraction or term that follows.", latex: '\sqrt{\frac{mb+nc}{b+c}}', reference_pdf_pages: [186], settled: true, crops: [{pdf_page: 186, box: [130, 145, 180, 52], shows: '1 \text{ to } \sqrt{\frac{mb+nc}{b+c}}'}]}
+  - {glyphs: "superscripts on capitals", rule: "Exponents on capital letters are small upright letters or figures sitting high (A^m, A^n, A^3). Write them as ordinary exponents; in LaTeX the roman exponent letter is still the variable m, n.", latex: '\frac{bA^m + cA^n}{A^3}', reference_pdf_pages: [186], settled: true, crops: [{pdf_page: 186, box: [345, 248, 110, 45], shows: '\frac{bA^m + cA^n}{A^3}'}]}
+  - {glyphs: "planet signs", rule: "Saturn ♄ (h-like), Jupiter ♃ (4-like), Mars ♂ (circle with arrow), Earth ♁ (circle with cross), Venus ♀, Mercury ☿. They head the columns of the planetary tables.", latex: '\saturn \jupiter \mars \earth \venus \mercury (wasysym)', reference_pdf_pages: [394, 395], settled: true, crops: [{pdf_page: 394, box: [60, 978, 820, 55], shows: '\saturn\ 10759{,}275 \quad \jupiter\ 4332{,}514 \quad \mars\ 686{,}9785 \quad \earth\ 365{,}2565 \quad \venus\ 224{,}6176 \quad \mercury\ 87{,}9692'}]}
+  - {glyphs: "zodiac signs", rule: "Signs of the zodiac stand before degrees of longitude (♌ 29 deg., ♍ 3° 23'). Read each by shape: Leo is the looped ♌, Virgo the m-like ♍.", latex: '\leo, \virgo, \aries ... (wasysym)', reference_pdf_pages: [485], settled: true, crops: [{pdf_page: 485, box: [578, 92, 150, 28], shows: '\leo\ 29 \text{ deg.}'}, {pdf_page: 485, box: [352, 155, 120, 28], shows: '\virgo\ 3^\circ\, 23'''}]}
+  - {glyphs: "σ, τ / italic o, t", rule: "Greek letters appear only as Bayer star names, in prose ('which are σ and τ in Bayer'). σ is round with a flat tail to the right, and τ has a flat top bar with no cross-stroke below it. Elsewhere an italic o or t is Latin.", latex: '\sigma, \tau', reference_pdf_pages: [485], settled: true, crops: [{pdf_page: 485, box: [160, 198, 80, 28], shows: '\sigma \text{ and } \tau'}]}
+  - {glyphs: "decimal comma", rule: "The decimal separator is a comma, kept as printed: 10759,275 means 10759.275.", latex: '10759{,}275', reference_pdf_pages: [394], settled: true}
+  - {glyphs: "Gemini ♊ / roman II; Cancer ♋ / '69'", rule: "The comet tables also print Cancer (like '69' on its side) and Gemini, which looks exactly like a roman numeral II. Inside a longitude column, before degrees, II is the sign Gemini, not a numeral; in headings and citations it is the numeral.", latex: '\gemini, \cancer (wasysym)', reference_pdf_pages: [506], settled: true, crops: [{pdf_page: 506, box: [248, 150, 100, 24], shows: '\cancer\ 13.05.42'}, {pdf_page: 506, box: [248, 245, 100, 22], shows: '\gemini\ 27.55.\ 3'}]}
+  - {glyphs: "full stops in tables (sexagesimal)", rule: "In the comet tables full stops separate days, hours and minutes, or degrees, minutes and seconds ('13.12.55', '13.05.42', '10. 7. 6'); a space stands for a leading zero. They are not decimal points: keep them as printed and never turn them into commas.", latex: '13.05.42', reference_pdf_pages: [506], settled: true}
+html_chunking: {level: 1, section_list: "no", reason: "Each Section of a Book is one chapter, of 1-64 pages, most of 2-34 (ch26 is 1 page; ch29 48, ch33 62 and ch31 64 pages are much longer, and ch33 has no internal headings); its parts are lemmas and propositions rather than titled sections, so one web page per chapter."}
+figures:
+  - {entry: ch2, pdf_page: 90, label: "", caption: "unlabelled diagram (Cor. I of the Laws: parallelogram ABCD), faint"}
+  - {entry: ch2, pdf_page: 91, label: "", caption: "unlabelled diagram (Cor. II of the Laws: wheel and weights)"}
+  - {entry: ch2, pdf_page: 96, label: "", caption: "unlabelled diagram (Scholium: pendulum experiments)"}
+  - {entry: ch2, pdf_page: 99, label: "", caption: "unlabelled diagram (Scholium: globe cut by a plane)"}
+  - {entry: ch3, pdf_page: 101, label: "", caption: "unlabelled diagram (Lemma II)"}
+  - {entry: ch3, pdf_page: 102, label: "", caption: "unlabelled diagrams (Lemmas III-IV), two"}
+  - {entry: ch3, pdf_page: 103, label: "", caption: "unlabelled diagram (Lemma VI)"}
+  - {entry: ch3, pdf_page: 104, label: "", caption: "unlabelled diagram (Lemma VIII)"}
+  - {entry: ch3, pdf_page: 105, label: "", caption: "unlabelled diagram (Lemma IX)"}
+  - {entry: ch3, pdf_page: 106, label: "", caption: "unlabelled diagram (Lemma XI)"}
+  - {entry: ch3, pdf_page: 107, label: "", caption: "unlabelled diagram (Lemma XI, Cor.)"}
+  - {entry: ch4, pdf_page: 110, label: "", caption: "unlabelled diagram (Prop. I)"}
+  - {entry: ch4, pdf_page: 111, label: "", caption: "unlabelled diagram (Prop. II)"}
+  - {entry: ch4, pdf_page: 115, label: "", caption: "unlabelled diagram (Prop. V)"}
+  - {entry: ch4, pdf_page: 116, label: "", caption: "unlabelled diagram (Prop. VI)"}
+  - {entry: ch4, pdf_page: 117, label: "", caption: "unlabelled diagram (Prop. VII)"}
+  - {entry: ch4, pdf_page: 118, label: "", caption: "unlabelled diagram (Prop. VII, the same otherwise)"}
+  - {entry: ch4, pdf_page: 119, label: "", caption: "unlabelled diagrams (Props. VIII-IX), two"}
+  - {entry: ch4, pdf_page: 120, label: "", caption: "unlabelled diagram (Prop. X)"}
+  - {entry: ch5, pdf_page: 122, label: "", caption: "unlabelled diagram (Prop. XI)"}
+  - {entry: ch5, pdf_page: 124, label: "", caption: "unlabelled diagram (Prop. XII)"}
+  - {entry: ch5, pdf_page: 125, label: "", caption: "unlabelled diagrams (Lemma XIV, Prop. XIII), two"}
+  - {entry: ch5, pdf_page: 127, label: "", caption: "unlabelled diagram"}
+  - {entry: ch5, pdf_page: 128, label: "", caption: "unlabelled diagram (Prop. XVI)"}
+  - {entry: ch5, pdf_page: 129, label: "", caption: "unlabelled diagram (Prop. XVII)"}
+  - {entry: ch6, pdf_page: 131, label: "", caption: "unlabelled diagrams (Scholium; Lemma XV), two"}
+  - {entry: ch6, pdf_page: 132, label: "", caption: "unlabelled diagrams (Props. XVIII-XIX), two"}
+  - {entry: ch6, pdf_page: 133, label: "", caption: "unlabelled diagrams (Prop. XX), two"}
+  - {entry: ch6, pdf_page: 134, label: "", caption: "unlabelled diagrams (Prop. XX, cases), two"}
+  - {entry: ch6, pdf_page: 135, label: "", caption: "unlabelled diagrams (Lemma XVI), two"}
+  - {entry: ch6, pdf_page: 136, label: "", caption: "unlabelled diagrams (Prop. XXI and Scholium), two"}
+  - {entry: ch7, pdf_page: 137, label: "", caption: "unlabelled diagram (Lemma XVII)"}
+  - {entry: ch7, pdf_page: 138, label: "", caption: "unlabelled diagrams (Lemma XVII-XVIII), two"}
+  - {entry: ch7, pdf_page: 139, label: "", caption: "unlabelled diagram (Lemma XVIII, Scholium)"}
+  - {entry: ch7, pdf_page: 140, label: "", caption: "unlabelled diagram (Lemma XIX)"}
+  - {entry: ch7, pdf_page: 141, label: "", caption: "unlabelled diagrams (Lemma XX), two"}
+  - {entry: ch7, pdf_page: 142, label: "", caption: "unlabelled diagram (Lemma XXI)"}
+  - {entry: ch7, pdf_page: 143, label: "", caption: "unlabelled diagrams (Prop. XXII), two"}
+  - {entry: ch7, pdf_page: 144, label: "", caption: "unlabelled diagrams (Prop. XXII, Scholium), two"}
+  - {entry: ch7, pdf_page: 145, label: "", caption: "unlabelled diagrams (Prop. XXIII), two"}
+  - {entry: ch7, pdf_page: 146, label: "", caption: "unlabelled diagram (Prop. XXIV)"}
+  - {entry: ch7, pdf_page: 147, label: "", caption: "unlabelled diagrams (Lemma XXII), two"}
+  - {entry: ch7, pdf_page: 149, label: "", caption: "unlabelled diagram (Prop. XXV)"}
+  - {entry: ch7, pdf_page: 150, label: "", caption: "unlabelled diagrams (Prop. XXVI, Lemma XXIII), two"}
+  - {entry: ch7, pdf_page: 151, label: "", caption: "unlabelled diagram (Lemma XXIV)"}
+  - {entry: ch7, pdf_page: 152, label: "", caption: "unlabelled diagrams (Lemma XXV, Prop. XXVII), two"}
+  - {entry: ch7, pdf_page: 153, label: "", caption: "unlabelled diagram (Scholium)"}
+  - {entry: ch7, pdf_page: 154, label: "", caption: "unlabelled diagram (Lemma XXVI)"}
+  - {entry: ch7, pdf_page: 155, label: "", caption: "unlabelled diagram (Lemma XXVI)"}
+  - {entry: ch7, pdf_page: 156, label: "", caption: "unlabelled diagrams (Prop. XXVIII, Lemma XXVII), two"}
+  - {entry: ch7, pdf_page: 157, label: "", caption: "unlabelled diagram (Lemma XXVII)"}
+  - {entry: ch7, pdf_page: 158, label: "", caption: "unlabelled diagram (Prop. XXIX)"}
+  - {entry: ch7, pdf_page: 159, label: "", caption: "unlabelled diagram (Prop. XXIX, Scholium)"}
+  - {entry: ch8, pdf_page: 159, label: "", caption: "unlabelled diagram (Prop. XXX)"}
+  - {entry: ch8, pdf_page: 162, label: "", caption: "unlabelled diagram (Prop. XXXI)"}
+  - {entry: ch8, pdf_page: 163, label: "", caption: "unlabelled diagram (Scholium)"}
+  - {entry: ch8, pdf_page: 164, label: "", caption: "unlabelled diagrams (Scholium), two"}
+  - {entry: ch9, pdf_page: 166, label: "", caption: "unlabelled diagrams (Prop. XXXII, cases), three"}
+  - {entry: ch9, pdf_page: 167, label: "", caption: "unlabelled diagrams (Prop. XXXIII), two"}
+  - {entry: ch9, pdf_page: 168, label: "", caption: "unlabelled diagram (Prop. XXXIV)"}
+  - {entry: ch9, pdf_page: 169, label: "", caption: "unlabelled diagram (Prop. XXXV)"}
+  - {entry: ch9, pdf_page: 170, label: "", caption: "unlabelled diagram (Prop. XXXVI-XXXVII)"}
+  - {entry: ch9, pdf_page: 171, label: "", caption: "unlabelled diagrams (Props. XXXVIII-XXXIX), two"}
+  - {entry: ch9, pdf_page: 173, label: "", caption: "unlabelled diagram (Prop. XXXIX)"}
+  - {entry: ch10, pdf_page: 174, label: "", caption: "unlabelled diagram (Prop. XL)"}
+  - {entry: ch10, pdf_page: 175, label: "", caption: "unlabelled diagram (Prop. XLI)"}
+  - {entry: ch10, pdf_page: 177, label: "", caption: "unlabelled diagrams (Prop. XLII), two"}
+  - {entry: ch11, pdf_page: 178, label: "", caption: "unlabelled diagram (Prop. XLIII)"}
+  - {entry: ch11, pdf_page: 179, label: "", caption: "unlabelled diagram (Prop. XLIV)"}
+  - {entry: ch11, pdf_page: 181, label: "", caption: "unlabelled diagram (Prop. XLIV, Cor.)"}
+  - {entry: ch11, pdf_page: 182, label: "", caption: "unlabelled diagram (Prop. XLIV, Cor. 6)"}
+  - {entry: ch12, pdf_page: 189, label: "", caption: "unlabelled diagram (Prop. XLVII)"}
+  - {entry: ch12, pdf_page: 191, label: "", caption: "unlabelled diagrams (Props. XLVIII-XLIX), two"}
+  - {entry: ch12, pdf_page: 192, label: "", caption: "unlabelled diagram (Prop. L)"}
+  - {entry: ch12, pdf_page: 194, label: "", caption: "unlabelled diagram (Prop. LII)"}
+  - {entry: ch12, pdf_page: 195, label: "", caption: "unlabelled diagram (Prop. LII)"}
+  - {entry: ch12, pdf_page: 197, label: "", caption: "unlabelled diagram (Prop. LIV)"}
+  - {entry: ch12, pdf_page: 198, label: "", caption: "unlabelled diagrams (Props. LIV-LV), two"}
+  - {entry: ch12, pdf_page: 199, label: "", caption: "unlabelled diagram (Prop. LVI)"}
+  - {entry: ch13, pdf_page: 201, label: "", caption: "unlabelled diagrams (Prop. LVIII), two"}
+  - {entry: ch13, pdf_page: 205, label: "", caption: "unlabelled diagram (Prop. LXIV)"}
+  - {entry: ch13, pdf_page: 209, label: "", caption: "unlabelled diagram (Prop. LXVI)"}
+  - {entry: ch13, pdf_page: 211, label: "", caption: "unlabelled diagram (Prop. LXVI, Cor.)"}
+  - {entry: ch13, pdf_page: 213, label: "", caption: "unlabelled diagram (Prop. LXVI, Cor.)"}
+  - {entry: ch13, pdf_page: 215, label: "", caption: "unlabelled diagram (Prop. LXVI, Cor.)"}
+  - {entry: ch13, pdf_page: 217, label: "", caption: "unlabelled diagram (Prop. LXVI, Cor.)"}
+  - {entry: ch13, pdf_page: 219, label: "", caption: "unlabelled diagram (Prop. LXVI, Cor.)"}
+  - {entry: ch13, pdf_page: 221, label: "", caption: "unlabelled diagram (Prop. LXVII)"}
+  - {entry: ch13, pdf_page: 222, label: "", caption: "unlabelled diagram (Prop. LXVIII)"}
+  - {entry: ch14, pdf_page: 224, label: "", caption: "unlabelled diagram (Prop. LXX)"}
+  - {entry: ch14, pdf_page: 225, label: "", caption: "unlabelled diagrams (Prop. LXXI), two"}
+  - {entry: ch14, pdf_page: 226, label: "", caption: "unlabelled diagram (Prop. LXXIII)"}
+  - {entry: ch14, pdf_page: 228, label: "", caption: "unlabelled diagram (Prop. LXXVI)"}
+  - {entry: ch14, pdf_page: 230, label: "", caption: "unlabelled diagram (Prop. LXXVII)"}
+  - {entry: ch14, pdf_page: 231, label: "", caption: "unlabelled diagram (Prop. LXXVII, cases)"}
+  - {entry: ch14, pdf_page: 232, label: "", caption: "unlabelled diagram (Lemma XXIX)"}
+  - {entry: ch14, pdf_page: 233, label: "", caption: "unlabelled diagram (Prop. LXXIX)"}
+  - {entry: ch14, pdf_page: 234, label: "", caption: "unlabelled diagram (Prop. LXXX)"}
+  - {entry: ch14, pdf_page: 235, label: "", caption: "unlabelled diagrams (Prop. LXXXI), two"}
+  - {entry: ch14, pdf_page: 236, label: "", caption: "unlabelled diagram (Prop. LXXXI, Example 3)"}
+  - {entry: ch14, pdf_page: 237, label: "", caption: "unlabelled diagram (Prop. LXXXII)"}
+  - {entry: ch14, pdf_page: 238, label: "", caption: "unlabelled diagram (Prop. LXXXIII)"}
+  - {entry: ch14, pdf_page: 239, label: "", caption: "unlabelled diagram (Prop. LXXXIV)"}
+  - {entry: ch15, pdf_page: 241, label: "", caption: "unlabelled diagram (Prop. LXXXVIII)"}
+  - {entry: ch15, pdf_page: 243, label: "", caption: "unlabelled diagram (Prop. XC)"}
+  - {entry: ch15, pdf_page: 244, label: "", caption: "unlabelled diagram (Prop. XCI: solid of revolution)"}
+  - {entry: ch15, pdf_page: 245, label: "", caption: "unlabelled diagrams (Prop. XCI), two"}
+  - {entry: ch15, pdf_page: 247, label: "", caption: "unlabelled diagrams (Prop. XCIII), two"}
+  - {entry: ch16, pdf_page: 249, label: "", caption: "unlabelled diagram (Prop. XCIV)"}
+  - {entry: ch16, pdf_page: 250, label: "", caption: "unlabelled diagrams (Props. XCIV-XCV), two"}
+  - {entry: ch16, pdf_page: 251, label: "", caption: "unlabelled diagram (Prop. XCVI)"}
+  - {entry: ch16, pdf_page: 252, label: "", caption: "unlabelled diagram (Scholium: rays bent near a knife edge)"}
+  - {entry: ch16, pdf_page: 253, label: "", caption: "unlabelled diagram (Prop. XCVII)"}
+  - {entry: ch16, pdf_page: 254, label: "", caption: "unlabelled diagram (Prop. XCVIII)"}
+  - {entry: ch17, pdf_page: 258, label: "", caption: "unlabelled diagrams (Props. II-III), two"}
+  - {entry: ch17, pdf_page: 259, label: "", caption: "unlabelled diagram (Prop. III)"}
+  - {entry: ch17, pdf_page: 260, label: "", caption: "unlabelled diagram (Prop. IV)"}
+  - {entry: ch17, pdf_page: 262, label: "", caption: "unlabelled diagram (Prop. IV, Cor.)"}
+  - {entry: ch17, pdf_page: 263, label: "", caption: "unlabelled diagrams (Prop. IV, Cor. 6; Scholium), two"}
+  - {entry: ch18, pdf_page: 264, label: "", caption: "unlabelled diagram (Prop. V)"}
+  - {entry: ch18, pdf_page: 266, label: "", caption: "unlabelled diagram (Prop. VI)"}
+  - {entry: ch18, pdf_page: 270, label: "", caption: "unlabelled diagram (Prop. VIII)"}
+  - {entry: ch18, pdf_page: 271, label: "", caption: "unlabelled diagram (Prop. IX)"}
+  - {entry: ch18, pdf_page: 272, label: "", caption: "unlabelled diagram (Prop. IX, Cor.)"}
+  - {entry: ch18, pdf_page: 274, label: "", caption: "unlabelled diagram (Prop. X)"}
+  - {entry: ch18, pdf_page: 277, label: "", caption: "unlabelled diagram (Prop. X, Example 1)"}
+  - {entry: ch18, pdf_page: 278, label: "", caption: "unlabelled diagrams (Prop. X, Examples 2-3), two"}
+  - {entry: ch18, pdf_page: 279, label: "", caption: "unlabelled diagram (Prop. X, Example 4)"}
+  - {entry: ch18, pdf_page: 280, label: "", caption: "unlabelled diagram (Scholium)"}
+  - {entry: ch18, pdf_page: 281, label: "", caption: "unlabelled diagram (Scholium)"}
+  - {entry: ch18, pdf_page: 282, label: "", caption: "unlabelled diagram (Scholium, Rules)"}
+  - {entry: ch18, pdf_page: 283, label: "", caption: "unlabelled diagrams (Scholium), two"}
+  - {entry: ch18, pdf_page: 284, label: "", caption: "unlabelled diagram (Scholium)"}
+  - {entry: ch19, pdf_page: 285, label: "", caption: "unlabelled diagram (Prop. XI)"}
+  - {entry: ch19, pdf_page: 286, label: "", caption: "unlabelled diagram (Prop. XII)"}
+  - {entry: ch19, pdf_page: 287, label: "", caption: "unlabelled diagrams (Prop. XIII), two"}
+  - {entry: ch19, pdf_page: 288, label: "", caption: "unlabelled diagrams (Prop. XIII, Cases 2-3), two"}
+  - {entry: ch19, pdf_page: 289, label: "", caption: "unlabelled diagrams (Prop. XIV), several on one page"}
+  - {entry: ch20, pdf_page: 293, label: "", caption: "unlabelled diagrams (Lemma III, Prop. XV), two"}
+  - {entry: ch20, pdf_page: 295, label: "", caption: "unlabelled diagram (Prop. XV, Cor.)"}
+  - {entry: ch20, pdf_page: 296, label: "", caption: "unlabelled diagram (spiral, Prop. XV, Cor. 7)"}
+  - {entry: ch20, pdf_page: 297, label: "", caption: "unlabelled diagram (Prop. XVI)"}
+  - {entry: ch20, pdf_page: 298, label: "", caption: "unlabelled diagram (Prop. XVII: spiral)"}
+  - {entry: ch21, pdf_page: 299, label: "", caption: "unlabelled diagram (Prop. XIX)"}
+  - {entry: ch21, pdf_page: 301, label: "", caption: "unlabelled diagram (Prop. XX)"}
+  - {entry: ch21, pdf_page: 304, label: "", caption: "unlabelled diagram (Prop. XXI)"}
+  - {entry: ch21, pdf_page: 305, label: "", caption: "unlabelled diagram (Prop. XXII)"}
+  - {entry: ch21, pdf_page: 307, label: "", caption: "unlabelled diagram (Prop. XXIII)"}
+  - {entry: ch22, pdf_page: 310, label: "", caption: "unlabelled diagram (Prop. XXV)"}
+  - {entry: ch22, pdf_page: 312, label: "", caption: "unlabelled diagram (Prop. XXVII)"}
+  - {entry: ch22, pdf_page: 313, label: "", caption: "unlabelled diagram (Prop. XXIX)"}
+  - {entry: ch22, pdf_page: 315, label: "", caption: "unlabelled diagram (Prop. XXIX)"}
+  - {entry: ch22, pdf_page: 316, label: "", caption: "unlabelled diagram (Prop. XXX)"}
+  - {entry: ch22, pdf_page: 318, label: "", caption: "unlabelled diagram (Prop. XXXI)"}
+  - {entry: ch23, pdf_page: 333, label: "", caption: "unlabelled diagram (Prop. XXXIV)"}
+  - {entry: ch23, pdf_page: 334, label: "", caption: "unlabelled diagrams (Scholium: solid of least resistance), two"}
+  - {entry: ch23, pdf_page: 336, label: "", caption: "unlabelled diagram (Prop. XXXV, Cor. 7)"}
+  - {entry: ch23, pdf_page: 337, label: "", caption: "unlabelled diagram (Prop. XXXVI: vessel)"}
+  - {entry: ch23, pdf_page: 339, label: "", caption: "unlabelled diagram (Prop. XXXVI: vessel)"}
+  - {entry: ch23, pdf_page: 341, label: "", caption: "unlabelled diagram (Prop. XXXVI, Case 6)"}
+  - {entry: ch23, pdf_page: 343, label: "", caption: "unlabelled diagram (Prop. XXXVI, Cor.)"}
+  - {entry: ch23, pdf_page: 345, label: "", caption: "unlabelled diagram (Prop. XXXVI, Cor.)"}
+  - {entry: ch23, pdf_page: 347, label: "", caption: "unlabelled diagram (Prop. XXXVII)"}
+  - {entry: ch23, pdf_page: 348, label: "", caption: "unlabelled diagram (Lemma V)"}
+  - {entry: ch24, pdf_page: 362, label: "", caption: "unlabelled diagram (Prop. XLI: particles)"}
+  - {entry: ch24, pdf_page: 363, label: "", caption: "unlabelled diagrams (Prop. XLII: waves through a hole), two"}
+  - {entry: ch24, pdf_page: 365, label: "", caption: "unlabelled diagram (Prop. XLIII)"}
+  - {entry: ch24, pdf_page: 367, label: "", caption: "unlabelled diagrams (Prop. XLIV: U-tube and pendulum), two"}
+  - {entry: ch24, pdf_page: 368, label: "", caption: "unlabelled diagram (Prop. XLVI: waves)"}
+  - {entry: ch24, pdf_page: 369, label: "", caption: "unlabelled diagrams (Prop. XLVII: pulses), two"}
+  - {entry: ch24, pdf_page: 373, label: "", caption: "unlabelled diagram (Prop. XLIX)"}
+  - {entry: ch25, pdf_page: 376, label: "", caption: "unlabelled diagram (Prop. LI: concentric cylinders)"}
+  - {entry: ch25, pdf_page: 378, label: "", caption: "unlabelled diagram (Prop. LII: sphere in a vortex)"}
+  - {entry: ch25, pdf_page: 385, label: "", caption: "unlabelled diagram (Scholium: vortex orbits)"}
+  - {entry: ch29, pdf_page: 412, label: "", caption: "unlabelled diagram (Prop. XIX: spheroidal earth)"}
+  - {entry: ch29, pdf_page: 415, label: "", caption: "unlabelled diagram (Prop. XX)"}
+  - {entry: ch29, pdf_page: 422, label: "", caption: "unlabelled diagram (Prop. XXIV: tides)"}
+  - {entry: ch29, pdf_page: 425, label: "", caption: "unlabelled diagram (Prop. XXV)"}
+  - {entry: ch29, pdf_page: 427, label: "", caption: "unlabelled diagram (Prop. XXVI)"}
+  - {entry: ch29, pdf_page: 430, label: "", caption: "unlabelled diagram (Prop. XXVIII)"}
+  - {entry: ch29, pdf_page: 432, label: "", caption: "unlabelled diagram (Prop. XXX)"}
+  - {entry: ch29, pdf_page: 434, label: "", caption: "unlabelled diagram (Prop. XXX)"}
+  - {entry: ch29, pdf_page: 436, label: "", caption: "unlabelled diagram (Prop. XXXI)"}
+  - {entry: ch29, pdf_page: 440, label: "", caption: "unlabelled diagram (Prop. XXXII)"}
+  - {entry: ch29, pdf_page: 442, label: "", caption: "unlabelled diagram (Prop. XXXIII)"}
+  - {entry: ch30, pdf_page: 444, label: "", caption: "unlabelled diagram (Machin, Prop. I)"}
+  - {entry: ch30, pdf_page: 445, label: "", caption: "unlabelled diagram (Machin, Prop. II)"}
+  - {entry: ch31, pdf_page: 447, label: "", caption: "unlabelled diagram (Prop. XXXIV)"}
+  - {entry: ch31, pdf_page: 449, label: "", caption: "unlabelled diagram (Prop. XXXV)"}
+  - {entry: ch31, pdf_page: 453, label: "", caption: "unlabelled diagram (Scholium: lunar inequalities)"}
+  - {entry: ch31, pdf_page: 461, label: "", caption: "unlabelled diagrams (Lemma I), two"}
+  - {entry: ch31, pdf_page: 462, label: "", caption: "unlabelled diagram (Lemma II)"}
+  - {entry: ch31, pdf_page: 466, label: "", caption: "unlabelled diagram (Lemma IV: comet parallax)"}
+  - {entry: ch31, pdf_page: 467, label: "", caption: "unlabelled diagram (Lemma IV)"}
+  - {entry: ch31, pdf_page: 472, label: "", caption: "unlabelled diagram (Lemma V: interpolating curve)"}
+  - {entry: ch31, pdf_page: 474, label: "", caption: "unlabelled diagram (Lemma VII)"}
+  - {entry: ch31, pdf_page: 475, label: "", caption: "unlabelled diagrams (Lemmas VIII-X), two"}
+  - {entry: ch31, pdf_page: 476, label: "", caption: "unlabelled diagram (Lemma XI)"}
+  - {entry: ch31, pdf_page: 477, label: "", caption: "unlabelled diagrams (Prop. XLI), two"}
+  - {entry: ch31, pdf_page: 481, label: "", caption: "unlabelled star chart: path of the comet of 1680 among the fixed stars, with lettered stars"}
+  - {entry: ch31, pdf_page: 490, label: "", caption: "unlabelled plate-like figure: orbit and tail of the comet of 1680"}
+  - {entry: ch33, pdf_page: 519, label: "", caption: "unlabelled figure: projectile from a mountain-top circling the earth"}
+  - {entry: ch33, pdf_page: 529, label: "", caption: "unlabelled diagram (light of a planet and its rings / telescope image)"}
+  - {entry: ch33, pdf_page: 533, label: "", caption: "unlabelled diagram (circle ABC)"}
+  - {entry: ch33, pdf_page: 543, label: "", caption: "unlabelled diagram (tides)"}
+  - {entry: ch33, pdf_page: 547, label: "", caption: "unlabelled diagram (tides: ellipse)"}
+  - {entry: ch33, pdf_page: 548, label: "", caption: "unlabelled diagram (moon's orbit)"}
+  - {entry: ch33, pdf_page: 549, label: "", caption: "unlabelled diagram (earth's figure: canals)"}
+  - {entry: ch33, pdf_page: 550, label: "", caption: "unlabelled diagram (spheroid)"}
+  - {entry: ch33, pdf_page: 566, label: "", caption: "unlabelled diagram (comet's tail)"}
+  - {entry: ch33, pdf_page: 573, label: "", caption: "unlabelled diagram (Problem: Lemma I)"}
+  - {entry: ch33, pdf_page: 574, label: "", caption: "unlabelled diagram (Lemma II)"}
+  - {entry: ch33, pdf_page: 575, label: "", caption: "unlabelled diagram (Lemma III)"}
+  - {entry: ch33, pdf_page: 576, label: "", caption: "unlabelled diagram (Problem I)"}
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1-7 are the cover, patterned endpapers with a library stamp, and blank leaves (an embossed 'Univ. of California' stamp on PDF 7). They belong to no segment. PDF 8 is the unnumbered frontispiece portrait (bust of Newton)."}
+  - {pdf_page: 9, problem: "A library stamp 'CALIFORNIA' stands at the head of the title page, and there are handwritten notes on its verso (PDF 10)."}
+  - {pdf_page: 12, problem: "This page prints the arabic '4' where the roman sequence (vi, vii on PDF 14-15) needs iv."}
+  - {pdf_page: 71, problem: "The count jumps: the Life ends on p. 61 (PDF 69), PDF 70 is a blank p. 62, PDF 71-72 (half-title 'The Principia.' and blank verso) are unnumbered, and the Author's Preface begins at lxvii (PDF 73). By the book's own count PDF 71-72 would be 65-66, so pp. 63-64 (one leaf) may be missing from the scan, or the printer skipped them. They are left out of every segment."}
+  - {pdf_page: 77, problem: "A half-title 'BOOK I.' stands here, before the Definitions and Axioms, although the heading 'BOOK I.' is printed again on PDF 101 above Section I. This may be a binding or printing quirk; the survey follows the volume as bound."}
+  - {pdf_page: 581, problem: "Pencilled marks and numbers in the margins of the Index (PDF 579-587) and the System's Contents."}
+  - {pdf_page: 588, problem: "PDF 588-594 are blank leaves, a library date-due slip (PDF 592), library labels and the back cover. They belong to no segment."}
+uncertain:
+  - {pdf_page: 71, what: "Whether a leaf (pp. 63-64) is missing between PDF 70 and 71, or the printed count simply jumps."}
+  - {pdf_page: 77, what: "Putting Definitions and Axioms inside part 'Book I' rests on the half-title at PDF 77. They could instead be read as a prelude to all three Books."}
+  - {pdf_page: 389, what: "Book III's heading prints no subtitle; the part title is just 'Book III', and the title of the chapter 'Introduction to Book III' is supplied."}
+  - {pdf_page: 396, what: "The split of Book III's 'Propositions' into ch29 / ch30 / ch31 is the survey's own; only 'PROPOSITIONS.' and 'OF THE MOTION OF THE MOON'S NODES.' are printed headings. A reviewer may prefer one entry."}
+  - {pdf_page: 101, what: "Section titles were read on the contact sheets (they agree with Motte's text) and not on a full-size image of every first page. Each was legible there, and each first-page PDF number was confirmed by the heading on the sheet."}
+  - {pdf_page: 244, what: "Figures were found on contact sheets. A few pages with small marginal diagrams may have been missed or wrongly counted (e.g. PDF 244, 364, 478 looked text-only). The proposition numbers in the figure captions are taken from the surrounding text on the sheets and are approximate."}
+  - {pdf_page: 394, what: "The Earth sign in the planetary tables is printed as a circle with a cross (♁) and Mars as a circle with an arrow; read only at sheet and zoom resolution."}
+summary: "Newton's Principia in Motte's translation (New York: Daniel Adee, 1846), with Chittenden's dedication, introduction and Life of Newton, the three Books (Definitions, Axioms, 14 + 9 Sections, and Book III's Rules, Phaenomena, Propositions and General Scholium), The System of the World, the System's contents and an index. There are 43 entries (4 front-matter, 4 parts, 33 chapters, 2 appendices). The scan is clean and complete apart from a possible missing leaf (pp. 63-64) before the Principia half-title; printed pages run 73-581 at a constant offset of 6 from PDF 79 to 587."
