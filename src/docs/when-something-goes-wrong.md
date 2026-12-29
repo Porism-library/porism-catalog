@@ -70,8 +70,17 @@ queue.
 ## The worker takes up a lot of disk space
 
 The worker keeps a full log of every AI run in `~/.local/state/theon/logs`. A log is about 13 MB on average, and one job can
-have several. After weeks of steady work, that can reach tens of gigabytes! When no worker is running, you can delete old
-files in that folder. (If a job failed and you plan to ask us about it, keep its log until we have answered.)
+have several. After weeks of steady work, that can reach tens of gigabytes! Run this now and then:
+
+```
+theon clean
+```
+
+It shows how much space is taken by logs and job folders that have not been used for a week, and deletes them if you say yes. It
+is safe while a worker runs. Add `--scans` to delete downloaded scans too. (Scans that you added yourself are always kept.) If
+a job failed and you plan to ask us about it, wait until we have answered. An unfinished job in those folders would start over.
+
+`theon clean` came with version `v2026.12.29.1947`. If yours is older, [update](#updating) first.
 
 ## Updating
 

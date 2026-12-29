@@ -102,8 +102,8 @@ that.)
 - **To take a break,** just stop. A job you hold is yours for 48 hours, and the worker renews it while it runs. If you never
   come back, the job reopens for someone else. You can hold {{ catalog.claimLimits.jobs_per_account }} jobs at a time.
 
-The worker's logs can grow to many gigabytes over weeks of work. [Here is how to clear
-them.](/docs/when-something-goes-wrong/#the-worker-takes-up-a-lot-of-disk-space)
+The worker's logs can grow to many gigabytes over weeks of work, so run `theon clean` now and then. ([What it
+deletes](/docs/when-something-goes-wrong/#the-worker-takes-up-a-lot-of-disk-space))
 
 If the worker says something you do not understand, see [When something goes wrong](/docs/when-something-goes-wrong/).
 
@@ -119,4 +119,5 @@ If the worker says something you do not understand, see [When something goes wro
 | `theon usage` | Shows how much of your plan is used, and whether a job would start |
 | `theon stop` | Stops a running worker after its current step |
 | `theon release 2611` | Gives a job back |
+| `theon clean` | Deletes old logs and job folders, after asking |
 | `theon --version` | Says which version you have |
