@@ -14,8 +14,8 @@ rights:
   checked_on: "2026-12-28"
 people:
   - {name: "Karl Friedrich Gauss", died: 1855, source: "https://www.wikidata.org/wiki/Q6722"}
-  - {name: "James Caddall Morehead", role: translator, died: unknown, note: "Born 1877. Some library catalogs give 1950, not confirmed."}
-  - {name: "Adam Miller Hiltebeitel", role: translator, died: unknown, note: "Born 1869."}
+  - {name: "James Caddall Morehead", role: translator, died: 1950, source: "https://viaf.org/viaf/285528087"}
+  - {name: "Adam Miller Hiltebeitel", role: translator, died: 1940, source: "https://viaf.org/viaf/280495373"}
 scans:
   - provider: internet-archive
     provider_id: generalinvestiga00gausuoft

@@ -36,7 +36,7 @@ people:
   - {name: "Stefan Bergmann", died: 1977, source: "https://www.wikidata.org/wiki/Q1532174"}
   - {name: "Fritz Götzky", died: unknown}
   - {name: "Tibor Radó", died: 1965, source: "https://www.wikidata.org/wiki/Q896749"}
-  - {name: "L. W. Nieland", died: unknown}
+  - {name: "L. W. Nieland", died: 1945, source: "https://viaf.org/viaf/280905111"}
   - {name: "E. Trefftz", died: 1937, source: "https://www.wikidata.org/wiki/Q103216"}
   - {name: "Philip Franklin", died: 1965, source: "https://www.wikidata.org/wiki/Q7183563"}
   - {name: "Otto Szász", died: 1952, source: "https://www.wikidata.org/wiki/Q2040756"}

@@ -9,6 +9,8 @@ identifiers: {}
 rights:
   basis: us-public-domain-by-age
   evidence: Dated 1925 in the scan (date printed on PDF p. 1; title page on PDF p. 1, its back on PDF p. 2); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.29.1715+g4a57e7a, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+people:
+  - {name: "Alfred J. Lotka", died: 1949, source: "https://www.wikidata.org/wiki/Q470674"}
 scans:
   - provider: internet-archive
     provider_id: elementsofphysic017171mbp

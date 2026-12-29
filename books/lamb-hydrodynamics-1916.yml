@@ -10,6 +10,8 @@ identifiers: {oclc: '154304950'}
 rights:
   basis: us-public-domain-by-age
   evidence: Dated 1916 in the scan (date printed on PDF p. 8; title page on PDF p. 8, its back on PDF p. 9); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.29.1715+g4a57e7a, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+people:
+  - {name: "Horace Lamb", died: 1934, source: "https://www.wikidata.org/wiki/Q1627897"}
 scans:
   - provider: internet-archive
     provider_id: hydrodynamics02lambgoog

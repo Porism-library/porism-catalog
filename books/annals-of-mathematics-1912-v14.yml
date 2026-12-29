@@ -33,7 +33,7 @@ people:
   - {name: "J. W. Alexander, II", died: 1971, source: "https://www.wikidata.org/wiki/Q723607"}
   - {name: "H. W. Reddick", died: 1962, source: "https://www.wikidata.org/wiki/Q102194151"}
   - {name: "Edward L. Dodd", died: 1943, source: "https://www.wikidata.org/wiki/Q94122568"}
-  - {name: "J. E. Rowe", died: unknown, note: "Born 1883."}
+  - {name: "J. E. Rowe", died: 1939, source: "https://viaf.org/viaf/89152380054201760785"}
 scans:
   - provider: internet-archive
     provider_id: sim_annals-of-mathematics_1912-1913_14
