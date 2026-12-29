@@ -16,10 +16,72 @@ rights:
 scans:
   - provider: internet-archive
     provider_id: dialoguesconcern00galiuoft
+    sha256: aa505592518249579b88878757c8419a5ebed3fdc18a86ab8baacfecb098b564
+    pages: 340
+    quality: {gate: pass}
 request:
   issue: 1627
-survey:
-  done: false
+survey: {done: true, issue: 2434}
 status: scan-ready
-contents: []
+contents:
+  - id: preface
+    kind: front-matter
+    title: "Translators' preface"
+    pages: "v-vii"
+    status: wanted
+  - id: introduction
+    kind: front-matter
+    title: "Introduction"
+    pages: "ix-xiii"
+    status: wanted
+  - id: facsimile-title-page
+    kind: front-matter
+    title: "Facsimile of the title page of the Leyden edition of 1638"
+    pages: "xv"
+    status: wanted
+  - id: dedication
+    kind: front-matter
+    title: "To the most illustrious lord Count of Noailles"
+    pages: "xvii-xviii"
+    status: wanted
+  - id: publisher-to-reader
+    kind: front-matter
+    title: "The publisher to the reader"
+    pages: "xix-xxi"
+    status: wanted
+  - id: ch1
+    kind: chapter
+    number: "I"
+    title: "First Day"
+    pages: "1-108"
+    status: wanted
+  - id: ch2
+    kind: chapter
+    number: "II"
+    title: "Second Day"
+    pages: "109-152"
+    status: wanted
+  - id: ch3
+    kind: chapter
+    number: "III"
+    title: "Third Day"
+    pages: "153-243"
+    status: wanted
+  - id: ch4
+    kind: chapter
+    number: "IV"
+    title: "Fourth Day"
+    pages: "244-294"
+    status: wanted
+  - id: appendix
+    kind: appendix
+    number: "V"
+    title: "Appendix"
+    pages: "295"
+    status: wanted
+  - id: index
+    kind: appendix
+    title: "Index"
+    pages: "297-300"
+    status: wanted
 editions: []
