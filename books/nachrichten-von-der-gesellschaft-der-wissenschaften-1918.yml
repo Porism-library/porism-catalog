@@ -14,10 +14,242 @@ rights:
 scans:
   - provider: internet-archive
     provider_id: akademie-der-wissenschaften-zu-goettingen-nachrichten-2_1918
+    sha256: 9fde570269d3b247e3cd574d3a53e5b2510b2bf37a1aad47a53fc2f1c2707d15
+    pages: 542
+    quality: {gate: pass}
 request:
   issue: 1630
-survey:
-  done: false
+survey: {done: true, issue: 2429}
 status: scan-ready
-contents: []
+contents:
+  - id: register
+    kind: front-matter
+    title: "Register über die Nachrichten von der Königl. Gesellschaft der Wissenschaften zu Göttingen. Mathematisch-physikalische Klasse aus dem Jahre 1918"
+    pages: "III-IV"
+    status: wanted
+  - id: tammann-1918
+    kind: article
+    title: "Über die Rekristallisation in Metallen"
+    authors:
+      - "G. Tammann"
+    pages: "1-11"
+    status: wanted
+  - id: mugge-1918
+    kind: article
+    title: "Ottrelith- und Karpholith-Schiefer aus dem Harz"
+    authors:
+      - "O. Mügge"
+    pages: "12-20"
+    status: wanted
+  - id: polya-1918
+    kind: article
+    title: "Über die Verteilung der quadratischen Reste und Nichtreste"
+    authors:
+      - "Georg Pólya"
+    pages: "21-29"
+    status: wanted
+  - id: schur-1918
+    kind: article
+    title: "Einige Bemerkungen zu der vorstehenden Arbeit des Herrn G. Pólya: Über die Verteilung der quadratischen Reste und Nichtreste"
+    authors:
+      - "I. Schur"
+    pages: "30-36"
+    status: wanted
+  - id: noether-1918
+    kind: article
+    title: "Invarianten beliebiger Differentialausdrücke"
+    authors:
+      - "Emmy Noether"
+    pages: "37-44"
+    status: wanted
+  - id: koebe-1918
+    kind: article
+    title: "Kontinuitätsbeweis des Fundamentalsatzes der Algebra"
+    authors:
+      - "Paul Koebe"
+    pages: "45-53"
+    status: wanted
+  - id: koebe-1918-2
+    kind: article
+    title: "Zur Geometrie der automorphen Fundamentalgruppen"
+    authors:
+      - "Paul Koebe"
+    pages: "54-56"
+    status: wanted
+  - id: koebe-1918-3
+    kind: article
+    title: "Begründung der Kontinuitätsmethode im Gebiete der konformen Abbildung und Uniformisierung (Voranzeige. Dritte Mitteilung.)"
+    authors:
+      - "Paul Koebe"
+    pages: "57-59"
+    status: wanted
+  - id: koebe-1918-4
+    kind: article
+    title: "Zur konformen Abbildung unendlich-vielfach zusammenhängender schlichter Bereiche auf Schlitzbereiche"
+    authors:
+      - "Paul Koebe"
+    pages: "60-71"
+    status: wanted
+  - id: tammann-1918-2
+    kind: article
+    title: "Über die Löslichkeit von Wasserstoff in Palladiummischkristallen"
+    authors:
+      - "G. Tammann"
+    pages: "72-78"
+    status: wanted
+  - id: landau-1918
+    kind: article
+    title: "Abschätzungen von Charaktersummen, Einheiten und Klassenzahlen"
+    authors:
+      - "Edmund Landau"
+    pages: "79-97"
+    status: wanted
+  - id: scherrer-1918
+    kind: article
+    title: "Bestimmung der Grösse und der inneren Struktur von Kolloidteilchen mittels Röntgenstrahlen"
+    authors:
+      - "P. Scherrer"
+    pages: "98-100"
+    status: wanted
+  - id: debye-1918
+    kind: article
+    title: "Atombau"
+    authors:
+      - "P. Debye"
+      - "P. Scherrer"
+    pages: "101-120"
+    status: wanted
+  - id: voigt-1918
+    kind: article
+    title: "Struktur und Elastizitätstheorie regulärer Kristalle I"
+    authors:
+      - "W. Voigt"
+    pages: "121-152"
+    status: wanted
+  - id: voigt-1918-2
+    kind: article
+    title: "Struktur und Elastizitätstheorie regulärer Kristalle II"
+    authors:
+      - "W. Voigt"
+    pages: "153-170"
+    status: wanted
+  - id: klein-1918
+    kind: article
+    title: "Über die Differentialgesetze für die Erhaltung von Impuls und Energie in der Einsteinschen Gravitationstheorie"
+    authors:
+      - "F. Klein"
+    pages: "171-189"
+    status: wanted
+  - id: tammann-1918-3
+    kind: article
+    title: "Über die Verteilungen zweier Atomarten in den regulären Frankenheim-Bravaisschen Raumgittern"
+    authors:
+      - "G. Tammann"
+    pages: "190-234"
+    status: wanted
+  - id: noether-1918-2
+    kind: article
+    title: "Invariante Variationsprobleme"
+    authors:
+      - "Emmy Noether"
+    pages: "235-257"
+    status: wanted
+  - id: tammann-1918-4
+    kind: article
+    title: "Über das meteorische Nickel-Eisen und den Polymorphismus von Kohlenstoff-Eisen"
+    authors:
+      - "G. Tammann"
+    pages: "258-266"
+    status: wanted
+  - id: durken-1918
+    kind: article
+    title: "Über die Wirkung farbigen Lichtes auf Puppen und Falter von Pieris brassicae und die Beschaffenheit der unbeeinflußten Nachkommen (Vorläufige Mitteilung)"
+    authors:
+      - "Bernhard Dürken"
+    pages: "267-276"
+    status: wanted
+  - id: landau-1918-2
+    kind: article
+    title: "Über imaginär-quadratische Zahlkörper mit gleicher Klassenzahl"
+    authors:
+      - "Edmund Landau"
+    pages: "277-284"
+    status: wanted
+  - id: landau-1918-3
+    kind: article
+    title: "Über die Klassenzahl imaginär-quadratischer Zahlkörper"
+    authors:
+      - "Edmund Landau"
+    pages: "285-295"
+    status: wanted
+  - id: tammann-1918-5
+    kind: article
+    title: "Über den atomistischen Aufbau nichtmetallischer Mischkristalle"
+    authors:
+      - "G. Tammann"
+    pages: "296-318"
+    status: wanted
+  - id: fejer-1918
+    kind: article
+    title: "Interpolation und konforme Abbildung"
+    authors:
+      - "Leopold Fejér"
+    pages: "319-331"
+    status: wanted
+  - id: tammann-1918-6
+    kind: article
+    title: "Über isomere Legierungen"
+    authors:
+      - "G. Tammann"
+    pages: "332-350"
+    status: wanted
+  - id: tammann-1918-7
+    kind: article
+    title: "Über Änderungen im chemischen Verhalten von Metallen und ihren Mischkristallen durch mechanische Bearbeitung"
+    authors:
+      - "G. Tammann"
+    pages: "351-361"
+    status: wanted
+  - id: stille-1918
+    kind: article
+    title: "Über Hauptformen der Orogenese und ihre Verknüpfung"
+    authors:
+      - "Hans Stille"
+    pages: "362-393"
+    status: wanted
+  - id: klein-1918-2
+    kind: article
+    title: "Über die Integralform der Erhaltungssätze und die Theorie der räumlich-geschlossenen Welt"
+    authors:
+      - "F. Klein"
+    pages: "394-423"
+    status: wanted
+  - id: voigt-1918-3
+    kind: article
+    title: "Eine neue Methode zur Messung der Elastizitätskonstanten von Kristallen und ihre Anwendung zur Gewinnung der Elastizitätskonstanten von Zinkblende"
+    authors:
+      - "W. Voigt"
+    pages: "424-450"
+    status: wanted
+  - id: prandtl-1918
+    kind: article
+    title: "Tragflügeltheorie. I. Mitteilung"
+    authors:
+      - "L. Prandtl"
+    pages: "451-477"
+    status: wanted
+  - id: landau-1918-4
+    kind: article
+    title: "Verallgemeinerung eines Pólyaschen Satzes auf algebraische Zahlkörper"
+    authors:
+      - "Edmund Landau"
+    pages: "478-488"
+    status: wanted
+  - id: maennchen-1918
+    kind: article
+    title: "Materialien für eine wissenschaftliche Biographie von Gauss. VI. Die Wechselwirkung zwischen Zahlenrechnen und Zahlentheorie bei C. F. Gauss"
+    authors:
+      - "Ph. Maennchen"
+    pages: "1-46"
+    status: wanted
 editions: []
