@@ -67,6 +67,12 @@ queue.
 - **The book's scan is at HathiTrust.** The worker cannot download those by itself, so it skips them. If you can download the
   whole book yourself, you can [give it to the worker](/docs/hathitrust-scans/).
 
+## The worker takes up a lot of disk space
+
+The worker keeps a full log of every AI run in `~/.local/state/theon/logs`. A log is about 13 MB on average, and one job can
+have several. After weeks of steady work, that can reach tens of gigabytes! When no worker is running, you can delete old
+files in that folder. (If a job failed and you plan to ask us about it, keep its log until we have answered.)
+
 ## Updating
 
 When a new version is out, the worker says so and prints the command that installs it. Run that command, then

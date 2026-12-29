@@ -102,6 +102,9 @@ that.)
 - **To take a break,** just stop. A job you hold is yours for 48 hours, and the worker renews it while it runs. If you never
   come back, the job reopens for someone else. You can hold {{ catalog.claimLimits.jobs_per_account }} jobs at a time.
 
+The worker's logs can grow to many gigabytes over weeks of work. [Here is how to clear
+them.](/docs/when-something-goes-wrong/#the-worker-takes-up-a-lot-of-disk-space)
+
 If the worker says something you do not understand, see [When something goes wrong](/docs/when-something-goes-wrong/).
 
 ## Commands at a glance
