@@ -197,7 +197,7 @@ Entries keep each figure as a crop of the scan. Once every entry of a book is li
 **figures job** for the book (`<book>/figures`, `scripts/figures.mjs`) until each figure is settled: redrawn in
 PreFigure, or left as the crop after two tries or because it is no line drawing. The book repository's
 `figures.yml`, written by the worker, says where they stand (read by `sync-jobs.mjs` with the App's token);
-before it exists, the survey's figures, tables left out, give the count. Figures never
+before it exists, the crops in the repository give the count. Figures never
 hold back an entry or a listing.
 
 Two settings in `priority.yml` say when figures come up. A set of `small_set` figures or fewer moves ahead of new
@@ -205,7 +205,7 @@ surveys as soon as its book is finished. A bigger set is redrawn `daily_batch` f
 the worker how many to take (`<!-- porism-figures-limit: N -->`), and when that batch is merged a new job opens for the
 next. Once no small set waits, one batch a day (UTC) moves up, from the best-ranked book, and its issue keeps the day
 (`<!-- porism-figures-day: ... -->`), so that a finished batch still counts. A batch nobody finishes stays up, and no other
-joins it. The rest of the figures wait behind transcription and surveys, so that workers do not draw figures all day.
+joins it. A set or batch that a worker gave back with `/release` does not hold up the next one. The rest of the figures wait behind transcription and surveys, so that workers do not draw figures all day.
 
 The review is inside the job: a fresh agent compares each redraw with the crop, and the result is recorded in
 `figures.yml`. So a figures job gets no review job, and the bot merges only figures pull requests handed in by an

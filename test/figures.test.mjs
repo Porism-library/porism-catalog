@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { figuresJob, figureStateFrom, surveyFigureCount, readyForFigures } from "../scripts/figures.mjs";
+import { figuresJob, cropCount, figureStateFrom, surveyFigureCount, readyForFigures } from "../scripts/figures.mjs";
 
 const book = (over = {}) => ({
   id: "hardy", status: "listed", survey: { done: true },
@@ -23,6 +23,12 @@ test("a book gets its figures job once every entry is listed", () => {
   // The record's own edition.figures counts when nothing else says.
   const counted = book({ editions: [{ repo: "https://github.com/porism-library/hardy", made_with: "worker", figures: { count: 3, redrawn: 1 } }] });
   assert.deepEqual(figuresJob(counted, base, { bookOrg: "porism-library" }).figures, { count: 3, settled: 1 });
+});
+
+test("the crops in the repository are counted by name", () => {
+  assert.equal(cropCount({ "assets/ch1-figure-1.pdf": "a", "assets/ch1-figure-1.svg": "b", "assets/ch1-figure-2.pdf": "c", "assets/cover.pdf": "d",
+    "transcription/figures/ch1-figure-1/compare.png": "e" }), 2);
+  assert.equal(cropCount({ "source/main.ptx": "a" }), 0);
 });
 
 test("figures.yml and the survey give the counts", () => {

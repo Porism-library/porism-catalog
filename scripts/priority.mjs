@@ -71,9 +71,11 @@ export function entriesPerSurvey(books) {
 // Figures would never be drawn behind all transcription, and nothing else would be if they simply
 // came first, since workers always take the top job.  So a finished book with few figures moves
 // up whole, and of the bigger sets one batch a day, the best-ranked book's, once no small set waits.
-// A batch nobody has finished stays up, and no other joins it.
-//   days: { today, taken, raised: { job_id: day } }, from the job issues (sync-jobs.mjs): the day,
-//   whether a batch was already moved up on it, and when each open one was.  Without it (a local
+// A batch nobody has finished stays up, and no other joins it, unless a worker gave it back: a job
+// no worker can do must not hold up all the others.
+//   days: { today, taken, raised: { job_id: day }, givenBack }, from the job issues (sync-jobs.mjs):
+//   the day, whether a batch was already moved up on it, when each open one was, and the ids of the
+//   jobs given back.  Without it (a local
 //   build of the site) no batch moves up.
 // Sets `raised_on` on the batches moved up, and `figures.batch`, how many figures the job is for,
 // on every job of a bigger set.  Returns the jobs moved up.
@@ -86,7 +88,8 @@ export function raiseFigures(jobs, { claims = {}, targets = DEFAULTS, days = nul
     j.figures.batch = Math.min(targets.daily_batch, j.figures.count - j.figures.settled);
     if (days?.raised[j.job_id]) j.raised_on = days.raised[j.job_id];
   }
-  const waiting = [...small, ...big.filter((j) => j.raised_on)].some((j) => status(j) !== "submitted");
+  const waiting = [...small, ...big.filter((j) => j.raised_on)]
+    .some((j) => status(j) !== "submitted" && !days?.givenBack?.has(j.job_id));
   if (days && !days.taken && !waiting) {
     const next = big.filter((j) => !j.raised_on && !status(j)).sort((a, b) => (b.rank || 0) - (a.rank || 0))[0];
     if (next) next.raised_on = days.today;
