@@ -1,0 +1,28 @@
+id: valiron-integral-functions-1923
+type: book
+title: "Lectures on the General Theory of Integral Functions"
+subtitle: "Translated by E. F. Collingwood, with a preface by W. H. Young"
+authors: [Georges Valiron]
+published: {year: 1923, place: Toulouse, publisher: Édouard Privat}
+language: en
+subjects: ["30"]
+identifiers: {oclc: "9847527"}
+rights:
+  basis: us-public-domain-by-age
+  evidence: >-
+    The title page (PDF p. 6) is dated 1923 and its back (PDF p. 7) is blank; the preface is dated June 1923 (PDF p. 9);
+    no later printing or edition is mentioned. In the public domain in the United States; it may still be in copyright
+    elsewhere (the translator, E. F. Collingwood, died in 1970).
+  checked_by: [znorwood2]
+  checked_on: "2026-12-29"
+scans:
+  - provider: internet-archive
+    provider_id: lectures-general-theory-integral-functions-1923
+    sha256: d5fb49f722721e5708b9347719ec63b544b2f33e8b2468e56f173bcaa4eea735
+    pages: 226
+    note: >-
+      University of Nebraska copy, scanned and uploaded for Porism. Printed page n is PDF page n + 15; the roman-numbered
+      pages v-xi are PDF pages 8-14. The PDF has no text layer.
+survey: {done: false}
+status: scan-ready
+editions: []
