@@ -75,7 +75,7 @@ That is the end of your part. Thank you!
 ## What happens next
 
 1. **Review.** A fresh AI, run by one of our reviewers, compares every page of your chapter with the scan. It fixes what
-   it finds, or marks it as doubtful. You do not have to answer anything.
+   it finds, or marks it as doubtful. **You do not have to answer anything.**
 2. **Merge.** When the review is in and the checks pass, our bot adds the chapter to the book.
 3. **Listing.** The chapter appears in the [catalog](/browse/) with an **AI-checked** badge. If it is the book's first
    chapter, a maintainer signs off on the rights before the book is listed.
