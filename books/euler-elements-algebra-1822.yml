@@ -53,7 +53,7 @@ contents:
     kind: front-matter
     title: "Advertisement by M. Bernoulli, the French Translator"
     pages: "xxv-xxvi"
-    status: wanted
+    status: listed
   - id: part-1
     kind: part
     number: "I"
@@ -579,7 +579,7 @@ contents:
     number: "IV"
     title: "General method for resolving, in Integer Numbers, Equations of two unknown Quantities, of which one does not exceed the first Degree"
     pages: "534-537"
-    status: wanted
+    status: listed
   - id: add-ch5
     kind: chapter
     number: "V"
@@ -615,9 +615,9 @@ editions:
     html: https://porism-library.org/euler-elements-algebra-1822/
     pdf: https://porism-library.org/euler-elements-algebra-1822/euler-elements-algebra-1822.pdf
     made_with: worker
-    covers: [part-1, s1-ch1, part-2, additions, add-ch3]
+    covers: [advertisement-bernoulli, part-1, s1-ch1, part-2, additions, add-ch3, add-ch4]
     review:
       tier: ai-reviewed
-      release: "4417ac8"
+      release: "72e5489"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
