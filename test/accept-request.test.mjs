@@ -7,7 +7,7 @@ import addFormats from "ajv-formats";
 import * as yaml from "js-yaml";
 import { ROOT } from "../scripts/lib.mjs";
 import { scouted, listedText } from "../scripts/listing.mjs";
-import { draft, markBacklog, parseAuthors, parseImprint, parsePeriodical, parseRequest, parseScans, pullBody, recordText } from "../scripts/accept-request.mjs";
+import { draft, markBacklog, parseAuthors, parseImprint, parsePeriodical, parseRequest, parseScans, pullBody, recordId, recordText } from "../scripts/accept-request.mjs";
 
 const AGE = "Published more than 95 years ago (before 1931 in 2026, before 1932 in 2027)";
 const form = (o = {}) => Object.entries({
@@ -104,6 +104,13 @@ test("a request without a scan goes to the wanted list, and thumbs-ups are votes
   const d = draft({ issue: issue({ "Open scan, if you know one": "_No response_" }, { reactions: { "+1": 3 } }), cutoff: 1931 });
   check(d.records[0]);
   assert.deepEqual([d.records[0].status, d.records[0].request], ["wanted", { issue: 7, votes: 3 }]);
+});
+
+test("an id names one or two authors, and three or more by the first", () => {
+  const id = (...authors) => recordId({ authors, title: "Theory of Sets", year: 1899 });
+  assert.equal(id("D. Smith"), "smith-theory-sets-1899");
+  assert.equal(id("D. Smith", "C. Jones"), "smith-jones-theory-sets-1899");
+  assert.equal(id("D. Smith", "C. Jones", "B. Brown", "A. White"), "smith-et-al-theory-sets-1899");
 });
 
 test("names, imprints and scan links as people write them", () => {

@@ -28,6 +28,7 @@ body:
     id: authors
     attributes:
       label: Authors
+      description: All of them, in the order on the title page.
   - type: input
     id: publication
     attributes:

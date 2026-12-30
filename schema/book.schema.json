@@ -8,7 +8,7 @@
   "required": ["id", "type", "title", "published", "language", "rights", "status"],
   "properties": {
     "id": {
-      "description": "Readable slug, the same as the file name: author-short-title-year.",
+      "description": "Readable slug, the same as the file name: author-short-title-year. Two authors are both named (whittaker-watson-...), three or more as smith-et-al-...",
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
     },
@@ -17,7 +17,7 @@
     "subtitle": { "type": "string" },
     "edition": { "type": "string" },
     "authors": {
-      "description": "Required for books. Journal volumes put authors on each article.",
+      "description": "Required for books: all of them, in the title page's order, or alphabetical by surname where that is unclear. Journal volumes put authors on each article.",
       "type": "array",
       "items": { "type": "string" }
     },
