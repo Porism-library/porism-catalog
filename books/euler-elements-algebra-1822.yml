@@ -573,7 +573,7 @@ contents:
     number: "III"
     title: "Of the Resolution, in Integer Numbers, of Equations of the first Degree, containing two unknown Quantities"
     pages: "530-534"
-    status: wanted
+    status: listed
   - id: add-ch4
     kind: chapter
     number: "IV"
@@ -615,9 +615,9 @@ editions:
     html: https://porism-library.org/euler-elements-algebra-1822/
     pdf: https://porism-library.org/euler-elements-algebra-1822/euler-elements-algebra-1822.pdf
     made_with: worker
-    covers: [part-1, s1-ch1, part-2, additions]
+    covers: [part-1, s1-ch1, part-2, additions, add-ch3]
     review:
       tier: ai-reviewed
-      release: "ebb5d1d"
+      release: "4417ac8"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
