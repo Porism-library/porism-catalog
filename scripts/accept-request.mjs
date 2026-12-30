@@ -132,9 +132,12 @@ const STOP = new Set(("a an the of on in into to and or for with from by at its 
 const slugWords = (s) => (s || "").normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/œ/g, "oe").replace(/ß/g, "ss")
   .replace(/['’]s\b/g, "").match(/[a-z0-9]+/g) || [];
 
+// A book's id names both of two authors, in the title page's order, and only the first of three or more
+// (smith-et-al-...).  The scouts' ids are made the same way: record_id in the worker's theon/jobs/scout.py.
 export function recordId({ authors, title, year, volume, periodical }) {
   if (periodical) return [...slugWords(periodical).slice(0, 6), year, ...(volume ? [`v${volume}`] : [])].join("-");
-  const surnames = authors.slice(0, 2).map((a) => slugWords(a).at(-1)).filter(Boolean);
+  const all = authors.map((a) => slugWords(a).at(-1)).filter(Boolean);
+  const surnames = all.length > 2 ? [all[0], "et", "al"] : all;
   const names = authors.flatMap(slugWords);
   const main = slugWords(title.split(/\s*[:;]\s*/)[0]).filter((w) => !STOP.has(w) && !names.includes(w));
   return [...surnames, ...main.slice(0, 3), ...(volume ? [`v${volume}`] : []), year].join("-");
