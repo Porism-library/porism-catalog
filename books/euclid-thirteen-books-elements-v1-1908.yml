@@ -141,7 +141,7 @@ contents:
     kind: appendix
     title: "Index of Greek words and forms"
     pages: "411-412"
-    status: wanted
+    status: listed
   - id: english-index
     kind: appendix
     title: "English index"
@@ -152,9 +152,9 @@ editions:
     html: https://porism-library.org/euclid-thirteen-books-elements-v1-1908/
     pdf: https://porism-library.org/euclid-thirteen-books-elements-v1-1908/euclid-thirteen-books-elements-v1-1908.pdf
     made_with: worker
-    covers: [introduction, ch1, book-1, book-1-definitions, book-1-notes, book-1-propositions, book-2, book-2-definitions, book-2-geometrical-algebra, book-2-propositions]
+    covers: [introduction, ch1, book-1, book-1-definitions, book-1-notes, book-1-propositions, book-2, book-2-definitions, book-2-geometrical-algebra, book-2-propositions, greek-index]
     review:
       tier: ai-reviewed
-      release: "e116a64"
+      release: "15d528d"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
