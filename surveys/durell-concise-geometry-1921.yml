@@ -47,7 +47,7 @@ checks:
       - 315
       - 323
     conventions: 9
-    conventions_unsettled: 1
+    conventions_unsettled: 0
     html_chunking: 1
     section_list: titled
     entries: 64
@@ -465,7 +465,7 @@ conventions:
   - {glyphs: "u, v / υ, ν", rule: "Only Latin italic u and v occur (defined in words, e.g. OH = u, OP = v in the lens questions); no Greek υ or ν was seen.", latex: 'u, v', reference_pdf_pages: [126], settled: true, crops: [{pdf_page: 126, box: [128, 450, 335, 48], shows: '\frac{1}{f}=\frac{1}{v}-\frac{1}{u};\ y=\frac{vx}{u}'}]}
   - {glyphs: "x / χ", rule: "Only Latin italic x occurs (unknown lengths and angles); no χ was seen.", latex: 'x', reference_pdf_pages: [11, 236], settled: true, crops: [{pdf_page: 236, box: [362, 560, 175, 30], shows: 'a^2=c^2+b^2-2cx'}]}
   - {glyphs: "△ ∠ ||gram ○ce", rule: "Book's symbols as listed in the glossary: △ triangle, ∠ angle, || with superscript 'gram' (or 'gm') for parallelogram, a circle with superscript 'ce' for circumference.", latex: '\triangle, \angle, \|^{\text{gram}}, \bigcirc^{\text{ce}}', reference_pdf_pages: [324], settled: true, crops: [{pdf_page: 324, box: [465, 390, 150, 75], shows: '\angle,\ \triangle,\ \|^{\text{gram}},\ \bigcirc^{\text{ce}}'}]}
-  - {glyphs: "raised decimal point / product dot", rule: "Decimals use a raised point (3·1416); the rectangle of two lines uses a dot on or near the line with spaces (AB . CD). How to render the raised decimal point (keep the raised point or modernise to an ordinary full stop) is for the reviewer to decide.", latex: '3{\cdotp}1416, AB \cdot CD', reference_pdf_pages: [96, 131], settled: false, crops: [{pdf_page: 96, box: [210, 889, 310, 30], shows: '\pi=\frac{22}{7}\text{ approx. or }3{\cdotp}1416\text{ approx.}'}]}
+  - {glyphs: "raised decimal point / product dot", rule: "Decimals use a raised point (3·1416); the rectangle of two lines uses a dot on or near the line with spaces (AB . CD). The decimal point is written as an ordinary point on the line, in every book (maintainer, 2026-12-30).", latex: '3.1416, AB \cdot CD', reference_pdf_pages: [96, 131], settled: true, crops: [{pdf_page: 96, box: [210, 889, 310, 30], shows: '\pi=\frac{22}{7}\text{ approx. or }3.1416\text{ approx.}'}]}
 
 html_chunking: {level: 1, section_list: titled, reason: "short chapters (1-16 pages) of theorem statements and numbered exercises; one page per chapter reads best"}
 figures:
