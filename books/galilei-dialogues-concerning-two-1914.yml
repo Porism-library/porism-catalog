@@ -36,7 +36,7 @@ contents:
     kind: front-matter
     title: "Translators' preface"
     pages: "v-vii"
-    status: wanted
+    status: listed
   - id: introduction
     kind: front-matter
     title: "Introduction"
@@ -97,9 +97,9 @@ editions:
     html: https://porism-library.org/galilei-dialogues-concerning-two-1914/
     pdf: https://porism-library.org/galilei-dialogues-concerning-two-1914/galilei-dialogues-concerning-two-1914.pdf
     made_with: worker
-    covers: [introduction, facsimile-title-page, dedication, ch1, ch2, ch3, ch4, appendix, index]
+    covers: [preface, introduction, facsimile-title-page, dedication, ch1, ch2, ch3, ch4, appendix, index]
     review:
       tier: ai-reviewed
-      release: "6f8c260"
+      release: "4eccb20"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
