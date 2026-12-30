@@ -14,7 +14,7 @@ import { parseReport, reportJobs, reportJobLines, reportRepo, REPORT_LABEL } fro
 import { readyForFigures, figureStateFrom, cropCount, surveyFigureCount, figureStatus, workerEdition } from "./figures.mjs";
 import { openListingPrs, readAllEntries, newlyListable } from "./listing.mjs";
 import { syncReleases } from "./releases.mjs";
-import { syncQuestions, answeredQuestions, QUESTION_LABEL } from "./questions.mjs";
+import { syncQuestions, answeredQuestions, QUESTION_LABEL, MATHEMATICS_LABEL } from "./questions.mjs";
 import { bookIssueReader } from "./book-issues.mjs";
 import { skillJobs, LESSON_LABEL, ACCEPTED_LABEL } from "./lessons.mjs";
 import * as yaml from "js-yaml";
@@ -103,7 +103,7 @@ for (const i of issues) {
 // every surveyed volume.  Reports no job can settle go on the list of open questions.
 const leftForPerson = {};
 const readIssues = dryRun || !raw.site?.book_org ? undefined : await bookIssueReader({
-  org: raw.site.book_org, labels: [REPORT_LABEL, QUESTION_LABEL],
+  org: raw.site.book_org, labels: [REPORT_LABEL, QUESTION_LABEL, MATHEMATICS_LABEL],
   ids: books.filter((b) => reportRepo(b, raw.site.book_org) || (b.survey?.done && b.status !== "withdrawn")).map((b) => b.id),
 });
 async function readReports() {

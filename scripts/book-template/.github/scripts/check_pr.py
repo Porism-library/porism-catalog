@@ -54,7 +54,7 @@ def changed_files(base, head):
 def allowed_for_entry(eid):
     return [f"source/entries/{eid}.ptx", "source/main.ptx", f"assets/{eid}-*",
             f"transcription/entries/{eid}/*", f"transcription/review/{eid}.yml",
-            f"transcription/review/{eid}-fix-*.yml",
+            f"transcription/review/{eid}-fix-*.yml", f"transcription/review/pictures/{eid}-q*.jpg",
             "transcription/conventions.md"]
 
 
