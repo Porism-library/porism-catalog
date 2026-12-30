@@ -337,7 +337,7 @@ Enforced by `scripts/validate.mjs`, except the order and naming of authors:
 - A book's `authors` are all its authors in the title page's order, or alphabetical by surname where that order is unclear.
   Its id names one or two authors (`whittaker-watson-modern-analysis-1915`), and three or more by the first:
   `smith-et-al-theory-sets-1899`. A volume of a set has its number before the year: `…-principia-mathematica-v3-1927`.
-  Ids made before this rule stay as they are, because the id is also the book's web address and repository name.
+  A book that already has a repository keeps an older id, because the id is also the book's web address and repository name.
 - An entry is listed only when an edition covering it is at least `ai-reviewed`, with the release it applies to and
   the AI reviewer named.
 - A listed volume needs a rights checker's name (`rights.checked_by`). The listing pull request writes the
