@@ -13,7 +13,9 @@ language: en
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: 'Published 1822 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1628; to be confirmed by a person.'
+  evidence: 'Published 1822 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1628; confirmed by the rights checker named here.'
+  checked_by: [znorwood2]
+  checked_on: "2026-12-28"
 people:
   - {name: "Leonhard Euler", died: 1783, source: "https://www.wikidata.org/wiki/Q7604"}
   - {name: "John Hewlett", role: translator, died: 1844, source: "https://www.wikidata.org/wiki/Q6239158"}
@@ -29,7 +31,8 @@ scans:
 request:
   issue: 1628
 survey: {done: true, issue: 2433}
-status: scan-ready
+status: listed
+listed_on: "2026-12-30"
 contents:
   - id: advertisement
     kind: front-matter
@@ -56,13 +59,13 @@ contents:
     number: "I"
     title: "Containing the Analysis of Determinate Quantities"
     pages: "1-298"
-    status: wanted
+    status: listed
   - id: s1-ch1
     kind: chapter
     number: "I"
     title: "Of Mathematics in general"
     pages: "1-2"
-    status: wanted
+    status: listed
   - id: s1-ch2
     kind: chapter
     number: "II"
@@ -452,7 +455,7 @@ contents:
     number: "II"
     title: "Containing the Analysis of Indeterminate Quantities"
     pages: "299-462"
-    status: wanted
+    status: listed
   - id: p2-ch1
     kind: chapter
     number: "I"
@@ -547,7 +550,7 @@ contents:
     kind: part
     title: "Additions by M. de la Grange"
     pages: "463-593"
-    status: wanted
+    status: listed
   - id: additions-advertisement
     kind: chapter
     title: "Advertisement"
@@ -607,4 +610,14 @@ contents:
     title: "Of the manner of finding Algebraic Functions of all Degrees, which, when multiplied together, may always produce similar Functions"
     pages: "583-593"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/euler-elements-algebra-1822
+    html: https://porism-library.org/euler-elements-algebra-1822/
+    pdf: https://porism-library.org/euler-elements-algebra-1822/euler-elements-algebra-1822.pdf
+    made_with: worker
+    covers: [part-1, s1-ch1, part-2, additions]
+    review:
+      tier: ai-reviewed
+      release: "ebb5d1d"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-30"
