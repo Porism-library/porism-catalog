@@ -27,7 +27,7 @@ We correct a clear typo in the text and say so in a short note: "The original pr
 
 We also correct small slips in formulas: a wrong sign, letter, subscript or bracket. The test is whether the publisher would have listed it on an errata page and fixed it in a second printing.
 
-For example, equation (325) in Gibbs's *Statistical Mechanics* is printed as $(\psi + \bar\varepsilon)/\Theta = \bar\eta$. The plus sign has to be a minus sign. Gibbs uses (325) to get from (324) to (326), which works only with a minus, and (331) needs the same minus. So we print $(\psi - \bar\varepsilon)/\Theta = \bar\eta$, with this note: "The original prints $\psi + \bar\varepsilon$, an apparent misprint. Equations (326) and (331) require the minus sign."
+For example, equation (325) in Gibbs's *Statistical Mechanics* is printed as $(\psi + \bar\varepsilon)/\Theta = \bar\eta$. The plus sign has to be a minus sign. Gibbs uses (325) to get from (324) to (326), which works only with a minus, and (331) needs the same minus. So we print $(\psi - \bar\varepsilon)/\Theta = \bar\eta$, with this note: "The original prints $\psi + \bar\varepsilon$, an apparent misprint for $\psi - \bar\varepsilon$. Equations (326) and (331) require the minus sign."
 
 A wrong correction to a formula does more harm than a typo left alone, so we want to be as sure as we are about "mutiplication". We correct a formula only when all five of these hold:
 
@@ -94,7 +94,7 @@ A redrawn figure shows what the original shows, no more and no less, with the sa
 
 ## Our notes
 
-Every note from Porism looks different from the author's footnotes, says that it is ours, and does not disturb the original numbering. A note labeled **[corrected]** gives the printed version and the reason for the change. A note labeled **[?]** marks a reading that we are not sure of. Notes are for corrections and problems: typos we fixed, mathematical errors, and doubtful or missing words. Historical commentary, modern notation and links to later work would be welcome someday, as a separate layer.
+Every note from Porism looks different from the author's footnotes, says that it is ours, and does not disturb the original numbering. A note labeled **[corrected]** gives the printed version, what it was changed to, and the reason where one is needed. A note labeled **[?]** marks a reading that we are not sure of. Notes are for corrections and problems: typos we fixed, mathematical errors, and doubtful or missing words. Historical commentary, modern notation and links to later work would be welcome someday, as a separate layer.
 
 ## If you are not sure
 
