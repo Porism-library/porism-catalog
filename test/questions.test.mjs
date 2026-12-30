@@ -11,6 +11,31 @@ test("a question issue is counted by its lines", () => {
   assert.equal(parseQuestion({ ...issue(7, []), pull_request: {} }, "b"), null);
 });
 
+test("a question issue with pictures is counted by its headings", () => {
+  const body = `Intro.\n\n### 1. A 2 or a 3?\n\np. 3. ${MEANING}\n\n**1A** 2.<br>\n\n- a list\n\n### 2. Is it a p?\n\n**2A** p.<br>`;
+  const q = parseQuestion({ ...issue(7, []), body }, "b");
+  assert.deepEqual([q.count, q.serious], [2, 1]);
+  assert.equal(parseQuestion({ ...issue(7, []), body, title: "Rules for the whole book: questions from the AI reviews" }, "b").title, "rules for the whole book");
+});
+
+test("doubts about the mathematics have a list of their own", async () => {
+  const real = globalThis.fetch;
+  const posted = [];
+  globalThis.fetch = async (url, o) => {
+    if (o.method === "POST") { posted.push(JSON.parse(o.body)); return new Response('{"number":1}'); }
+    return new Response("[]");
+  };
+  try {
+    await syncQuestions({ records: [{ data: { id: "b", title: "Book", survey: { done: true } } }], org: "o", catalog: { owner: "o", repo: "cat" },
+      today: "2026-12-30", log: () => {}, read: async (_repo, label) => (label === "mathematics" ? [issue(4, ["- false for 0"])] : []) });
+  } finally {
+    globalThis.fetch = real;
+  }
+  assert.equal(posted.length, 1);
+  assert.deepEqual(posted[0].labels, ["open-mathematics"]);
+  assert.match(posted[0].body, /1 question that needs a mathematician/);
+});
+
 test("one list: opened once, told about additions at most daily, closed when empty", () => {
   const a = parseQuestion(issue(1, ["- x"]), "b"), b = parseQuestion(issue(2, ["- y"]), "b"), c = parseQuestion(issue(3, ["- z"]), "b");
   assert.equal(planList(books(), null, "2026-12-22").action, "none");

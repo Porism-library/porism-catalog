@@ -207,7 +207,14 @@ where `n` is the oldest open report in the job. They come before all but skill j
 the text is already listed. A display problem, a report of "something else", one whose entry cannot be told, or one labelled
 `needs-person` waits for a maintainer, on the list of open questions; `not-planned`, `duplicate`, `invalid`, `wontfix` and `spam` are ignored.
 
-An AI review's question (an issue labelled `question`) joins the entry's fix job once an account in
+An AI review's questions are issues in the book's repository: one per entry about what the page prints, and one per
+book about rules for the whole book (both labelled `question`), and one per entry about possible errors of the
+author's mathematics (labelled `mathematics`). Each question gives the printed page and the words before the place, a
+picture of the line beside sure examples of each sign (`transcription/review/pictures/`, unless the scan's images may
+not be published), and lettered answers, so that `1A 2B` is an answer. `scripts/questions.mjs` keeps two lists of them
+in the catalog, for a person and for a mathematician.
+
+An entry's question joins the entry's fix job once an account in
 `reviewers.yml` has answered it in a comment. A fix job only settles whether the text says what the scan prints:
 the worker leaves any other report or answer (layout, structure, figures, a rule for the whole book) for a person,
 says so on the issue and labels it `needs-person`. Only reviewers can claim fix jobs, since they change text that
