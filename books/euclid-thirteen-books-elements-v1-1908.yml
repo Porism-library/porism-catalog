@@ -105,7 +105,7 @@ contents:
     kind: chapter
     title: "Definitions, postulates, common notions"
     pages: "153-155"
-    status: wanted
+    status: listed
   - id: book-1-notes
     kind: chapter
     title: "Notes on definitions etc."
@@ -152,9 +152,9 @@ editions:
     html: https://porism-library.org/euclid-thirteen-books-elements-v1-1908/
     pdf: https://porism-library.org/euclid-thirteen-books-elements-v1-1908/euclid-thirteen-books-elements-v1-1908.pdf
     made_with: worker
-    covers: [introduction, ch1, book-1, book-2]
+    covers: [introduction, ch1, book-1, book-1-definitions, book-2]
     review:
       tier: ai-reviewed
-      release: "a727814"
+      release: "5d25cb5"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
