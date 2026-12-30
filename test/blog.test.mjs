@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import MarkdownIt from "markdown-it";
-import { checkPost, checkPosts, hasMath, postLinks, published, useMath } from "../scripts/blog.mjs";
+import { checkPost, checkPosts, hasMath, postLinks, published, useFootnotes, useMath } from "../scripts/blog.mjs";
 
 const post = (body, head = "title: T\nsummary: S.") => `---\n${head}\n---\n\n${body}\n`;
 const NAME = "2027-01-12-launch.md";
@@ -14,6 +14,15 @@ test("math keeps its underscores and prices stay prices", () => {
   assert.match(md.render("$$\nx_1 + x_2\n$$"), /<div class="math">\\\[x_1 \+ x_2\\\]<\/div>/);
   assert.ok(hasMath(md.render("$x$")));
   assert.ok(!hasMath(md.render("`$x$` for $5")));
+});
+
+test("footnotes are numbered, listed at the end and linked both ways", () => {
+  const html = useFootnotes(useMath(new MarkdownIt({ html: true }))).render("One[^a] and two^[In place, $x_1$.].\n\n[^a]: The *first*.\n");
+  assert.match(html, /<a href="#fn1" id="fnref1" aria-label="Note 1">1<\/a>/);
+  assert.match(html, /<li id="fn1"><p>The <em>first<\/em>\. <a class="note-back" href="#fnref1"/);
+  assert.match(html, /<li id="fn2"><p>In place, <span class="math">/);
+  assert.match(checkPost(NAME, post("One[^a]."))[0], /footnote \[\^a\] has no text/);
+  assert.deepEqual(checkPost(NAME, post("One[^a], `[^b]`.\n\n[^a]: Yes.")), []);
 });
 
 test("links work on the page and in the feed", () => {

@@ -73,7 +73,7 @@ not the files.
 A post is one Markdown file in `src/posts/`, named `YYYY-MM-DD-short-title.md`: the name gives its date and its address,
 `/blog/short-title/`. It starts with a `title` and a one-sentence `summary`, and may name an `author` (otherwise "Porism",
 set in `src/posts/posts.11tydata.js`). `src/posts/2026-12-25-sample-post.md` shows how to write links, math (LaTeX between
-dollar signs, shown by MathJax) and images, which go in `src/posts/images/` and need alt text. The line
+dollar signs, shown by MathJax), footnotes (`[^name]`; `src/assets/notes.js` opens them in place), tables, boxes and images, which go in `src/posts/images/` and need alt text. The line
 `<!-- proofreading animation -->`, on its own between blank lines, puts in the animation of two Theon robots proofreading
 three real pages (`src/_includes/proofread.njk`), and `<!-- scouting animation -->` puts in the one of Theon choosing
 books (`src/_includes/scout.njk`). `<!-- figure animation -->` shows Theon redrawing a figure (`redraw.njk`), and

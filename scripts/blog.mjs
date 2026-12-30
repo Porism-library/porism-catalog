@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { load } from "js-yaml";
 import MarkdownIt from "markdown-it";
+import footnote from "markdown-it-footnote";
 import { tex } from "@mdit/plugin-tex";
 import { ROOT } from "./lib.mjs";
 
@@ -22,6 +23,21 @@ export function useMath(md) {
   });
 }
 export const hasMath = (html) => /<(?:span|div) class="math">/.test(html || "");
+
+// Footnotes: [^name] in the text and "[^name]: The note." on a line of its own, or ^[the note] in
+// place.  They are listed at the end of the page; notes.js also opens each one beside its number.
+export function useFootnotes(md) {
+  md.use(footnote);
+  const r = md.renderer.rules;
+  const number = (tokens, i) => tokens[i].meta.id + 1;
+  const ref = (tokens, i) => `fnref${number(tokens, i)}${tokens[i].meta.subId > 0 ? `-${tokens[i].meta.subId}` : ""}`;
+  r.footnote_ref = (tokens, i) => `<sup class="note-ref"><a href="#fn${number(tokens, i)}" id="${ref(tokens, i)}" aria-label="Note ${number(tokens, i)}">${number(tokens, i)}</a></sup>`;
+  r.footnote_block_open = () => '<section class="notes" aria-label="Notes">\n<ol>\n';
+  r.footnote_open = (tokens, i) => `<li id="fn${number(tokens, i)}">`;
+  r.footnote_anchor = (tokens, i) => ` <a class="note-back" href="#${ref(tokens, i)}" aria-label="Back to the text">\u21a9\ufe0e</a>`;
+  return md;
+}
+export const hasNotes = (html) => /<section class="notes"/.test(html || "");
 
 // Links in a post, as they work from its published page.  A path from the site's root
 // (/browse/) gets the site's path prefix; a relative one (images/shelf.png) is read from
@@ -66,6 +82,8 @@ export function checkPost(name, text, exists = () => true) {
       if (t.type === "image") {
         if (!t.content.trim()) errors.push(`image ${t.attrGet("src")} needs alt text`);
         file(t.attrGet("src"));
+      } else if (t.type === "text" && /\[\^[^\]\s]+\]/.test(t.content)) {
+        errors.push(`footnote ${/\[\^[^\]\s]+\]/.exec(t.content)[0]} has no text: add a line that starts with it and a colon`);
       } else if (t.type === "heading_open" && t.tag === "h1") errors.push("start headings at ##; the title is the page's only #");
       else if (t.type.startsWith("html_")) {
         for (const [img] of t.content.matchAll(/<img\b[^>]*>/gi)) {
@@ -77,7 +95,7 @@ export function checkPost(name, text, exists = () => true) {
       if (t.type !== "image" && t.children) walk(t.children);
     }
   };
-  walk(useMath(new MarkdownIt({ html: true })).parse(parts[2], {}));
+  walk(useFootnotes(useMath(new MarkdownIt({ html: true }))).parse(parts[2], {}));
   return errors;
 }
 
