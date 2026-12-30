@@ -298,3 +298,13 @@ export function newestThatFit(volumes, { width, gap } = SHELF) {
   }
   return kept.sort((a, b) => a.published.year - b.published.year);
 }
+
+// The numbers a journal volume's title should name and does not: its volume and, for a single
+// issue, its issue.  The title is all that the web edition, its PDF and the catalog's pages show.
+export function numbersMissingFromTitle(record) {
+  const p = record.periodical;
+  if (record.type !== "journal-volume" || !p) return [];
+  const words = (s) => String(s ?? "").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  const title = new Set(words(record.title));
+  return ["volume", "issue"].filter((k) => !words(p[k]).every((w) => title.has(w)));
+}

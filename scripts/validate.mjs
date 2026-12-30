@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
-import { checkCurated, ROOT, loadRaw, tierAtLeast, publicDomainCutoff } from "./lib.mjs";
+import { checkCurated, ROOT, loadRaw, numbersMissingFromTitle, tierAtLeast, publicDomainCutoff } from "./lib.mjs";
 import { scouted } from "./listing.mjs";
 import { readTargets } from "./priority.mjs";
 import { checkPeople } from "./life-plus-70.mjs";
@@ -36,6 +36,9 @@ for (const { file, data: r } of raw.records) {
 
   if (r.type === "book" && !r.authors?.length) err(file, "a book needs authors");
   if (r.type === "journal-volume" && !r.periodical) err(file, "a journal volume needs periodical");
+  for (const k of numbersMissingFromTitle(r)) {
+    err(file, `the title "${r.title}" does not give the ${k} (${r.periodical[k]}); write it as the title page does, e.g. "Mathematische Annalen, Band 69"`);
+  }
   if (r.type === "journal-volume") {
     for (const e of r.contents || []) {
       if (e.kind === "article" && !e.authors?.length) err(file, `article "${e.id}" needs authors`);

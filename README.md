@@ -332,6 +332,8 @@ listing makes a new release, and the marks start again from there.
 
 Enforced by `scripts/validate.mjs`:
 
+- A journal volume's `title` gives its volume, and its issue if it is a single one, as the title page words them
+  (`Mathematische Annalen, Band 69`): the web edition and its PDF show only the title.
 - An entry is listed only when an edition covering it is at least `ai-reviewed`, with the release it applies to and
   the AI reviewer named.
 - A listed volume needs a rights checker's name (`rights.checked_by`). The listing pull request writes the
