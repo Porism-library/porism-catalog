@@ -4,9 +4,9 @@ summary: What we correct in an old book, what we leave alone, and how you can te
 order: 8
 ---
 
-A Porism edition is a remaster. When a studio remasters an old film, it cleans up the picture and the sound for a modern audience. It does not recut scenes or add new effects. We treat books the same way: we repair the printing, and we leave the author's work alone.
+A Porism edition is a _remaster_. When a studio remasters an old film, it cleans up the picture and the sound for a modern audience. It does not recut scenes or add new effects. We treat books the same way: we repair the printing, leaving the author's work alone as much as possible.
 
-So we fix clear typos, restore damaged text, and set everything in a form that can be searched, resized and read aloud. The words, the arguments and the mathematics stay the author's, including the parts that turned out to be wrong. Whenever we correct the wording or a formula, a note tells you what was printed.
+So we fix clear typos, restore damaged text, and set everything in a form that can be searched, resized, and read aloud. The words, the arguments and the mathematics stay the author's, including the parts that turned out to be wrong. Whenever we correct the wording or a formula, a note tells you what was printed.
 
 ## Where did it go wrong?
 
@@ -19,7 +19,7 @@ What we do about something that looks wrong depends on where it went wrong.
 | In this copy, or its scan | A folded corner hides the ends of four lines in Fisher's *Genetical Theory* | Recover what was printed, from another copy if need be |
 | In our transcription | We wrote < where the page has ≺ | Fix it |
 
-So the first step is always to look closely at the page image. Many apparent typos turn out to be ours: we recorded "tben" as a misprint in Hardy's *Orders of Infinity*, but the full-size photograph plainly says "then".
+So the first step is always to look closely at the page image. Some apparent typos turn out to be ours: we recorded "tben" as a misprint in Hardy's *Orders of Infinity*, but the full-size photograph plainly says "then".
 
 ## Typos
 
@@ -37,19 +37,17 @@ A wrong correction to a formula does more harm than a typo left alone, so we wan
 4. **Nothing else has to change.** If later steps rely on what is printed, the mistake is the author's, and the next section applies.
 5. **A second reviewer agrees,** after working it out independently, without being told the proposed correction. For now the second reviewer is usually another AI.
 
-If we suspect a typo, in words or in a formula, but are not certain, we keep what is printed and say what looks wrong in a note. Some oddities are deliberate. In § 11 of the *Grundlagen der Geometrie*, Hilbert's formula for length looks as if a stray term slipped in, but the strange length is the whole point of the section.
+If we suspect a typo, in words or in a formula, but are not certain, we keep what is printed and say what looks wrong in a note.
 
 An old spelling is not a typo. "Coördinates" keeps its diaeresis.
 
 ## Mathematical errors
 
-Sometimes the page says what the author meant, and it is false. Fixing that would be recutting the film. We keep the text and add a note that says what is wrong and, if we can, gives a correction or a reference.
+Sometimes the page says what the author meant, and it is false. Fixing that would be recutting the film. We keep the text and add a note that says what is wrong and, if possible, gives a correction or a reference.
 
 - **The bar is high.** A note needs a specific false statement or a gap that breaks the proof, along with a reason a reader can check. A human mathematician confirms it before it appears.
 - **Old standards are not errors.** An argument that was acceptable in 1850 and would need more care today gets no note.
 - **We do not referee.** We note the errors we come across. The absence of a note does not mean that we checked the proof.
-
-(No edition has a note of this kind yet. We are collecting the places where one may be needed, for a mathematician to look at.)
 
 ## The author's own corrections
 
@@ -76,7 +74,7 @@ Library stamps, bookplates and readers' pencil marks belong to the copy, so we l
 
 We keep the author's spelling, grammar and notation, even where they are inconsistent or long out of fashion. *Principia Mathematica* keeps its dots.
 
-We also keep passages whose views we find wrong or offensive. (Several chapters of Fisher's *Genetical Theory* argue for eugenics.) Reproducing a book is not an endorsement of it, and softening it would misrepresent the record.
+We also keep passages whose views we find wrong or offensive. (Several chapters of Fisher's *Genetical Theory* argue for eugenics.) Reproducing a book is not an endorsement of it.
 
 ## The look of the page
 
