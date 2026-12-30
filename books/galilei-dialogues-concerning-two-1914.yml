@@ -46,12 +46,12 @@ contents:
     kind: front-matter
     title: "Facsimile of the title page of the Leyden edition of 1638"
     pages: "xv"
-    status: wanted
+    status: listed
   - id: dedication
     kind: front-matter
     title: "To the most illustrious lord Count of Noailles"
     pages: "xvii-xviii"
-    status: wanted
+    status: listed
   - id: publisher-to-reader
     kind: front-matter
     title: "The publisher to the reader"
@@ -97,9 +97,9 @@ editions:
     html: https://porism-library.org/galilei-dialogues-concerning-two-1914/
     pdf: https://porism-library.org/galilei-dialogues-concerning-two-1914/galilei-dialogues-concerning-two-1914.pdf
     made_with: worker
-    covers: [ch1, ch2, ch3, ch4, appendix]
+    covers: [facsimile-title-page, dedication, ch1, ch2, ch3, ch4, appendix]
     review:
       tier: ai-reviewed
-      release: "029ca01"
+      release: "75d93ff"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
