@@ -72,7 +72,7 @@ test("an article adds its journal volume, and the pull request says so", () => {
     "Publication details": "Mathematische Annalen, volume 83 (1921), pp. 24–66", "Language": "German" };
   const { records: [r], notes } = ask(o, { meta: { "euler-x": { date: "1921" } } });
   check(r);
-  assert.deepEqual([r.id, r.title, r.authors], ["mathematische-annalen-1921-v83", "Mathematische Annalen, Band 83", undefined]);
+  assert.deepEqual([r.id, r.title, r.authors], ["mathematische-annalen-1921-v83", "Mathematische Annalen, Volume 83", undefined]);
   assert.match(notes.join(), /whole volume.*pp\. 24-66/);
   assert.deepEqual(parsePeriodical("Nachrichten zu Göttingen, Math. Klasse, 1918, pp. 235–257"), { title: "Nachrichten zu Göttingen, Math. Klasse", volume: null, pages: "235-257" });
 });

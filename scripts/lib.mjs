@@ -299,12 +299,16 @@ export function newestThatFit(volumes, { width, gap } = SHELF) {
   return kept.sort((a, b) => a.published.year - b.published.year);
 }
 
-// The numbers a journal volume's title should name and does not: its volume and, for a single
-// issue, its issue.  The title is all that the web edition, its PDF and the catalog's pages show.
-export function numbersMissingFromTitle(record) {
-  const p = record.periodical;
-  if (record.type !== "journal-volume" || !p) return [];
-  const words = (s) => String(s ?? "").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
-  const title = new Set(words(record.title));
-  return ["volume", "issue"].filter((k) => !words(p[k]).every((w) => title.has(w)));
+// The title of a journal volume, made from its periodical: "Annals of Mathematics, Second Series,
+// Volume 14", "Mathematische Annalen, Volume 77, Number 3".  The words are English for every
+// journal, whatever its language.  A volume named by its year has no number: "..., 1918".  The
+// title is all that the web edition, its PDF and the catalog's pages show.  The worker's scout
+// writes the same titles (journal_title in theon/jobs/scout.py).
+const ORDINALS = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth"];
+export function journalTitle({ title, series, volume, issue }, year) {
+  const parts = [title];
+  if (series) parts.push(ORDINALS[series] ? `${ORDINALS[series]} Series` : `Series ${series}`);
+  parts.push(String(volume) === String(year) ? `${volume}` : `Volume ${volume}`);
+  if (issue) parts.push(`${/^\w+$/.test(issue) ? "Number" : "Numbers"} ${String(issue).replace(/(\d)-(?=\d)/g, "$1–")}`);
+  return parts.join(", ");
 }

@@ -1,18 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { numbersMissingFromTitle } from "../scripts/lib.mjs";
+import { journalTitle } from "../scripts/lib.mjs";
 
-const vol = (title, periodical) => ({ type: "journal-volume", title, periodical: { title: "Mathematische Annalen", ...periodical } });
-
-test("a journal volume's title names its volume, and its issue if it is one", () => {
-  assert.deepEqual(numbersMissingFromTitle(vol("Mathematische Annalen", { volume: "46" })), ["volume"]);
-  assert.deepEqual(numbersMissingFromTitle(vol("Mathematische Annalen, Band 146", { volume: "46" })), ["volume"]);
-  assert.deepEqual(numbersMissingFromTitle(vol("Mathematische Annalen, Band 46", { volume: "46" })), []);
-  assert.deepEqual(numbersMissingFromTitle(vol("Acta mathematica 27", { volume: "27" })), []);
-  assert.deepEqual(numbersMissingFromTitle(vol("Mathematische Annalen, Band 79", { volume: "79", issue: "1-2" })), ["issue"]);
-  assert.deepEqual(numbersMissingFromTitle(vol("Mathematische Annalen, Band 79, Heft 1 und 2", { volume: "79", issue: "1-2" })), []);
+test("a journal volume's title gives its series, volume and issue, in English", () => {
+  const title = (periodical, year = 1910) => journalTitle({ title: "Mathematische Annalen", ...periodical }, year);
+  assert.equal(title({ volume: "69" }), "Mathematische Annalen, Volume 69");
+  assert.equal(title({ volume: "77", issue: "3" }), "Mathematische Annalen, Volume 77, Number 3");
+  assert.equal(title({ volume: "79", issue: "1-2" }), "Mathematische Annalen, Volume 79, Numbers 1–2");
+  assert.equal(title({ title: "Annals of Mathematics", series: "2", volume: "14" }), "Annals of Mathematics, Second Series, Volume 14");
+  assert.equal(title({ title: "Journal", series: "B", volume: "3" }), "Journal, Series B, Volume 3");
 });
 
-test("books are left alone", () => {
-  assert.deepEqual(numbersMissingFromTitle({ type: "book", title: "Vorlesungen" }), []);
+test("a volume named by its year has no number", () => {
+  assert.equal(journalTitle({ title: "Göttinger Nachrichten", volume: "1918" }, 1918), "Göttinger Nachrichten, 1918");
 });
