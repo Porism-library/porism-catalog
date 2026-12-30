@@ -56,7 +56,7 @@ contents:
     kind: front-matter
     title: "The publisher to the reader"
     pages: "xix-xxi"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
@@ -97,9 +97,9 @@ editions:
     html: https://porism-library.org/galilei-dialogues-concerning-two-1914/
     pdf: https://porism-library.org/galilei-dialogues-concerning-two-1914/galilei-dialogues-concerning-two-1914.pdf
     made_with: worker
-    covers: [preface, introduction, facsimile-title-page, dedication, ch1, ch2, ch3, ch4, appendix, index]
+    covers: [preface, introduction, facsimile-title-page, dedication, publisher-to-reader, ch1, ch2, ch3, ch4, appendix, index]
     review:
       tier: ai-reviewed
-      release: "4eccb20"
+      release: "d074a86"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
