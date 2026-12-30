@@ -8,7 +8,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
-import { loadRaw, publicDomainCutoff } from "./lib.mjs";
+import { journalTitle, loadRaw, publicDomainCutoff } from "./lib.mjs";
 import { parseCsv, toCsv } from "./backlog.mjs";
 import { gh, repoFromEnv } from "./github.mjs";
 
@@ -187,10 +187,9 @@ export function draft({ issue, meta = {}, existing = [], cutoff = publicDomainCu
       if (!p.title) { problems.push("I could not read the journal's name and volume. Write **Publication details** like this: `Mathematische Annalen, volume 83 (1921), pp. 24-66`."); continue; }
       const volume = p.volume || String(year);
       if (!p.volume) notes.push(`The request gives no volume number, so the volume is named by its year, ${year}.`);
-      const word = { de: "Band", fr: "Tome" }[lang] || "Volume";
       Object.assign(rec, {
         id: recordId({ periodical: p.title, year, volume: p.volume }), type: "journal-volume",
-        title: p.volume ? `${p.title}, ${word} ${volume}` : `${p.title}, ${year}`, periodical: { title: p.title, volume },
+        title: journalTitle({ title: p.title, volume }, year), periodical: { title: p.title, volume },
       });
       if (article) notes.push(`**This adds the whole volume**, since the catalog keeps one record per volume. The request is for one article: "${oneLine(f.title)}"${p.pages ? ` (pp. ${p.pages})` : ""}. After the survey, every article in the volume becomes a job.`);
     } else {
