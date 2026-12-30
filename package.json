@@ -18,6 +18,7 @@
     "ajv-formats": "^3.0.1",
     "js-yaml": "^5.6.0",
     "markdown-it": "^14.4.0",
+    "markdown-it-footnote": "^4.2.0",
     "pagefind": "^1.6.0"
   }
 }

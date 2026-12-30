@@ -21,4 +21,5 @@ layout: base.njk
 {% if hasScout %}<script src="{{ '/assets/scout-anim.js' | url }}" defer></script>{% endif %}
 {% if hasRedraw %}<script src="{{ '/assets/redraw-anim.js' | url }}" defer></script>{% endif %}
 {% if hasSkills %}<script src="{{ '/assets/skills-anim.js' | url }}" defer></script>{% endif %}
+{% if html | hasNotes %}<script src="{{ '/assets/notes.js' | url }}" defer></script>{% endif %}
 {% if html | hasMath %}<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>{% endif %}

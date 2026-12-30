@@ -1,4 +1,4 @@
-import { useMath, hasMath, postLinks, published } from "./scripts/blog.mjs";
+import { useMath, useFootnotes, hasMath, hasNotes, postLinks, published } from "./scripts/blog.mjs";
 import { docLinks, headingIds } from "./scripts/docs.mjs";
 
 export default function (eleventyConfig) {
@@ -30,7 +30,9 @@ export default function (eleventyConfig) {
 
   // The blog (scripts/blog.mjs).  `npm run serve` sets PORISM_DRAFTS, which also shows drafts and posts dated ahead.
   eleventyConfig.amendLibrary("md", useMath);
+  eleventyConfig.amendLibrary("md", useFootnotes);
   eleventyConfig.addFilter("hasMath", hasMath);
+  eleventyConfig.addFilter("hasNotes", hasNotes);
   eleventyConfig.addFilter("postLinks", (html, site, page) => postLinks(html, { prefix: eleventyConfig.pathPrefix, site, page }));
   eleventyConfig.addPreprocessor("drafts", "md", (data) => {
     if (!published({ draft: data.draft, date: data.page.date }, { drafts: !!process.env.PORISM_DRAFTS })) return false;

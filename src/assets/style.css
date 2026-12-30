@@ -368,6 +368,18 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .call-scout canvas, .call-redraw canvas { aspect-ratio: 1600 / 640; }
 .call-skills canvas { aspect-ratio: 1700 / 640; }
 @media (max-width: 600px) { .call canvas { aspect-ratio: 760 / 1240; } .call-scout canvas, .call-redraw canvas, .call-skills canvas { aspect-ratio: 760 / 640; } }
+.post figure { margin: 1.5rem 0; }
+.post figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.92rem; }
+.note-ref { line-height: 0; }
+.note-ref a { padding: 0 0.15em; text-decoration: none; }
+.notes { margin-top: 2.5rem; padding-top: 0.5rem; border-top: 1px solid var(--rule); font-size: 0.92rem; }
+.notes li:target { background: var(--panel); }
+.note-back { text-decoration: none; }
+.note-pop { position: absolute; inset: auto; margin: 0; box-sizing: border-box; width: min(24rem, 100vw - 2rem); max-height: 50vh; overflow: auto; padding: 0.75rem 1rem; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.18); font-size: 0.92rem; }
+.note-pop:focus { outline: none; }
+.note-pop > :first-child { margin-top: 0; }
+.note-pop > :last-child { margin-bottom: 0; }
+@media print { .note-pop { display: none; } }
 .post div.math { overflow-x: auto; overflow-y: hidden; }
 .to-decide { margin: 1.25rem 0; padding: 0.1rem 1rem; color: var(--warn); background: var(--warn-bg); border: 1px dashed var(--warn); border-radius: 6px; }
 .to-decide a { color: inherit; }

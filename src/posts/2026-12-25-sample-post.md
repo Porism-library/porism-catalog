@@ -33,3 +33,47 @@ Prices are safe: a book that cost $5 and one that cost $10.
 Put the picture in `src/posts/images/` and describe it for readers who cannot see it:
 
 ![A scanned page of Hardy's Orders of Infinity, 1910: section 9, with formulas set in old type.](/assets/img/hardy-scan.jpg)
+
+## Footnotes
+
+Put a mark in the text[^euler] and write the note on a line of its own, anywhere below. A short note can also go right in
+the sentence.^[Like this one, with math in it: $e^{i\pi} = -1$.] The numbers take care of themselves. A reader who clicks a
+number sees the note right there, and all the notes are listed at the end.
+
+[^euler]: A note can have *emphasis*, math such as $\zeta(2)$, and [links](/browse/).
+
+    It can also have a second paragraph, if you indent it by four spaces.
+
+## Tables
+
+| Book | Year |
+| --- | ---: |
+| *Orders of Infinity* | 1910 |
+| *Foundations of Potential Theory* | 1929 |
+
+## A picture with a caption
+
+Put the picture in `src/posts/images/`. For one without a caption, `![What the picture shows](images/shelf.png)` is enough.
+With a caption, use this form:
+
+```html
+<figure>
+  <img src="images/shelf.png" alt="What the picture shows">
+  <figcaption>Three old books, photographed by a friend.</figcaption>
+</figure>
+```
+
+## A box, and a part that opens
+
+<div class="callout callout-short">
+
+A box for something that should stand out. Leave the blank lines around this text, so that **Markdown** works inside it.
+
+</div>
+
+<details>
+<summary>Click to see the details</summary>
+
+These are hidden until a reader asks for them.
+
+</details>
