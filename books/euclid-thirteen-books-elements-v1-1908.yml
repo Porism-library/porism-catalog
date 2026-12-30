@@ -131,7 +131,7 @@ contents:
     kind: chapter
     title: "Geometrical algebra"
     pages: "372-374"
-    status: wanted
+    status: listed
   - id: book-2-propositions
     kind: chapter
     title: "Book II. Propositions"
@@ -152,9 +152,9 @@ editions:
     html: https://porism-library.org/euclid-thirteen-books-elements-v1-1908/
     pdf: https://porism-library.org/euclid-thirteen-books-elements-v1-1908/euclid-thirteen-books-elements-v1-1908.pdf
     made_with: worker
-    covers: [introduction, ch1, book-1, book-1-definitions, book-1-notes, book-1-propositions, book-2, book-2-definitions]
+    covers: [introduction, ch1, book-1, book-1-definitions, book-1-notes, book-1-propositions, book-2, book-2-definitions, book-2-geometrical-algebra]
     review:
       tier: ai-reviewed
-      release: "54c8482"
+      release: "d3c6075"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
