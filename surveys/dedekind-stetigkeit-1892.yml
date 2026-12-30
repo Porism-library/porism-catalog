@@ -1,0 +1,145 @@
+book_id: dedekind-stetigkeit-1892
+surveyed: '2026-12-30T18:22:04Z'
+made_with:
+  worker: porism-worker 2026.12.30.1751+g91c4143
+  skill: scan-to-pretext 3133f3c
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 2
+  cost_usd: 1.5
+  tokens:
+  minutes: 6.2
+scan:
+  provider: hathitrust
+  provider_id: mdp.39015073161625
+  file: scan.pdf
+  sha256: e9708a821ac8e90d3a8c5eef9f62c55b16b43a36269bfdec68802df7a009ace6
+  bytes: 13533798
+  url:
+ocr:
+  prose_pages: 24
+  median_prose_confidence: 92.2
+  weak_pages:
+    - 11
+checks:
+  facts:
+    page_numbers_found: 22 of 24
+    page_numbers_not_found:
+      - 16
+      - 17
+    conventions: 9
+    conventions_unsettled: 0
+    html_chunking: 1
+    section_list: "no"
+    entries: 9
+    figures: 0
+    uncertain: 3
+  warnings:
+    - 'contents[0] (dedication): its title is not found near the top of PDF page 9 in the OCR text (match 0.57); check the start page'
+    - 'contents[1] (preface): its title is not found near the top of PDF page 13 in the OCR text (match 0.57); check the start page'
+    - 'contents[6] (ch5): its title is not found near the top of PDF page 29 in the OCR text (match 0.55); check the start page'
+    - PDF pages 10-12 between dedication and preface belong to no entry
+    - PDF pages 16-16 between preface and ch1 belong to no entry
+    - 'glyph rules with no crops, so the glyph sheet cannot show them: Fraktur text; raised point / products'
+pdf_pages: 40
+title_page: 7
+contents_pages: [11]
+page_map:
+  # PDF 1-4: front cover, bookplate, flyleaf (library leaves, no segment)
+  - {pdf_first: 5, pdf_last: 12, printed_first: "i", style: roman, inferred: true}
+  - {pdf_first: 13, pdf_last: 36, printed_first: "1", style: arabic}
+  # PDF 37-40: date-due slip, blank leaf, back pastedown with barcode, back cover (no segment)
+contents:
+  - id: dedication
+    kind: front-matter
+    title: "Widmung"
+    pages: "[v]"
+    pdf_pages: "9"
+    note: "Dedication to the author's father, Julius Levin Ulrich Dedekind, dated 1872. No heading is printed; 'Widmung' is a supplied title. PDF 10 ([vi]) is blank."
+  - id: preface
+    kind: front-matter
+    title: "Vorwort"
+    pages: "1-3"
+    pdf_pages: "13-15"
+    note: "No 'Vorwort' heading on the page: the page carries the book's title ('Stetigkeit und irrationale Zahlen') as a heading, and the title 'Vorwort' comes from the contents (PDF 11). Dated 20 March 1872 in the text. Page 4 (PDF 16) is blank."
+  - id: ch1
+    kind: chapter
+    number: "1"
+    title: "Eigenschaften der rationalen Zahlen"
+    pages: "5-7"
+    pdf_pages: "17-19"
+    note: "Printed '§. 1.' Every § starts partway down a page, so the last page of each § is also the first page of the next one (here p. 7, PDF 19)."
+  - id: ch2
+    kind: chapter
+    number: "2"
+    title: "Vergleichung der rationalen Zahlen mit den Puncten einer geraden Linie"
+    pages: "7-9"
+    pdf_pages: "19-21"
+    note: "Printed '§. 2.' It starts on the lower half of p. 7 and ends at the top of p. 9."
+  - id: ch3
+    kind: chapter
+    number: "3"
+    title: "Stetigkeit der geraden Linie"
+    pages: "9-12"
+    pdf_pages: "21-24"
+    note: "Printed '§. 3.' It ends partway down p. 12."
+  - id: ch4
+    kind: chapter
+    number: "4"
+    title: "Schöpfung der irrationalen Zahlen"
+    pages: "12-17"
+    pdf_pages: "24-29"
+    note: "Printed '§. 4.' It ends partway down p. 17."
+  - id: ch5
+    kind: chapter
+    number: "5"
+    title: "Stetigkeit des Gebietes der reellen Zahlen"
+    pages: "17-19"
+    pdf_pages: "29-31"
+    note: "Printed '§. 5.' It ends partway down p. 19."
+  - id: ch6
+    kind: chapter
+    number: "6"
+    title: "Rechnungen mit reellen Zahlen"
+    pages: "19-22"
+    pdf_pages: "31-34"
+    note: "Printed '§. 6.' It ends at the top of p. 22."
+  - id: ch7
+    kind: chapter
+    number: "7"
+    title: "Infinitesimal-Analysis"
+    pages: "22-24"
+    pdf_pages: "34-36"
+    note: "Printed '§. 7.' with the title set 'Infinitesimal=Analysis' (Fraktur double hyphen). The book ends on p. 24."
+notation:
+  - "The text is German, set in Fraktur, with 1872 spelling kept: Punct, Theil, Grenzwerth, definirt, Classe, Proceß, Princip, giebt, Hülfe, Satz/Sätze, Ergebniß. Words set letterspaced for emphasis (e.g. 'Schnitt', 'Intervalls', 'Stetigkeit') are emphasis: write <em>."
+  - "Sections are headed '§. 1.' to '§. 7.' (with a full stop after the §). They are numbered straight through the book and cited in the text as 'in §. 1', 'in §. 3', '(§. 5. IV.)', '(§. 1. II.)'. Each § is one chapter entry here."
+  - "Within §§ 1, 2 and 5, numbered laws are headed by roman numerals in the text: I., II., III. (and IV. in § 5), and cited as '§. 1. II.' or 'Satz IV in §. 5'. They are paragraphs, not displayed theorems; a 'Beweis.' paragraph follows IV in § 5 (PDF 30)."
+  - "There are no numbered equations. Displayed formulas are few and set centred (PDF 25, 26, 32)."
+  - "Footnotes are marked '*)' and the marks start again on each page (PDF 18, 19, 22)."
+  - 'Rational numbers: italic Latin a, b, c, with subscripts and primes (a_1, a_2, a''_1, b''_2). Real numbers (possibly irrational): Greek α, β, γ (PDF 27 onwards). The variable quantity in § 7 is italic x. The system of rational numbers is italic R; the system of real numbers is Fraktur ℜ (\mathfrak{R}). The straight line is italic L; points are italic p, q, r. Classes of a cut of rationals: italic A_1, A_2; B_1, B_2; C_1, C_2. Classes of a cut of reals: Fraktur 𝔄_1, 𝔄_2 (§ 5, PDF 30-31; § 7, PDF 34-36, checked on PDF 34). The second cut of reals in § 7 (PDF 36) is Fraktur 𝔅_1, 𝔅_2 (checked on PDF 36). A cut is written (A_1, A_2).'
+  - 'Signs: < > = + −, and ≦ ≧ with a double bar (PDF 32, 36). Old-style surd with no vinculum: √2.√3 = √6 (PDF 32), written "\sqrt{2} \cdot \sqrt{3} = \sqrt{6}". A fraction is set as a solidus fraction, ¹/₂p (PDF 32).'
+  - "Signature marks at the foot of some pages ('1*' on PDF 15, '2' on PDF 29, '2*' on PDF 31) are printer's marks: do not transcribe them."
+  - "Page 1 (PDF 13) repeats the book's title as a heading over the Vorwort. Do not take it for the title page."
+conventions:
+  - {glyphs: "Fraktur text", rule: "The book is set in Fraktur throughout. That is its typeface, so the text is written in ordinary letters, with s for the long s (ſ), and the spelling of the time stays (Theil, daß, Punct). Fraktur has one capital for I and J: write the letter the word is spoken with (Ist, In, Individuum, Infinitesimal; Jedermann). The Fraktur double hyphen (=), at line ends and in compounds such as Zahl=Individuen and Infinitesimal=Analysis, is written as an ordinary hyphen. Fraktur letters used as mathematical symbols (ℜ, 𝔄) keep their font.", latex: '', reference_pdf_pages: [17, 34], settled: true}
+  - {glyphs: "raised point / products", rule: 'A raised decimal point (8·41) would be written as an ordinary point on the line, 8.41. This book prints no decimal fractions. It writes products by juxtaposition ((a + b)c = ac + bc, PDF 33; 2λu), and once with a full stop on the line between surds (√2.√3 = √6, PDF 32): write that as \cdot. Section numbers are printed "§. 1.": keep the § and the number, and drop the full stop after § in headings only if the house style asks for it.', latex: '\cdot', reference_pdf_pages: [32, 33], settled: true}
+  - {glyphs: "a / α", rule: "Italic a (a rational number in §§ 1-6; in § 7, PDF 35-36, the value of the variable x at a given moment) is narrow and slanted, with a closed bowl and a short tail. α (a real number) is wider and rounder, and its open right side turns into two small horns. They appear together on PDF 32 (a_1 + b_1 ≦ α + β) and PDF 35 (a, x and δ).", latex: 'a, \alpha', reference_pdf_pages: [32, 35], settled: true, crops: [{pdf_page: 32, box: [225, 184, 275, 32], shows: 'a_1 + b_1 \leqq \alpha + \beta'}, {pdf_page: 36, box: [560, 548, 140, 40], shows: 'x < \alpha - \varepsilon'}]}
+  - {glyphs: "R / ℜ, A / 𝔄", rule: "Italic Latin R is the system of rational numbers (§§ 1-4, 6). Fraktur ℜ, with a broad black-letter shape, is the system of real numbers (§§ 5, 7). In the same way, italic A_1, A_2 are classes of rationals and Fraktur 𝔄_1, 𝔄_2 are classes of reals. Both pairs are unmistakable at this resolution. Do not merge them: the distinction carries the argument of § 5, where a cut (𝔄_1, 𝔄_2) of ℜ gives a cut (A_1, A_2) of R.", latex: 'R, \mathfrak{R}, A_1, \mathfrak{A}_1', reference_pdf_pages: [18, 25, 30], settled: true, crops: [{pdf_page: 18, box: [515, 390, 60, 40], shows: 'R'}, {pdf_page: 30, box: [150, 296, 480, 36], shows: '\mathfrak{R} \dots \mathfrak{A}_1 \text{ und } \mathfrak{A}_2'}, {pdf_page: 25, box: [515, 492, 60, 40], shows: 'A_2'}]}
+  - {glyphs: "δ, ε", rule: 'δ (PDF 35) is upright with a looped top stroke. ε (PDF 36) is the small rounded form, written \varepsilon. There is no ∈ in the book, and no e is used near ε as a symbol.', latex: '\delta, \varepsilon', reference_pdf_pages: [35, 36], settled: true, crops: [{pdf_page: 35, box: [170, 828, 170, 34], shows: 'x < a + \delta'}, {pdf_page: 36, box: [560, 548, 140, 40], shows: 'x < \alpha - \varepsilon'}]}
+  - {glyphs: "≦ ≧", rule: 'The book''s less-or-equal and greater-or-equal signs have two horizontal bars under the angle. Write \leqq and \geqq, not \le / \ge.', latex: '\leqq, \geqq', reference_pdf_pages: [32, 36], settled: true, crops: [{pdf_page: 32, box: [225, 184, 275, 32], shows: 'a_1 + b_1 \leqq \alpha + \beta'}, {pdf_page: 36, box: [680, 608, 185, 44], shows: '\alpha_2 \geqq \beta_1'}]}
+  - {glyphs: "old surd", rule: 'The root sign is printed with no bar over the radicand (√2). Write \sqrt{2}.', latex: '\sqrt{2}', reference_pdf_pages: [32], settled: true, crops: [{pdf_page: 32, box: [355, 778, 215, 36], shows: '\sqrt{2} \cdot \sqrt{3} = \sqrt{6}'}]}
+  - {glyphs: "λ", rule: 'λ, the integer with λ² < D < (λ+1)², in § 4 (PDF 25-26). The OCR reads it as "4". Write \lambda.', latex: '\lambda', reference_pdf_pages: [25, 26], settled: true, crops: [{pdf_page: 25, box: [330, 432, 160, 38], shows: '\lambda^2 < D < (\lambda + 1)^2'}]}
+  - {glyphs: "solidus fraction", rule: 'Half is printed as a small solidus fraction ¹/₂ before the letter. Write it "\tfrac{1}{2}p".', latex: '\tfrac{1}{2}p', reference_pdf_pages: [32], settled: true, crops: [{pdf_page: 32, box: [290, 258, 465, 54], shows: 'c_2 = (\alpha - \tfrac{1}{2}p) + (\beta - \tfrac{1}{2}p)'}]}
+html_chunking: {level: 1, section_list: "no", section_numbers: printed, reason: "One short tract of 24 pages. Each § is a 2-5-page chapter with no subsections, so one web page per §. The §§ are numbered 1-7 straight through and cited as '§. 3', so headings show the printed §."}
+figures: []
+scan_problems:
+  - {pdf_page: 1, problem: "PDF 1-4 are the front cover, the University of Michigan bookplate (gift of W. B. Ford), and the flyleaf with a library stamp and shelfmark. They are not part of the book."}
+  - {pdf_page: 11, problem: "Handwritten pencil note in the left margin of the contents page, and a perforated 'UM' stamp at the lower right (also on PDF 13, 14). The text is not obscured."}
+  - {pdf_page: 36, problem: "Library date stamp 'APR 25 1922' below the text on p. 24."}
+  - {pdf_page: 37, problem: "PDF 37-40 are a date-due slip, a blank leaf, the back pastedown with a barcode, and the back cover. They are not part of the book."}
+uncertain:
+  - {pdf_page: 9, what: "The dedication is entered as a front-matter entry with the supplied title 'Widmung'. It prints no heading of its own."}
+  - {pdf_page: 13, what: "The preface carries no printed heading 'Vorwort' (only the repeated book title). Its title is taken from the contents."}
+  - {pdf_page: 17, what: "Every § begins partway down a page, so consecutive entries share their boundary page (5-7, 7-9, 9-12, 12-17, 17-19, 19-22, 22-24). A worker cutting the scan must start each entry at its heading."}
+summary: "Dedekind's 'Stetigkeit und irrationale Zahlen', second unaltered edition (Vieweg, Braunschweig 1892), set in Fraktur: a 24-page tract with front matter on PDF 5-12 and printed page n on PDF n+12. It has 9 entries: the dedication, the Vorwort, and §§ 1-7 as chapters. The scan is clean and complete, with no missing pages and no figures; only library leaves, stamps and a marginal pencil note are added."
