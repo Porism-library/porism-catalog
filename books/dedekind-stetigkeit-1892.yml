@@ -12,6 +12,8 @@ rights:
   evidence: >-
     The title page (PDF p. 7) is dated 1892 and names the second, unaltered edition ("Zweite unveränderte Auflage") of
     a work first published in 1872.
+  checked_by: [znorwood2]
+  checked_on: "2026-12-30"
 people:
   - {name: "Richard Dedekind", died: 1916, source: "https://www.wikidata.org/wiki/Q76556"}
 scans:
@@ -24,7 +26,8 @@ scans:
       a login. In Fraktur. Printed page n is PDF page n + 12.
     quality: {gate: pass}
 survey: {done: true, issue: 3037}
-status: scan-ready
+status: listed
+listed_on: "2026-12-30"
 contents:
   - id: dedication
     kind: front-matter
@@ -41,7 +44,7 @@ contents:
     number: "1"
     title: "Eigenschaften der rationalen Zahlen"
     pages: "5-7"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "2"
@@ -78,4 +81,14 @@ contents:
     title: "Infinitesimal-Analysis"
     pages: "22-24"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/dedekind-stetigkeit-1892
+    html: https://porism-library.org/dedekind-stetigkeit-1892/
+    pdf: https://porism-library.org/dedekind-stetigkeit-1892/dedekind-stetigkeit-1892.pdf
+    made_with: worker
+    covers: [ch1]
+    review:
+      tier: ai-reviewed
+      release: "83ed84e"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-30"
