@@ -75,7 +75,7 @@ checks:
       - 241
       - 248
     conventions: 19
-    conventions_unsettled: 5
+    conventions_unsettled: 4
     html_chunking: 2
     entries: 18
     figures: 10
@@ -244,7 +244,7 @@ conventions:
   - {glyphs: "capital Greek of Ch. 12/2", rule: "The upper part of Ch. 12/2 (PDF 245) lists upright capitals Γ, Δ, Θ, Λ, Π, Ξ, Σ, Ψ, Φ, Υ, Ω (Δ 'increase of', distinct from δ the finite-difference operator). Υ (with Φ, relating to vertical velocity in the stratosphere, Ch. 6/6 #22) is printed with curled arms (the ϒ form): write it as Upsilon, never Latin Y. Ψ (pressure in water in soil, Ch. 4/10/2) also has curled arms and looks much like it; write it as Psi. Which of the two curled signs is which has been read only at page scale: check them at zoom against their uses in Ch. 4/10/2 and Ch. 6/6 before settling.", latex: '\Gamma, \Delta, \Theta, \Lambda, \Pi, \Xi, \Sigma, \Psi, \Phi, \Upsilon, \Omega', reference_pdf_pages: [245], settled: false, crops: [{pdf_page: 245, box: [105, 585, 40, 100], shows: '\Psi,\ \Phi,\ \Upsilon'}]}
   - {glyphs: "Coptic 'he'", rule: "Latent heat of evaporation per mass; a bold hooked sign like a small ɤ, named 'he' in the book. Its Unicode/Coptic identity is not certain (perhaps Coptic hori ϩ in an old form).", latex: '?', reference_pdf_pages: [245], settled: false}
   - {glyphs: "invented signs of Ch. 12/2", rule: "Vapour density in soil: an F with curved hooks (script F); rate of evaporation from leaf: a small leaf/heart-shaped sign with a stem; partition coefficient of W. Schmidt: three stacked wavy lines (≋); Stefan's constant: a reversed C (Ↄ); absorptivity per density: a small-capital Λ; scatterivity per density: a struck-through script f; emissivity of the interface: a ȣ-like loop sign. LaTeX forms to be chosen by a reviewer (one macro per sign advised).", latex: 'undecided (macros)', reference_pdf_pages: [245], settled: false, crops: [{pdf_page: 245, box: [100, 750, 50, 110], shows: '\text{script F, leaf sign}'}, {pdf_page: 245, box: [60, 1105, 100, 215], shows: '\text{≋, Ↄ, small-capital }\Lambda\text{, struck f, ȣ-like sign}'}]}
-  - {glyphs: "raised decimal point", rule: 'Numbers print with a raised decimal point (8·41). Decide once whether to keep it (8{\cdot}41 in math, 8·41 in text) or to modernise to 8.41.', latex: '8{\cdot}41', reference_pdf_pages: [60], settled: false}
+  - {glyphs: "raised decimal point", rule: 'Numbers print with a raised decimal point (8·41). Written as an ordinary point on the line, in text and in mathematics, in every book (maintainer, 2026-12-30). Equation numbers such as (5·2) keep the raised point.', latex: '8.41', reference_pdf_pages: [60], settled: true}
 html_chunking: {level: 2, reason: "chapters very uneven: Ch. IV is 94 pages with long sections (4/7 is 19 pages, 4/8 29 pages), VI, VIII and IX 24-33 pages; one page per section keeps pages readable, and short chapters without sections (I, II, X) stay single pages"}
 figures:
   - {entry: frontispiece, pdf_page: 8, label: "Frontispiece", caption: "Arrangement of meteorological stations designed to fit with the chief mechanical properties of the atmosphere (chequer-board over Europe; pressure at shaded, velocity at white chequers)."}

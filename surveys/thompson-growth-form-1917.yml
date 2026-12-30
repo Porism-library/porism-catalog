@@ -66,11 +66,11 @@ checks:
       - 767
       - 772
     conventions: 6
-    conventions_unsettled: 2
+    conventions_unsettled: 1
     html_chunking: 2
     entries: 20
     figures: 316
-    uncertain: 6
+    uncertain: 5
   warnings:
     - PDF pages 13-20 between preface and ch1 belong to no entry
 pdf_pages: 820
@@ -222,8 +222,8 @@ conventions:
   - {glyphs: "e / ϵ (exponential base)", rule: 'The book prints the exponential base two ways, and the choice changes from one formula to the next, even within one paragraph. On p. 543 (PDF 563) the exponentials (R = ae^{θ cot α}, λe^{2π cot α}) use an ordinary italic e, with a closed eye and a horizontal bar, but the same paragraph reads "− log λ = 2π cot α log ϵ" with a lunate epsilon. On p. 532 (PDF 552) it is a lunate epsilon, an open curve with a middle stroke and no closed eye: "r = ϵ^{θ cot α}". Check each occurrence and copy what it shows (e or \epsilon). Do not normalise without a reviewer''s decision.', latex: 'e, \epsilon', reference_pdf_pages: [552, 563], settled: true, crops: [{pdf_page: 552, box: [405, 298, 100, 32], shows: 'r = \epsilon^{\theta\cot\alpha}'}, {pdf_page: 563, box: [180, 372, 160, 32], shows: 'R = ae^{\theta\cot\alpha}'}]}
   - {glyphs: "∝ (proportional to)", rule: "An open, fish-like sign set between symbols: 'V/S ∝ L'. It is not the Greek α, which is smaller and only appears as a letter.", latex: '\propto', reference_pdf_pages: [36], settled: true, crops: [{pdf_page: 36, box: [322, 868, 78, 46], shows: '\frac{V}{S} \propto L'}]}
   - {glyphs: "⋛ (greater, equal or less)", rule: "Three stacked strokes, > over = over <, used for three cases at once ('r′ ⋛ R, respectively').", latex: '\gtreqless', reference_pdf_pages: [563], settled: true, crops: [{pdf_page: 563, box: [125, 560, 66, 30], shows: 'r'' \gtreqless R'}]}
-  - {glyphs: "μ (micron)", rule: "Greek mu used as the unit micron, upright-ish, with a descender at the left: '1 μ', '10⁶ μ'. It is not italic u, which has no descender.", latex: '\mu', reference_pdf_pages: [60], settled: true, crops: [{pdf_page: 60, box: [390, 214, 145, 26], shows: '1{\cdot}75 \times 10^{6}\,\mu'}]}
-  - {glyphs: "raised decimal point and product full stop", rule: "Decimals use a raised point (1·75), clearly above the baseline. Products in formulae use a full stop on the baseline between spaced factors (S = k . L²). Whether to keep the raised point as \\cdot (or ·) or normalise it to '.' needs a reviewer's decision. The two dots are easy to tell apart on the page.", latex: '1{\cdot}75; k\,.\,L^{2}', reference_pdf_pages: [36, 60], settled: false, crops: [{pdf_page: 60, box: [390, 214, 145, 26], shows: '1{\cdot}75 \times 10^{6}\,\mu'}, {pdf_page: 36, box: [230, 838, 85, 26], shows: 'S = k\,.\,L^{2}'}]}
+  - {glyphs: "μ (micron)", rule: "Greek mu used as the unit micron, upright-ish, with a descender at the left: '1 μ', '10⁶ μ'. It is not italic u, which has no descender.", latex: '\mu', reference_pdf_pages: [60], settled: true, crops: [{pdf_page: 60, box: [390, 214, 145, 26], shows: '1.75 \times 10^{6}\,\mu'}]}
+  - {glyphs: "raised decimal point and product full stop", rule: "Decimals use a raised point (1·75), clearly above the baseline. Products in formulae use a full stop on the baseline between spaced factors (S = k . L²). The decimal point is written as an ordinary point on the line, in every book (maintainer, 2026-12-30); the product keeps its full stop with spaces. The two dots are easy to tell apart on the page.", latex: '1.75; k\,.\,L^{2}', reference_pdf_pages: [36, 60], settled: true, crops: [{pdf_page: 60, box: [390, 214, 145, 26], shows: '1.75 \times 10^{6}\,\mu'}, {pdf_page: 36, box: [230, 838, 85, 26], shows: 'S = k\,.\,L^{2}'}]}
 html_chunking: {level: 2, reason: "a long treatise: most chapters run 16 to 106 pages (only X, 5 pp., and the Epilogue are short) and divide into substantial sections by running-head topic and italic subheading"}
 figures:
   - {entry: ch2, pdf_page: 57, label: "Fig. 1", caption: "Nerve-cells, from larger and smaller animals (Minot, after Irving Hardesty)"}
@@ -553,7 +553,6 @@ uncertain:
   - {pdf_page: 8, what: "Whether the epigraph page should count as p. [xvi] (the back of the misbound p. xv leaf). It is left out of the page map."}
   - {pdf_page: 552, what: "The exponential base is printed as a lunate ϵ here (p. 532) but as italic e on p. 543 (PDF 563). The survey says to copy what each page shows; a reviewer may prefer to normalise to e."}
   - {pdf_page: 525, what: "In footnote type, italic a and α are not reliably distinguishable at the scan's resolution. The rule falls back on meaning: the spiral's angle is α, a constant is a."}
-  - {pdf_page: 60, what: 'Whether raised decimal points (1·75) should be kept as \cdot / middle dot or normalised to a full stop; left to a reviewer.'}
   - {pdf_page: 14, what: "The figures' PDF pages are worked out from the List of Illustrations' printed pages plus 20. That offset holds throughout the volume, and the contact sheets confirmed it at many figures. Where the List gives a range for a group of figures, only the first page is given, and the captions are the List's short descriptions, not the captions under the figures, which are often fuller."}
   - {pdf_page: 798, what: "The Epilogue is entered as an unnumbered chapter (kind chapter); it could instead be treated as back matter."}
 summary: "D'Arcy Wentworth Thompson, On Growth and Form (Cambridge University Press, 1917): a 793-page treatise with 408 numbered figures. Its 20 entries are the Prefatory Note, seventeen chapters, the Epilogue and the Index. The printed numbers run 1-793 at a steady PDF offset of +20 (PDF 21-813). The scan is complete and clear. One leaf of front matter (p. xv of the List of Illustrations) is bound out of order at PDF 7, and library stamps touch a few pages."
