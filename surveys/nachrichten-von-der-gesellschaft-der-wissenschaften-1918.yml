@@ -1,0 +1,402 @@
+book_id: nachrichten-von-der-gesellschaft-der-wissenschaften-1918
+surveyed: '2026-12-29T11:02:39Z'
+made_with:
+  worker: porism-worker 2026.12.28.2021+g4dd01e4
+  skill: scan-to-pretext 019af3b
+  agent: Claude Code 2.1.332
+  model: claude-opus-5-5
+  agent_runs: 1
+  cost_usd: 3.95
+  tokens:
+  minutes: 13.8
+scan:
+  provider: internet-archive
+  provider_id: akademie-der-wissenschaften-zu-goettingen-nachrichten-2_1918
+  file: akademie-der-wissenschaften-zu-goettingen-nachrichten-2_1918.pdf
+  sha256: 9fde570269d3b247e3cd574d3a53e5b2510b2bf37a1aad47a53fc2f1c2707d15
+  bytes: 25546632
+  url: https://archive.org/download/akademie-der-wissenschaften-zu-goettingen-nachrichten-2_1918/akademie-der-wissenschaften-zu-goettingen-nachrichten-2_1918.pdf
+ocr:
+  prose_pages: 529
+  median_prose_confidence: 94.2
+  weak_pages:
+    - 348
+    - 361
+    - 489
+checks:
+  facts:
+    page_numbers_found: 488 of 538
+    page_numbers_not_found:
+      - 1
+      - 2
+      - 3
+      - 16
+      - 22
+      - 25
+      - 33
+      - 34
+      - 36
+      - 41
+      - 43
+      - 45
+      - 49
+      - 58
+      - 59
+      - 61
+      - 64
+      - 76
+      - 83
+      - 89
+      - 100
+      - 102
+      - 105
+      - 125
+      - 128
+      - 157
+      - 175
+      - 194
+      - 233
+      - 239
+      - 259
+      - 262
+      - 271
+      - 281
+      - 289
+      - 300
+      - 323
+      - 336
+      - 355
+      - 366
+    conventions: 8
+    conventions_unsettled: 2
+    html_chunking: 1
+    section_list: titled
+    entries: 33
+    figures: 66
+    uncertain: 8
+  warnings:
+    - 'contents[32] (maennchen-1918): its title is not found near the top of PDF page 493 in the OCR text (match 0.69); check the start page'
+pdf_pages: 542
+title_page: 1
+contents_pages: [3, 4]
+page_map:
+  - {pdf_first: 1, pdf_last: 4, printed_first: "I", style: roman}
+  - {pdf_first: 5, pdf_last: 492, printed_first: "1", style: arabic}
+  - {pdf_first: 493, pdf_last: 538, printed_first: "1", style: arabic}
+  - {pdf_first: 539, pdf_last: 539, printed_first: "", style: none}
+contents:
+  - id: register
+    kind: front-matter
+    title: "Register über die Nachrichten von der Königl. Gesellschaft der Wissenschaften zu Göttingen. Mathematisch-physikalische Klasse aus dem Jahre 1918"
+    pages: "III-IV"
+    pdf_pages: "3-4"
+    note: "List of articles, alphabetical by author, with page numbers. Only IV is printed (PDF 4); III follows from it. It omits the Beiheft (maennchen-1918) and lists Voigt's 'I. II.' as one line."
+  - id: tammann-1918
+    kind: article
+    title: "Über die Rekristallisation in Metallen"
+    authors: ["G. Tammann"]
+    pages: "1-11"
+    pdf_pages: "5-15"
+  - id: mugge-1918
+    kind: article
+    title: "Ottrelith- und Karpholith-Schiefer aus dem Harz"
+    authors: ["O. Mügge"]
+    pages: "12-20"
+    pdf_pages: "16-24"
+  - id: polya-1918
+    kind: article
+    title: "Über die Verteilung der quadratischen Reste und Nichtreste"
+    authors: ["Georg Pólya"]
+    pages: "21-29"
+    pdf_pages: "25-33"
+  - id: schur-1918
+    kind: article
+    title: "Einige Bemerkungen zu der vorstehenden Arbeit des Herrn G. Pólya: Über die Verteilung der quadratischen Reste und Nichtreste"
+    authors: ["I. Schur"]
+    pages: "30-36"
+    pdf_pages: "34-40"
+    note: "The heading prints the initial as 'J.' (I and J are one letter in this type); the Register has 'I.'"
+  - id: noether-1918
+    kind: article
+    title: "Invarianten beliebiger Differentialausdrücke"
+    authors: ["Emmy Noether"]
+    pages: "37-44"
+    pdf_pages: "41-48"
+  - id: koebe-1918
+    kind: article
+    title: "Kontinuitätsbeweis des Fundamentalsatzes der Algebra"
+    authors: ["Paul Koebe"]
+    pages: "45-53"
+    pdf_pages: "49-57"
+  - id: koebe-1918-2
+    kind: article
+    title: "Zur Geometrie der automorphen Fundamentalgruppen"
+    authors: ["Paul Koebe"]
+    pages: "54-56"
+    pdf_pages: "58-60"
+  - id: koebe-1918-3
+    kind: article
+    title: "Begründung der Kontinuitätsmethode im Gebiete der konformen Abbildung und Uniformisierung (Voranzeige. Dritte Mitteilung.)"
+    authors: ["Paul Koebe"]
+    pages: "57-59"
+    pdf_pages: "61-63"
+  - id: koebe-1918-4
+    kind: article
+    title: "Zur konformen Abbildung unendlich-vielfach zusammenhängender schlichter Bereiche auf Schlitzbereiche"
+    authors: ["Paul Koebe"]
+    pages: "60-71"
+    pdf_pages: "64-75"
+  - id: tammann-1918-2
+    kind: article
+    title: "Über die Löslichkeit von Wasserstoff in Palladiummischkristallen"
+    authors: ["G. Tammann"]
+    pages: "72-78"
+    pdf_pages: "76-82"
+  - id: landau-1918
+    kind: article
+    title: "Abschätzungen von Charaktersummen, Einheiten und Klassenzahlen"
+    authors: ["Edmund Landau"]
+    pages: "79-97"
+    pdf_pages: "83-101"
+  - id: scherrer-1918
+    kind: article
+    title: "Bestimmung der Grösse und der inneren Struktur von Kolloidteilchen mittels Röntgenstrahlen"
+    authors: ["P. Scherrer"]
+    pages: "98-100"
+    pdf_pages: "102-104"
+  - id: debye-1918
+    kind: article
+    title: "Atombau"
+    authors: ["P. Debye", "P. Scherrer"]
+    pages: "101-120"
+    pdf_pages: "105-124"
+  - id: voigt-1918
+    kind: article
+    title: "Struktur und Elastizitätstheorie regulärer Kristalle I"
+    authors: ["W. Voigt"]
+    pages: "121-152"
+    pdf_pages: "125-156"
+    note: "The Register lists parts I and II as one line ('I. II.', p. 121). Each part has its own heading and presentation date, so they are entered separately. II carries on I's article numbers (II opens with 12) and its equation numbers."
+  - id: voigt-1918-2
+    kind: article
+    title: "Struktur und Elastizitätstheorie regulärer Kristalle II"
+    authors: ["W. Voigt"]
+    pages: "153-170"
+    pdf_pages: "157-174"
+    note: "Continues voigt-1918: its articles start at 12, its equations carry on I's numbering, and it cites I's equations ((24), (25), (43)) by number."
+  - id: klein-1918
+    kind: article
+    title: "Über die Differentialgesetze für die Erhaltung von Impuls und Energie in der Einsteinschen Gravitationstheorie"
+    authors: ["F. Klein"]
+    pages: "171-189"
+    pdf_pages: "175-193"
+  - id: tammann-1918-3
+    kind: article
+    title: "Über die Verteilungen zweier Atomarten in den regulären Frankenheim-Bravaisschen Raumgittern"
+    authors: ["G. Tammann"]
+    pages: "190-234"
+    pdf_pages: "194-238"
+    note: "The Register reads 'Verteilung'; the heading and running head read 'Verteilungen'. Contains many lattice figures and two tables set sideways (PDF 211, 214, 227)."
+  - id: noether-1918-2
+    kind: article
+    title: "Invariante Variationsprobleme"
+    authors: ["Emmy Noether"]
+    pages: "235-257"
+    pdf_pages: "239-261"
+    note: "Under the title: '(F. Klein zum fünfzigjährigen Doktorjubiläum.)'"
+  - id: tammann-1918-4
+    kind: article
+    title: "Über das meteorische Nickel-Eisen und den Polymorphismus von Kohlenstoff-Eisen"
+    authors: ["G. Tammann"]
+    pages: "258-266"
+    pdf_pages: "262-270"
+  - id: durken-1918
+    kind: article
+    title: "Über die Wirkung farbigen Lichtes auf Puppen und Falter von Pieris brassicae und die Beschaffenheit der unbeeinflußten Nachkommen (Vorläufige Mitteilung)"
+    authors: ["Bernhard Dürken"]
+    pages: "267-276"
+    pdf_pages: "271-280"
+  - id: landau-1918-2
+    kind: article
+    title: "Über imaginär-quadratische Zahlkörper mit gleicher Klassenzahl"
+    authors: ["Edmund Landau"]
+    pages: "277-284"
+    pdf_pages: "281-288"
+  - id: landau-1918-3
+    kind: article
+    title: "Über die Klassenzahl imaginär-quadratischer Zahlkörper"
+    authors: ["Edmund Landau"]
+    pages: "285-295"
+    pdf_pages: "289-299"
+  - id: tammann-1918-5
+    kind: article
+    title: "Über den atomistischen Aufbau nichtmetallischer Mischkristalle"
+    authors: ["G. Tammann"]
+    pages: "296-318"
+    pdf_pages: "300-322"
+  - id: fejer-1918
+    kind: article
+    title: "Interpolation und konforme Abbildung"
+    authors: ["Leopold Fejér"]
+    pages: "319-331"
+    pdf_pages: "323-335"
+  - id: tammann-1918-6
+    kind: article
+    title: "Über isomere Legierungen"
+    authors: ["G. Tammann"]
+    pages: "332-350"
+    pdf_pages: "336-354"
+  - id: tammann-1918-7
+    kind: article
+    title: "Über Änderungen im chemischen Verhalten von Metallen und ihren Mischkristallen durch mechanische Bearbeitung"
+    authors: ["G. Tammann"]
+    pages: "351-361"
+    pdf_pages: "355-365"
+  - id: stille-1918
+    kind: article
+    title: "Über Hauptformen der Orogenese und ihre Verknüpfung"
+    authors: ["Hans Stille"]
+    pages: "362-393"
+    pdf_pages: "366-397"
+    note: "Has its own table of contents ('Inhalt') under the heading on PDF 366."
+  - id: klein-1918-2
+    kind: article
+    title: "Über die Integralform der Erhaltungssätze und die Theorie der räumlich-geschlossenen Welt"
+    authors: ["F. Klein"]
+    pages: "394-423"
+    pdf_pages: "398-427"
+  - id: voigt-1918-3
+    kind: article
+    title: "Eine neue Methode zur Messung der Elastizitätskonstanten von Kristallen und ihre Anwendung zur Gewinnung der Elastizitätskonstanten von Zinkblende"
+    authors: ["W. Voigt"]
+    pages: "424-450"
+    pdf_pages: "428-454"
+  - id: prandtl-1918
+    kind: article
+    title: "Tragflügeltheorie. I. Mitteilung"
+    authors: ["L. Prandtl"]
+    pages: "451-477"
+    pdf_pages: "455-481"
+  - id: landau-1918-4
+    kind: article
+    title: "Verallgemeinerung eines Pólyaschen Satzes auf algebraische Zahlkörper"
+    authors: ["Edmund Landau"]
+    pages: "478-488"
+    pdf_pages: "482-492"
+    note: "PDF 489 (p. 485) is badly blurred; see scan_problems."
+  - id: maennchen-1918
+    kind: article
+    title: "Materialien für eine wissenschaftliche Biographie von Gauss. VI. Die Wechselwirkung zwischen Zahlenrechnen und Zahlentheorie bei C. F. Gauss"
+    authors: ["Ph. Maennchen"]
+    pages: "1-46"
+    pdf_pages: "493-539"
+    note: "A Beiheft bound at the end of the volume. Its pages are numbered separately (1-46; the foot of p. 1 reads 'Nachrichten ... 1918, Beiheft'), and the Register does not list it. Above the title: 'Gesammelt von F. Klein, M. Brendel und L. Schlesinger'. Its sections are numbered I-X with titles, and its own unnumbered 'Inhaltsübersicht' is on PDF 539, after p. 46 (PDF 538), so pdf_pages runs one leaf past the printed 1-46."
+notation:
+  - "Language: German, spelling of 1918 (e.g. 'bezw.', 'u. s. w.', 'Cyklotechnie', 'Grösse' beside 'Größe', 'Entwickelung'). Keep the printed spelling; do not modernize."
+  - "Each article opens with title, 'Von' and the author's name in letter-spaced type, then 'Vorgelegt in der Sitzung vom ...' (sometimes 'durch ...'). Keep the presentation line as a byline note."
+  - "Emphasis is letter-spaced (Sperrsatz) throughout, and in Landau also italic. Render both as emphasis. Personal names in the text are often letter-spaced as well."
+  - "Section headings differ by author. '§ 1. Title' in Landau, Noether (Invariante Variationsprobleme), Klein, Fejér. Bold numbered paragraphs '1.', '2.' run on in the text in Pólya, Schur, Koebe, Fejér and Voigt. Roman-numbered parts 'I.', 'II.' with titles in Noether (Invarianten), Mügge, Stille, Tammann and Maennchen. Lettered sub-parts 'A.', 'B.' in Prandtl and Dürken, and 'a.', 'b.' in Tammann and Stille."
+  - "Voigt's articles 'I' and 'II' share one run of paragraph numbers (12 opens II) and of equation numbers. Cite across the two as the text does."
+  - "Display equations are numbered (1), (2), ... at the left margin and numbered again from (1) in each article. Some authors add primed or lettered numbers: (8'), (13a), (31'), (**). Landau, Noether and Klein cite equations as 'Formel (17)' or '(17)'."
+  - "Footnotes are marked with a superscript number and ')' (1), 2)). Most articles restart them on each page; Landau numbers them straight through the article (e.g. footnotes 5)-9) on PDF 84). Keep the printed numbers."
+  - "Landau writes the two-bar inequalities ≦ ≧ (see conventions), 'mod.' with a full stop, 'lim sup' set as two words, and log, sin, cos in upright type."
+  - "Klein uses Fraktur capitals for tensor densities (𝔎, 𝔘, 𝔗, 𝔇𝔦𝔳, e.g. PDF 181), Greek indices μ ν σ τ, and summation-convention sums. Noether writes the group as Fraktur 𝔊 (PDF 244)."
+  - "Prandtl uses Gibbs vector notation, explained in his footnote on PDF 464: vectors in bold sans-serif (𝐯, 𝐤, 𝐊), half-bold γ and ε for the vortex vectors, 'a . b' for the scalar product, a wide '×' for the vector product, 'ab' for the dyad, ∇, and grad, rot, div in upright roman."
+  - "Voigt and Prandtl print a curly rho ϱ (varrho, see conventions). Voigt uses c_{hk}, s_{hk} for elastic constants and moduli with two-digit subscripts (c_{11}, c_{44}) and italic Σ, Σ', Σ'' for lattice sums (PDF 149)."
+  - "Tammann writes lattice compositions as fractions p = m/n and lattice names such as (14-Pg), (9-Pg), (8-Pg) with subscripts. Keep the printed form. His figure labels read 'p = 1/8' under each lattice drawing."
+  - "Maennchen reproduces Gauss's hand calculations: long columns of digits, continued fractions, logarithm tables with bracketed annotations. Keep digit grouping and brackets exactly as printed."
+  - "Tables are frequent in the chemistry and crystallography articles (Tammann, Mügge, Voigt). Several are set sideways on the page (PDF 211, 214, 227, 348, 361)."
+conventions:
+  - {glyphs: "x / χ", rule: "Italic x is a short letter on the baseline made of two curved strokes, the left one hooked at the foot. χ is taller: its straight stroke runs from above x-height to below the baseline, with a crossing hair-stroke. In Landau χ is always a character (χ(m), χ(n)) and x a real variable.", latex: 'x, \chi', reference_pdf_pages: [83, 84], settled: true, crops: [{pdf_page: 84, box: [372, 803, 140, 38], shows: '0 < x \leqq \pi'}, {pdf_page: 83, box: [160, 636, 465, 62], shows: 's_n = \chi(1) + \chi(2) + \cdots + \chi(n) = \sum_{m=1}^{n} \chi(m)'}]}
+  - {glyphs: "≦ / ≤ ; ≧ / ≥", rule: 'Landau and others print the comparison signs with two horizontal bars under the angle (≦, ≧). Write \leqq and \geqq. The plain < and > are also used and are distinct.', latex: '\leqq, \geqq', reference_pdf_pages: [83, 84], settled: true, crops: [{pdf_page: 84, box: [372, 803, 140, 38], shows: '0 < x \leqq \pi'}]}
+  - {glyphs: "Fraktur capitals", rule: 'Klein prints the tensor densities and the divergence in Fraktur: 𝔎 (K), 𝔘 (U), 𝔗 (T), 𝔇𝔦𝔳. Noether prints the group as 𝔊. Write \mathfrak{K} and so on, and \mathfrak{Div} for the word in Klein only. Noether sets her Div in upright roman (PDF 242, 245): write \operatorname{Div} there.', latex: '\mathfrak{K}, \mathfrak{U}, \mathfrak{Div}, \mathfrak{G}', reference_pdf_pages: [181, 244], settled: true, crops: [{pdf_page: 181, box: [270, 285, 240, 60], shows: '\mathfrak{K}_{\mu\nu} g^{\mu\nu}_{\tau} \equiv 2\frac{\partial \mathfrak{U}^{\sigma}_{\tau}}{\partial w^{\sigma}}'}, {pdf_page: 181, box: [255, 545, 185, 40], shows: '\mathfrak{K}^* = \mathfrak{K} + \mathfrak{Div}'}]}
+  - {glyphs: "δ / δ̄ / ∂ (Noether)", rule: 'Noether prints three look-alikes in the same formulas. The partial ∂ is the rounded, backward-curled form in the fractions (∂A_1/∂x_1, ∂u_i/∂x_λ): write \partial. The variation δ has a closed loop under a hooked top (δu, δf in (3), PDF 242): write \delta. The variation with a bar over it (δ̄u_i, δ̄f in (9)-(12), PDF 245) is a different quantity: write \bar{\delta}. Her capital Delta for the infinitesimal transformation (Δu, Δx) is italic.', latex: '\partial, \delta, \bar{\delta}', reference_pdf_pages: [242, 245], settled: true, crops: [{pdf_page: 242, box: [295, 145, 300, 55], shows: '\operatorname{Div} A = \frac{\partial A_1}{\partial x_1} + \cdots + \frac{\partial A_n}{\partial x_n}'}, {pdf_page: 242, box: [295, 250, 300, 36], shows: '\sum \psi_i \delta u_i = \delta f + \operatorname{Div} A'}, {pdf_page: 245, box: [170, 715, 330, 50], shows: '\bar{\delta} u_i = v_i(x) - u_i(x) = \Delta u_i - \sum \frac{\partial u_i}{\partial x_\lambda}'}]}
+  - {glyphs: "v / 𝐯 (Prandtl)", rule: 'Vectors are bold upright sans-serif (𝐯, 𝐤); the italic serif v is the magnitude (v²). Write \mathbf{v} for the vector and v for the scalar. The vector product is a wide × (\times) and the scalar product a raised dot (\cdot). The half-bold γ and ε are vectors: write \boldsymbol{\gamma}, \boldsymbol{\varepsilon}.', latex: '\mathbf{v}, v, \times, \cdot', reference_pdf_pages: [464], settled: true, crops: [{pdf_page: 464, box: [230, 695, 365, 62], shows: '\mathbf{v}\cdot\nabla\mathbf{v} = \operatorname{grad}\frac{v^2}{2} + \operatorname{rot}\mathbf{v}\times\mathbf{v}'}]}
+  - {glyphs: "ϱ / ρ", rule: 'The rho of this type is the curly open-tailed form ϱ. Write \varrho. No other rho was seen.', latex: '\varrho', reference_pdf_pages: [149, 464], settled: true, crops: [{pdf_page: 149, box: [445, 205, 240, 38], shows: '\alpha, \beta, \gamma \text{ bei } \varrho = 1/\sqrt{2}'}]}
+  - {glyphs: "ε / ∈", rule: 'The epsilon is the rounded, open form (like a reversed 3). Write \varepsilon. No element sign ∈ was seen in the mathematics of this volume; membership is said in words.', latex: '\varepsilon', reference_pdf_pages: [244, 464], settled: true, crops: [{pdf_page: 244, box: [535, 1035, 55, 38], shows: 'a^{\sigma} + \varepsilon'}]}
+  - {glyphs: "a / α", rule: "α (Voigt's direction cosines, PDF 149) is a rounded loop with no upright stem, open to the right with a small tail. Italic a (Noether, PDF 244) has a closed bowl and a right-hand stem. The two were not zoomed side by side in one formula, so a reviewer should confirm.", latex: 'a, \alpha', reference_pdf_pages: [149, 244], settled: false, crops: [{pdf_page: 149, box: [445, 205, 240, 38], shows: '\alpha, \beta, \gamma \text{ bei } \varrho = 1/\sqrt{2}'}, {pdf_page: 244, box: [535, 1035, 55, 38], shows: 'a^{\sigma} + \varepsilon'}]}
+  - {glyphs: "v / ν", rule: "Klein's Greek index ν (in μν) is pointed at the foot and slightly rounded at the left. No place with an italic v beside it was zoomed, so this is not settled. In Klein the indices are Greek (μ, ν, σ, τ) by context.", latex: 'v, \nu', reference_pdf_pages: [181], settled: false, crops: [{pdf_page: 181, box: [270, 285, 240, 60], shows: '\mathfrak{K}_{\mu\nu} g^{\mu\nu}_{\tau} \equiv 2\frac{\partial \mathfrak{U}^{\sigma}_{\tau}}{\partial w^{\sigma}}'}]}
+html_chunking: {level: 1, section_list: titled, reason: "journal volume: one web page per article; articles run 3 to 47 pages and many have titled sections"}
+figures:
+  - {entry: tammann-1918, pdf_page: 10, label: "Fig. 1", caption: "Sketch of a crystallite wedge (no caption beyond label)"}
+  - {entry: tammann-1918-2, pdf_page: 77, label: "Fig. 1", caption: "Curves of hydrogen solubility in Pd alloys (diagram)"}
+  - {entry: tammann-1918-2, pdf_page: 78, label: "Fig. 2", caption: "Small diagram (one of three in a row)"}
+  - {entry: tammann-1918-2, pdf_page: 78, label: "Fig. 3", caption: "Small diagram (one of three in a row)"}
+  - {entry: tammann-1918-2, pdf_page: 78, label: "Fig. 4", caption: "Small diagram (one of three in a row)"}
+  - {entry: tammann-1918-2, pdf_page: 80, label: "Fig. 5", caption: "Diagram of H-solubility against composition"}
+  - {entry: tammann-1918-2, pdf_page: 81, label: "Fig. 6", caption: "Family of curves, H-solubility in Pd-Ag alloys"}
+  - {entry: debye-1918, pdf_page: 110, label: "Figur 1", caption: "Cubic lattice cell (diamond structure) drawing"}
+  - {entry: debye-1918, pdf_page: 117, label: "Figur 2", caption: "Curve (intensity ratio plotted)"}
+  - {entry: debye-1918, pdf_page: 124, label: "Figur 3", caption: "Decreasing curve with observed points"}
+  - {entry: voigt-1918, pdf_page: 140, label: "Fig. 1", caption: "Two tangent circles with axes"}
+  - {entry: voigt-1918, pdf_page: 141, label: "Fig. 2", caption: "Circles with axes"}
+  - {entry: voigt-1918, pdf_page: 141, label: "Fig. 3", caption: "Circles with axes"}
+  - {entry: voigt-1918, pdf_page: 141, label: "Fig. 4", caption: "Circles with axes"}
+  - {entry: tammann-1918-3, pdf_page: 201, label: "Fig. 1", caption: "Lattice cube, p = 1/2"}
+  - {entry: tammann-1918-3, pdf_page: 201, label: "Fig. 1a", caption: "Lattice cube, p = 1/2"}
+  - {entry: tammann-1918-3, pdf_page: 202, label: "Fig. 2", caption: "Lattice cube, p = 1/4"}
+  - {entry: tammann-1918-3, pdf_page: 202, label: "Fig. 3", caption: "Lattice cube, p = 1/8"}
+  - {entry: tammann-1918-3, pdf_page: 203, label: "Fig. 4", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 203, label: "Fig. 5", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 203, label: "Fig. 6", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 203, label: "Fig. 7", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 204, label: "Fig. 8", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 204, label: "Fig. 9", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 206, label: "Fig. 10", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 206, label: "Fig. 11", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 207, label: "Fig. 12", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 207, label: "Fig. 13", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 211, label: "Tabelle 3", caption: "Arrow diagram of distributions (printed sideways, called a table)"}
+  - {entry: tammann-1918-3, pdf_page: 218, label: "Figur 14a", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 218, label: "Figur 14b", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 218, label: "Figur 15", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 220, label: "Fig. 16", caption: "Large lattice drawing, full page"}
+  - {entry: tammann-1918-3, pdf_page: 221, label: "Fig. 17", caption: "Square nets a and b"}
+  - {entry: tammann-1918-3, pdf_page: 222, label: "Fig. 18", caption: "Photograph-like dot model of a distribution"}
+  - {entry: tammann-1918-3, pdf_page: 222, label: "Fig. 19", caption: "Dot model"}
+  - {entry: tammann-1918-3, pdf_page: 222, label: "Fig. 20", caption: "Dot model"}
+  - {entry: tammann-1918-3, pdf_page: 222, label: "Fig. 21", caption: "Dot model"}
+  - {entry: tammann-1918-3, pdf_page: 223, label: "Fig. 22", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 223, label: "Fig. 23", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 223, label: "Fig. 24", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 223, label: "Fig. 25", caption: "Pair of lattice cubes"}
+  - {entry: tammann-1918-3, pdf_page: 224, label: "Fig. 26", caption: "Dot model"}
+  - {entry: tammann-1918-3, pdf_page: 224, label: "Fig. 27", caption: "Dot model"}
+  - {entry: tammann-1918-3, pdf_page: 225, label: "Fig. 28", caption: "Dot model"}
+  - {entry: tammann-1918-3, pdf_page: 225, label: "Fig. 29", caption: "Dot model"}
+  - {entry: tammann-1918-3, pdf_page: 227, label: "Tabelle 10", caption: "Arrow diagram of distributions (printed sideways, called a table)"}
+  - {entry: tammann-1918-3, pdf_page: 232, label: "Figur 30", caption: "Lattice cubes"}
+  - {entry: tammann-1918-3, pdf_page: 232, label: "Fig. 31", caption: "Lattice cube"}
+  - {entry: tammann-1918-3, pdf_page: 234, label: "Fig. 32", caption: "Square net"}
+  - {entry: tammann-1918-3, pdf_page: 234, label: "Fig. 33", caption: "Square net"}
+  - {entry: tammann-1918-4, pdf_page: 263, label: "Figur a", caption: "State diagram of Fe-Ni alloys (Kamazit, Plessit, Taenit)"}
+  - {entry: tammann-1918-4, pdf_page: 263, label: "Figur b", caption: "State diagram, Gewichtsprozente Ni"}
+  - {entry: tammann-1918-5, pdf_page: 303, label: "Fig. 1", caption: "Curve against Mol AgCl"}
+  - {entry: tammann-1918-5, pdf_page: 304, label: "Fig. 2", caption: "Lattice cube, p = 1/2"}
+  - {entry: tammann-1918-5, pdf_page: 305, label: "Fig. 3", caption: "Lattice cube with key (Ag, Cl, Na)"}
+  - {entry: tammann-1918-5, pdf_page: 317, label: "Fig. 4", caption: "Curve: Gehalt der Lösung against Gehalt der Mischkristalle"}
+  - {entry: tammann-1918-6, pdf_page: 339, label: "Figur 1", caption: "Potential-time curves of cells (Zn | ZnSO4 | ... ) "}
+  - {entry: tammann-1918-6, pdf_page: 346, label: "Figur 2", caption: "Volt against Gehalt des Elektrolyten an CdSO4"}
+  - {entry: voigt-1918-3, pdf_page: 442, label: "", caption: "Unlabelled drawing of the torsion apparatus, set into the text column"}
+  - {entry: prandtl-1918, pdf_page: 460, label: "Fig. 1", caption: "Zur Zeit gebräuchliche Flügelprofile."}
+  - {entry: prandtl-1918, pdf_page: 461, label: "Fig. 2", caption: "Flow at a sharp edge"}
+  - {entry: prandtl-1918, pdf_page: 461, label: "Fig. 3", caption: "Flow at a sharp edge"}
+  - {entry: prandtl-1918, pdf_page: 472, label: "Fig. 4", caption: "Wing with lift distribution and vortex sheet"}
+  - {entry: prandtl-1918, pdf_page: 474, label: "", caption: "Unlabelled small schema of a horseshoe vortex (rectangle) set into the text"}
+  - {entry: prandtl-1918, pdf_page: 479, label: "Fig. 5", caption: "Polar diagram of a wing"}
+scan_problems:
+  - {pdf_page: 489, problem: "Printed p. 485 (landau-1918-4) is badly out of focus over most of the page. Mean OCR confidence is 41 and the formulas cannot be read. Check library.txt, or the transcriber may need another copy."}
+  - {pdf_page: 2, problem: "Verso of the title page: only the printer's imprint, with OCR noise."}
+  - {pdf_page: 540, problem: "Blank (verso of the Beiheft's contents leaf)."}
+  - {pdf_page: 541, problem: "Blank leaf, outside the book."}
+  - {pdf_page: 542, problem: "Library 'Date due' slip, outside the book."}
+uncertain:
+  - {pdf_page: 1, what: "Front matter: only IV (PDF 4) is printed. I-III for the title leaf and the Register's first page are taken from it."}
+  - {pdf_page: 157, what: "Voigt's 'Kristalle I' and 'II' are split into two entries although the Register gives one line and II continues I's numbering. Merge them if one job is preferred."}
+  - {pdf_page: 493, what: "The Maennchen Beiheft has its own pagination and is missing from the Register. Included as an article because it is bound in this volume and marked as a Beiheft of the 1918 Math.-phys. Klasse."}
+  - {pdf_page: 34, what: "Schur's initial: the heading prints 'J. Schur', the Register 'I. Schur'. Recorded as 'I. Schur'."}
+  - {pdf_page: 110, what: "Debye-Scherrer figure labels read from contact sheets and small images as 'Figur 1-3'. The exact form ('Fig.' or 'Figur') should be checked when transcribing."}
+  - {pdf_page: 201, what: "Figure captions in tammann-1918-3 and elsewhere were read from contact sheets. Labels are reliable, but the composition values (p = ...) under each drawing were not checked one by one."}
+  - {pdf_page: 211, what: "Tammann's 'Tabelle 3' (PDF 211) and 'Tabelle 10' (PDF 227) are arrow diagrams printed sideways. Listed as figures, though the text calls them tables."}
+  - {pdf_page: 149, what: "a / α and v / ν were not zoomed side by side (settled: false); a reviewer should confirm."}
+summary: "The mathematics-physics class of the Göttingen Nachrichten for 1918: 31 articles (pp. 1-488), including Noether's 'Invariante Variationsprobleme', papers by Klein, Landau, Pólya, Schur, Koebe, Fejér, Prandtl and Voigt, and chemistry, physics and geology papers by Tammann, Debye-Scherrer, Mügge, Dürken and Stille. It also has the Register (pp. III-IV) and, bound at the end, Maennchen's separately paginated Gauss Beiheft (pp. 1-46). The scan is complete and in order (PDF = printed + 4 throughout pp. 1-488). It is clean apart from one badly blurred page (PDF 489) and a library slip at the end."
