@@ -58,7 +58,7 @@ contents:
     kind: appendix
     title: "Privilege"
     pages: "242-243"
-    status: wanted
+    status: listed
   - id: index
     kind: appendix
     title: "Index"
@@ -69,9 +69,9 @@ editions:
     html: https://porism-library.org/descartes-geometry-1925/
     pdf: https://porism-library.org/descartes-geometry-1925/descartes-geometry-1925.pdf
     made_with: worker
-    covers: [preface, ch1, index]
+    covers: [preface, ch1, privilege, index]
     review:
       tier: ai-reviewed
-      release: "4641d80"
+      release: "834e077"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
