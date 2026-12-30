@@ -49,7 +49,7 @@ contents:
     kind: front-matter
     title: "Inhalt des dreiundachtzigsten Bandes"
     pages: "[iii]"
-    status: wanted
+    status: listed
   - id: noether-1921
     kind: article
     title: "Hieronymus Georg Zeuthen"
@@ -202,9 +202,9 @@ editions:
     html: https://porism-library.org/mathematische-annalen-1921-v83/
     pdf: https://porism-library.org/mathematische-annalen-1921-v83/mathematische-annalen-1921-v83.pdf
     made_with: worker
-    covers: [noether-1921-2]
+    covers: [contents, noether-1921-2]
     review:
       tier: ai-reviewed
-      release: "3128281"
+      release: "d86fccf"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
