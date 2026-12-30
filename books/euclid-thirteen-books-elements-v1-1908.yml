@@ -110,7 +110,7 @@ contents:
     kind: chapter
     title: "Notes on definitions etc."
     pages: "155-240"
-    status: wanted
+    status: listed
   - id: book-1-propositions
     kind: chapter
     title: "Book I. Propositions"
@@ -152,9 +152,9 @@ editions:
     html: https://porism-library.org/euclid-thirteen-books-elements-v1-1908/
     pdf: https://porism-library.org/euclid-thirteen-books-elements-v1-1908/euclid-thirteen-books-elements-v1-1908.pdf
     made_with: worker
-    covers: [introduction, ch1, book-1, book-1-definitions, book-2]
+    covers: [introduction, ch1, book-1, book-1-definitions, book-1-notes, book-2]
     review:
       tier: ai-reviewed
-      release: "5d25cb5"
+      release: "d6b39c4"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
