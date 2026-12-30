@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+{% set html = content | docLinks(collections.docs) | postLinks %}
+<article class="post doc">
+  <p class="crumbs"><a href="{{ '/docs/' | url }}">Docs</a></p>
+  <h1>{{ title }}</h1>
+  {% if draft %}<p class="post-meta"><strong>Draft</strong></p>{% endif %}
+  {{ html | safe }}
+</article>
+{% if html | hasMath %}<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>{% endif %}

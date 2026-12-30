@@ -1,4 +1,5 @@
 import { useMath, hasMath, postLinks, published } from "./scripts/blog.mjs";
+import { docLinks, headingIds } from "./scripts/docs.mjs";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
@@ -35,6 +36,11 @@ export default function (eleventyConfig) {
     if (!published({ draft: data.draft, date: data.page.date }, { drafts: !!process.env.PORISM_DRAFTS })) return false;
   });
   eleventyConfig.addCollection("posts", (api) => api.getFilteredByGlob("src/posts/*.md"));
+
+  // The docs (scripts/docs.mjs).  Drafts are hidden in the same way.
+  eleventyConfig.amendLibrary("md", headingIds);
+  eleventyConfig.addFilter("docLinks", docLinks);
+  eleventyConfig.addCollection("docs", (api) => api.getFilteredByGlob("src/docs/*.md").sort((a, b) => a.data.order - b.data.order));
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

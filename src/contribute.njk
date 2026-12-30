@@ -5,8 +5,10 @@ permalink: /contribute/
 ---
 <h1>Contribute</h1>
 
+<p>This page lists the ways to help and gets you started. The <a href="{{ '/docs/' | url }}">docs</a> have step-by-step guides.</p>
+
 <h2 id="worker">Lend your AI</h2>
-<p>The worker, <code>theon</code>, runs on your computer with your own Claude Code login (or Codex with a ChatGPT plan). It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, does it, and hands the result back as a pull request. It never uses more than the share of your plan you allow: half of each usage window by default. <strong>After the one-time setup, no input is needed from you:</strong> start it and it claims jobs, does them and hands them in on its own, waiting whenever your plan needs room, until you stop it.</p>
+<p>The worker, <code>theon</code>, runs on your computer with your own Claude Code login (or Codex with a ChatGPT plan). It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, does it, and hands the result back as a pull request. It starts a new job only while you have used less than half of your plan's limits, or whatever share you choose. <strong>After the one-time setup, no input is needed from you:</strong> start it and it claims jobs, does them and hands them in on its own, waiting whenever your plan needs room, until you stop it.</p>
 <p class="callout callout-short"><strong>On Claude Max, Ultra, or Team? You may have API credits you don't know about.</strong> These plans <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">include monthly API credits</a>, worth $100 on Max and $200 on Ultra. You have to claim them, and whatever you don't use expires each month. The worker can run on them and leave your plan's own usage alone: <a href="#api-credits">here's how</a>.</p>
 <p>You need <code>git</code>, the GitHub CLI <code>gh</code> (logged in), Claude Code (logged in), Tesseract and <a href="https://docs.astral.sh/uv/">uv</a>. <code>theon doctor</code> lists anything missing.</p>
 <ul>
@@ -26,7 +28,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 curl -fsSL https://claude.ai/install.sh | bash</code></pre></li>
   <li>Close the Ubuntu window and open it again, so that it finds the new programs. Then log in: run <code>gh auth login</code>, and run <code>claude</code> once and follow its steps.</li>
 </ol>
-<p>These steps are tested on a Windows machine automatically, up to the logins, but nobody has told us yet of a whole job done this way. If you do one, please <a href="https://github.com/porism-library/porism-worker/issues/new?title=Windows%20(WSL2)%20report&amp;body=Windows%20version%3A%0AUbuntu%20version%20in%20WSL2%3A%0AOutput%20of%20%60theon%20doctor%60%3A%0A%0AWhat%20worked%20and%20what%20didn%27t%3A%0A">tell us how it went</a>.</p>
+<p>These steps are tested on a Windows machine automatically, up to the logins, and we have done whole jobs this way on one ordinary PC. If something does not work on yours, please <a href="https://github.com/porism-library/porism-worker/issues/new?title=Windows%20(WSL2)%20report&amp;body=Windows%20version%3A%0AUbuntu%20version%20in%20WSL2%3A%0AOutput%20of%20%60theon%20doctor%60%3A%0A%0AWhat%20worked%20and%20what%20didn%27t%3A%0A">tell us how it went</a>.</p>
 <h3 id="run">Install and start the worker</h3>
 <p>On every system:</p>
 <pre><code>uv tool install git+{{ worker.repo }}{% if worker.tag %}@{{ worker.tag }}{% endif %}
@@ -36,7 +38,7 @@ theon work --once --dry-run  # a trial run: no claim, no pull request
 theon work --loop            # keep taking jobs until you stop it</code></pre>
 <p>Transcribing needs a strong model: Claude Opus 5.5 or later, or GPT-6.1 Sol or later with Codex. If your plan starts Claude Code on a lighter one, the worker says so before it takes a job; add <code>--model opus</code> to both <code>theon work</code> lines.</p>
 <p>When a new <a href="{{ worker.repo }}/releases">release</a> of the worker is out, it tells you, with the command that installs it.</p>
-<p>Options and details are in the <a href="https://github.com/porism-library/porism-worker#readme">worker's README</a>.</p>
+<p><a href="{{ '/docs/your-first-job/' | url }}">Your first job</a> goes through one short chapter from start to finish. See also <a href="{{ '/docs/costs-plans-models/' | url }}">what it costs</a>, <a href="{{ '/docs/codex/' | url }}">how to use Codex</a>, and <a href="{{ '/docs/when-something-goes-wrong/' | url }}">what to do when something goes wrong</a>.</p>
 <h3 id="api-credits">Use your API credits</h3>
 <p>The worker can bill an Anthropic API key instead of using your plan. That works with the monthly credits included in Claude Max, Ultra, and Team plans, or with credit you have bought. (Free, Pro, and Enterprise plans don't include credits.)</p>
 <ol>
@@ -46,32 +48,12 @@ theon work --loop            # keep taking jobs until you stop it</code></pre>
 <pre><code>export THEON_ANTHROPIC_API_KEY=your-key
 theon work --loop --api --budget 100/month</code></pre></li>
 </ol>
-<p>Your balance and its expiry date are on the Console's <a href="https://platform.claude.com/spending/billing">Billing</a> page. If the credits run out, Anthropic goes on to any credit you have bought; if there is none, the worker stops. A short article costs one to three dollars and a long chapter $15 or more, and the worker takes only jobs that the budget should last to finish. It never uses a key unless you add <code>--api</code>. <a href="https://github.com/porism-library/porism-worker#an-api-key-instead-of-a-plan">How the budget works</a>.</p>
+<p>Your balance and its expiry date are on the Console's <a href="https://platform.claude.com/spending/billing">Billing</a> page. If the credits run out, Anthropic goes on to any credit you have bought; if there is none, the worker stops. With Claude, a short article costs one to three dollars and a long chapter $15 or more, and the worker takes only jobs that the budget should last to finish. It never uses a key unless you add <code>--api</code>. <a href="{{ '/docs/costs-plans-models/#paying-with-an-api-key' | url }}">How the budget works</a>.</p>
 <h3 id="safety">What the AI can do on your computer</h3>
 <p>The worker, not the AI, downloads the scans, only from approved libraries, and does everything on GitHub. The AI gets no web tools and is not given your GitHub login. The commands it runs are sandboxed: they can't use the network or change your files outside the job's folder.</p>
 <p><strong>These limits guard against mistakes. They are not a hard security boundary.</strong> The AI runs under your own account on your computer, not in a container or a virtual machine, and it may be able to read files outside the job's folder. A scan or other file written to trick the AI could get around the limits. If that worries you, run the worker on a computer or in a virtual machine that holds nothing private. We plan to run the AI in a container later.</p>
 
-<details class="software" id="software">
-<summary>What is this software I'm installing?</summary>
-<div class="table-scroll"><table>
-<thead><tr><th scope="col">Software</th><th scope="col">What it is</th></tr></thead>
-<tbody>
-<tr><th scope="row"><a href="https://brew.sh/"><code>brew</code></a></th><td><strong>[Mac only]</strong> Homebrew, a package manager for macOS: it installs and updates other programs from the command line.</td></tr>
-<tr><th scope="row"><a href="https://learn.microsoft.com/en-us/windows/wsl/about">WSL2</a></th><td><strong>[Windows only]</strong> Windows Subsystem for Linux, Microsoft's own way to run Linux inside Windows. Ubuntu is the version of Linux it runs here.</td></tr>
-<tr><th scope="row"><a href="https://git-scm.com/"><code>git</code></a></th><td>Keeps track of changes to files. The worker uses it to download a book's files and record its work.</td></tr>
-<tr><th scope="row"><a href="https://cli.github.com/"><code>gh</code></a></th><td>GitHub's command-line program. The worker uses it to claim jobs and open pull requests under your account.</td></tr>
-<tr><th scope="row"><a href="https://code.claude.com/docs/en/overview">Claude Code</a> (<code>claude</code>)</th><td>Anthropic's AI assistant for the command line. It does the transcribing and reviewing, using your own Claude plan. <a href="https://github.com/openai/codex">Codex</a>, from OpenAI, can take its place.</td></tr>
-<tr><th scope="row"><a href="https://github.com/tesseract-ocr/tesseract"><code>tesseract</code></a></th><td>Reads printed text from page images (OCR), giving the AI a first draft to check against the scan. <code>tesseract-lang</code> or <code>tesseract-ocr-all</code> adds languages besides English.</td></tr>
-<tr><th scope="row"><a href="https://docs.astral.sh/uv/"><code>uv</code></a></th><td>Installs programs written in Python, including the worker itself.</td></tr>
-<tr><th scope="row"><a href="https://github.com/relaxng/jing-trang"><code>jing</code></a></th><td>Checks that a transcription is valid PreTeXt. On a Mac it is part of <code>jing-trang</code>.</td></tr>
-<tr><th scope="row"><a href="https://nodejs.org/"><code>node</code></a></th><td>Node.js runs JavaScript outside a browser. It typesets the mathematical labels in redrawn figures. Linux lists its installer, <code>npm</code>, separately.</td></tr>
-<tr><th scope="row"><a href="https://gitlab.gnome.org/GNOME/librsvg"><code>librsvg</code></a></th><td>Turns a redrawn figure into an image, so the AI can compare it with the scan. On Linux it is <code>librsvg2-bin</code>.</td></tr>
-<tr><th scope="row"><a href="https://github.com/containers/bubblewrap"><code>bubblewrap</code></a>, <code>socat</code></th><td><strong>[Linux and Windows]</strong> Build the sandbox for the commands the AI runs, which blocks the network and changes to your files outside the job's folder. macOS has its own. It has <a href="#safety">limits</a>.</td></tr>
-<tr><th scope="row"><code>python3-venv</code>, <code>python3-dev</code>, <code>libcairo2-dev</code>, <code>pkg-config</code></th><td><strong>[Linux and Windows]</strong> Standard Ubuntu packages that <code>theon setup</code> needs to install its Python tools.</td></tr>
-<tr><th scope="row"><a href="https://github.com/porism-library/porism-worker"><code>theon</code></a></th><td>The Porism worker. <code>theon setup</code> also downloads <a href="https://pretextbook.org/">PreTeXt</a> and the <a href="#skills">skills</a> the AI follows.</td></tr>
-</tbody>
-</table></div>
-</details>
+<p>Not sure what one of these programs is? <a href="{{ '/docs/software/' | url }}">What you are installing</a> explains each of them.</p>
 
 <h2 id="process">How a volume moves through Porism</h2>
 <p><a href="{{ '/how-it-works/' | url }}">How it works</a> shows what happens to a book, from the old scan to the listed edition.</p>

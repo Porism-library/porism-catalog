@@ -9,7 +9,7 @@
 // Pages and the ruleset are also made sure of for every existing public book repository.
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw, scanLink } from "./lib.mjs";
+import { ROOT, bookSite, loadRaw, scanLink } from "./lib.mjs";
 import { gh, repoFiles } from "./github.mjs";
 import * as yaml from "js-yaml";
 import { skeleton, siteLinks } from "./book-skeleton.mjs";
@@ -37,11 +37,16 @@ export function seedFiles(record, survey, site, sources = loadRaw().sources) {
     "",
     [authors, record.published?.year].filter(Boolean).join(", "),
     "",
-    `A PreTeXt edition being made by [${site.name}](https://github.com/${site.repo}). The catalog record is`,
-    `[books/${record.id}.yml](${catalogUrl}); the scan is ${scanUrl ? `[${scan.provider_id}](${scanUrl})` : "listed there"}.`,
+    `An accessible edition of this ${record.type === "journal-volume" ? "journal volume" : "book"}, made from ${scanUrl ? `[a scan of the original](${scanUrl})` : "a scan of the original"} by`,
+    `[${site.name}](${site.url}/), a library of classic mathematics. It is written in [PreTeXt](https://pretextbook.org), so`,
+    "it works with screen readers, fits any screen, and can be searched, quoted and corrected.",
     "",
-    "Work arrives as pull requests from volunteers' workers, one entry (chapter or article) at a time.",
-    "The catalog record says which entries are done and what review each has had.",
+    `- **Read it:** [on the web](${bookSite(site)}/${record.id}/). A new book's pages are empty until its chapters are done.`,
+    `- **See what is finished** and how it was checked: [its page in the catalog](${site.url}/books/${record.id}/).`,
+    `- **Found a mistake?** [Report it](https://github.com/${site.book_org}/${record.id}/issues/new?template=report.yml), or use the link on any page.`,
+    `- **Make your own edition:** [Build on our books](${site.url}/build-on/) says how, and the colophon says what the license allows.`,
+    "",
+    `Chapters arrive as pull requests from volunteers' AI assistants. To help, see [Contribute](${site.url}/contribute/).`,
     "",
   ].join("\n");
   const porism = [

@@ -9,6 +9,7 @@ import { scouted } from "./listing.mjs";
 import { readTargets } from "./priority.mjs";
 import { checkPeople } from "./life-plus-70.mjs";
 import { checkPosts } from "./blog.mjs";
+import { checkDocs } from "./docs.mjs";
 import { loadBacklog, validateBacklog, validateCited } from "./backlog.mjs";
 
 const schema = JSON.parse(fs.readFileSync(path.join(ROOT, "schema/book.schema.json"), "utf8"));
@@ -95,7 +96,7 @@ for (const { file, data: r } of raw.records) {
   }
 }
 
-errors.push(...checkPosts());
+errors.push(...checkPosts(), ...checkDocs());
 
 const backlog = loadBacklog();
 errors.push(...validateBacklog(backlog, raw.records.map((r) => r.data)));

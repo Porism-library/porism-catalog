@@ -7,6 +7,27 @@ GitHub Actions and served by GitHub Pages. It links to editions hosted elsewhere
 The site is live at [porism-library.org](https://porism-library.org/). Its
 [Browse page](https://porism-library.org/browse/) shows every volume and how far along it is.
 
+**To read the books or to help, you do not need this page.** See [About](https://porism-library.org/about/),
+[Contribute](https://porism-library.org/contribute/) and the [Docs](https://porism-library.org/docs/), or ask on the
+[discussion board](https://github.com/orgs/porism-library/discussions). This file is for people who maintain the catalog or
+change its code.
+
+### Where to write what
+
+Each fact has one home, and other places link to it.
+
+| Place | For someone who | What goes there |
+| --- | --- | --- |
+| About page | is deciding whether to trust us | What Porism is, why, what the badges mean, rights |
+| How it works page | is curious how a book gets made | The steps from scan to edition |
+| Contribute page | is deciding whether to help | The ways to help, and the install steps |
+| Docs (`src/docs/`) | is doing something, or wants a policy in full | Step-by-step guides, costs, troubleshooting, how we treat the text |
+| The READMEs here and in the worker | reads or changes the code | How the software works and how to run it |
+| A book's README | landed on one book's repository | What the book is, where to read it, how to report a problem |
+
+If a volunteer needs it and never opens the code, it goes in the Docs. If only someone who changes the code needs it, it goes
+in a README, and changes in the same pull request as the code.
+
 ## How it is organized
 
 | Path | What it holds |
@@ -62,6 +83,15 @@ books (`src/_includes/scout.njk`). `<!-- figure animation -->` shows Theon redra
 Merging a post publishes it. A post with `draft: true` stays off the site, and one dated ahead appears at the first site
 build on or after its day (UTC); both can be read in this public repository meanwhile. `npm run serve` shows them. The Blog
 link in the navigation appears with the first published post. `npm run validate` checks every post (`scripts/blog.mjs`).
+
+## Docs
+
+A guide is one Markdown file in `src/docs/`; the file's name gives its address, `/docs/short-title/`. It starts with a
+`title`, a one-sentence `summary` and an `order`, its place in the list at `/docs/`. Links and math work as in a post, and a
+guide can also show values the site knows, such as `{{ worker.tag }}`. A guide with `draft: true` stays off the site
+(`npm run serve` shows it), links to it from other guides become plain text, and the Docs link in the navigation appears with
+the first published guide. A question still open stands in a box, `<div class="to-decide">`; `npm run validate` refuses to
+publish a guide that has one (`scripts/docs.mjs`).
 
 ## Requests, jobs and claims
 

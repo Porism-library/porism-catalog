@@ -369,3 +369,5 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .call-skills canvas { aspect-ratio: 1700 / 640; }
 @media (max-width: 600px) { .call canvas { aspect-ratio: 760 / 1240; } .call-scout canvas, .call-redraw canvas, .call-skills canvas { aspect-ratio: 760 / 640; } }
 .post div.math { overflow-x: auto; overflow-y: hidden; }
+.to-decide { margin: 1.25rem 0; padding: 0.1rem 1rem; color: var(--warn); background: var(--warn-bg); border: 1px dashed var(--warn); border-radius: 6px; }
+.to-decide a { color: inherit; }
