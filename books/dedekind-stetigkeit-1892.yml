@@ -1,0 +1,28 @@
+id: dedekind-stetigkeit-1892
+type: book
+title: "Stetigkeit und irrationale Zahlen"
+edition: "Second edition"
+authors: [Richard Dedekind]
+published: {year: 1892, place: Braunschweig, publisher: Vieweg}
+language: de
+subjects: ["26", "01"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: >-
+    The title page (PDF p. 7) is dated 1892 and names the second, unaltered edition ("Zweite unveränderte Auflage") of
+    a work first published in 1872.
+people:
+  - {name: "Richard Dedekind", died: 1916, source: "https://www.wikidata.org/wiki/Q76556"}
+scans:
+  - provider: hathitrust
+    provider_id: mdp.39015073161625
+    sha256: e9708a821ac8e90d3a8c5eef9f62c55b16b43a36269bfdec68802df7a009ace6
+    pages: 40
+    note: >-
+      University of Michigan copy, digitized by the University, not by Google. Anyone can download the whole PDF, without
+      a login. In Fraktur. Printed page n is PDF page n + 12.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
