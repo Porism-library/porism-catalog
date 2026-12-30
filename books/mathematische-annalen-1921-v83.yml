@@ -10,7 +10,9 @@ language: de
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: 'Published 1921 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1629; to be confirmed by a person.'
+  evidence: 'Published 1921 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1629; confirmed by the rights checker named here.'
+  checked_by: [znorwood2]
+  checked_on: "2026-12-28"
 people:
   - {name: "M. Noether", died: 1921, source: "https://www.wikidata.org/wiki/Q77500"}
   - {name: "Oskar Perron", died: 1975, source: "https://www.wikidata.org/wiki/Q65189"}
@@ -40,7 +42,8 @@ scans:
 request:
   issue: 1629
 survey: {done: true, issue: 2436}
-status: scan-ready
+status: listed
+listed_on: "2026-12-30"
 contents:
   - id: contents
     kind: front-matter
@@ -60,7 +63,7 @@ contents:
     authors:
       - "Emmy Noether"
     pages: "24-66"
-    status: wanted
+    status: listed
   - id: ludwig-1921
     kind: article
     title: "Ein neues Fundamentalsystem für symmetrische Funktionen"
@@ -194,4 +197,14 @@ contents:
       - "Julius Pál"
     pages: "311-319"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/mathematische-annalen-1921-v83
+    html: https://porism-library.org/mathematische-annalen-1921-v83/
+    pdf: https://porism-library.org/mathematische-annalen-1921-v83/mathematische-annalen-1921-v83.pdf
+    made_with: worker
+    covers: [noether-1921-2]
+    review:
+      tier: ai-reviewed
+      release: "3128281"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-30"
