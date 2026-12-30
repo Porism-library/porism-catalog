@@ -115,7 +115,7 @@ contents:
     kind: chapter
     title: "Book I. Propositions"
     pages: "241-369"
-    status: wanted
+    status: listed
   - id: book-2
     kind: part
     number: "II"
@@ -152,9 +152,9 @@ editions:
     html: https://porism-library.org/euclid-thirteen-books-elements-v1-1908/
     pdf: https://porism-library.org/euclid-thirteen-books-elements-v1-1908/euclid-thirteen-books-elements-v1-1908.pdf
     made_with: worker
-    covers: [introduction, ch1, book-1, book-1-definitions, book-1-notes, book-2]
+    covers: [introduction, ch1, book-1, book-1-definitions, book-1-notes, book-1-propositions, book-2]
     review:
       tier: ai-reviewed
-      release: "d6b39c4"
+      release: "1a2ef7e"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-30"
