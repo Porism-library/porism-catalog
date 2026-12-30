@@ -109,7 +109,7 @@ export default function () {
   const books = raw.records
     .map(({ data }) => withRelease(withFigures(enrich(data, raw), figures[data.id]), releases[data.id]))
     .map((b) => ({ ...b, sort: browseSort(b) }))
-    .sort((a, b) => a.sort.title.localeCompare(b.sort.title));
+    .sort((a, b) => a.sort.title.localeCompare(b.sort.title, undefined, { numeric: true }));
   const count = (s) => books.filter((b) => b.status === s).length;
   const backlog = loadBacklog();
   const jobs = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...loadExtraJobs(), ...buildScoutJobs(backlog, raw.records.map((r) => r.data), { cited: raw.cited })]
