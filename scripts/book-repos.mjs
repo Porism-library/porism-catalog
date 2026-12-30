@@ -1,7 +1,8 @@
 // Gives every surveyed volume its own repository in the book organization, named after the
 // record id (e.g. porism-library/hardy-orders-infinity-1910), and seeds it.  Volunteers never
 // create repositories: this runs in the catalog's Action, as the organization's GitHub App, when
-// a survey pull request is merged.  Idempotent: it only adds files a repository does not have.
+// a survey pull request is merged.  Idempotent: it only adds files a repository does not have
+// (and replaces a README that is still the first seeded text, untouched: isOldReadme).
 //   node scripts/book-repos.mjs [--dry-run] [--only <id>]
 // Needs GITHUB_TOKEN: an installation token of the App, with Administration and Contents write.
 // New repositories are public (BOOK_REPO_VISIBILITY=private makes them private), get GitHub Pages
@@ -13,7 +14,7 @@ import { ROOT, bookSite, loadRaw, scanLink } from "./lib.mjs";
 import { gh, repoFiles } from "./github.mjs";
 import * as yaml from "js-yaml";
 import { skeleton, siteLinks } from "./book-skeleton.mjs";
-import { MANIFEST, manifestText, pickManaged } from "./template.mjs";
+import { MANIFEST, blobSha, manifestText, pickManaged } from "./template.mjs";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -29,7 +30,6 @@ export function bookRepoName(record) {
 // project itself; these say what the repository is and where its scan and survey are.
 export function seedFiles(record, survey, site, sources = loadRaw().sources) {
   const scan = record.scans?.[0] || {};
-  const catalogUrl = `https://github.com/${site.repo}/blob/main/books/${record.id}.yml`;
   const scanUrl = scanLink(sources, scan) || "";
   const authors = (record.authors || []).join(", ");
   const readme = [
@@ -39,11 +39,11 @@ export function seedFiles(record, survey, site, sources = loadRaw().sources) {
     "",
     `An accessible edition of this ${record.type === "journal-volume" ? "journal volume" : "book"}, made from ${scanUrl ? `[a scan of the original](${scanUrl})` : "a scan of the original"} by`,
     `[${site.name}](${site.url}/), a library of classic mathematics. It is written in [PreTeXt](https://pretextbook.org), so`,
-    "it works with screen readers, fits any screen, and can be searched, quoted and corrected.",
+    "it works with screen readers, fits any screen, and can be searched, quoted, and corrected.",
     "",
     `- **Read it:** [on the web](${bookSite(site)}/${record.id}/). A new book's pages are empty until its chapters are done.`,
     `- **See what is finished** and how it was checked: [its page in the catalog](${site.url}/books/${record.id}/).`,
-    `- **Found a mistake?** [Report it](https://github.com/${site.book_org}/${record.id}/issues/new?template=report.yml), or use the link on any page.`,
+    `- **Found a mistake?** Report it, using the link on [any page](${bookSite(site)}/${record.id}/).`,
     `- **Make your own edition:** [Build on our books](${site.url}/build-on/) says how, and the colophon says what the license allows.`,
     "",
     `Chapters arrive as pull requests from volunteers' AI assistants. To help, see [Contribute](${site.url}/contribute/).`,
@@ -65,6 +65,12 @@ export function seedFiles(record, survey, site, sources = loadRaw().sources) {
     if (conventions) files["transcription/conventions.md"] = conventions;
   }
   return files;
+}
+
+// Whether a book's README is still the text that repositories were seeded with before December
+// 2026, and nothing else.  Those are replaced with today's; one that anybody has edited is not.
+export function isOldReadme(text) {
+  return /^# .+\n\n(?:.+\n\n)?A PreTeXt edition being made by \[.+\]\(\S+\)\. The catalog record is\n\[books\/\S+\.yml\]\(\S+\); the scan is .+\.\n\nWork arrives as pull requests from volunteers' workers, one entry \(chapter or article\) at a time\.\nThe catalog record says which entries are done and what review each has had\.\n*$/.test(text);
 }
 
 // The web chunking level the survey chose (html_chunking.level), or PreTeXt's default, 2.
@@ -212,6 +218,22 @@ async function deploy(org, name, branch) {
   }
 }
 
+async function renewReadme(org, name, sha, text) {
+  try {
+    const b = await gh("GET", `/repos/${org}/${name}/git/blobs/${sha}`);
+    if (!isOldReadme(Buffer.from(b.content, "base64").toString("utf8"))) return;
+    // The README is on no page of the web edition, so there is nothing to build again.
+    await gh("PUT", `/repos/${org}/${name}/contents/README.md`, {
+      message: "Say in the README what the book is and where to read it [skip ci]",
+      content: Buffer.from(text).toString("base64"),
+      sha,
+    });
+    console.log(`${org}/${name}: new README`);
+  } catch (e) {
+    warn(`${org}/${name}`, "could not renew its README", e);
+  }
+}
+
 async function main() {
   const { records, site, sources } = loadRaw();
   const org = site.book_org;
@@ -244,9 +266,12 @@ async function main() {
     }
     // Add whatever the repository does not have yet; never overwrite a file, since after the
     // seed the repository's files belong to the people and workers editing them.
-    const have = new Set(Object.keys((await repoFiles(`${org}/${name}`)) || {}));
+    const blobs = (await repoFiles(`${org}/${name}`)) || {};
+    const have = new Set(Object.keys(blobs));
     const added = [];
-    for (const [file, text] of Object.entries(seedFiles(r, survey, site, sources))) {
+    const seed = seedFiles(r, survey, site, sources);
+    if (have.has("README.md") && blobs["README.md"] !== blobSha(seed["README.md"])) await renewReadme(org, name, blobs["README.md"], seed["README.md"]);
+    for (const [file, text] of Object.entries(seed)) {
       // The template record is true only of files this run wrote; an older repository gets it
       // from its first template sync pull request instead.
       if (file === MANIFEST && !created) continue;

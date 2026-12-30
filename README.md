@@ -18,11 +18,11 @@ Each fact has one home, and other places link to it.
 
 | Place | For someone who | What goes there |
 | --- | --- | --- |
-| About page | is deciding whether to trust us | What Porism is, why, what the badges mean, rights |
-| How it works page | is curious how a book gets made | The steps from scan to edition |
-| Contribute page | is deciding whether to help | The ways to help, and the install steps |
-| Docs (`src/docs/`) | is doing something, or wants a policy in full | Step-by-step guides, costs, troubleshooting, how we treat the text |
-| The READMEs here and in the worker | reads or changes the code | How the software works and how to run it |
+| [About](https://porism-library.org/about/) | just wants to learn more | What Porism is, why, what the badges mean, rights |
+| [How it works](https://porism-library.org/how-it-works/) | is curious how a book gets made | The steps from scan to edition |
+| [Contribute](https://porism-library.org/contribute/) | wants to learn how to help | The ways to help, and the install steps |
+| [Docs](https://porism-library.org/docs/) (`src/docs/`) | is doing something, or wants a policy in full | Step-by-step guides, costs, troubleshooting, how we treat the text |
+| The READMEs here and in the [worker](https://github.com/porism-library/porism-worker) | reads or changes the code | How the software works and how to run it |
 | A book's README | landed on one book's repository | What the book is, where to read it, how to report a problem |
 
 If a volunteer needs it and never opens the code, it goes in the Docs. If only someone who changes the code needs it, it goes
