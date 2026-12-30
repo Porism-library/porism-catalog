@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { seedFiles, bookRepoName } from "../scripts/book-repos.mjs";
+import { seedFiles, bookRepoName, isOldReadme } from "../scripts/book-repos.mjs";
 import { buildQueue } from "../scripts/lib.mjs";
 
 const record = {
   id: "hardy-orders-infinity-1910", title: "Orders of Infinity", authors: ["G. H. Hardy"], published: { year: 1910 },
   scans: [{ provider: "internet-archive", provider_id: "cu31924001523426", sha256: "ab" }],
 };
-const site = { name: "Porism", repo: "porism-library/porism-catalog", url: "https://porism-library.org", book_org: "porism-library" };
+const site = { name: "Porism", repo: "porism-library/porism-catalog", url: "https://porism-library.org", books_url: "https://porism-library.org", book_org: "porism-library" };
 
 test("a book repository is named after its record and seeded with where it came from", () => {
   assert.equal(bookRepoName(record), "hardy-orders-infinity-1910");
@@ -18,7 +18,17 @@ test("a book repository is named after its record and seeded with where it came 
   }
   assert.match(files["porism.yml"], /book_id: hardy-orders-infinity-1910/);
   assert.match(files["README.md"], /archive\.org\/details\/cu31924001523426/);
-  assert.match(files["README.md"], /issues\/new\?template=report\.yml/);
+  assert.match(files["README.md"], /\[any page\]\(https:\/\/porism-library\.org\/hardy-orders-infinity-1910\/\)/);
+});
+
+test("only a README nobody has touched since it was seeded is replaced", () => {
+  const old = (by) => `# Orders of Infinity\n\n${by}A PreTeXt edition being made by [Porism](https://github.com/porism-library/porism-catalog). The catalog record is\n` +
+    "[books/hardy-orders-infinity-1910.yml](https://github.com/x/y); the scan is [cu31924001523426](https://archive.org/details/cu31924001523426).\n\n" +
+    "Work arrives as pull requests from volunteers' workers, one entry (chapter or article) at a time.\nThe catalog record says which entries are done and what review each has had.\n";
+  assert.ok(isOldReadme(old("G. H. Hardy, 1910\n\n")));
+  assert.ok(isOldReadme(old("")));
+  assert.ok(!isOldReadme(old("") + "\nSee also our errata.\n"));
+  assert.ok(!isOldReadme(seedFiles(record, null, site)["README.md"]));
 });
 
 test("a book repository made from a HathiTrust scan links to HathiTrust", () => {
