@@ -1,0 +1,24 @@
+id: vitali-geometria-nello-spazio-1929
+type: book
+title: Geometria nello spazio hilbertiano
+authors:
+  - Giuseppe Vitali
+published:
+  year: 1929
+  place: Bologna
+  publisher: Nicola Zanichelli
+language: it
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1929 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #2873; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: rcin.org.pl.WA35_6792_4244_Geometria-nello_67703
+request:
+  issue: 2873
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []
