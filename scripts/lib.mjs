@@ -313,3 +313,40 @@ export function journalTitle({ title, series, volume, issue }, year) {
   if (issue) parts.push(`${/^\w+$/.test(issue) ? "Number" : "Numbers"} ${String(issue).replace(/(\d+)-(\d+)/g, (_, a, b) => `${a} ${b - a === 1 ? "and" : "to"} ${b}`)}`);
   return parts.join(", ");
 }
+
+// The Stacks (src/stacks.njk): one bookcase per broad field, then one for journals.
+// A volume stands in the first case that holds one of its subjects, in the order the record
+// lists them; 00, 01 and 97 only say what kind of book it is, so they count last.
+export const BOOKCASES = [
+  { id: "logic", name: "Logic and Foundations", msc: ["03", "18"] },
+  { id: "algebra", name: "Algebra and Number Theory", msc: ["05", "06", "08", "11", "12", "13", "15", "16", "17", "19", "20"] },
+  { id: "analysis", name: "Analysis", msc: ["22", "26", "28", "30", "31", "32", "33", "34", "35", "37", "39", "40", "41", "42", "43", "44", "45", "46", "47", "49"] },
+  { id: "geometry", name: "Geometry and Topology", msc: ["14", "51", "52", "53", "54", "55", "57", "58"] },
+  { id: "physics", name: "Mathematical Physics", msc: ["70", "74", "76", "78", "80", "81", "83", "85", "86"] },
+  { id: "applied", name: "Probability and Applied Mathematics", msc: ["60", "62", "65", "68", "90", "91", "92", "93", "94"] },
+  { id: "general", name: "History and General Works", msc: ["00", "01", "97"] },
+  { id: "journals", name: "Journals", msc: [] },
+];
+export function bookcaseOf(b) {
+  if (b.type === "journal-volume") return "journals";
+  const fields = BOOKCASES.filter((c) => c.id !== "general");
+  for (const s of b.subjects || []) {
+    const c = fields.find((k) => k.msc.includes(s.slice(0, 2)));
+    if (c) return c.id;
+  }
+  return "general";
+}
+// The volumes of one work stand together, at the year of the first.
+export const workKey = (b) => b.type === "journal-volume" ? b.periodical?.title || b.title
+  : `${(b.authors || [])[0]}|${b.title.replace(/,?\s*Volume\s+\w+$/i, "").toLowerCase()}`;
+const volumeNumber = (b) => Number.parseInt(b.periodical?.volume, 10) || b.published.year;
+export function bookcases(volumes) {
+  const first = new Map();
+  for (const b of volumes) first.set(workKey(b), Math.min(first.get(workKey(b)) ?? Infinity, b.published.year));
+  const order = (a, b) => a.type === "journal-volume"
+    ? workKey(a).localeCompare(workKey(b)) || volumeNumber(a) - volumeNumber(b)
+    : first.get(workKey(a)) - first.get(workKey(b)) || workKey(a).localeCompare(workKey(b))
+      || a.published.year - b.published.year || a.title.localeCompare(b.title, undefined, { numeric: true });
+  return BOOKCASES.map((c) => ({ ...c, volumes: volumes.filter((b) => bookcaseOf(b) === c.id).sort(order) }))
+    .filter((c) => c.volumes.length);
+}

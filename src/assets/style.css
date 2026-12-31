@@ -383,3 +383,33 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .post div.math { overflow-x: auto; overflow-y: hidden; }
 .to-decide { margin: 1.25rem 0; padding: 0.1rem 1rem; color: var(--warn); background: var(--warn-bg); border: 1px dashed var(--warn); border-radius: 6px; }
 .to-decide a { color: inherit; }
+
+/* The Stacks (stacks.njk).  Each row of a bookcase is one shelf high, and the planks are a
+   repeating background, so the books rewrap to any width and always stand on a shelf. */
+.stacks-tools { align-items: center; }
+.stacks-tools select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 0.2rem 0.5rem; }
+.stacks-signs ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.95rem; }
+.bookcase { --row: 17rem; --plank: 1.3rem; background: var(--wood-back); border: 0.7rem solid var(--wood); border-bottom-width: 0; border-radius: 10px 10px 2px 2px; margin: 0 0 2.5rem; scroll-margin-top: 1rem; }
+.bookcase .sign { margin: 0; padding: 0.45rem 1rem 0.55rem; background: var(--wood); color: var(--gilt); text-align: center; font-size: 1.2rem; letter-spacing: 0.02em; }
+.shelves {
+  list-style: none; margin: 0; padding: 0 0.6rem; display: flex; flex-wrap: wrap; gap: 0 0.15rem;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.16) 0, transparent 1.2rem, transparent var(--row), var(--wood) var(--row), var(--wood) calc(var(--row) + 0.8rem), var(--wood-dark) calc(var(--row) + 0.8rem), var(--wood-dark) calc(var(--row) + var(--plank)));
+}
+.shelves .spine { height: calc(var(--row) + var(--plank)); padding: 0.8rem 0 var(--plank); box-sizing: border-box; display: flex; align-items: flex-end; }
+.shelves .spine a { height: var(--h); box-sizing: border-box; }
+.spine-foot { text-align: center; }
+.spine-vol { display: block; font-size: 1.05rem; font-weight: 700; }
+@media (max-width: 600px) { .bookcase { --row: 13rem; } #stacks-walk { display: none; } }
+@media (min-width: 60rem) {
+  main:not(.walking) .stacks-room { margin: 0 calc(50% - min(48vw, 38rem)); }
+  main:not(.walking) .aisle { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; align-items: start; }
+}
+/* Walking the aisle: the same bookcases, stood along two walls. */
+.walking .stacks-room { position: relative; height: min(78vh, 46rem); overflow: hidden; perspective: 900px; perspective-origin: 50% 42%; border-radius: 10px; margin: 0 calc(50% - min(48vw, 38rem)); background: linear-gradient(#2b211b 0, #57432f 46%, #3a2a1e 54%, #1d1510 100%); }
+.walking .aisle { position: absolute; left: 50%; top: 84%; width: 0; height: 0; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1); }
+.walking .bookcase { position: absolute; width: 34rem; left: -17rem; margin: 0; bottom: 0; backface-visibility: hidden; }
+.walking .bookcase { --row: 13.5rem; }
+.walking .shelves { min-height: calc(2 * (var(--row) + var(--plank))); align-content: flex-start; }
+.walking .aisle::before { content: ""; position: absolute; left: -425px; top: 1px; width: 850px; height: 5200px; transform-origin: top; transform: translateZ(1200px) rotateX(-90deg); background: repeating-linear-gradient(to bottom, #6b4b33 0 158px, #5a3e2a 158px 160px); }
+.walking .walk-tools { display: inline-flex; gap: 0.6rem; }
+@media (prefers-reduced-motion: reduce) { .walking .aisle { transition: none; } }

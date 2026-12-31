@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw, enrich, forSite, buildQueue, publicDomainCutoff, newestThatFit, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
+import { ROOT, loadRaw, enrich, forSite, buildQueue, publicDomainCutoff, newestThatFit, bookcases, workKey, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
 import { buildScoutJobs, loadBacklog } from "../../scripts/backlog.mjs";
 import { prioritize, readTargets, entriesPerSurvey, toFinish } from "../../scripts/priority.mjs";
 import { claimLimits } from "../../scripts/claims.mjs";
@@ -101,6 +101,15 @@ function spineOf(b) {
   };
 }
 
+// In the Stacks a set is bound alike: the volumes of one work share a color and a height,
+// and each carries its number.  Titles on thin spines are cut shorter.
+function stacksSpine(b) {
+  const s = spineOf(b), h = hash(workKey(b));
+  const volume = b.periodical?.volume || b.title.match(/,\s*Volume\s+(\w+)$/i)?.[1] || "";
+  const label = b.type === "journal-volume" ? s.label : shorten(b.title.replace(/,\s*Volume\s+\w+$/i, ""), s.width < 3.1 ? 24 : 32);
+  return { ...s, label, volume, color: SPINES[h % SPINES.length], height: 86 + (h >> 4) % 14 };
+}
+
 export default function () {
   const raw = loadRaw();
   const claims = loadClaims();
@@ -126,6 +135,9 @@ export default function () {
   const shelf = newestThatFit(books
     .filter((b) => b.status === "listed")
     .map((b) => ({ ...b, spine: spineOf(b) })));
+  const stacks = bookcases(books
+    .filter((b) => b.status === "listed" || (process.env.STACKS_ALL && b.status !== "wanted"))
+    .map((b) => ({ ...b, spine: stacksSpine(b) })));
   const working = (s) => ["in-progress", "in-review"].includes(s) ? 0 : 1;
   const upNext = books
     .filter((b) => ["scan-ready", "in-progress", "in-review"].includes(b.status))
@@ -134,6 +146,7 @@ export default function () {
   return {
     site: raw.site,
     shelf,
+    stacks,
     upNext,
     sources: raw.sources,
     books,
