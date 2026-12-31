@@ -306,7 +306,7 @@ async function main() {
     const open = await gh("GET", `${base}/pulls?state=open&head=${owner}:${encodeURIComponent(branch)}`);
     if (open.length) { console.log(`#${number} already has ${open[0].html_url}`); return; }
   }
-  const { records: raw, sources, site } = loadRaw();
+  const { all: raw, sources, site } = loadRaw();
   const existing = raw.map((r) => r.data);
   const ids = parseScans(parseRequest(issue.body).scan).scans.filter((s) => s.provider === "internet-archive").map((s) => s.provider_id);
   const meta = Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await archiveMetadata(id)])));

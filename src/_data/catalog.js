@@ -112,7 +112,7 @@ export default function () {
     .sort((a, b) => a.sort.title.localeCompare(b.sort.title, undefined, { numeric: true }));
   const count = (s) => books.filter((b) => b.status === s).length;
   const backlog = loadBacklog();
-  const jobs = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...loadExtraJobs(), ...buildScoutJobs(backlog, raw.records.map((r) => r.data), { cited: raw.cited })]
+  const jobs = [...buildQueue(books, { bookOrg: raw.site?.book_org }), ...loadExtraJobs(), ...buildScoutJobs(backlog, raw.all.map((r) => r.data), { cited: raw.cited })]
     // A figures job can come from both the records and the sync: keep the first.
     .filter((j, i, all) => all.findIndex((k) => k.job_id === j.job_id) === i)
     // The sync knows which entries are merged and only wait to be listed: they have no job.
