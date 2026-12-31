@@ -1,80 +1,77 @@
-// The Stacks: rearranging the books, and the walk down the aisle.  Without scripts the page is
-// complete, arranged by subject.  Both views use the same list of links, so a screen reader or
-// the keyboard finds the same books in either.
+// The Stacks: a row of bookcases seen from the end.  Choosing one turns it to face the reader.
+// Without scripts the page shows every bookcase in full, under a list of links to them.
 (() => {
-  const room = document.querySelector(".stacks-room"), aisle = room.querySelector(".aisle");
-  const signs = document.querySelector(".stacks-signs ul"), main = document.getElementById("main");
-  const books = [...aisle.querySelectorAll(".spine")];
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const NAMES = ["A–E", "F–J", "K–O", "P–T", "U–Z"];
+  const holder = document.querySelector(".cases"), nav = document.querySelector(".stacks-signs");
+  const books = [...holder.querySelectorAll(".spine")];
+  const row = document.createElement("ul");
+  row.className = "stacks-row";
+  nav.replaceChildren(row);
+
+  const LETTERS = ["A–E", "F–J", "K–O", "P–T", "U–Z"];
   const groupOf = {
     case: (d) => d.case,
     decade: (d) => d.year < 1800 ? "Before 1800" : d.year < 1900 ? "The 1800s" : `The ${Math.floor(d.year / 10) * 10}s`,
-    author: (d) => d.author ? NAMES[Math.min(4, Math.floor((d.author.normalize("NFD").toUpperCase().charCodeAt(0) - 65) / 5))] : "Journals",
+    author: (d) => d.author ? LETTERS[Math.min(4, Math.floor((d.author.normalize("NFD").toUpperCase().charCodeAt(0) - 65) / 5))] : "Journals",
     language: (d) => d.language,
   };
-  let at = -1;
+  const make = (tag, className, text) => { const e = document.createElement(tag); if (className) e.className = className; if (text) e.textContent = text; return e; };
+
+  // The end of one bookcase: its sign, and a sliver of its shelves in its books' own colors.
+  function rangeOf(section) {
+    const vols = [...section.querySelectorAll(".spine")];
+    const years = vols.map((v) => +v.dataset.year), first = Math.min(...years), last = Math.max(...years);
+    const button = make("button", "range"), end = make("span", "range-end"), side = make("span", "range-side");
+    const sign = make("span", "range-sign", section.querySelector(".sign").textContent);
+    sign.append(" ", make("small", "", `${vols.length} volume${vols.length > 1 ? "s" : ""}`), " ", make("small", "", first === last ? String(first) : `${first}–${last}`));
+    side.setAttribute("aria-hidden", "true");
+    for (let s = 0; s < 3; s++) {
+      const shelf = make("span");
+      for (const v of vols.slice(s * 5, s * 5 + 5)) { const i = make("i"); i.style.cssText = `--spine: ${v.style.getPropertyValue("--spine")}; --h: ${v.style.getPropertyValue("--h")}`; shelf.append(i); }
+      side.append(shelf);
+    }
+    button.type = "button";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", section.id);
+    end.append(sign); button.append(end, side);
+    button.addEventListener("click", () => show(section.classList.contains("open") ? null : section, true));
+    const li = make("li"); li.append(button); return li;
+  }
+
+  function show(section, byHand) {
+    for (const c of holder.children) c.classList.toggle("open", c === section);
+    for (const b of row.querySelectorAll("button")) {
+      const on = b.getAttribute("aria-controls") === section?.id;
+      b.setAttribute("aria-expanded", String(on));
+      if (on) { // turn about the place where the bookcase stands in the row
+        const r = row.getBoundingClientRect(), q = b.getBoundingClientRect();
+        section.style.setProperty("--from", `${100 * (q.left + q.width / 2 - r.left) / r.width}%`);
+      }
+    }
+    if (!byHand) return;
+    history.replaceState(null, "", section ? `#${section.id}` : location.pathname);
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  }
+
+  function fill() { row.replaceChildren(...[...holder.children].map(rangeOf)); }
 
   function arrange(by) {
-    const from = new Map(books.map((b) => [b, b.getBoundingClientRect()]));
     const list = by === "case" ? books : [...books].sort((a, b) =>
       (by === "author" ? (!a.dataset.author - !b.dataset.author) || a.dataset.author.localeCompare(b.dataset.author) : 0) || a.dataset.year - b.dataset.year);
     const groups = new Map();
     for (const b of list) { const g = groupOf[by](b.dataset); groups.set(g, [...(groups.get(g) || []), b]); }
-    const cases = [...groups].map(([name, vols], i) => {
-      const s = document.createElement("section"), h = document.createElement("h2"), ul = document.createElement("ul");
-      s.className = "bookcase"; s.id = `case-${i}`; h.className = "sign"; h.id = `sign-${i}`; h.textContent = name;
-      ul.className = "shelves"; ul.append(...vols); s.setAttribute("aria-labelledby", h.id); s.append(h, ul);
-      return s;
-    });
-    aisle.replaceChildren(...cases);
-    signs.replaceChildren(...cases.map((s) => {
-      const li = document.createElement("li"), a = document.createElement("a");
-      a.href = `#${s.id}`; a.textContent = s.querySelector("h2").textContent; li.append(a); return li;
+    holder.replaceChildren(...[...groups].map(([name, vols]) => {
+      const s = make("section", "bookcase"), h = make("h2", "sign", name), ul = make("ul", "shelves");
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      s.id = `case-${slug}`; h.id = `sign-${slug}`; s.setAttribute("aria-labelledby", h.id);
+      ul.append(...vols); s.append(h, ul); return s;
     }));
-    if (walking()) { place(); go(-1); return; }
-    if (calm.matches) return;
-    for (const b of books) { // slide each book from where it stood
-      const o = from.get(b), n = b.getBoundingClientRect();
-      b.animate([{ transform: `translate(${o.left - n.left}px, ${o.top - n.top}px)` }, { transform: "none" }], { duration: 900, easing: "cubic-bezier(.4,0,.2,1)" });
-    }
+    fill();
   }
 
-  // The aisle: cases stand in pairs, facing each other, and the reader turns to face one.
-  const HALF = 420, PITCH = 640, BACK = 960;
-  const walking = () => main.classList.contains("walking");
-  const cases = () => [...aisle.children];
-  function place() {
-    cases().forEach((c, i) => {
-      const side = i % 2 ? 1 : -1, z = -Math.floor(i / 2) * PITCH;
-      c.style.transform = `translate3d(${side * HALF}px, 0, ${z}px) rotateY(${-side * 90}deg)`;
-    });
-  }
-  // Place -1 is the door, looking down the whole aisle.
-  function go(i) {
-    const n = cases().length;
-    at = i < -1 ? n - 1 : i >= n ? -1 : i;
-    const side = at % 2 ? 1 : -1, z = -Math.floor(at / 2) * PITCH;
-    aisle.style.transform = at < 0 ? "translate3d(0, 0, 60px)"
-      : `translateZ(900px) rotateY(${side * 72}deg) translate3d(${side * (BACK - HALF)}px, 0, ${-(z + 300)}px)`;
-  }
-  function walk(on) {
-    main.classList.toggle("walking", on);
-    document.getElementById("stacks-walk").setAttribute("aria-pressed", String(on));
-    document.querySelector(".walk-tools").hidden = !on;
-    if (on) { place(); go(-1); room.scrollIntoView({ block: "center" }); } else { aisle.style.transform = ""; cases().forEach((c) => { c.style.transform = ""; }); }
-  }
-
+  holder.classList.add("one");
   document.querySelector(".stacks-tools").hidden = false;
   document.getElementById("stacks-by").addEventListener("change", (e) => arrange(e.target.value));
-  document.getElementById("stacks-walk").addEventListener("click", () => walk(!walking()));
-  document.getElementById("walk-back").addEventListener("click", () => go(at - 1));
-  document.getElementById("walk-on").addEventListener("click", () => go(at + 1));
-  signs.addEventListener("click", (e) => {
-    const a = e.target.closest("a");
-    if (a && walking()) { e.preventDefault(); go(cases().findIndex((c) => `#${c.id}` === a.getAttribute("href"))); }
-  });
-  // Tabbing to a book turns the reader to its bookcase.
-  aisle.addEventListener("focusin", (e) => { room.scrollTo(0, 0); if (walking()) go(cases().indexOf(e.target.closest(".bookcase"))); });
-  room.addEventListener("keydown", (e) => { if (walking() && ["ArrowLeft", "ArrowRight"].includes(e.key)) { e.preventDefault(); go(at + (e.key === "ArrowRight" ? 1 : -1)); } });
+  fill();
+  show([...holder.children].find((c) => `#${c.id}` === location.hash) || null);
 })();

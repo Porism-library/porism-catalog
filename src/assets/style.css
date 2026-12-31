@@ -399,17 +399,27 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .shelves .spine a { height: var(--h); box-sizing: border-box; }
 .spine-foot { text-align: center; }
 .spine-vol { display: block; font-size: 1.05rem; font-weight: 700; }
-@media (max-width: 600px) { .bookcase { --row: 13rem; } #stacks-walk { display: none; } }
-@media (min-width: 60rem) {
-  main:not(.walking) .stacks-room { margin: 0 calc(50% - min(48vw, 38rem)); }
-  main:not(.walking) .aisle { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; align-items: start; }
-}
-/* Walking the aisle: the same bookcases, stood along two walls. */
-.walking .stacks-room { position: relative; height: min(78vh, 46rem); overflow: hidden; perspective: 900px; perspective-origin: 50% 42%; border-radius: 10px; margin: 0 calc(50% - min(48vw, 38rem)); background: linear-gradient(#2b211b 0, #57432f 46%, #3a2a1e 54%, #1d1510 100%); }
-.walking .aisle { position: absolute; left: 50%; top: 84%; width: 0; height: 0; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1); }
-.walking .bookcase { position: absolute; width: 34rem; left: -17rem; margin: 0; bottom: 0; backface-visibility: hidden; }
-.walking .bookcase { --row: 13.5rem; }
-.walking .shelves { min-height: calc(2 * (var(--row) + var(--plank))); align-content: flex-start; }
-.walking .aisle::before { content: ""; position: absolute; left: -425px; top: 1px; width: 850px; height: 5200px; transform-origin: top; transform: translateZ(1200px) rotateX(-90deg); background: repeating-linear-gradient(to bottom, #6b4b33 0 158px, #5a3e2a 158px 160px); }
-.walking .walk-tools { display: inline-flex; gap: 0.6rem; }
-@media (prefers-reduced-motion: reduce) { .walking .aisle { transition: none; } }
+@media (max-width: 600px) { .bookcase { --row: 13rem; } }
+/* With scripts, the bookcases stand in a row seen from the end, each with its sign and a glimpse
+   of its books, and the one chosen turns to face the reader below. */
+.stacks-signs .stacks-row { --deep: 1.9rem; list-style: none; margin: 0 0 1.5rem; padding: 1.8rem 0 0; font-size: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.6rem, 1fr)); gap: 1.2rem 0; border-radius: 10px; background: linear-gradient(to bottom, #3a2d24, #59442f); overflow: hidden; }
+.stacks-row li { padding: 0 0.15rem 0 0.5rem; background: linear-gradient(to top, #4f3625, #6b4b33 2.2rem, transparent 2.2rem); }
+@media (min-width: 62rem) { .stacks-signs { margin: 0 calc(50% - min(48vw, 36rem)); } }
+.range { position: relative; display: block; width: 100%; height: 17rem; padding: 0 var(--deep) 1.1rem 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; transition: transform 0.2s ease; }
+.range:hover, .range[aria-expanded="true"] { transform: translateY(-0.5rem); }
+.range:focus-visible { outline: 3px solid var(--gilt); outline-offset: 2px; }
+.range-end { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; padding: 1.4rem 0.4rem 0; box-sizing: border-box; border-radius: 3px 0 0 0; border-top: 0.5rem solid #a06c42;
+  background: repeating-linear-gradient(91deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 9px), linear-gradient(to right, #7a4e2d, #94623b); }
+.range-end::after { content: ""; position: absolute; inset: 9.2rem 0.7rem 0.8rem; border-radius: 2px; box-shadow: inset 2px 2px 3px rgba(0,0,0,0.35), inset -1px -1px 2px rgba(255,255,255,0.18); }
+.range-sign { display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; width: 100%; height: 7rem; box-sizing: border-box; padding: 0.3rem 0.2rem; background: #fbf6e8; color: #2b2119; border: 2px solid #c9a75a; border-radius: 2px; font-family: var(--serif); font-weight: 600; font-size: 0.88rem; line-height: 1.15; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.range-sign small { font-family: var(--sans); font-weight: 400; font-size: 0.75rem; }
+.range-sign small + small { margin-top: -0.2rem; }
+.range[aria-expanded="true"] .range-sign { background: #f4e4b4; border-color: #fff3cf; }
+.range-side { position: absolute; top: 0; right: 0; bottom: 1.1rem; width: var(--deep); transform: skewY(-24deg); transform-origin: left; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.5rem 0.15rem 0.35rem 0; box-sizing: border-box; background: #5d3a21; }
+.range-side span { flex: 1; display: flex; align-items: flex-end; background: #2d1f16; }
+.range-side i { flex: 0 1 0.36rem; height: var(--h); background: linear-gradient(to right, rgba(0,0,0,0.35), transparent 60%), var(--spine); }
+.cases.one .bookcase { display: none; }
+.cases.one .bookcase.open { display: block; transform-origin: var(--from, 50%) 50%; animation: face-reader 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes face-reader { from { transform: perspective(1400px) rotateY(-86deg); opacity: 0.4; } to { transform: perspective(1400px) rotateY(0); opacity: 1; } }
+@media (max-width: 600px) { .stacks-signs .stacks-row { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); } .range { height: 13.5rem; } .range-sign { font-size: 0.8rem; } }
+@media (prefers-reduced-motion: reduce) { .range { transition: none; } .cases.one .bookcase.open { animation: none; } }
