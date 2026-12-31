@@ -13,7 +13,9 @@ language: en
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: 'Published 1846 according to the request. Proposed from request #1626; to be confirmed by a person.'
+  evidence: 'Published 1846 according to the request. Proposed from request #1626; confirmed by the rights checker named here.'
+  checked_by: [znorwood2]
+  checked_on: "2026-12-28"
 people:
   - {name: "Isaac Newton", died: 1727, source: "https://www.wikidata.org/wiki/Q935"}
   - {name: "Andrew Motte", role: translator, died: 1734, source: "https://www.wikidata.org/wiki/Q15977959"}
@@ -27,7 +29,8 @@ scans:
 request:
   issue: 1626
 survey: {done: true, issue: 2437}
-status: scan-ready
+status: listed
+listed_on: "2026-12-31"
 contents:
   - id: dedication
     kind: front-matter
@@ -54,12 +57,12 @@ contents:
     number: "I"
     title: "Book I. Of the motion of bodies"
     pages: "lxxi"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     title: "Definitions"
     pages: "73-82"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     title: "Axioms, or laws of motion"
@@ -154,7 +157,7 @@ contents:
     number: "II"
     title: "Book II. Of the motion of bodies"
     pages: "249"
-    status: wanted
+    status: listed
   - id: ch17
     kind: chapter
     number: "I"
@@ -214,7 +217,7 @@ contents:
     number: "III"
     title: "Book III"
     pages: "381"
-    status: wanted
+    status: listed
   - id: ch26
     kind: chapter
     title: "Introduction to Book III"
@@ -254,7 +257,7 @@ contents:
     kind: part
     title: "The system of the world"
     pages: "509"
-    status: wanted
+    status: listed
   - id: ch33
     kind: chapter
     title: "The system of the world"
@@ -270,4 +273,14 @@ contents:
     title: "Index to the Principia"
     pages: "575-581"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/newton-principia-1846
+    html: https://porism-library.org/newton-principia-1846/
+    pdf: https://porism-library.org/newton-principia-1846/newton-principia-1846.pdf
+    made_with: worker
+    covers: [part-1, ch1, part-2, part-3, part-4]
+    review:
+      tier: ai-reviewed
+      release: "d7f0679"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-31"
