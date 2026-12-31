@@ -1,0 +1,44 @@
+{# The site's menu. To add a page, add a line to its group. `also` names pages that light up a group without being in it. #}
+{% set menu = [
+  { name: "Library", also: ["/books/"], pages: [
+    { name: "Browse", url: "/browse/" },
+    { name: "Search", url: "/search/" },
+    { name: "Wanted", url: "/wanted/" }
+  ] },
+  { name: "Contribute", pages: [
+    { name: "Ways to contribute", url: "/contribute/" },
+    { name: "Lend your AI", url: "/lend-your-ai/" },
+    { name: "Build on our books", url: "/build-on/" },
+    { name: "Work queue", url: "/queue/" }
+  ] },
+  { name: "Docs", url: "/docs/", hide: not collections.docs.length },
+  { name: "Blog", url: "/blog/", hide: not collections.posts.length },
+  { name: "About", pages: [
+    { name: "About " + catalog.site.name, url: "/about/" },
+    { name: "How it works", url: "/how-it-works/" }
+  ] }
+] %}
+<nav aria-label="Site">
+  <ul class="menu">
+    {% for item in menu %}{% if not item.hide %}
+    {% if item.pages %}
+    {% set here = false %}
+    {% for p in item.pages %}{% if page.url == p.url %}{% set here = true %}{% endif %}{% endfor %}
+    {% for start in item.also %}{% if page.url and page.url.startsWith(start) %}{% set here = true %}{% endif %}{% endfor %}
+    <li>
+      <details>
+        <summary{% if here %} class="here"{% endif %}>{{ item.name }}</summary>
+        <ul>
+          {% for p in item.pages %}
+          <li><a href="{{ p.url | url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+    </li>
+    {% else %}
+    <li><a href="{{ item.url | url }}"{% if page.url == item.url %} aria-current="page"{% elif page.url and page.url.startsWith(item.url) %} class="here"{% endif %}>{{ item.name }}</a></li>
+    {% endif %}
+    {% endif %}{% endfor %}
+    <li><button type="button" class="theme-toggle" id="theme-toggle" aria-live="polite">Theme: Auto</button></li>
+  </ul>
+</nav>

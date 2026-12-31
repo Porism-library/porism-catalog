@@ -19,19 +19,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="{{ '/' | url }}"><span class="brand-name">{{ catalog.site.name }}</span><span class="brand-tag">{{ catalog.site.tagline }}</span></a>
-      <nav aria-label="Site">
-        <ul>
-          <li><a href="{{ '/browse/' | url }}"{% if page.url == '/browse/' %} aria-current="page"{% endif %}>Browse</a></li>
-          <li><a href="{{ '/search/' | url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>Search</a></li>
-          <li><a href="{{ '/wanted/' | url }}"{% if page.url == '/wanted/' %} aria-current="page"{% endif %}>Wanted</a></li>
-          <li><a href="{{ '/how-it-works/' | url }}"{% if page.url == '/how-it-works/' %} aria-current="page"{% endif %}>How it works</a></li>
-          <li><a href="{{ '/contribute/' | url }}"{% if page.url == '/contribute/' %} aria-current="page"{% endif %}>Contribute</a></li>
-          {% if collections.docs.length %}<li><a href="{{ '/docs/' | url }}"{% if page.url == '/docs/' %} aria-current="page"{% endif %}>Docs</a></li>{% endif %}
-          {% if collections.posts.length %}<li><a href="{{ '/blog/' | url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a></li>{% endif %}
-          <li><a href="{{ '/about/' | url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
-          <li><button type="button" class="theme-toggle" id="theme-toggle" aria-live="polite">Theme: Auto</button></li>
-        </ul>
-      </nav>
+      {% include "menu.njk" %}
     </div>
   </header>
   <main id="main" class="wrap">
@@ -43,6 +31,22 @@
       <p><a href="https://github.com/{{ catalog.site.repo }}">Source on GitHub</a> · <a href="{{ '/queue/' | url }}">Work queue</a> · <a href="{{ '/feed.xml' | url }}">Feed of new editions</a>{% if collections.posts.length %} · <a href="{{ '/blog/feed.xml' | url }}">Blog feed</a>{% endif %} · <a href="{{ '/about/' | url }}#takedown">Rights and takedown</a></p>
     </div>
   </footer>
+  <script>
+    /* Menus open and close by themselves; this closes them on Esc, on a click elsewhere, and when focus moves on. */
+    (() => {
+      const menus = [...document.querySelectorAll(".site-header details")];
+      const close = (keep) => menus.forEach((m) => { if (m !== keep) m.open = false; });
+      menus.forEach((m) => m.addEventListener("toggle", () => { if (m.open) close(m); }));
+      document.addEventListener("click", (e) => close(e.target.closest(".site-header details")));
+      document.addEventListener("focusin", (e) => close(e.target.closest(".site-header details")));
+      document.addEventListener("keydown", (e) => {
+        const open = e.key === "Escape" && menus.find((m) => m.open);
+        if (!open) return;
+        if (open.contains(document.activeElement)) open.querySelector("summary").focus();
+        open.open = false;
+      });
+    })();
+  </script>
   <script>
     /* Theme toggle: Auto (follow the system), Light, Dark. */
     (() => {

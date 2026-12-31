@@ -40,8 +40,8 @@ If the worker cannot read your usage, it treats the limit as reached and waits.
 
 The worker can bill an Anthropic API key instead of using your plan. It never does this unless you add `--api` and set a
 budget. (If you happen to have a key in your environment, the worker leaves it alone.) Claude Max, Ultra, and Team plans
-include monthly API credits, which you have to claim, and the Contribute page shows [how to claim and use
-them](/contribute/#api-credits). This works with Claude Code only.
+include monthly API credits, which you have to claim, and the setup page shows [how to claim and use
+them](/lend-your-ai/#api-credits). This works with Claude Code only.
 
 ```
 theon work --loop --api --budget 20/day

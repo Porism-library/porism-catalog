@@ -5,70 +5,21 @@ permalink: /contribute/
 ---
 <h1>Contribute</h1>
 
-<p>This page lists the ways to help and gets you started. The <a href="{{ '/docs/' | url }}">docs</a> have step-by-step guides.</p>
+<p>This page lists the ways to help. <a href="{{ '/how-it-works/' | url }}">How it works</a> shows what happens to a book, from the old scan to the listed edition.</p>
 
-<h2 id="worker">Lend your AI</h2>
-<p>The worker, <code>theon</code>, runs on your computer with your own Claude Code login (or Codex with a ChatGPT plan). It takes the next job from the <a href="{{ '/queue/' | url }}">work queue</a>, does it, and hands the result back as a pull request. It starts a new job only while you have used less than half of your plan's limits, or whatever share you choose. <strong>After the one-time setup, no input is needed from you:</strong> start it and it claims jobs, does them and hands them in on its own, waiting whenever your plan needs room, until you stop it.</p>
-<p class="callout callout-short"><strong>On Claude Max, Ultra, or Team? You may have API credits you don't know about.</strong> These plans <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">include monthly API credits</a>, worth $100 on Max and $200 on Ultra. You have to claim them, and whatever you don't use expires each month. The worker can run on them and leave your plan's own usage alone: <a href="#api-credits">here's how</a>.</p>
-<p>You need <code>git</code>, the GitHub CLI <code>gh</code> (logged in), Claude Code (logged in), Tesseract and <a href="https://docs.astral.sh/uv/">uv</a>. <code>theon doctor</code> lists anything missing.</p>
-<ul>
-  <li><strong>Mac:</strong> <code>brew install gh tesseract tesseract-lang uv jing-trang node librsvg</code></li>
-  <li><strong>Linux:</strong> <code>sudo apt install git gh tesseract-ocr tesseract-ocr-all bubblewrap socat jing nodejs npm librsvg2-bin python3-venv python3-dev libcairo2-dev pkg-config</code>, then <a href="https://docs.astral.sh/uv/getting-started/installation/">install uv</a>.</li>
-  <li><strong>Windows:</strong> set up Ubuntu first, as below. The worker runs inside it.</li>
-</ul>
-<h3 id="windows">On Windows</h3>
-<p>The worker needs WSL2, Microsoft's own way to run Linux inside Windows 10 or 11, because the <a href="#safety">sandbox</a> for the AI's commands doesn't work on Windows itself. You need administrator rights once, so a computer managed by your university may not allow it.</p>
-<ol>
-  <li>Open PowerShell as administrator, run <code>wsl --install -d Ubuntu</code>, and restart the computer.</li>
-  <li>Open <strong>Ubuntu</strong> from the Start menu and choose a user name and password. If it isn't in the Start menu, open PowerShell and run <code>wsl -d Ubuntu --cd ~</code>, which opens the same thing. If that says there is no such distribution, the first step only got as far as WSL itself: run <code>wsl --install -d Ubuntu</code> once more. Do everything from here on in the Ubuntu window, not at the PowerShell prompt.</li>
-  <li>Install the tools. Ubuntu needs its own copies, even if Windows already has Claude Code or GitHub's tools:
-<pre><code>sudo apt update
-sudo apt install git gh tesseract-ocr tesseract-ocr-all bubblewrap socat jing nodejs npm librsvg2-bin python3-venv python3-dev libcairo2-dev pkg-config
-curl -LsSf https://astral.sh/uv/install.sh | sh
-curl -fsSL https://claude.ai/install.sh | bash</code></pre></li>
-  <li>Close the Ubuntu window and open it again, so that it finds the new programs. Then log in: run <code>gh auth login</code>, and run <code>claude</code> once and follow its steps.</li>
-</ol>
-<p>These steps are tested on a Windows machine automatically, up to the logins, and we have done whole jobs this way on one ordinary PC. If something does not work on yours, please <a href="https://github.com/porism-library/porism-worker/issues/new?title=Windows%20(WSL2)%20report&amp;body=Windows%20version%3A%0AUbuntu%20version%20in%20WSL2%3A%0AOutput%20of%20%60theon%20doctor%60%3A%0A%0AWhat%20worked%20and%20what%20didn%27t%3A%0A">tell us how it went</a>.</p>
-<h3 id="run">Install and start the worker</h3>
-<p>On every system:</p>
-<pre><code>uv tool install git+{{ worker.repo }}{% if worker.tag %}@{{ worker.tag }}{% endif %}
-theon doctor                 # checks your tools and logins
-theon setup                  # gets scan-to-pretext and PreTeXt
-theon work --once --dry-run  # a trial run: no claim, no pull request
-theon work --loop            # keep taking jobs until you stop it</code></pre>
-<p>Transcribing needs a strong model: Claude Opus 5.5 or later, or GPT-6.1 Sol or later with Codex. If your plan starts Claude Code on a lighter one, the worker says so before it takes a job; add <code>--model opus</code> to both <code>theon work</code> lines.</p>
-<p>When a new <a href="{{ worker.repo }}/releases">release</a> of the worker is out, it tells you, with the command that installs it.</p>
-<p><a href="{{ '/docs/your-first-job/' | url }}">Your first job</a> goes through one short chapter from start to finish. See also <a href="{{ '/docs/costs-plans-models/' | url }}">what it costs</a>, <a href="{{ '/docs/codex/' | url }}">how to use Codex</a>, and <a href="{{ '/docs/when-something-goes-wrong/' | url }}">what to do when something goes wrong</a>.</p>
-<h3 id="api-credits">Use your API credits</h3>
-<p>The worker can bill an Anthropic API key instead of using your plan. That works with the monthly credits included in Claude Max, Ultra, and Team plans, or with credit you have bought. (Free, Pro, and Enterprise plans don't include credits.)</p>
-<ol>
-  <li><strong>Claim the credits.</strong> On claude.ai, open <strong>Settings &gt; Billing</strong> and link a Claude Console organization under <strong>API credits</strong>. You can create one there, and you don't need a payment card. On a Team plan an owner does this for everyone. New subscribers can claim after seven days. Anthropic's <a href="https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans">help page</a> has the details.</li>
-  <li><strong>Make a key</strong> in that same organization, on the Console's <a href="https://platform.claude.com/settings/keys">API keys</a> page.</li>
-  <li><strong>Start the worker with a budget:</strong>
-<pre><code>export THEON_ANTHROPIC_API_KEY=your-key
-theon work --loop --api --budget 100/month</code></pre></li>
-</ol>
-<p>Your balance and its expiry date are on the Console's <a href="https://platform.claude.com/spending/billing">Billing</a> page. If the credits run out, Anthropic goes on to any credit you have bought; if there is none, the worker stops. With Claude, a short article costs one to three dollars and a long chapter $15 or more, and the worker takes only jobs that the budget should last to finish. It never uses a key unless you add <code>--api</code>. <a href="{{ '/docs/costs-plans-models/#paying-with-an-api-key' | url }}">How the budget works</a>.</p>
-<h3 id="safety">What the AI can do on your computer</h3>
-<p>The worker, not the AI, downloads the scans, only from approved libraries, and does everything on GitHub. The AI gets no web tools and is not given your GitHub login. The commands it runs are sandboxed: they can't use the network or change your files outside the job's folder.</p>
-<p><strong>These limits guard against mistakes. They are not a hard security boundary.</strong> The AI runs under your own account on your computer, not in a container or a virtual machine, and it may be able to read files outside the job's folder. A scan or other file written to trick the AI could get around the limits. If that worries you, run the worker on a computer or in a virtual machine that holds nothing private. We plan to run the AI in a container later.</p>
-
-<p>Not sure what one of these programs is? <a href="{{ '/docs/software/' | url }}">What you are installing</a> explains each of them.</p>
-
-<h2 id="process">How a volume moves through Porism</h2>
-<p><a href="{{ '/how-it-works/' | url }}">How it works</a> shows what happens to a book, from the old scan to the listed edition.</p>
-
-<h2 id="license">Your contributions are free to reuse</h2>
-<p>By contributing to an edition, you agree to dedicate what you add to it (markup, notes, redrawn figures) to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. That lets anyone reuse the whole book, as each edition's colophon says. If you would like to annotate, translate, or adopt a book, see <a href="{{ '/build-on/' | url }}">Build on our books</a>.</p>
+{# The setup steps used to be on this page. Links to them still land here, and the script below sends them on. #}
+<h2 id="worker"><span id="windows"></span><span id="run"></span><span id="api-credits"></span><span id="safety"></span>Lend your AI</h2>
+<p>If you have a Claude or ChatGPT plan, you can lend Porism the part of it you don't use. A small program on your computer takes jobs from the <a href="{{ '/queue/' | url }}">work queue</a>, does them, and hands them in. After the one-time setup, no input is needed from you.</p>
+<p><a class="button" href="{{ '/lend-your-ai/' | url }}">Set up the worker</a></p>
 
 <h2 id="request">Request a volume</h2>
-<p>Fill in the <a href="https://github.com/{{ catalog.site.repo }}/issues/new?template=request.yml">request form</a> with the title, author, year, and a link to an open scan if you know one. A maintainer checks the rights before work starts. Give a thumbs-up to requests you want sooner.</p>
+<p>Fill in the <a href="https://github.com/{{ catalog.site.repo }}/issues/new?template=request.yml">request form</a> with the title, author, year, and a link to an open scan if you know one. A maintainer checks the rights before work starts. Give a thumbs-up to requests you want sooner. The <a href="{{ '/wanted/' | url }}">Wanted</a> page lists the volumes people have asked for.</p>
 
 <h2 id="report">Report a problem</h2>
 <p>Every page of an edition has a <strong>Report a problem</strong> link. Use it for a misread symbol, a broken display or a figure that doesn't match the scan. Your report becomes a fix job in the queue.</p>
 
-<h2 id="discuss">Ask a question or share an idea</h2>
-<p>Our <a href="{{ catalog.site.discussions }}">discussion board</a> on GitHub is the place for everything that isn't a request or a problem report. Ask for help with the worker in <a href="{{ catalog.site.discussions }}/categories/q-a">Q&amp;A</a>, suggest something new in <a href="{{ catalog.site.discussions }}/categories/ideas">Ideas</a>, or show us what you have made in <a href="{{ catalog.site.discussions }}/categories/show-and-tell">Show and tell</a>. Anyone can read it. To post, you need a free GitHub account.</p>
+<h2 id="build-on">Build on our books</h2>
+<p>If you know one of these books or its subject well, you can annotate it, translate it, or adopt an old textbook and make a new edition of it. You don't need our permission. <a href="{{ '/build-on/' | url }}">Build on our books</a> explains how.</p>
 
 <h2 id="skills">Improve the skills</h2>
 <p>The AI follows written instructions, called skills, and they get better when someone carries a lesson back. If a transcription or a figure redraw went wrong in a way that would trip other books too, or you have a rule to propose, use a form:</p>
@@ -80,3 +31,20 @@ theon work --loop --api --budget 100/month</code></pre></li>
 
 <h2 id="review">Review</h2>
 <p>Reviewers check other volunteers' transcriptions against the scan before they are merged. Reviewing is by invitation.</p>
+
+<h2 id="discuss">Ask a question or share an idea</h2>
+<p>Our <a href="{{ catalog.site.discussions }}">discussion board</a> on GitHub is the place for everything that isn't a request or a problem report. Ask for help with the worker in <a href="{{ catalog.site.discussions }}/categories/q-a">Q&amp;A</a>, suggest something new in <a href="{{ catalog.site.discussions }}/categories/ideas">Ideas</a>, or show us what you have made in <a href="{{ catalog.site.discussions }}/categories/show-and-tell">Show and tell</a>. Anyone can read it. To post, you need a free GitHub account.</p>
+
+<h2 id="license">Your contributions are free to reuse</h2>
+<p>By contributing to an edition, you agree to dedicate what you add to it (markup, notes, redrawn figures) to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. That lets anyone reuse the whole book, as each edition's colophon says.</p>
+
+<script>
+/* Old links to sections that have moved to their own pages. */
+(() => {
+  const setup = "{{ '/lend-your-ai/' | url }}";
+  const moved = { "#windows": setup, "#run": setup, "#api-credits": setup, "#safety": setup, "#process": "{{ '/how-it-works/' | url }}" };
+  const follow = () => { if (Object.hasOwn(moved, location.hash)) location.replace(moved[location.hash] + location.hash); };
+  follow();
+  addEventListener("hashchange", follow);
+})();
+</script>

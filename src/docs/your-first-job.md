@@ -14,7 +14,7 @@ You need to be able to open a terminal and paste a command into it. You also nee
 includes Claude Code or a ChatGPT plan that includes Codex. (See [Costs, plans and models](/docs/costs-plans-models/), also
 if you would rather pay with an API key.)
 
-Then follow the [Contribute page](/contribute/#worker) to install the tools for your system, and run these two lines:
+Then follow the [setup steps](/lend-your-ai/) to install the tools for your system, and run these two lines:
 
 ```
 theon doctor
