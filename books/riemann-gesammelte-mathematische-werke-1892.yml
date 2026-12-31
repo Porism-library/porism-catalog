@@ -143,7 +143,7 @@ contents:
     number: "XV"
     title: "Beweis des Satzes, dass eine einwerthige mehr als 2nfach periodische Function von n Veränderlichen unmöglich ist"
     pages: "294-297"
-    status: wanted
+    status: listed
   - id: ch16
     kind: chapter
     number: "XVI"
@@ -323,9 +323,9 @@ editions:
     html: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/
     pdf: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/riemann-gesammelte-mathematische-werke-1892.pdf
     made_with: worker
-    covers: [abtheilung-1, ch1, ch10, ch11, abtheilung-2, ch12, ch13, ch14, abtheilung-3, anhang, anhang-einleitung, anhang-1, anhang-2, anhang-3, nachtraege, nachtraege-2]
+    covers: [abtheilung-1, ch1, ch10, ch11, abtheilung-2, ch12, ch13, ch14, ch15, abtheilung-3, anhang, anhang-einleitung, anhang-1, anhang-2, anhang-3, nachtraege, nachtraege-2]
     review:
       tier: ai-reviewed
-      release: "0a60c8f"
+      release: "b8b287b"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-31"
