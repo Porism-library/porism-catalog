@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT, loadRaw, enrich, forSite, buildQueue, publicDomainCutoff, newestThatFit, bookcases, workKey, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
+import { ROOT, loadRaw, enrich, forSite, buildQueue, publicDomainCutoff, newestThatFit, bookcases, workKey, spineTitle, STATUS_LABEL, TIER_LABEL } from "../../scripts/lib.mjs";
 import { buildScoutJobs, loadBacklog } from "../../scripts/backlog.mjs";
 import { prioritize, readTargets, entriesPerSurvey, toFinish } from "../../scripts/priority.mjs";
 import { claimLimits } from "../../scripts/claims.mjs";
@@ -102,12 +102,12 @@ function spineOf(b) {
 }
 
 // In the Stacks a set is bound alike: the volumes of one work share a color and a height,
-// and each carries its number.  Titles on thin spines are cut shorter.
+// and each carries its number.
 function stacksSpine(b) {
   const s = spineOf(b), h = hash(workKey(b));
   const volume = b.periodical?.volume || b.title.match(/,\s*Volume\s+(\w+)$/i)?.[1] || "";
-  const label = b.type === "journal-volume" ? s.label : shorten(b.title.replace(/,\s*Volume\s+\w+$/i, ""), s.width < 3.1 ? 24 : 32);
-  return { ...s, label, volume, color: SPINES[h % SPINES.length], height: 86 + (h >> 4) % 14 };
+  const title = b.type === "journal-volume" ? b.periodical?.title || b.title.split(",")[0] : b.title.replace(/,\s*Volume\s+\w+$/i, "");
+  return { ...s, label: spineTitle(title, volume ? 15 : 17), volume, width: Math.max(3.2, s.width), color: SPINES[h % SPINES.length], height: 86 + (h >> 4) % 14 };
 }
 
 export default function () {

@@ -354,3 +354,22 @@ export function bookcases(volumes) {
   return BOOKCASES.map((c) => ({ ...c, volumes: volumes.filter((b) => bookcaseOf(b) === c.id).sort(order) }))
     .filter((c) => c.volumes.length);
 }
+// A title as a binder would stamp it: no leading article, on at most two lines of a spine,
+// cut at a word if it is longer.
+export function spineTitle(title, perLine = 17) {
+  const words = title.replace(/^(?:(?:an?|the|der|die|das|le|la|les)\s+|l')/i, "").split(/\s+/);
+  words[0] = words[0][0].toUpperCase() + words[0].slice(1);
+  const lines = [""];
+  let used = 0;
+  for (const w of words) {
+    const line = lines.at(-1) ? `${lines.at(-1)} ${w}` : w;
+    if (line.length <= perLine || !lines.at(-1)) lines[lines.length - 1] = line;
+    else if (lines.length < 2) lines.push(w);
+    else break;
+    used++;
+  }
+  if (used === words.length) return lines.join(" ");
+  const kept = words.slice(0, used);
+  while (kept.length > 1 && /^(of|the|and|et|la|de|der|den|die|und|to|on|in|im|zu|von|sur|by|for|an?)$/i.test(kept.at(-1))) kept.pop();
+  return `${kept.join(" ").replace(/[,;:.]$/, "")}…`;
+}

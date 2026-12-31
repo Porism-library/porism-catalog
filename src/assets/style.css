@@ -397,9 +397,10 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 }
 .shelves .spine { height: calc(var(--row) + var(--plank)); padding: 0.8rem 0 var(--plank); box-sizing: border-box; display: flex; align-items: flex-end; }
 .shelves .spine a { height: var(--h); box-sizing: border-box; }
+.shelves .spine-text { width: 100%; }
 .spine-foot { text-align: center; }
 .spine-vol { display: block; font-size: 1.05rem; font-weight: 700; }
-@media (max-width: 600px) { .bookcase { --row: 13rem; } }
+@media (max-width: 600px) { .bookcase { --row: 13rem; } .shelves .spine-text .spine-title { font-size: 0.6rem; } .shelves .spine { width: calc(var(--w) * 0.64); } }
 /* With scripts, the bookcases stand in a row seen from the end, each with its sign and a glimpse
    of its books, and the one chosen turns to face the reader below. */
 .stacks-signs .stacks-row { --deep: 1.9rem; list-style: none; margin: 0 0 1.5rem; padding: 1.8rem 0 0; font-size: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.6rem, 1fr)); gap: 1.2rem 0; border-radius: 10px; background: linear-gradient(to bottom, #3a2d24, #59442f); overflow: hidden; }
