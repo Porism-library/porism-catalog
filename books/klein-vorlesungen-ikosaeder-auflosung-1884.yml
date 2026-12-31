@@ -1,0 +1,24 @@
+id: klein-vorlesungen-ikosaeder-auflosung-1884
+type: book
+title: Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade
+authors:
+  - Felix Klein
+published:
+  year: 1884
+  place: Leipzig
+  publisher: B. G. Teubner
+language: de
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1884 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #3131; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: vorlesungenber00klei
+request:
+  issue: 3131
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []
