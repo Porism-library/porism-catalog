@@ -57,12 +57,16 @@ export function bookSite(site) {
   return (site.books_url || `https://${site.book_org.toLowerCase()}.github.io`).replace(/\/+$/, "");
 }
 
+// records: the volumes the site, the queue and the workflows work with.  A record marked
+// `hidden: true` is left out of it, so whatever reads `records` leaves the volume alone.  all: every
+// record, for what must know the hidden ones too: validation, and not proposing a volume again.
+export const splitHidden = (all) => ({ all, records: all.filter(({ data }) => !data?.hidden) });
+
 export function loadRaw() {
   const dir = path.join(ROOT, "books");
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".yml")).sort();
-  const records = files.map((f) => ({ file: `books/${f}`, data: readYaml(`books/${f}`) }));
   return {
-    records,
+    ...splitHidden(files.map((f) => ({ file: `books/${f}`, data: readYaml(`books/${f}`) }))),
     sources: readYaml("sources.yml"),
     curated: readYaml("curated.yml") || [],
     cited: readYaml("cited.yml") || [],

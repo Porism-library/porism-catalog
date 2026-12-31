@@ -16,7 +16,7 @@ What we do about something that looks wrong depends on where it went wrong.
 | --- | --- | --- |
 | In the printing | Veblen and Young's *Projective Geometry* prints "mutiplication" for "multiplication" | Correct it, and give the printed version in a note |
 | In the author's mathematics | A theorem is false as stated | Keep it, and say what is wrong in a note |
-| In this copy, or its scan | A folded corner hides the ends of four lines in Fisher's *Genetical Theory* | Recover what was printed, from another copy if need be |
+| In this copy, or its scan | A folded corner hides the ends of four lines | Recover what was printed, from another copy if need be |
 | In our transcription | We wrote < where the page has ≺ | Fix it |
 
 So the first step is always to look closely at the page image. Some apparent typos turn out to be ours: we recorded "tben" as a misprint in Hardy's *Orders of Infinity*, but the full-size photograph plainly says "then".
@@ -74,7 +74,7 @@ Library stamps, bookplates and readers' pencil marks belong to the copy, so we l
 
 We keep the author's spelling, grammar and notation, even where they are inconsistent or long out of fashion. *Principia Mathematica* keeps its dots.
 
-We also keep passages whose views we find wrong or offensive. (Several chapters of Fisher's *Genetical Theory* argue for eugenics.) Reproducing a book is not an endorsement of it.
+We also keep passages whose views we find wrong or offensive. Reproducing a book is not an endorsement of it.
 
 ## The look of the page
 

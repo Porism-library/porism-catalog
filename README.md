@@ -343,6 +343,11 @@ Enforced by `scripts/validate.mjs`, except the order and naming of authors:
 - A listed volume needs a rights checker's name (`rights.checked_by`). The listing pull request writes the
   checker's GitHub login and the `checked_on` date of the sign-off. A Wikidata
   id is recommended (it links the record to library metadata) but only warns when missing.
+- `hidden: true` takes a volume out of the site (its page, Browse, Search, the shelf, `catalog.json`), the queue, and
+  every workflow, whatever its `status`. The record stays, so scouts do not propose the volume again. Removing the line
+  brings it back. The book's own repository is not touched: if it has been made private, make it public before removing the
+  line, and the *Book repositories* workflow then turns its web edition back on. A review on its Internet Archive scan
+  has to be deleted by hand: `ia --config-file ~/.config/porism/ia.ini reviews --delete <item>`.
 - `people` gives the year each author, translator and editor died, with a source, for countries where copyright
   lasts for the author's life plus 70 years. `node scripts/life-plus-70.mjs` lists the volumes this affects, those
   with a year nobody could find, and those whose authors have not been looked up (the survey and the scouts do not
