@@ -114,7 +114,7 @@ contents:
     number: "XI"
     title: "Ueber das Verschwinden der Theta-Functionen"
     pages: "212-224"
-    status: wanted
+    status: listed
   - id: abtheilung-2
     kind: part
     title: "Zweite Abtheilung: Abhandlungen, die nach Riemann's Tode bereits herausgegeben sind"
@@ -323,9 +323,9 @@ editions:
     html: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/
     pdf: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/riemann-gesammelte-mathematische-werke-1892.pdf
     made_with: worker
-    covers: [abtheilung-1, ch1, ch10, abtheilung-2, abtheilung-3, anhang, anhang-einleitung, anhang-1, anhang-2, anhang-3, nachtraege, nachtraege-2]
+    covers: [abtheilung-1, ch1, ch10, ch11, abtheilung-2, abtheilung-3, anhang, anhang-einleitung, anhang-1, anhang-2, anhang-3, nachtraege, nachtraege-2]
     review:
       tier: ai-reviewed
-      release: "90fd4d2"
+      release: "ba653b5"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-31"
