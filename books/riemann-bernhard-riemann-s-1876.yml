@@ -1,0 +1,22 @@
+id: riemann-bernhard-riemann-s-1876
+type: book
+title: "Bernhard Riemann's gesammelte mathematische Werke und wissenschaftlicher Nachlass"
+subtitle: Herausgegeben unter Mitwirkung von R. Dedekind von H. Weber
+authors: [Bernhard Riemann]
+published: {year: 1876, place: Leipzig, publisher: B. G. Teubner}
+language: de
+subjects: ["30", "14", "01"]
+identifiers: {oclc: '20726419'}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1876 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.30.1751+g91c4143, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: bernardrgesamm00riemrich
+    sha256: 8e9101eccf6d6b1e0b15f8d6541808c7ea9ab7ba2726a245bd08b7833417b888
+    pages: 552
+    note: University of California Libraries copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

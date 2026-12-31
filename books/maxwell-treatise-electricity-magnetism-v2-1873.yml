@@ -1,0 +1,23 @@
+id: maxwell-treatise-electricity-magnetism-v2-1873
+type: book
+title: "A treatise on electricity and magnetism"
+subtitle: Vol. II
+authors: [James Clerk Maxwell]
+series: Clarendon Press Series
+published: {year: 1873, place: Oxford, publisher: Clarendon Press}
+language: en
+subjects: ["78"]
+identifiers: {oclc: '10717162'}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1873 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.30.1751+g91c4143, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: electricandmag02maxwrich
+    sha256: fc77e017db809149d22ae9dee9ca13375bc11f59c1d287d45cd91fdfdcfccb7a
+    pages: 498
+    note: University of California Libraries copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
