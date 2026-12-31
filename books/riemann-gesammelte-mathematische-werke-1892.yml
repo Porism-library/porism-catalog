@@ -254,7 +254,7 @@ contents:
     kind: chapter
     title: "Fragmente philosophischen Inhalts"
     pages: "507-508"
-    status: wanted
+    status: listed
   - id: anhang-1
     kind: chapter
     number: "I"
@@ -323,9 +323,9 @@ editions:
     html: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/
     pdf: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/riemann-gesammelte-mathematische-werke-1892.pdf
     made_with: worker
-    covers: [abtheilung-1, ch1, abtheilung-2, abtheilung-3, anhang, anhang-1, anhang-2, anhang-3, nachtraege]
+    covers: [abtheilung-1, ch1, abtheilung-2, abtheilung-3, anhang, anhang-einleitung, anhang-1, anhang-2, anhang-3, nachtraege]
     review:
       tier: ai-reviewed
-      release: "63a0838"
+      release: "721cfe2"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-31"
