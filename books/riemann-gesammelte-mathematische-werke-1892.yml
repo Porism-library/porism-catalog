@@ -238,7 +238,7 @@ contents:
     number: "XXX"
     title: "Convergenz der p-fach unendlichen Theta-Reihe"
     pages: "483-486"
-    status: wanted
+    status: listed
   - id: ch31
     kind: chapter
     number: "XXXI"
@@ -323,9 +323,9 @@ editions:
     html: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/
     pdf: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/riemann-gesammelte-mathematische-werke-1892.pdf
     made_with: worker
-    covers: [abtheilung-1, ch1, ch2, ch3, ch10, ch11, abtheilung-2, ch12, ch13, ch14, ch15, ch16, ch17, ch18, abtheilung-3, ch19, ch20, ch21, ch22, ch23, ch24, ch25, ch26, ch27, ch28, ch29, anhang, anhang-einleitung, anhang-1, anhang-2, anhang-3, nachtraege, nachtraege-2]
+    covers: [abtheilung-1, ch1, ch2, ch3, ch10, ch11, abtheilung-2, ch12, ch13, ch14, ch15, ch16, ch17, ch18, abtheilung-3, ch19, ch20, ch21, ch22, ch23, ch24, ch25, ch26, ch27, ch28, ch29, ch30, anhang, anhang-einleitung, anhang-1, anhang-2, anhang-3, nachtraege, nachtraege-2]
     review:
       tier: ai-reviewed
-      release: "e899f2b"
+      release: "127ac25"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-31"
