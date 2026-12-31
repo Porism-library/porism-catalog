@@ -260,7 +260,7 @@ contents:
     number: "I"
     title: "Zur Psychologie und Metaphysik"
     pages: "509-520"
-    status: wanted
+    status: listed
   - id: anhang-2
     kind: chapter
     number: "II"
@@ -323,9 +323,9 @@ editions:
     html: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/
     pdf: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/riemann-gesammelte-mathematische-werke-1892.pdf
     made_with: worker
-    covers: [abtheilung-1, ch1, abtheilung-2, abtheilung-3, anhang, nachtraege]
+    covers: [abtheilung-1, ch1, abtheilung-2, abtheilung-3, anhang, anhang-1, nachtraege]
     review:
       tier: ai-reviewed
-      release: "4ae4ff1"
+      release: "b3e12f5"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-31"
