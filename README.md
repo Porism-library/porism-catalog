@@ -61,7 +61,7 @@ not the files.
 
 ## What the site publishes
 
-- A page per volume, a browse table, the wanted list, and in-browser search with filters
+- A page per volume, a browse table, the Stacks (every listed volume on bookcases, by subject), the wanted list, and in-browser search with filters
   ([Pagefind](https://pagefind.app)).
 - `queue.json`: the open jobs for workers, with each job's issue number and current claim.
 - `catalog.json` and `catalog.csv`: every record, CC0.
