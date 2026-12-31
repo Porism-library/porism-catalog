@@ -555,7 +555,7 @@ contents:
     kind: chapter
     title: "Advertisement"
     pages: "463-465"
-    status: wanted
+    status: listed
   - id: add-ch1
     kind: chapter
     number: "I"
@@ -591,7 +591,7 @@ contents:
     number: "VI"
     title: "Of Double and Triple Equalities"
     pages: "547-549"
-    status: wanted
+    status: listed
   - id: add-ch7
     kind: chapter
     number: "VII"
@@ -615,9 +615,9 @@ editions:
     html: https://porism-library.org/euler-elements-algebra-1822/
     pdf: https://porism-library.org/euler-elements-algebra-1822/euler-elements-algebra-1822.pdf
     made_with: worker
-    covers: [advertisement-bernoulli, part-1, s1-ch1, part-2, additions, add-ch3, add-ch4]
+    covers: [advertisement-bernoulli, part-1, s1-ch1, part-2, additions, additions-advertisement, add-ch3, add-ch4, add-ch6]
     review:
       tier: ai-reviewed
-      release: "72e5489"
+      release: "a8e7ba1"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-30"
+      date: "2026-12-31"
