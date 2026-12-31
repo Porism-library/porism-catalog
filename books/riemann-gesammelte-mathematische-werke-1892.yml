@@ -13,7 +13,9 @@ language: de
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
-  evidence: 'Published 1892 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1624; to be confirmed by a person.'
+  evidence: 'Published 1892 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #1624; confirmed by the rights checker named here.'
+  checked_by: [znorwood2]
+  checked_on: "2026-12-28"
 people:
   - {name: "Bernhard Riemann", died: 1866, source: "https://www.wikidata.org/wiki/Q42299"}
   - {name: "Heinrich Martin Weber", role: editor, died: 1913, source: "https://www.wikidata.org/wiki/Q77512"}
@@ -29,7 +31,8 @@ scans:
 request:
   issue: 1624
 survey: {done: true, issue: 2438}
-status: scan-ready
+status: listed
+listed_on: "2026-12-31"
 contents:
   - id: vorrede-1
     kind: front-matter
@@ -45,13 +48,13 @@ contents:
     kind: part
     title: "Erste Abtheilung: Abhandlungen, die von Riemann selbst veröffentlicht sind"
     pages: "1-2"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "I"
     title: "Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse"
     pages: "3-48"
-    status: wanted
+    status: listed
   - id: ch2
     kind: chapter
     number: "II"
@@ -116,7 +119,7 @@ contents:
     kind: part
     title: "Zweite Abtheilung: Abhandlungen, die nach Riemann's Tode bereits herausgegeben sind"
     pages: "225-226"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "XII"
@@ -163,7 +166,7 @@ contents:
     kind: part
     title: "Dritte Abtheilung: Nachlass"
     pages: "351-352"
-    status: wanted
+    status: listed
   - id: ch19
     kind: chapter
     number: "XIX"
@@ -246,7 +249,7 @@ contents:
     kind: part
     title: "Anhang: Fragmente philosophischen Inhalts"
     pages: "505-506"
-    status: wanted
+    status: listed
   - id: anhang-einleitung
     kind: chapter
     title: "Fragmente philosophischen Inhalts"
@@ -279,7 +282,7 @@ contents:
     kind: part
     title: "Nachträge"
     pages: "I-II"
-    status: wanted
+    status: listed
   - id: nachtraege-vorrede
     kind: chapter
     title: "Vorrede"
@@ -315,4 +318,14 @@ contents:
     title: "Berichte"
     pages: "109-116"
     status: wanted
-editions: []
+editions:
+  - repo: https://github.com/porism-library/riemann-gesammelte-mathematische-werke-1892
+    html: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/
+    pdf: https://porism-library.org/riemann-gesammelte-mathematische-werke-1892/riemann-gesammelte-mathematische-werke-1892.pdf
+    made_with: worker
+    covers: [abtheilung-1, ch1, abtheilung-2, abtheilung-3, anhang, nachtraege]
+    review:
+      tier: ai-reviewed
+      release: "4ae4ff1"
+      ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
+      date: "2026-12-31"
