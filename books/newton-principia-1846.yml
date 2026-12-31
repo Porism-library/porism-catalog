@@ -222,7 +222,7 @@ contents:
     kind: chapter
     title: "Introduction to Book III"
     pages: "383"
-    status: wanted
+    status: listed
   - id: ch27
     kind: chapter
     title: "Rules of reasoning in philosophy"
@@ -278,9 +278,9 @@ editions:
     html: https://porism-library.org/newton-principia-1846/
     pdf: https://porism-library.org/newton-principia-1846/newton-principia-1846.pdf
     made_with: worker
-    covers: [part-1, ch1, part-2, part-3, part-4]
+    covers: [part-1, ch1, part-2, part-3, ch26, part-4]
     review:
       tier: ai-reviewed
-      release: "d7f0679"
+      release: "4a4034b"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2026-12-31"
