@@ -33,12 +33,12 @@ contents:
     kind: front-matter
     title: "Widmung"
     pages: "[v]"
-    status: wanted
+    status: listed
   - id: preface
     kind: front-matter
     title: "Vorwort"
     pages: "1-3"
-    status: wanted
+    status: listed
   - id: ch1
     kind: chapter
     number: "1"
@@ -50,45 +50,45 @@ contents:
     number: "2"
     title: "Vergleichung der rationalen Zahlen mit den Puncten einer geraden Linie"
     pages: "7-9"
-    status: wanted
+    status: listed
   - id: ch3
     kind: chapter
     number: "3"
     title: "Stetigkeit der geraden Linie"
     pages: "9-12"
-    status: wanted
+    status: listed
   - id: ch4
     kind: chapter
     number: "4"
     title: "Schöpfung der irrationalen Zahlen"
     pages: "12-17"
-    status: wanted
+    status: listed
   - id: ch5
     kind: chapter
     number: "5"
     title: "Stetigkeit des Gebietes der reellen Zahlen"
     pages: "17-19"
-    status: wanted
+    status: listed
   - id: ch6
     kind: chapter
     number: "6"
     title: "Rechnungen mit reellen Zahlen"
     pages: "19-22"
-    status: wanted
+    status: listed
   - id: ch7
     kind: chapter
     number: "7"
     title: "Infinitesimal-Analysis"
     pages: "22-24"
-    status: wanted
+    status: listed
 editions:
   - repo: https://github.com/porism-library/dedekind-stetigkeit-1892
     html: https://porism-library.org/dedekind-stetigkeit-1892/
     pdf: https://porism-library.org/dedekind-stetigkeit-1892/dedekind-stetigkeit-1892.pdf
     made_with: worker
-    covers: [ch1]
+    covers: [dedication, preface, ch1, ch2, ch3, ch4, ch5, ch6, ch7]
     review:
       tier: ai-reviewed
-      release: "83ed84e"
+      release: "b30084d"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-30"
+      date: "2026-12-31"
