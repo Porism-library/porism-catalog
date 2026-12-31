@@ -159,6 +159,7 @@
       }
     },
     "status": { "$ref": "#/definitions/status" },
+    "hidden": { "description": "true: the record is kept, but the volume is shown nowhere on the site and gets no jobs, and scouts do not propose it again. Remove the line to bring it back.", "enum": [true] },
     "listed_on": { "description": "The day the volume was first listed. The landing page's shelf shows the newest ones.", "type": "string", "format": "date" },
     "contents": {
       "type": "array",

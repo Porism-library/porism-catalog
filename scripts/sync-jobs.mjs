@@ -85,7 +85,7 @@ const entryFiles = !dryRun && process.env.BOOK_TOKEN
 const transcribed = Object.fromEntries(raw.records.filter(({ data }) => entryFiles[data.id])
   .map(({ data }) => [data.id, newlyListable(data, entryFiles[data.id])]));
 
-const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figureStates(), transcribed }), ...buildScoutJobs(loadBacklog(), raw.records.map((r) => r.data), { cited: raw.cited, often: raw.often })];
+const queue = [...buildQueue(books, { bookOrg: raw.site?.book_org, figures: figureStates(), transcribed }), ...buildScoutJobs(loadBacklog(), raw.all.map((r) => r.data), { cited: raw.cited, often: raw.often })];
 const r = dryRun ? null : repoFromEnv();
 
 const issues = dryRun ? [] : await ghAll(`/repos/${r.owner}/${r.repo}/issues?state=open&labels=job`);

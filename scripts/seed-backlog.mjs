@@ -45,7 +45,7 @@ async function search(what, page, rows) {
 
 const first = (v) => (Array.isArray(v) ? v[0] : v) ?? "";
 const raw = loadRaw();
-const known = knownScans(raw.records.map((r) => r.data));
+const known = knownScans(raw.all.map((r) => r.data));
 const backlog = loadBacklog();
 const rows = new Map(backlog.map((b) => [b.ia_id, b]));
 

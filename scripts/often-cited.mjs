@@ -120,7 +120,7 @@ async function search(work) {
 }
 
 async function main() {
-  const { records } = loadRaw();
+  const { all } = loadRaw();
   const cutoff = publicDomainCutoff();
   const rows = mergeOften(loadOftenCited(), oftenCited(readCsv(CITATIONS_FILE)));
   const backlog = loadBacklog();
@@ -128,7 +128,7 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   let left = process.argv.includes("--no-search") ? 0 : SEARCHES;
   // A scan the scouts turned back, or found to be in the catalog already, is no use again.
-  const taken = new Set([...backlog.filter((b) => b.status !== "new").map((b) => b.ia_id), ...knownScans(records.map((r) => r.data)), ...rows.map((r) => r.scan).filter(Boolean)]);
+  const taken = new Set([...backlog.filter((b) => b.status !== "new").map((b) => b.ia_id), ...knownScans(all.map((r) => r.data)), ...rows.map((r) => r.scan).filter(Boolean)]);
   for (const w of rows) {
     if (w.scan && inBacklog.get(w.scan)?.status === "rejected") Object.assign(w, { scan: "", looked: "" });
     if (w.scan || !left || (w.looked && Date.parse(today) - Date.parse(w.looked) < LOOK_AGAIN_DAYS * 864e5)) continue;

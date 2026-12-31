@@ -24,7 +24,7 @@ const err = (file, msg) => errors.push(`${file}: ${msg}`);
 const warn = (file, msg) => warnings.push(`${file}: ${msg}`);
 const ids = new Set();
 
-for (const { file, data: r } of raw.records) {
+for (const { file, data: r } of raw.all) {
   if (!check(r)) {
     for (const e of check.errors) err(file, `${e.instancePath || "(record)"} ${e.message}`);
     continue;
@@ -103,13 +103,13 @@ for (const { file, data: r } of raw.records) {
 errors.push(...checkPosts(), ...checkDocs());
 
 const backlog = loadBacklog();
-errors.push(...validateBacklog(backlog, raw.records.map((r) => r.data)));
+errors.push(...validateBacklog(backlog, raw.all.map((r) => r.data)));
 
 errors.push(...readTargets(raw.priority).errors);
-const curated = checkCurated(raw.curated, raw.records.map((r) => r.data));
+const curated = checkCurated(raw.curated, raw.all.map((r) => r.data));
 errors.push(...curated.errors);
 warnings.push(...curated.warnings);
-errors.push(...validateCited(raw.cited, backlog, raw.records.map((r) => r.data), ids, publicDomainCutoff()));
+errors.push(...validateCited(raw.cited, backlog, raw.all.map((r) => r.data), ids, publicDomainCutoff()));
 for (const [key, s] of Object.entries(raw.sources)) {
   if (!["auto", "manual"].includes(s.fetch)) errors.push(`sources.yml: ${key} needs fetch: auto or manual`);
   if (!s.item_url?.includes("{id}")) errors.push(`sources.yml: ${key} item_url needs {id}`);
@@ -117,5 +117,5 @@ for (const [key, s] of Object.entries(raw.sources)) {
 
 for (const w of warnings) console.warn(`warning  ${w}`);
 for (const e of errors) console.error(`error    ${e}`);
-console.log(`${raw.records.length} records, ${backlog.length} backlog items, ${errors.length} errors, ${warnings.length} warnings`);
+console.log(`${raw.all.length} records, ${backlog.length} backlog items, ${errors.length} errors, ${warnings.length} warnings`);
 process.exit(errors.length ? 1 : 0);

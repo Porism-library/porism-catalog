@@ -391,8 +391,10 @@ def compare_pdf(out: Path, book: str) -> dict:
 # ---------------------------------------------------------------- every book
 
 def every_book() -> list:
-    """The books that have a repository: the surveyed ones."""
-    return sorted(p.stem for p in (ROOT / "surveys").glob("*.yml") if (ROOT / "books" / p.name).exists())
+    """The books that have a repository: the surveyed ones, without those marked `hidden: true`."""
+    def shown(record: Path) -> bool:
+        return record.exists() and not re.search(r"^hidden: *true\b", record.read_text(encoding="utf-8"), re.M)
+    return sorted(p.stem for p in (ROOT / "surveys").glob("*.yml") if shown(ROOT / "books" / p.name))
 
 
 def complaints(r: dict) -> list:
