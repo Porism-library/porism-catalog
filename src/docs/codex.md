@@ -5,7 +5,7 @@ order: 5
 ---
 
 The worker uses Claude Code unless you say otherwise. If you have a ChatGPT plan, it can use OpenAI's Codex instead. Set up
-the worker as the [Contribute page](/contribute/#worker) says, but install Codex in place of Claude Code.
+the worker as the [setup page](/lend-your-ai/) says, but install Codex in place of Claude Code.
 
 ## Set it up
 
@@ -41,4 +41,4 @@ theon work --loop
   page](/docs/costs-plans-models/#what-a-chapter-costs-with-claude) are for Claude only.
 - **It never switches models on you.** If OpenAI answers with a different model from the one you named, the worker stops.
 - **Codex can read more of your computer.** It cannot change files outside the job's folder or use the network, but it can
-  read files elsewhere. If that worries you, read [What the AI can do on your computer](/contribute/#safety) first.
+  read files elsewhere. If that worries you, read [What the AI can do on your computer](/lend-your-ai/#safety) first.

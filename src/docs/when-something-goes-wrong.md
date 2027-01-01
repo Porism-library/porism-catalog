@@ -15,7 +15,7 @@ queue.
 - **`setup FAILED: the skill's Python environment is not there`**. On Ubuntu and Debian, some packages are missing. Run
   `sudo apt install python3-venv python3-dev libcairo2-dev pkg-config`, then `theon setup` again.
 - **The worker refuses to run on Windows.** It runs only inside Ubuntu (WSL2). Follow the
-  [Windows steps](/contribute/#windows), and type every command in the Ubuntu window.
+  [Windows steps](/lend-your-ai/#windows), and type every command in the Ubuntu window.
 - **`theon doctor` finds a Windows copy of a program.** Ubuntu needs its own copy, even if Windows already has one. Install
   it again from the Ubuntu window.
 - **The sandbox does not start on Ubuntu 24.04 or later.** (This does not affect WSL2.) Ubuntu's own security settings can

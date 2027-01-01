@@ -4,7 +4,7 @@ summary: Each program that the worker needs, who makes it, and what the worker u
 order: 4
 ---
 
-The [Contribute page](/contribute/#worker) asks you to install a dozen programs with one command, and it is reasonable to
+The [setup page](/lend-your-ai/) asks you to install a dozen programs with one command, and it is reasonable to
 ask what they are. All of them cost nothing to install. Most are ordinary tools that you can use for other things, and you can remove any
 of them later in the way you installed it.
 
@@ -27,4 +27,4 @@ of them later in the way you installed it.
 </tbody>
 </table></div>
 
-What your AI may and may not do on your computer is on the [Contribute page](/contribute/#safety).
+What your AI may and may not do on your computer is on the [setup page](/lend-your-ai/#safety).
