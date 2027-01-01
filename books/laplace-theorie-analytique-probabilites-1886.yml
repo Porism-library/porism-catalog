@@ -1,0 +1,23 @@
+id: laplace-theorie-analytique-probabilites-1886
+type: book
+title: "Théorie analytique des probabilités"
+edition: Troisième édition, revue et augmentée par l'auteur
+authors: [Pierre-Simon Laplace]
+series: Œuvres complètes de Laplace, Tome septième
+published: {year: 1886, place: Paris, publisher: Gauthier-Villars}
+language: fr
+subjects: ["60", "01"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1886 in the scan (date printed on PDF p. 9; title page on PDF p. 13, its back on PDF p. 14); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.30.1751+g91c4143, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: theorieanaldepro00laplrich
+    sha256: 200a79ad0f9a0abf0823b7daab7cc5a11d1ce8326f33ccfc0d5dbded5c9d29a7
+    pages: 846
+    note: University of California Libraries copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []

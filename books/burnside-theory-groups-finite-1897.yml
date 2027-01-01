@@ -1,0 +1,21 @@
+id: burnside-theory-groups-finite-1897
+type: book
+title: "Theory of groups of finite order"
+authors: [W. Burnside]
+published: {year: 1897, place: Cambridge, publisher: Cambridge University Press}
+language: en
+subjects: ["20"]
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: Dated 1897 in the scan (date printed on PDF p. 9; title page on PDF p. 9, its back on PDF p. 10); no later printing, edition, translation or copyright date seen. Proposed by a scout (porism-worker 2026.12.30.1751+g91c4143, Claude Code 2.1.332 (claude-opus-5-5)); to be confirmed by a person.
+scans:
+  - provider: internet-archive
+    provider_id: cu31924086163726
+    sha256: c000274e65a6a2f2ae01168f463cab7bb56943583e8fa762327a90f84ac73ce0
+    pages: 418
+    note: Cornell University Library copy.
+survey: {done: false}
+status: scan-ready
+contents: []
+editions: []
