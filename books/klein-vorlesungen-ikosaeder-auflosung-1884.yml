@@ -8,6 +8,7 @@ published:
   place: Leipzig
   publisher: B. G. Teubner
 language: de
+subjects: ["12", "20"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age

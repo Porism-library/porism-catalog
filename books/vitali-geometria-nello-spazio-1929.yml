@@ -8,6 +8,7 @@ published:
   place: Bologna
   publisher: Nicola Zanichelli
 language: it
+subjects: ["53", "46"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age
