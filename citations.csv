@@ -4923,7 +4923,7 @@ euclid-thirteen-books-elements-v1-1908,book-1-notes,234,book,archimedes,Quadratu
 euclid-thirteen-books-elements-v1-1908,book-1-notes,234,book,,Elements,,,,,Elements,,,not in the catalog
 euclid-thirteen-books-elements-v1-1908,book-1-notes,235,book,killing,Einführung in die Grundlagen der Geometrie,,,,,Einführung in die Grundlagen der Geometrie,,,not in the catalog
 euclid-thirteen-books-elements-v1-1908,book-1-notes,235,book,,Questioni riguardanti la geometria elementare,,,,art 4,"Questioni riguardanti la geometria elementare, Article 4",,,not in the catalog
-euclid-thirteen-books-elements-v1-1908,book-1-notes,236,book,dedekind,Stetigkeit und irrationale Zahlen,,,1872,,"Stetigkeit und irrationale Zahlen, 1872",dedekind-stetigkeit-1892,,"in the catalog, not transcribed yet"
+euclid-thirteen-books-elements-v1-1908,book-1-notes,236,book,dedekind,Stetigkeit und irrationale Zahlen,,,1872,,"Stetigkeit und irrationale Zahlen, 1872",dedekind-stetigkeit-1892,,linked
 euclid-thirteen-books-elements-v1-1908,book-1-propositions,246,book,,Conics,,,,,Conics,,,not in the catalog
 euclid-thirteen-books-elements-v1-1908,book-1-propositions,246,book,conics,De sectione rationis,,,,,De sectione rationis,,,not in the catalog
 euclid-thirteen-books-elements-v1-1908,book-1-propositions,246,book,morgan,Supplementary Remarks on the first six Books of Euclid's Elements,,,,,Supplementary Remarks on the first six Books of Euclid's Elements,,,not in the catalog
@@ -5034,10 +5034,10 @@ euclid-thirteen-books-elements-v1-1908,book-2-propositions,385,book,euclid,Data,
 euclid-thirteen-books-elements-v1-1908,book-2-propositions,386,book,hippocrates,Quadrature of lunes,,,,,Quadrature of lunes,,,not in the catalog
 euclid-thirteen-books-elements-v1-1908,book-2-propositions,386,book,simplicius,Comment. in Aristot. Phys,,,,p. 61,Comment. in Aristot. Phys. pp. 61,,,not in the catalog
 euclid-thirteen-books-elements-v1-1908,book-2-propositions,387,book,eudemus,History of Geometry,,,,,History of Geometry,,,not in the catalog
-euclid-thirteen-books-elements-v1-1908,book-2-propositions,387,book,zeuthen,Die Lehre von den Kegelschnitten im Altertum,,,,p. 270,"Die Lehre von den Kegelschnitten im Altertum, pp. 270",zeuthen-lehre-von-den-1886,ch12,its place is not on the site yet
+euclid-thirteen-books-elements-v1-1908,book-2-propositions,387,book,zeuthen,Die Lehre von den Kegelschnitten im Altertum,,,,p. 270,"Die Lehre von den Kegelschnitten im Altertum, pp. 270",zeuthen-lehre-von-den-1886,ch12,linked
 euclid-thirteen-books-elements-v1-1908,book-2-propositions,388,book,vii,Conics,,,,,Conics,,,not in the catalog
 euclid-thirteen-books-elements-v1-1908,book-2-propositions,391,book,euclid,Data,,,,,Data,,,not in the catalog
-euclid-thirteen-books-elements-v1-1908,book-2-propositions,398,book,zeuthen,Die Lehre von den Kegelschnitten im Altertum,,,1886,p. 27,"Die Lehre von den Kegelschnitten im Altertum, 1886, pp. 27",zeuthen-lehre-von-den-1886,ch1,its place is not on the site yet
+euclid-thirteen-books-elements-v1-1908,book-2-propositions,398,book,zeuthen,Die Lehre von den Kegelschnitten im Altertum,,,1886,p. 27,"Die Lehre von den Kegelschnitten im Altertum, 1886, pp. 27",zeuthen-lehre-von-den-1886,ch1,linked
 euclid-thirteen-books-elements-v1-1908,book-2-propositions,399,book,plato,Republic,,,,,Republic,,,not in the catalog
 euclid-thirteen-books-elements-v1-1908,book-2-propositions,399,book,kroll,Procli Diadochi in Platonis rempublicam commentarii,,,,,Procli Diadochi in Platonis rempublicam commentarii,,,not in the catalog
 euclid-thirteen-books-elements-v1-1908,book-2-propositions,400,book,hultsch,Bibliotheca Mathematica,,,,,Bibliotheca Mathematica,,,not in the catalog
@@ -5794,6 +5794,13 @@ euclid-thirteen-books-elements-v1-1908,preface,v,book,,Elements,,,,,Elements,,,n
 euclid-thirteen-books-elements-v1-1908,preface,viii,book,bodleian,Elements,,,,,Elements,,,not in the catalog
 euler-elements-algebra-1822,add-ch3,533,book,recreations,Problemes plaisans et delectables,,,,,Problemes plaisans et delectables,,,not in the catalog
 euler-elements-algebra-1822,add-ch4,536,book,academy,Nouvelle Methode pour resoudre les Problemes indeterminés,,,,,Nouvelle Methode pour resoudre les Problemes indeterminés,,,not in the catalog
+euler-elements-algebra-1822,additions-advertisement,463,book,additions,Commentary on Diophantus,,,,,Commentary on Diophantus,,,not in the catalog
+euler-elements-algebra-1822,additions-advertisement,463,book,treatise,Remarks,,,,,Remarks,,,not in the catalog
+euler-elements-algebra-1822,additions-advertisement,463,book,euler,Petersburg Commentaries,,,,,Petersburg Commentaries,,,not in the catalog
+euler-elements-algebra-1822,additions-advertisement,463,book,,Remarks,,,,,Remarks,,,not in the catalog
+euler-elements-algebra-1822,additions-advertisement,463,book,letters,Opera Mathematica,,,,,Opera Mathematica,,,not in the catalog
+euler-elements-algebra-1822,additions-advertisement,463,book,there,Memoirs of the Academy of Berlin,,,,,Memoirs of the Academy of Berlin,,,not in the catalog
+euler-elements-algebra-1822,additions-advertisement,464,book,,Commentaries of Petersburg,,,,,Commentaries of Petersburg,,,not in the catalog
 euler-elements-algebra-1822,s1-ch1,2,book,bezout,Algebra,,,,,Algebra,,,not in the catalog
 fourier-theorie-analytique-chaleur-1822,ch3,239,book,cette,introd. ad analysin. infinit,,,,,introd. ad analysin. infinit.,,,not in the catalog
 fourier-theorie-analytique-chaleur-1822,ch9,454,book,laplace,Mémoires de l'école polytechnique,,,,,Mémoires de l'école polytechnique,,,not in the catalog
@@ -6513,7 +6520,7 @@ hausdorff-grundzuge-mengenlehre-1914,appendix,454,book,mannigfaltigkeitslehre,Ja
 hausdorff-grundzuge-mengenlehre-1914,appendix,454,journal,,Journal für die reine und angewandte Mathematik,,84,1877,,Journ. f. Math. 84 (1877),,,not in the catalog
 hausdorff-grundzuge-mengenlehre-1914,appendix,454,book,ordnungstypen,Berichte der Sächs. Ges. d. Wiss,,,,,Berichte der Sächs. Ges. d. Wiss.,,,not in the catalog
 hausdorff-grundzuge-mengenlehre-1914,appendix,454,journal,,Mathematische Annalen,,65,1908,,Math. Ann. 65 (1908),mathematische-annalen-1908-v65,,"in the catalog, not transcribed yet"
-hausdorff-grundzuge-mengenlehre-1914,appendix,455,book,dedekind,Stetigkeit und irrationale Zahlen,,,,,Stetigkeit und irrationale Zahlen,dedekind-stetigkeit-1892,,"in the catalog, not transcribed yet"
+hausdorff-grundzuge-mengenlehre-1914,appendix,455,book,dedekind,Stetigkeit und irrationale Zahlen,,,,,Stetigkeit und irrationale Zahlen,dedekind-stetigkeit-1892,,linked
 hausdorff-grundzuge-mengenlehre-1914,appendix,455,book,dissertation,Untersuchungen aus der Mengenlehre,,,,,Untersuchungen aus der Mengenlehre,,,not in the catalog
 hausdorff-grundzuge-mengenlehre-1914,appendix,455,book,zahlen,Verh. d. Heidelberger Kongr,,,,,Verh. d. Heidelberger Kongr.,,,not in the catalog
 hausdorff-grundzuge-mengenlehre-1914,appendix,455,book,hessenberg,Grundbegriffe der Mengenlehre,,,,,Grundbegriffe der Mengenlehre,,,not in the catalog
@@ -9808,7 +9815,7 @@ riemann-gesammelte-mathematische-werke-1892,ch12,238,book,schumacher,Astronomisc
 riemann-gesammelte-mathematische-werke-1892,ch12,263,book,kreistheilung,Disquis. ar,,,,p. 636,Disquis. ar. pag. 636,,,not in the catalog
 riemann-gesammelte-mathematische-werke-1892,ch12,263,book,disquis,Gauss Werke,,1,,p. 442,Gauss Werke Bd. I. pag. 442,,,not in the catalog
 riemann-gesammelte-mathematische-werke-1892,ch12,266,book,biermann,Theorie der analytischen Functionen,,,,,Theorie der analytischen Functionen,,,not in the catalog
-riemann-gesammelte-mathematische-werke-1892,ch12,266,book,irrationalzahlen,Stetigkeit und irrationale Zahlen,,,,,Stetigkeit und irrationale Zahlen,dedekind-stetigkeit-1892,,"in the catalog, not transcribed yet"
+riemann-gesammelte-mathematische-werke-1892,ch12,266,book,irrationalzahlen,Stetigkeit und irrationale Zahlen,,,,,Stetigkeit und irrationale Zahlen,dedekind-stetigkeit-1892,,linked
 riemann-gesammelte-mathematische-werke-1892,ch12,269,book,reihen,Accademia dei Lincei,,,1880,,Accademia dei Lincei 1880),,,not in the catalog
 riemann-gesammelte-mathematische-werke-1892,ch12,269,journal,,Journal für die reine und angewandte Mathematik,,72,,p. 141,"Crelle's Journal Bd. 72, S. 141",,,not in the catalog
 riemann-gesammelte-mathematische-werke-1892,ch13,272,book,bande,Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen,,,,,Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen,,,not in the catalog
@@ -9838,6 +9845,143 @@ riemann-gesammelte-mathematische-werke-1892,ch20,378,book,kohlrausch,Pogg. Ann,,
 riemann-gesammelte-mathematische-werke-1892,ch22,405,journal,,Journal für die reine und angewandte Mathematik,,70,,p. 71,"Crelle's Journal Bd. 70, 71",,,not in the catalog
 riemann-gesammelte-mathematische-werke-1892,ch22,405,book,gegenstande,Schlömilch's Zeitschrift,,20,,,Schlömilch's Zeitschrift Bd. 20,,,not in the catalog
 riemann-gesammelte-mathematische-werke-1892,ch22,413,book,,Disquisitiones generales circa superficies curvas,,,,art 19,Disquisitiones generales circa superficies curvas art. 19,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch24,436,book,,Comm. Gott. rec,,2,,,Comm. Gott. rec. Vol. II,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch24,436,book,gott,Gauss' Werke,,3,,p. 131,Gauss' Werke Bd. III. S. 131,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch27,445,book,schwarz,Bestimmung einer speciellen Minimalfläche,,,,,Bestimmung einer speciellen Minimalfläche,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch28,455,book,jacobi,Fundamenta nova theoriae functionum ellipticarum,,,,,Fundamenta nova theoriae functionum ellipticarum,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch28,467,book,nun,Fundam. nova,,,,,Fundam. nova,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch28,467,book,hand,Fund. nova,,,,,Fund. nova,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch28,468,journal,,Journal de mathématiques pures et appliquées,2,3,1858,,"Liouville's Journal, Serie II. T. III. 1858",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch28,473,book,jacobi,Fund. nova,,,,,Fund. nova,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch28,474,book,dirichlet,Vorlesungen über Zahlentheorie,,,,,Vorlesungen über Zahlentheorie,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch28,476,book,art,Disqu. Arithm,,,,,Disqu. Arithm.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch29,482,journal,,Annali di matematica pura ed applicata,2,4,1871,,"Annali di Matematica ser. 2, vol. IV, 1871",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch3,56,book,versuchen,Poggendorff's Annalen,,71,,p. 71,"Poggendorff's Annalen Bd. 71, S. 71",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch3,62,book,abhandlung,Poggendorff's Annalen,,95,,p. 22,"Poggendorff's Annalen Bd. 95, p. 22",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch3,62,book,polarisation,Compt. rend,,,,,Compt. rend.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch3,62,book,compt,Journal de Physique,,,,,Journal de Physique,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch3,62,book,zeitschrift,L'Electricien,,,,,L'Electricien,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch3,63,book,platten,Nachrichten der Göttinger Gesellschaft der Wissenschaften,,,1889,,Nachrichten der Göttinger Gesellschaft der Wissenschaften 1889,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch3,64,book,gauss,Disq. circa ser. inf,,,,,Disq. circa ser. inf.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch3,64,book,disq,Werke,,3,,p. 153,"Werke Bd. III, Seite 153",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch3,65,journal,,Mathematische Annalen,,1,,,Bd. I der Mathem. Annalen,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch3,65,journal,,Mathematische Annalen,,37,,p. 404,"Mathem. Annalen Bd. XXXVII, S. 404",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch4,67,book,bande,Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen,,,1857,,Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen. 1857.),,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch4,67,book,gauss,Gauss Werke,,3,1886,p. 207,Gauss Werke. Bd. III 1886. S. 207,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch5,84,book,abhandlung,Göttinger Nachrichten,,,1857,,"Göttinger Nachrichten, 1857",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch5,85,book,gestalt,N. Acta Acad. Petr,,12,,p. 58,N. Acta Acad. Petr. T. XII. p. 58,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch5,85,book,pfaff,Disquis. anal,,,,,Disquis. anal.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch5,85,journal,,Journal für die reine und angewandte Mathematik,,7,,p. 306,Crelle J. Bd. 7. S. 306,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch5,87,journal,,Mathematische Annalen,,35,,,Math. Annalen Bd. 35,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch5,87,journal,,Mathematische Annalen,,38,,,Math. Annalen Bd. 38,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch5,87,journal,,Journal für die reine und angewandte Mathematik,,4,,,Crelle's Journal Bd. 4,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch5,87,book,journal,Dove's Repertorium,,1,,,Dove's Repertorium Bd. I,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch5,87,journal,,Journal für die reine und angewandte Mathematik,,17,,,Crelle's Journal Bd. 17,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch5,87,book,dirichlet,Werke,,,,p. 117,Werke S. 117,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,88,journal,,Journal für die reine und angewandte Mathematik,,54,1857,,"Journal für reine und angewandte Mathematik, Bd. 54. 1857",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,101,book,bande,Journ. für Mathem,,,,p. 289,Journ. für Mathem. (S. 289,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,112,book,,Mém. de l'Académie de Berlin,,,,,Mém. de l'Académie de Berlin,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,112,book,xxiv,Oeuvres de Lagrange,,3,,p. 5,Oeuvres de Lagrange Tome III p. 5,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,123,journal,,Journal für die reine und angewandte Mathematik,,9,,,Journ. f. Math. Bd. 9,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,123,book,math,Jacobi's gesammelte Werke,,2,,p. 15,"Jacobi's gesammelte Werke Bd. II, S. 15",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,139,book,function,Journ. für Mathem,,47,,p. 300,Journ. für Mathem. Bd. 47 S. 300,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,143,book,tonelli,Atti della R. accademia dei Lincei,,,,,Atti della R. accademia dei Lincei,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,143,book,auszug,Nachrichten der Gesellschaft der Wissenschaften zu Göttingen,,,1875,,Nachrichten der Gesellschaft der Wissenschaften zu Göttingen 1875).,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,143,book,neumann,Vorlesungen über Riemann's Theorie der Abel'schen Integrale,,,,,Vorlesungen über Riemann's Theorie der Abel'schen Integrale,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,144,journal,,Journal für die reine und angewandte Mathematik,,66,,p. 71,"Journal für Mathematik Bd. 66, 71",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch6,144,journal,,Mathematische Annalen,,36,,,Mathematische Annalen Bd. 36,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch7,145,book,grosse,Monatsberichte der Berliner Akademie,,,,,Monatsberichte der Berliner Akademie,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch7,147,book,jacobi,Fund,,,,p. 184,Fund. S. 184,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch7,147,book,fund,Jacobi's gesammelte Werke,,1,,p. 235,Jacobi's gesammelte Werke Bd. I. S. 235,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch7,155,book,scheibner,Schlömilch's Zeitschrift,,5,,,Schlömilch's Zeitschrift Bd. V),,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch7,155,book,unstetigkeit,Gauss-Bessel Briefwechsel,,,,,Gauss-Bessel Briefwechsel,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch8,156,book,bande,Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen,,,1860,,Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen. 1860.),,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch9,176,book,abhandlung,Göttinger Nachrichten,,,1859,,"Göttinger Nachrichten, 1859",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch9,176,journal,,Philosophical Magazine,,33,,p. 349,Phil. mag. vol. 33. p. 349,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch9,176,book,ettinghausen,Sitzungsberichte der K. K. Ges. d. W,,,,,Sitzungsberichte der K. K. Ges. d. W.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,ch9,177,book,bravais,Ann. de chim. et de phys,,,,,Ann. de chim. et de phys.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,lebenslauf,543,book,legendre,Théorie des Nombres,,,,,Théorie des Nombres,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,lebenslauf,550,book,statt,Poggendorff's Annalen,,,,,Poggendorff's Annalen,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,lebenslauf,553,book,brewster,Life of Newton,,,,,Life of Newton,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,1,book,auflage,Riemann's Ges. Math. Werken,,,,,Riemann's Ges. Math. Werken,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,27,book,jacobi,Fundamenta,,,,art 36,Fundamenta (Art. 36,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,49,journal,,Journal für die reine und angewandte Mathematik,,47,,,"Crelles J., Bd. 47",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,57,journal,,Journal für die reine und angewandte Mathematik,,48,,,Cr. J. 48,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,58,book,rosenhain,Mém. Sav. Étrangers,,,,,Mém. Sav. Étrangers,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,58,journal,,Journal für die reine und angewandte Mathematik,,35,,,Crelles Journal 35,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,59,book,gauss,Disquisitiones arithmeticae,,,,,Disquisitiones arithmeticae,gauss-disquisitiones-1801,,linked
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,59,book,prym,Untersuchungen über die Riemannsche Thetaformel und die Riemannsche Charakteristikentheorie,,,,,Untersuchungen über die Riemannsche Thetaformel und die Riemannsche Charakteristikentheorie,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,59,journal,,Journal für die reine und angewandte Mathematik,,66,1866,p. 97,"Crelles Journal Bd. 66 (1866), S. 97120",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,59,book,pryms,Neue Theorie der ultraelliptischen Funktionen,,,,,Neue Theorie der ultraelliptischen Funktionen,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,59,book,funktionen,Denkschriften der Wiener Akad,,24,1864,,"Denkschriften der Wiener Akad., Bd. XXIV, 1864",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,59,book,flache,Denkschr. der Schweizerischen Naturf. Ges,,22,,,Denkschr. der Schweizerischen Naturf. Ges. Bd. XXII,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,60,journal,,Journal für die reine und angewandte Mathematik,,88,,,Crelles J. Bd. 88,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,60,book,kurven,ibid,,,,,ibid.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,60,book,funktionen,ibid,,,,,ibid.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,61,book,habilitationsschrift,De theoremate quodam circa functiones Abelianas,,,,,De theoremate quodam circa functiones Abelianas,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,62,journal,,Journal für die reine und angewandte Mathematik,,70,1869,,"Crelles J. 70, 1869",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,62,book,funktionentheorie,ibid,,,,,ibid.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,62,journal,,Journal für die reine und angewandte Mathematik,,71,,,Crelles J. 71,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,63,journal,,Journal für die reine und angewandte Mathematik,,89,,,Crelles J. Bd. 89,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,63,book,weber,Theorie der Abelschen Funktionen vom Geschlecht 3,,,,,Theorie der Abelschen Funktionen vom Geschlecht 3,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,63,journal,,Mathematische Annalen,,28,,,Math. Ann. Bd. 28,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,63,journal,,Mathematische Annalen,,36,,,Math. Ann. Bd. 36,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,64,journal,,Mathematische Annalen,,13,1877,,Math. Ann. XIII (1877),,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,65,journal,,Journal für die reine und angewandte Mathematik,,71,,p. 218,"Crelles J. 71, pag. 218",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,65,journal,,Journal für die reine und angewandte Mathematik,,98,,,Crelles J. 98,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,65,book,schottky,Abriß einer Theorie der Abelschen Funktionen von 3 Variabeln,,,1880,,"Abriß einer Theorie der Abelschen Funktionen von 3 Variabeln, 1880)",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-1,66,journal,,Mathematische Annalen,,16,,,Math. Ann. 16,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,74,book,zeichen,Werke,,,,,Werke,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,91,book,jacobi,Fundamenta nova theoriae functionum ellipticarum,,,,,Fundamenta nova theoriae functionum ellipticarum,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,journal,,Journal für die reine und angewandte Mathematik,,75,,,Crelles J. 75,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,crelles,Ges. Abh,,,,,Ges. Abh.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,funktionen,Handbuch der Theorie der linearen Differentialgleichungen,,,,,Handbuch der Theorie der linearen Differentialgleichungen,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,schwarz,Ges. Abh,,,,,Ges. Abh.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,schwarz,Ges. Abh,,,,,Ges. Abh.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,journal,,Mathematische Annalen,,37,,,Math. Ann. 37,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,journal,,Mathematische Annalen,,39,,p. 44,"Math. Ann. 39, 44",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,vorrede,Vorlesungen über Abelsche Funktionen,,,,,Vorlesungen über Abelsche Funktionen,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,schrift,Riemanns Theorie der algebraischen Funktionen und ihrer Integrale,,,,,Riemanns Theorie der algebraischen Funktionen und ihrer Integrale,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,journal,,Mathematische Annalen,,27,,,Math. Ann. 27,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,schlesinger,Handbuch,,,,,Handbuch,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,schlesinger,Handbuch,,,,,Handbuch,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,klein-fricke,Modulfunktionen,,,,,Modulfunktionen,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,schlesinger,Handbuch,,,,,Handbuch,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,journal,,Mathematische Annalen,,14,,,Math. Ann. 14,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,journal,,Mathematische Annalen,,34,,,Math. Ann. 34,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-3,94,book,osgood,Encyklop. d. math. Wiss,,,,,Encyklop. d. math. Wiss.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,98,journal,,Journal für die reine und angewandte Mathematik,,66,,p. 111,"Crelles Journ. Bd. 66, S. 111",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,98,journal,,Journal für die reine und angewandte Mathematik,,94,,p. 107,"Crelles J. 94, S. 107",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,98,book,crelles,Werke,,,,,Werke,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,98,journal,,Mathematische Annalen,,36,,p. 59,"Math. Ann. Bd. 36, S. 59",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,98,book,prym,Untersuchungen über die Riemannsche Thetaformel etc,,,,,Untersuchungen über die Riemannsche Thetaformel etc.,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,98,journal,,Journal für die reine und angewandte Mathematik,,93,,,Crelles J. Bd. 93,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,98,journal,,Acta Mathematica,,3,,,Acta Math. III,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,100,journal,,Journal de mathématiques pures et appliquées,4,1,1885,,"Journ. de Math., sér. IV, t. 1, 1885",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,103,journal,,Journal für die reine und angewandte Mathematik,,71,,,"Crelles J., Bd. 71",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,103,book,schlesinger,Handbuch d. Th. d. linearen Differentialgleichungen,,,,§ 246,"Handbuch d. Th. d. linearen Differentialgleichungen, § 246",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,105,book,klein,Vorlesungen über Riemannsche Flächen,,,,,Vorlesungen über Riemannsche Flächen,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-4,108,book,buches,Untersuchungen über Thetafunktionen,,,1895,,Untersuchungen über Thetafunktionen 1895,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,109,book,etudes,J. d. l'école polytechnique,,,,,J. d. l'école polytechnique,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,110,book,man,Théorie analytique des probabilités,,,,,Théorie analytique des probabilités,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,110,journal,,Journal für die reine und angewandte Mathematik,,32,,p. 34,"Crelles J. 32, 34",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,113,book,tacitus,Annales,,,,,Annales,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,113,book,schiller,Briefwechsel mit Goethe,,,,,Briefwechsel mit Goethe,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,113,book,klopstock,Werke,,,,,Werke,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,113,book,klopstock,Werke,,,,,Werke,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,113,book,epictet,Enchiridion,,,,,Enchiridion,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,115,book,verzeichnis,Göttinger Nachrichten,,,,,Göttinger Nachrichten,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,115,book,herausgabe,Partielle Differentialgleichungen und deren Anwendung auf physikalische Fragen. Vorlesungen von Bernh. Riemann,,,,,Partielle Differentialgleichungen und deren Anwendung auf physikalische Fragen. Vorlesungen von Bernh. Riemann,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,115,book,klein,Gött. Nachr,,,1897,,Gött. Nachr. 1897,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,115,book,klein,"Gött. Nachr., Gesch. Mitteil",,,1898,,"Gött. Nachr., Gesch. Mitteil. 1898",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,115,book,vorwort,"Elliptische Funktionen, Vorlesungen von B. Riemann",,,,,"Elliptische Funktionen, Vorlesungen von B. Riemann",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,115,book,hattendorff,"Schwere, Elektrizität und Magnetismus. Nach den Vorlesungen von B. Riemann",,,,,"Schwere, Elektrizität und Magnetismus. Nach den Vorlesungen von B. Riemann",,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-vorrede,,book,klein,Göttinger Nachrichten,,,,,Göttinger Nachrichten,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-vorrede,,book,heft,Geschäftl. Mitt,,,1898,,Geschäftl. Mitt. 1898,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-vorrede,,book,publikation,Nachträge zu Riemanns Ges. Math. Werken,,,,,Nachträge zu Riemanns Ges. Math. Werken,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-vorrede,,book,vorwort,Untersuchungen über die Riemannsche Thetaformel und die Riemannsche Charakteristiken-Theorie,,,,,Untersuchungen über die Riemannsche Thetaformel und die Riemannsche Charakteristiken-Theorie,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-vorrede,,book,vorwort,Theorie der Abelschen Funktionen,,,,,Theorie der Abelschen Funktionen,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-vorrede,,book,heft,Jahresber. der Deutschen Math.-Vereinigung,,,,,Jahresber. der Deutschen Math.-Vereinigung,,,not in the catalog
 thompson-growth-form-1917,ch1,1,book,stallo,Concepts,,,,p. 21,"Concepts, p. 21",,,not in the catalog
 thompson-growth-form-1917,ch1,1,book,hober,Biol. Centralbl,,,,,Biol. Centralbl.,,,not in the catalog
 thompson-growth-form-1917,ch1,1,book,jellett,Rep. Brit. Ass,,,1874,p. 1,"Rep. Brit. Ass. 1874, p. 1",,,not in the catalog
@@ -10964,11 +11108,11 @@ whittaker-watson-modern-analysis-1915,appendix,536,book,hobson,Squaring the Circ
 whittaker-watson-modern-analysis-1915,appendix,537,book,morgan,A Budget of Paradoxes,,,,p. 316,"A Budget of Paradoxes, pp. 316",,,not in the catalog
 whittaker-watson-modern-analysis-1915,appendix,540,book,hobson,Plane Trigonometry,,,,ch i,"Plane Trigonometry, Chapter I",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch1,3,book,hobson,Functions of a Real Variable,,,,§ 1,"Functions of a Real Variable, §§ 1",,,not in the catalog
-whittaker-watson-modern-analysis-1915,ch1,4,book,dedekind,Stetigkeit und irrationale Zahlen,,,,,Stetigkeit und irrationale Zahlen,dedekind-stetigkeit-1892,,"in the catalog, not transcribed yet"
+whittaker-watson-modern-analysis-1915,ch1,4,book,dedekind,Stetigkeit und irrationale Zahlen,,,,,Stetigkeit und irrationale Zahlen,dedekind-stetigkeit-1892,,linked
 whittaker-watson-modern-analysis-1915,ch1,4,book,dantscher,Die Weierstrass'sche Theorie der irrationalen Zahlen,,,,,Die Weierstrass'sche Theorie der irrationalen Zahlen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch1,4,journal,,Mathematische Annalen,,5,,,Math. Ann. Bd. V,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch1,10,book,russell,Principia Mathematica,,,,,Principia Mathematica,,,which volume is not said
-whittaker-watson-modern-analysis-1915,ch1,10,book,dedekind,Stetigkeit und irrationale Zahlen,,,,,Stetigkeit und irrationale Zahlen,dedekind-stetigkeit-1892,,"in the catalog, not transcribed yet"
+whittaker-watson-modern-analysis-1915,ch1,10,book,dedekind,Stetigkeit und irrationale Zahlen,,,,,Stetigkeit und irrationale Zahlen,dedekind-stetigkeit-1892,,linked
 whittaker-watson-modern-analysis-1915,ch1,10,book,dantscher,Vorlesungen ueber die Weierstrass'sche Theorie der irrationalen Zahlen,,,,,Vorlesungen ueber die Weierstrass'sche Theorie der irrationalen Zahlen,,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch1,10,book,hobson,Functions of a Real Variable,,,,ch i,"Functions of a Real Variable, Ch. I",,,not in the catalog
 whittaker-watson-modern-analysis-1915,ch1,10,book,bromwich,Theory of Infinite Series,,,,,Theory of Infinite Series,,,not in the catalog
