@@ -1,0 +1,24 @@
+id: lebesgue-lecons-series-trigonometriques-1906
+type: book
+title: Leçons sur les séries trigonométriques, professées au Collège de France
+authors:
+  - Henri Lebesgue
+published:
+  year: 1906
+  place: Paris
+  publisher: Gauthier-Villars
+language: fr
+identifiers: {}
+rights:
+  basis: us-public-domain-by-age
+  evidence: 'Published 1906 according to the request and the scan''s Internet Archive catalog entry. Proposed from request #3196; to be confirmed by a person.'
+scans:
+  - provider: internet-archive
+    provider_id: leonssurless00lebeuoft
+request:
+  issue: 3196
+survey:
+  done: false
+status: scan-ready
+contents: []
+editions: []
