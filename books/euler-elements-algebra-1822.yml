@@ -10,6 +10,7 @@ published:
   place: London
   publisher: Longman, Hurst, Rees, Orme, and Co.
 language: en
+subjects: ["12", "11"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age

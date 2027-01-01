@@ -10,6 +10,7 @@ published:
   place: Leipzig
   publisher: B. G. Teubner
 language: de
+subjects: ["30", "53", "11"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age

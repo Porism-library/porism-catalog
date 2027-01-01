@@ -9,6 +9,7 @@ published:
   place: New York
   publisher: Macmillan
 language: en
+subjects: ["70", "74"]
 identifiers: {}
 rights:
   basis: us-public-domain-by-age

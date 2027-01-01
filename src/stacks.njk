@@ -1,0 +1,30 @@
+---
+layout: base.njk
+title: The Stacks
+permalink: /stacks/
+---
+<h1>The Stacks</h1>
+<p>Every listed volume, on bookcases you can arrange by subject, year, author or language. Choose a bookcase to see its books, and a spine to open the book. <span class="ribbon-key" aria-hidden="true"></span> A ribbon marks a volume still being added.</p>
+<div class="filters stacks-tools" hidden>
+  <label>Arrange by <select id="stacks-by"><option value="case">Subject</option><option value="decade">Year</option><option value="author">Author</option><option value="language">Language</option></select></label>
+</div>
+<nav class="stacks-signs" aria-label="Bookcases"><ul>{% for c in catalog.stacks %}<li><a href="#case-{{ c.id }}">{{ c.name }}</a></li>{% endfor %}</ul></nav>
+<div class="cases">
+{% for c in catalog.stacks %}
+<section class="bookcase" id="case-{{ c.id }}" aria-labelledby="sign-{{ c.id }}">
+  <h2 class="sign" id="sign-{{ c.id }}">{{ c.name }}</h2>
+  <ul class="shelves">
+    {% for b in c.volumes %}
+    <li class="spine" data-case="{{ c.name }}" data-year="{{ b.published.year }}" data-author="{{ b.sort.author if b.type == 'book' else '' }}" data-language="{{ b.languageLabel }}" style="--spine: {{ b.spine.color }}; --h: {{ b.spine.height }}%; --w: {{ b.spine.width }}rem;">
+      <a href="{{ b.spine.readUrl or (b.url | url) }}">
+        <span class="visually-hidden"><span lang="{{ b.language }}">{{ b.title }}</span>{% if b.type == "book" %}, {{ b.authors | authorList }}{% endif %}, {{ b.published.year }}{% if b.listedNote %} ({{ b.listedNote }}){% endif %}</span>
+        {% if b.partial %}<span class="ribbon"></span>{% endif %}<span class="spine-text" aria-hidden="true" title="{{ b.title }}{% if b.listedNote %} ({{ b.listedNote }}){% endif %}"><span class="spine-title">{{ b.spine.label }}</span>{% if b.spine.by %}<span class="spine-by">{{ b.spine.by }}</span>{% endif %}</span>
+        <span class="spine-foot" aria-hidden="true">{% if b.spine.volume %}<span class="spine-vol">{{ b.spine.volume }}</span>{% endif %}{{ b.published.year }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+</div>
+<script src="{{ '/assets/stacks.js' | url }}" defer></script>

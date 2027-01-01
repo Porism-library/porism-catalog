@@ -401,3 +401,44 @@ code { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monosp
 .post div.math { overflow-x: auto; overflow-y: hidden; }
 .to-decide { margin: 1.25rem 0; padding: 0.1rem 1rem; color: var(--warn); background: var(--warn-bg); border: 1px dashed var(--warn); border-radius: 6px; }
 .to-decide a { color: inherit; }
+
+/* The Stacks (stacks.njk).  Each row of a bookcase is one shelf high, and the planks are a
+   repeating background, so the books rewrap to any width and always stand on a shelf. */
+.stacks-tools { align-items: center; }
+.stacks-tools select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 0.2rem 0.5rem; }
+.stacks-signs ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.95rem; }
+.bookcase { --row: 17rem; --plank: 1.3rem; background: var(--wood-back); border: 0.7rem solid var(--wood); border-bottom-width: 0; border-radius: 10px 10px 2px 2px; margin: 0 0 2.5rem; scroll-margin-top: 1rem; }
+.bookcase .sign { margin: 0; padding: 0.45rem 1rem 0.55rem; background: var(--wood); color: var(--gilt); text-align: center; font-size: 1.2rem; letter-spacing: 0.02em; }
+.shelves {
+  list-style: none; margin: 0; padding: 0 0.6rem; display: flex; flex-wrap: wrap; gap: 0 0.15rem;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0.16) 0, transparent 1.2rem, transparent var(--row), var(--wood) var(--row), var(--wood) calc(var(--row) + 0.8rem), var(--wood-dark) calc(var(--row) + 0.8rem), var(--wood-dark) calc(var(--row) + var(--plank)));
+}
+.shelves .spine { height: calc(var(--row) + var(--plank)); padding: 0.8rem 0 var(--plank); box-sizing: border-box; display: flex; align-items: flex-end; }
+.shelves .spine a { height: var(--h); box-sizing: border-box; }
+.shelves .spine-text { width: 100%; }
+.spine-foot { text-align: center; }
+.spine-vol { display: block; font-size: 1.05rem; line-height: 1.1; font-weight: 700; margin-bottom: 0.6rem; }
+@media (max-width: 600px) { .bookcase { --row: 13rem; } .shelves .spine-text .spine-title { font-size: 0.6rem; } .shelves .spine { width: calc(var(--w) * 0.64); } }
+/* With scripts, the bookcases stand in a row seen from the end, each with its sign and a glimpse
+   of its books, and the one chosen turns to face the reader below. */
+.stacks-signs .stacks-row { --deep: 1.9rem; --tall: 17rem; list-style: none; margin: 0 0 1.5rem; padding: 1.2rem 0 0; font-size: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(7.6rem, 1fr)); gap: 1.2rem 0; border-radius: 10px; background: linear-gradient(to bottom, transparent calc(var(--tall) - 2.2rem), #6b4b33 calc(var(--tall) - 2.2rem), #4f3625 var(--tall), transparent var(--tall)) 0 1.2rem / 100% calc(var(--tall) + 1.2rem), linear-gradient(to bottom, #3a2d24, #59442f); overflow: hidden; }
+.stacks-row li { padding: 0 0.15rem 0 0.5rem; }
+@media (min-width: 62rem) { .stacks-signs { margin: 0 calc(50% - min(48vw, 36rem)); } }
+.range { position: relative; display: block; width: 100%; height: var(--tall); padding: 0 var(--deep) 1.1rem 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; transition: transform 0.2s ease; }
+.range:hover, .range[aria-expanded="true"] { transform: translateY(-0.5rem); }
+.range:focus-visible { outline: 3px solid var(--gilt); outline-offset: 2px; }
+.range-end { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; padding: 1.4rem 0.4rem 0; box-sizing: border-box; border-radius: 3px 0 0 0; border-top: 0.5rem solid #a06c42;
+  background: repeating-linear-gradient(91deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 9px), linear-gradient(to right, #7a4e2d, #94623b); }
+.range-end::after { content: ""; position: absolute; inset: 9.2rem 0.7rem 0.8rem; border-radius: 2px; box-shadow: inset 2px 2px 3px rgba(0,0,0,0.35), inset -1px -1px 2px rgba(255,255,255,0.18); }
+.range-sign { display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; width: 100%; height: 7rem; box-sizing: border-box; padding: 0.3rem 0.2rem; background: #fbf6e8; color: #2b2119; border: 2px solid #c9a75a; border-radius: 2px; font-family: var(--serif); font-weight: 600; font-size: 0.88rem; line-height: 1.15; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.range-sign small { font-family: var(--sans); font-weight: 400; font-size: 0.75rem; }
+.range-sign small + small { margin-top: -0.2rem; }
+.range[aria-expanded="true"] .range-sign { background: #f4e4b4; border-color: #fff3cf; }
+.range-side { position: absolute; top: 0; right: 0; bottom: 1.1rem; width: var(--deep); transform: skewY(-24deg); transform-origin: left; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.5rem 0.15rem 0.35rem 0; box-sizing: border-box; background: #5d3a21; }
+.range-side span { flex: 1; display: flex; align-items: flex-end; background: #2d1f16; }
+.range-side i { flex: 0 1 0.36rem; height: var(--h); background: linear-gradient(to right, rgba(0,0,0,0.35), transparent 60%), var(--spine); }
+.cases.one .bookcase { display: none; }
+.cases.one .bookcase.open { display: block; transform-origin: var(--from, 50%) 50%; animation: face-reader 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes face-reader { from { transform: perspective(1400px) rotateY(-86deg); opacity: 0.4; } to { transform: perspective(1400px) rotateY(0); opacity: 1; } }
+@media (max-width: 600px) { .stacks-signs .stacks-row { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); --tall: 13.5rem; } .range-sign { font-size: 0.8rem; } }
+@media (prefers-reduced-motion: reduce) { .range { transition: none; } .cases.one .bookcase.open { animation: none; } }

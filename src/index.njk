@@ -36,7 +36,7 @@ pagefindFilters: false
     </ul>
   </div>
 
-  <p class="shelf-key"><span><span class="ribbon-key" aria-hidden="true"></span> A ribbon marks a volume still being added, chapter by chapter.{% if catalog.shelf.length < catalog.counts.listed %} The shelf holds the {{ catalog.shelf.length }} newest of {{ catalog.counts.listed }} listed volumes.{% endif %}</span> <a href="{{ '/browse/' | url }}">Browse all {{ catalog.counts.total }} volumes</a></p>
+  <p class="shelf-key"><span><span class="ribbon-key" aria-hidden="true"></span> A ribbon marks a volume still being added, chapter by chapter.{% if catalog.shelf.length < catalog.counts.listed %} The shelf holds the {{ catalog.shelf.length }} newest of {{ catalog.counts.listed }} listed volumes.{% endif %}</span> <span><a href="{{ '/stacks/' | url }}">Visit the Stacks</a>, with every listed volume, or <a href="{{ '/browse/' | url }}">browse all {{ catalog.counts.total }}</a></span></p>
   {% else %}
   <p class="empty">Nothing is listed yet. An edition is listed once an independent AI reviewer has checked every page against the scan.</p>
   {% endif %}
