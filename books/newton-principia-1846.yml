@@ -121,7 +121,7 @@ contents:
     number: "IX"
     title: "Of the motion of bodies in moveable orbits; and of the motion of the apsides"
     pages: "172-182"
-    status: wanted
+    status: listed
   - id: ch12
     kind: chapter
     number: "X"
@@ -278,9 +278,9 @@ editions:
     html: https://porism-library.org/newton-principia-1846/
     pdf: https://porism-library.org/newton-principia-1846/newton-principia-1846.pdf
     made_with: worker
-    covers: [part-1, ch1, ch10, part-2, part-3, ch26, part-4, appendix-a]
+    covers: [part-1, ch1, ch10, ch11, part-2, part-3, ch26, part-4, appendix-a]
     review:
       tier: ai-reviewed
-      release: "897e68a"
+      release: "cc70a44"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2027-01-01"
