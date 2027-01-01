@@ -115,7 +115,7 @@ contents:
     number: "VIII"
     title: "Of the invention of orbits wherein bodies will revolve, being acted upon by any sort of centripetal force"
     pages: "168-172"
-    status: wanted
+    status: listed
   - id: ch11
     kind: chapter
     number: "IX"
@@ -278,9 +278,9 @@ editions:
     html: https://porism-library.org/newton-principia-1846/
     pdf: https://porism-library.org/newton-principia-1846/newton-principia-1846.pdf
     made_with: worker
-    covers: [part-1, ch1, part-2, part-3, ch26, part-4, appendix-a]
+    covers: [part-1, ch1, ch10, part-2, part-3, ch26, part-4, appendix-a]
     review:
       tier: ai-reviewed
-      release: "59340c3"
+      release: "897e68a"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
-      date: "2026-12-31"
+      date: "2027-01-01"
