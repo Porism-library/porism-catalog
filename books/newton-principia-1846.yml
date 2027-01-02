@@ -188,7 +188,7 @@ contents:
     number: "V"
     title: "Of the density and compression of fluids; and of hydrostatics"
     pages: "293-303"
-    status: wanted
+    status: listed
   - id: ch22
     kind: chapter
     number: "VI"
@@ -279,9 +279,9 @@ editions:
     html: https://porism-library.org/newton-principia-1846/
     pdf: https://porism-library.org/newton-principia-1846/newton-principia-1846.pdf
     made_with: worker
-    covers: [part-1, ch1, ch2, ch10, ch11, ch12, ch14, ch15, ch16, part-2, ch17, ch18, ch19, ch20, part-3, ch26, part-4, appendix-a]
+    covers: [part-1, ch1, ch2, ch10, ch11, ch12, ch14, ch15, ch16, part-2, ch17, ch18, ch19, ch20, ch21, part-3, ch26, part-4, appendix-a]
     review:
       tier: ai-reviewed
-      release: "3d85ceb"
+      release: "127242a"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2027-01-02"
