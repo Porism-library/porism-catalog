@@ -146,7 +146,7 @@ contents:
     number: "XIII"
     title: "Of the attractive forces of bodies which are not of a spherical figure"
     pages: "233-243"
-    status: wanted
+    status: listed
   - id: ch16
     kind: chapter
     number: "XIV"
@@ -279,9 +279,9 @@ editions:
     html: https://porism-library.org/newton-principia-1846/
     pdf: https://porism-library.org/newton-principia-1846/newton-principia-1846.pdf
     made_with: worker
-    covers: [part-1, ch1, ch10, ch11, ch12, ch14, part-2, part-3, ch26, part-4, appendix-a]
+    covers: [part-1, ch1, ch10, ch11, ch12, ch14, ch15, part-2, part-3, ch26, part-4, appendix-a]
     review:
       tier: ai-reviewed
-      release: "002639e"
+      release: "5c97ee6"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2027-01-02"
