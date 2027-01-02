@@ -200,7 +200,7 @@ contents:
     number: "VII"
     title: "Of the motion of fluids, and the resistance made to projected bodies"
     pages: "323-356"
-    status: wanted
+    status: listed
   - id: ch24
     kind: chapter
     number: "VIII"
@@ -279,9 +279,9 @@ editions:
     html: https://porism-library.org/newton-principia-1846/
     pdf: https://porism-library.org/newton-principia-1846/newton-principia-1846.pdf
     made_with: worker
-    covers: [part-1, ch1, ch2, ch10, ch11, ch12, ch14, ch15, ch16, part-2, ch17, ch18, ch19, ch20, ch21, ch22, part-3, ch26, part-4, appendix-a]
+    covers: [part-1, ch1, ch2, ch10, ch11, ch12, ch14, ch15, ch16, part-2, ch17, ch18, ch19, ch20, ch21, ch22, ch23, part-3, ch26, part-4, appendix-a]
     review:
       tier: ai-reviewed
-      release: "1254aa9"
+      release: "00f6c09"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2027-01-02"
