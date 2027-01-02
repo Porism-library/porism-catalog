@@ -22,7 +22,7 @@ acta-mathematica-1903-v27,borel-1903,314,book,jordan,Cours d'Analyse,,,,,Cours d
 acta-mathematica-1903-v27,borel-1903,316,journal,,Comptes rendus de l'Académie des sciences,,128,,p. 596,"Comptes rendus, t. CXXVIII, p. 596",,,not in the catalog
 acta-mathematica-1903-v27,burnside-1903,217,book,frobenius,Berliner Sitzungsberichte,,,1896,p. 1382,"Berliner Sitzungsberichte, 1896, p. 1382",,,not in the catalog
 acta-mathematica-1903-v27,burnside-1903,217,book,frobenius,Berliner Sitzungsberichte,,,,,Berliner Sitzungsberichte,,,not in the catalog
-acta-mathematica-1903-v27,burnside-1903,222,book,,Theory of Groups of finite order,,,,,Theory of Groups of finite order,,,not in the catalog
+acta-mathematica-1903-v27,burnside-1903,222,book,,Theory of Groups of finite order,,,,,Theory of Groups of finite order,burnside-theory-groups-finite-1897,,"in the catalog, not transcribed yet"
 acta-mathematica-1903-v27,burnside-1903,223,journal,,Mathematische Annalen,,18,,p. 319,"Math. Ann. Vol. XVIII, pp. 319365",,,not in the catalog
 acta-mathematica-1903-v27,fredholm-1903,365,book,dans,Magazin for Naturvidenskaberne,,,,,Magazin for Naturvidenskaberne,,,not in the catalog
 acta-mathematica-1903-v27,fredholm-1903,365,book,kristiania,Oeuvres complètes,,,,,Oeuvres complètes,,,not in the catalog
@@ -732,7 +732,7 @@ boole-investigation-laws-thought-1854,ch16,243,book,poisson,Recherches sur la Pr
 boole-investigation-laws-thought-1854,ch16,245,book,dublin,Proceedings of the Royal Irish Academy,,,,,Proceedings of the Royal Irish Academy,,,not in the catalog
 boole-investigation-laws-thought-1854,ch18,281,book,cournot,Exposition de la Theorie des Chances,,,,,Exposition de la Theorie des Chances,,,not in the catalog
 boole-investigation-laws-thought-1854,ch20,336,book,,Cambridge and Dublin Mathematical Journal,,,,,Cambridge and Dublin Mathematical Journal,,,not in the catalog
-boole-investigation-laws-thought-1854,ch20,364,book,laplace,Théorie Analytique des Probabilités,,,,p. 276,"Théorie Analytique des Probabilités, p. 276",,,not in the catalog
+boole-investigation-laws-thought-1854,ch20,364,book,laplace,Théorie Analytique des Probabilités,,,,p. 276,"Théorie Analytique des Probabilités, p. 276",laplace-theorie-analytique-probabilites-1886,,"in the catalog, not transcribed yet"
 boole-investigation-laws-thought-1854,ch20,364,book,morgan,Encyclopædia Metropolitana,,,,,Encyclopædia Metropolitana,,,not in the catalog
 boole-investigation-laws-thought-1854,ch20,365,book,,Edinburgh Review,,,,art 185,"Edinburgh Review, No. 185",,,not in the catalog
 boole-investigation-laws-thought-1854,ch20,368,book,mill,Logic,,,,ch xviii,"Logic, chap. xviii",,,not in the catalog
@@ -6651,7 +6651,7 @@ kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,kirchho
 kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,wien,Lehrbuch der Hydrodynamik,,,,,Lehrbuch der Hydrodynamik,,,not in the catalog
 kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,foppl,Theorie der Elektrizität,,,,,Theorie der Elektrizität,,,not in the catalog
 kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,lamb,Hydrodynamics,,,,,Hydrodynamics,lamb-hydrodynamics-1916,,"in the catalog, not transcribed yet"
-kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,love,A Treatise on the Mathematical Theory of Elasticity,,,,,A Treatise on the Mathematical Theory of Elasticity,,,not in the catalog
+kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,love,A Treatise on the Mathematical Theory of Elasticity,,,,,A Treatise on the Mathematical Theory of Elasticity,love-treatise-mathematical-theory-1906,,"in the catalog, not transcribed yet"
 kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,clebsch,Theorie der Elastizität fester Körper,,,,,Theorie der Elastizität fester Körper,,,not in the catalog
 kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,fourier,Théorie analytique de la chaleur,,,,,Théorie analytique de la chaleur,fourier-theorie-analytique-chaleur-1822,,linked
 kellogg-foundations-potential-theory-1929,bibliographical-notes,378,book,poincare,Théorie analytique de la propagation de la chaleur,,,,,Théorie analytique de la propagation de la chaleur,,,not in the catalog
@@ -7184,9 +7184,9 @@ keynes-treatise-probability-1921,bibliography,447,book,lammel,Untersuchungen üb
 keynes-treatise-probability-1921,bibliography,447,book,wahrscheinlichkeitsrechnung,Grun. Arch,,70,1884,,"Grun. Arch., vol. 70, 1884.",,,not in the catalog
 keynes-treatise-probability-1921,bibliography,447,book,lange,Logische Studien,,,,,Logische Studien,,,not in the catalog
 keynes-treatise-probability-1921,bibliography,447,book,laplace,Essai philosophique sur les probabilités,,,,,Essai philosophique sur les probabilités,,,not in the catalog
-keynes-treatise-probability-1921,bibliography,447,book,printed,Théorie analytique des probabilités,,,,,Théorie analytique des probabilités,,,not in the catalog
+keynes-treatise-probability-1921,bibliography,447,book,printed,Théorie analytique des probabilités,,,,,Théorie analytique des probabilités,laplace-theorie-analytique-probabilites-1886,,"in the catalog, not transcribed yet"
 keynes-treatise-probability-1921,bibliography,447,book,schwaiger,A Philosophical Essay on Probabilities,,,,,A Philosophical Essay on Probabilities,,,not in the catalog
-keynes-treatise-probability-1921,bibliography,447,book,york,Théorie analytique des probabilités,,,,,Théorie analytique des probabilités,,,not in the catalog
+keynes-treatise-probability-1921,bibliography,447,book,york,Théorie analytique des probabilités,,,,,Théorie analytique des probabilités,laplace-theorie-analytique-probabilites-1886,,"in the catalog, not transcribed yet"
 keynes-treatise-probability-1921,bibliography,447,book,suppl,Œuvres complètes,,7,,p. cxcv,"Œuvres complètes, vol. 7, pp. cxcv",,,not in the catalog
 keynes-treatise-probability-1921,bibliography,447,book,oeuvres,Œuvres complètes,,7,,p. 832,"Œuvres complètes, vol. 7, pp. 832",,,not in the catalog
 keynes-treatise-probability-1921,bibliography,447,book,,Mém. prés. à l'Acad. des Sc,,,,p. 113,"Mém. prés. à l'Acad. des Sc., pp. 113-163",,,not in the catalog
@@ -8048,7 +8048,7 @@ mathematische-annalen-1895-v46,holder-1895,322,book,,Am. Journ,,15,,,Am. Journ. 
 mathematische-annalen-1895-v46,holder-1895,322,journal,,Mathematische Annalen,,43,,,Mathematische Annalen Bd. 43,,,not in the catalog
 mathematische-annalen-1895-v46,holder-1895,325,journal,,Mathematische Annalen,,43,,p. 330,Math. Annalen Bd. 43; p. 330,,,not in the catalog
 mathematische-annalen-1895-v46,holder-1895,327,book,jordan,Traité des substitutions et des équations algébriques,,,1870,p. 56,"Traité des substitutions et des équations algébriques, 1870, p. 56",,,not in the catalog
-mathematische-annalen-1895-v46,holder-1895,333,book,klein,Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade,,,1884,p. 232,Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade. 1884. pag. 232,,,not in the catalog
+mathematische-annalen-1895-v46,holder-1895,333,book,klein,Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade,,,1884,p. 232,Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade. 1884. pag. 232,klein-vorlesungen-ikosaeder-auflosung-1884,,"in the catalog, not transcribed yet"
 mathematische-annalen-1895-v46,holder-1895,335,book,cauchy,Exercises d'analyse et de physique mathématique,,,1840,,Exercises d'analyse et de physique mathématique 1840,,,not in the catalog
 mathematische-annalen-1895-v46,holder-1895,336,journal,,Mathematische Annalen,,40,,p. 62,"Mathematische Annalen Bd. 40, p. 62",,,not in the catalog
 mathematische-annalen-1895-v46,holder-1895,338,book,dziobek,Grunerts Archiv,,,,,Grunerts Archiv,,,not in the catalog
@@ -8403,7 +8403,7 @@ mathematische-annalen-1897-v49,pincherle-1897,326,book,,Rendiconti della R. Acca
 mathematische-annalen-1897-v49,pincherle-1897,326,book,fabri,Atti della R. Accademia delle Scienze di Torino,,25,,p. 654,"Atti della R. Accademia delle Scienze di Torino, T. XXV, p. 654",,,not in the catalog
 mathematische-annalen-1897-v49,pincherle-1897,327,journal,,Mathematische Annalen,,17,,p. 55,"Math. Annalen, Bd. XVII, p. 55",,,not in the catalog
 mathematische-annalen-1897-v49,pincherle-1897,327,book,,Rendiconti della R. Accademia dei Lincei,,,,p. v,"Rendiconti della R. Accademia dei Lincei, S. V",,,not in the catalog
-mathematische-annalen-1897-v49,pincherle-1897,327,book,laplace,Théorie analytique des probabilités,,,,p. 9,"Théorie analytique des probabilités, p. 9",,,not in the catalog
+mathematische-annalen-1897-v49,pincherle-1897,327,book,laplace,Théorie analytique des probabilités,,,,p. 9,"Théorie analytique des probabilités, p. 9",laplace-theorie-analytique-probabilites-1886,,"in the catalog, not transcribed yet"
 mathematische-annalen-1897-v49,pincherle-1897,328,book,abel,Oeuvres complètes,,,,,Oeuvres complètes,,,not in the catalog
 mathematische-annalen-1897-v49,pincherle-1897,328,book,laplace,Mem. dell' Accad. delle scienze di Bologna,,,,p. iv,"Mem. dell' Accad. delle scienze di Bologna, S. IV",,,not in the catalog
 mathematische-annalen-1897-v49,pincherle-1897,328,book,riemann,Werke,,,,p. 140,"Werke, pag. 140",,,not in the catalog
@@ -9528,6 +9528,12 @@ nachrichten-von-der-gesellschaft-der-wissenschaften-1918,noether-1918-2,251,book
 nachrichten-von-der-gesellschaft-der-wissenschaften-1918,noether-1918-2,254,book,note,Göttinger Nachr,,,1917,,Göttinger Nachr. 1917,,,not in the catalog
 nachrichten-von-der-gesellschaft-der-wissenschaften-1918,noether-1918-2,257,book,lorentzgruppe,Jhrber. d. d. Math. Vereinig,,19,,p. 287,"Jhrber. d. d. Math. Vereinig. Bd. 19, S. 287",,,not in the catalog
 nachrichten-von-der-gesellschaft-der-wissenschaften-1918,noether-1918-2,257,book,vereinig,phys. Zeitschrift,,,,,phys. Zeitschrift,,,not in the catalog
+newton-principia-1846,ch14,227,book,book,Sphere and Cylinder,,,,,Sphere and Cylinder,,,not in the catalog
+newton-principia-1846,ch14,228,book,book,Elem,,,,,Elem.,,,not in the catalog
+newton-principia-1846,ch14,229,book,book,Elem,,,,,Elem.,,,not in the catalog
+newton-principia-1846,ch16,247,book,cartesius,Optics,,,,,Optics,,,not in the catalog
+newton-principia-1846,ch16,247,book,optics,Geometry,,,,,Geometry,,,not in the catalog
+newton-principia-1846,ch19,281,book,book,Elem,,,,,Elem.,,,not in the catalog
 peirce-table-of-integrals-1910,ch6,62,book,haan,Tables d'intégrales définies,,,,,Tables d'intégrales définies,,,not in the catalog
 peirce-table-of-integrals-1910,ch6,62,book,amsterdam,Nouv. Tables d'intégrales définies,,,,,Nouv. Tables d'intégrales définies,,,not in the catalog
 peirce-table-of-integrals-1910,tables,124,book,byerly,Treatise on Fourier's Series,,,,,Treatise on Fourier's Series,,,not in the catalog
@@ -9963,7 +9969,7 @@ riemann-gesammelte-mathematische-werke-1892,nachtraege-4,103,book,schlesinger,Ha
 riemann-gesammelte-mathematische-werke-1892,nachtraege-4,105,book,klein,Vorlesungen über Riemannsche Flächen,,,,,Vorlesungen über Riemannsche Flächen,,,not in the catalog
 riemann-gesammelte-mathematische-werke-1892,nachtraege-4,108,book,buches,Untersuchungen über Thetafunktionen,,,1895,,Untersuchungen über Thetafunktionen 1895,,,not in the catalog
 riemann-gesammelte-mathematische-werke-1892,nachtraege-5,109,book,etudes,J. d. l'école polytechnique,,,,,J. d. l'école polytechnique,,,not in the catalog
-riemann-gesammelte-mathematische-werke-1892,nachtraege-5,110,book,man,Théorie analytique des probabilités,,,,,Théorie analytique des probabilités,,,not in the catalog
+riemann-gesammelte-mathematische-werke-1892,nachtraege-5,110,book,man,Théorie analytique des probabilités,,,,,Théorie analytique des probabilités,laplace-theorie-analytique-probabilites-1886,,"in the catalog, not transcribed yet"
 riemann-gesammelte-mathematische-werke-1892,nachtraege-5,110,journal,,Journal für die reine und angewandte Mathematik,,32,,p. 34,"Crelles J. 32, 34",,,not in the catalog
 riemann-gesammelte-mathematische-werke-1892,nachtraege-5,113,book,tacitus,Annales,,,,,Annales,,,not in the catalog
 riemann-gesammelte-mathematische-werke-1892,nachtraege-5,113,book,schiller,Briefwechsel mit Goethe,,,,,Briefwechsel mit Goethe,,,not in the catalog
