@@ -176,7 +176,7 @@ contents:
     number: "III"
     title: "Of the motions of bodies which are resisted partly in the ratio of the velocities, and partly in the duplicate of the same ratio"
     pages: "279-286"
-    status: wanted
+    status: listed
   - id: ch20
     kind: chapter
     number: "IV"
@@ -279,9 +279,9 @@ editions:
     html: https://porism-library.org/newton-principia-1846/
     pdf: https://porism-library.org/newton-principia-1846/newton-principia-1846.pdf
     made_with: worker
-    covers: [part-1, ch1, ch10, ch11, ch12, ch14, ch15, ch16, part-2, ch17, ch18, part-3, ch26, part-4, appendix-a]
+    covers: [part-1, ch1, ch10, ch11, ch12, ch14, ch15, ch16, part-2, ch17, ch18, ch19, part-3, ch26, part-4, appendix-a]
     review:
       tier: ai-reviewed
-      release: "65a4ffe"
+      release: "0df951f"
       ai_reviewer: "Each entry reviewed against the scan by AI (theon finish: Claude, and Codex where configured), findings fixed or answered before merge."
       date: "2027-01-02"
